@@ -3385,6 +3385,301 @@
         },
         {
             "type": "tool",
+            "name": "create-order",
+            "integrationId": "shopware",
+            "description": "Create an administrative order with explicit context, initial state, rounding and optional inline billing address and calculated totals. This is not checkout or automatic cart pricing.",
+            "trigger": {
+                "kind": "http"
+            },
+            "requires": {
+                "connection": true,
+                "outbound": true,
+                "invoke": false
+            },
+            "capabilities": {
+                "usesRecords": false,
+                "usesCheckpoints": false,
+                "usesMetadata": false,
+                "usesOutbound": true,
+                "usesInvoke": false
+            },
+            "limits": {
+                "concurrency": {
+                    "perConnection": "max"
+                }
+            },
+            "input_schema_ref": "#/definitions/FunctionInput_shopware_createorder",
+            "output_schema_ref": "#/definitions/FunctionOutput_shopware_createorder",
+            "model_schema_refs": [],
+            "metadata_schema_ref": null,
+            "checkpoint_schema_ref": null,
+            "json_schema": {
+                "definitions": {
+                    "FunctionInput_shopware_createorder": {
+                        "type": "object",
+                        "properties": {
+                            "price": {
+                                "description": "Already-calculated order totals, not a request to price a cart.",
+                                "type": "object",
+                                "properties": {
+                                    "netPrice": {
+                                        "type": "number",
+                                        "description": "Net total in order currency units."
+                                    },
+                                    "rawTotal": {
+                                        "type": "number",
+                                        "description": "Total before cash rounding in order currency units."
+                                    },
+                                    "taxStatus": {
+                                        "type": "string",
+                                        "description": "Provider tax status value, such as Free, Net or Gross; sent unchanged."
+                                    },
+                                    "totalPrice": {
+                                        "type": "number",
+                                        "description": "Gross total in order currency units."
+                                    },
+                                    "positionPrice": {
+                                        "type": "number",
+                                        "description": "Position total excluding shipping/additional charges in order currency units."
+                                    }
+                                },
+                                "required": [
+                                    "netPrice",
+                                    "rawTotal",
+                                    "taxStatus",
+                                    "totalPrice",
+                                    "positionPrice"
+                                ],
+                                "additionalProperties": false
+                            },
+                            "orderId": {
+                                "description": "New order ID; generated when omitted, must not already exist.",
+                                "type": "string",
+                                "pattern": "^[0-9a-f]{32}$"
+                            },
+                            "stateId": {
+                                "type": "string",
+                                "pattern": "^[0-9a-f]{32}$",
+                                "description": "Initial order state identifier."
+                            },
+                            "currencyId": {
+                                "type": "string",
+                                "pattern": "^[0-9a-f]{32}$",
+                                "description": "Currency for all amounts."
+                            },
+                            "languageId": {
+                                "type": "string",
+                                "pattern": "^[0-9a-f]{32}$",
+                                "description": "Order language identifier."
+                            },
+                            "orderNumber": {
+                                "description": "Explicit number if desired; omission leaves provider assignment behavior unchanged.",
+                                "type": "string",
+                                "minLength": 1
+                            },
+                            "itemRounding": {
+                                "type": "object",
+                                "properties": {
+                                    "decimals": {
+                                        "type": "integer",
+                                        "minimum": 0,
+                                        "description": "Decimal places used for cash rounding."
+                                    },
+                                    "interval": {
+                                        "type": "number",
+                                        "exclusiveMinimum": 0,
+                                        "description": "Cash rounding interval in currency units, such as 0.05."
+                                    },
+                                    "roundForNet": {
+                                        "type": "boolean",
+                                        "description": "Whether rounding applies to net prices."
+                                    }
+                                },
+                                "required": [
+                                    "decimals",
+                                    "interval",
+                                    "roundForNet"
+                                ],
+                                "additionalProperties": false,
+                                "description": "Item cash rounding configuration."
+                            },
+                            "orderDateTime": {
+                                "type": "string",
+                                "format": "date-time",
+                                "pattern": "(Z|[+-][0-9]{2}:[0-9]{2})$",
+                                "description": "Placement instant with explicit offset; unsupported precision rejected, never rounded."
+                            },
+                            "totalRounding": {
+                                "type": "object",
+                                "properties": {
+                                    "decimals": {
+                                        "type": "integer",
+                                        "minimum": 0,
+                                        "description": "Decimal places used for cash rounding."
+                                    },
+                                    "interval": {
+                                        "type": "number",
+                                        "exclusiveMinimum": 0,
+                                        "description": "Cash rounding interval in currency units, such as 0.05."
+                                    },
+                                    "roundForNet": {
+                                        "type": "boolean",
+                                        "description": "Whether rounding applies to net prices."
+                                    }
+                                },
+                                "required": [
+                                    "decimals",
+                                    "interval",
+                                    "roundForNet"
+                                ],
+                                "additionalProperties": false,
+                                "description": "Order total cash rounding configuration."
+                            },
+                            "billingAddress": {
+                                "description": "New stored billing address snapshot; technical IDs generated internally.",
+                                "type": "object",
+                                "properties": {
+                                    "city": {
+                                        "type": "string",
+                                        "description": "City name."
+                                    },
+                                    "street": {
+                                        "type": "string",
+                                        "description": "Street and building address."
+                                    },
+                                    "zipcode": {
+                                        "description": "Postal code if applicable.",
+                                        "type": "string"
+                                    },
+                                    "lastName": {
+                                        "type": "string",
+                                        "description": "Recipient family name."
+                                    },
+                                    "countryId": {
+                                        "type": "string",
+                                        "pattern": "^[0-9a-f]{32}$",
+                                        "description": "Country identifier."
+                                    },
+                                    "firstName": {
+                                        "type": "string",
+                                        "description": "Recipient given name."
+                                    }
+                                },
+                                "required": [
+                                    "city",
+                                    "street",
+                                    "lastName",
+                                    "countryId",
+                                    "firstName"
+                                ],
+                                "additionalProperties": false
+                            },
+                            "currencyFactor": {
+                                "type": "number",
+                                "description": "Explicit currency exchange factor."
+                            },
+                            "salesChannelId": {
+                                "type": "string",
+                                "pattern": "^[0-9a-f]{32}$",
+                                "description": "Originating sales channel."
+                            },
+                            "internalComment": {
+                                "description": "Optional internal comment; empty text retained.",
+                                "type": "string"
+                            },
+                            "billingAddressId": {
+                                "description": "Existing billing order address; mutually exclusive with inline billingAddress.",
+                                "type": "string",
+                                "pattern": "^[0-9a-f]{32}$"
+                            }
+                        },
+                        "required": [
+                            "stateId",
+                            "currencyId",
+                            "languageId",
+                            "itemRounding",
+                            "orderDateTime",
+                            "totalRounding",
+                            "currencyFactor",
+                            "salesChannelId"
+                        ],
+                        "additionalProperties": false,
+                        "oneOf": [
+                            {
+                                "not": {
+                                    "required": [
+                                        "billingAddress"
+                                    ],
+                                    "properties": {
+                                        "billingAddress": true
+                                    }
+                                },
+                                "required": [
+                                    "billingAddressId"
+                                ],
+                                "properties": {
+                                    "billingAddressId": true
+                                }
+                            },
+                            {
+                                "not": {
+                                    "required": [
+                                        "billingAddressId"
+                                    ],
+                                    "properties": {
+                                        "billingAddressId": true
+                                    }
+                                },
+                                "required": [
+                                    "billingAddress"
+                                ],
+                                "properties": {
+                                    "billingAddress": true
+                                }
+                            }
+                        ],
+                        "description": "Administrative order context, rounding, and one billing address source."
+                    },
+                    "FunctionOutput_shopware_createorder": {
+                        "type": "object",
+                        "properties": {
+                            "id": {
+                                "type": "string",
+                                "description": "Created order identifier usable with get-order."
+                            },
+                            "orderNumber": {
+                                "description": "Assigned order number if returned.",
+                                "type": "string"
+                            }
+                        },
+                        "required": [
+                            "id"
+                        ],
+                        "additionalProperties": false,
+                        "description": "Identity returned by Shopware after order creation."
+                    }
+                }
+            },
+            "tags": {
+                "read_only_hint": "false",
+                "destructive_hint": "false",
+                "idempotent_hint": "false",
+                "instructions": "Supply shop context IDs and calculated economics already known to you. Provide either an existing billing order address ID or a new billing address. This does not promise payment collection or automatic tax calculation. Check `get-order` before replaying a write with a known ID.",
+                "required_scopes": {
+                    "all": [
+                        "write"
+                    ]
+                }
+            },
+            "filePath": "./shopware/tools/create-order.ts",
+            "version": "9ad06a260696f2448f3fc1f249f11748f3cb4ba45b3fe3e90ea4f491049aa625",
+            "location": {
+                "js": "templates-zero/shopware/tools/create-order/9ad06a260696f2448f3fc1f249f11748f3cb4ba45b3fe3e90ea4f491049aa625.cjs",
+                "ts": "templates-zero/shopware/tools/create-order/9ad06a260696f2448f3fc1f249f11748f3cb4ba45b3fe3e90ea4f491049aa625.ts"
+            }
+        },
+        {
+            "type": "tool",
             "name": "create-order-return",
             "integrationId": "shopware",
             "description": "Create a commercial return with explicit number, initial state and request instant, optionally with up to 50 returned lines. Does not itself promise a financial refund or stock adjustment.",

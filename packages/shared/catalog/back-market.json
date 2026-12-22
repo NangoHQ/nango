@@ -3473,6 +3473,158 @@
         },
         {
             "type": "tool",
+            "name": "get-category-branch",
+            "integrationId": "back-market",
+            "description": "Get one category with its descendants and product-attribute requirements, but not its ancestors.",
+            "trigger": {
+                "kind": "http"
+            },
+            "requires": {
+                "connection": true,
+                "outbound": true,
+                "invoke": false
+            },
+            "capabilities": {
+                "usesRecords": false,
+                "usesCheckpoints": false,
+                "usesMetadata": false,
+                "usesOutbound": true,
+                "usesInvoke": false
+            },
+            "limits": {
+                "concurrency": {
+                    "perConnection": "max"
+                }
+            },
+            "input_schema_ref": "#/definitions/FunctionInput_back_market_getcategorybranch",
+            "output_schema_ref": "#/definitions/FunctionOutput_back_market_getcategorybranch",
+            "model_schema_refs": [],
+            "metadata_schema_ref": null,
+            "checkpoint_schema_ref": null,
+            "json_schema": {
+                "definitions": {
+                    "FunctionInput_back_market_getcategorybranch": {
+                        "type": "object",
+                        "properties": {
+                            "market": {
+                                "description": "Market locale code; omitted retains the provider default.",
+                                "type": "string",
+                                "minLength": 1
+                            },
+                            "categoryId": {
+                                "type": "string",
+                                "pattern": "^[0-9]+$",
+                                "description": "Tree category identifier from list-categories, not marketplaceCategoryId."
+                            }
+                        },
+                        "required": [
+                            "categoryId"
+                        ],
+                        "additionalProperties": false,
+                        "description": "The tree category to retrieve and an optional market locale."
+                    },
+                    "FunctionOutput_back_market_getcategorybranch": {
+                        "type": "object",
+                        "properties": {
+                            "id": {
+                                "type": "string",
+                                "description": "Tree category identifier."
+                            },
+                            "name": {
+                                "type": "string",
+                                "description": "Localized category name."
+                            },
+                            "isLeaf": {
+                                "type": "boolean",
+                                "description": "Whether this is a final-level product category."
+                            },
+                            "children": {
+                                "description": "Nested child branches, when represented by the provider.",
+                                "type": "array",
+                                "items": {
+                                    "$ref": "#"
+                                }
+                            },
+                            "attributes": {
+                                "type": "array",
+                                "items": {
+                                    "type": "object",
+                                    "properties": {
+                                        "name": {
+                                            "type": "string",
+                                            "description": "Localized attribute label."
+                                        },
+                                        "type": {
+                                            "type": "string",
+                                            "enum": [
+                                                "decimal",
+                                                "integer",
+                                                "string",
+                                                "multipleChoice"
+                                            ],
+                                            "description": "Attribute type mapped from provider codes 0 through 3."
+                                        },
+                                        "field": {
+                                            "type": "string",
+                                            "description": "Product attribute key."
+                                        },
+                                        "required": {
+                                            "type": "boolean",
+                                            "description": "Whether product creation requires this attribute."
+                                        },
+                                        "allowedValues": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "string"
+                                            },
+                                            "description": "Parsed allowed choices; empty if provider text is empty."
+                                        }
+                                    },
+                                    "required": [
+                                        "name",
+                                        "type",
+                                        "field",
+                                        "required",
+                                        "allowedValues"
+                                    ],
+                                    "additionalProperties": false,
+                                    "description": "A product attribute requirement for the category."
+                                },
+                                "description": "Category attribute requirements."
+                            },
+                            "marketplaceCategoryId": {
+                                "type": "string",
+                                "description": "Product category matching identifier; distinct from tree id."
+                            }
+                        },
+                        "required": [
+                            "id",
+                            "name",
+                            "isLeaf",
+                            "attributes",
+                            "marketplaceCategoryId"
+                        ],
+                        "additionalProperties": false,
+                        "description": "A category branch with descendants and product attribute requirements.",
+                        "$id": "urn:nango:back-market:get-category-branch:category"
+                    }
+                }
+            },
+            "tags": {
+                "read_only_hint": "true",
+                "destructive_hint": "false",
+                "idempotent_hint": "true",
+                "instructions": "Use a tree category id from `list-categories`, not marketplaceCategoryId. Use `list-categories` when you need the entire tree or parent relationships. A leaf branch provides the attributes needed to create a product."
+            },
+            "filePath": "./back-market/tools/get-category-branch.ts",
+            "version": "558885c327d8f7fed242e43cadb7c7c10369b44f98f4a701f518a7972e6d4149",
+            "location": {
+                "js": "templates-zero/back-market/tools/get-category-branch/558885c327d8f7fed242e43cadb7c7c10369b44f98f4a701f518a7972e6d4149.cjs",
+                "ts": "templates-zero/back-market/tools/get-category-branch/558885c327d8f7fed242e43cadb7c7c10369b44f98f4a701f518a7972e6d4149.ts"
+            }
+        },
+        {
+            "type": "tool",
             "name": "get-delivery",
             "integrationId": "back-market",
             "description": "Get one BackShip delivery's tracking, label, invoicing and pickup details. Requires a BackShip subscription.",

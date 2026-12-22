@@ -5294,6 +5294,249 @@
         },
         {
             "type": "tool",
+            "name": "create-record-export-job",
+            "integrationId": "zoho-recruit",
+            "description": "Start one asynchronous record export job in CSV format, or ICS for Events. Returns a job ID without waiting for the export.",
+            "trigger": {
+                "kind": "http"
+            },
+            "requires": {
+                "connection": true,
+                "outbound": true,
+                "invoke": false
+            },
+            "capabilities": {
+                "usesRecords": false,
+                "usesCheckpoints": false,
+                "usesMetadata": false,
+                "usesOutbound": true,
+                "usesInvoke": false
+            },
+            "limits": {
+                "concurrency": {
+                    "perConnection": "max"
+                }
+            },
+            "input_schema_ref": "#/definitions/FunctionInput_zoho_recruit_createrecordexportjob",
+            "output_schema_ref": "#/definitions/FunctionOutput_zoho_recruit_createrecordexportjob",
+            "model_schema_refs": [],
+            "metadata_schema_ref": null,
+            "checkpoint_schema_ref": null,
+            "json_schema": {
+                "definitions": {
+                    "FunctionInput_zoho_recruit_createrecordexportjob": {
+                        "type": "object",
+                        "properties": {
+                            "moduleApiName": {
+                                "type": "string",
+                                "minLength": 1,
+                                "description": "API name of the module to export."
+                            },
+                            "format": {
+                                "description": "CSV by default; ICS is supported only for Events.",
+                                "default": "csv",
+                                "type": "string",
+                                "enum": [
+                                    "csv",
+                                    "ics"
+                                ]
+                            },
+                            "segment": {
+                                "description": "Export segment number: CSV uses 200,000-record ranges; ICS uses its provider-defined 20,000-record segments.",
+                                "default": 1,
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 9007199254740991
+                            },
+                            "criteria": {
+                                "description": "Optional typed filter; combined with custom-view criteria when both are supplied.",
+                                "$ref": "#/$defs/criteria"
+                            },
+                            "customViewId": {
+                                "description": "Optional custom view ID restricting exported records.",
+                                "type": "string",
+                                "minLength": 1
+                            },
+                            "fieldApiNames": {
+                                "description": "Fields to export, including supported dotted parent fields; omit for all fields. Unavailable for ICS.",
+                                "minItems": 1,
+                                "type": "array",
+                                "items": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "description": "API name of a field to export, which can be a supported dotted parent field."
+                                }
+                            }
+                        },
+                        "required": [
+                            "moduleApiName"
+                        ],
+                        "additionalProperties": false,
+                        "description": "Module, format, and optional filters for one record export segment.",
+                        "$id": "urn:nango:zoho-recruit:create-record-export-job:input",
+                        "$defs": {
+                            "criteria": {
+                                "anyOf": [
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "fieldApiName": {
+                                                "type": "string",
+                                                "minLength": 1,
+                                                "description": "Field API name, optionally a documented dotted lookup path."
+                                            },
+                                            "comparator": {
+                                                "type": "string",
+                                                "enum": [
+                                                    "equal",
+                                                    "not_equal",
+                                                    "in",
+                                                    "not_in",
+                                                    "less_than",
+                                                    "less_equal",
+                                                    "greater_than",
+                                                    "greater_equal",
+                                                    "contains",
+                                                    "not_contains",
+                                                    "starts_with",
+                                                    "ends_with",
+                                                    "between",
+                                                    "not_between"
+                                                ],
+                                                "description": "Comparison allowed for the field's data type."
+                                            },
+                                            "value": {
+                                                "anyOf": [
+                                                    {
+                                                        "type": "string"
+                                                    },
+                                                    {
+                                                        "type": "number"
+                                                    },
+                                                    {
+                                                        "type": "boolean"
+                                                    },
+                                                    {
+                                                        "type": "array",
+                                                        "items": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "string",
+                                                                    "description": "Text, an identifier, or a date or timestamp for comparison."
+                                                                },
+                                                                {
+                                                                    "type": "number",
+                                                                    "description": "Numeric comparison value."
+                                                                },
+                                                                {
+                                                                    "type": "boolean",
+                                                                    "description": "Boolean comparison value."
+                                                                },
+                                                                {
+                                                                    "type": "null",
+                                                                    "description": "Match an empty field using the provider sentinel."
+                                                                }
+                                                            ],
+                                                            "description": "One comparison value; null means an empty field."
+                                                        },
+                                                        "description": "List of comparison values."
+                                                    },
+                                                    {
+                                                        "type": "null"
+                                                    }
+                                                ],
+                                                "description": "Comparison value or list; null means the provider's empty-value sentinel. Dates are ISO calendar dates; instants require RFC3339 offsets and whole seconds."
+                                            }
+                                        },
+                                        "required": [
+                                            "fieldApiName",
+                                            "comparator",
+                                            "value"
+                                        ],
+                                        "additionalProperties": false,
+                                        "description": "Compare a single field against a value or list."
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "operator": {
+                                                "type": "string",
+                                                "enum": [
+                                                    "and",
+                                                    "or"
+                                                ],
+                                                "description": "Logical relationship between conditions."
+                                            },
+                                            "conditions": {
+                                                "minItems": 1,
+                                                "type": "array",
+                                                "items": {
+                                                    "description": "A nested comparison or logical group.",
+                                                    "$ref": "#/$defs/criteria"
+                                                },
+                                                "description": "Nested comparison or logical conditions."
+                                            }
+                                        },
+                                        "required": [
+                                            "operator",
+                                            "conditions"
+                                        ],
+                                        "additionalProperties": false,
+                                        "description": "Group comparisons and nested logical conditions."
+                                    }
+                                ],
+                                "description": "Optional typed filter; combined with custom-view criteria when both are supplied."
+                            }
+                        }
+                    },
+                    "FunctionOutput_zoho_recruit_createrecordexportjob": {
+                        "type": "object",
+                        "properties": {
+                            "id": {
+                                "type": "string",
+                                "description": "Export job ID for status and download calls."
+                            },
+                            "state": {
+                                "type": "string",
+                                "description": "Provider submission state, normally ADDED; not completion."
+                            },
+                            "createdAt": {
+                                "description": "Job creation instant in UTC if supplied.",
+                                "type": "string",
+                                "format": "date-time",
+                                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                            }
+                        },
+                        "required": [
+                            "id",
+                            "state"
+                        ],
+                        "additionalProperties": false,
+                        "description": "Submission details for the asynchronous record export job."
+                    }
+                }
+            },
+            "tags": {
+                "read_only_hint": "false",
+                "destructive_hint": "false",
+                "idempotent_hint": "false",
+                "instructions": "Use `list-modules`, `list-fields`, and `list-custom-views` to discover API names and view IDs. This starts one export segment, not a completed export. Poll `get-record-export-job`, then use `download-record-export` when completed. CSV segments hold up to 200,000 records; Events ICS segments up to 20,000. No callback registration is created.",
+                "required_scopes": {
+                    "all": [
+                        "ZohoRecruit.bulk.read",
+                        "ZohoRecruit.modules.{module_name}.{operation_type}"
+                    ]
+                }
+            },
+            "filePath": "./zoho-recruit/tools/create-record-export-job.ts",
+            "version": "7c957b485f9c75754a035392283661e32cb1b30ea8aa445aac11bb578eab12e6",
+            "location": {
+                "js": "templates-zero/zoho-recruit/tools/create-record-export-job/7c957b485f9c75754a035392283661e32cb1b30ea8aa445aac11bb578eab12e6.cjs",
+                "ts": "templates-zero/zoho-recruit/tools/create-record-export-job/7c957b485f9c75754a035392283661e32cb1b30ea8aa445aac11bb578eab12e6.ts"
+            }
+        },
+        {
+            "type": "tool",
             "name": "create-record-import-job",
             "integrationId": "zoho-recruit",
             "description": "Start one asynchronous CSV import job to create, update, or upsert module records. Returns a job ID rather than claiming that rows have completed.",
@@ -6554,91 +6797,6 @@
             "location": {
                 "js": "templates-zero/zoho-recruit/tools/download-record-photo/4df60a11c19b9b189cc4f28cb6faa69eb7efa792b8568782690de438505210d8.cjs",
                 "ts": "templates-zero/zoho-recruit/tools/download-record-photo/4df60a11c19b9b189cc4f28cb6faa69eb7efa792b8568782690de438505210d8.ts"
-            }
-        },
-        {
-            "type": "tool",
-            "name": "generate-access-token",
-            "integrationId": "zoho-recruit",
-            "description": "Generate a fresh OAuth access token using the connection's refresh token for an administrative integration handoff. Returns a sensitive credential.",
-            "trigger": {
-                "kind": "http"
-            },
-            "requires": {
-                "connection": true,
-                "outbound": true,
-                "invoke": false
-            },
-            "capabilities": {
-                "usesRecords": false,
-                "usesCheckpoints": false,
-                "usesMetadata": false,
-                "usesOutbound": true,
-                "usesInvoke": false
-            },
-            "limits": {
-                "concurrency": {
-                    "perConnection": "max"
-                }
-            },
-            "input_schema_ref": "#/definitions/FunctionInput_zoho_recruit_generateaccesstoken",
-            "output_schema_ref": "#/definitions/FunctionOutput_zoho_recruit_generateaccesstoken",
-            "model_schema_refs": [],
-            "metadata_schema_ref": null,
-            "checkpoint_schema_ref": null,
-            "json_schema": {
-                "definitions": {
-                    "FunctionInput_zoho_recruit_generateaccesstoken": {
-                        "type": "object",
-                        "properties": {},
-                        "additionalProperties": false,
-                        "description": "Generate a token using the connection credentials; no input is needed."
-                    },
-                    "FunctionOutput_zoho_recruit_generateaccesstoken": {
-                        "type": "object",
-                        "properties": {
-                            "apiDomain": {
-                                "type": "string",
-                                "format": "uri",
-                                "description": "API domain returned by Zoho Accounts for this credential."
-                            },
-                            "tokenType": {
-                                "type": "string",
-                                "description": "Provider token type, such as Bearer; not an instruction to change Recruit's authorization-header scheme."
-                            },
-                            "accessToken": {
-                                "type": "string",
-                                "description": "New sensitive OAuth access credential; do not log or expose it unnecessarily."
-                            },
-                            "expiresInSeconds": {
-                                "type": "integer",
-                                "minimum": 0,
-                                "maximum": 9007199254740991,
-                                "description": "Provider-reported access-token lifetime in seconds from generation, not an absolute expiry timestamp."
-                            }
-                        },
-                        "required": [
-                            "apiDomain",
-                            "tokenType",
-                            "accessToken",
-                            "expiresInSeconds"
-                        ],
-                        "additionalProperties": false,
-                        "description": "Sensitive generated OAuth credential and its provider-reported lifetime, type, and API domain."
-                    }
-                }
-            },
-            "tags": {
-                "read_only_hint": "false",
-                "destructive_hint": "true",
-                "idempotent_hint": "false",
-                "instructions": "Use only when a downstream integration explicitly needs a fresh access token; ordinary Recruit tools handle authentication themselves. No credential input is needed because the connection supplies it. Treat the returned token as secret. Creating a 31st active access token for the refresh token invalidates the oldest active access token."
-            },
-            "filePath": "./zoho-recruit/tools/generate-access-token.ts",
-            "version": "559f1e8666b42fff1e5ad89a3a268334b2494ce35e68c6edaa30f3b8f5fa5408",
-            "location": {
-                "js": "templates-zero/zoho-recruit/tools/generate-access-token/559f1e8666b42fff1e5ad89a3a268334b2494ce35e68c6edaa30f3b8f5fa5408.cjs",
-                "ts": "templates-zero/zoho-recruit/tools/generate-access-token/559f1e8666b42fff1e5ad89a3a268334b2494ce35e68c6edaa30f3b8f5fa5408.ts"
             }
         },
         {
@@ -12466,87 +12624,6 @@
             "location": {
                 "js": "templates-zero/zoho-recruit/tools/review-submission/4acd5cec3d836f236a3ee7a16779fd5eff25ed9e04c88b94b7052f8f238d0087.cjs",
                 "ts": "templates-zero/zoho-recruit/tools/review-submission/4acd5cec3d836f236a3ee7a16779fd5eff25ed9e04c88b94b7052f8f238d0087.ts"
-            }
-        },
-        {
-            "type": "tool",
-            "name": "revoke-refresh-token",
-            "integrationId": "zoho-recruit",
-            "description": "Revoke the refresh token belonging to this connection, preventing it from generating future access tokens. This is a destructive credential-administration task.",
-            "trigger": {
-                "kind": "http"
-            },
-            "requires": {
-                "connection": true,
-                "outbound": true,
-                "invoke": false
-            },
-            "capabilities": {
-                "usesRecords": false,
-                "usesCheckpoints": false,
-                "usesMetadata": true,
-                "usesOutbound": true,
-                "usesInvoke": false
-            },
-            "limits": {
-                "concurrency": {
-                    "perConnection": "max"
-                }
-            },
-            "input_schema_ref": "#/definitions/FunctionInput_zoho_recruit_revokerefreshtoken",
-            "output_schema_ref": "#/definitions/FunctionOutput_zoho_recruit_revokerefreshtoken",
-            "model_schema_refs": [],
-            "metadata_schema_ref": "#/definitions/FunctionMetadata_zoho_recruit_revokerefreshtoken",
-            "checkpoint_schema_ref": null,
-            "json_schema": {
-                "definitions": {
-                    "FunctionInput_zoho_recruit_revokerefreshtoken": {
-                        "type": "object",
-                        "properties": {},
-                        "additionalProperties": false,
-                        "description": "No input is needed; revokes only the refresh token stored on this connection."
-                    },
-                    "FunctionOutput_zoho_recruit_revokerefreshtoken": {
-                        "type": "object",
-                        "properties": {
-                            "revoked": {
-                                "type": "boolean",
-                                "const": true,
-                                "description": "Zoho Accounts acknowledged revocation of this connection's refresh token; not a guarantee about previously issued access tokens."
-                            }
-                        },
-                        "required": [
-                            "revoked"
-                        ],
-                        "additionalProperties": false,
-                        "description": "Acknowledgement of refresh-token revocation by Zoho Accounts."
-                    },
-                    "FunctionMetadata_zoho_recruit_revokerefreshtoken": {
-                        "type": "object",
-                        "properties": {
-                            "Accounts_URL": {
-                                "description": "Domain-specific HTTPS Zoho Accounts origin for this connection.",
-                                "type": [
-                                    "string",
-                                    "null"
-                                ]
-                            }
-                        },
-                        "additionalProperties": false
-                    }
-                }
-            },
-            "tags": {
-                "read_only_hint": "false",
-                "destructive_hint": "true",
-                "idempotent_hint": "false",
-                "instructions": "Use only to retire this connection's refresh credential. No token input is needed. Revocation prevents future refreshes and can make the connection unusable after current access expires; effects on already-issued access tokens are not documented. To restore access, the owner must authorize a new connection. No undo is documented."
-            },
-            "filePath": "./zoho-recruit/tools/revoke-refresh-token.ts",
-            "version": "cc91252d69cf285013b21414f6361ea0d0cef51bf572d9d295a15360a3f35b2e",
-            "location": {
-                "js": "templates-zero/zoho-recruit/tools/revoke-refresh-token/cc91252d69cf285013b21414f6361ea0d0cef51bf572d9d295a15360a3f35b2e.cjs",
-                "ts": "templates-zero/zoho-recruit/tools/revoke-refresh-token/cc91252d69cf285013b21414f6361ea0d0cef51bf572d9d295a15360a3f35b2e.ts"
             }
         },
         {

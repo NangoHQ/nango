@@ -2,47 +2,63 @@
 
 | Function name | Description | Type |
 | - | - | - |
-| `create-comment` | Create a comment in ClickUp on a task or list | [Tool](/guides/tools/customize-tools) |
-| `create-folder` | Create a folder in ClickUp. | [Tool](/guides/tools/customize-tools) |
-| `create-goal` | Create a goal in ClickUp | [Tool](/guides/tools/customize-tools) |
-| `create-list` | Create a list in ClickUp | [Tool](/guides/tools/customize-tools) |
-| `create-space` | Create a space in ClickUp. | [Tool](/guides/tools/customize-tools) |
-| `create-task` | Create a task in ClickUp | [Tool](/guides/tools/customize-tools) |
-| `create-time-entry` | Create a time entry in ClickUp | [Tool](/guides/tools/customize-tools) |
-| `delete-comment` | Delete a comment in ClickUp | [Tool](/guides/tools/customize-tools) |
-| `delete-folder` | Delete a folder in ClickUp | [Tool](/guides/tools/customize-tools) |
-| `delete-goal` | Delete a goal in ClickUp | [Tool](/guides/tools/customize-tools) |
-| `delete-list` | Delete a list in ClickUp. This is a permanent delete and all tasks inside the list are also deleted. | [Tool](/guides/tools/customize-tools) |
-| `delete-space` | Delete a space in ClickUp | [Tool](/guides/tools/customize-tools) |
-| `delete-task` | Delete a task in ClickUp | [Tool](/guides/tools/customize-tools) |
-| `delete-time-entry` | Delete a time entry in ClickUp | [Tool](/guides/tools/customize-tools) |
-| `get-folder` | Retrieve a single folder from ClickUp. | [Tool](/guides/tools/customize-tools) |
-| `get-goal` | Retrieve a single goal from ClickUp | [Tool](/guides/tools/customize-tools) |
-| `get-list` | Retrieve a single list from ClickUp. | [Tool](/guides/tools/customize-tools) |
-| `get-space` | Retrieve a single space from ClickUp | [Tool](/guides/tools/customize-tools) |
-| `get-task` | Retrieve a single task from ClickUp. | [Tool](/guides/tools/customize-tools) |
-| `get-time-entry` | Retrieve a single time entry from ClickUp | [Tool](/guides/tools/customize-tools) |
-| `get-user` | Retrieve a single workspace member from ClickUp. | [Tool](/guides/tools/customize-tools) |
-| `list-comments` | List comments from ClickUp | [Tool](/guides/tools/customize-tools) |
-| `list-folders` | List folders from a ClickUp space | [Tool](/guides/tools/customize-tools) |
-| `list-goals` | List goals from ClickUp | [Tool](/guides/tools/customize-tools) |
-| `list-lists` | List lists from ClickUp | [Tool](/guides/tools/customize-tools) |
-| `list-spaces` | List spaces from ClickUp | [Tool](/guides/tools/customize-tools) |
-| `list-tasks` | List tasks from a ClickUp list with optional filtering and pagination | [Tool](/guides/tools/customize-tools) |
-| `list-time-entries` | List time entries from ClickUp | [Tool](/guides/tools/customize-tools) |
-| `list-users` | List workspace members from ClickUp | [Tool](/guides/tools/customize-tools) |
-| `update-comment` | Update a comment in ClickUp. | [Tool](/guides/tools/customize-tools) |
-| `update-folder` | Update a folder in ClickUp | [Tool](/guides/tools/customize-tools) |
-| `update-goal` | Update a goal in ClickUp | [Tool](/guides/tools/customize-tools) |
-| `update-list` | Update a list in ClickUp. | [Tool](/guides/tools/customize-tools) |
-| `update-space` | Update a space in ClickUp. | [Tool](/guides/tools/customize-tools) |
-| `update-task` | Update a task in ClickUp | [Tool](/guides/tools/customize-tools) |
-| `update-time-entry` | Update a time entry in ClickUp. | [Tool](/guides/tools/customize-tools) |
-| `comments` | Sync comments from ClickUp | [Sync](/guides/syncs/sync-functions) |
-| `folders` | Sync folders from ClickUp. | [Sync](/guides/syncs/sync-functions) |
-| `goals` | Sync goals from ClickUp | [Sync](/guides/syncs/sync-functions) |
-| `lists` | Sync lists from ClickUp | [Sync](/guides/syncs/sync-functions) |
-| `spaces` | Sync spaces from ClickUp. | [Sync](/guides/syncs/sync-functions) |
-| `tasks` | Sync tasks from ClickUp. | [Sync](/guides/syncs/sync-functions) |
-| `time-entries` | Sync time entries from ClickUp | [Sync](/guides/syncs/sync-functions) |
-| `users` | Sync workspace members from ClickUp | [Sync](/guides/syncs/sync-functions) |
+| `sync-comments` | Make comments and their threaded replies on a selected task, List, or Chat view available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-custom-fields` | Make accessible Custom Field definitions and option metadata from a selected Workspace, Space, Folder, or List available as records. Location-level results do not recursively include lower-level definitions. | [Sync](/guides/syncs/sync-functions) |
+| `sync-doc-pages` | Make pages from accessible, non-trashed, non-archived Docs in one Workspace available as flat content records, with Doc and parent-page references, Markdown content, authorship, and lifecycle metadata. Docs blocked from content export by Workspace policy are not represented as readable content. | [Sync](/guides/syncs/sync-functions) |
+| `sync-docs` | Make accessible Doc metadata for one Workspace available as records with hierarchy, timestamps, and lifecycle state. | [Sync](/guides/syncs/sync-functions) |
+| `sync-folders` | Make accessible Folders and subfolders in one Space available as flat hierarchy records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-lists` | Make accessible Lists in selected Folders and Folderless Lists in selected Spaces available as a typed dataset, including archived state, parent references, Info, ownership, scheduling, and display settings. | [Sync](/guides/syncs/sync-functions) |
+| `sync-spaces` | Make accessible Spaces in a selected Workspace available as records with their configuration, statuses, and available member summaries. | [Sync](/guides/syncs/sync-functions) |
+| `sync-tasks` | Make accessible Workspace task records available with identity, content, ownership, status, scheduling, and type-dependent Custom Fields. Availability is limited by ClickUp's Workspace task collection and the connected user's access. | [Sync](/guides/syncs/sync-functions) |
+| `sync-time-entries` | Make time-entry accounting records from a selected Workspace available as a replicated dataset, optionally restricted to specified users. | [Sync](/guides/syncs/sync-functions) |
+| `sync-workspaces` | Make available the Workspaces authorized for the connection and their returned member identities. | [Sync](/guides/syncs/sync-functions) |
+| `add-tag-to-task` | Apply a named tag to a task. | [Tool](/guides/tools/customize-tools) |
+| `add-task-dependency` | Make one task wait for another task to be completed. | [Tool](/guides/tools/customize-tools) |
+| `create-checklist` | Create a named checklist on a task and return its identifier and initial state. | [Tool](/guides/tools/customize-tools) |
+| `create-checklist-item` | Create a checklist line item, optionally assigned to a user, and return the updated checklist. | [Tool](/guides/tools/customize-tools) |
+| `create-comment` | Post a new top-level comment on a task, List, or Chat view, with supported assignment and notification choices. | [Tool](/guides/tools/customize-tools) |
+| `create-doc` | Create a Doc in a Workspace, optionally attached to a hierarchy object. | [Tool](/guides/tools/customize-tools) |
+| `create-doc-page` | Create a root page or subpage with ordinary Markdown or plain text. | [Tool](/guides/tools/customize-tools) |
+| `create-folder` | Create a Folder in a Space, optionally nested inside an existing Folder. | [Tool](/guides/tools/customize-tools) |
+| `create-list` | Create a List within a Folder or as a Folderless List in a Space, optionally setting its Info, owner, priority, color, and due instant. | [Tool](/guides/tools/customize-tools) |
+| `create-task` | Create a task or subtask with content, assignment, scheduling, tags, points, and initial Custom Field values. | [Tool](/guides/tools/customize-tools) |
+| `create-time-entry` | Record a completed time entry, optionally attached to a task and attributed to another permitted user. | [Tool](/guides/tools/customize-tools) |
+| `delete-comment` | Delete a task, List, or Chat-view comment. Recovery and the effect on replies are not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-task` | Delete a task from its Workspace. The documented API does not establish recoverability. | [Tool](/guides/tools/customize-tools) |
+| `delete-time-entry` | Delete one time entry from a Workspace; no restoration behavior is documented. | [Tool](/guides/tools/customize-tools) |
+| `get-authorized-user` | Get account details and preferences for the user who connected ClickUp. | [Tool](/guides/tools/customize-tools) |
+| `get-doc` | Get a Doc's identity, hierarchy, sharing indicator, and lifecycle metadata. | [Tool](/guides/tools/customize-tools) |
+| `get-doc-page` | Get one Doc page with a bounded, unencoded Markdown or plain-text body excerpt. | [Tool](/guides/tools/customize-tools) |
+| `get-list` | Get a List's Info, parent references, ownership, scheduling, color, priority, task statuses, and access settings. | [Tool](/guides/tools/customize-tools) |
+| `get-running-time-entry` | Get the connected user's current timer, or another permitted user's timer. | [Tool](/guides/tools/customize-tools) |
+| `get-space` | Get a Space's name, privacy, statuses, assignment mode, and ClickApp configuration. | [Tool](/guides/tools/customize-tools) |
+| `get-task` | Get a task's content, ownership, lifecycle, scheduling, and Custom Fields. | [Tool](/guides/tools/customize-tools) |
+| `list-chat-channels` | List one page of channels and direct-message rooms visible to the connected user in a Workspace. | [Tool](/guides/tools/customize-tools) |
+| `list-chat-messages` | List one page of top-level messages in a Chat channel, most recent first. | [Tool](/guides/tools/customize-tools) |
+| `list-comments` | List one page of comments on a task, List, or Chat view, with text, authorship, assignment, resolution and reply information. | [Tool](/guides/tools/customize-tools) |
+| `list-custom-fields` | List accessible Custom Field definitions, options, and custom-task-type applicability for a Workspace, Space, Folder, or List. | [Tool](/guides/tools/customize-tools) |
+| `list-doc-pages` | List a Doc's page hierarchy as directly usable flat records, optionally including Markdown or plain-text content. | [Tool](/guides/tools/customize-tools) |
+| `list-docs` | List one page of accessible Docs in a Workspace with optional hierarchy, creator, lifecycle, and creation-time filters. | [Tool](/guides/tools/customize-tools) |
+| `list-folders` | List accessible top-level Folders and subfolders in a Space as flat records. | [Tool](/guides/tools/customize-tools) |
+| `list-goals` | List Workspace Goals, including Goals nested in Goal folders, as one flat collection. | [Tool](/guides/tools/customize-tools) |
+| `list-lists` | List accessible Lists within one Folder, or only the Folderless Lists directly in one Space. Returns one complete provider collection response, not Lists nested in other Folders. | [Tool](/guides/tools/customize-tools) |
+| `list-space-tags` | List the task tags available in one Space, including their foreground and background colors. | [Tool](/guides/tools/customize-tools) |
+| `list-spaces` | List the Spaces available in a Workspace, with configuration and any returned private-Space member summaries. | [Tool](/guides/tools/customize-tools) |
+| `list-tasks` | Browse one page of tasks in a List with optional lifecycle, assignment, tag, date, and Custom Field filters. | [Tool](/guides/tools/customize-tools) |
+| `list-time-entries` | List time entries in a Workspace, optionally filtered by time range, users, billing status, and one task location. | [Tool](/guides/tools/customize-tools) |
+| `list-workspaces` | List Workspaces available to the connected user, including the member details returned with each Workspace. | [Tool](/guides/tools/customize-tools) |
+| `move-task` | Move a task to a new home List with optional status mapping and Custom Field transfer choices. | [Tool](/guides/tools/customize-tools) |
+| `remove-tag-from-task` | Remove a tag from one task without deleting the tag from its Space. | [Tool](/guides/tools/customize-tools) |
+| `reply-to-comment` | Create a threaded reply to an existing comment, optionally with assignment. | [Tool](/guides/tools/customize-tools) |
+| `search-tasks` | Find one page of tasks matching criteria across a Workspace, including subtasks of a known parent. | [Tool](/guides/tools/customize-tools) |
+| `send-chat-message` | Send a new top-level message or post to a Chat channel or direct-message room as the connected user. | [Tool](/guides/tools/customize-tools) |
+| `start-time-entry` | Start a running timer for the connected user. | [Tool](/guides/tools/customize-tools) |
+| `stop-time-entry` | Stop the timer currently running for the connected user in a Workspace. | [Tool](/guides/tools/customize-tools) |
+| `update-checklist-item` | Change a checklist item's text, assignment, resolved state, or nesting and return the updated checklist. | [Tool](/guides/tools/customize-tools) |
+| `update-comment` | Replace a comment's text and set its assignee and resolution state on a task, List, or Chat view. | [Tool](/guides/tools/customize-tools) |
+| `update-doc-page` | Modify a page title, subtitle, or body, with replace, append, or prepend content semantics. | [Tool](/guides/tools/customize-tools) |
+| `update-list` | Partially modify a List's name, Info, owner, due instant, priority, or color, preserving omitted settings. | [Tool](/guides/tools/customize-tools) |
+| `update-task` | Partially update a task's content, status, priority, scheduling, points, type, parent, assignees, groups, or watchers. | [Tool](/guides/tools/customize-tools) |
+| `update-task-custom-field-value` | Set a task's writable scalar, label, date/time, rating, manual-progress, or location Custom Field value. Does not create field definitions or dropdown options. | [Tool](/guides/tools/customize-tools) |
+| `update-time-entry` | Partially modify a time entry's accounting details and optionally apply one tag action. | [Tool](/guides/tools/customize-tools) |
+| `upload-attachment` | Upload one file to a task, File Custom Field, Channel, or chat thread. Custom Field uploads and chat uploads may require a later association or message before they appear in the intended location. | [Tool](/guides/tools/customize-tools) |

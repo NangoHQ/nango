@@ -1,0 +1,1670 @@
+{
+    "providerConfigKey": "snowflake",
+    "actions": [],
+    "syncs": [
+        {
+            "type": "sync",
+            "description": "Make accessible active database metadata available as replicated records with names, ownership, comments and creation instants when supplied.",
+            "auto_start": true,
+            "endpoints": [],
+            "input": null,
+            "name": "sync-databases",
+            "output": [
+                "Databases"
+            ],
+            "runs": "every hour",
+            "scopes": [],
+            "sync_type": "full",
+            "track_deletes": false,
+            "usedModels": [
+                "Databases"
+            ],
+            "version": "1.0.0",
+            "webhookSubscriptions": [],
+            "json_schema": {
+                "definitions": {
+                    "Databases": {
+                        "type": "object",
+                        "properties": {
+                            "id": {
+                                "type": "string",
+                                "minLength": 1,
+                                "description": "Stable SHA-256 hex identity derived from the database name within this connection."
+                            },
+                            "name": {
+                                "type": "string",
+                                "minLength": 1,
+                                "description": "Database name preserving provider spelling and case."
+                            },
+                            "owner": {
+                                "description": "Owning role when reported.",
+                                "type": "string"
+                            },
+                            "comment": {
+                                "description": "Database comment, preserving empty text; omitted when unavailable.",
+                                "type": "string"
+                            },
+                            "createdAt": {
+                                "description": "Creation instant normalized to UTC when reported in the assumed RFC 3339 form.",
+                                "type": "string",
+                                "format": "date-time",
+                                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                            }
+                        },
+                        "required": [
+                            "id",
+                            "name"
+                        ],
+                        "additionalProperties": false,
+                        "description": "Accessible active database metadata within this connection."
+                    }
+                }
+            },
+            "features": [
+                "checkpoints"
+            ],
+            "location": {
+                "js": "templates-zero/snowflake/syncs/sync-databases/d0181b2e70841d963d16fe0a3574e69ce85f04723e8c07684aa0b9871fced492.cjs",
+                "ts": "templates-zero/snowflake/syncs/sync-databases/d0181b2e70841d963d16fe0a3574e69ce85f04723e8c07684aa0b9871fced492.ts"
+            }
+        },
+        {
+            "type": "sync",
+            "description": "Make accessible active schema metadata available as replicated records qualified by their containing database.",
+            "auto_start": true,
+            "endpoints": [],
+            "input": null,
+            "name": "sync-schemas",
+            "output": [
+                "Schemas"
+            ],
+            "runs": "every hour",
+            "scopes": [],
+            "sync_type": "full",
+            "track_deletes": false,
+            "usedModels": [
+                "Schemas"
+            ],
+            "version": "1.0.0",
+            "webhookSubscriptions": [],
+            "json_schema": {
+                "definitions": {
+                    "Schemas": {
+                        "type": "object",
+                        "properties": {
+                            "id": {
+                                "type": "string",
+                                "minLength": 1,
+                                "description": "Stable SHA-256 hex identity of the database and schema name tuple within this connection."
+                            },
+                            "name": {
+                                "type": "string",
+                                "minLength": 1,
+                                "description": "Schema name preserving provider spelling and case."
+                            },
+                            "owner": {
+                                "description": "Owning role when reported.",
+                                "type": "string"
+                            },
+                            "comment": {
+                                "description": "Schema comment, including empty text; omitted when unavailable.",
+                                "type": "string"
+                            },
+                            "createdAt": {
+                                "description": "Creation instant normalized to UTC when reported in the assumed RFC 3339 form.",
+                                "type": "string",
+                                "format": "date-time",
+                                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                            },
+                            "databaseName": {
+                                "type": "string",
+                                "minLength": 1,
+                                "description": "Containing database name."
+                            }
+                        },
+                        "required": [
+                            "id",
+                            "name",
+                            "databaseName"
+                        ],
+                        "additionalProperties": false,
+                        "description": "Accessible active schema metadata qualified by its containing database."
+                    }
+                }
+            },
+            "features": [
+                "checkpoints"
+            ],
+            "location": {
+                "js": "templates-zero/snowflake/syncs/sync-schemas/8a9f9f60ea4bbdf0befde9600735168106339ac8c5f7d8202074a7aa1b738036.cjs",
+                "ts": "templates-zero/snowflake/syncs/sync-schemas/8a9f9f60ea4bbdf0befde9600735168106339ac8c5f7d8202074a7aa1b738036.ts"
+            }
+        },
+        {
+            "type": "sync",
+            "description": "Make accessible active table metadata available as replicated records qualified by database and schema, including supplied column definitions and dependency references.",
+            "auto_start": true,
+            "endpoints": [],
+            "input": null,
+            "name": "sync-tables",
+            "output": [
+                "Tables"
+            ],
+            "runs": "every hour",
+            "scopes": [],
+            "sync_type": "full",
+            "track_deletes": false,
+            "usedModels": [
+                "Tables"
+            ],
+            "version": "1.0.0",
+            "webhookSubscriptions": [],
+            "json_schema": {
+                "definitions": {
+                    "Tables": {
+                        "type": "object",
+                        "properties": {
+                            "id": {
+                                "type": "string",
+                                "minLength": 1,
+                                "description": "Stable SHA-256 hex identity of the database, schema and table name tuple within this connection."
+                            },
+                            "kind": {
+                                "description": "Provider table kind when supplied.",
+                                "type": "string"
+                            },
+                            "name": {
+                                "type": "string",
+                                "minLength": 1,
+                                "description": "Table name preserving provider spelling and case."
+                            },
+                            "owner": {
+                                "description": "Owning role when supplied.",
+                                "type": "string"
+                            },
+                            "columns": {
+                                "description": "Ordered column definitions when supplied; omitted when unavailable.",
+                                "type": "array",
+                                "items": {
+                                    "type": "object",
+                                    "properties": {
+                                        "name": {
+                                            "description": "Column name preserving case.",
+                                            "type": "string"
+                                        },
+                                        "comment": {
+                                            "description": "Column comment when supplied, including empty text.",
+                                            "type": "string"
+                                        },
+                                        "dataType": {
+                                            "description": "Snowflake SQL type expression including any precision or scale.",
+                                            "type": "string"
+                                        },
+                                        "nullable": {
+                                            "description": "Whether SQL NULL is permitted, when reported.",
+                                            "type": "boolean"
+                                        },
+                                        "defaultExpression": {
+                                            "description": "SQL default expression, not evaluated.",
+                                            "type": "string"
+                                        }
+                                    },
+                                    "additionalProperties": false,
+                                    "description": "A supplied column definition."
+                                }
+                            },
+                            "comment": {
+                                "description": "Table comment, preserving empty text; omitted when unavailable.",
+                                "type": "string"
+                            },
+                            "createdAt": {
+                                "description": "Creation instant in UTC when reported in the assumed RFC 3339 form.",
+                                "type": "string",
+                                "format": "date-time",
+                                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                            },
+                            "schemaName": {
+                                "type": "string",
+                                "minLength": 1,
+                                "description": "Containing schema name."
+                            },
+                            "databaseName": {
+                                "type": "string",
+                                "minLength": 1,
+                                "description": "Containing database name."
+                            },
+                            "dependencies": {
+                                "description": "Referenced objects when supplied; omission is distinct from an empty array.",
+                                "type": "array",
+                                "items": {
+                                    "type": "object",
+                                    "properties": {
+                                        "kind": {
+                                            "description": "Referenced object kind when reported.",
+                                            "type": "string"
+                                        },
+                                        "name": {
+                                            "description": "Referenced object name.",
+                                            "type": "string"
+                                        },
+                                        "schemaName": {
+                                            "description": "Referenced object's schema when reported.",
+                                            "type": "string"
+                                        },
+                                        "databaseName": {
+                                            "description": "Referenced object's database when reported.",
+                                            "type": "string"
+                                        }
+                                    },
+                                    "additionalProperties": false,
+                                    "description": "A referenced object supplied by Snowflake."
+                                }
+                            }
+                        },
+                        "required": [
+                            "id",
+                            "name",
+                            "schemaName",
+                            "databaseName"
+                        ],
+                        "additionalProperties": false,
+                        "description": "Accessible active table metadata qualified by database and schema."
+                    }
+                }
+            },
+            "features": [
+                "checkpoints"
+            ],
+            "location": {
+                "js": "templates-zero/snowflake/syncs/sync-tables/c9c462b7295d6577d4a6c010d33705853dd4554e4eff477833b8b958d4d257db.cjs",
+                "ts": "templates-zero/snowflake/syncs/sync-tables/c9c462b7295d6577d4a6c010d33705853dd4554e4eff477833b8b958d4d257db.ts"
+            }
+        }
+    ],
+    "onEventScripts": {
+        "post-connection-creation": [],
+        "pre-connection-deletion": [],
+        "validate-connection": []
+    },
+    "functions": [
+        {
+            "type": "tool",
+            "name": "batch-submit-statements",
+            "integrationId": "snowflake",
+            "description": "Submit 2–20 SQL statements in one native asynchronous request and return the aggregate execution handle. Retrieve individual handles and results separately.",
+            "trigger": {
+                "kind": "http"
+            },
+            "requires": {
+                "connection": true,
+                "outbound": true,
+                "invoke": false
+            },
+            "capabilities": {
+                "usesRecords": false,
+                "usesCheckpoints": false,
+                "usesMetadata": false,
+                "usesOutbound": true,
+                "usesInvoke": false
+            },
+            "limits": {
+                "concurrency": {
+                    "perConnection": "max"
+                }
+            },
+            "input_schema_ref": "#/definitions/FunctionInput_snowflake_batchsubmitstatements",
+            "output_schema_ref": "#/definitions/FunctionOutput_snowflake_batchsubmitstatements",
+            "model_schema_refs": [],
+            "metadata_schema_ref": null,
+            "checkpoint_schema_ref": null,
+            "json_schema": {
+                "definitions": {
+                    "FunctionInput_snowflake_batchsubmitstatements": {
+                        "type": "object",
+                        "properties": {
+                            "queryTag": {
+                                "description": "Execution query tag; omitted for the provider default and empty text is preserved.",
+                                "type": "string"
+                            },
+                            "roleName": {
+                                "description": "Initial role permitted by the OAuth authorization; omitted for the provider default.",
+                                "type": "string",
+                                "minLength": 1
+                            },
+                            "timezone": {
+                                "description": "Initial execution timezone; omitted for the provider default.",
+                                "type": "string",
+                                "minLength": 1
+                            },
+                            "requestId": {
+                                "description": "Optional stable UUID for duplicate-execution protection of this exact batch and context; omitted to generate a new UUID.",
+                                "type": "string",
+                                "format": "uuid",
+                                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
+                            },
+                            "schemaName": {
+                                "description": "Case-sensitive initial schema; omitted for the provider default.",
+                                "type": "string",
+                                "minLength": 1
+                            },
+                            "statements": {
+                                "minItems": 2,
+                                "maxItems": 20,
+                                "type": "array",
+                                "items": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 25000,
+                                    "description": "One nonsecret SQL statement, optionally ending with a terminal delimiter."
+                                },
+                                "description": "Ordered nonsecret SQL statements; each entry contains one syntactic statement, not a nested batch. No variable bindings are supported."
+                            },
+                            "databaseName": {
+                                "description": "Case-sensitive initial database; omitted for the provider default.",
+                                "type": "string",
+                                "minLength": 1
+                            },
+                            "warehouseName": {
+                                "type": "string",
+                                "minLength": 1,
+                                "description": "Valid execution warehouse available to the authorized role; required for native multi-statement execution."
+                            },
+                            "timeoutSeconds": {
+                                "description": "SQL execution timeout in seconds, not tool wait time; zero requests the documented maximum and omission uses the provider default.",
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 604800
+                            }
+                        },
+                        "required": [
+                            "statements",
+                            "warehouseName"
+                        ],
+                        "additionalProperties": false,
+                        "description": "Submit an ordered native batch of 2–20 SQL statements with its initial execution context."
+                    },
+                    "FunctionOutput_snowflake_batchsubmitstatements": {
+                        "type": "object",
+                        "properties": {
+                            "id": {
+                                "type": "string",
+                                "minLength": 1,
+                                "description": "Aggregate execution handle, not an individual statement handle."
+                            },
+                            "status": {
+                                "type": "string",
+                                "enum": [
+                                    "running",
+                                    "succeeded"
+                                ],
+                                "description": "Observed aggregate state; running means accepted/still executing and succeeded means the batch finished successfully."
+                            },
+                            "message": {
+                                "description": "Provider submission message when supplied.",
+                                "type": "string"
+                            },
+                            "requestId": {
+                                "type": "string",
+                                "format": "uuid",
+                                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$",
+                                "description": "Request UUID used for this native submission."
+                            },
+                            "statementIds": {
+                                "description": "Individual handles in provider order when already available; omitted while unavailable. No per-item success is inferred from acceptance.",
+                                "type": "array",
+                                "items": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "description": "Individual statement handle supplied by Snowflake."
+                                }
+                            }
+                        },
+                        "required": [
+                            "id",
+                            "status",
+                            "requestId"
+                        ],
+                        "additionalProperties": false,
+                        "description": "Aggregate submission state and any already available individual handles, without statement result data."
+                    }
+                }
+            },
+            "tags": {
+                "read_only_hint": "false",
+                "destructive_hint": "true",
+                "idempotent_hint": "false",
+                "instructions": "Use this for a native batch of 2–20 statements and `submit-statement` for one statement. Supply a usable warehouse. Binding variables are not supported in a native batch; never put secrets into SQL. Execution can incur costs and change/delete data. A batch is not automatically atomic: earlier statements can succeed before a later failure. Call `get-statement` on the returned id, then on individual statementIds for results. `cancel-statement` requests cancellation of pending work, not rollback. Reuse requestId only for an identical submission."
+            },
+            "filePath": "./snowflake/tools/batch-submit-statements.ts",
+            "version": "41d5e9214332e7d660cee287597bd32a9f2b9883b24ebbeee19d009b33ea5116",
+            "location": {
+                "js": "templates-zero/snowflake/tools/batch-submit-statements/41d5e9214332e7d660cee287597bd32a9f2b9883b24ebbeee19d009b33ea5116.cjs",
+                "ts": "templates-zero/snowflake/tools/batch-submit-statements/41d5e9214332e7d660cee287597bd32a9f2b9883b24ebbeee19d009b33ea5116.ts"
+            }
+        },
+        {
+            "type": "tool",
+            "name": "cancel-statement",
+            "integrationId": "snowflake",
+            "description": "Request cancellation of a pending SQL execution or native batch by its execution handle.",
+            "trigger": {
+                "kind": "http"
+            },
+            "requires": {
+                "connection": true,
+                "outbound": true,
+                "invoke": false
+            },
+            "capabilities": {
+                "usesRecords": false,
+                "usesCheckpoints": false,
+                "usesMetadata": false,
+                "usesOutbound": true,
+                "usesInvoke": false
+            },
+            "limits": {
+                "concurrency": {
+                    "perConnection": "max"
+                }
+            },
+            "input_schema_ref": "#/definitions/FunctionInput_snowflake_cancelstatement",
+            "output_schema_ref": "#/definitions/FunctionOutput_snowflake_cancelstatement",
+            "model_schema_refs": [],
+            "metadata_schema_ref": null,
+            "checkpoint_schema_ref": null,
+            "json_schema": {
+                "definitions": {
+                    "FunctionInput_snowflake_cancelstatement": {
+                        "type": "object",
+                        "properties": {
+                            "statementId": {
+                                "type": "string",
+                                "minLength": 1,
+                                "description": "Opaque execution handle for the pending statement or aggregate native batch to cancel."
+                            }
+                        },
+                        "required": [
+                            "statementId"
+                        ],
+                        "additionalProperties": false,
+                        "description": "Execution identity for a cancellation request."
+                    },
+                    "FunctionOutput_snowflake_cancelstatement": {
+                        "type": "object",
+                        "properties": {
+                            "id": {
+                                "type": "string",
+                                "minLength": 1,
+                                "description": "Execution handle returned by the cancellation operation."
+                            },
+                            "code": {
+                                "description": "Provider diagnostic code when supplied.",
+                                "type": "string"
+                            },
+                            "message": {
+                                "description": "Provider cancellation message when supplied; not an invented rollback or delivery guarantee.",
+                                "type": "string"
+                            },
+                            "sqlState": {
+                                "description": "Provider SQLSTATE diagnostic when supplied.",
+                                "type": "string"
+                            }
+                        },
+                        "required": [
+                            "id"
+                        ],
+                        "additionalProperties": false,
+                        "description": "Snowflake cancellation acknowledgment, not an independently observed terminal status."
+                    }
+                }
+            },
+            "tags": {
+                "read_only_hint": "false",
+                "destructive_hint": "true",
+                "idempotent_hint": "false",
+                "instructions": "Use a handle from `submit-statement`, `batch-submit-statements` or `get-statement`. This requests cancellation of pending work, not deletion of SQL text, results or objects, and not rollback of earlier completed effects. Call `get-statement` afterward if you need the observed terminal status. Cancelling a batch can leave earlier statements' effects intact; already-completed work may no longer be cancellable."
+            },
+            "filePath": "./snowflake/tools/cancel-statement.ts",
+            "version": "1803d8668a712fd7c254858e2967077fdaa055c3357c70d1ef017e499c2250d5",
+            "location": {
+                "js": "templates-zero/snowflake/tools/cancel-statement/1803d8668a712fd7c254858e2967077fdaa055c3357c70d1ef017e499c2250d5.cjs",
+                "ts": "templates-zero/snowflake/tools/cancel-statement/1803d8668a712fd7c254858e2967077fdaa055c3357c70d1ef017e499c2250d5.ts"
+            }
+        },
+        {
+            "type": "tool",
+            "name": "delete-warehouse",
+            "integrationId": "snowflake",
+            "description": "Remove a named virtual warehouse using DROP WAREHOUSE behavior. Requires a role authorized to drop it; this is not suspension.",
+            "trigger": {
+                "kind": "http"
+            },
+            "requires": {
+                "connection": true,
+                "outbound": true,
+                "invoke": false
+            },
+            "capabilities": {
+                "usesRecords": false,
+                "usesCheckpoints": false,
+                "usesMetadata": false,
+                "usesOutbound": true,
+                "usesInvoke": false
+            },
+            "limits": {
+                "concurrency": {
+                    "perConnection": "max"
+                }
+            },
+            "input_schema_ref": "#/definitions/FunctionInput_snowflake_deletewarehouse",
+            "output_schema_ref": "#/definitions/FunctionOutput_snowflake_deletewarehouse",
+            "model_schema_refs": [],
+            "metadata_schema_ref": null,
+            "checkpoint_schema_ref": null,
+            "json_schema": {
+                "definitions": {
+                    "FunctionInput_snowflake_deletewarehouse": {
+                        "type": "object",
+                        "properties": {
+                            "ignoreMissing": {
+                                "default": false,
+                                "description": "Treat an already absent warehouse as success through the provider's IF EXISTS option; defaults to false. This does not confirm the operation.",
+                                "type": "boolean"
+                            },
+                            "warehouseName": {
+                                "type": "string",
+                                "minLength": 1,
+                                "description": "Exact virtual warehouse identifier to drop, preserving case and any required quoted identifier syntax."
+                            }
+                        },
+                        "required": [
+                            "warehouseName"
+                        ],
+                        "additionalProperties": false,
+                        "description": "The exact warehouse to drop and the policy for an absent warehouse."
+                    },
+                    "FunctionOutput_snowflake_deletewarehouse": {
+                        "type": "object",
+                        "properties": {
+                            "message": {
+                                "description": "Provider status message when supplied.",
+                                "type": "string"
+                            },
+                            "completed": {
+                                "description": "True only when the response establishes completion; omitted for accepted-but-pending responses.",
+                                "type": "boolean"
+                            },
+                            "warehouseName": {
+                                "type": "string",
+                                "description": "Warehouse identifier targeted by this request."
+                            },
+                            "requestAccepted": {
+                                "type": "boolean",
+                                "const": true,
+                                "description": "Snowflake accepted or successfully completed the drop request; does not prove that a warehouse previously existed when ignoreMissing is true."
+                            }
+                        },
+                        "required": [
+                            "warehouseName",
+                            "requestAccepted"
+                        ],
+                        "additionalProperties": false,
+                        "description": "Snowflake acceptance or completion of the warehouse drop request."
+                    }
+                }
+            },
+            "tags": {
+                "read_only_hint": "false",
+                "destructive_hint": "true",
+                "idempotent_hint": "false",
+                "instructions": "Use only when the virtual warehouse should be removed, not temporarily suspended. Obtain the exact warehouse name from Snowflake administration. The connection's authorized role must have authority to drop it. This removes compute configuration rather than dropping database tables. This tool offers no undo; recreation is a separate task. Without ignoreMissing, an absent warehouse is an error. If the result is uncertain, inspect Snowflake before repeating."
+            },
+            "filePath": "./snowflake/tools/delete-warehouse.ts",
+            "version": "52c58c1f6fa7769e35784df6bd6d3102806947a86c589494603ac303f136c505",
+            "location": {
+                "js": "templates-zero/snowflake/tools/delete-warehouse/52c58c1f6fa7769e35784df6bd6d3102806947a86c589494603ac303f136c505.cjs",
+                "ts": "templates-zero/snowflake/tools/delete-warehouse/52c58c1f6fa7769e35784df6bd6d3102806947a86c589494603ac303f136c505.ts"
+            }
+        },
+        {
+            "type": "tool",
+            "name": "get-catalog-integration",
+            "integrationId": "snowflake",
+            "description": "Get a named catalog integration's external catalog source, table format, enabled state and descriptive metadata.",
+            "trigger": {
+                "kind": "http"
+            },
+            "requires": {
+                "connection": true,
+                "outbound": true,
+                "invoke": false
+            },
+            "capabilities": {
+                "usesRecords": false,
+                "usesCheckpoints": false,
+                "usesMetadata": false,
+                "usesOutbound": true,
+                "usesInvoke": false
+            },
+            "limits": {
+                "concurrency": {
+                    "perConnection": "max"
+                }
+            },
+            "input_schema_ref": "#/definitions/FunctionInput_snowflake_getcatalogintegration",
+            "output_schema_ref": "#/definitions/FunctionOutput_snowflake_getcatalogintegration",
+            "model_schema_refs": [],
+            "metadata_schema_ref": null,
+            "checkpoint_schema_ref": null,
+            "json_schema": {
+                "definitions": {
+                    "FunctionInput_snowflake_getcatalogintegration": {
+                        "type": "object",
+                        "properties": {
+                            "catalogIntegrationName": {
+                                "type": "string",
+                                "minLength": 1,
+                                "description": "Catalog integration identifier, preserving exact case and any required double-quoted identifier syntax."
+                            }
+                        },
+                        "required": [
+                            "catalogIntegrationName"
+                        ],
+                        "additionalProperties": false,
+                        "description": "The named Snowflake catalog integration to inspect."
+                    },
+                    "FunctionOutput_snowflake_getcatalogintegration": {
+                        "type": "object",
+                        "properties": {
+                            "name": {
+                                "type": "string",
+                                "description": "Catalog integration name as returned by Snowflake."
+                            },
+                            "type": {
+                                "description": "Provider integration type, documented as CATALOG; omitted when unavailable.",
+                                "type": "string"
+                            },
+                            "comment": {
+                                "description": "Integration comment; omitted when unavailable, with empty text retained.",
+                                "type": "string"
+                            },
+                            "enabled": {
+                                "type": "boolean",
+                                "description": "Whether the integration is available for use by Iceberg tables; not a connectivity test."
+                            },
+                            "category": {
+                                "description": "Provider integration category, documented as CATALOG; omitted when unavailable.",
+                                "type": "string"
+                            },
+                            "createdAt": {
+                                "description": "Creation instant normalized to UTC, preserving supplied fractional precision; omitted when unavailable.",
+                                "type": "string",
+                                "format": "date-time",
+                                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                            },
+                            "tableFormat": {
+                                "type": "string",
+                                "enum": [
+                                    "ICEBERG"
+                                ],
+                                "description": "Configured table format."
+                            },
+                            "catalogSource": {
+                                "type": "string",
+                                "enum": [
+                                    "GLUE",
+                                    "OBJECT_STORE",
+                                    "POLARIS"
+                                ],
+                                "description": "External catalog source configured for the integration."
+                            }
+                        },
+                        "required": [
+                            "name",
+                            "enabled",
+                            "tableFormat",
+                            "catalogSource"
+                        ],
+                        "additionalProperties": false,
+                        "description": "Catalog integration configuration and available descriptive metadata, without testing external connectivity."
+                    }
+                }
+            },
+            "tags": {
+                "read_only_hint": "true",
+                "destructive_hint": "false",
+                "idempotent_hint": "true",
+                "instructions": "Use this when you already know the catalog integration name from Snowflake administration or table configuration. The connection's authorized role must be allowed to inspect it. This only reads configuration; it does not enable the integration or test external catalog connectivity."
+            },
+            "filePath": "./snowflake/tools/get-catalog-integration.ts",
+            "version": "dda29c018721711bd49ae406636ec7691e31e2da9e82f90067e20185d082d058",
+            "location": {
+                "js": "templates-zero/snowflake/tools/get-catalog-integration/dda29c018721711bd49ae406636ec7691e31e2da9e82f90067e20185d082d058.cjs",
+                "ts": "templates-zero/snowflake/tools/get-catalog-integration/dda29c018721711bd49ae406636ec7691e31e2da9e82f90067e20185d082d058.ts"
+            }
+        },
+        {
+            "type": "tool",
+            "name": "get-statement",
+            "integrationId": "snowflake",
+            "description": "Get an execution's current status and a bounded page of normalized result rows when successful. Aggregate batches expose individual handles for separate result reads.",
+            "trigger": {
+                "kind": "http"
+            },
+            "requires": {
+                "connection": true,
+                "outbound": true,
+                "invoke": false
+            },
+            "capabilities": {
+                "usesRecords": false,
+                "usesCheckpoints": false,
+                "usesMetadata": false,
+                "usesOutbound": true,
+                "usesInvoke": false
+            },
+            "limits": {
+                "concurrency": {
+                    "perConnection": "max"
+                }
+            },
+            "input_schema_ref": "#/definitions/FunctionInput_snowflake_getstatement",
+            "output_schema_ref": "#/definitions/FunctionOutput_snowflake_getstatement",
+            "model_schema_refs": [],
+            "metadata_schema_ref": null,
+            "checkpoint_schema_ref": null,
+            "json_schema": {
+                "definitions": {
+                    "FunctionInput_snowflake_getstatement": {
+                        "type": "object",
+                        "properties": {
+                            "cursor": {
+                                "description": "Opaque continuation for this execution and connection; omit for current status and the first result page.",
+                                "type": "string",
+                                "minLength": 1
+                            },
+                            "statementId": {
+                                "type": "string",
+                                "minLength": 1,
+                                "description": "Opaque execution handle for one statement or an aggregate native batch."
+                            }
+                        },
+                        "required": [
+                            "statementId"
+                        ],
+                        "additionalProperties": false,
+                        "description": "Read an execution status or continue its retained results."
+                    },
+                    "FunctionOutput_snowflake_getstatement": {
+                        "type": "object",
+                        "properties": {
+                            "id": {
+                                "type": "string",
+                                "minLength": 1,
+                                "description": "Requested execution handle."
+                            },
+                            "items": {
+                                "description": "A bounded page of ordered rows aligned with columns. SQL NULL stays null; text is decoded text, booleans are booleans, exact numbers are strings, DATE is a calendar date, TIME is local time, LTZ/TZ timestamps are UTC instants, NTZ remains local date-time, structured values are parsed, and BINARY is hexadecimal. Omitted while running or for an aggregate batch.",
+                                "type": "array",
+                                "items": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/definitions/__schema0"
+                                    },
+                                    "description": "Ordered cells in one SQL result row."
+                                }
+                            },
+                            "stats": {
+                                "description": "Exact provider-reported DML counters; omitted fields are not inferred as zero.",
+                                "type": "object",
+                                "properties": {
+                                    "rowsDeleted": {
+                                        "description": "Exact number of deleted rows.",
+                                        "type": "string"
+                                    },
+                                    "rowsUpdated": {
+                                        "description": "Exact number of updated rows.",
+                                        "type": "string"
+                                    },
+                                    "rowsInserted": {
+                                        "description": "Exact number of inserted rows.",
+                                        "type": "string"
+                                    },
+                                    "duplicateRowsUpdated": {
+                                        "description": "Exact number of duplicate rows updated.",
+                                        "type": "string"
+                                    }
+                                },
+                                "additionalProperties": false
+                            },
+                            "status": {
+                                "type": "string",
+                                "enum": [
+                                    "running",
+                                    "succeeded"
+                                ],
+                                "description": "Observed execution state; execution failures are public errors rather than a successful result page."
+                            },
+                            "columns": {
+                                "description": "Ordered column metadata; duplicate labels remain separate positions. Omitted when unavailable.",
+                                "type": "array",
+                                "items": {
+                                    "type": "object",
+                                    "properties": {
+                                        "name": {
+                                            "description": "SQL result label, preserving duplicate labels and case.",
+                                            "type": "string"
+                                        },
+                                        "scale": {
+                                            "description": "Reported numeric or temporal scale; omitted when unavailable.",
+                                            "type": "integer",
+                                            "minimum": 0,
+                                            "maximum": 9007199254740991
+                                        },
+                                        "length": {
+                                            "description": "Exact reported column length in the SQL type's native units; omitted when unavailable.",
+                                            "type": "string"
+                                        },
+                                        "dataType": {
+                                            "description": "Provider SQL type governing cell interpretation.",
+                                            "type": "string"
+                                        },
+                                        "nullable": {
+                                            "description": "Whether SQL NULL is allowed, when reported.",
+                                            "type": "boolean"
+                                        },
+                                        "precision": {
+                                            "description": "Reported numeric precision; omitted when unavailable.",
+                                            "type": "integer",
+                                            "minimum": 0,
+                                            "maximum": 9007199254740991
+                                        }
+                                    },
+                                    "additionalProperties": false,
+                                    "description": "Metadata for one ordered result column."
+                                }
+                            },
+                            "message": {
+                                "description": "Provider execution/status message when supplied.",
+                                "type": "string"
+                            },
+                            "startedAt": {
+                                "description": "Execution-start instant in UTC with millisecond precision when reported; not object creation time.",
+                                "type": "string",
+                                "format": "date-time",
+                                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                            },
+                            "totalRows": {
+                                "description": "Exact provider-reported total row count for the individual result, not page length; omitted when unavailable or aggregate.",
+                                "type": "string"
+                            },
+                            "nextCursor": {
+                                "description": "Continuation within the current partition or into the next partition; omitted when the individual result is exhausted or still running.",
+                                "type": "string",
+                                "minLength": 1
+                            },
+                            "statementIds": {
+                                "description": "Child handles for a completed native batch, in provider order; omitted when unavailable.",
+                                "type": "array",
+                                "items": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "description": "Child execution handle."
+                                }
+                            }
+                        },
+                        "required": [
+                            "id",
+                            "status"
+                        ],
+                        "additionalProperties": false,
+                        "description": "Observed execution status and a bounded normalized result page, or native batch child handles.",
+                        "definitions": {
+                            "__schema0": {
+                                "description": "Normalized SQL value. Exact numerics remain strings; structured JSON is parsed with exact oversized numeric values retained as strings.",
+                                "anyOf": [
+                                    {
+                                        "anyOf": [
+                                            {
+                                                "type": "boolean"
+                                            },
+                                            {
+                                                "type": "number"
+                                            },
+                                            {
+                                                "type": "string"
+                                            },
+                                            {
+                                                "type": "array",
+                                                "items": {
+                                                    "$ref": "#/definitions/__schema0"
+                                                }
+                                            },
+                                            {
+                                                "type": "object",
+                                                "propertyNames": {
+                                                    "type": "string"
+                                                },
+                                                "additionalProperties": {
+                                                    "$ref": "#/definitions/__schema0"
+                                                }
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "type": "null"
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }
+            },
+            "tags": {
+                "read_only_hint": "true",
+                "destructive_hint": "false",
+                "idempotent_hint": "true",
+                "instructions": "Get statementId from `submit-statement`, `batch-submit-statements` or this tool's statementIds. If running, call again later; this does not wait for completion. Pass nextCursor back with the same statementId to continue results. A page is at most 1000 rows from one provider partition and stays below 2 MB; page size is not caller-selectable. For batches, inspect each returned child handle separately. Use `cancel-statement` for pending work. Do not replay modifying SQL merely because its retained results are unavailable."
+            },
+            "filePath": "./snowflake/tools/get-statement.ts",
+            "version": "51a369902c03438c95adefa807d5172495242089e0c9f69e6a359341b8743518",
+            "location": {
+                "js": "templates-zero/snowflake/tools/get-statement/51a369902c03438c95adefa807d5172495242089e0c9f69e6a359341b8743518.cjs",
+                "ts": "templates-zero/snowflake/tools/get-statement/51a369902c03438c95adefa807d5172495242089e0c9f69e6a359341b8743518.ts"
+            }
+        },
+        {
+            "type": "tool",
+            "name": "list-databases",
+            "integrationId": "snowflake",
+            "description": "List one page of accessible databases, optionally including dropped databases still retained by Snowflake.",
+            "trigger": {
+                "kind": "http"
+            },
+            "requires": {
+                "connection": true,
+                "outbound": true,
+                "invoke": false
+            },
+            "capabilities": {
+                "usesRecords": false,
+                "usesCheckpoints": false,
+                "usesMetadata": false,
+                "usesOutbound": true,
+                "usesInvoke": false
+            },
+            "limits": {
+                "concurrency": {
+                    "perConnection": "max"
+                }
+            },
+            "input_schema_ref": "#/definitions/FunctionInput_snowflake_listdatabases",
+            "output_schema_ref": "#/definitions/FunctionOutput_snowflake_listdatabases",
+            "model_schema_refs": [],
+            "metadata_schema_ref": null,
+            "checkpoint_schema_ref": null,
+            "json_schema": {
+                "definitions": {
+                    "FunctionInput_snowflake_listdatabases": {
+                        "type": "object",
+                        "properties": {
+                            "limit": {
+                                "description": "Maximum records in this page; defaults to 100. A full page may have a continuation even when the next page is empty.",
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 1000,
+                                "default": 100
+                            },
+                            "cursor": {
+                                "description": "Opaque continuation from this collection with identical filters and connection; omit for the first page.",
+                                "type": "string",
+                                "minLength": 1
+                            },
+                            "namePrefix": {
+                                "description": "Case-sensitive prefix of the database name. Omit for no prefix filter.",
+                                "type": "string"
+                            },
+                            "namePattern": {
+                                "description": "Case-insensitive SQL name pattern; % matches any sequence and _ matches one character. Omit for no pattern filter.",
+                                "type": "string"
+                            },
+                            "includeDropped": {
+                                "description": "Include dropped databases that Snowflake has not purged; defaults to false.",
+                                "type": "boolean",
+                                "default": false
+                            }
+                        },
+                        "additionalProperties": false,
+                        "description": "Filters and continuation for one page of accessible Snowflake databases."
+                    },
+                    "FunctionOutput_snowflake_listdatabases": {
+                        "type": "object",
+                        "properties": {
+                            "items": {
+                                "type": "array",
+                                "items": {
+                                    "type": "object",
+                                    "properties": {
+                                        "name": {
+                                            "type": "string",
+                                            "minLength": 1,
+                                            "description": "Database name, preserving provider spelling and case."
+                                        },
+                                        "owner": {
+                                            "description": "Owning role name when supplied.",
+                                            "type": "string"
+                                        },
+                                        "comment": {
+                                            "description": "Database comment; an empty comment is retained and an unavailable comment is omitted.",
+                                            "type": "string"
+                                        },
+                                        "createdAt": {
+                                            "description": "Creation instant normalized to UTC, when supplied in an interpretable timestamp form.",
+                                            "type": "string",
+                                            "format": "date-time",
+                                            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                        },
+                                        "droppedAt": {
+                                            "description": "Drop instant normalized to UTC for a retained historical database; omitted for an active database or when unavailable.",
+                                            "type": "string",
+                                            "format": "date-time",
+                                            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                        }
+                                    },
+                                    "required": [
+                                        "name"
+                                    ],
+                                    "additionalProperties": false,
+                                    "description": "Accessible database metadata with provider names and UTC timestamps."
+                                },
+                                "description": "One page of accessible database metadata in provider order."
+                            },
+                            "nextCursor": {
+                                "description": "Opaque continuation for this collection; omitted after an empty page or a documented end signal.",
+                                "type": "string",
+                                "minLength": 1
+                            }
+                        },
+                        "required": [
+                            "items"
+                        ],
+                        "additionalProperties": false,
+                        "description": "One bounded page of databases and an optional continuation, without a total."
+                    }
+                }
+            },
+            "tags": {
+                "read_only_hint": "true",
+                "destructive_hint": "false",
+                "idempotent_hint": "true",
+                "instructions": "Use this to discover database names before `list-schemas`. Pass nextCursor back as cursor with the same filters to continue. Names and visibility reflect the connection's authorized role. includeDropped includes retained history, not purged databases."
+            },
+            "filePath": "./snowflake/tools/list-databases.ts",
+            "version": "eead31ce3694de5db2bcbf8bd83e2957070204669f07adfef8317f6001cd0eab",
+            "location": {
+                "js": "templates-zero/snowflake/tools/list-databases/eead31ce3694de5db2bcbf8bd83e2957070204669f07adfef8317f6001cd0eab.cjs",
+                "ts": "templates-zero/snowflake/tools/list-databases/eead31ce3694de5db2bcbf8bd83e2957070204669f07adfef8317f6001cd0eab.ts"
+            }
+        },
+        {
+            "type": "tool",
+            "name": "list-schemas",
+            "integrationId": "snowflake",
+            "description": "List one page of accessible schemas in a database, optionally including retained dropped schemas.",
+            "trigger": {
+                "kind": "http"
+            },
+            "requires": {
+                "connection": true,
+                "outbound": true,
+                "invoke": false
+            },
+            "capabilities": {
+                "usesRecords": false,
+                "usesCheckpoints": false,
+                "usesMetadata": false,
+                "usesOutbound": true,
+                "usesInvoke": false
+            },
+            "limits": {
+                "concurrency": {
+                    "perConnection": "max"
+                }
+            },
+            "input_schema_ref": "#/definitions/FunctionInput_snowflake_listschemas",
+            "output_schema_ref": "#/definitions/FunctionOutput_snowflake_listschemas",
+            "model_schema_refs": [],
+            "metadata_schema_ref": null,
+            "checkpoint_schema_ref": null,
+            "json_schema": {
+                "definitions": {
+                    "FunctionInput_snowflake_listschemas": {
+                        "type": "object",
+                        "properties": {
+                            "limit": {
+                                "description": "Maximum schemas in this page; defaults to 100.",
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 1000
+                            },
+                            "cursor": {
+                                "description": "Opaque continuation for the same database, filters and connection; omit for the first page.",
+                                "type": "string",
+                                "minLength": 1
+                            },
+                            "namePrefix": {
+                                "description": "Case-sensitive schema-name prefix; omit for no prefix filter.",
+                                "type": "string"
+                            },
+                            "namePattern": {
+                                "description": "Case-insensitive SQL schema-name pattern supporting % and _ wildcards; omit for no pattern.",
+                                "type": "string"
+                            },
+                            "databaseName": {
+                                "type": "string",
+                                "minLength": 1,
+                                "description": "Containing database name, preserving case and identifier quoting when required."
+                            },
+                            "includeDropped": {
+                                "description": "Include retained dropped schemas; defaults to false.",
+                                "type": "boolean"
+                            }
+                        },
+                        "required": [
+                            "databaseName"
+                        ],
+                        "additionalProperties": false,
+                        "description": "Database and optional filters for one bounded page of accessible schemas."
+                    },
+                    "FunctionOutput_snowflake_listschemas": {
+                        "type": "object",
+                        "properties": {
+                            "items": {
+                                "type": "array",
+                                "items": {
+                                    "type": "object",
+                                    "properties": {
+                                        "name": {
+                                            "type": "string",
+                                            "minLength": 1,
+                                            "description": "Schema name preserving provider spelling and case."
+                                        },
+                                        "owner": {
+                                            "description": "Owning role when reported.",
+                                            "type": "string"
+                                        },
+                                        "comment": {
+                                            "description": "Schema comment, including empty text; omitted when unavailable.",
+                                            "type": "string"
+                                        },
+                                        "createdAt": {
+                                            "description": "Creation instant in UTC when reported in an interpretable timestamp form.",
+                                            "type": "string",
+                                            "format": "date-time",
+                                            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                        },
+                                        "droppedAt": {
+                                            "description": "Drop instant in UTC for retained history; omitted when absent or null.",
+                                            "type": "string",
+                                            "format": "date-time",
+                                            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                        },
+                                        "databaseName": {
+                                            "type": "string",
+                                            "minLength": 1,
+                                            "description": "Name of the containing database."
+                                        }
+                                    },
+                                    "required": [
+                                        "name",
+                                        "databaseName"
+                                    ],
+                                    "additionalProperties": false,
+                                    "description": "An accessible schema or retained historical schema version."
+                                },
+                                "description": "One page of schemas in provider order."
+                            },
+                            "nextCursor": {
+                                "description": "Continuation for the same collection; omitted after an empty page or explicit end signal.",
+                                "type": "string",
+                                "minLength": 1
+                            }
+                        },
+                        "required": [
+                            "items"
+                        ],
+                        "additionalProperties": false,
+                        "description": "One bounded page of schemas and an optional scoped continuation."
+                    }
+                }
+            },
+            "tags": {
+                "read_only_hint": "true",
+                "destructive_hint": "false",
+                "idempotent_hint": "true",
+                "instructions": "Obtain databaseName from `list-databases`, then use this to discover schemas before `list-tables`. Pass nextCursor back with the same database and filters. Visibility depends on the connection's authorized role; includeDropped includes retained history only."
+            },
+            "filePath": "./snowflake/tools/list-schemas.ts",
+            "version": "5a88f5fb61d8f55d64ad29104508982ca06b9eea57c3ce39d36c8ba225852219",
+            "location": {
+                "js": "templates-zero/snowflake/tools/list-schemas/5a88f5fb61d8f55d64ad29104508982ca06b9eea57c3ce39d36c8ba225852219.cjs",
+                "ts": "templates-zero/snowflake/tools/list-schemas/5a88f5fb61d8f55d64ad29104508982ca06b9eea57c3ce39d36c8ba225852219.ts"
+            }
+        },
+        {
+            "type": "tool",
+            "name": "list-tables",
+            "integrationId": "snowflake",
+            "description": "List one page of table metadata in a database and schema, with optional retained history and dependency information.",
+            "trigger": {
+                "kind": "http"
+            },
+            "requires": {
+                "connection": true,
+                "outbound": true,
+                "invoke": false
+            },
+            "capabilities": {
+                "usesRecords": false,
+                "usesCheckpoints": false,
+                "usesMetadata": false,
+                "usesOutbound": true,
+                "usesInvoke": false
+            },
+            "limits": {
+                "concurrency": {
+                    "perConnection": "max"
+                }
+            },
+            "input_schema_ref": "#/definitions/FunctionInput_snowflake_listtables",
+            "output_schema_ref": "#/definitions/FunctionOutput_snowflake_listtables",
+            "model_schema_refs": [],
+            "metadata_schema_ref": null,
+            "checkpoint_schema_ref": null,
+            "json_schema": {
+                "definitions": {
+                    "FunctionInput_snowflake_listtables": {
+                        "type": "object",
+                        "properties": {
+                            "limit": {
+                                "description": "Maximum tables in this page; defaults to 100.",
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 1000
+                            },
+                            "cursor": {
+                                "description": "Opaque continuation for this parent, filters and connection; omit for the first page.",
+                                "type": "string",
+                                "minLength": 1
+                            },
+                            "namePrefix": {
+                                "description": "Case-sensitive table-name prefix; omitted for no prefix filter.",
+                                "type": "string"
+                            },
+                            "schemaName": {
+                                "type": "string",
+                                "minLength": 1,
+                                "description": "Containing schema name within the database."
+                            },
+                            "namePattern": {
+                                "description": "Case-insensitive SQL table-name pattern with % and _ wildcards; omitted for no pattern.",
+                                "type": "string"
+                            },
+                            "databaseName": {
+                                "type": "string",
+                                "minLength": 1,
+                                "description": "Containing database name, with exact case and identifier quoting when needed."
+                            },
+                            "includeDropped": {
+                                "description": "Include retained dropped tables; defaults to false.",
+                                "type": "boolean"
+                            },
+                            "includeDependencies": {
+                                "description": "Request dependency metadata in addition to table metadata; defaults to false.",
+                                "type": "boolean"
+                            }
+                        },
+                        "required": [
+                            "schemaName",
+                            "databaseName"
+                        ],
+                        "additionalProperties": false,
+                        "description": "Select a single page of table definitions within a database and schema."
+                    },
+                    "FunctionOutput_snowflake_listtables": {
+                        "type": "object",
+                        "properties": {
+                            "items": {
+                                "type": "array",
+                                "items": {
+                                    "type": "object",
+                                    "properties": {
+                                        "kind": {
+                                            "description": "Provider table kind, retained without a closed enumeration.",
+                                            "type": "string"
+                                        },
+                                        "name": {
+                                            "type": "string",
+                                            "minLength": 1,
+                                            "description": "Table name preserving provider spelling and case."
+                                        },
+                                        "owner": {
+                                            "description": "Owning role when supplied.",
+                                            "type": "string"
+                                        },
+                                        "columns": {
+                                            "description": "Ordered column definitions when supplied; omitted when the list response does not contain them.",
+                                            "type": "array",
+                                            "items": {
+                                                "type": "object",
+                                                "properties": {
+                                                    "name": {
+                                                        "description": "Column name preserving case.",
+                                                        "type": "string"
+                                                    },
+                                                    "comment": {
+                                                        "description": "Column comment when reported, including empty text.",
+                                                        "type": "string"
+                                                    },
+                                                    "dataType": {
+                                                        "description": "Snowflake SQL type expression, preserving precision and scale syntax.",
+                                                        "type": "string"
+                                                    },
+                                                    "nullable": {
+                                                        "description": "Whether SQL NULL is allowed, when reported.",
+                                                        "type": "boolean"
+                                                    },
+                                                    "defaultExpression": {
+                                                        "description": "SQL default expression when reported; not evaluated by this tool.",
+                                                        "type": "string"
+                                                    }
+                                                },
+                                                "additionalProperties": false,
+                                                "description": "One column definition."
+                                            }
+                                        },
+                                        "comment": {
+                                            "description": "Table comment, preserving empty text; omitted when unavailable.",
+                                            "type": "string"
+                                        },
+                                        "createdAt": {
+                                            "description": "Creation instant in UTC when supplied in an interpretable timestamp form.",
+                                            "type": "string",
+                                            "format": "date-time",
+                                            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                        },
+                                        "droppedAt": {
+                                            "description": "Drop instant in UTC for retained history; omitted when unavailable.",
+                                            "type": "string",
+                                            "format": "date-time",
+                                            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                        },
+                                        "schemaName": {
+                                            "type": "string",
+                                            "minLength": 1,
+                                            "description": "Containing schema name."
+                                        },
+                                        "databaseName": {
+                                            "type": "string",
+                                            "minLength": 1,
+                                            "description": "Containing database name."
+                                        },
+                                        "dependencies": {
+                                            "description": "Referenced objects when returned for includeDependencies; omission means unavailable, not no dependencies.",
+                                            "type": "array",
+                                            "items": {
+                                                "type": "object",
+                                                "properties": {
+                                                    "kind": {
+                                                        "description": "Provider kind of the referenced object when supplied.",
+                                                        "type": "string"
+                                                    },
+                                                    "name": {
+                                                        "description": "Referenced object name.",
+                                                        "type": "string"
+                                                    },
+                                                    "schemaName": {
+                                                        "description": "Referenced object's schema when supplied.",
+                                                        "type": "string"
+                                                    },
+                                                    "databaseName": {
+                                                        "description": "Referenced object's database when supplied.",
+                                                        "type": "string"
+                                                    }
+                                                },
+                                                "additionalProperties": false,
+                                                "description": "One referenced object."
+                                            }
+                                        }
+                                    },
+                                    "required": [
+                                        "name",
+                                        "schemaName",
+                                        "databaseName"
+                                    ],
+                                    "additionalProperties": false,
+                                    "description": "One table definition, including a retained history entry when requested."
+                                },
+                                "description": "One page of table metadata in provider order."
+                            },
+                            "nextCursor": {
+                                "description": "Continuation for this collection; omitted at a documented end or after an empty page.",
+                                "type": "string",
+                                "minLength": 1
+                            }
+                        },
+                        "required": [
+                            "items"
+                        ],
+                        "additionalProperties": false,
+                        "description": "One metadata page and an optional scoped continuation."
+                    }
+                }
+            },
+            "tags": {
+                "read_only_hint": "true",
+                "destructive_hint": "false",
+                "idempotent_hint": "true",
+                "instructions": "Obtain names from `list-databases` and `list-schemas`. This reads table definitions, not table rows; use `submit-statement` and `get-statement` for SQL data. Pass nextCursor back with identical parent names and filters. Request dependency information only when needed because it can enlarge the response."
+            },
+            "filePath": "./snowflake/tools/list-tables.ts",
+            "version": "d300b5341c4c6c2e1724064da085e04bdb5049586c4002865d92c912996716b8",
+            "location": {
+                "js": "templates-zero/snowflake/tools/list-tables/d300b5341c4c6c2e1724064da085e04bdb5049586c4002865d92c912996716b8.cjs",
+                "ts": "templates-zero/snowflake/tools/list-tables/d300b5341c4c6c2e1724064da085e04bdb5049586c4002865d92c912996716b8.ts"
+            }
+        },
+        {
+            "type": "tool",
+            "name": "submit-statement",
+            "integrationId": "snowflake",
+            "description": "Submit one SQL query, DML or DDL statement asynchronously and return its execution handle without waiting for the SQL to finish.",
+            "trigger": {
+                "kind": "http"
+            },
+            "requires": {
+                "connection": true,
+                "outbound": true,
+                "invoke": false
+            },
+            "capabilities": {
+                "usesRecords": false,
+                "usesCheckpoints": false,
+                "usesMetadata": false,
+                "usesOutbound": true,
+                "usesInvoke": false
+            },
+            "limits": {
+                "concurrency": {
+                    "perConnection": "max"
+                }
+            },
+            "input_schema_ref": "#/definitions/FunctionInput_snowflake_submitstatement",
+            "output_schema_ref": "#/definitions/FunctionOutput_snowflake_submitstatement",
+            "model_schema_refs": [],
+            "metadata_schema_ref": null,
+            "checkpoint_schema_ref": null,
+            "json_schema": {
+                "definitions": {
+                    "FunctionInput_snowflake_submitstatement": {
+                        "type": "object",
+                        "properties": {
+                            "sql": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 500000,
+                                "description": "One SQL query, DML or DDL statement, not a batch. Do not include secrets. SQL API restrictions apply."
+                            },
+                            "bindings": {
+                                "description": "Ordinary nonsecret values keyed by positional index or named placeholder without its prefix; omit when unused.",
+                                "type": "object",
+                                "propertyNames": {
+                                    "type": "string"
+                                },
+                                "additionalProperties": {
+                                    "type": "object",
+                                    "properties": {
+                                        "value": {
+                                            "anyOf": [
+                                                {
+                                                    "anyOf": [
+                                                        {
+                                                            "type": "string",
+                                                            "description": "Unencoded text or exact decimal string."
+                                                        },
+                                                        {
+                                                            "type": "number",
+                                                            "description": "Numeric scalar value."
+                                                        },
+                                                        {
+                                                            "type": "boolean",
+                                                            "description": "Boolean scalar value."
+                                                        }
+                                                    ]
+                                                },
+                                                {
+                                                    "type": "null"
+                                                }
+                                            ],
+                                            "description": "Unencoded scalar value or SQL NULL. Use decimal strings to retain exact numeric precision. For temporal values use TEXT and an explicit SQL cast so date, local time and timezone meaning remain deliberate."
+                                        },
+                                        "dataType": {
+                                            "type": "string",
+                                            "enum": [
+                                                "TEXT",
+                                                "FIXED",
+                                                "REAL",
+                                                "BOOLEAN"
+                                            ],
+                                            "description": "Binding type: TEXT for ordinary text, FIXED for an exact decimal, REAL for floating point, or BOOLEAN."
+                                        }
+                                    },
+                                    "required": [
+                                        "value",
+                                        "dataType"
+                                    ],
+                                    "additionalProperties": false,
+                                    "description": "One typed scalar binding."
+                                }
+                            },
+                            "queryTag": {
+                                "description": "Query tag for this execution; omit for the provider default or use empty text for an empty tag.",
+                                "type": "string"
+                            },
+                            "roleName": {
+                                "description": "Case-sensitive role permitted by the OAuth authorization; omit for the provider default.",
+                                "type": "string",
+                                "minLength": 1
+                            },
+                            "timezone": {
+                                "description": "Execution timezone such as America/Los_Angeles; omit for the provider default. Does not itself turn local timestamps into instants.",
+                                "type": "string",
+                                "minLength": 1
+                            },
+                            "requestId": {
+                                "description": "Optional stable request UUID for duplicate-execution protection. Reuse only with identical SQL, bindings and context; omit to generate a fresh UUID.",
+                                "type": "string",
+                                "format": "uuid",
+                                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
+                            },
+                            "schemaName": {
+                                "description": "Case-sensitive execution schema; omit for the provider default.",
+                                "type": "string",
+                                "minLength": 1
+                            },
+                            "databaseName": {
+                                "description": "Case-sensitive execution database; omit for the provider default.",
+                                "type": "string",
+                                "minLength": 1
+                            },
+                            "warehouseName": {
+                                "description": "Case-sensitive execution warehouse; omit for the provider default.",
+                                "type": "string",
+                                "minLength": 1
+                            },
+                            "timeoutSeconds": {
+                                "description": "SQL execution timeout in seconds, independent of tool duration. Zero requests the documented maximum of 604800 seconds; omit for the provider default.",
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 604800
+                            }
+                        },
+                        "required": [
+                            "sql"
+                        ],
+                        "additionalProperties": false,
+                        "description": "One SQL statement, optional typed bindings, and execution context."
+                    },
+                    "FunctionOutput_snowflake_submitstatement": {
+                        "type": "object",
+                        "properties": {
+                            "id": {
+                                "type": "string",
+                                "minLength": 1,
+                                "description": "Opaque execution handle to pass as statementId to get-statement or cancel-statement."
+                            },
+                            "status": {
+                                "type": "string",
+                                "enum": [
+                                    "running",
+                                    "succeeded"
+                                ],
+                                "description": "Observed status: running means accepted or still executing; succeeded means execution completed, not that result rows have been returned here."
+                            },
+                            "message": {
+                                "description": "Provider submission message when supplied.",
+                                "type": "string"
+                            },
+                            "requestId": {
+                                "type": "string",
+                                "format": "uuid",
+                                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$",
+                                "description": "Request UUID actually used for provider duplicate-execution protection."
+                            }
+                        },
+                        "required": [
+                            "id",
+                            "status",
+                            "requestId"
+                        ],
+                        "additionalProperties": false,
+                        "description": "Execution handle and observed submission status, without result rows."
+                    }
+                }
+            },
+            "tags": {
+                "read_only_hint": "false",
+                "destructive_hint": "true",
+                "idempotent_hint": "false",
+                "instructions": "Use this for one SQL statement and `batch-submit-statements` for multiple statements. SQL may modify/delete data and incur warehouse costs. Do not put credentials or secrets in SQL or bindings. Use bindings for ordinary values. Discover context names with `list-databases` and `list-schemas`. Call `get-statement` with the returned id for status/results, or `cancel-statement` for pending work. A submission is not completion. Repeating without the same requestId can execute SQL again; roleName must be permitted by the OAuth authorization and Snowflake grants."
+            },
+            "filePath": "./snowflake/tools/submit-statement.ts",
+            "version": "0961854b730e4e773d391dfc05a10d0ae88ad41218fd102f3acc7f66a7a2232b",
+            "location": {
+                "js": "templates-zero/snowflake/tools/submit-statement/0961854b730e4e773d391dfc05a10d0ae88ad41218fd102f3acc7f66a7a2232b.cjs",
+                "ts": "templates-zero/snowflake/tools/submit-statement/0961854b730e4e773d391dfc05a10d0ae88ad41218fd102f3acc7f66a7a2232b.ts"
+            }
+        }
+    ],
+    "sdkVersion": "0.72.6"
+}

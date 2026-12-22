@@ -2381,6 +2381,343 @@
         },
         {
             "type": "tool",
+            "name": "create-quote",
+            "integrationId": "quipteams",
+            "description": "Create a hardware procurement quote from catalog products or kit bundles, with recipient and requester information. Creation also starts provider background notifications and task processing.",
+            "trigger": {
+                "kind": "http"
+            },
+            "requires": {
+                "connection": true,
+                "outbound": true,
+                "invoke": false
+            },
+            "capabilities": {
+                "usesRecords": false,
+                "usesCheckpoints": false,
+                "usesMetadata": false,
+                "usesOutbound": true,
+                "usesInvoke": false
+            },
+            "limits": {
+                "concurrency": {
+                    "perConnection": "max"
+                }
+            },
+            "input_schema_ref": "#/definitions/FunctionInput_quipteams_createquote",
+            "output_schema_ref": "#/definitions/FunctionOutput_quipteams_createquote",
+            "model_schema_refs": [],
+            "metadata_schema_ref": null,
+            "checkpoint_schema_ref": null,
+            "json_schema": {
+                "definitions": {
+                    "FunctionInput_quipteams_createquote": {
+                        "type": "object",
+                        "properties": {
+                            "items": {
+                                "minItems": 1,
+                                "maxItems": 25,
+                                "type": "array",
+                                "items": {
+                                    "type": "object",
+                                    "properties": {
+                                        "kitId": {
+                                            "description": "Company kit identifier; mutually exclusive with productId.",
+                                            "type": "string",
+                                            "minLength": 1
+                                        },
+                                        "comments": {
+                                            "description": "Additional ordinary comments for this selection.",
+                                            "type": "string"
+                                        },
+                                        "quantity": {
+                                            "description": "Quantity for this selection, default 1.",
+                                            "default": 1,
+                                            "type": "integer",
+                                            "minimum": 1
+                                        },
+                                        "productId": {
+                                            "description": "Catalog product identifier; mutually exclusive with kitId.",
+                                            "type": "string",
+                                            "minLength": 1
+                                        },
+                                        "recipients": {
+                                            "minItems": 1,
+                                            "maxItems": 100,
+                                            "type": "array",
+                                            "items": {
+                                                "anyOf": [
+                                                    {
+                                                        "type": "object",
+                                                        "properties": {
+                                                            "officeId": {
+                                                                "type": "string",
+                                                                "minLength": 1,
+                                                                "description": "Saved office ID; provider fills its contact and delivery details."
+                                                            }
+                                                        },
+                                                        "required": [
+                                                            "officeId"
+                                                        ],
+                                                        "additionalProperties": false,
+                                                        "description": "Recipient using a saved office."
+                                                    },
+                                                    {
+                                                        "type": "object",
+                                                        "properties": {
+                                                            "employeeId": {
+                                                                "type": "string",
+                                                                "minLength": 1,
+                                                                "description": "Quipteams employee ID to resolve as recipient; not an item-recipient ID."
+                                                            }
+                                                        },
+                                                        "required": [
+                                                            "employeeId"
+                                                        ],
+                                                        "additionalProperties": false,
+                                                        "description": "Recipient using a Quipteams employee reference."
+                                                    },
+                                                    {
+                                                        "type": "object",
+                                                        "properties": {
+                                                            "name": {
+                                                                "type": "string",
+                                                                "minLength": 1,
+                                                                "description": "Recipient's full name."
+                                                            },
+                                                            "email": {
+                                                                "description": "Recipient's email address when supplied.",
+                                                                "type": "string",
+                                                                "format": "email",
+                                                                "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+                                                            },
+                                                            "address": {
+                                                                "description": "Recipient's delivery postal address.",
+                                                                "type": "string"
+                                                            },
+                                                            "country": {
+                                                                "type": "string",
+                                                                "minLength": 1,
+                                                                "description": "Recipient's delivery country."
+                                                            },
+                                                            "phoneNumber": {
+                                                                "description": "Recipient's telephone number.",
+                                                                "type": "string"
+                                                            }
+                                                        },
+                                                        "required": [
+                                                            "name",
+                                                            "country"
+                                                        ],
+                                                        "additionalProperties": false,
+                                                        "description": "Recipient with contact and delivery details supplied directly."
+                                                    }
+                                                ],
+                                                "description": "One saved office, employee reference, or explicit person."
+                                            },
+                                            "description": "Recipients for this selection, each as a saved office, employee reference or explicit person."
+                                        },
+                                        "specification": {
+                                            "description": "Product specification overrides with lowerCamelCase label keys, such as keyboardLayout; merged over catalog configuration.",
+                                            "type": "object",
+                                            "propertyNames": {
+                                                "type": "string"
+                                            },
+                                            "additionalProperties": {
+                                                "type": "string",
+                                                "description": "Override value for the corresponding specification label."
+                                            }
+                                        },
+                                        "configurationId": {
+                                            "description": "Configuration belonging to productId; not used with kits.",
+                                            "type": "string",
+                                            "minLength": 1
+                                        }
+                                    },
+                                    "required": [
+                                        "recipients"
+                                    ],
+                                    "additionalProperties": false,
+                                    "description": "One product selection or kit bundle and its recipients.",
+                                    "oneOf": [
+                                        {
+                                            "not": {
+                                                "required": [
+                                                    "kitId"
+                                                ],
+                                                "properties": {
+                                                    "kitId": true
+                                                }
+                                            },
+                                            "required": [
+                                                "productId"
+                                            ],
+                                            "properties": {
+                                                "productId": true
+                                            }
+                                        },
+                                        {
+                                            "not": {
+                                                "anyOf": [
+                                                    {
+                                                        "required": [
+                                                            "productId"
+                                                        ],
+                                                        "properties": {
+                                                            "productId": true
+                                                        }
+                                                    },
+                                                    {
+                                                        "required": [
+                                                            "configurationId"
+                                                        ],
+                                                        "properties": {
+                                                            "configurationId": true
+                                                        }
+                                                    },
+                                                    {
+                                                        "required": [
+                                                            "specification"
+                                                        ],
+                                                        "properties": {
+                                                            "specification": true
+                                                        }
+                                                    }
+                                                ]
+                                            },
+                                            "required": [
+                                                "kitId"
+                                            ],
+                                            "properties": {
+                                                "kitId": true
+                                            }
+                                        }
+                                    ]
+                                },
+                                "description": "Up to 25 requested product selections or kit bundles; kit selections expand into device lines."
+                            },
+                            "poNumber": {
+                                "description": "Purchase order reference, if applicable.",
+                                "type": "string"
+                            },
+                            "requesterName": {
+                                "description": "Requester's display name.",
+                                "type": "string"
+                            },
+                            "requesterEmail": {
+                                "type": "string",
+                                "format": "email",
+                                "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$",
+                                "description": "Email of the person requesting procurement."
+                            },
+                            "notificationEmails": {
+                                "description": "Additional addresses to notify; empty means none.",
+                                "type": "array",
+                                "items": {
+                                    "type": "string",
+                                    "format": "email",
+                                    "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$",
+                                    "description": "An additional notification email address."
+                                }
+                            }
+                        },
+                        "required": [
+                            "items",
+                            "requesterEmail"
+                        ],
+                        "additionalProperties": false,
+                        "description": "Hardware selections and requester details for one procurement quote."
+                    },
+                    "FunctionOutput_quipteams_createquote": {
+                        "type": "object",
+                        "properties": {
+                            "id": {
+                                "type": "string",
+                                "description": "Created quote order_id, kept as opaque text."
+                            },
+                            "items": {
+                                "description": "Created line identities, including expanded kit devices.",
+                                "type": "array",
+                                "items": {
+                                    "type": "object",
+                                    "properties": {
+                                        "id": {
+                                            "description": "Created quote item UUID.",
+                                            "type": "string"
+                                        },
+                                        "status": {
+                                            "description": "Initial line state.",
+                                            "type": "string"
+                                        },
+                                        "quantity": {
+                                            "description": "Recorded line quantity.",
+                                            "type": "integer"
+                                        },
+                                        "productType": {
+                                            "description": "Created line hardware category.",
+                                            "type": "string"
+                                        }
+                                    },
+                                    "additionalProperties": false,
+                                    "description": "A line created on the quote."
+                                }
+                            },
+                            "status": {
+                                "type": "string",
+                                "description": "Initial provider quote status, not background-processing completion."
+                            },
+                            "poNumber": {
+                                "description": "Recorded purchase order reference.",
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            },
+                            "countries": {
+                                "description": "Countries represented in the created quote.",
+                                "type": "array",
+                                "items": {
+                                    "type": "string",
+                                    "description": "One country represented in the created quote."
+                                }
+                            },
+                            "createdAt": {
+                                "description": "Creation instant normalized to UTC.",
+                                "type": "string",
+                                "format": "date-time",
+                                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                            },
+                            "updatedAt": {
+                                "description": "Update instant normalized to UTC.",
+                                "type": "string",
+                                "format": "date-time",
+                                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                            }
+                        },
+                        "required": [
+                            "id",
+                            "status"
+                        ],
+                        "additionalProperties": false,
+                        "description": "The created procurement quote and its initial line identities."
+                    }
+                }
+            },
+            "tags": {
+                "read_only_hint": "false",
+                "destructive_hint": "false",
+                "idempotent_hint": "false",
+                "instructions": "Use `list-products`/`get-product` for product and configuration IDs, `list-kits`/`get-kit` for bundles, and `list-offices` for saved delivery addresses. Each item chooses a product or kit and at least one recipient. This creates a quote, not a completed order or guaranteed email delivery. Inspect `list-quotes` before replaying an uncertain create."
+            },
+            "filePath": "./quipteams/tools/create-quote.ts",
+            "version": "cbd9bb84eee57e0a647b2d11e96f65bd47bcc190b5ed95a57a3d8ff3fc0d960f",
+            "location": {
+                "js": "templates-zero/quipteams/tools/create-quote/cbd9bb84eee57e0a647b2d11e96f65bd47bcc190b5ed95a57a3d8ff3fc0d960f.cjs",
+                "ts": "templates-zero/quipteams/tools/create-quote/cbd9bb84eee57e0a647b2d11e96f65bd47bcc190b5ed95a57a3d8ff3fc0d960f.ts"
+            }
+        },
+        {
+            "type": "tool",
             "name": "delete-webhook-endpoint",
             "integrationId": "quipteams",
             "description": "Permanently delete a webhook endpoint and all of its delivery history.",

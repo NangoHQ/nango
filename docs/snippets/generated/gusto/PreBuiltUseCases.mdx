@@ -1,19 +1,55 @@
-### Employees
-
-| Function name | Description | Type |
-| - | - | - |
-| `employees` | Fetches all employees from Gusto | [Sync](/guides/syncs/sync-functions) |
-
-### Unified HRIS API
-
-| Function name | Description | Type |
-| - | - | - |
-| `unified-employees` | Fetches all employees from Gusto and maps them to the standard HRIS model | [Sync](/guides/syncs/sync-functions) |
-
 ### Others
 
 | Function name | Description | Type |
 | - | - | - |
-| `create-employee` | Creates an employee in Gusto. | [Tool](/guides/tools/customize-tools) |
-| `terminate-employee` | Terminates an employee in Gusto. | [Tool](/guides/tools/customize-tools) |
-| `update-employee` | Updates an employee in Gusto. | [Tool](/guides/tools/customize-tools) |
+| `sync-company-locations` | Make a selected company's mailing, filing, and work locations available as records with addresses, roles, activity flags, timestamps, and warnings. | [Sync](/guides/syncs/sync-functions) |
+| `sync-compensations` | Make a selected job's effective-dated compensation records available with exact rates, FLSA classifications, and minimum-wage associations. | [Sync](/guides/syncs/sync-functions) |
+| `sync-employee-benefits` | Visible effective-dated benefit enrollments for all employees of a configured company, including deductions, contribution schemes, coverage, and limits. Benefits containing PHI are included only when the connection also has employee_benefits:read:phi. | [Sync](/guides/syncs/sync-functions) |
+| `sync-employee-employment-history` | Employment histories for all employees of a configured company. Each employee-keyed record contains that employee’s employment periods, including termination and rehire. | [Sync](/guides/syncs/sync-functions) |
+| `sync-employee-home-addresses` | Effective-dated home addresses for all employees of a configured company, including courtesy withholding settings and nonblocking address warnings. | [Sync](/guides/syncs/sync-functions) |
+| `sync-employee-work-addresses` | Effective-dated work-address assignments for all employees of a configured company, with company-location references and associated address details. | [Sync](/guides/syncs/sync-functions) |
+| `sync-jobs` | Job metadata for all employees of a configured company, including job titles, work-location references, hire dates, and workers' compensation settings. Sensitive pay and compensation fields are excluded. | [Sync](/guides/syncs/sync-functions) |
+| `sync-pay-stubs` | Pay-stub summaries for all employees of a configured company, including exact pay amounts, payment dates, methods, and payroll references. Records contain metadata, not PDF content. | [Sync](/guides/syncs/sync-functions) |
+| `sync-time-off-policies` | Make company time off policy rules, activity state, memberships, and employee balances available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-time-off-requests` | Make company time off requests available with statuses, notes, requested calendar-day hours, policy references, and employee participants. | [Sync](/guides/syncs/sync-functions) |
+| `add-employee-to-holiday-pay-policy` | Enroll one existing employee in the company's whole holiday pay policy. | [Tool](/guides/tools/customize-tools) |
+| `add-employee-to-time-off-policy` | Enroll one employee in a time off policy, with an optional starting balance for a non-unlimited policy. | [Tool](/guides/tools/customize-tools) |
+| `create-company-location` | Create a company mailing, filing, or work location with a US address and phone number. | [Tool](/guides/tools/customize-tools) |
+| `create-compensation` | Create compensation for an existing job with an exact pay rate, payment unit, FLSA status, and optional minimum-wage settings. | [Tool](/guides/tools/customize-tools) |
+| `create-custom-report` | Request a custom company report with selected columns, grouping, format, and employee or payroll-data filters. | [Tool](/guides/tools/customize-tools) |
+| `create-general-ledger-report` | Request a JSON general ledger report for a payroll, optionally split by job, department, or accounting integration. | [Tool](/guides/tools/customize-tools) |
+| `create-holiday-pay-policy` | Create a company's single holiday pay policy with an explicit paid-holiday selection. | [Tool](/guides/tools/customize-tools) |
+| `create-incomplete-signatory` | Create a company signatory using minimal identity information, without collecting an SSN or promising that an invitation email is sent. | [Tool](/guides/tools/customize-tools) |
+| `create-job` | Create a job for an existing employee with a hire date and optional ownership and Washington workers' compensation settings. | [Tool](/guides/tools/customize-tools) |
+| `create-time-off-policy` | Create a vacation or sick time off policy with accrual, reset, carryover, and termination-payout rules. | [Tool](/guides/tools/customize-tools) |
+| `delete-compensation` | Delete a compensation that has not been processed on payroll. No restoration operation is documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-holiday-pay-policy` | Delete a company's holiday pay policy. No restoration operation is documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-job` | Delete a specific job held by an employee. This is not employee termination; no job restoration operation is documented. | [Tool](/guides/tools/customize-tools) |
+| `disable-time-off-policy` | Deactivate a time off policy while preserving its identity. Pending time off requests can prevent deactivation. | [Tool](/guides/tools/customize-tools) |
+| `get-accruing-time-off-hours` | Calculate the hours an employee would earn under associated time off policies for a payroll and supplied worked or used hours. | [Tool](/guides/tools/customize-tools) |
+| `get-compensation` | Get a compensation's exact pay rate, payment unit, FLSA classification, effective date, and minimum-wage associations. | [Tool](/guides/tools/customize-tools) |
+| `get-holiday-pay-policy` | Get a company's holiday selections and covered employees, or report that it has no policy. | [Tool](/guides/tools/customize-tools) |
+| `get-job` | Get an employee job's title, hire date, location reference, ownership flag, and Washington workers' compensation settings. | [Tool](/guides/tools/customize-tools) |
+| `get-location` | Get a location's address, company address roles, activity flags, timestamps, and nonblocking warnings. | [Tool](/guides/tools/customize-tools) |
+| `get-report` | Get a report request's current status and available download URLs. | [Tool](/guides/tools/customize-tools) |
+| `get-state-tax-requirements` | Get a state's tax questions, existing answers, applicability conditions, validation metadata, and effective-dated requirement sets. | [Tool](/guides/tools/customize-tools) |
+| `get-time-off-policy` | Get a time off policy's rules, activity state, employee memberships, and balances. | [Tool](/guides/tools/customize-tools) |
+| `list-company-locations` | List one page of a company's mailing, filing, and work locations. | [Tool](/guides/tools/customize-tools) |
+| `list-compensations` | List one page of a job's current compensation or all effective-dated compensation records. | [Tool](/guides/tools/customize-tools) |
+| `list-information-requests` | List a company's information requests, payroll-blocking status, and required questions. | [Tool](/guides/tools/customize-tools) |
+| `list-jobs` | List one page of an employee's job metadata without exposing compensation amounts. | [Tool](/guides/tools/customize-tools) |
+| `list-location-minimum-wages` | List minimum-wage rules for a location, optionally for a specified effective date. | [Tool](/guides/tools/customize-tools) |
+| `list-paid-holidays` | Preview the company's paid holiday date ranges for a year or the provider's next-three-years default. | [Tool](/guides/tools/customize-tools) |
+| `list-signatories` | List a company's signatory identity details and verification state without exposing an SSN. | [Tool](/guides/tools/customize-tools) |
+| `list-tax-requirements` | List states requiring company tax setup and each state's setup, default-rate, and payroll-readiness status. | [Tool](/guides/tools/customize-tools) |
+| `list-time-off-policies` | List a company's time off policies with rules, activity state, employee memberships, and balances. | [Tool](/guides/tools/customize-tools) |
+| `list-time-off-requests` | List one page of company time off requests, optionally filtered by employees, statuses, and overlapping calendar dates. | [Tool](/guides/tools/customize-tools) |
+| `list-wire-in-requests` | List one page of company wire-in funding requests, including payment linkage, amounts, deadlines, and bank transfer instructions. | [Tool](/guides/tools/customize-tools) |
+| `remove-employee-from-holiday-pay-policy` | Remove one employee's association with the company's holiday pay policy without deleting the employee or policy. | [Tool](/guides/tools/customize-tools) |
+| `remove-employee-from-time-off-policy` | Remove one employee's membership in a time off policy without deleting the employee or policy. | [Tool](/guides/tools/customize-tools) |
+| `update-employee-time-off-balance` | Replace an enrolled employee's stored balance in a limited time off policy with an absolute number of hours. | [Tool](/guides/tools/customize-tools) |
+| `update-holiday-pay-policy` | Replace the complete paid federal-holiday selection without changing employee enrollment. | [Tool](/guides/tools/customize-tools) |
+| `update-job` | Partially update a job's title, hire date, ownership flag, or Washington workers' compensation settings while preserving omitted fields. | [Tool](/guides/tools/customize-tools) |
+| `update-location` | Partially update a location's address, phone, or company filing/mailing designation while preserving omitted fields. | [Tool](/guides/tools/customize-tools) |
+| `update-state-tax-requirements` | Update selected company tax answers for a state and effective date without replacing unmentioned answers. | [Tool](/guides/tools/customize-tools) |
+| `update-time-off-policy` | Partially modify a time off policy's accrual, reset, carryover, and payout rules. | [Tool](/guides/tools/customize-tools) |

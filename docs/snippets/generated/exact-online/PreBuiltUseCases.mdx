@@ -2,53 +2,59 @@
 
 | Function name | Description | Type |
 | - | - | - |
-| `attach-file-invoice` | Attach a document/file and optionally link it to a sales invoice | [Tool](/guides/tools/customize-tools) |
-| `create-contact` | Create a new contact linked to an account | [Tool](/guides/tools/customize-tools) |
-| `create-customer` | Create a new customer/account in Exact Online. | [Tool](/guides/tools/customize-tools) |
-| `create-invoice` | Create a new sales invoice. | [Tool](/guides/tools/customize-tools) |
-| `create-item` | Create a new item/product | [Tool](/guides/tools/customize-tools) |
-| `create-purchase-invoice` | Create a new purchase invoice/entry | [Tool](/guides/tools/customize-tools) |
-| `create-sales-order` | Create a new sales order | [Tool](/guides/tools/customize-tools) |
-| `delete-contact` | Delete a contact by ID | [Tool](/guides/tools/customize-tools) |
-| `delete-customer` | Delete a customer/account by ID. | [Tool](/guides/tools/customize-tools) |
-| `delete-item` | Delete an item/product by ID. | [Tool](/guides/tools/customize-tools) |
-| `get-account` | Retrieve a single CRM account by ID. | [Tool](/guides/tools/customize-tools) |
-| `get-contact` | Retrieve a single contact by ID | [Tool](/guides/tools/customize-tools) |
-| `get-current-user` | Get the current authenticated user and their active division. | [Tool](/guides/tools/customize-tools) |
-| `get-sales-invoice` | Retrieve a single sales invoice by ID. | [Tool](/guides/tools/customize-tools) |
-| `list-accounts` | List CRM accounts (customers and/or suppliers) | [Tool](/guides/tools/customize-tools) |
-| `list-contacts` | List CRM contacts. | [Tool](/guides/tools/customize-tools) |
-| `list-divisions` | List all divisions/administrations accessible to the authenticated user. | [Tool](/guides/tools/customize-tools) |
-| `list-document-attachments` | List document attachment metadata. | [Tool](/guides/tools/customize-tools) |
-| `list-documents` | List documents (invoice PDFs, attachments) | [Tool](/guides/tools/customize-tools) |
-| `list-financial-transactions` | List financial transaction headers. | [Tool](/guides/tools/customize-tools) |
-| `list-gl-accounts` | List general ledger accounts. | [Tool](/guides/tools/customize-tools) |
-| `list-item-groups` | List logistics item groups. | [Tool](/guides/tools/customize-tools) |
-| `list-items` | List logistics items/products. | [Tool](/guides/tools/customize-tools) |
-| `list-journals` | List financial journals | [Tool](/guides/tools/customize-tools) |
-| `list-payments` | List outgoing payments from the cashflow module. | [Tool](/guides/tools/customize-tools) |
-| `list-purchase-invoices` | List purchase invoice entries. | [Tool](/guides/tools/customize-tools) |
-| `list-sales-invoices` | List sales invoices | [Tool](/guides/tools/customize-tools) |
-| `list-sales-orders` | List sales orders. | [Tool](/guides/tools/customize-tools) |
-| `list-transaction-lines` | List financial transaction line details including amounts. | [Tool](/guides/tools/customize-tools) |
-| `list-vat-codes` | List VAT/tax codes. | [Tool](/guides/tools/customize-tools) |
-| `update-contact` | Update an existing contact. | [Tool](/guides/tools/customize-tools) |
-| `update-customer` | Update an existing customer/account | [Tool](/guides/tools/customize-tools) |
-| `update-invoice` | Update a sales invoice (only Status 20 = Open invoices) | [Tool](/guides/tools/customize-tools) |
-| `update-item` | Update an existing item/product | [Tool](/guides/tools/customize-tools) |
-| `contacts` | Sync CRM contacts with incremental updates via Modified timestamp | [Sync](/guides/syncs/sync-functions) |
-| `customers` | Sync CRM accounts (customers and suppliers) with incremental updates via Modified timestamp. | [Sync](/guides/syncs/sync-functions) |
-| `divisions` | Sync divisions/administrations as full snapshot | [Sync](/guides/syncs/sync-functions) |
-| `document-attachments` | Sync document attachment metadata as full snapshot | [Sync](/guides/syncs/sync-functions) |
-| `documents` | Sync document metadata (invoices, files) with incremental updates. | [Sync](/guides/syncs/sync-functions) |
-| `financial-transactions` | Sync financial transaction headers with date-window checkpoints | [Sync](/guides/syncs/sync-functions) |
-| `gl-accounts` | Sync general ledger accounts as full snapshot. | [Sync](/guides/syncs/sync-functions) |
-| `item-groups` | Sync item groups as full snapshot (small static dataset). | [Sync](/guides/syncs/sync-functions) |
-| `items` | Sync logistics items/products with incremental updates. | [Sync](/guides/syncs/sync-functions) |
-| `journals` | Sync financial journals as full snapshot | [Sync](/guides/syncs/sync-functions) |
-| `payments` | Sync outgoing payments from the cashflow module. | [Sync](/guides/syncs/sync-functions) |
-| `purchase-invoices` | Sync purchase invoice entries with incremental updates via Modified timestamp | [Sync](/guides/syncs/sync-functions) |
-| `sales-invoices` | Sync sales invoices with incremental updates via Modified timestamp | [Sync](/guides/syncs/sync-functions) |
-| `sales-orders` | Sync sales orders with incremental updates | [Sync](/guides/syncs/sync-functions) |
-| `transaction-lines` | Sync financial transaction line details including amounts and GL account assignments. | [Sync](/guides/syncs/sync-functions) |
-| `vat-codes` | Sync VAT/tax codes as full snapshot | [Sync](/guides/syncs/sync-functions) |
+| `sync-accounts` | CRM account identities, contact information, roles, customer states and commercial discounts for a division. | [Sync](/guides/syncs/sync-functions) |
+| `sync-contacts` | Replicated CRM contacts with communication channels, mailing addresses and account relationships for a configured division. | [Sync](/guides/syncs/sync-functions) |
+| `sync-financial-transaction-lines` | Replicate financial posting lines and their entry, ledger, account, currency, VAT and allocation details for an administration. | [Sync](/guides/syncs/sync-functions) |
+| `sync-gl-accounts` | GL accounts and core posting settings for a configured administration, optionally with localized descriptions. | [Sync](/guides/syncs/sync-functions) |
+| `sync-items` | Replicate the item catalog of a configured division. | [Sync](/guides/syncs/sync-functions) |
+| `sync-payments` | Grouped payments for a configured administration, including supplier, amount, method, reference, status, and generated bank export document references. | [Sync](/guides/syncs/sync-functions) |
+| `sync-purchase-invoices` | Make a division's purchasing invoice and direct-invoice headers available with supplier, type, amounts, status and receiving warehouse. | [Sync](/guides/syncs/sync-functions) |
+| `sync-purchase-orders` | Replicate purchase order headers for an administration, including supplier, totals, and lifecycle states. | [Sync](/guides/syncs/sync-functions) |
+| `sync-receivables` | Make a division's grouped cashflow receivables, amounts and collection states available. | [Sync](/guides/syncs/sync-functions) |
+| `sync-sales-invoice-records` | Replicated sales invoice header and item-line records for one division. Each header or line remains a separate identifiable record. | [Sync](/guides/syncs/sync-functions) |
+| `create-account` | Create a CRM account with contact, address, customer/supplier roles and commercial defaults. | [Tool](/guides/tools/customize-tools) |
+| `create-contact` | Create a CRM contact belonging to an existing account. | [Tool](/guides/tools/customize-tools) |
+| `create-general-journal-entry` | Create a type-90 general journal entry with its accounting lines. | [Tool](/guides/tools/customize-tools) |
+| `create-item` | Create a catalog item with its commercial and accounting attributes. | [Tool](/guides/tools/customize-tools) |
+| `create-project` | Create a project with its billing type, customer association and optional operational restrictions. | [Tool](/guides/tools/customize-tools) |
+| `create-purchase-invoice` | Create a purchase invoice or credit with item or purchase-order lines, including direct invoices that immediately update stock and financial entries. | [Tool](/guides/tools/customize-tools) |
+| `create-purchase-order` | Create a purchase order and its item lines in one parent submission. | [Tool](/guides/tools/customize-tools) |
+| `create-quotation` | Create a customer quotation with item lines, prices, discounts and optional commercial references. | [Tool](/guides/tools/customize-tools) |
+| `get-account` | Get CRM account identity, contact details, roles, classification references and commercial defaults. | [Tool](/guides/tools/customize-tools) |
+| `get-contact` | Retrieve a CRM contact by identifier, including communication channels and mailing address. | [Tool](/guides/tools/customize-tools) |
+| `get-current-user` | Read the connected user's profile and current, accounting and dossier administration identifiers. | [Tool](/guides/tools/customize-tools) |
+| `get-general-journal-entry` | Get one general journal entry header by its entry GUID. | [Tool](/guides/tools/customize-tools) |
+| `get-gl-account` | Get a GL account's core posting and balance settings. | [Tool](/guides/tools/customize-tools) |
+| `get-item` | Get an item by its identifier in a division. | [Tool](/guides/tools/customize-tools) |
+| `get-project` | Retrieve a project's identity, customer association, billing type, budgets, and entry restrictions. | [Tool](/guides/tools/customize-tools) |
+| `get-purchase-invoice` | Retrieve a purchasing invoice or direct purchase invoice header and its supplier, amounts and status. | [Tool](/guides/tools/customize-tools) |
+| `get-purchase-order` | Get a purchase order's supplier, commercial terms, totals, and fulfillment states. | [Tool](/guides/tools/customize-tools) |
+| `get-quotation` | Get a quotation's customer, commercial terms, totals and lifecycle state. | [Tool](/guides/tools/customize-tools) |
+| `get-sales-invoice` | Read a sales invoice or credit note header with its item lines. | [Tool](/guides/tools/customize-tools) |
+| `get-sales-order` | Retrieve one sales order's header, customer references, amounts and lifecycle states. | [Tool](/guides/tools/customize-tools) |
+| `list-accounts` | List one page of CRM accounts with optional exact-match business filters. | [Tool](/guides/tools/customize-tools) |
+| `list-bank-entries` | List one page of bank-entry headers for bank or payment-service journals. | [Tool](/guides/tools/customize-tools) |
+| `list-contacts` | List one page of CRM contacts, optionally belonging to one account. | [Tool](/guides/tools/customize-tools) |
+| `list-divisions` | List one page of divisions accessible to the connected user and allowed by consent, including accountants' client divisions across licenses. | [Tool](/guides/tools/customize-tools) |
+| `list-financial-transaction-lines` | Browse financial transaction lines using supported account, entry, ledger, period and other exact-match filters. | [Tool](/guides/tools/customize-tools) |
+| `list-general-journal-entries` | List one page of general journal entry headers, excluding bank, cash, purchase and sales journal entries. | [Tool](/guides/tools/customize-tools) |
+| `list-gl-accounts` | List one page of GL accounts with posting, balance and VAT settings. | [Tool](/guides/tools/customize-tools) |
+| `list-items` | List one page of items, optionally matching catalog attributes. | [Tool](/guides/tools/customize-tools) |
+| `list-journals` | List one page of financial journal configurations. | [Tool](/guides/tools/customize-tools) |
+| `list-payment-conditions` | List one page of reusable invoice payment conditions. | [Tool](/guides/tools/customize-tools) |
+| `list-payments` | List a page of grouped payments in an administration, optionally restricted to a supplier or payment status. | [Tool](/guides/tools/customize-tools) |
+| `list-project-time-transactions` | Browse the connected user's project time transactions, including quantities, billing values and workflow states. | [Tool](/guides/tools/customize-tools) |
+| `list-projects` | Browse one page of projects in a division, optionally matching a project code or customer account. | [Tool](/guides/tools/customize-tools) |
+| `list-purchase-invoices` | Browse one page of purchasing invoices, with optional supplier and direct-invoice filtering. | [Tool](/guides/tools/customize-tools) |
+| `list-purchase-orders` | Browse one provider page of purchase order headers, optionally for a supplier. | [Tool](/guides/tools/customize-tools) |
+| `list-quotations` | Browse one page of quotations, optionally for a customer or lifecycle state. | [Tool](/guides/tools/customize-tools) |
+| `list-receivables` | Browse one page of cashflow receivables, optionally by customer and collection state. | [Tool](/guides/tools/customize-tools) |
+| `list-sales-invoices` | List one page of sales invoices and credit notes with optional customer, status and reference filters. | [Tool](/guides/tools/customize-tools) |
+| `list-vat-codes` | List VAT codes and their current calculation and usage settings. | [Tool](/guides/tools/customize-tools) |
+| `send-quotation` | Generate a quotation PDF document and ask Exact to email it directly to the quotation's customer. | [Tool](/guides/tools/customize-tools) |
+| `update-account` | Partially update CRM account contact details, address, roles, classifications and commercial defaults. | [Tool](/guides/tools/customize-tools) |
+| `update-contact` | Partially modify selected CRM contact details without intentionally replacing omitted fields. | [Tool](/guides/tools/customize-tools) |
+| `update-item` | Partially modify a catalog item's identity, description, classification, or sale and purchase settings. | [Tool](/guides/tools/customize-tools) |
+| `update-purchase-order` | Partially modify a purchase order's header without replacing its lines. | [Tool](/guides/tools/customize-tools) |
+| `update-sales-invoice` | Partially update editable sales invoice header information without replacing item lines. | [Tool](/guides/tools/customize-tools) |
+| `update-sales-order` | Partially modify an existing, noncompleted sales order header without replacing its item lines. | [Tool](/guides/tools/customize-tools) |

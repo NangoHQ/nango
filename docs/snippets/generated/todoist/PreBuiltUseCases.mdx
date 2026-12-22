@@ -2,45 +2,61 @@
 
 | Function name | Description | Type |
 | - | - | - |
-| `archive-project` | Archive a project. | [Tool](/guides/tools/customize-tools) |
-| `close-task` | Mark a task complete (close it). | [Tool](/guides/tools/customize-tools) |
-| `create-comment` | Create a comment on a task or a project | [Tool](/guides/tools/customize-tools) |
-| `create-label` | Create a personal label. | [Tool](/guides/tools/customize-tools) |
-| `create-project` | Create a project. | [Tool](/guides/tools/customize-tools) |
-| `create-section` | Create a section. | [Tool](/guides/tools/customize-tools) |
-| `create-task` | Create a task | [Tool](/guides/tools/customize-tools) |
-| `delete-comment` | Delete a comment | [Tool](/guides/tools/customize-tools) |
-| `delete-label` | Delete a personal label. | [Tool](/guides/tools/customize-tools) |
-| `delete-project` | Delete a project. | [Tool](/guides/tools/customize-tools) |
-| `delete-section` | Delete a section. | [Tool](/guides/tools/customize-tools) |
-| `delete-task` | Delete a task. | [Tool](/guides/tools/customize-tools) |
-| `filter-tasks` | List tasks matching a Todoist filter query. | [Tool](/guides/tools/customize-tools) |
-| `get-comment` | Retrieve a single comment. | [Tool](/guides/tools/customize-tools) |
-| `get-label` | Retrieve a single personal label. | [Tool](/guides/tools/customize-tools) |
-| `get-project` | Retrieve a single project. | [Tool](/guides/tools/customize-tools) |
-| `get-section` | Retrieve a single section. | [Tool](/guides/tools/customize-tools) |
-| `get-task` | Retrieve a single task. | [Tool](/guides/tools/customize-tools) |
-| `list-comments` | List comments on a task or a project. | [Tool](/guides/tools/customize-tools) |
-| `list-completed-tasks-by-completion-date` | List tasks completed within a date range, filtered by when they were completed. | [Tool](/guides/tools/customize-tools) |
-| `list-completed-tasks-by-due-date` | List tasks completed within a date range, filtered by their original due date. | [Tool](/guides/tools/customize-tools) |
-| `list-labels` | List the current user's personal labels. | [Tool](/guides/tools/customize-tools) |
-| `list-projects` | List projects. | [Tool](/guides/tools/customize-tools) |
-| `list-sections` | List sections, optionally scoped to a project. | [Tool](/guides/tools/customize-tools) |
-| `list-shared-labels` | List label names currently used across the user's tasks (not necessarily backed by a personal Label object). | [Tool](/guides/tools/customize-tools) |
-| `list-tasks` | List active (non-completed) Todoist tasks. | [Tool](/guides/tools/customize-tools) |
-| `move-task` | Move a task to a different project, section, or parent task. | [Tool](/guides/tools/customize-tools) |
-| `quick-add-task` | Create a task from a single natural-language string (Todoist's quick-add parser: due dates, #project, @label, assignee, priority all parsed from text). | [Tool](/guides/tools/customize-tools) |
-| `remove-shared-label` | Remove a label string from every task that references it | [Tool](/guides/tools/customize-tools) |
-| `rename-shared-label` | Rename a label string across every task that references it. | [Tool](/guides/tools/customize-tools) |
-| `reopen-task` | Reopen (uncomplete) a task. | [Tool](/guides/tools/customize-tools) |
-| `unarchive-project` | Unarchive a project. | [Tool](/guides/tools/customize-tools) |
-| `update-comment` | Update a comment's content. | [Tool](/guides/tools/customize-tools) |
-| `update-label` | Update a personal label's name, color, order, or favorite flag. | [Tool](/guides/tools/customize-tools) |
-| `update-project` | Update a project's fields (name, color, favorite, view style, description). | [Tool](/guides/tools/customize-tools) |
-| `update-section` | Rename a section. | [Tool](/guides/tools/customize-tools) |
-| `update-task` | Update a task's fields (content, description, labels, due date, priority, deadline, duration). | [Tool](/guides/tools/customize-tools) |
-| `comments` | Sync comments across all known tasks and projects. | [Sync](/guides/syncs/sync-functions) |
-| `labels` | Sync personal labels. | [Sync](/guides/syncs/sync-functions) |
-| `projects` | Sync projects. | [Sync](/guides/syncs/sync-functions) |
-| `sections` | Sync sections. | [Sync](/guides/syncs/sync-functions) |
-| `tasks` | Sync active (non-completed) tasks. | [Sync](/guides/syncs/sync-functions) |
+| `sync-activities` | Available activity events with affected objects, actors, time, parent references, and event-specific details. Access and historical retention depend on the user's Todoist plan. | [Sync](/guides/syncs/sync-functions) |
+| `sync-comments` | Comments for one selected task or project, including text, attachment metadata, authors, recipients, posting time, deletion flag and reactions. Availability depends on the user's plan. | [Sync](/guides/syncs/sync-functions) |
+| `sync-current-user` | Make the connected user's identity and basic account profile available as one replicated record, not a directory of other users. | [Sync](/guides/syncs/sync-functions) |
+| `sync-labels` | The connected user's personal labels, including names, colors, list positions, and favorite status. | [Sync](/guides/syncs/sync-functions) |
+| `sync-projects` | Make accessible active and archived personal and workspace project records available with content, location, lifecycle, ordering and connected-user access metadata. | [Sync](/guides/syncs/sync-functions) |
+| `sync-reminders` | Make active task-reminder records available with owning task, recipient, urgency, relative offset and absolute scheduling details. | [Sync](/guides/syncs/sync-functions) |
+| `sync-sections` | A collection of accessible active Todoist sections with project membership, text, ordering and lifecycle metadata. | [Sync](/guides/syncs/sync-functions) |
+| `sync-tasks` | A collection of accessible active Todoist tasks with content, hierarchy, assignment, scheduling, ordering and lifecycle metadata. | [Sync](/guides/syncs/sync-functions) |
+| `sync-workspace-users` | Make workspace-user membership records available with user identity, workspace role, and member profile details. The source is not accessible to guests. | [Sync](/guides/syncs/sync-functions) |
+| `sync-workspaces` | Make member workspace records available with identity, membership, access settings, profile properties, and creation time. Requires data:read or data:read_write. | [Sync](/guides/syncs/sync-functions) |
+| `archive-project` | Archive a project without deleting it; workspace archival affects all workspace users, while personal archival affects the initiating user. | [Tool](/guides/tools/customize-tools) |
+| `create-comment` | Create a comment on one task or project, optionally attaching an existing file URL and notifying selected users. | [Tool](/guides/tools/customize-tools) |
+| `create-label` | Create a personal label with optional color, favorite status, and list position. | [Tool](/guides/tools/customize-tools) |
+| `create-project` | Create a personal project, personal subproject or workspace project with its initial content and appearance. | [Tool](/guides/tools/customize-tools) |
+| `create-reminder` | Create a relative or absolute task reminder, optionally for a project collaborator, with email or push delivery and optional urgency. | [Tool](/guides/tools/customize-tools) |
+| `create-section` | Create a named section in a project, optionally with a description and position. | [Tool](/guides/tools/customize-tools) |
+| `create-task` | Create a task with explicit content, location, labels, assignment, schedule, deadline and duration. | [Tool](/guides/tools/customize-tools) |
+| `create-task-quick` | Create a task using Todoist Quick Add natural-language syntax, optionally adding a comment and reminders. | [Tool](/guides/tools/customize-tools) |
+| `delete-comment` | Delete one task or project comment. No restoration capability is promised. | [Tool](/guides/tools/customize-tools) |
+| `delete-label` | Delete a personal label and remove every instance of that label from tasks. | [Tool](/guides/tools/customize-tools) |
+| `delete-project` | Delete a project and all of its sections and tasks. This contract provides no recovery for deleted projects. | [Tool](/guides/tools/customize-tools) |
+| `delete-reminder` | Delete a reminder without deleting or changing its owning task. This contract provides no reminder-restore action. | [Tool](/guides/tools/customize-tools) |
+| `delete-section` | Delete a section and all its tasks. Recovery is not promised. | [Tool](/guides/tools/customize-tools) |
+| `delete-task` | Delete a task and all its subtasks. Recovery is not promised. | [Tool](/guides/tools/customize-tools) |
+| `get-comment` | Get a task or project comment by its current Todoist identifier. | [Tool](/guides/tools/customize-tools) |
+| `get-current-user` | Get the connected user's identity, account indicators, subscription information, scheduling preferences, and productivity totals, excluding credentials. | [Tool](/guides/tools/customize-tools) |
+| `get-label` | Get a personal label by its identifier. | [Tool](/guides/tools/customize-tools) |
+| `get-productivity-stats` | Get connected-user completion totals, daily and weekly project breakdowns, Karma history, goals, and streaks. | [Tool](/guides/tools/customize-tools) |
+| `get-project` | Get a project's content, location, lifecycle, access and presentation metadata by identifier. | [Tool](/guides/tools/customize-tools) |
+| `get-project-data` | Get a project's metadata and the task, section, and comment content included by the full-project data endpoint. | [Tool](/guides/tools/customize-tools) |
+| `get-section` | Get a section's content, project membership, ordering and lifecycle state by ID. | [Tool](/guides/tools/customize-tools) |
+| `get-task` | Get one active task with its text, hierarchy, assignment, schedule, lifecycle and ordering. | [Tool](/guides/tools/customize-tools) |
+| `get-workspace` | Get a workspace's identity, connected-user membership, access settings, and logo by ID. | [Tool](/guides/tools/customize-tools) |
+| `list-activities` | List one page of activity events, optionally filtered by affected objects, actors, workspace, event types, and time. | [Tool](/guides/tools/customize-tools) |
+| `list-comments` | List one page of comments on a task or project, including text, attachment metadata, authors, recipients, deletion flags and reactions. | [Tool](/guides/tools/customize-tools) |
+| `list-completed-tasks` | List one page of completed tasks using a completion-time range, a due-time range, or the provider's unbounded-history route. | [Tool](/guides/tools/customize-tools) |
+| `list-folders` | List one page of folders in a workspace, including their shared ordering keys. | [Tool](/guides/tools/customize-tools) |
+| `list-labels` | List one page of the connected user's personal labels in label-list order. | [Tool](/guides/tools/customize-tools) |
+| `list-project-collaborators` | List one page of collaborator identifiers, names and email addresses for a project accessible to the connected user. | [Tool](/guides/tools/customize-tools) |
+| `list-projects` | List one page of active personal and workspace projects accessible to the connected user. | [Tool](/guides/tools/customize-tools) |
+| `list-reminders` | List one page of active reminders, optionally restricted to one task. | [Tool](/guides/tools/customize-tools) |
+| `list-sections` | List one page of active sections, optionally restricted to a project or workspace. | [Tool](/guides/tools/customize-tools) |
+| `list-shared-labels` | List one page of unique shared label names appearing on active tasks. | [Tool](/guides/tools/customize-tools) |
+| `list-tasks` | List one page of active tasks with optional project, section, parent, label and task-ID restrictions. | [Tool](/guides/tools/customize-tools) |
+| `list-workspace-projects` | List one page of active or archived projects in a workspace, including visible active projects the user has not joined. | [Tool](/guides/tools/customize-tools) |
+| `list-workspace-users` | List one page of workspace-user memberships for one workspace or all workspaces the connected user belongs to. Guests cannot use this operation. | [Tool](/guides/tools/customize-tools) |
+| `move-task` | Move a task to a project, section or parent task without copying it. | [Tool](/guides/tools/customize-tools) |
+| `restore-task` | Restore a completed task from history, also reinstating its ancestor tasks or sections. | [Tool](/guides/tools/customize-tools) |
+| `search-projects` | Find one page of active projects by case-insensitive name matching, with optional wildcards. | [Tool](/guides/tools/customize-tools) |
+| `search-tasks` | Find one page of tasks matching a Todoist filter expression. | [Tool](/guides/tools/customize-tools) |
+| `update-comment` | Replace the text of an existing comment without changing its parent or attachment. | [Tool](/guides/tools/customize-tools) |
+| `update-label` | Partially update a personal label's name, color, favorite status, or list position. | [Tool](/guides/tools/customize-tools) |
+| `update-project` | Partially update a project's content, appearance, favorite or collapsed setting, or personal-project display order. | [Tool](/guides/tools/customize-tools) |
+| `update-reminder` | Partially update a reminder's timing, recipient, delivery service or urgency without changing its owning task or reminder type. | [Tool](/guides/tools/customize-tools) |
+| `update-section` | Change a section's name, description, position or collapsed state without replacing omitted fields. | [Tool](/guides/tools/customize-tools) |
+| `update-task` | Partially change task content, labels, assignment, scheduling, deadline, duration and view positions. | [Tool](/guides/tools/customize-tools) |
+| `update-task-completion` | Complete a regular task and its subtasks, or advance a recurring task to its next occurrence. | [Tool](/guides/tools/customize-tools) |
+| `upload-file` | Upload a small file and return its attachment-ready metadata, optionally applying workspace-specific limits through a project. | [Tool](/guides/tools/customize-tools) |

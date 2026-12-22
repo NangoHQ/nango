@@ -15,8 +15,10 @@ import type { DBFunctionConfigVersion, DBSyncConfig } from '@nangohq/types';
 const route = '/connections/:connectionId/tools/:name/calls';
 const name = 'calendar_delete_event';
 const input = { eventId: 'event123' };
-const catalogActionName = 'add-issue-comment';
-const catalogActionInput = { owner: 'NangoHQ', repo: 'nango', issue_number: 1, body: 'Test comment' };
+/** A provider whose catalog still publishes legacy actions. */
+const legacyCatalogProvider = 'anthropic';
+const catalogActionName = 'create-message';
+const catalogActionInput = { model: 'claude-3-5-sonnet-20241022', max_tokens: 64, messages: [{ role: 'user', content: 'Hello' }] };
 let api: Awaited<ReturnType<typeof runServer>>;
 
 const version = {
@@ -39,13 +41,13 @@ const version = {
     }
 } satisfies Omit<DBFunctionConfigVersion, 'id' | 'function_config_id' | 'created_at' | 'updated_at' | 'deleted_at'>;
 
-async function seedTool(toolName = name) {
+async function seedTool(toolName = name, provider = 'github') {
     const seed = await seeders.seedAccountEnvAndUser();
     await db
         .knex('customer_keys')
         .where({ id: seed.apiKey.id })
         .update({ scopes: ['environment:tools:call'] });
-    const integration = await seeders.createConfigSeed(seed.env, 'github', 'github');
+    const integration = await seeders.createConfigSeed(seed.env, provider, provider);
     const connection = await seeders.createConnectionSeed({ env: seed.env, provider: integration.unique_key, connectionId: randomUUID() });
     const [fn] = (
         await functionConfigService.upsert(db.knex, [{ environmentId: seed.env.id, integrationId: integration.unique_key, name: toolName, version }])
@@ -158,9 +160,9 @@ describe(`POST ${route}`, () => {
     });
 
     it('falls back to a catalog action', async () => {
-        const seed = await seedTool();
+        const seed = await seedTool(name, legacyCatalogProvider);
         vi.mocked(getFlags().hasCatalogTools).mockResolvedValue(true);
-        const tool = listCatalogTools('github').find((tool) => tool.name === catalogActionName);
+        const tool = listCatalogTools(legacyCatalogProvider).find((tool) => tool.name === catalogActionName);
         expect(tool).toBeDefined();
         const response = await api.fetch(route, {
             method: 'POST',
@@ -177,9 +179,9 @@ describe(`POST ${route}`, () => {
     it.each([
         { name: 'JSON-encoded input', input: JSON.stringify(catalogActionInput) },
         { name: 'missing required fields', input: {} },
-        { name: 'wrong property types', input: { ...catalogActionInput, issue_number: 'one' } }
+        { name: 'wrong property types', input: { ...catalogActionInput, max_tokens: 'one' } }
     ])('passes $name through to a legacy catalog action', async ({ input: invalidInput }) => {
-        const seed = await seedTool();
+        const seed = await seedTool(name, legacyCatalogProvider);
         vi.mocked(getFlags().hasCatalogTools).mockResolvedValue(true);
         const response = await api.fetch(route, {
             method: 'POST',
@@ -221,8 +223,8 @@ describe(`POST ${route}`, () => {
     });
 
     it.each(['deployed', 'catalog'] as const)('rejects a disabled function instead of falling back to a %s action', async (actionType) => {
-        const toolName = actionType === 'catalog' ? listCatalogTools('github')[0]!.name : name;
-        const seed = await seedTool(toolName);
+        const toolName = actionType === 'catalog' ? listCatalogTools(legacyCatalogProvider)[0]!.name : name;
+        const seed = await seedTool(toolName, legacyCatalogProvider);
         if (actionType === 'catalog') {
             vi.mocked(getFlags().hasCatalogTools).mockResolvedValue(true);
         } else {
@@ -478,11 +480,11 @@ describe(`POST ${route}`, () => {
     });
 
     it('sends the usage event for a fallback action that ran, and none for a deduped call', async () => {
-        const seed = await seedTool();
+        const seed = await seedTool(name, legacyCatalogProvider);
         vi.mocked(getFlags().hasCatalogTools).mockResolvedValue(true);
         const publish = vi.spyOn(pubsub.publisher, 'publish').mockResolvedValue(Ok(undefined));
         const usageEvents = () => publish.mock.calls.filter(([event]) => event.type === 'usage.actions').length;
-        const tool = listCatalogTools('github')[0]!;
+        const tool = listCatalogTools(legacyCatalogProvider)[0]!;
         const call = () =>
             api.fetch(route, {
                 method: 'POST',
@@ -504,12 +506,12 @@ describe(`POST ${route}`, () => {
     });
 
     it('sends the dedup key to a fallback action and returns 409 when the key was already used', async () => {
-        const seed = await seedTool();
+        const seed = await seedTool(name, legacyCatalogProvider);
         vi.mocked(getFlags().hasCatalogTools).mockResolvedValue(true);
         vi.mocked(Orchestrator.prototype.triggerAction).mockResolvedValue(
             Ok({ debounced: { status: 'succeeded', completedAt: '2026-12-09T10:00:00.000Z', output: { deleted: true } } })
         );
-        const tool = listCatalogTools('github')[0]!;
+        const tool = listCatalogTools(legacyCatalogProvider)[0]!;
         const response = await api.fetch(route, {
             method: 'POST',
             token: seed.apiKey.secret,

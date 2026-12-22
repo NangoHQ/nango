@@ -386,7 +386,7 @@ describe('POST /mcp management server', () => {
             logo_url: expect.stringMatching('/images/template-logos/github.svg$')
         });
         expect(res.json.result.structuredContent.templates.length).toBeGreaterThan(0);
-        expect(res.json.result.structuredContent.templates).toContainEqual(expect.objectContaining({ name: 'issues', type: 'sync' }));
+        expect(res.json.result.structuredContent.templates).toContainEqual(expect.objectContaining({ name: 'sync-issues', type: 'sync' }));
     });
 
     it('returns public provider errors for invalid arguments and unknown providers', async () => {
@@ -595,8 +595,8 @@ describe('POST /mcp management server', () => {
     it('lists filtered functions for an integration', async () => {
         vi.spyOn(getFlags(), 'hasCatalogTools').mockResolvedValue(true);
         const { secret, env } = await createKeyWithScopes(['environment:functions:list']);
-        const integration = await seeders.createConfigSeed(env, 'github', 'github');
-        const connection = await seeders.createConnectionSeed({ env, provider: 'github' });
+        const integration = await seeders.createConfigSeed(env, 'anthropic', 'anthropic');
+        const connection = await seeders.createConnectionSeed({ env, provider: 'anthropic' });
         if (!integration.id) {
             throw new Error('Integration seed has no ID');
         }
@@ -604,14 +604,14 @@ describe('POST /mcp management server', () => {
             connectionId: connection.id,
             environment_id: env.id,
             nango_config_id: integration.id,
-            sync_name: 'create-issue',
+            sync_name: 'create-message',
             type: 'action'
         });
         await seeders.createSyncSeeds({
             connectionId: connection.id,
             environment_id: env.id,
             nango_config_id: integration.id,
-            sync_name: 'sync-issues',
+            sync_name: 'sync-messages',
             type: 'sync'
         });
         await seeders.createSyncSeeds({
@@ -640,21 +640,21 @@ describe('POST /mcp management server', () => {
             };
         };
 
-        const allActions = await listFunctions({ integration_id: 'github', type: 'action', page: 0, limit: 100 });
+        const allActions = await listFunctions({ integration_id: 'anthropic', type: 'action', page: 0, limit: 100 });
         expect(allActions.data.every((fn) => fn.type === 'action')).toBe(true);
-        expect(allActions.data.some((fn) => fn.name === 'sync-issues')).toBe(false);
+        expect(allActions.data.some((fn) => fn.name === 'sync-messages')).toBe(false);
         expect(allActions.data.some((fn) => fn.name === 'create-user' && fn.source !== 'tools-catalog')).toBe(true);
-        expect(allActions.data.some((fn) => fn.name === 'create-issue' && fn.source !== 'tools-catalog')).toBe(true);
-        expect(allActions.data.some((fn) => fn.name === 'list-issues' && fn.source === 'tools-catalog')).toBe(true);
+        expect(allActions.data.some((fn) => fn.name === 'create-message' && fn.source !== 'tools-catalog')).toBe(true);
+        expect(allActions.data.some((fn) => fn.name === 'list-message-batches' && fn.source === 'tools-catalog')).toBe(true);
         expect(new Set(allActions.data.map((fn) => fn.name)).size).toBe(allActions.data.length);
 
-        const searched = await listFunctions({ integration_id: 'github', type: 'action', search: 'issue', page: 0, limit: 100 });
-        const expected = allActions.data.filter((fn) => fn.name.toLowerCase().includes('issue'));
+        const searched = await listFunctions({ integration_id: 'anthropic', type: 'action', search: 'message', page: 0, limit: 100 });
+        const expected = allActions.data.filter((fn) => fn.name.toLowerCase().includes('message'));
         expect(searched.data.map((fn) => fn.name)).toEqual(expected.map((fn) => fn.name));
         expect(searched.pagination).toStrictEqual({ total: expected.length, page: 0, limit: 100 });
         expect(searched.data.some((fn) => fn.name === 'create-user')).toBe(false);
-        expect(searched.data.some((fn) => fn.name === 'create-issue' && fn.source !== 'tools-catalog')).toBe(true);
-        expect(searched.data.some((fn) => fn.name === 'list-issues' && fn.source === 'tools-catalog')).toBe(true);
+        expect(searched.data.some((fn) => fn.name === 'create-message' && fn.source !== 'tools-catalog')).toBe(true);
+        expect(searched.data.some((fn) => fn.name === 'list-message-batches' && fn.source === 'tools-catalog')).toBe(true);
     });
 
     it('returns public errors for invalid function arguments and missing integrations', async () => {
@@ -721,7 +721,7 @@ describe('POST /mcp management server', () => {
         try {
             const result = await client.callTool({
                 name: 'deploy_template',
-                arguments: { integration_id: 'airtable', template: 'tables' }
+                arguments: { integration_id: 'airtable', template: 'sync-table-schemas' }
             });
             expect(result.structuredContent).toStrictEqual({
                 id: expect.any(String),
@@ -737,7 +737,7 @@ describe('POST /mcp management server', () => {
                 id: deploymentId,
                 status: 'success',
                 integration_id: 'airtable',
-                function_name: 'tables',
+                function_name: 'sync-table-schemas',
                 function_type: 'sync'
             });
             expect(parseClientToolText(status)).toStrictEqual(status.structuredContent);
@@ -751,7 +751,7 @@ describe('POST /mcp management server', () => {
                     environment: { id: env.uuid, display: env.name },
                     resource: 'function',
                     action: 'deployed',
-                    targets: [{ type: 'function', id: 'tables' }],
+                    targets: [{ type: 'function', id: 'sync-table-schemas' }],
                     metadata: { providerConfigKey: 'airtable' },
                     context: { interface: 'mcp' },
                     outcome: 'success'
@@ -773,7 +773,7 @@ describe('POST /mcp management server', () => {
                 method: 'tools/call',
                 params: {
                     name: 'deploy_template',
-                    arguments: { integration_id: 'airtable', template: 'tables', code: 'not allowed' }
+                    arguments: { integration_id: 'airtable', template: 'sync-table-schemas', code: 'not allowed' }
                 }
             }
         });

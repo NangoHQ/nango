@@ -2,39 +2,326 @@
 
 | Function name | Description | Type |
 | - | - | - |
-| `create-ad-group-ad` | Create an ad inside an ad group. | [Tool](/guides/tools/customize-tools) |
-| `create-ad-group` | Create an ad group in an existing Google Ads campaign | [Tool](/guides/tools/customize-tools) |
-| `create-campaign-budget` | Create a campaign budget for one or more campaigns. | [Tool](/guides/tools/customize-tools) |
-| `create-campaign-location-criterion` | Add geographic location targeting to a campaign using a geo target constant. | [Tool](/guides/tools/customize-tools) |
-| `create-campaign-negative-keyword` | Add a negative keyword criterion at the campaign level. | [Tool](/guides/tools/customize-tools) |
-| `create-campaign` | Create a campaign that references an existing budget. | [Tool](/guides/tools/customize-tools) |
-| `create-conversion-action` | Create a conversion action for tracking conversions. | [Tool](/guides/tools/customize-tools) |
-| `create-keyword-criterion` | Add a positive keyword criterion to an ad group. | [Tool](/guides/tools/customize-tools) |
-| `create-negative-keyword` | Add a negative keyword criterion to an ad group so its ads stop showing for that term. | [Tool](/guides/tools/customize-tools) |
-| `generate-keyword-ideas` | Generate keyword ideas and search volume/competition metrics from a seed keyword list or URL. | [Tool](/guides/tools/customize-tools) |
-| `list-accessible-customers` | List customer accounts directly accessible to the authenticated user. | [Tool](/guides/tools/customize-tools) |
-| `remove-ad-group-ad` | Remove an ad from an ad group by resource name. | [Tool](/guides/tools/customize-tools) |
-| `remove-ad-group` | Remove an ad group by resource name. | [Tool](/guides/tools/customize-tools) |
-| `remove-campaign-budget` | Remove an unused campaign budget by resource name. | [Tool](/guides/tools/customize-tools) |
-| `remove-campaign-criterion` | Remove a campaign-level criterion (negative keyword or location target) by resource name. | [Tool](/guides/tools/customize-tools) |
-| `remove-campaign` | Remove a campaign by resource name. | [Tool](/guides/tools/customize-tools) |
-| `remove-conversion-action` | Remove a conversion action by resource name. | [Tool](/guides/tools/customize-tools) |
-| `remove-keyword-criterion` | Remove a keyword criterion from an ad group. | [Tool](/guides/tools/customize-tools) |
-| `search-google-ads` | Run a GAQL query and return paged Google Ads rows. | [Tool](/guides/tools/customize-tools) |
-| `search-stream-google-ads` | Run a GAQL query with streamed results | [Tool](/guides/tools/customize-tools) |
-| `suggest-geo-target-constants` | Look up geo target constant resource names for location names or codes, for use in campaign location targeting. | [Tool](/guides/tools/customize-tools) |
-| `update-ad-group-ad` | Update mutable fields on an ad group ad | [Tool](/guides/tools/customize-tools) |
-| `update-ad-group` | Update mutable fields on an ad group. | [Tool](/guides/tools/customize-tools) |
-| `update-campaign-budget` | Update mutable fields on a campaign budget. | [Tool](/guides/tools/customize-tools) |
-| `update-campaign` | Update mutable campaign settings. | [Tool](/guides/tools/customize-tools) |
-| `update-conversion-action` | Update mutable fields on a conversion action | [Tool](/guides/tools/customize-tools) |
-| `update-keyword-criterion` | Update mutable fields on an ad group keyword criterion. | [Tool](/guides/tools/customize-tools) |
-| `validate-google-ads-mutate` | Validate a mutate request without applying changes. | [Tool](/guides/tools/customize-tools) |
-| `accessible-customers` | Sync directly accessible Google Ads customer accounts | [Sync](/guides/syncs/sync-functions) |
-| `ad-group-ads` | Sync ad group ads for customer accounts in scope. | [Sync](/guides/syncs/sync-functions) |
-| `ad-groups` | Sync ad groups for customer accounts in scope. | [Sync](/guides/syncs/sync-functions) |
-| `campaign-budgets` | Sync campaign budgets for customer accounts in scope | [Sync](/guides/syncs/sync-functions) |
-| `campaign-criteria` | Sync campaign-level criteria (negative keywords and location targeting) for customer accounts in scope. | [Sync](/guides/syncs/sync-functions) |
-| `campaigns` | Sync campaigns for customer accounts in scope. | [Sync](/guides/syncs/sync-functions) |
-| `conversion-actions` | Sync conversion actions configured on customer accounts in scope | [Sync](/guides/syncs/sync-functions) |
-| `keyword-criteria` | Sync ad group keyword criteria for customer accounts in scope | [Sync](/guides/syncs/sync-functions) |
+| `sync-accessible-customers` | Make directly accessible customer references available as records, without customer details or recursive manager descendants. | [Sync](/guides/syncs/sync-functions) |
+| `sync-ad-fields` | Google Ads field and resource metadata for query construction, including data types, query flags, enum values, and compatibility relationships. | [Sync](/guides/syncs/sync-functions) |
+| `sync-benchmark-locations` | Geographic reference records supported for benchmark analysis, identified by their geographic target resource names. | [Sync](/guides/syncs/sync-functions) |
+| `sync-benchmark-products` | Advertising product reference records supported for benchmark analysis, including their marketing objectives. | [Sync](/guides/syncs/sync-functions) |
+| `sync-benchmark-sources` | Industry vertical and product/service category reference records for benchmark analysis, preserving namespaces, hierarchy and category paths. | [Sync](/guides/syncs/sync-functions) |
+| `sync-labels` | Make a Google Ads customer's label definitions available, including their identities, lifecycle statuses, text descriptions, and background colors. Label assignments to other resources are not part of this dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-operations` | Make a Google Ads customer's long-running operation states, service-specific metadata, and available success or failure results available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-payments-accounts` | Make accessible payments accounts available for the hierarchy between the connection's login customer and a configured serving customer, inclusive. | [Sync](/guides/syncs/sync-functions) |
+| `sync-plannable-locations` | Geographic reference records supported for reach planning, including country and parent-country information. | [Sync](/guides/syncs/sync-functions) |
+| `sync-plannable-products` | Location-scoped reach-planning product records with payment attributes, objectives and all documented targeting dimensions. | [Sync](/guides/syncs/sync-functions) |
+| `sync-plannable-user-interests` | Make the reach-plannable interest taxonomy available for a configured Google Ads customer, including display names, hierarchy paths, and taxonomy types. | [Sync](/guides/syncs/sync-functions) |
+| `sync-plannable-user-lists` | Make a customer's user-list planning eligibility available, including unplannable lists, list types, and applicable CRM data-source metadata. This dataset does not contain list members. | [Sync](/guides/syncs/sync-functions) |
+| `add-asset-set-to-campaign` | Link an existing asset set to a campaign without moving its assets. | [Tool](/guides/tools/customize-tools) |
+| `add-asset-set-to-customer` | Associate an existing asset set with a customer account. | [Tool](/guides/tools/customize-tools) |
+| `add-asset-to-asset-group` | Attach an existing asset to an asset group in a creative role. | [Tool](/guides/tools/customize-tools) |
+| `add-asset-to-asset-set` | Associate an existing creative asset with an asset set. | [Tool](/guides/tools/customize-tools) |
+| `add-asset-to-campaign` | Associate an existing asset with a campaign in a selected creative role. | [Tool](/guides/tools/customize-tools) |
+| `add-asset-to-customer` | Associate an existing asset with a customer account for a chosen role. | [Tool](/guides/tools/customize-tools) |
+| `add-customer-type-to-user-list` | Attach a customer classification to an existing user list without uploading or changing its members. | [Tool](/guides/tools/customize-tools) |
+| `add-incentive-to-customer` | Apply a selected incentive to an Ads customer in its billing country. | [Tool](/guides/tools/customize-tools) |
+| `add-label-to-campaign` | Attach an existing label to a campaign. | [Tool](/guides/tools/customize-tools) |
+| `add-label-to-customer` | Associate an existing label with one customer account. | [Tool](/guides/tools/customize-tools) |
+| `add-local-services-lead-conversation-entry` | Append a text conversation entry to a Local Services lead. | [Tool](/guides/tools/customize-tools) |
+| `add-operations-to-batch-job` | Queue up to 100 typed campaign-budget assignments or resource removals without running the job. | [Tool](/guides/tools/customize-tools) |
+| `add-shared-set-to-campaign` | Associate an existing shared set with a campaign. | [Tool](/guides/tools/customize-tools) |
+| `batch-add-asset-sets-to-ad-groups` | Link up to 100 existing asset sets to ad groups without copying either resource. | [Tool](/guides/tools/customize-tools) |
+| `batch-add-assets-to-asset-groups` | Attach up to 100 existing creative assets to role-specific asset-group placements. | [Tool](/guides/tools/customize-tools) |
+| `batch-add-labels-to-ad-group-ads` | Attach existing labels to up to 100 ad-group ads in one all-valid transaction. | [Tool](/guides/tools/customize-tools) |
+| `batch-add-labels-to-ad-group-criteria` | Attach existing labels to up to 100 ad-group criteria. | [Tool](/guides/tools/customize-tools) |
+| `batch-add-local-services-lead-conversation-entries` | Append up to 100 conversation entries to leads in one Local Services account. | [Tool](/guides/tools/customize-tools) |
+| `batch-add-user-list-members` | Append up to 10 Customer Match member records with consent and optional lifecycle attributes. | [Tool](/guides/tools/customize-tools) |
+| `batch-create-ad-group-ads` | Create up to 50 responsive search ads using ordinary headlines, descriptions, URLs, and optional pinning. | [Tool](/guides/tools/customize-tools) |
+| `batch-create-ad-group-bid-modifiers` | Create up to 100 device or hotel-booking bid modifiers. | [Tool](/guides/tools/customize-tools) |
+| `batch-create-ad-group-criteria` | Create up to 100 positive targets or negative exclusions, including keyword, audience, demographic, webpage, and specialized travel or retail criteria. | [Tool](/guides/tools/customize-tools) |
+| `batch-create-ad-group-criterion-customizers` | Assign formatted customizer values to up to 100 keyword criteria. | [Tool](/guides/tools/customize-tools) |
+| `batch-create-ad-groups` | Create up to 100 ad groups with campaign ownership, bidding, targeting, and specialized format controls. | [Tool](/guides/tools/customize-tools) |
+| `batch-create-ad-parameters` | Create up to 100 formatted numeric insertion parameters for ad-group criteria. | [Tool](/guides/tools/customize-tools) |
+| `batch-create-asset-group-listing-group-filters` | Create up to 100 product-brand listing-filter nodes together in one tree-validated request. | [Tool](/guides/tools/customize-tools) |
+| `batch-create-campaign-reservations` | Book or hold inventory for up to two reservation campaigns. | [Tool](/guides/tools/customize-tools) |
+| `batch-create-customizer-attributes` | Create up to 50 ad-customizer attribute definitions in one all-or-nothing request. | [Tool](/guides/tools/customize-tools) |
+| `batch-create-keyword-plan-ad-group-keywords` | Create up to 100 keywords in one planning ad group in an all-or-nothing native request. | [Tool](/guides/tools/customize-tools) |
+| `batch-create-keyword-plan-campaign-keywords` | Create up to 100 campaign-level negative planning keywords atomically. | [Tool](/guides/tools/customize-tools) |
+| `batch-create-keyword-plans` | Create up to 100 keyword-planning containers in one transaction. | [Tool](/guides/tools/customize-tools) |
+| `batch-create-labels` | Create up to 100 label definitions in one customer transaction. | [Tool](/guides/tools/customize-tools) |
+| `batch-create-recommendation-applications` | Apply up to 100 recommendations using provider defaults, optionally allowing partial success. | [Tool](/guides/tools/customize-tools) |
+| `batch-create-recommendation-subscriptions` | Create up to 100 recommendation automation subscriptions in one transaction. | [Tool](/guides/tools/customize-tools) |
+| `batch-create-remarketing-actions` | Create up to 100 named remarketing actions in one transaction. | [Tool](/guides/tools/customize-tools) |
+| `batch-create-shareable-previews` | Generate preview links for up to 20 eligible targets in one native request. | [Tool](/guides/tools/customize-tools) |
+| `batch-create-shared-keyword-criteria` | Create up to 100 keyword criteria in one shared set as a native transaction. | [Tool](/guides/tools/customize-tools) |
+| `batch-delete-ad-group-ads` | Remove up to 100 ad-group ads from advertising use; restoration is not promised. | [Tool](/guides/tools/customize-tools) |
+| `batch-delete-ad-group-bid-modifiers` | Remove up to 100 explicit ad-group bid modifiers; this is not device opt-out. | [Tool](/guides/tools/customize-tools) |
+| `batch-delete-ad-group-criteria` | Remove up to 100 explicit positive targets or negative exclusions. | [Tool](/guides/tools/customize-tools) |
+| `batch-delete-ad-groups` | Remove up to 100 ad groups from advertising use; restoration is not promised. | [Tool](/guides/tools/customize-tools) |
+| `batch-delete-ad-parameters` | Remove up to 100 insertion parameter resources without deleting criteria or ads. | [Tool](/guides/tools/customize-tools) |
+| `batch-delete-campaigns` | Remove up to 50 campaigns from one account in one native request. | [Tool](/guides/tools/customize-tools) |
+| `batch-delete-experiments` | Remove up to 50 experiment definitions in one all-or-nothing request. | [Tool](/guides/tools/customize-tools) |
+| `batch-delete-keyword-plans` | Remove up to 100 keyword-planning containers in one transaction. | [Tool](/guides/tools/customize-tools) |
+| `batch-delete-labels` | Remove up to 100 label definitions in one transaction. | [Tool](/guides/tools/customize-tools) |
+| `batch-delete-youtube-video-uploads` | Request removal of up to 20 API-uploaded YouTube videos and return only confirmed removals. | [Tool](/guides/tools/customize-tools) |
+| `batch-enable-campaigns-brand-guidelines` | Enable Brand Guidelines for up to ten Performance Max campaigns using automatic brand-asset selection. | [Tool](/guides/tools/customize-tools) |
+| `batch-get-campaign-reservation-quotes` | Get fresh reservation quotes for up to two campaigns without booking or holding inventory. | [Tool](/guides/tools/customize-tools) |
+| `batch-get-keyword-historical-metrics` | Get history for up to 1000 keywords, retaining close-variant groups and optional device aggregates. | [Tool](/guides/tools/customize-tools) |
+| `batch-get-targeting-suggestion-metrics` | Estimate reach for up to 20 targetable audiences in one ordered native request. | [Tool](/guides/tools/customize-tools) |
+| `batch-import-call-conversions` | Import up to 100 offline call conversions with indexed outcomes. | [Tool](/guides/tools/customize-tools) |
+| `batch-import-click-conversions` | Import up to 100 offline click conversions, including consent, enhanced identifiers, cart information, and external attribution. | [Tool](/guides/tools/customize-tools) |
+| `batch-import-conversion-adjustments` | Import up to 100 conversion retractions, value restatements, or identifier enhancements. | [Tool](/guides/tools/customize-tools) |
+| `batch-remove-ad-group-criterion-customizers` | Remove up to 100 keyword-level customizer assignments without deleting criteria or attributes. | [Tool](/guides/tools/customize-tools) |
+| `batch-remove-ad-group-customizers` | Remove up to 100 customizer assignments without deleting attributes or groups. | [Tool](/guides/tools/customize-tools) |
+| `batch-remove-asset-sets-from-ad-groups` | Detach up to 100 asset-set associations without deleting sets or ad groups. | [Tool](/guides/tools/customize-tools) |
+| `batch-remove-assets-from-ad-groups` | Detach up to 100 asset placements without deleting assets or ad groups. | [Tool](/guides/tools/customize-tools) |
+| `batch-remove-assets-from-asset-groups` | Remove up to 100 asset-group placements without deleting creative assets. | [Tool](/guides/tools/customize-tools) |
+| `batch-remove-campaign-text-customizations` | Remove up to 100 customization associations transactionally or allowing partial failure. | [Tool](/guides/tools/customize-tools) |
+| `batch-remove-labels-from-ad-group-ads` | Detach up to 100 labels from ad-group ads without deleting labels or ads. | [Tool](/guides/tools/customize-tools) |
+| `batch-remove-labels-from-ad-group-criteria` | Detach up to 100 criterion-label associations without deleting criteria or labels. | [Tool](/guides/tools/customize-tools) |
+| `batch-remove-labels-from-ad-groups` | Detach up to 100 group-label associations without deleting either resource. | [Tool](/guides/tools/customize-tools) |
+| `batch-remove-shared-criteria` | Remove up to 100 shared criteria in one customer using a native transaction. | [Tool](/guides/tools/customize-tools) |
+| `batch-remove-text-customizations-from-ad-group-ad` | Remove up to 20 automatically created text-asset placements from one ad-group ad. | [Tool](/guides/tools/customize-tools) |
+| `batch-remove-user-list-members` | Remove up to 10 identified Customer Match members without deleting the user list. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-ad-group-ads` | Partially change serving status or local serving schedules on up to 100 ad-group ads. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-ad-group-assets` | Change advertiser-set status on up to 100 ad-group asset links without changing asset content. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-ad-group-bid-modifiers` | Replace multipliers on up to 100 existing ad-group bid modifiers. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-ad-group-criteria` | Partially modify bidding, URLs, or status of up to 100 existing criteria. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-ad-groups` | Partially modify up to 100 existing ad groups without changing campaign ownership or group type. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-ads` | Partially update responsive search creative text and eligible ad URL fields on up to 50 ads. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-asset-group-assets` | Enable or pause up to 100 existing asset-group placements. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-campaign-budgets` | Replace amounts for up to 100 budgets using one native customer transaction. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-campaign-conversion-goals` | Set explicit biddability for up to 100 goals in one customer. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-custom-interests` | Replace descriptions or member collections on up to 50 custom interests in a native request. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-experiment-arms` | Update traffic allocations for up to 50 experiment arms in one atomic request. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-keyword-plans` | Rename up to 100 keyword plans in one transaction. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-labels` | Partially modify up to 100 labels in one transaction. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-offline-user-data-job-data` | Stage up to 100 additions, removals or a Customer Match clear operation in an offline user data job. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-recommendation-subscriptions` | Enable or pause up to 100 subscriptions in one customer transaction. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-recommendations-to-dismissed` | Dismiss up to 100 recommendations with transactional or partial-success processing. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-remarketing-actions` | Rename up to 100 remarketing actions in one transaction. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-shared-sets` | Create, rename, or delete up to 50 shared sets in one transaction, optionally validating without applying the changes. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-smart-campaign-settings` | Apply up to 50 Smart campaign settings patches in one transaction, or validate them without execution. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-user-list-customer-types` | Attach or detach up to 50 customer classifications in one transaction, optionally validating without execution. | [Tool](/guides/tools/customize-tools) |
+| `cancel-account-budget-proposal` | Cancel one pending account-budget proposal without deleting an approved budget. | [Tool](/guides/tools/customize-tools) |
+| `cancel-billing-setup` | Cancel a pending or future-start billing setup. | [Tool](/guides/tools/customize-tools) |
+| `cancel-customer-user-access-invitation` | Revoke a pending customer-account access invitation. | [Tool](/guides/tools/customize-tools) |
+| `cancel-experiment` | Immediately end an experiment by changing its end time to the time of the request. | [Tool](/guides/tools/customize-tools) |
+| `cancel-operation` | Request best-effort asynchronous cancellation of an operation. | [Tool](/guides/tools/customize-tools) |
+| `create-account-budget-proposal` | Submit a final proposal to create, modify, end, or remove an account budget; submission is not approval. | [Tool](/guides/tools/customize-tools) |
+| `create-account-link` | Create a third-party app-analytics account link for an advertising customer. | [Tool](/guides/tools/customize-tools) |
+| `create-asset` | Create reusable text, YouTube-video, page-feed, callout, sitelink, or hotel-callout creative content. | [Tool](/guides/tools/customize-tools) |
+| `create-asset-group` | Create a named asset group in a campaign with landing pages and optional local-services information. | [Tool](/guides/tools/customize-tools) |
+| `create-asset-group-listing-group-filter` | Create a root or product-brand node in an asset group's listing filter tree. | [Tool](/guides/tools/customize-tools) |
+| `create-asset-group-signal` | Create an audience, search-theme, local-services, or vertical-feed-rule signal for an asset group. | [Tool](/guides/tools/customize-tools) |
+| `create-asset-set` | Create a named page-feed, dynamic-feed, Merchant Center, or location-group collection. | [Tool](/guides/tools/customize-tools) |
+| `create-audience` | Compose an account or asset-group audience from existing segments and demographic selections. | [Tool](/guides/tools/customize-tools) |
+| `create-batch-job` | Create a pending advertising mutation job without running it. | [Tool](/guides/tools/customize-tools) |
+| `create-batch-job-execution` | Start a prepared batch job and return its asynchronous operation reference without waiting for execution. | [Tool](/guides/tools/customize-tools) |
+| `create-bidding-data-exclusion` | Configure a backward-looking bidding data exclusion over a customer-local window of at most 14 days. | [Tool](/guides/tools/customize-tools) |
+| `create-bidding-seasonality-adjustment` | Forecast a conversion-rate multiplier for a future customer-local window of at most 14 days. | [Tool](/guides/tools/customize-tools) |
+| `create-bidding-strategy` | Create a reusable portfolio bidding strategy with a chosen objective and optional bid limits. | [Tool](/guides/tools/customize-tools) |
+| `create-billing-setup` | Create billing using an existing payments account or a new payments account under an existing payments profile. | [Tool](/guides/tools/customize-tools) |
+| `create-campaign` | Create a campaign with an existing budget and portfolio bidding strategy. | [Tool](/guides/tools/customize-tools) |
+| `create-campaign-bid-modifier` | Create a call-interaction bid multiplier for an eligible search campaign. | [Tool](/guides/tools/customize-tools) |
+| `create-campaign-budget` | Create an average-daily or lifetime campaign budget in account currency. | [Tool](/guides/tools/customize-tools) |
+| `create-campaign-criterion` | Create a campaign targeting or exclusion criterion using a typed targeting choice. | [Tool](/guides/tools/customize-tools) |
+| `create-campaign-customizer` | Associate a formatted customizer value and existing attribute with a campaign. | [Tool](/guides/tools/customize-tools) |
+| `create-campaign-draft` | Create a named draft based on a campaign without promoting its changes. | [Tool](/guides/tools/customize-tools) |
+| `create-campaign-from-experiment` | Graduate one experiment campaign into a full campaign and attach the selected existing budget. | [Tool](/guides/tools/customize-tools) |
+| `create-campaign-goal-config` | Attach an acquisition, retention, or loyalty-retention goal to a campaign with campaign-specific settings. | [Tool](/guides/tools/customize-tools) |
+| `create-campaign-group` | Create an enabled campaign group in a customer account. | [Tool](/guides/tools/customize-tools) |
+| `create-campaign-reservation` | Book or hold inventory for one reservation campaign. | [Tool](/guides/tools/customize-tools) |
+| `create-conversion-action` | Create a conversion action for click uploads, call uploads, or webpage tracking. | [Tool](/guides/tools/customize-tools) |
+| `create-conversion-custom-variable` | Create a named conversion custom variable with an immutable event tag. | [Tool](/guides/tools/customize-tools) |
+| `create-conversion-value-rule` | Create a conversion value adjustment rule with device, audience, geographic, or itinerary conditions. | [Tool](/guides/tools/customize-tools) |
+| `create-conversion-value-rule-set` | Assemble existing conversion value rules into an account-level or campaign-level rule set. | [Tool](/guides/tools/customize-tools) |
+| `create-custom-audience` | Create a custom audience from keyword, URL, Android app, or place-category signals. | [Tool](/guides/tools/customize-tools) |
+| `create-custom-conversion-goal` | Create a custom conversion goal that makes selected conversion actions biddable. | [Tool](/guides/tools/customize-tools) |
+| `create-custom-interest` | Create a custom interest audience from ordinary keyword text and URL members. | [Tool](/guides/tools/customize-tools) |
+| `create-customer-budget-network-settings` | Create account-default network budget priorities and secondary-channel spending caps. | [Tool](/guides/tools/customize-tools) |
+| `create-customer-client` | Create a client under a manager with immutable currency and timezone, optionally inviting an allowlisted user. | [Tool](/guides/tools/customize-tools) |
+| `create-customer-customizer` | Assign a formatted account-level creative value to an existing customizer attribute. | [Tool](/guides/tools/customize-tools) |
+| `create-customer-negative-criterion` | Create an account-level exclusion for an IP block, placement, app, YouTube resource, content label, or shared exclusion list. | [Tool](/guides/tools/customize-tools) |
+| `create-customer-user-access-invitation` | Invite an email address to a customer account with a selected access role. | [Tool](/guides/tools/customize-tools) |
+| `create-customizer-attribute` | Create an immutable named ad-customizer attribute definition. | [Tool](/guides/tools/customize-tools) |
+| `create-data-link` | Create a YouTube video data-sharing link, sharing the requesting Ads account's name and ID with the third party. | [Tool](/guides/tools/customize-tools) |
+| `create-experiment` | Create an experiment definition with customer-local calendar dates, metric goals, and specialized video or asset-experiment subtypes. | [Tool](/guides/tools/customize-tools) |
+| `create-experiment-arm` | Create a campaign-based control or treatment arm for an experiment. | [Tool](/guides/tools/customize-tools) |
+| `create-goal` | Create a customer-retention, loyalty-retention, or new-customer-acquisition goal with conversion-value settings. | [Tool](/guides/tools/customize-tools) |
+| `create-identity-verification` | Initiate advertiser identity verification without claiming completion or approval. | [Tool](/guides/tools/customize-tools) |
+| `create-insights-finder-report` | Create a saved audience comparison and return its Insights Finder deep link. | [Tool](/guides/tools/customize-tools) |
+| `create-keyword-plan` | Create a named keyword-planning container with an optional forecast period. | [Tool](/guides/tools/customize-tools) |
+| `create-keyword-plan-ad-group` | Create a planning ad group, optionally overriding its parent campaign's default CPC. | [Tool](/guides/tools/customize-tools) |
+| `create-keyword-plan-ad-group-keyword` | Create a positive or negative keyword in a planning ad group, optionally overriding CPC for a positive keyword. | [Tool](/guides/tools/customize-tools) |
+| `create-keyword-plan-campaign` | Create a planning campaign with a default CPC, search network, language, and geographic targets. | [Tool](/guides/tools/customize-tools) |
+| `create-keyword-plan-campaign-keyword` | Create a campaign-level negative keyword in a keyword plan. | [Tool](/guides/tools/customize-tools) |
+| `create-keyword-plan-structure` | Create a named keyword plan with one campaign and up to 20 ad groups atomically. | [Tool](/guides/tools/customize-tools) |
+| `create-label` | Create an account label definition with optional description and color. | [Tool](/guides/tools/customize-tools) |
+| `create-offline-user-data-job` | Create a Customer Match or store-sales upload job without uploading or processing data. | [Tool](/guides/tools/customize-tools) |
+| `create-offline-user-data-job-execution` | Start asynchronous processing of staged offline data and return its operation handle. | [Tool](/guides/tools/customize-tools) |
+| `create-performance-max-draft-campaign` | Generate a paused, incomplete Performance Max draft and related entities from an existing Smart campaign, or validate conversion issues first. | [Tool](/guides/tools/customize-tools) |
+| `create-product-link` | Create a direct Google Ads, Merchant Center or data-partner association. | [Tool](/guides/tools/customize-tools) |
+| `create-product-link-invitation` | Invite an advertising partner account to link, optionally restricting its domain. | [Tool](/guides/tools/customize-tools) |
+| `create-recommendation-application` | Apply one recommendation with typed budget, bidding, keyword, ad or existing-asset choices. | [Tool](/guides/tools/customize-tools) |
+| `create-recommendation-subscription` | Create an enabled or paused recommendation automation subscription. | [Tool](/guides/tools/customize-tools) |
+| `create-remarketing-action` | Create a named remarketing-action definition. | [Tool](/guides/tools/customize-tools) |
+| `create-shareable-preview` | Generate expiring preview URLs for an eligible Performance Max asset group or YouTube ad. | [Tool](/guides/tools/customize-tools) |
+| `create-shared-criterion` | Create a keyword, placement, brand, YouTube, mobile app, webpage, retail-filter, or vertical advertising criterion in a shared set. | [Tool](/guides/tools/customize-tools) |
+| `create-shared-set` | Create an empty shared set for reusable targeting criteria. | [Tool](/guides/tools/customize-tools) |
+| `create-user-list` | Create a CRM, action-based, logical, lookalike, or flexible-rule audience definition. This does not upload audience members. | [Tool](/guides/tools/customize-tools) |
+| `delete-asset-group` | Remove an asset group without explicitly deleting reusable creative assets. | [Tool](/guides/tools/customize-tools) |
+| `delete-asset-group-listing-group-filter` | Remove one listing-filter node without deleting products or its asset group. | [Tool](/guides/tools/customize-tools) |
+| `delete-asset-set` | Remove an asset collection without explicitly deleting reusable creative assets. | [Tool](/guides/tools/customize-tools) |
+| `delete-batch-job` | Remove a never-run batch job and discard its queued operations. | [Tool](/guides/tools/customize-tools) |
+| `delete-bidding-data-exclusion` | Remove a bidding exclusion rule without deleting its underlying conversion data. | [Tool](/guides/tools/customize-tools) |
+| `delete-bidding-seasonality-adjustment` | Remove a seasonality forecast without promising reversal of past bidding effects. | [Tool](/guides/tools/customize-tools) |
+| `delete-bidding-strategy` | Remove a portfolio bidding strategy subject to campaign and budget dependencies. | [Tool](/guides/tools/customize-tools) |
+| `delete-campaign` | Remove a campaign from use without claiming erasure of historical reporting. | [Tool](/guides/tools/customize-tools) |
+| `delete-campaign-bid-modifier` | Remove a call-interaction modifier without deleting the campaign. | [Tool](/guides/tools/customize-tools) |
+| `delete-campaign-budget` | Remove a budget when campaign and strategy dependencies permit. | [Tool](/guides/tools/customize-tools) |
+| `delete-campaign-criterion` | Remove campaign targeting or exclusion without deleting the campaign or referenced audience. | [Tool](/guides/tools/customize-tools) |
+| `delete-campaign-goal-config` | Remove a campaign-to-goal configuration without deleting the campaign or goal. | [Tool](/guides/tools/customize-tools) |
+| `delete-conversion-action` | Remove a conversion action from use without claiming erasure of historical conversions. | [Tool](/guides/tools/customize-tools) |
+| `delete-conversion-value-rule` | Remove a conversion value rule from use. | [Tool](/guides/tools/customize-tools) |
+| `delete-custom-audience` | Remove a custom audience from use. | [Tool](/guides/tools/customize-tools) |
+| `delete-custom-conversion-goal` | Remove a custom conversion goal without requesting deletion of its conversion actions. | [Tool](/guides/tools/customize-tools) |
+| `delete-customizer-attribute` | Remove an ad-customizer attribute definition; restoration is not promised. | [Tool](/guides/tools/customize-tools) |
+| `delete-experiment` | Remove an experiment definition without promising campaign cleanup or restoration. | [Tool](/guides/tools/customize-tools) |
+| `delete-experiment-arm` | Remove an experiment arm without implying deletion of its referenced campaign. | [Tool](/guides/tools/customize-tools) |
+| `delete-keyword-plan` | Remove a keyword-planning container, not a live campaign. | [Tool](/guides/tools/customize-tools) |
+| `delete-keyword-plan-ad-group` | Remove a planning ad group without targeting a live ad group. | [Tool](/guides/tools/customize-tools) |
+| `delete-keyword-plan-ad-group-keyword` | Remove one positive or negative keyword from a planning ad group. | [Tool](/guides/tools/customize-tools) |
+| `delete-keyword-plan-campaign` | Remove a campaign from keyword planning, not from live advertising. | [Tool](/guides/tools/customize-tools) |
+| `delete-keyword-plan-campaign-keyword` | Remove one campaign-level negative keyword from keyword planning. | [Tool](/guides/tools/customize-tools) |
+| `delete-label` | Remove a label definition without deleting labeled resources. | [Tool](/guides/tools/customize-tools) |
+| `delete-shared-set` | Remove a shared set from use in a customer account. Recovery is not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-user-list` | Remove an audience user list itself rather than closing membership or removing a classification. Recovery is not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-youtube-video-upload` | Remove a YouTube video uploaded using this API. No recovery is documented. | [Tool](/guides/tools/customize-tools) |
+| `enable-campaign-brand-guidelines` | Enable Brand Guidelines on an existing Performance Max campaign, with automatic or explicitly selected brand assets. | [Tool](/guides/tools/customize-tools) |
+| `get-ad-field` | Get metadata and query compatibility for one known Google Ads field or resource artifact. | [Tool](/guides/tools/customize-tools) |
+| `get-ad-group-theme-suggestions` | Suggest keyword text, match types and existing ad group assignments without modifying resources. | [Tool](/guides/tools/customize-tools) |
+| `get-audience-composition-insights` | Compare audience attribute shares against a baseline, retaining report sections and channel clusters. | [Tool](/guides/tools/customize-tools) |
+| `get-audience-definition-suggestions` | Generate high- and medium-relevance audience attributes from English prose without saving an audience. | [Tool](/guides/tools/customize-tools) |
+| `get-audience-overlap-insights` | Estimate YouTube reach overlap between a primary attribute and selected dimensions in one country. | [Tool](/guides/tools/customize-tools) |
+| `get-benchmark-available-dates` | Get the inclusive benchmark-data date range and the narrower range supporting all metrics. | [Tool](/guides/tools/customize-tools) |
+| `get-benchmark-metrics` | Compare client YouTube performance with an industry or all advertisers in selected categories. | [Tool](/guides/tools/customize-tools) |
+| `get-conversion-rate-suggestions` | Generate customer-history and inventory-model conversion-rate suggestions for supported planning products without changing campaigns. | [Tool](/guides/tools/customize-tools) |
+| `get-creator-insights` | Discover creators by topics or audience/content traits, or inspect explicit channels with consent-aware metrics. | [Tool](/guides/tools/customize-tools) |
+| `get-experiment` | Get an experiment's definition, lifecycle state, dates, and promotion-operation references. | [Tool](/guides/tools/customize-tools) |
+| `get-geo-target-suggestions` | Find localized geographic targeting suggestions from location names or known geo-target IDs, including hierarchy, approximate reach, and declaration requirements. | [Tool](/guides/tools/customize-tools) |
+| `get-identity-verification` | Get a customer's identity-verification programs, progress, action links, and deadlines. | [Tool](/guides/tools/customize-tools) |
+| `get-image-asset-suggestions` | Generate candidate advertising image URLs from a landing page, a prompt, or product images. | [Tool](/guides/tools/customize-tools) |
+| `get-incentive-offer` | Get the connected user's acquisition incentive offer, including exact spend/award amounts and terms. | [Tool](/guides/tools/customize-tools) |
+| `get-keyword-forecast-metrics` | Forecast a proposed keyword campaign's cost, clicks or conversions without saving it. | [Tool](/guides/tools/customize-tools) |
+| `get-keyword-historical-metrics` | Get historical demand, competition and bids for one keyword while preserving close-variant grouping. | [Tool](/guides/tools/customize-tools) |
+| `get-keyword-ideas` | Generate one page of keyword ideas from keywords, a URL, both, or a site. | [Tool](/guides/tools/customize-tools) |
+| `get-keyword-theme-suggestions` | Suggest Smart campaign keyword themes from a landing page, business context and geography. | [Tool](/guides/tools/customize-tools) |
+| `get-label` | Get one customer-scoped label definition by ID. | [Tool](/guides/tools/customize-tools) |
+| `get-local-services-eligibility` | Check a customer's Local Services eligibility for a Google Business Profile listing, with goals, categories and reasons. | [Tool](/guides/tools/customize-tools) |
+| `get-operation` | Get current state and available result of one long-running operation. | [Tool](/guides/tools/customize-tools) |
+| `get-operation-with-wait` | Wait briefly and return an operation's latest state, possibly still pending. | [Tool](/guides/tools/customize-tools) |
+| `get-reach-forecast` | Forecast reach, traffic and cost for a planned video product mix with optional co-view and frequency breakdowns. | [Tool](/guides/tools/customize-tools) |
+| `get-recommendation-suggestions` | Generate campaign-planning ideas from supplied Search or Performance Max context without applying them. | [Tool](/guides/tools/customize-tools) |
+| `get-smart-campaign-ad-suggestions` | Suggest headline and description assets from a landing page, themes and optional context without creating an ad. | [Tool](/guides/tools/customize-tools) |
+| `get-smart-campaign-budget-options` | Obtain suggested daily budgets and available click estimates without changing a campaign. | [Tool](/guides/tools/customize-tools) |
+| `get-smart-campaign-status` | Get a Smart campaign's serving status, ineligibility reason, and available customer-local lifecycle times. | [Tool](/guides/tools/customize-tools) |
+| `get-targeting-insights` | Recommend targetable audiences from English prose or a structured seed with coverage and reach estimates. | [Tool](/guides/tools/customize-tools) |
+| `get-targeting-suggestion-metrics` | Estimate potential YouTube reach for one explicit targetable audience. | [Tool](/guides/tools/customize-tools) |
+| `get-text-asset-suggestions` | Generate candidate advertising text from a landing page or existing ad context without publishing it. | [Tool](/guides/tools/customize-tools) |
+| `get-travel-asset-suggestions` | Obtain localized hotel text, image links, landing pages, and calls to action on a best-effort basis. | [Tool](/guides/tools/customize-tools) |
+| `get-trending-insights` | Analyze topic or audience YouTube trends, optionally including local creators and AI brand sentiment. | [Tool](/guides/tools/customize-tools) |
+| `list-accessible-customers` | List customer references directly accessible to the connected user, not every manager descendant. | [Tool](/guides/tools/customize-tools) |
+| `list-ad-fields` | Browse query fields and resource artifacts with optional prefix and category filters, one page at a time. | [Tool](/guides/tools/customize-tools) |
+| `list-audience-insights-eligible-dates` | List the months for which audience insights data is currently available and the actual inclusive dates of the default last-30-days reporting window. | [Tool](/guides/tools/customize-tools) |
+| `list-batch-job-results` | Read one page of operation outcomes from a completed batch job. | [Tool](/guides/tools/customize-tools) |
+| `list-benchmark-locations` | List geographic locations supported for benchmark analysis. | [Tool](/guides/tools/customize-tools) |
+| `list-benchmark-products` | List advertising products supported for benchmark analysis and their marketing objectives. | [Tool](/guides/tools/customize-tools) |
+| `list-benchmark-sources` | List benchmark industry verticals and product/service categories with their original identifiers and hierarchy. | [Tool](/guides/tools/customize-tools) |
+| `list-campaign-draft-promotion-errors` | Read one page of asynchronous campaign-draft promotion diagnostics. | [Tool](/guides/tools/customize-tools) |
+| `list-experiment-async-errors` | Return one page of errors from an experiment's most recent scheduling or promotion update. | [Tool](/guides/tools/customize-tools) |
+| `list-invoices` | List a billing setup's invoices for one issue month, including exact currency totals and optional granular reconciliation details. | [Tool](/guides/tools/customize-tools) |
+| `list-labels` | List one provider-sized page of a customer's label definitions. | [Tool](/guides/tools/customize-tools) |
+| `list-operations` | List one customer-scoped page of long-running operations, optionally filtered. | [Tool](/guides/tools/customize-tools) |
+| `list-payments-accounts` | List accessible payments accounts between the login customer and a serving customer in the hierarchy. | [Tool](/guides/tools/customize-tools) |
+| `list-plannable-locations` | List reach-planning locations with geographic type, country code and parent-country references. | [Tool](/guides/tools/customize-tools) |
+| `list-plannable-products` | List reach-planning products available in a location, including product attributes and allowed targeting combinations. | [Tool](/guides/tools/customize-tools) |
+| `list-plannable-user-interests` | List reach-plannable affinity and in-market interests, optionally filtered by literal name and hierarchy-path substrings. | [Tool](/guides/tools/customize-tools) |
+| `list-plannable-user-lists` | List customer user lists with reach-planning eligibility, list type and applicable CRM source metadata, including unplannable lists. | [Tool](/guides/tools/customize-tools) |
+| `move-customer-to-manager` | Move a client account from its previous manager relationship to a new manager. | [Tool](/guides/tools/customize-tools) |
+| `remove-account-link` | Disconnect an account link without deleting the linked app or analytics account. | [Tool](/guides/tools/customize-tools) |
+| `remove-asset-from-asset-group` | Remove one creative placement association without deleting its asset or asset group. | [Tool](/guides/tools/customize-tools) |
+| `remove-asset-from-asset-set` | Remove an asset's membership in a set while retaining both resources. | [Tool](/guides/tools/customize-tools) |
+| `remove-asset-from-campaign` | Remove one role-specific campaign-asset association while retaining both resources. | [Tool](/guides/tools/customize-tools) |
+| `remove-asset-from-customer` | Detach an asset's account-level role without deleting its creative content. | [Tool](/guides/tools/customize-tools) |
+| `remove-asset-group-signal` | Remove an asset group's signal without deleting its referenced audience or shared set. | [Tool](/guides/tools/customize-tools) |
+| `remove-asset-set-from-campaign` | Unlink a set while retaining the campaign, asset set, and reusable assets. | [Tool](/guides/tools/customize-tools) |
+| `remove-campaign-text-customization` | Remove an automatically created text customization association from a campaign, not the asset globally. | [Tool](/guides/tools/customize-tools) |
+| `remove-customer-customizer` | Remove an account-level customizer value assignment without deleting its attribute definition. | [Tool](/guides/tools/customize-tools) |
+| `remove-customer-manager-link` | Terminate an active client-to-manager relationship by making the link inactive. | [Tool](/guides/tools/customize-tools) |
+| `remove-customer-negative-criterion` | Remove one account-level exclusion, potentially allowing previously excluded traffic. | [Tool](/guides/tools/customize-tools) |
+| `remove-customer-type-from-user-list` | Detach one customer classification without deleting its user list or members. | [Tool](/guides/tools/customize-tools) |
+| `remove-customer-user-access` | Request removal of a user's direct access to a customer account. | [Tool](/guides/tools/customize-tools) |
+| `remove-data-link` | Remove the data-sharing association represented by a data link, without deleting the linked YouTube content. | [Tool](/guides/tools/customize-tools) |
+| `remove-label-from-ad-group` | Detach a label without deleting the label or ad group. | [Tool](/guides/tools/customize-tools) |
+| `remove-label-from-customer` | Detach a label from one customer account without deleting either resource. | [Tool](/guides/tools/customize-tools) |
+| `remove-product-link` | Disconnect a product association without deleting the linked account. | [Tool](/guides/tools/customize-tools) |
+| `remove-product-link-invitation` | Remove a product-link invitation without claiming to disconnect an established link. | [Tool](/guides/tools/customize-tools) |
+| `remove-shared-criterion` | Remove one criterion from a shared set, leaving the set itself in place. | [Tool](/guides/tools/customize-tools) |
+| `remove-shared-set-from-campaign` | Detach a shared set from a campaign without deleting either resource. | [Tool](/guides/tools/customize-tools) |
+| `search-ad-fields` | Search Google Ads query-field metadata using an advanced field-service query and return one page. | [Tool](/guides/tools/customize-tools) |
+| `search-ads-rows` | Run an explicit Google Ads query and return one provider page as directly usable field-keyed rows. | [Tool](/guides/tools/customize-tools) |
+| `search-audience-insights-attributes` | Find reusable audience attribute values, labels, capabilities and optional reach. | [Tool](/guides/tools/customize-tools) |
+| `search-keyword-themes` | Find localized Smart campaign keyword themes matching ordinary query text. | [Tool](/guides/tools/customize-tools) |
+| `send-local-services-lead-feedback` | Submit lead satisfaction feedback and return Google's bonus-credit decision. | [Tool](/guides/tools/customize-tools) |
+| `update-account-link` | Change an account link's status without replacing its immutable application or analytics-provider identity. | [Tool](/guides/tools/customize-tools) |
+| `update-app-analytics-shareable-link-id` | Regenerate the identifier shared with a third-party app analytics provider for an existing analytics link. | [Tool](/guides/tools/customize-tools) |
+| `update-asset` | Partially change reusable asset metadata and destination settings without replacing immutable creative content. | [Tool](/guides/tools/customize-tools) |
+| `update-asset-group` | Partially change an asset group's name, status, destinations, display paths, or tracking settings. | [Tool](/guides/tools/customize-tools) |
+| `update-asset-group-asset` | Enable or pause one existing asset-group asset placement. | [Tool](/guides/tools/customize-tools) |
+| `update-asset-group-listing-group-filter` | Change the product-brand refinement of an existing listing-filter node. | [Tool](/guides/tools/customize-tools) |
+| `update-asset-set` | Rename an asset set or replace a dynamic Business Profile label restriction. | [Tool](/guides/tools/customize-tools) |
+| `update-audience` | Partially edit audience metadata or upgrade an asset-group audience to account scope. | [Tool](/guides/tools/customize-tools) |
+| `update-bidding-data-exclusion` | Partially change a data exclusion's metadata, device restriction, or incident window. | [Tool](/guides/tools/customize-tools) |
+| `update-bidding-strategy` | Partially change metadata or targets within an existing portfolio bidding scheme. | [Tool](/guides/tools/customize-tools) |
+| `update-campaign` | Partially update campaign naming, serving state, budget, group, tracking, or portfolio bidding settings. | [Tool](/guides/tools/customize-tools) |
+| `update-campaign-asset` | Enable or pause an existing campaign-asset association without changing creative content. | [Tool](/guides/tools/customize-tools) |
+| `update-campaign-bid-modifier` | Replace an existing call-interaction bid multiplier. | [Tool](/guides/tools/customize-tools) |
+| `update-campaign-budget` | Partially edit budget amount, name, spending pace, or one-way sharing upgrade. | [Tool](/guides/tools/customize-tools) |
+| `update-campaign-conversion-goal` | Explicitly include or exclude one campaign conversion goal from bidding. | [Tool](/guides/tools/customize-tools) |
+| `update-campaign-criterion` | Partially change criterion status or bid multiplier without replacing immutable targeting content. | [Tool](/guides/tools/customize-tools) |
+| `update-campaign-draft` | Rename a draft without applying changes to its base campaign. | [Tool](/guides/tools/customize-tools) |
+| `update-campaign-from-draft` | Start applying a campaign draft's changes to its base campaign and return the asynchronous operation reference. | [Tool](/guides/tools/customize-tools) |
+| `update-campaign-goal-config` | Partially modify a campaign's acquisition, retention, or loyalty-retention goal settings. | [Tool](/guides/tools/customize-tools) |
+| `update-campaign-group` | Rename an existing campaign group without changing campaign membership. | [Tool](/guides/tools/customize-tools) |
+| `update-conversion-action` | Partially update conversion counting, bidding, value, lookback, and phone-duration settings. | [Tool](/guides/tools/customize-tools) |
+| `update-conversion-custom-variable` | Partially change a conversion custom variable's name or accrual status without changing its immutable tag. | [Tool](/guides/tools/customize-tools) |
+| `update-conversion-goal-campaign-config` | Change a campaign's conversion-goal configuration level or selected custom conversion goal. | [Tool](/guides/tools/customize-tools) |
+| `update-conversion-value-rule` | Partially update a conversion value rule's adjustment or enabled/paused state. | [Tool](/guides/tools/customize-tools) |
+| `update-conversion-value-rule-set` | Replace a conversion value rule set's ordered dimensions or member rules. | [Tool](/guides/tools/customize-tools) |
+| `update-custom-audience` | Partially update custom audience metadata or replace its complete signal membership. | [Tool](/guides/tools/customize-tools) |
+| `update-custom-conversion-goal` | Rename a custom conversion goal or replace the actions it makes biddable. | [Tool](/guides/tools/customize-tools) |
+| `update-custom-interest` | Partially modify a custom interest's name, description, type, status, or complete member collection. | [Tool](/guides/tools/customize-tools) |
+| `update-customer` | Partially update naming, tracking, call reporting, video suitability and measurement partners. | [Tool](/guides/tools/customize-tools) |
+| `update-customer-asset` | Change the enabled or paused status of an existing account-level asset association. | [Tool](/guides/tools/customize-tools) |
+| `update-customer-budget-network-settings` | Replace the account-default collection of network budget priorities and secondary-channel caps. | [Tool](/guides/tools/customize-tools) |
+| `update-customer-client-link` | Partially update manager-side client-link visibility or relationship status. | [Tool](/guides/tools/customize-tools) |
+| `update-customer-conversion-goal` | Change biddability of a customer conversion goal identified by category and origin. | [Tool](/guides/tools/customize-tools) |
+| `update-customer-manager-link-to-active` | Accept a pending client-side invitation granting a manager an active account relationship. | [Tool](/guides/tools/customize-tools) |
+| `update-customer-manager-link-to-refused` | Decline a pending invitation linking a client account to a manager. | [Tool](/guides/tools/customize-tools) |
+| `update-customer-user-access` | Request a role change for an existing user on a customer account, including any required multi-party authorization review. | [Tool](/guides/tools/customize-tools) |
+| `update-data-link` | Request a lifecycle status change for an existing data link. | [Tool](/guides/tools/customize-tools) |
+| `update-experiment` | Partially update experiment metadata, customer-local dates, lifecycle settings, or metric goals. | [Tool](/guides/tools/customize-tools) |
+| `update-experiment-arm` | Partially modify a campaign-based experiment arm's name, control flag, campaign reference, or traffic allocation. | [Tool](/guides/tools/customize-tools) |
+| `update-experiment-schedule` | Submit experiment scheduling and return its asynchronous operation receipt without waiting for campaign forking. | [Tool](/guides/tools/customize-tools) |
+| `update-goal` | Partially modify conversion-value settings on an existing customer goal. | [Tool](/guides/tools/customize-tools) |
+| `update-keyword-plan` | Rename a keyword plan or replace its forecast period. | [Tool](/guides/tools/customize-tools) |
+| `update-keyword-plan-ad-group` | Partially update a planning ad group's name or maximum CPC override. | [Tool](/guides/tools/customize-tools) |
+| `update-keyword-plan-ad-group-keyword` | Partially update planning keyword text, match type, or a positive keyword's CPC override. | [Tool](/guides/tools/customize-tools) |
+| `update-keyword-plan-campaign` | Partially modify a planning campaign's name, default bid, search network, or targeting. | [Tool](/guides/tools/customize-tools) |
+| `update-label` | Partially modify a label's name, description or color. | [Tool](/guides/tools/customize-tools) |
+| `update-multi-party-authorization-review` | Approve, reject or revoke a review affecting account authorization. | [Tool](/guides/tools/customize-tools) |
+| `update-product-link-invitation` | Request a product-link invitation lifecycle status change. | [Tool](/guides/tools/customize-tools) |
+| `update-recommendation-subscription` | Enable or pause an existing subscription, preserving its immutable recommendation type. | [Tool](/guides/tools/customize-tools) |
+| `update-recommendation-to-dismissed` | Dismiss one recommendation without applying its campaign changes. | [Tool](/guides/tools/customize-tools) |
+| `update-remarketing-action` | Rename a remarketing action, preserving identity and tracking configuration. | [Tool](/guides/tools/customize-tools) |
+| `update-smart-campaign-settings` | Partially update a Smart campaign's business, landing page, phone, advertising language, or Business Profile settings. | [Tool](/guides/tools/customize-tools) |
+| `update-user-list` | Partially update user-list metadata, membership or sharing settings, action definitions, or logical/flexible rules without uploading members. | [Tool](/guides/tools/customize-tools) |
+| `update-youtube-video-upload` | Change privacy for an API-uploaded video on an advertiser-owned brand channel. | [Tool](/guides/tools/customize-tools) |

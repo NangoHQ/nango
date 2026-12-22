@@ -12,6 +12,7 @@ describe('mergeFlags', () => {
         expect(getGrowthAddonFlags(definition, true)).toMatchObject({
             has_otel: true,
             has_rbac: true,
+            has_api_key_ip_allowlist: true,
             can_override_docs_connect_url: true,
             can_customize_connect_ui_theme: true,
             can_disable_connect_ui_watermark: true
@@ -19,6 +20,7 @@ describe('mergeFlags', () => {
         expect(getGrowthAddonFlags(definition, false)).toMatchObject({
             has_otel: false,
             has_rbac: false,
+            has_api_key_ip_allowlist: false,
             can_override_docs_connect_url: false,
             can_customize_connect_ui_theme: false,
             can_disable_connect_ui_watermark: false
@@ -59,6 +61,12 @@ describe('mergeFlags', () => {
         expect(getPlanDefinition('enterprise-cloud-hosted')?.flags.has_rbac).toBe(true);
         expect(getPlanDefinition('free-uncapped')?.flags.has_rbac).toBe(true);
         expect(getPlanDefinition('startup-deal')?.flags.has_rbac).toBe(true);
+    });
+
+    it('should allow API key IP allowlists on the plans that have RBAC', () => {
+        for (const plan of plansList) {
+            expect(plan.flags.has_api_key_ip_allowlist, plan.code).toBe(plan.flags.has_rbac);
+        }
     });
 
     it('should enable control-plane audit trail ingestion by default on every plan but free', () => {
@@ -224,6 +232,7 @@ describe('mergeFlags', () => {
                 expect(newFlags).toMatchObject({
                     has_otel: false,
                     has_rbac: false,
+                    has_api_key_ip_allowlist: false,
                     can_override_docs_connect_url: false,
                     can_customize_connect_ui_theme: false,
                     can_disable_connect_ui_watermark: false
@@ -255,6 +264,7 @@ describe('mergeFlags', () => {
                 expect(newFlags).toMatchObject({
                     has_otel: true,
                     has_rbac: true,
+                    has_api_key_ip_allowlist: true,
                     can_customize_connect_ui_theme: true,
                     can_override_docs_connect_url: true,
                     can_disable_connect_ui_watermark: true,
@@ -385,6 +395,7 @@ function makePlan({
         has_webhooks_forward: false,
         has_webhooks_script: false,
         has_rbac: false,
+        has_api_key_ip_allowlist: false,
         has_audit_trail_control_plane: false,
         has_audit_trail_access: false,
         audit_trail_data_plane_scopes: [],

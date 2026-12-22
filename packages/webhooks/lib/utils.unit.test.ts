@@ -7,7 +7,7 @@ import { axiosInstance, stringifyStable } from '@nangohq/utils';
 
 import { allowAllWebhookOutbound } from './helpers/setup.unit.js';
 import { TestWebhookServer } from './helpers/test.js';
-import { deliver, getHmacSignatureHeader, getSignatureHeaderUnsafe, resolveWebhookSettings, shouldSend } from './utils.js';
+import { deliver, deliverOnce, getHmacSignatureHeader, getSignatureHeaderUnsafe, resolveWebhookSettings, shouldSend } from './utils.js';
 
 import type { LogContext } from '@nangohq/logs';
 import type { DBAPISecret, DBExternalWebhook } from '@nangohq/types';
@@ -290,6 +290,101 @@ describe('deliver replay protection headers', () => {
                 })
             })
         );
+    });
+});
+
+describe('deliverOnce', () => {
+    const secret = 'secret' as DBAPISecret['secret'];
+    const allowAll = allowAllWebhookOutbound();
+    const okResponse = { status: 204, statusText: 'No Content', headers: {}, data: {}, config: {} } as unknown as AxiosResponse;
+    const body = { hello: 'world' };
+    const bodyString = stringifyStable(body).unwrap();
+    const eventUuid = '0b6e3c1e-7a52-4f0e-9d2f-3a1c5f6b7d8e';
+    const event = { type: 'primary', eventUuid, body, webhookType: 'auth', secret } as const;
+    const params = { ...event, url: 'https://example.com/primary', outbound: allowAll };
+
+    let postSpy: MockInstance<typeof axiosInstance.post>;
+
+    afterEach(() => {
+        postSpy.mockRestore();
+    });
+
+    const headersOf = (call: number) => postSpy.mock.calls[call]![2]!.headers as Record<string, string>;
+
+    it('sends one signed request and returns the status code', async () => {
+        postSpy = vi.spyOn(axiosInstance, 'post').mockResolvedValue(okResponse);
+
+        const result = await deliverOnce(params);
+
+        expect(result).toStrictEqual({ success: true, statusCode: 204 });
+        expect(postSpy).toHaveBeenCalledTimes(1);
+        expect(postSpy.mock.calls[0]![0]).toBe('https://example.com/primary');
+        expect(postSpy.mock.calls[0]![1]).toBe(bodyString);
+        const headers = headersOf(0);
+        expect(headers['X-Nango-Hmac-Sha256']).toBe(getHmacSignatureHeader(secret, bodyString));
+        expect(headers['X-Nango-Signature']).toBe(getSignatureHeaderUnsafe(secret, bodyString));
+        expect(headers['X-Nango-Webhook-Signature']).toBe(
+            `v1,${crypto
+                .createHmac('sha256', secret)
+                .update(`ngo_${eventUuid}.${headers['X-Nango-Webhook-Signature-Timestamp']}.${bodyString}`)
+                .digest('base64')}`
+        );
+    });
+
+    it('sends the id of the caller on every attempt', async () => {
+        postSpy = vi.spyOn(axiosInstance, 'post').mockResolvedValue(okResponse);
+
+        await deliverOnce(params);
+        await deliverOnce(params);
+
+        expect(headersOf(0)['X-Nango-Webhook-Id']).toBe(`ngo_${eventUuid}`);
+        expect(headersOf(1)['X-Nango-Webhook-Id']).toBe(`ngo_${eventUuid}`);
+    });
+
+    it('does not retry a 500 and returns its status code', async () => {
+        const serverError = Object.assign(new AxiosError('boom'), {
+            response: { status: 500, statusText: 'Internal Server Error', headers: {}, data: {}, config: {} }
+        });
+        postSpy = vi.spyOn(axiosInstance, 'post').mockRejectedValue(serverError);
+
+        const result = await deliverOnce(params);
+
+        expect(result).toStrictEqual({ success: false, statusCode: 500, retry: true });
+        expect(postSpy).toHaveBeenCalledTimes(1);
+    });
+
+    it('does not retry a network error and returns no status code', async () => {
+        postSpy = vi.spyOn(axiosInstance, 'post').mockRejectedValue(new AxiosError('reset', 'ECONNRESET'));
+
+        const result = await deliverOnce(params);
+
+        expect(result).toStrictEqual({ success: false, statusCode: null, retry: true });
+        expect(postSpy).toHaveBeenCalledTimes(1);
+    });
+
+    it('sends nothing to a URL the outbound policy denies and reports it as not worth a retry', async () => {
+        postSpy = vi.spyOn(axiosInstance, 'post').mockResolvedValue(okResponse);
+
+        const result = await deliverOnce({ ...event, url: 'http://169.254.169.254/webhook' });
+
+        expect(result).toStrictEqual({ success: false, statusCode: null, retry: false });
+        expect(postSpy).not.toHaveBeenCalled();
+    });
+
+    it('sends nothing when the body cannot be serialized and reports it as not worth a retry', async () => {
+        postSpy = vi.spyOn(axiosInstance, 'post').mockResolvedValue(okResponse);
+
+        const result = await deliverOnce({
+            ...params,
+            body: {
+                get broken() {
+                    throw new Error('not serializable');
+                }
+            }
+        });
+
+        expect(result).toStrictEqual({ success: false, statusCode: null, retry: false });
+        expect(postSpy).not.toHaveBeenCalled();
     });
 });
 

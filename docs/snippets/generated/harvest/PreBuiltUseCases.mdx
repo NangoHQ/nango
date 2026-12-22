@@ -1,12 +1,64 @@
-### Users
-
-| Function name | Description | Type |
-| - | - | - |
-| `users` | Fetches the list of users in Harvest | [Sync](/guides/syncs/sync-functions) |
-
 ### Others
 
 | Function name | Description | Type |
 | - | - | - |
-| `create-user` | Creates a user in Harvest | [Tool](/guides/tools/customize-tools) |
-| `delete-user` | Deletes a user in Harvest | [Tool](/guides/tools/customize-tools) |
+| `sync-clients` | Sync clients. Active and archived client records with addresses, currency, and invoice-dashboard keys. Requires client-management authority. | [Sync](/guides/syncs/sync-functions) |
+| `sync-contacts` | Client contacts with client references, contact details and invoice-email defaults. Requires client-management authority. | [Sync](/guides/syncs/sync-functions) |
+| `sync-estimates` | Make estimates available with client and creator references, financial totals, lifecycle dates and embedded line items. Requires Administrator or Manager estimate-editing authority. | [Sync](/guides/syncs/sync-functions) |
+| `sync-expenses` | Expenses visible in a configured Harvest account, with amounts, spending dates, ownership, receipt metadata and approval state. | [Sync](/guides/syncs/sync-functions) |
+| `sync-invoices` | Invoices and their embedded line items, financial totals, client and creator references, payment terms, lifecycle dates and online payment options. Requires invoice create/edit authority. | [Sync](/guides/syncs/sync-functions) |
+| `sync-projects` | Projects with identity, lifecycle, billing and budget summaries, dates, notes and tags, visible to the connected Administrator or Manager. | [Sync](/guides/syncs/sync-functions) |
+| `sync-tasks` | Reusable tasks with default billing rates, future-project inclusion, and active/archived state. Requires an administrator or manager permitted to create and edit tasks. | [Sync](/guides/syncs/sync-functions) |
+| `sync-time-entries` | Visible tracked-time records with allocation references, decimal and rounded hours, notes, timer state, approval, billing, locking, and external associations. Visibility follows the connected user's role. | [Sync](/guides/syncs/sync-functions) |
+| `sync-user-assignments` | Replicate visible active and archived project user assignments for a selected account, with user/project references, manager permissions, custom-rate settings, and budgets. | [Sync](/guides/syncs/sync-functions) |
+| `sync-users` | Visible active and archived account users, including identity, business roles, department names, permissions-profile names, capacity and monetary fields available to the connection. | [Sync](/guides/syncs/sync-functions) |
+| `archive-project` | Archive a project without deleting its tracked time, expenses or invoices. | [Tool](/guides/tools/customize-tools) |
+| `create-client` | Create a client with a name and optional address, currency, and active state. | [Tool](/guides/tools/customize-tools) |
+| `create-contact` | Create a client contact with contact details and an optional default invoice-email role. | [Tool](/guides/tools/customize-tools) |
+| `create-estimate` | Create a draft estimate for a client with optional priced lines, taxes, discounts and issue date. Requires Administrator or Manager estimate-editing authority. | [Tool](/guides/tools/customize-tools) |
+| `create-expense` | Record an expense for a project and category, optionally on behalf of another user and with a receipt attachment. | [Tool](/guides/tools/customize-tools) |
+| `create-invoice` | Create a free-form draft invoice with line items, financial settings and optional estimate or retainer association. Requires invoice create/edit authority. | [Tool](/guides/tools/customize-tools) |
+| `create-invoice-from-tracked-entries` | Create a draft invoice from selected projects' unbilled time and expenses, with grouping and optional receipt attachment. Requires invoice create/edit authority. | [Tool](/guides/tools/customize-tools) |
+| `create-invoice-payment` | Record a payment against an invoice, optionally allowing a configured thank-you email when fully paid. This does not charge a card or transfer money; invoice create/edit authority required. | [Tool](/guides/tools/customize-tools) |
+| `create-project` | Create a project with explicit billing and budget choices, optionally including monthly fees or milestone payments. | [Tool](/guides/tools/customize-tools) |
+| `create-task` | Create a reusable task and its default billing and future-project settings. Requires an administrator or a manager permitted to create and edit tasks. | [Tool](/guides/tools/customize-tools) |
+| `create-task-assignment` | Assign an existing task to a project with assignment-specific billing and budget settings. Requires an administrator or project manager. | [Tool](/guides/tools/customize-tools) |
+| `create-time-entry` | Log time or start a timer using the account's configured duration or start/end-time mode. Authorized managers and administrators can create on behalf of other users. | [Tool](/guides/tools/customize-tools) |
+| `create-user` | Create a user and send an invitation email, with optional capacity, rates, business roles, access roles or a custom permissions profile. | [Tool](/guides/tools/customize-tools) |
+| `create-user-assignment` | Create a user's assignment to a project with optional activity, manager permissions, custom billing rate, and per-person budget. | [Tool](/guides/tools/customize-tools) |
+| `delete-expense` | Delete an expense from Harvest. The documentation does not establish an undo or recovery mechanism. | [Tool](/guides/tools/customize-tools) |
+| `delete-time-entry` | Delete one time entry subject to editing authority and archived/closed-state restrictions. No restore operation is documented. | [Tool](/guides/tools/customize-tools) |
+| `get-client` | Retrieve one active or archived client by ID. | [Tool](/guides/tools/customize-tools) |
+| `get-company` | Retrieve company identity, formatting settings, weekly capacity, enabled modules and e-invoicing enrollment state. Administrator authority is required. | [Tool](/guides/tools/customize-tools) |
+| `get-estimate` | Get an estimate with client and creator references, financial totals, lifecycle dates and line items. Requires an Administrator or Manager permitted to create and edit estimates. | [Tool](/guides/tools/customize-tools) |
+| `get-expense` | Retrieve an expense, including its amount, ownership, receipt metadata and approval state. | [Tool](/guides/tools/customize-tools) |
+| `get-invoice` | Get one invoice with financial totals, terms, lifecycle dates, associations and typed line items. Requires invoice create/edit authority. | [Tool](/guides/tools/customize-tools) |
+| `get-project` | Get a project's identity, billing, budget, fee schedule, dates, notifications and tags. | [Tool](/guides/tools/customize-tools) |
+| `get-time-entry` | Retrieve one visible time entry with allocation, hours, timer, billing, approval, locking, notes, and external-reference details. | [Tool](/guides/tools/customize-tools) |
+| `get-user` | Get a user by ID, or get the authenticated user's own profile when no ID is supplied. | [Tool](/guides/tools/customize-tools) |
+| `list-clients` | List one page of clients newest-created first, optionally filtering by active state and update instant. | [Tool](/guides/tools/customize-tools) |
+| `list-contacts` | List one page of client contacts newest-created first, optionally by client or update instant. | [Tool](/guides/tools/customize-tools) |
+| `list-estimates` | List one page of estimates, most recently issued first, with client, state, update-time and issue-date filters. Requires Administrator or Manager estimate-editing authority. | [Tool](/guides/tools/customize-tools) |
+| `list-expense-categories` | List one page of expense categories, newest created first, optionally by activity and update time. Administrator authority is required. | [Tool](/guides/tools/customize-tools) |
+| `list-expenses` | Browse one page of visible expenses by person, client, project, approval, billing and spending dates. | [Tool](/guides/tools/customize-tools) |
+| `list-invoice-payments` | List one page of payments for an invoice, newest recorded first. Requires invoice create/edit authority. | [Tool](/guides/tools/customize-tools) |
+| `list-invoices` | List one page of invoices filtered by client, project, issue dates, modification time or lifecycle state. Requires Administrator or Manager invoice create/edit authority. | [Tool](/guides/tools/customize-tools) |
+| `list-project-budget-results` | List a page of visible projects' assigned budgets, spent amounts and remaining amounts. | [Tool](/guides/tools/customize-tools) |
+| `list-projects` | List one page of projects, newest first, with optional activity, client, and modification filters. | [Tool](/guides/tools/customize-tools) |
+| `list-task-assignments` | Return one page of task assignments across accessible projects or within one project, newest created first. Administrator or project-manager authority is required. | [Tool](/guides/tools/customize-tools) |
+| `list-tasks` | Browse one page of reusable tasks, newest created first, optionally filtered by activity or modification time. Requires task-management authority. | [Tool](/guides/tools/customize-tools) |
+| `list-time-entries` | Browse one page of visible time entries with allocation, date, billing, approval, external-reference, and timer filters. Visibility follows the connected user's authority. | [Tool](/guides/tools/customize-tools) |
+| `list-time-report-results` | Return one page of tracked hours and visible billable information grouped by client, project, task, or team member for an inclusive calendar-date range. | [Tool](/guides/tools/customize-tools) |
+| `list-uninvoiced-report-results` | Return one page of uninvoiced hours and expense amounts for billable projects in an inclusive calendar-date range. | [Tool](/guides/tools/customize-tools) |
+| `list-user-assignments` | List one page of visible active and archived project user assignments across the account or within a selected project. | [Tool](/guides/tools/customize-tools) |
+| `list-user-project-assignments` | List one page of a user's active project assignments, including project, client and available task assignments, newest created first. Defaults to the connected user. | [Tool](/guides/tools/customize-tools) |
+| `list-users` | List one page of visible active or archived users, newest created first. | [Tool](/guides/tools/customize-tools) |
+| `restart-time-entry` | Restart tracking from a stopped time entry and return the actual entry identity and timer state returned by Harvest. | [Tool](/guides/tools/customize-tools) |
+| `send-estimate-message` | Email a new message associated with an estimate, optionally recording the estimate as sent or another supported lifecycle event. Requires Administrator or Manager estimate-editing authority. | [Tool](/guides/tools/customize-tools) |
+| `send-invoice-message` | Create and send an invoice email to specified recipients and/or the connected user. Requires Administrator or Manager authority with invoice create/edit permission. | [Tool](/guides/tools/customize-tools) |
+| `stop-time-entry` | Stop a running time-entry timer and return the saved hours and timer state. | [Tool](/guides/tools/customize-tools) |
+| `update-client` | Partially update a client's attributes or active state without replacing omitted attributes. | [Tool](/guides/tools/customize-tools) |
+| `update-expense` | Partially modify an expense and optionally attach, replace or remove its receipt. Locked expenses may silently retain their existing project and category. | [Tool](/guides/tools/customize-tools) |
+| `update-invoice` | Partially update an invoice's text, associations, dates and financial/payment settings without changing line items. Requires invoice create/edit authority. | [Tool](/guides/tools/customize-tools) |
+| `update-project` | Partially update project details, financial settings, complete fee payments and tag membership. | [Tool](/guides/tools/customize-tools) |
+| `update-time-entry` | Partially edit time allocation, charge date, hours or local clocks, notes, and external association subject to entry-state and editing authority. | [Tool](/guides/tools/customize-tools) |

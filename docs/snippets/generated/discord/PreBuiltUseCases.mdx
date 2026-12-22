@@ -2,42 +2,36 @@
 
 | Function name | Description | Type |
 | - | - | - |
-| `add-guild-member-role` | Assign a role to a guild member. | [Tool](/guides/tools/customize-tools) |
-| `create-channel` | Create a channel in Discord | [Tool](/guides/tools/customize-tools) |
-| `create-message` | Create a message in Discord. | [Tool](/guides/tools/customize-tools) |
-| `create-reaction` | Add a reaction to a Discord message. | [Tool](/guides/tools/customize-tools) |
-| `create-role` | Create a role in Discord | [Tool](/guides/tools/customize-tools) |
-| `create-thread-from-message` | Start a Discord thread from an existing message | [Tool](/guides/tools/customize-tools) |
-| `create-webhook` | Create a webhook in a Discord channel | [Tool](/guides/tools/customize-tools) |
-| `delete-channel` | Delete or archive a channel in Discord | [Tool](/guides/tools/customize-tools) |
-| `delete-guild` | Leave a guild in Discord. Note: Discord does not allow bots to delete guilds via the API; use this action to have the bot leave a guild instead. | [Tool](/guides/tools/customize-tools) |
-| `delete-guild-member` | Delete or archive a guild member in Discord | [Tool](/guides/tools/customize-tools) |
-| `delete-message` | Delete or archive a message in Discord | [Tool](/guides/tools/customize-tools) |
-| `delete-reaction` | Remove a reaction from a Discord message. | [Tool](/guides/tools/customize-tools) |
-| `delete-role` | Delete a role in a Discord guild | [Tool](/guides/tools/customize-tools) |
-| `delete-webhook` | Delete a webhook in Discord permanently | [Tool](/guides/tools/customize-tools) |
-| `get-channel` | Retrieve a single channel from Discord | [Tool](/guides/tools/customize-tools) |
-| `get-guild-member` | Retrieve a single guild member from Discord | [Tool](/guides/tools/customize-tools) |
-| `get-guild` | Retrieve a single guild from Discord. | [Tool](/guides/tools/customize-tools) |
-| `get-message` | Retrieve a single message from Discord. | [Tool](/guides/tools/customize-tools) |
-| `get-role` | Retrieve a single role from Discord | [Tool](/guides/tools/customize-tools) |
-| `get-webhook` | Retrieve a single webhook from Discord. | [Tool](/guides/tools/customize-tools) |
-| `list-channels` | List channels from a Discord guild (server) | [Tool](/guides/tools/customize-tools) |
-| `list-guild-members` | List guild members from Discord. | [Tool](/guides/tools/customize-tools) |
-| `list-guilds` | List the guilds (servers) the authorized Discord user belongs to. | [Tool](/guides/tools/customize-tools) |
-| `list-messages` | List messages from a Discord channel with optional pagination filters | [Tool](/guides/tools/customize-tools) |
-| `list-roles` | List roles from Discord. | [Tool](/guides/tools/customize-tools) |
-| `list-webhooks` | List webhooks from a Discord channel | [Tool](/guides/tools/customize-tools) |
-| `remove-guild-member-role` | Remove a role from a guild member | [Tool](/guides/tools/customize-tools) |
-| `update-channel` | Update a Discord channel. | [Tool](/guides/tools/customize-tools) |
-| `update-guild-member` | Update a guild member in Discord | [Tool](/guides/tools/customize-tools) |
-| `update-guild` | Update a guild in Discord | [Tool](/guides/tools/customize-tools) |
-| `update-message` | Update a message in Discord. | [Tool](/guides/tools/customize-tools) |
-| `update-role` | Update a role in Discord | [Tool](/guides/tools/customize-tools) |
-| `update-webhook` | Update a webhook in Discord. | [Tool](/guides/tools/customize-tools) |
-| `channels` | Sync channels from Discord | [Sync](/guides/syncs/sync-functions) |
-| `guild-members` | Sync guild members from Discord | [Sync](/guides/syncs/sync-functions) |
-| `guilds` | Sync the guilds (servers) the authorized Discord user belongs to. | [Sync](/guides/syncs/sync-functions) |
-| `messages` | Sync messages from Discord. | [Sync](/guides/syncs/sync-functions) |
-| `roles` | Sync roles from Discord | [Sync](/guides/syncs/sync-functions) |
-| `webhooks` | Sync webhooks from Discord. | [Sync](/guides/syncs/sync-functions) |
+| `sync-current-user-guilds` | Make the connected user's guild summaries available as records, including ownership, permissions, features, and approximate counts when supplied. | [Sync](/guides/syncs/sync-functions) |
+| `sync-guild-channels` | Returned channel identities, types, category placement, topics and permission overwrites for a configured guild. | [Sync](/guides/syncs/sync-functions) |
+| `sync-guild-invites` | Visible invite codes, destinations, expiration and usage metadata for a configured guild. | [Sync](/guides/syncs/sync-functions) |
+| `sync-messages` | A dataset of visible messages from explicitly selected channels and threads, including text, authorship, timestamps, attachments and reply references. | [Sync](/guides/syncs/sync-functions) |
+| `create-channel-invite` | Create or obtain a channel invite, optionally targeting a stream, embedded application, roles, or selected users. | [Tool](/guides/tools/customize-tools) |
+| `create-forum-post` | Create a forum-style thread with a text starter message, optional poll, tags, and archive or slowmode settings. | [Tool](/guides/tools/customize-tools) |
+| `create-guild-scheduled-event` | Create a guild-only stage, voice or external scheduled event, optionally with a recurrence rule. | [Tool](/guides/tools/customize-tools) |
+| `create-thread` | Create a standalone thread with explicit thread type and optional archive, invitation, and slowmode settings. | [Tool](/guides/tools/customize-tools) |
+| `download-guild-widget-image` | Download the exact PNG rendering of a guild widget, optionally using a provider style. | [Tool](/guides/tools/customize-tools) |
+| `get-current-authorization` | Inspect the application, granted scopes, expiration, and optional user associated with the current OAuth authorization. | [Tool](/guides/tools/customize-tools) |
+| `get-current-user` | Get the connected Discord account's identity and available account attributes. | [Tool](/guides/tools/customize-tools) |
+| `get-current-user-guild-member` | Get the connected user's member profile, role IDs, screening state, and voice moderation flags in one guild. | [Tool](/guides/tools/customize-tools) |
+| `get-gateway` | Get Discord's Gateway connection URL without opening a Gateway session. | [Tool](/guides/tools/customize-tools) |
+| `get-guild-member` | Get one user's identity, role assignments, and moderation state within a guild. | [Tool](/guides/tools/customize-tools) |
+| `get-guild-template` | Inspect a shared guild template, its usage and source identity, and a preview of its saved channels and roles. | [Tool](/guides/tools/customize-tools) |
+| `get-guild-widget` | Read a guild's public widget, including displayed channels, public member summaries, presence count and optional invite. | [Tool](/guides/tools/customize-tools) |
+| `get-invite` | Resolve an invite code to its destination, expiration, targeting context, and available usage or approximate membership information. | [Tool](/guides/tools/customize-tools) |
+| `get-message` | Get a message's text, authorship, timestamps, attachments, embeds and reply reference. | [Tool](/guides/tools/customize-tools) |
+| `get-user` | Get a Discord user's identity and public profile by user ID. | [Tool](/guides/tools/customize-tools) |
+| `list-current-user-entitlements` | List the connected user's entitlements for an application, optionally filtered by SKU and consumption state. | [Tool](/guides/tools/customize-tools) |
+| `list-current-user-guilds` | List one page of the connected user's guild summaries, including ownership, permission bits, features, and optional approximate counts. | [Tool](/guides/tools/customize-tools) |
+| `list-guild-bans` | Browse one page of banned users and ban reasons. | [Tool](/guides/tools/customize-tools) |
+| `list-guild-channels` | List returned guild channels with identity, placement, permissions and key voice/forum settings. | [Tool](/guides/tools/customize-tools) |
+| `list-guild-invites` | List visible invite codes with destinations, expiration, usage and target metadata. | [Tool](/guides/tools/customize-tools) |
+| `list-guild-scheduled-events` | List the scheduled events Discord returns for one guild, including schedule, hosting and lifecycle summaries. | [Tool](/guides/tools/customize-tools) |
+| `list-message-pins` | Browse one page of pinned messages with their pin timestamps. | [Tool](/guides/tools/customize-tools) |
+| `list-messages` | Browse one page of channel messages, optionally before, after, or around a known message. | [Tool](/guides/tools/customize-tools) |
+| `list-oauth2-public-keys` | List Discord's current OAuth2 public verification keys as directly usable JSON Web Keys. | [Tool](/guides/tools/customize-tools) |
+| `list-sticker-packs` | List official sticker packs with their constituent stickers and merchandising references. | [Tool](/guides/tools/customize-tools) |
+| `search-guild-members` | Find members of one guild by a name query. | [Tool](/guides/tools/customize-tools) |
+| `search-guild-messages` | Search accessible guild messages with content and structured filters, returning one page of hit groups with context and indexing state. | [Tool](/guides/tools/customize-tools) |
+| `update-channel` | Partially modify channel, voice-channel, forum, or thread settings. | [Tool](/guides/tools/customize-tools) |
+| `update-guild-scheduled-event` | Partially change an event's text, hosting, image, schedule or complete recurrence rule without requesting a lifecycle transition. | [Tool](/guides/tools/customize-tools) |

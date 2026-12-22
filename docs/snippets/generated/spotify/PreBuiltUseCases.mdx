@@ -2,53 +2,63 @@
 
 | Function name | Description | Type |
 | - | - | - |
-| `add-to-queue` | Add a track or episode to the end of the user's current playback queue. | [Tool](/guides/tools/customize-tools) |
-| `create-playlist-track` | Add one or more tracks to a Spotify playlist | [Tool](/guides/tools/customize-tools) |
-| `create-playlist` | Create a playlist in Spotify | [Tool](/guides/tools/customize-tools) |
-| `create-saved-album` | Save one or more albums to the current user's library. | [Tool](/guides/tools/customize-tools) |
-| `create-saved-track` | Save one or more tracks to the current user's library. | [Tool](/guides/tools/customize-tools) |
-| `delete-playlist-track` | Remove one or more tracks from a Spotify playlist | [Tool](/guides/tools/customize-tools) |
-| `delete-playlist` | Unfollow (remove) a playlist from the current user's library | [Tool](/guides/tools/customize-tools) |
-| `delete-saved-album` | Remove one or more albums from the current user's library. | [Tool](/guides/tools/customize-tools) |
-| `delete-saved-show` | Remove one or more shows (podcasts) from the current user's library. | [Tool](/guides/tools/customize-tools) |
-| `delete-saved-track` | Remove one or more tracks from the current user's library. | [Tool](/guides/tools/customize-tools) |
-| `follow-artist` | Follow one or more artists on behalf of the current user. | [Tool](/guides/tools/customize-tools) |
-| `follow-playlist` | Follow a playlist on behalf of the current user | [Tool](/guides/tools/customize-tools) |
-| `get-album` | Retrieve a single album from the Spotify catalog. | [Tool](/guides/tools/customize-tools) |
-| `get-artist` | Retrieve a single artist from the Spotify catalog. | [Tool](/guides/tools/customize-tools) |
-| `get-current-playback` | Fetch the user's current playback state including device, track, and progress. | [Tool](/guides/tools/customize-tools) |
-| `get-current-user` | Fetch the current Spotify user profile | [Tool](/guides/tools/customize-tools) |
-| `get-devices` | List the user's available Spotify Connect devices | [Tool](/guides/tools/customize-tools) |
-| `get-episode` | Retrieve a single podcast episode from the Spotify catalog. | [Tool](/guides/tools/customize-tools) |
-| `get-playlist` | Retrieve a single playlist from Spotify | [Tool](/guides/tools/customize-tools) |
-| `get-queue` | Retrieve the user's current playback queue. | [Tool](/guides/tools/customize-tools) |
-| `get-show` | Retrieve a single show (podcast) from the Spotify catalog | [Tool](/guides/tools/customize-tools) |
-| `get-track` | Retrieve a single track from the Spotify catalog. | [Tool](/guides/tools/customize-tools) |
-| `list-albums` | List albums saved in the current user's library. | [Tool](/guides/tools/customize-tools) |
-| `list-artists` | List artists followed by the current user | [Tool](/guides/tools/customize-tools) |
-| `list-playlist-tracks` | List tracks in a Spotify playlist. | [Tool](/guides/tools/customize-tools) |
-| `list-playlists` | List playlists owned or followed by the current user. | [Tool](/guides/tools/customize-tools) |
-| `list-saved-shows` | List shows (podcasts) saved in the current user's library | [Tool](/guides/tools/customize-tools) |
-| `list-saved-tracks` | List tracks saved in the current user's library. | [Tool](/guides/tools/customize-tools) |
-| `pause-playback` | Pause the user's Spotify playback. | [Tool](/guides/tools/customize-tools) |
-| `reorder-playlist-tracks` | Reorder tracks within a Spotify playlist. | [Tool](/guides/tools/customize-tools) |
-| `search` | Search the Spotify catalog for tracks, albums, artists, playlists, shows, or episodes. | [Tool](/guides/tools/customize-tools) |
-| `seek-to-position` | Seek to a specific position in the currently playing track. | [Tool](/guides/tools/customize-tools) |
-| `set-repeat-mode` | Set the repeat mode for the user's playback. | [Tool](/guides/tools/customize-tools) |
-| `set-volume` | Set the volume for the user's current playback device. | [Tool](/guides/tools/customize-tools) |
-| `skip-to-next` | Skips to the next track in the user's queue. | [Tool](/guides/tools/customize-tools) |
-| `skip-to-previous` | Skip to the previous track in the user's queue | [Tool](/guides/tools/customize-tools) |
-| `start-playback` | Start or resume Spotify playback, optionally on a specific device or with a context | [Tool](/guides/tools/customize-tools) |
-| `toggle-shuffle` | Toggle shuffle mode on or off for the user's playback | [Tool](/guides/tools/customize-tools) |
-| `transfer-playback` | Transfer playback to a different Spotify Connect device | [Tool](/guides/tools/customize-tools) |
-| `unfollow-playlist` | Unfollow a playlist on behalf of the current user | [Tool](/guides/tools/customize-tools) |
-| `update-playlist` | Update a playlist's details (name, description, public/private status). | [Tool](/guides/tools/customize-tools) |
-| `albums` | Sync albums saved in the current user's library | [Sync](/guides/syncs/sync-functions) |
-| `artists` | Sync artists followed by the current user. | [Sync](/guides/syncs/sync-functions) |
-| `playlist-tracks` | Sync tracks for a given playlist | [Sync](/guides/syncs/sync-functions) |
-| `playlists` | Sync playlists owned or followed by the current user | [Sync](/guides/syncs/sync-functions) |
-| `recently-played` | Sync recently played Spotify tracks | [Sync](/guides/syncs/sync-functions) |
-| `saved-episodes` | Sync podcast episodes saved in the current user's library. | [Sync](/guides/syncs/sync-functions) |
-| `saved-shows` | Sync shows (podcasts) saved in the current user's library | [Sync](/guides/syncs/sync-functions) |
-| `saved-tracks` | Sync tracks saved in the current user's library | [Sync](/guides/syncs/sync-functions) |
-| `top-items` | Sync the user's top artists and tracks across all time ranges. | [Sync](/guides/syncs/sync-functions) |
+| `sync-followed-artists` | Make the connected user's followed artists available as a replicated collection with their names, Spotify links, and artwork. | [Sync](/guides/syncs/sync-functions) |
+| `sync-playlist-items` | Ordered entry slots from accessible playlists owned or followed by the connected user, including duplicate content, local entries and unavailable slots. Slot identity is playlist plus position, not a persistent Spotify occurrence identity. | [Sync](/guides/syncs/sync-functions) |
+| `sync-playlists` | Playlists owned or followed by the connected Spotify user, including ownership, visibility, descriptions, covers and version identifiers when supplied. | [Sync](/guides/syncs/sync-functions) |
+| `sync-recently-played-tracks` | Make the connected user's available recent track-play occurrences accessible as records with play time, track summaries, and origin context. This is not an all-time history archive and excludes podcast episodes. | [Sync](/guides/syncs/sync-functions) |
+| `sync-saved-albums` | Make the connected user's saved album metadata and available library save timestamps available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-saved-episodes` | Make the connected user's saved episodes available as records containing catalog metadata, save times, availability, parent show identity, and available listening progress. | [Sync](/guides/syncs/sync-functions) |
+| `sync-saved-shows` | The connected user's saved shows, with save times and catalog metadata. | [Sync](/guides/syncs/sync-functions) |
+| `sync-saved-tracks` | The connected user's saved track records, including save times, catalog identities, performing artists, and reported availability. | [Sync](/guides/syncs/sync-functions) |
+| `sync-top-artists` | Make the connected user's affinity-ranked artists for one selected time range available as a replicated dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-top-tracks` | Make the connected user's affinity-ranked tracks for one selected time range available with album, artist, and playability context. | [Sync](/guides/syncs/sync-functions) |
+| `add-item-to-library` | Save one existing supported Spotify resource to the connected user's library, including following an artist, user, or playlist through Spotify's library semantics. | [Tool](/guides/tools/customize-tools) |
+| `add-item-to-playback-queue` | Add one playable track or episode to the connected user's current playback queue. Requires Spotify Premium. | [Tool](/guides/tools/customize-tools) |
+| `add-playlist-item` | Add one track or episode occurrence to a playlist at a chosen position or at the end. | [Tool](/guides/tools/customize-tools) |
+| `check-saved-library-item` | Check whether one supported Spotify resource is saved or followed in the connected user's library. | [Tool](/guides/tools/customize-tools) |
+| `create-playlist` | Create an empty playlist for the connected user with chosen title, description, visibility and collaboration settings. | [Tool](/guides/tools/customize-tools) |
+| `get-album` | Get an album's catalog metadata, credited artists, artwork, release precision, and external identifiers. | [Tool](/guides/tools/customize-tools) |
+| `get-artist` | Get an artist's catalog identity, public profile link, and artwork. | [Tool](/guides/tools/customize-tools) |
+| `get-audiobook` | Get an audiobook's catalog metadata, authors, narrators, descriptions, artwork and rights statements. | [Tool](/guides/tools/customize-tools) |
+| `get-chapter` | Get one audiobook chapter's metadata, descriptions, release precision, playability and parent audiobook reference. | [Tool](/guides/tools/customize-tools) |
+| `get-current-user-profile` | Get the connected user's profile, account-linking identifier, and available private account details. | [Tool](/guides/tools/customize-tools) |
+| `get-currently-playing-item` | Get the connected user's current track or episode, progress, and origin context without requiring full playback-state permission. | [Tool](/guides/tools/customize-tools) |
+| `get-episode` | Get one episode's catalog metadata, parent show identity, availability, and available listening progress. | [Tool](/guides/tools/customize-tools) |
+| `get-playback-queue` | Get the connected user's queued tracks and episodes and the currently playing item. | [Tool](/guides/tools/customize-tools) |
+| `get-playback-state` | Get the connected user's current playback item, progress, context, device, and repeat and shuffle settings. | [Tool](/guides/tools/customize-tools) |
+| `get-playlist` | Get a playlist's metadata, owner, cover images, visibility and version without retrieving its membership. | [Tool](/guides/tools/customize-tools) |
+| `get-show` | Get one show's catalog metadata without expanding its episodes. | [Tool](/guides/tools/customize-tools) |
+| `get-track` | Get a track's catalog metadata and reported availability. | [Tool](/guides/tools/customize-tools) |
+| `list-album-tracks` | List one page of tracks on an album, retaining disc and track sequencing, performers, and available playability information. | [Tool](/guides/tools/customize-tools) |
+| `list-artist-albums` | List one page of an artist's albums, optionally selecting release relationships and availability market. | [Tool](/guides/tools/customize-tools) |
+| `list-audiobook-chapters` | List one page of an audiobook's chapters, including descriptions, numbering, duration, release precision and playability. | [Tool](/guides/tools/customize-tools) |
+| `list-followed-artists` | List one page of artists followed by the connected user. | [Tool](/guides/tools/customize-tools) |
+| `list-playback-devices` | List the connected user's available supported Spotify Connect devices, including restrictions and volume-control capability. | [Tool](/guides/tools/customize-tools) |
+| `list-playlist-items` | List one ordered page of track and episode occurrences in a playlist, retaining duplicates, local entries and unavailable content. | [Tool](/guides/tools/customize-tools) |
+| `list-playlists` | List one page of playlists owned or followed by the connected Spotify user. | [Tool](/guides/tools/customize-tools) |
+| `list-recently-played-tracks` | List one page of the connected user's recent track-play occurrences, including play times and origin contexts. Podcast episodes are not included. | [Tool](/guides/tools/customize-tools) |
+| `list-saved-albums` | List one page of the connected user's saved albums, including their library save times when supplied. | [Tool](/guides/tools/customize-tools) |
+| `list-saved-audiobooks` | List one page of audiobooks saved in the connected user's library, with directly usable catalog metadata. | [Tool](/guides/tools/customize-tools) |
+| `list-saved-episodes` | List one page of the connected user's saved episodes with save times, catalog metadata, and available listening progress. | [Tool](/guides/tools/customize-tools) |
+| `list-saved-shows` | Browse one page of the connected user's saved shows and their save times. | [Tool](/guides/tools/customize-tools) |
+| `list-saved-tracks` | Browse one page of tracks saved in the connected user's library, including save times. | [Tool](/guides/tools/customize-tools) |
+| `list-show-episodes` | Browse one page of a show's episodes, retaining release-date precision, availability, and supplied user progress. | [Tool](/guides/tools/customize-tools) |
+| `list-top-artists` | List one page of the connected user's top artists based on Spotify's calculated affinity for a selected time range. | [Tool](/guides/tools/customize-tools) |
+| `list-top-tracks` | List one page of the connected user's top tracks based on Spotify's calculated affinity, with album, artist, and playability context. | [Tool](/guides/tools/customize-tools) |
+| `pause-playback` | Pause playback on the connected user's active or selected device. Requires Spotify Premium. | [Tool](/guides/tools/customize-tools) |
+| `remove-item-from-library` | Remove one saved or followed resource association from the connected user's library without deleting its underlying catalog content. | [Tool](/guides/tools/customize-tools) |
+| `remove-playlist-item` | Remove membership matching one track or episode URI from a playlist, without deleting the playlist or catalog content. | [Tool](/guides/tools/customize-tools) |
+| `reorder-playlist-items` | Move a contiguous range of existing playlist entries to an insertion boundary without replacing their catalog references. | [Tool](/guides/tools/customize-tools) |
+| `replace-playlist-items` | Overwrite a playlist's entire ordered membership with up to 100 track or episode URIs, or clear its membership with an empty array. | [Tool](/guides/tools/customize-tools) |
+| `resume-playback` | Resume the connected user's existing playback selection without choosing new content. Requires Spotify Premium. | [Tool](/guides/tools/customize-tools) |
+| `search-catalog` | Find albums, artists, playlists, tracks, shows, episodes or audiobooks matching a keyword query, returning one page per requested kind and optionally a cross-kind best match. | [Tool](/guides/tools/customize-tools) |
+| `seek-playback` | Seek to a millisecond position in the connected user's currently playing track. Requires Spotify Premium. | [Tool](/guides/tools/customize-tools) |
+| `skip-to-next-track` | Skip to the next track in the connected user's playback queue. Requires Spotify Premium. | [Tool](/guides/tools/customize-tools) |
+| `skip-to-previous-track` | Issue Spotify's previous-track command for the connected user's playback queue. Requires Spotify Premium. | [Tool](/guides/tools/customize-tools) |
+| `start-playback` | Start an album, artist, playlist, or ordered track selection, optionally at a chosen item and position. Requires Spotify Premium. | [Tool](/guides/tools/customize-tools) |
+| `transfer-playback` | Transfer the connected user's playback to one Spotify Connect device, optionally starting playback. Requires Spotify Premium. | [Tool](/guides/tools/customize-tools) |
+| `update-playback-repeat-mode` | Choose off, current-track repeat, or context repeat for the connected user's player. Requires Spotify Premium. | [Tool](/guides/tools/customize-tools) |
+| `update-playback-shuffle` | Enable or disable ordinary shuffle for the connected user's playback. Requires Spotify Premium. | [Tool](/guides/tools/customize-tools) |
+| `update-playback-volume` | Assign an integer volume percentage on a volume-capable Spotify Connect playback device. Requires Spotify Premium. | [Tool](/guides/tools/customize-tools) |
+| `update-playlist` | Partially change an owned playlist's title, description, visibility or collaboration setting without changing its contents. | [Tool](/guides/tools/customize-tools) |
+| `upload-playlist-cover` | Replace a playlist's current cover with caller-provided JPEG bytes. | [Tool](/guides/tools/customize-tools) |

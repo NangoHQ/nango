@@ -699,6 +699,160 @@
     "functions": [
         {
             "type": "tool",
+            "name": "get-department",
+            "integrationId": "greenhouse-job-board",
+            "description": "Get a department and its published job posts, optionally including nested child departments.",
+            "trigger": {
+                "kind": "http"
+            },
+            "requires": {
+                "connection": true,
+                "outbound": true,
+                "invoke": false
+            },
+            "capabilities": {
+                "usesRecords": false,
+                "usesCheckpoints": false,
+                "usesMetadata": false,
+                "usesOutbound": true,
+                "usesInvoke": false
+            },
+            "limits": {
+                "concurrency": {
+                    "perConnection": "max"
+                }
+            },
+            "input_schema_ref": "#/definitions/FunctionInput_greenhouse_job_board_getdepartment",
+            "output_schema_ref": "#/definitions/FunctionOutput_greenhouse_job_board_getdepartment",
+            "model_schema_refs": [],
+            "metadata_schema_ref": null,
+            "checkpoint_schema_ref": null,
+            "json_schema": {
+                "definitions": {
+                    "FunctionInput_greenhouse_job_board_getdepartment": {
+                        "type": "object",
+                        "properties": {
+                            "departmentId": {
+                                "type": "string",
+                                "minLength": 1,
+                                "description": "Opaque department ID on the connected board."
+                            },
+                            "representation": {
+                                "description": "Flat department with hierarchy IDs, or department with nested child trees.",
+                                "default": "list",
+                                "type": "string",
+                                "enum": [
+                                    "list",
+                                    "tree"
+                                ]
+                            }
+                        },
+                        "required": [
+                            "departmentId"
+                        ],
+                        "additionalProperties": false,
+                        "description": "Identify a department on the connected board and choose how to display its hierarchy."
+                    },
+                    "FunctionOutput_greenhouse_job_board_getdepartment": {
+                        "type": "object",
+                        "properties": {
+                            "id": {
+                                "type": "string",
+                                "description": "Opaque department identifier."
+                            },
+                            "jobs": {
+                                "type": "array",
+                                "items": {
+                                    "type": "object",
+                                    "properties": {
+                                        "id": {
+                                            "type": "string",
+                                            "description": "Opaque job-post ID."
+                                        },
+                                        "url": {
+                                            "description": "Published absolute application URL.",
+                                            "type": "string"
+                                        },
+                                        "title": {
+                                            "type": "string",
+                                            "description": "Published post title."
+                                        },
+                                        "language": {
+                                            "description": "Published language code.",
+                                            "type": "string"
+                                        },
+                                        "location": {
+                                            "description": "Published location.name text.",
+                                            "type": "string"
+                                        },
+                                        "updatedAt": {
+                                            "description": "Last update instant normalized to UTC Z, retaining supplied fractional precision.",
+                                            "type": "string",
+                                            "format": "date-time",
+                                            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                        }
+                                    },
+                                    "required": [
+                                        "id",
+                                        "title"
+                                    ],
+                                    "additionalProperties": false,
+                                    "description": "A published job post."
+                                },
+                                "description": "Published posts directly supplied for this department, not an invented descendant aggregate."
+                            },
+                            "name": {
+                                "type": "string",
+                                "description": "Department display name."
+                            },
+                            "childIds": {
+                                "description": "Opaque immediate child IDs, omitted if not supplied.",
+                                "type": "array",
+                                "items": {
+                                    "type": "string",
+                                    "description": "Opaque identifier of an immediate child department."
+                                }
+                            },
+                            "parentId": {
+                                "description": "Opaque parent ID or null for a root; omitted if absent upstream.",
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            },
+                            "children": {
+                                "description": "Nested child departments in tree mode; omitted if not supplied.",
+                                "type": "array",
+                                "items": {
+                                    "$ref": "#/definitions/FunctionOutput_greenhouse_job_board_getdepartment"
+                                }
+                            }
+                        },
+                        "required": [
+                            "id",
+                            "jobs",
+                            "name"
+                        ],
+                        "additionalProperties": false,
+                        "description": "The requested department, with its published posts and supplied hierarchy."
+                    }
+                }
+            },
+            "tags": {
+                "read_only_hint": "true",
+                "destructive_hint": "false",
+                "idempotent_hint": "true",
+                "instructions": "Get departmentId from `list-departments`. Use this for a known department, and `get-job-post` for a post's detailed application form. Choose tree to include child department trees; flat is the default."
+            },
+            "filePath": "./greenhouse-job-board/tools/get-department.ts",
+            "version": "88fc431232bbcddf5baf2cdc56df11684b256336c77e292f06b2dd41cb5f3172",
+            "location": {
+                "js": "templates-zero/greenhouse-job-board/tools/get-department/88fc431232bbcddf5baf2cdc56df11684b256336c77e292f06b2dd41cb5f3172.cjs",
+                "ts": "templates-zero/greenhouse-job-board/tools/get-department/88fc431232bbcddf5baf2cdc56df11684b256336c77e292f06b2dd41cb5f3172.ts"
+            }
+        },
+        {
+            "type": "tool",
             "name": "get-job-board",
             "integrationId": "greenhouse-job-board",
             "description": "Get the organization's name and introductory job-board content.",
@@ -1282,6 +1436,212 @@
             "location": {
                 "js": "templates-zero/greenhouse-job-board/tools/get-job-post/316bf730551b5ea63791fc740074f28859f87a986ce445473ab137ad9ceae4e1.cjs",
                 "ts": "templates-zero/greenhouse-job-board/tools/get-job-post/316bf730551b5ea63791fc740074f28859f87a986ce445473ab137ad9ceae4e1.ts"
+            }
+        },
+        {
+            "type": "tool",
+            "name": "get-office",
+            "integrationId": "greenhouse-job-board",
+            "description": "Get an office with its department/job groupings and optional nested child offices.",
+            "trigger": {
+                "kind": "http"
+            },
+            "requires": {
+                "connection": true,
+                "outbound": true,
+                "invoke": false
+            },
+            "capabilities": {
+                "usesRecords": false,
+                "usesCheckpoints": false,
+                "usesMetadata": false,
+                "usesOutbound": true,
+                "usesInvoke": false
+            },
+            "limits": {
+                "concurrency": {
+                    "perConnection": "max"
+                }
+            },
+            "input_schema_ref": "#/definitions/FunctionInput_greenhouse_job_board_getoffice",
+            "output_schema_ref": "#/definitions/FunctionOutput_greenhouse_job_board_getoffice",
+            "model_schema_refs": [],
+            "metadata_schema_ref": null,
+            "checkpoint_schema_ref": null,
+            "json_schema": {
+                "definitions": {
+                    "FunctionInput_greenhouse_job_board_getoffice": {
+                        "type": "object",
+                        "properties": {
+                            "officeId": {
+                                "type": "string",
+                                "minLength": 1,
+                                "description": "Opaque office ID on the connected board."
+                            },
+                            "representation": {
+                                "description": "Flat office with hierarchy IDs, or office with nested child trees.",
+                                "default": "list",
+                                "type": "string",
+                                "enum": [
+                                    "list",
+                                    "tree"
+                                ]
+                            }
+                        },
+                        "required": [
+                            "officeId"
+                        ],
+                        "additionalProperties": false,
+                        "description": "Office to retrieve from the connected job board and its hierarchy representation."
+                    },
+                    "FunctionOutput_greenhouse_job_board_getoffice": {
+                        "type": "object",
+                        "properties": {
+                            "id": {
+                                "type": "string",
+                                "description": "Opaque office identifier."
+                            },
+                            "name": {
+                                "type": "string",
+                                "description": "Office display name."
+                            },
+                            "childIds": {
+                                "description": "Immediate child office IDs when supplied.",
+                                "type": "array",
+                                "items": {
+                                    "type": "string",
+                                    "description": "Opaque child office identifier."
+                                }
+                            },
+                            "children": {
+                                "description": "Child office trees when requested and supplied; [] for a leaf.",
+                                "type": "array",
+                                "items": {
+                                    "$ref": "#"
+                                }
+                            },
+                            "parentId": {
+                                "description": "Opaque parent office ID or null for a root; omitted if absent.",
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            },
+                            "departments": {
+                                "type": "array",
+                                "items": {
+                                    "$ref": "#/definitions/__schema0"
+                                },
+                                "description": "Departments and jobs supplied for this office, preserving []."
+                            }
+                        },
+                        "required": [
+                            "id",
+                            "name",
+                            "departments"
+                        ],
+                        "additionalProperties": false,
+                        "description": "Office with its department and job groupings and the supplied office hierarchy.",
+                        "$id": "urn:nango:greenhouse-job-board:get-office:office",
+                        "definitions": {
+                            "__schema0": {
+                                "type": "object",
+                                "properties": {
+                                    "id": {
+                                        "type": "string",
+                                        "description": "Opaque department identifier."
+                                    },
+                                    "jobs": {
+                                        "type": "array",
+                                        "items": {
+                                            "type": "object",
+                                            "properties": {
+                                                "id": {
+                                                    "type": "string",
+                                                    "description": "Opaque job-post identifier."
+                                                },
+                                                "url": {
+                                                    "description": "Published absolute application URL.",
+                                                    "type": "string"
+                                                },
+                                                "title": {
+                                                    "type": "string",
+                                                    "description": "Published post title."
+                                                },
+                                                "language": {
+                                                    "description": "Published language code.",
+                                                    "type": "string"
+                                                },
+                                                "location": {
+                                                    "description": "Published location.name text.",
+                                                    "type": "string"
+                                                },
+                                                "updatedAt": {
+                                                    "description": "Last update instant normalized to UTC Z without losing fractional precision.",
+                                                    "type": "string",
+                                                    "format": "date-time",
+                                                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                                }
+                                            },
+                                            "required": [
+                                                "id",
+                                                "title"
+                                            ],
+                                            "additionalProperties": false,
+                                            "description": "Published job-post summary."
+                                        },
+                                        "description": "Posts supplied under this office and department."
+                                    },
+                                    "name": {
+                                        "type": "string",
+                                        "description": "Department display name."
+                                    },
+                                    "childIds": {
+                                        "description": "Immediate child department IDs when supplied.",
+                                        "type": "array",
+                                        "items": {
+                                            "type": "string",
+                                            "description": "Opaque child department identifier."
+                                        }
+                                    },
+                                    "children": {
+                                        "description": "Nested department children when supplied.",
+                                        "type": "array",
+                                        "items": {
+                                            "$ref": "#/definitions/__schema0"
+                                        }
+                                    },
+                                    "parentId": {
+                                        "description": "Parent department ID or null when supplied.",
+                                        "type": [
+                                            "string",
+                                            "null"
+                                        ]
+                                    }
+                                },
+                                "required": [
+                                    "id",
+                                    "jobs",
+                                    "name"
+                                ],
+                                "additionalProperties": false,
+                                "description": "Department with the job posts and hierarchy supplied for it."
+                            }
+                        }
+                    }
+                }
+            },
+            "tags": {
+                "read_only_hint": "true",
+                "destructive_hint": "false",
+                "idempotent_hint": "true",
+                "instructions": "Get officeId from `list-offices`. Use this for an office page, `get-department` for a department page, or `get-job-post` for full post and application details. Choose tree for child office trees; the default flat response uses hierarchy IDs."
+            },
+            "filePath": "./greenhouse-job-board/tools/get-office.ts",
+            "version": "712c58f52c90932d92a13517858446cd74e50f2b074801093d45f46373463fa6",
+            "location": {
+                "js": "templates-zero/greenhouse-job-board/tools/get-office/712c58f52c90932d92a13517858446cd74e50f2b074801093d45f46373463fa6.cjs",
+                "ts": "templates-zero/greenhouse-job-board/tools/get-office/712c58f52c90932d92a13517858446cd74e50f2b074801093d45f46373463fa6.ts"
             }
         },
         {

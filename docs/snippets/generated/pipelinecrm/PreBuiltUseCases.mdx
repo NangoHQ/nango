@@ -2,89 +2,62 @@
 
 | Function name | Description | Type |
 | - | - | - |
-| `create-calendar-entry` | Create a new task or event | [Tool](/guides/tools/customize-tools) |
-| `create-comment` | Add a comment to a note. | [Tool](/guides/tools/customize-tools) |
-| `create-company` | Create a new company in Pipeline CRM. | [Tool](/guides/tools/customize-tools) |
-| `create-customer` | Mark a company as a customer (creates a Customer record tied to a company, tracking a health score). | [Tool](/guides/tools/customize-tools) |
-| `create-deal` | Create a new deal. | [Tool](/guides/tools/customize-tools) |
-| `create-document` | Attach a file to a deal, person, or company by URL. | [Tool](/guides/tools/customize-tools) |
-| `create-lead-source` | Create a new lead source. | [Tool](/guides/tools/customize-tools) |
-| `create-note` | Create a new note (activity) associated with a deal, person, or company. | [Tool](/guides/tools/customize-tools) |
-| `create-person` | Create a new person (contact) | [Tool](/guides/tools/customize-tools) |
-| `create-team` | Create a new team. | [Tool](/guides/tools/customize-tools) |
-| `create-webhook` | Subscribe a URL to a webhook event (event_model + event_action combination). | [Tool](/guides/tools/customize-tools) |
-| `delete-calendar-entry` | Delete a calendar entry. | [Tool](/guides/tools/customize-tools) |
-| `delete-comment` | Delete a comment. | [Tool](/guides/tools/customize-tools) |
-| `delete-company` | Delete a company. | [Tool](/guides/tools/customize-tools) |
-| `delete-customer` | Remove a customer record from a company (does not delete the company itself). | [Tool](/guides/tools/customize-tools) |
-| `delete-deal` | Delete a deal. | [Tool](/guides/tools/customize-tools) |
-| `delete-document` | Delete a document. | [Tool](/guides/tools/customize-tools) |
-| `delete-lead-source` | Delete a lead source. | [Tool](/guides/tools/customize-tools) |
-| `delete-note` | Delete a note. | [Tool](/guides/tools/customize-tools) |
-| `delete-person` | Delete a person. | [Tool](/guides/tools/customize-tools) |
-| `delete-team` | Delete a team. | [Tool](/guides/tools/customize-tools) |
-| `get-account-notification` | Get a single account notification by id. | [Tool](/guides/tools/customize-tools) |
-| `get-calendar-entry` | Get a single calendar entry (task or event) by id. | [Tool](/guides/tools/customize-tools) |
-| `get-company` | Get a single company by id. | [Tool](/guides/tools/customize-tools) |
-| `get-deal` | Get a single deal by id. | [Tool](/guides/tools/customize-tools) |
-| `get-document` | Get a single document by id. | [Tool](/guides/tools/customize-tools) |
-| `get-note` | Get a single note by id. | [Tool](/guides/tools/customize-tools) |
-| `get-person` | Get a single person by id. | [Tool](/guides/tools/customize-tools) |
-| `get-profile` | Get the profile of the user this API key belongs to. | [Tool](/guides/tools/customize-tools) |
-| `get-team` | Get a single team by id. | [Tool](/guides/tools/customize-tools) |
-| `get-user` | Get a single user by id. | [Tool](/guides/tools/customize-tools) |
-| `list-account-notifications` | List system-generated account notifications for the authenticated user. | [Tool](/guides/tools/customize-tools) |
-| `list-calendar-entries` | List calendar entries — a unified model covering both Tasks and Events. | [Tool](/guides/tools/customize-tools) |
-| `list-calendar-entry-priorities` | List priority levels that can be assigned to a calendar entry. | [Tool](/guides/tools/customize-tools) |
-| `list-calendar-entry-statuses` | List statuses that can be assigned to a calendar entry. | [Tool](/guides/tools/customize-tools) |
-| `list-comments` | List comments on a note. | [Tool](/guides/tools/customize-tools) |
-| `list-companies` | List companies in this account. | [Tool](/guides/tools/customize-tools) |
-| `list-company-custom-field-groups` | List custom field groups defined for companies. | [Tool](/guides/tools/customize-tools) |
-| `list-company-custom-field-labels` | List individual custom field definitions available on companies. | [Tool](/guides/tools/customize-tools) |
-| `list-company-tags` | List tags available for tagging companies. | [Tool](/guides/tools/customize-tools) |
-| `list-custom-field-dropdown-entries` | List the picklist option values for dropdown-type custom fields. | [Tool](/guides/tools/customize-tools) |
-| `list-deal-custom-field-groups` | List custom field groups defined for deals. | [Tool](/guides/tools/customize-tools) |
-| `list-deal-custom-field-labels` | List individual custom field definitions available on deals. | [Tool](/guides/tools/customize-tools) |
-| `list-deal-loss-reasons` | List reasons that can be assigned when marking a deal lost. | [Tool](/guides/tools/customize-tools) |
-| `list-deal-pipelines` | List deal pipelines configured on this account. | [Tool](/guides/tools/customize-tools) |
-| `list-deal-stages` | List deal stages (steps within a pipeline) configured on this account. | [Tool](/guides/tools/customize-tools) |
-| `list-deal-statuses` | List deal statuses configured on this account. | [Tool](/guides/tools/customize-tools) |
-| `list-deal-tags` | List tags available for tagging deals. | [Tool](/guides/tools/customize-tools) |
-| `list-deal-won-reasons` | List reasons that can be assigned when marking a deal won. | [Tool](/guides/tools/customize-tools) |
-| `list-deals` | List deals in this account. | [Tool](/guides/tools/customize-tools) |
-| `list-document-tags` | List tags available for tagging documents/files. | [Tool](/guides/tools/customize-tools) |
-| `list-documents` | List documents (called "Files" in the Pipeline CRM UI) attached to deals/people/companies/calendar entries. | [Tool](/guides/tools/customize-tools) |
-| `list-event-categories` | List categories that can be assigned to a calendar entry (task or event). | [Tool](/guides/tools/customize-tools) |
-| `list-lead-sources` | List lead sources (how a person/deal originated) configured on this account. | [Tool](/guides/tools/customize-tools) |
-| `list-lead-statuses` | List lead statuses configured for People records. | [Tool](/guides/tools/customize-tools) |
-| `list-note-categories` | List categories that can be assigned to a note (activity). | [Tool](/guides/tools/customize-tools) |
-| `list-notes` | List notes (activities) scoped to a deal, person, company, or across the account. | [Tool](/guides/tools/customize-tools) |
-| `list-people` | List people (contacts/leads) in this account. | [Tool](/guides/tools/customize-tools) |
-| `list-person-custom-field-groups` | List custom field groups defined for people. | [Tool](/guides/tools/customize-tools) |
-| `list-person-custom-field-labels` | List individual custom field definitions available on people. | [Tool](/guides/tools/customize-tools) |
-| `list-person-tags` | List predefined tags available for tagging people/contacts. | [Tool](/guides/tools/customize-tools) |
-| `list-product-lines` | List product lines configured on this account for tagging deals, people, and companies. | [Tool](/guides/tools/customize-tools) |
-| `list-revenue-types` | List revenue types (e.g. New, Renewal) that can be assigned to a deal. | [Tool](/guides/tools/customize-tools) |
-| `list-teams` | List teams in this account. | [Tool](/guides/tools/customize-tools) |
-| `list-users` | List users (team members) in this account. | [Tool](/guides/tools/customize-tools) |
-| `list-webhooks` | List webhook subscriptions configured on this account. | [Tool](/guides/tools/customize-tools) |
-| `update-account-notification` | Mark an account notification as seen/read. | [Tool](/guides/tools/customize-tools) |
-| `update-calendar-entry` | Update a calendar entry, e.g. mark a task complete. | [Tool](/guides/tools/customize-tools) |
-| `update-comment` | Update an existing comment. | [Tool](/guides/tools/customize-tools) |
-| `update-company` | Update fields on an existing company | [Tool](/guides/tools/customize-tools) |
-| `update-customer` | Update a customer record (e.g. reassign owner). | [Tool](/guides/tools/customize-tools) |
-| `update-deal` | Update fields on an existing deal. | [Tool](/guides/tools/customize-tools) |
-| `update-document` | Update a document's title or re-point it to a new file URL. | [Tool](/guides/tools/customize-tools) |
-| `update-lead-source` | Update a lead source. | [Tool](/guides/tools/customize-tools) |
-| `update-note` | Update the content of an existing note. | [Tool](/guides/tools/customize-tools) |
-| `update-person` | Update fields on an existing person. | [Tool](/guides/tools/customize-tools) |
-| `update-team` | Update a team's name. | [Tool](/guides/tools/customize-tools) |
-| `update-user` | Update fields on an existing user. | [Tool](/guides/tools/customize-tools) |
-| `calendar_entries` | Sync calendar entries (Tasks + Events) across the account | [Sync](/guides/syncs/sync-functions) |
-| `companies` | Sync companies in this account. | [Sync](/guides/syncs/sync-functions) |
-| `deals` | Sync deals in this account. | [Sync](/guides/syncs/sync-functions) |
-| `documents` | Sync documents (files) attached to deals/people/companies/calendar entries. | [Sync](/guides/syncs/sync-functions) |
-| `notes` | Sync notes (called Activities in the Pipeline CRM UI) across deals/people/companies | [Sync](/guides/syncs/sync-functions) |
-| `people` | Sync people (contacts/leads) in this account. | [Sync](/guides/syncs/sync-functions) |
-| `teams` | Sync teams in this account. | [Sync](/guides/syncs/sync-functions) |
-| `users` | Sync users (team members) in this account | [Sync](/guides/syncs/sync-functions) |
+| `sync-calendar-entries` | A replicated collection of visible calendar tasks and events with local schedules, lifecycle, CRM associations and recurrence. | [Sync](/guides/syncs/sync-functions) |
+| `sync-comments` | Make comments across visible activity notes available as a replicated dataset, including content, owner details, recorded editor attribution, and source-local lifecycle times. Parent note IDs are present only when explicitly returned by the source. | [Sync](/guides/syncs/sync-functions) |
+| `sync-companies` | Make visible company profiles available as replicated records, including contact information, ownership, collaborators, tags and custom values. | [Sync](/guides/syncs/sync-functions) |
+| `sync-deal-pipelines` | Make all account-visible deal pipelines, defaults, occupancy, and closing stage references available as reference records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-deal-stages` | Make all account-visible deal stages, pipeline memberships, and default closing probabilities available as reference records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-deals` | Replicated visible deals with business fields, exact monetary value, lifecycle, relationships and custom fields. | [Sync](/guides/syncs/sync-functions) |
+| `sync-notes` | Make notes associated with all visible deals, companies, and people available with content, references, category, notification settings, and timestamps. | [Sync](/guides/syncs/sync-functions) |
+| `sync-people` | Make visible contacts and leads available with contact details, company and deal associations, ownership, consent states, addresses and custom values. | [Sync](/guides/syncs/sync-functions) |
+| `sync-projects` | Make the connection-visible default project collection available as records with identity, work and archival state, schedules and associated resource IDs. Default project visibility excludes archived projects. | [Sync](/guides/syncs/sync-functions) |
+| `sync-users` | A replicated directory of users visible to the connection, or the administrator account directory, including inactive users, identity, team, access flags, additional emails, preferences, currency, and activity/security timestamps. Credentials are excluded. | [Sync](/guides/syncs/sync-functions) |
+| `create-calendar-entry` | Create a calendar task or event with scheduling, associations and optional RFC2445 recurrence. | [Tool](/guides/tools/customize-tools) |
+| `create-comment` | Create an activity-note comment with an explicit owner, optionally adding users to the note's notification recipients. | [Tool](/guides/tools/customize-tools) |
+| `create-company` | Create a company with contact information, ownership, collaborators, tags and custom values, optionally applying a task template. | [Tool](/guides/tools/customize-tools) |
+| `create-deal` | Create a deal with its business fields and relationships, optionally creating a company and applying a task template. | [Tool](/guides/tools/customize-tools) |
+| `create-note` | Create an activity note associated with a deal, company, or person, with explicit ownership and optional category and future-comment email recipients. | [Tool](/guides/tools/customize-tools) |
+| `create-person` | Create a contact or lead with contact details, ownership, company and deal associations, optionally applying a task template. | [Tool](/guides/tools/customize-tools) |
+| `create-project` | Create a project with an internal owner, optional template or source deal, associations, collaborators, and milestones. | [Tool](/guides/tools/customize-tools) |
+| `delete-calendar-entry` | Delete one calendar task or event. Recurring occurrences may instead become inactive; recovery is not guaranteed. | [Tool](/guides/tools/customize-tools) |
+| `delete-company` | Delete a company using account-administrator authority. Recovery and effects on associated records are not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-deal` | Delete a deal. Recovery and effects on related notes, tasks and people are not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-note` | Delete one activity note without deleting the associated deal, company, or person. Restoration is not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-person` | Delete a contact or lead. Recovery and cascading effects on related records are not documented. | [Tool](/guides/tools/customize-tools) |
+| `get-calendar-entry` | Get a visible calendar task or event by its identifier, including schedule, lifecycle, associations and recurrence. | [Tool](/guides/tools/customize-tools) |
+| `get-company` | Get a company profile by ID, including contact information, ownership, collaborators, tags and custom values. | [Tool](/guides/tools/customize-tools) |
+| `get-deal` | Get a visible deal's business fields, monetary value, lifecycle and relationship identifiers. | [Tool](/guides/tools/customize-tools) |
+| `get-note` | Retrieve an activity note's content, associations, category, notification configuration, and embedded comments. | [Tool](/guides/tools/customize-tools) |
+| `get-person` | Retrieve one visible contact or lead with contact details, addresses, associations, sharing and custom fields. | [Tool](/guides/tools/customize-tools) |
+| `get-profile` | Get the identity, avatar thumbnail, and account-administrator flag of the user represented by the connection, without exposing credentials. | [Tool](/guides/tools/customize-tools) |
+| `get-project` | Get a project with its schedule, associations, collaborators, milestones, nested task summaries and progress statistics. | [Tool](/guides/tools/customize-tools) |
+| `get-user` | Get a user's identity, team, permissions, preferences, additional emails, and activity/security timestamps without exposing credentials. | [Tool](/guides/tools/customize-tools) |
+| `list-calendar-entries` | List one page of visible calendar tasks and events, optionally filtered by owner, date range or incomplete state. | [Tool](/guides/tools/customize-tools) |
+| `list-call-logs` | List one page of visible phone-call records, excluding soft-deleted calls. Includes timing, party matching, disposition, recording status, and transfer metadata, but not recording audio. | [Tool](/guides/tools/customize-tools) |
+| `list-comments` | List one page of comments across visible activity notes or on a specified note. Optionally select globally listed comments modified in the last seven days. | [Tool](/guides/tools/customize-tools) |
+| `list-companies` | Browse one page of company profiles, optionally filtering by name and owner. | [Tool](/guides/tools/customize-tools) |
+| `list-company-people` | Browse one page of people associated with a company, including contact and company-relationship information. | [Tool](/guides/tools/customize-tools) |
+| `list-deal-notes` | List one page of notes associated with a visible deal, including note content and embedded comments. | [Tool](/guides/tools/customize-tools) |
+| `list-deal-pipelines` | List one page of deal pipelines with default status, occupancy, and closing stage references. | [Tool](/guides/tools/customize-tools) |
+| `list-deal-stages` | List one page of deal stages with pipeline membership and default closing probabilities. | [Tool](/guides/tools/customize-tools) |
+| `list-deal-statuses` | List one page of account-level deal status definitions. | [Tool](/guides/tools/customize-tools) |
+| `list-deals` | List one page of visible deals, optionally narrowed by stage, owner, creation period and value range. | [Tool](/guides/tools/customize-tools) |
+| `list-files` | Browse one page of visible file metadata, optionally filtered by deal, filename text, type or calendar entry. | [Tool](/guides/tools/customize-tools) |
+| `list-lead-sources` | Browse one page of visible lead source definitions and configured costs. | [Tool](/guides/tools/customize-tools) |
+| `list-lead-statuses` | Browse one page of visible lead status definitions and display colors. | [Tool](/guides/tools/customize-tools) |
+| `list-notes` | List one page of activity notes associated with deals, companies, or people, optionally filtered by category and recent creation period. | [Tool](/guides/tools/customize-tools) |
+| `list-people` | Browse one page of visible contacts and leads, optionally filtered by company name, owner, lead status or creation dates. | [Tool](/guides/tools/customize-tools) |
+| `list-person-deals` | Browse one page of deals associated with a person, including value, stage, dates, ownership and association identifiers. | [Tool](/guides/tools/customize-tools) |
+| `list-person-notes` | Browse one page of notes associated with a person, including content, category, associations, notification recipients and embedded comments. | [Tool](/guides/tools/customize-tools) |
+| `list-projects` | Browse one page of visible, non-archived projects, optionally filtered by work status, owner, or current-quarter start date. | [Tool](/guides/tools/customize-tools) |
+| `list-users` | List one page of visible users or, with administrator authority, account users. Supports exact email, phone matching in the visible view, administrator filtering, inactivity, and account-view level filtering. | [Tool](/guides/tools/customize-tools) |
+| `search-companies` | Find lightweight company ID/name suggestions by company-name prefix. | [Tool](/guides/tools/customize-tools) |
+| `search-people` | Find lightweight person-name prefix matches, optionally scoped to a company or deal. | [Tool](/guides/tools/customize-tools) |
+| `update-calendar-entry` | Partially modify an existing calendar task or event, including completion, active state, schedule, associations and recurrence. | [Tool](/guides/tools/customize-tools) |
+| `update-company` | Partially modify a company's profile, ownership, tags, collaborators and custom values, optionally applying a task template. | [Tool](/guides/tools/customize-tools) |
+| `update-deal` | Partially modify a deal's business fields and nonempty relationship collections. May reassign ownership, create a company, or close or reopen the deal. | [Tool](/guides/tools/customize-tools) |
+| `update-deal-closing-outcome` | Close a deal as won or lost, optionally recording the matching reason, explanation and close date. | [Tool](/guides/tools/customize-tools) |
+| `update-note` | Partially modify a note's content, title, ownership, associations, category, or future-comment recipients without replacing unspecified fields. | [Tool](/guides/tools/customize-tools) |
+| `update-person` | Partially modify a contact or lead, including classification, contact details, ownership, associations and optional task-template application. | [Tool](/guides/tools/customize-tools) |
+| `update-project` | Partially modify project settings, associations, collaborator additions and selected nested milestones. | [Tool](/guides/tools/customize-tools) |
+| `upload-file-from-url` | Create a CRM file by asking Pipeline CRM to retrieve a publicly accessible URL in the background. Return the file metadata and current retrieval state without waiting for ingestion to finish. | [Tool](/guides/tools/customize-tools) |

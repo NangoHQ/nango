@@ -1,49 +1,64 @@
-### Candidates
-
-| Function name | Description | Type |
-| - | - | - |
-| `candidate-activity-types` | Syncs all candidate activity types from RecruiterFlow | [Sync](/guides/syncs/sync-functions) |
-| `candidates` | Syncs all candidates from RecruiterFlow | [Sync](/guides/syncs/sync-functions) |
-
-### Employments
-
-| Function name | Description | Type |
-| - | - | - |
-| `employment-types` | Syncs all employment types from RecruiterFlow | [Sync](/guides/syncs/sync-functions) |
-
-### Jobs
-
-| Function name | Description | Type |
-| - | - | - |
-| `job-departments` | Syncs all job departments from RecruiterFlow | [Sync](/guides/syncs/sync-functions) |
-| `job-remote-statuses` | Syncs all job remote statuses from RecruiterFlow | [Sync](/guides/syncs/sync-functions) |
-| `job-stage-names` | Syncs all job stage names from RecruiterFlow | [Sync](/guides/syncs/sync-functions) |
-| `job-statuses` | Syncs all job statuses from RecruiterFlow | [Sync](/guides/syncs/sync-functions) |
-| `jobs` | Syncs all jobs from RecruiterFlow | [Sync](/guides/syncs/sync-functions) |
-
-### Locations
-
-| Function name | Description | Type |
-| - | - | - |
-| `locations` | Syncs all locations from RecruiterFlow | [Sync](/guides/syncs/sync-functions) |
-
-### Organizations
-
-| Function name | Description | Type |
-| - | - | - |
-| `organization-locations` | Syncs all organization locations from RecruiterFlow | [Sync](/guides/syncs/sync-functions) |
-
-### Users
-
-| Function name | Description | Type |
-| - | - | - |
-| `users` | Syncs all users from RecruiterFlow | [Sync](/guides/syncs/sync-functions) |
-
 ### Others
 
 | Function name | Description | Type |
 | - | - | - |
-| `candidate-activities-list` | Fetches all candidate activities list from RecruiterFlow | [Tool](/guides/tools/customize-tools) |
-| `candidate-activities-stage-movements` | Fetches all candidate activities stage movements from RecruiterFlow | [Tool](/guides/tools/customize-tools) |
-| `candidate-scorecards` | Fetches all candidate scorecards from RecruiterFlow | [Tool](/guides/tools/customize-tools) |
-| `job-pipelines` | Fetches all job pipelines from RecruiterFlow | [Tool](/guides/tools/customize-tools) |
+| `sync-candidates` | Make candidate identity, contact addresses, and recruiting profile attributes available as a replicated dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-companies` | A replicated collection of company business records, categorization, ownership, custom values and related recruiting-resource references. | [Sync](/guides/syncs/sync-functions) |
+| `sync-contact-activities` | Make contact-associated activities available as records retaining contact scope, type, content, and associations. | [Sync](/guides/syncs/sync-functions) |
+| `sync-contact-tasks` | Make contact-associated tasks available as records retaining content, provider status, and resource associations. | [Sync](/guides/syncs/sync-functions) |
+| `sync-contacts` | Make contact profiles, contact channels, tags, skills, custom values, and available embedded notes and file metadata available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-deals` | Deals available across the account's user access contexts, represented by stable identifiers, display names, exact integer amounts, and pipeline references. | [Sync](/guides/syncs/sync-functions) |
+| `sync-job-activities` | Make job-associated activity records available with their job identities, types, content, authors, and creation instants when supplied. | [Sync](/guides/syncs/sync-functions) |
+| `sync-jobs` | Make job records available with titles, descriptions, lifecycle state, account relationships, compensation context, custom values, and contract dates. | [Sync](/guides/syncs/sync-functions) |
+| `sync-placements` | Placement records available across the account's user access contexts, including job, prospect, financial, date, contact, and allocation details. Complete account visibility requires an administrator with Revenue view & edit: Everything. | [Sync](/guides/syncs/sync-functions) |
+| `sync-users` | Make Recruiterflow user profiles and their assigned roles available as a replicated user directory. | [Sync](/guides/syncs/sync-functions) |
+| `add-candidate-to-job` | Associate an existing candidate with a job as Sourced or Applied. Applied triggers Welcome Mail recipes. | [Tool](/guides/tools/customize-tools) |
+| `close-job` | Close an existing job, optionally supplying close reasons, with explicit user attribution. | [Tool](/guides/tools/customize-tools) |
+| `create-candidate` | Create a candidate profile with contact, professional, source, ownership, and custom-field information. | [Tool](/guides/tools/customize-tools) |
+| `create-candidate-note` | Create an attributed candidate note with optional user mentions. | [Tool](/guides/tools/customize-tools) |
+| `create-company` | Create a company with business details, attribution, ownership, categorization and custom values. | [Tool](/guides/tools/customize-tools) |
+| `create-company-note` | Create a company note with explicit author attribution and optional user mentions. | [Tool](/guides/tools/customize-tools) |
+| `create-contact` | Create a contact with profile details, contact channels, employment, education, and custom values. | [Tool](/guides/tools/customize-tools) |
+| `create-contact-note` | Create a note on a contact, attributed to a specified user, with optional user mentions. | [Tool](/guides/tools/customize-tools) |
+| `create-custom-activity` | Record a custom activity with its performer, occurrence time, related records and optional mentions. | [Tool](/guides/tools/customize-tools) |
+| `create-deal` | Create a deal with ownership, stage, monetary value, related entities and typed custom-field values. | [Tool](/guides/tools/customize-tools) |
+| `create-job` | Create a job with its title, description, company, relationships, hiring team, compensation bounds, and custom field values. | [Tool](/guides/tools/customize-tools) |
+| `create-job-note` | Create a note on an existing job with author attribution and optional user mentions. | [Tool](/guides/tools/customize-tools) |
+| `create-placement` | Create a placement linking a job and prospect, with billing, ownership and optional financial terms. | [Tool](/guides/tools/customize-tools) |
+| `disqualify-candidate` | Disqualify a candidate for one job with a reason and credited user. | [Tool](/guides/tools/customize-tools) |
+| `get-candidate` | Get a candidate's recruiting profile and returned attachment references. | [Tool](/guides/tools/customize-tools) |
+| `get-company` | Get a company's business details, ownership, custom values, notes, files and related-resource references. | [Tool](/guides/tools/customize-tools) |
+| `get-contact` | Get a contact's profile, contact channels, custom values, and available notes and file metadata. | [Tool](/guides/tools/customize-tools) |
+| `get-deal` | Get a deal by its identifier in a specified user's access context. | [Tool](/guides/tools/customize-tools) |
+| `get-job` | Get a job's content, lifecycle state, relationships, compensation, notes, and file links. | [Tool](/guides/tools/customize-tools) |
+| `get-job-pipeline` | Get a job's pipeline stage counts and available candidate-stage details. | [Tool](/guides/tools/customize-tools) |
+| `get-placement` | Get a placement's job, prospect, financial terms, dates and allocations under an account user's access. | [Tool](/guides/tools/customize-tools) |
+| `get-user` | Get a Recruiterflow user's profile and assigned roles using their user ID or email address. | [Tool](/guides/tools/customize-tools) |
+| `list-candidate-activities` | Get one page of a candidate's activity timeline. | [Tool](/guides/tools/customize-tools) |
+| `list-candidate-notes` | Browse notes included with one page of candidate profiles. | [Tool](/guides/tools/customize-tools) |
+| `list-candidate-tasks` | Get one page of candidate tasks, optionally filtered by time. | [Tool](/guides/tools/customize-tools) |
+| `list-candidates` | Browse one page of candidate profiles, optionally including file references. | [Tool](/guides/tools/customize-tools) |
+| `list-companies` | Browse one page of company summaries in the account. | [Tool](/guides/tools/customize-tools) |
+| `list-contacts` | List one page of contact profiles, optionally including embedded notes and attached file metadata. | [Tool](/guides/tools/customize-tools) |
+| `list-deal-stages` | List the available deal pipeline stages for creation and stage transitions. | [Tool](/guides/tools/customize-tools) |
+| `list-deals` | Browse one page of deals in a specified user's access context. | [Tool](/guides/tools/customize-tools) |
+| `list-job-stage-names` | List distinct job pipeline stage labels used in the account. | [Tool](/guides/tools/customize-tools) |
+| `list-jobs` | Browse one page of account jobs, optionally restricted to open jobs. | [Tool](/guides/tools/customize-tools) |
+| `list-placements` | Browse placements under an account user's revenue access, optionally limited to an inclusive created-or-edited time window. | [Tool](/guides/tools/customize-tools) |
+| `list-tags` | Browse the candidate and contact tag directory one page at a time. | [Tool](/guides/tools/customize-tools) |
+| `list-users` | List Recruiterflow users with their profile information and assigned roles. | [Tool](/guides/tools/customize-tools) |
+| `move-candidate-to-stage` | Move a candidate application to a destination stage by ID or job-scoped name. | [Tool](/guides/tools/customize-tools) |
+| `move-deal-to-stage` | Move a deal to a destination stage, with the closure date and reasons required for closed destinations. | [Tool](/guides/tools/customize-tools) |
+| `open-job` | Open or reopen an existing job with explicit user attribution. | [Tool](/guides/tools/customize-tools) |
+| `search-candidates` | Find one page of candidates matching structured Recruiterflow criteria. | [Tool](/guides/tools/customize-tools) |
+| `search-companies` | Find companies matching company-search criteria and return one page of summaries. | [Tool](/guides/tools/customize-tools) |
+| `search-contacts` | Find one page of contacts matching structured search criteria. | [Tool](/guides/tools/customize-tools) |
+| `search-deals` | Find one page of deals using structured relative-date conditions supported by deal search. | [Tool](/guides/tools/customize-tools) |
+| `search-jobs` | Find one page of jobs by names, IDs, client companies, departments, and custom field criteria. | [Tool](/guides/tools/customize-tools) |
+| `update-candidate` | Replace selected fields on a candidate while leaving omitted fields unchanged. Supplied collections replace those collections in full. | [Tool](/guides/tools/customize-tools) |
+| `update-company` | Update selected company fields, including ownership, custom values and parent/subsidiary relationships. | [Tool](/guides/tools/customize-tools) |
+| `update-contact` | Replace selected contact profile fields while leaving omitted fields unchanged. Supplied collections replace their entire existing collection. | [Tool](/guides/tools/customize-tools) |
+| `update-deal` | Partially modify a deal's properties, stage, associations and custom-field values while leaving omitted properties unchanged. | [Tool](/guides/tools/customize-tools) |
+| `update-job` | Partially modify a job's content, assignments, configured status, remote status, visibility, and custom values. | [Tool](/guides/tools/customize-tools) |
+| `update-placement` | Update an existing placement identified by its job and prospect, with an explicit revenue-tracking choice. | [Tool](/guides/tools/customize-tools) |
+| `upload-candidate-file` | Attach one file to a candidate using exact bytes or a provider-accessible URL. | [Tool](/guides/tools/customize-tools) |

@@ -12526,6 +12526,123 @@
         },
         {
             "type": "tool",
+            "name": "get-taxonomy",
+            "integrationId": "shipbob-pat",
+            "description": "Get a known taxonomy node and its supplied parent and child context.",
+            "trigger": {
+                "kind": "http"
+            },
+            "requires": {
+                "connection": true,
+                "outbound": true,
+                "invoke": false
+            },
+            "capabilities": {
+                "usesRecords": false,
+                "usesCheckpoints": false,
+                "usesMetadata": false,
+                "usesOutbound": true,
+                "usesInvoke": false
+            },
+            "limits": {
+                "concurrency": {
+                    "perConnection": "max"
+                }
+            },
+            "input_schema_ref": "#/definitions/FunctionInput_shipbob_pat_gettaxonomy",
+            "output_schema_ref": "#/definitions/FunctionOutput_shipbob_pat_gettaxonomy",
+            "model_schema_refs": [],
+            "metadata_schema_ref": null,
+            "checkpoint_schema_ref": null,
+            "json_schema": {
+                "definitions": {
+                    "FunctionInput_shipbob_pat_gettaxonomy": {
+                        "type": "object",
+                        "properties": {
+                            "taxonomyId": {
+                                "type": "string",
+                                "pattern": "^[0-9]+$",
+                                "description": "Opaque taxonomy node identifier."
+                            }
+                        },
+                        "required": [
+                            "taxonomyId"
+                        ],
+                        "additionalProperties": false,
+                        "description": "Identifier of the taxonomy node to retrieve."
+                    },
+                    "FunctionOutput_shipbob_pat_gettaxonomy": {
+                        "type": "object",
+                        "properties": {
+                            "id": {
+                                "description": "Opaque identifier of this taxonomy node.",
+                                "type": "string"
+                            },
+                            "name": {
+                                "description": "Node display name.",
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            },
+                            "path": {
+                                "description": "Full provider hierarchy path.",
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            },
+                            "parent": {
+                                "description": "Supplied parent context; null means no parent and absence means not supplied.",
+                                "anyOf": [
+                                    {
+                                        "$ref": "#"
+                                    },
+                                    {
+                                        "type": "null"
+                                    }
+                                ]
+                            },
+                            "children": {
+                                "description": "Supplied child summaries; null, empty and absence remain distinct.",
+                                "anyOf": [
+                                    {
+                                        "type": "array",
+                                        "items": {
+                                            "$ref": "#"
+                                        }
+                                    },
+                                    {
+                                        "type": "null"
+                                    }
+                                ]
+                            },
+                            "hasChildren": {
+                                "description": "Provider child-existence flag when present.",
+                                "type": "boolean"
+                            }
+                        },
+                        "additionalProperties": false,
+                        "description": "Taxonomy node with the parent and child context supplied by ShipBob.",
+                        "$id": "urn:nango:shipbob-pat:get-taxonomy:node"
+                    }
+                }
+            },
+            "tags": {
+                "read_only_hint": "true",
+                "destructive_hint": "false",
+                "idempotent_hint": "true",
+                "instructions": "Use an ID from `list-taxonomies`. Use `get-taxonomy-parent` to retrieve its parent as the primary result. A missing children array does not mean a leaf; inspect hasChildren when supplied."
+            },
+            "filePath": "./shipbob-pat/tools/get-taxonomy.ts",
+            "version": "cd4bee332df8159e18c300326b41289267890f27b442487e5009fd5a8d6fd270",
+            "location": {
+                "js": "templates-zero/shipbob-pat/tools/get-taxonomy/cd4bee332df8159e18c300326b41289267890f27b442487e5009fd5a8d6fd270.cjs",
+                "ts": "templates-zero/shipbob-pat/tools/get-taxonomy/cd4bee332df8159e18c300326b41289267890f27b442487e5009fd5a8d6fd270.ts"
+            }
+        },
+        {
+            "type": "tool",
             "name": "get-unidentified-receiving-order",
             "integrationId": "shipbob-pat",
             "description": "Get one unidentified receiving order, including identification images and any warehouse receiving order link.",

@@ -743,6 +743,153 @@
         },
         {
             "type": "sync",
+            "description": "Make bond-market geographic features and their source market attributes available as records.",
+            "auto_start": true,
+            "endpoints": [],
+            "input": "SyncMetadata_trading_economics_syncgisbondfeatures",
+            "name": "sync-gis-bond-features",
+            "output": [
+                "GisBondFeatures"
+            ],
+            "runs": "every hour",
+            "scopes": [],
+            "sync_type": "full",
+            "track_deletes": false,
+            "usedModels": [
+                "GisBondFeatures",
+                "SyncMetadata_trading_economics_syncgisbondfeatures"
+            ],
+            "version": "1.0.0",
+            "webhookSubscriptions": [],
+            "json_schema": {
+                "definitions": {
+                    "GisBondFeatures": {
+                        "type": "object",
+                        "properties": {
+                            "id": {
+                                "type": "string",
+                                "description": "Stable bond-market geographic feature key within this dataset."
+                            },
+                            "geometry": {
+                                "anyOf": [
+                                    {
+                                        "$ref": "#/definitions/__schema0"
+                                    },
+                                    {
+                                        "type": "null"
+                                    }
+                                ],
+                                "description": "Structured source geometry or null."
+                            },
+                            "properties": {
+                                "anyOf": [
+                                    {
+                                        "type": "object",
+                                        "propertyNames": {
+                                            "type": "string"
+                                        },
+                                        "additionalProperties": {
+                                            "description": "Original JSON value of a source bond-market attribute."
+                                        }
+                                    },
+                                    {
+                                        "type": "null"
+                                    }
+                                ],
+                                "description": "Source bond-market attributes with original names, units, date meanings, and recursive JSON values."
+                            }
+                        },
+                        "required": [
+                            "id",
+                            "geometry",
+                            "properties"
+                        ],
+                        "additionalProperties": false,
+                        "description": "A bond-market geographic feature and its source market attributes.",
+                        "definitions": {
+                            "__schema0": {
+                                "type": "object",
+                                "properties": {
+                                    "type": {
+                                        "type": "string",
+                                        "description": "Source GeoJSON geometry type."
+                                    },
+                                    "geometries": {
+                                        "description": "Member source geometries; omitted when absent.",
+                                        "type": "array",
+                                        "items": {
+                                            "description": "Member source geometry.",
+                                            "allOf": [
+                                                {
+                                                    "$ref": "#/definitions/__schema0"
+                                                }
+                                            ]
+                                        }
+                                    },
+                                    "coordinates": {
+                                        "description": "Unrounded source coordinate nesting and order; omitted for collections.",
+                                        "type": "array",
+                                        "items": {
+                                            "$ref": "#/definitions/__schema1"
+                                        }
+                                    }
+                                },
+                                "required": [
+                                    "type"
+                                ],
+                                "additionalProperties": false,
+                                "description": "Source GeoJSON geometry with coordinates or member geometries."
+                            },
+                            "__schema1": {
+                                "anyOf": [
+                                    {
+                                        "type": "number",
+                                        "description": "Source coordinate component."
+                                    },
+                                    {
+                                        "type": "array",
+                                        "items": {
+                                            "allOf": [
+                                                {
+                                                    "$ref": "#/definitions/__schema1"
+                                                }
+                                            ]
+                                        },
+                                        "description": "Nested source coordinate components in their original order."
+                                    }
+                                ],
+                                "description": "Source coordinate component or recursively nested coordinate array."
+                            }
+                        }
+                    },
+                    "SyncMetadata_trading_economics_syncgisbondfeatures": {
+                        "type": "object",
+                        "properties": {
+                            "country": {
+                                "description": "Optional country/aggregate name defining dataset scope; omit for provider-default scope.",
+                                "type": "string",
+                                "minLength": 1
+                            },
+                            "geometry": {
+                                "description": "Provider geometry representation included in records; defaults to polygon.",
+                                "default": "polygon",
+                                "type": "string",
+                                "minLength": 1
+                            }
+                        },
+                        "additionalProperties": false,
+                        "description": "Selects the geographic scope and geometry representation for bond-market features."
+                    }
+                }
+            },
+            "features": [],
+            "location": {
+                "js": "templates-zero/trading-economics/syncs/sync-gis-bond-features/cc4211dec42d9a1a56aeaf31a19813997f82a88d04e0453e47fa9489a29cab00.cjs",
+                "ts": "templates-zero/trading-economics/syncs/sync-gis-bond-features/cc4211dec42d9a1a56aeaf31a19813997f82a88d04e0453e47fa9489a29cab00.ts"
+            }
+        },
+        {
+            "type": "sync",
             "description": "Make GIS collection identifiers, titles, and descriptions available as a replicated catalog.",
             "auto_start": true,
             "endpoints": [],
@@ -790,6 +937,1327 @@
             "location": {
                 "js": "templates-zero/trading-economics/syncs/sync-gis-collections/dac3ebfd2bf6c57c5366b0d1221bc55a5546318c1c4f8941c6afb2dfdef1d28e.cjs",
                 "ts": "templates-zero/trading-economics/syncs/sync-gis-collections/dac3ebfd2bf6c57c5366b0d1221bc55a5546318c1c4f8941c6afb2dfdef1d28e.ts"
+            }
+        },
+        {
+            "type": "sync",
+            "description": "Make FRED county economic map features available as a replicated dataset, optionally scoped to an indicator and US states.",
+            "auto_start": false,
+            "endpoints": [],
+            "input": "SyncMetadata_trading_economics_syncgiscountyindicatorfeatures",
+            "name": "sync-gis-county-indicator-features",
+            "output": [
+                "GisCountyIndicatorFeatures"
+            ],
+            "runs": "every day",
+            "scopes": [],
+            "sync_type": "full",
+            "track_deletes": false,
+            "usedModels": [
+                "GisCountyIndicatorFeatures",
+                "SyncMetadata_trading_economics_syncgiscountyindicatorfeatures"
+            ],
+            "version": "1.0.0",
+            "webhookSubscriptions": [],
+            "json_schema": {
+                "definitions": {
+                    "GisCountyIndicatorFeatures": {
+                        "type": "object",
+                        "properties": {
+                            "id": {
+                                "type": "string",
+                                "description": "Stable county-indicator feature key within this dataset."
+                            },
+                            "geometry": {
+                                "anyOf": [
+                                    {
+                                        "$ref": "#/definitions/__schema0"
+                                    },
+                                    {
+                                        "type": "null"
+                                    }
+                                ],
+                                "description": "Structured source county geometry or null."
+                            },
+                            "properties": {
+                                "anyOf": [
+                                    {
+                                        "type": "object",
+                                        "propertyNames": {
+                                            "type": "string"
+                                        },
+                                        "additionalProperties": {}
+                                    },
+                                    {
+                                        "type": "null"
+                                    }
+                                ],
+                                "description": "Source county and indicator attributes with their original keys, units, and JSON values."
+                            }
+                        },
+                        "required": [
+                            "id",
+                            "geometry",
+                            "properties"
+                        ],
+                        "additionalProperties": false,
+                        "description": "A FRED county economic indicator feature.",
+                        "definitions": {
+                            "__schema0": {
+                                "type": "object",
+                                "properties": {
+                                    "type": {
+                                        "type": "string",
+                                        "description": "Source GeoJSON geometry type."
+                                    },
+                                    "geometries": {
+                                        "description": "Member source geometries; omitted when absent.",
+                                        "type": "array",
+                                        "items": {
+                                            "$ref": "#/definitions/__schema0"
+                                        }
+                                    },
+                                    "coordinates": {
+                                        "description": "Unrounded source coordinate nesting and order; omitted for collections.",
+                                        "type": "array",
+                                        "items": {
+                                            "$ref": "#/definitions/__schema1"
+                                        }
+                                    }
+                                },
+                                "required": [
+                                    "type"
+                                ],
+                                "additionalProperties": false,
+                                "description": "Source GeoJSON geometry, including nested collection members."
+                            },
+                            "__schema1": {
+                                "description": "Source coordinate number or nested coordinate array.",
+                                "anyOf": [
+                                    {
+                                        "type": "number"
+                                    },
+                                    {
+                                        "type": "array",
+                                        "items": {
+                                            "$ref": "#/definitions/__schema1"
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    },
+                    "SyncMetadata_trading_economics_syncgiscountyindicatorfeatures": {
+                        "type": "object",
+                        "properties": {
+                            "states": {
+                                "description": "US state names defining geographic scope; omitted means provider-default scope.",
+                                "minItems": 1,
+                                "type": "array",
+                                "items": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "description": "US state name."
+                                },
+                                "uniqueItems": true
+                            },
+                            "geometry": {
+                                "description": "Provider geometry representation name; defaults to polygon.",
+                                "default": "polygon",
+                                "type": "string",
+                                "minLength": 1
+                            },
+                            "indicator": {
+                                "description": "Indicator name defining the dataset; omitted means the provider's default selection.",
+                                "type": "string",
+                                "minLength": 1
+                            }
+                        },
+                        "additionalProperties": false,
+                        "description": "Filters for the FRED county indicator feature dataset."
+                    }
+                }
+            },
+            "features": [],
+            "location": {
+                "js": "templates-zero/trading-economics/syncs/sync-gis-county-indicator-features/5a53e24a4718d477a98b552342db71d4f5a8e3fc90597a8a1ccac17c968a9527.cjs",
+                "ts": "templates-zero/trading-economics/syncs/sync-gis-county-indicator-features/5a53e24a4718d477a98b552342db71d4f5a8e3fc90597a8a1ccac17c968a9527.ts"
+            }
+        },
+        {
+            "type": "sync",
+            "description": "Make currency-market geographic features available as records for a selected cross currency and optional country scope.",
+            "auto_start": true,
+            "endpoints": [],
+            "input": "SyncMetadata_trading_economics_syncgiscurrencyfeatures",
+            "name": "sync-gis-currency-features",
+            "output": [
+                "GisCurrencyFeatures"
+            ],
+            "runs": "every hour",
+            "scopes": [],
+            "sync_type": "full",
+            "track_deletes": false,
+            "usedModels": [
+                "GisCurrencyFeatures",
+                "SyncMetadata_trading_economics_syncgiscurrencyfeatures"
+            ],
+            "version": "1.0.0",
+            "webhookSubscriptions": [],
+            "json_schema": {
+                "definitions": {
+                    "GisCurrencyFeatures": {
+                        "type": "object",
+                        "properties": {
+                            "id": {
+                                "type": "string",
+                                "description": "Stable currency-market geographic feature key within this configured dataset."
+                            },
+                            "geometry": {
+                                "anyOf": [
+                                    {
+                                        "$ref": "#/definitions/__schema0"
+                                    },
+                                    {
+                                        "type": "null"
+                                    }
+                                ],
+                                "description": "Structured source geographic geometry or null."
+                            },
+                            "properties": {
+                                "anyOf": [
+                                    {
+                                        "type": "object",
+                                        "propertyNames": {
+                                            "type": "string"
+                                        },
+                                        "additionalProperties": {
+                                            "description": "Source currency attribute value."
+                                        }
+                                    },
+                                    {
+                                        "type": "null"
+                                    }
+                                ],
+                                "description": "Source currency attributes retaining names, quote direction, units, date meanings, and recursive JSON values."
+                            }
+                        },
+                        "required": [
+                            "id",
+                            "geometry",
+                            "properties"
+                        ],
+                        "additionalProperties": false,
+                        "description": "A currency-market geographic feature for the configured cross and country scope.",
+                        "definitions": {
+                            "__schema0": {
+                                "type": "object",
+                                "properties": {
+                                    "type": {
+                                        "type": "string",
+                                        "description": "Source GeoJSON geometry type."
+                                    },
+                                    "geometries": {
+                                        "description": "Member source geometries; omitted when absent.",
+                                        "type": "array",
+                                        "items": {
+                                            "$ref": "#/definitions/__schema0"
+                                        }
+                                    },
+                                    "coordinates": {
+                                        "description": "Unrounded source coordinate nesting and order; omitted for collections.",
+                                        "type": "array",
+                                        "items": {
+                                            "$ref": "#/definitions/__schema1"
+                                        }
+                                    }
+                                },
+                                "required": [
+                                    "type"
+                                ],
+                                "additionalProperties": false,
+                                "description": "Source GeoJSON geometry."
+                            },
+                            "__schema1": {
+                                "description": "Source coordinate number or recursively nested coordinate array.",
+                                "anyOf": [
+                                    {
+                                        "type": "number",
+                                        "description": "Source coordinate number."
+                                    },
+                                    {
+                                        "type": "array",
+                                        "items": {
+                                            "$ref": "#/definitions/__schema1"
+                                        },
+                                        "description": "Nested source coordinate values."
+                                    }
+                                ]
+                            }
+                        }
+                    },
+                    "SyncMetadata_trading_economics_syncgiscurrencyfeatures": {
+                        "type": "object",
+                        "properties": {
+                            "cross": {
+                                "description": "Provider cross-currency selector defining this dataset; defaults to USD without implying quote direction.",
+                                "default": "USD",
+                                "type": "string",
+                                "minLength": 1
+                            },
+                            "country": {
+                                "description": "Optional country/aggregate defining dataset scope; omit for provider-default scope.",
+                                "type": "string",
+                                "minLength": 1
+                            },
+                            "geometry": {
+                                "description": "Provider geometry representation included in records; defaults to polygon.",
+                                "default": "polygon",
+                                "type": "string",
+                                "minLength": 1
+                            }
+                        },
+                        "additionalProperties": false,
+                        "description": "Cross currency, country scope, and geometry representation for the GIS currency dataset."
+                    }
+                }
+            },
+            "features": [],
+            "location": {
+                "js": "templates-zero/trading-economics/syncs/sync-gis-currency-features/0aea73f1a85297a701f175d8f5641c3afbb71f129c2fe095fd06c932a0a773d4.cjs",
+                "ts": "templates-zero/trading-economics/syncs/sync-gis-currency-features/0aea73f1a85297a701f175d8f5641c3afbb71f129c2fe095fd06c932a0a773d4.ts"
+            }
+        },
+        {
+            "type": "sync",
+            "description": "Make geographic export features for a selected reporting country and optional partner/year scope available as records.",
+            "auto_start": false,
+            "endpoints": [],
+            "input": "SyncMetadata_trading_economics_syncgisexportfeatures",
+            "name": "sync-gis-export-features",
+            "output": [
+                "GisExportFeatures"
+            ],
+            "runs": "every day",
+            "scopes": [],
+            "sync_type": "full",
+            "track_deletes": false,
+            "usedModels": [
+                "GisExportFeatures",
+                "SyncMetadata_trading_economics_syncgisexportfeatures"
+            ],
+            "version": "1.0.0",
+            "webhookSubscriptions": [],
+            "json_schema": {
+                "definitions": {
+                    "GisExportFeatures": {
+                        "type": "object",
+                        "properties": {
+                            "id": {
+                                "type": "string",
+                                "description": "Stable feature key within this configured export dataset."
+                            },
+                            "geometry": {
+                                "anyOf": [
+                                    {
+                                        "$ref": "#/definitions/__schema0"
+                                    },
+                                    {
+                                        "type": "null"
+                                    }
+                                ],
+                                "description": "Structured source geometry, or null when unavailable."
+                            },
+                            "properties": {
+                                "anyOf": [
+                                    {
+                                        "type": "object",
+                                        "propertyNames": {
+                                            "type": "string"
+                                        },
+                                        "additionalProperties": {}
+                                    },
+                                    {
+                                        "type": "null"
+                                    }
+                                ],
+                                "description": "Source trade attributes with their original names, values, units, and date semantics."
+                            }
+                        },
+                        "required": [
+                            "id",
+                            "geometry",
+                            "properties"
+                        ],
+                        "additionalProperties": false,
+                        "description": "One geographic export feature in the configured dataset.",
+                        "definitions": {
+                            "__schema0": {
+                                "type": "object",
+                                "properties": {
+                                    "type": {
+                                        "type": "string",
+                                        "description": "Source GeoJSON geometry type."
+                                    },
+                                    "coordinates": {
+                                        "description": "Source coordinate nesting, order, and numeric precision; omitted for collections.",
+                                        "type": "array",
+                                        "items": {
+                                            "$ref": "#/definitions/__schema1"
+                                        }
+                                    },
+                                    "geometries": {
+                                        "description": "Member geometries, present only when supplied by the source.",
+                                        "type": "array",
+                                        "items": {
+                                            "allOf": [
+                                                {
+                                                    "$ref": "#/definitions/__schema0"
+                                                }
+                                            ]
+                                        }
+                                    }
+                                },
+                                "required": [
+                                    "type"
+                                ],
+                                "additionalProperties": false,
+                                "description": "Source geometry with its coordinates or member geometries."
+                            },
+                            "__schema1": {
+                                "description": "Source coordinate number or nested coordinate array.",
+                                "anyOf": [
+                                    {
+                                        "type": "number"
+                                    },
+                                    {
+                                        "type": "array",
+                                        "items": {
+                                            "$ref": "#/definitions/__schema1"
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    },
+                    "SyncMetadata_trading_economics_syncgisexportfeatures": {
+                        "type": "object",
+                        "properties": {
+                            "yearTo": {
+                                "description": "Optional last calendar year in the dataset.",
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 9999
+                            },
+                            "country": {
+                                "type": "string",
+                                "minLength": 1,
+                                "description": "Reporting country or aggregate name for this dataset."
+                            },
+                            "partners": {
+                                "description": "Partner country names included in the dataset; omit for the provider's unrestricted selection.",
+                                "uniqueItems": true,
+                                "minItems": 1,
+                                "type": "array",
+                                "items": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "description": "A partner country name."
+                                }
+                            },
+                            "yearFrom": {
+                                "description": "Optional first calendar year in the dataset.",
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 9999
+                            }
+                        },
+                        "required": [
+                            "country"
+                        ],
+                        "additionalProperties": false,
+                        "description": "Reporting country and optional partner and year scope for the GIS export dataset."
+                    }
+                }
+            },
+            "features": [],
+            "location": {
+                "js": "templates-zero/trading-economics/syncs/sync-gis-export-features/899f1c5ae95769cb010b7a20ce2240e652b98167c8e317638c9eadc2ad03667e.cjs",
+                "ts": "templates-zero/trading-economics/syncs/sync-gis-export-features/899f1c5ae95769cb010b7a20ce2240e652b98167c8e317638c9eadc2ad03667e.ts"
+            }
+        },
+        {
+            "type": "sync",
+            "description": "Make market-index geographic features and their source attributes available as records.",
+            "auto_start": true,
+            "endpoints": [],
+            "input": "SyncMetadata_trading_economics_syncgisindexfeatures",
+            "name": "sync-gis-index-features",
+            "output": [
+                "GisIndexFeatures"
+            ],
+            "runs": "every hour",
+            "scopes": [],
+            "sync_type": "full",
+            "track_deletes": false,
+            "usedModels": [
+                "GisIndexFeatures",
+                "SyncMetadata_trading_economics_syncgisindexfeatures"
+            ],
+            "version": "1.0.0",
+            "webhookSubscriptions": [],
+            "json_schema": {
+                "definitions": {
+                    "GisIndexFeatures": {
+                        "type": "object",
+                        "properties": {
+                            "id": {
+                                "type": "string",
+                                "description": "Stable market-index geographic feature key within this dataset."
+                            },
+                            "geometry": {
+                                "anyOf": [
+                                    {
+                                        "$ref": "#/definitions/__schema0"
+                                    },
+                                    {
+                                        "type": "null"
+                                    }
+                                ],
+                                "description": "Structured source geometry or null."
+                            },
+                            "properties": {
+                                "anyOf": [
+                                    {
+                                        "type": "object",
+                                        "propertyNames": {
+                                            "type": "string"
+                                        },
+                                        "additionalProperties": {}
+                                    },
+                                    {
+                                        "type": "null"
+                                    }
+                                ],
+                                "description": "Source index-market attributes with original names, units, date meanings, and recursive JSON values."
+                            }
+                        },
+                        "required": [
+                            "id",
+                            "geometry",
+                            "properties"
+                        ],
+                        "additionalProperties": false,
+                        "description": "Market-index geographic feature and its source attributes.",
+                        "definitions": {
+                            "__schema0": {
+                                "type": "object",
+                                "properties": {
+                                    "type": {
+                                        "type": "string",
+                                        "description": "Source GeoJSON geometry type."
+                                    },
+                                    "geometries": {
+                                        "description": "Member source geometries; omitted when absent.",
+                                        "type": "array",
+                                        "items": {
+                                            "allOf": [
+                                                {
+                                                    "$ref": "#/definitions/__schema0"
+                                                }
+                                            ]
+                                        }
+                                    },
+                                    "coordinates": {
+                                        "description": "Unrounded source coordinate nesting and order; omitted for collections.",
+                                        "type": "array",
+                                        "items": {
+                                            "$ref": "#/definitions/__schema1"
+                                        }
+                                    }
+                                },
+                                "required": [
+                                    "type"
+                                ],
+                                "additionalProperties": false,
+                                "description": "Source GeoJSON geometry with coordinate arrays or collection members."
+                            },
+                            "__schema1": {
+                                "description": "Source coordinate number or recursively nested coordinate array.",
+                                "anyOf": [
+                                    {
+                                        "type": "number"
+                                    },
+                                    {
+                                        "type": "array",
+                                        "items": {
+                                            "$ref": "#/definitions/__schema1"
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    },
+                    "SyncMetadata_trading_economics_syncgisindexfeatures": {
+                        "type": "object",
+                        "properties": {
+                            "country": {
+                                "description": "Optional country/aggregate defining geographic scope; omit for provider-default scope.",
+                                "type": "string",
+                                "minLength": 1
+                            },
+                            "geometry": {
+                                "description": "Provider geometry representation included in records; defaults to polygon.",
+                                "default": "polygon",
+                                "type": "string",
+                                "minLength": 1
+                            }
+                        },
+                        "additionalProperties": false,
+                        "description": "Geographic scope and geometry representation for market-index features."
+                    }
+                }
+            },
+            "features": [],
+            "location": {
+                "js": "templates-zero/trading-economics/syncs/sync-gis-index-features/45b5541ff4d144685b08ba5cdb2b89abdd29acd4c840b63e3ad34741a7e95d2b.cjs",
+                "ts": "templates-zero/trading-economics/syncs/sync-gis-index-features/45b5541ff4d144685b08ba5cdb2b89abdd29acd4c840b63e3ad34741a7e95d2b.ts"
+            }
+        },
+        {
+            "type": "sync",
+            "description": "Make country-level economic map features available as records for a selected indicator, country, date, or year scope.",
+            "auto_start": false,
+            "endpoints": [],
+            "input": "SyncMetadata_trading_economics_syncgisindicatorfeatures",
+            "name": "sync-gis-indicator-features",
+            "output": [
+                "GisIndicatorFeatures"
+            ],
+            "runs": "every day",
+            "scopes": [],
+            "sync_type": "full",
+            "track_deletes": false,
+            "usedModels": [
+                "GisIndicatorFeatures",
+                "SyncMetadata_trading_economics_syncgisindicatorfeatures"
+            ],
+            "version": "1.0.0",
+            "webhookSubscriptions": [],
+            "json_schema": {
+                "definitions": {
+                    "GisIndicatorFeatures": {
+                        "type": "object",
+                        "properties": {
+                            "id": {
+                                "type": "string",
+                                "description": "Stable geographic economic feature key within this dataset."
+                            },
+                            "geometry": {
+                                "anyOf": [
+                                    {
+                                        "$ref": "#/definitions/__schema0"
+                                    },
+                                    {
+                                        "type": "null"
+                                    }
+                                ],
+                                "description": "Structured source geometry or null."
+                            },
+                            "properties": {
+                                "anyOf": [
+                                    {
+                                        "type": "object",
+                                        "propertyNames": {
+                                            "type": "string"
+                                        },
+                                        "additionalProperties": {
+                                            "description": "Original JSON value of the source attribute."
+                                        }
+                                    },
+                                    {
+                                        "type": "null"
+                                    }
+                                ],
+                                "description": "Source country and indicator attributes with original names, units, and recursive JSON values."
+                            }
+                        },
+                        "required": [
+                            "id",
+                            "geometry",
+                            "properties"
+                        ],
+                        "additionalProperties": false,
+                        "description": "Country-level economic map feature with its source geometry and attributes.",
+                        "definitions": {
+                            "__schema0": {
+                                "type": "object",
+                                "properties": {
+                                    "type": {
+                                        "type": "string",
+                                        "description": "Source GeoJSON geometry type."
+                                    },
+                                    "geometries": {
+                                        "description": "Source collection member geometries; omitted when absent.",
+                                        "type": "array",
+                                        "items": {
+                                            "$ref": "#/definitions/__schema0"
+                                        }
+                                    },
+                                    "coordinates": {
+                                        "description": "Unrounded source coordinate nesting and order; omitted for collections.",
+                                        "type": "array",
+                                        "items": {
+                                            "$ref": "#/definitions/__schema1"
+                                        }
+                                    }
+                                },
+                                "required": [
+                                    "type"
+                                ],
+                                "additionalProperties": false,
+                                "description": "GeoJSON geometry with source coordinates or collection members."
+                            },
+                            "__schema1": {
+                                "anyOf": [
+                                    {
+                                        "type": "number",
+                                        "description": "Source numeric ordinate."
+                                    },
+                                    {
+                                        "type": "array",
+                                        "items": {
+                                            "allOf": [
+                                                {
+                                                    "$ref": "#/definitions/__schema1"
+                                                }
+                                            ]
+                                        },
+                                        "description": "Source coordinate sequence in its original order."
+                                    }
+                                ],
+                                "description": "A source ordinate or nested sequence of source coordinates."
+                            }
+                        }
+                    },
+                    "SyncMetadata_trading_economics_syncgisindicatorfeatures": {
+                        "type": "object",
+                        "properties": {
+                            "date": {
+                                "description": "Optional calendar-date selector in YYYY-MM-DD form without timezone semantics.",
+                                "type": "string",
+                                "format": "date",
+                                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                            },
+                            "yearTo": {
+                                "description": "Optional last calendar year included.",
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 9999
+                            },
+                            "geometry": {
+                                "default": "polygon",
+                                "description": "Provider geometry representation; defaults to polygon.",
+                                "type": "string",
+                                "minLength": 1
+                            },
+                            "yearFrom": {
+                                "description": "Optional first calendar year included.",
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 9999
+                            },
+                            "countries": {
+                                "uniqueItems": true,
+                                "description": "Country/aggregate names defining geographic scope; omitted means provider-default scope.",
+                                "minItems": 1,
+                                "type": "array",
+                                "items": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "description": "Country or aggregate name."
+                                }
+                            },
+                            "indicators": {
+                                "uniqueItems": true,
+                                "description": "Indicator names defining the dataset; omitted means provider-default selection.",
+                                "minItems": 1,
+                                "type": "array",
+                                "items": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "description": "Indicator name."
+                                }
+                            }
+                        },
+                        "additionalProperties": false,
+                        "description": "Selectors for the country-level economic map dataset."
+                    }
+                }
+            },
+            "features": [],
+            "location": {
+                "js": "templates-zero/trading-economics/syncs/sync-gis-indicator-features/d504fa6888fb1525bc59c2c440c60b19eb3c50d80fac77cae8b24c2acfe7bae1.cjs",
+                "ts": "templates-zero/trading-economics/syncs/sync-gis-indicator-features/d504fa6888fb1525bc59c2c440c60b19eb3c50d80fac77cae8b24c2acfe7bae1.ts"
+            }
+        },
+        {
+            "type": "sync",
+            "description": "Make US state economic map features available as records with optional indicator, state, and geometry scope.",
+            "auto_start": true,
+            "endpoints": [],
+            "input": "SyncMetadata_trading_economics_syncgisstateindicatorfeatures",
+            "name": "sync-gis-state-indicator-features",
+            "output": [
+                "GisStateIndicatorFeatures"
+            ],
+            "runs": "every day",
+            "scopes": [],
+            "sync_type": "full",
+            "track_deletes": false,
+            "usedModels": [
+                "GisStateIndicatorFeatures",
+                "SyncMetadata_trading_economics_syncgisstateindicatorfeatures"
+            ],
+            "version": "1.0.0",
+            "webhookSubscriptions": [],
+            "json_schema": {
+                "definitions": {
+                    "GisStateIndicatorFeatures": {
+                        "type": "object",
+                        "properties": {
+                            "id": {
+                                "type": "string",
+                                "description": "Stable state-indicator feature key within this dataset."
+                            },
+                            "geometry": {
+                                "anyOf": [
+                                    {
+                                        "$ref": "#/definitions/__schema0"
+                                    },
+                                    {
+                                        "type": "null"
+                                    }
+                                ],
+                                "description": "Structured source state geometry or null."
+                            },
+                            "properties": {
+                                "anyOf": [
+                                    {
+                                        "type": "object",
+                                        "propertyNames": {
+                                            "type": "string"
+                                        },
+                                        "additionalProperties": {
+                                            "description": "Unmodified source JSON attribute value."
+                                        }
+                                    },
+                                    {
+                                        "type": "null"
+                                    }
+                                ],
+                                "description": "Source state and economic attributes with original field names, units, and JSON values."
+                            }
+                        },
+                        "required": [
+                            "id",
+                            "geometry",
+                            "properties"
+                        ],
+                        "additionalProperties": false,
+                        "description": "US state economic indicator map feature.",
+                        "definitions": {
+                            "__schema0": {
+                                "type": "object",
+                                "properties": {
+                                    "type": {
+                                        "type": "string",
+                                        "description": "Source GeoJSON geometry type."
+                                    },
+                                    "geometries": {
+                                        "description": "Member source geometries; omitted if absent.",
+                                        "type": "array",
+                                        "items": {
+                                            "$ref": "#/definitions/__schema0"
+                                        }
+                                    },
+                                    "coordinates": {
+                                        "description": "Source coordinate nesting, order, and precision; omitted for collections.",
+                                        "type": "array",
+                                        "items": {
+                                            "$ref": "#/definitions/__schema1"
+                                        }
+                                    }
+                                },
+                                "required": [
+                                    "type"
+                                ],
+                                "additionalProperties": false,
+                                "description": "Source GeoJSON geometry with its coordinates or member geometries."
+                            },
+                            "__schema1": {
+                                "description": "Source coordinate component or nested coordinate array.",
+                                "anyOf": [
+                                    {
+                                        "type": "number",
+                                        "description": "Source coordinate component."
+                                    },
+                                    {
+                                        "type": "array",
+                                        "items": {
+                                            "$ref": "#/definitions/__schema1"
+                                        },
+                                        "description": "Nested source coordinate components."
+                                    }
+                                ]
+                            }
+                        }
+                    },
+                    "SyncMetadata_trading_economics_syncgisstateindicatorfeatures": {
+                        "type": "object",
+                        "properties": {
+                            "states": {
+                                "description": "US state names defining geographic scope; omit for provider-default scope.",
+                                "uniqueItems": true,
+                                "minItems": 1,
+                                "type": "array",
+                                "items": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "description": "US state name."
+                                }
+                            },
+                            "geometry": {
+                                "description": "Provider geometry representation name; defaults to polygon.",
+                                "default": "polygon",
+                                "type": "string",
+                                "minLength": 1
+                            },
+                            "indicator": {
+                                "description": "Indicator name defining this dataset; omit for provider-default selection.",
+                                "type": "string",
+                                "minLength": 1
+                            }
+                        },
+                        "additionalProperties": false,
+                        "description": "Optional scope for US state economic indicator map features."
+                    }
+                }
+            },
+            "features": [],
+            "location": {
+                "js": "templates-zero/trading-economics/syncs/sync-gis-state-indicator-features/03a4c745eecda0d52f53a0b827cb844a6d5d3eb364a783b80c65660cfde37217.cjs",
+                "ts": "templates-zero/trading-economics/syncs/sync-gis-state-indicator-features/03a4c745eecda0d52f53a0b827cb844a6d5d3eb364a783b80c65660cfde37217.ts"
+            }
+        },
+        {
+            "type": "sync",
+            "description": "Make US county map geometries and geographic attributes available as records.",
+            "auto_start": true,
+            "endpoints": [],
+            "input": "SyncMetadata_trading_economics_syncgisuscountyfeatures",
+            "name": "sync-gis-us-county-features",
+            "output": [
+                "GisUsCountyFeatures"
+            ],
+            "runs": "every day",
+            "scopes": [],
+            "sync_type": "full",
+            "track_deletes": false,
+            "usedModels": [
+                "GisUsCountyFeatures",
+                "SyncMetadata_trading_economics_syncgisuscountyfeatures"
+            ],
+            "version": "1.0.0",
+            "webhookSubscriptions": [],
+            "json_schema": {
+                "definitions": {
+                    "GisUsCountyFeatures": {
+                        "type": "object",
+                        "properties": {
+                            "id": {
+                                "type": "string",
+                                "description": "Stable US county geographic feature key."
+                            },
+                            "geometry": {
+                                "anyOf": [
+                                    {
+                                        "$ref": "#/definitions/__schema0"
+                                    },
+                                    {
+                                        "type": "null"
+                                    }
+                                ],
+                                "description": "Structured source county geometry or null."
+                            },
+                            "properties": {
+                                "anyOf": [
+                                    {
+                                        "type": "object",
+                                        "propertyNames": {
+                                            "type": "string"
+                                        },
+                                        "additionalProperties": {
+                                            "description": "Original geographic attribute value."
+                                        }
+                                    },
+                                    {
+                                        "type": "null"
+                                    }
+                                ],
+                                "description": "Source geographic attributes, preserving original names and recursive JSON values."
+                            }
+                        },
+                        "required": [
+                            "id",
+                            "geometry",
+                            "properties"
+                        ],
+                        "additionalProperties": false,
+                        "description": "US county map feature with its geographic key, geometry, and attributes.",
+                        "$id": "urn:nango:trading-economics:gis-us-county-features",
+                        "definitions": {
+                            "__schema0": {
+                                "type": "object",
+                                "properties": {
+                                    "type": {
+                                        "type": "string",
+                                        "description": "Source GeoJSON geometry type."
+                                    },
+                                    "geometries": {
+                                        "description": "Member source geometries; omitted when absent.",
+                                        "type": "array",
+                                        "items": {
+                                            "allOf": [
+                                                {
+                                                    "$ref": "#/definitions/__schema0"
+                                                }
+                                            ]
+                                        }
+                                    },
+                                    "coordinates": {
+                                        "description": "Unrounded source coordinate nesting and order; omitted for collections.",
+                                        "type": "array",
+                                        "items": {
+                                            "$ref": "#/definitions/__schema1"
+                                        }
+                                    }
+                                },
+                                "required": [
+                                    "type"
+                                ],
+                                "additionalProperties": false,
+                                "description": "Source GeoJSON geometry with coordinates or member geometries."
+                            },
+                            "__schema1": {
+                                "description": "Source coordinate number or nested coordinate array.",
+                                "anyOf": [
+                                    {
+                                        "type": "number"
+                                    },
+                                    {
+                                        "type": "array",
+                                        "items": {
+                                            "$ref": "#/definitions/__schema1"
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    },
+                    "SyncMetadata_trading_economics_syncgisuscountyfeatures": {
+                        "type": "object",
+                        "properties": {
+                            "geometry": {
+                                "description": "Provider geometry representation included in records; defaults to polygon.",
+                                "type": "string",
+                                "minLength": 1
+                            }
+                        },
+                        "additionalProperties": false,
+                        "description": "Configuration for the US county feature sync."
+                    }
+                }
+            },
+            "features": [],
+            "location": {
+                "js": "templates-zero/trading-economics/syncs/sync-gis-us-county-features/b155ab111abfcef1b5533a61a3d1cb9cd6632c74fc804647cffa999adfe8e8dd.cjs",
+                "ts": "templates-zero/trading-economics/syncs/sync-gis-us-county-features/b155ab111abfcef1b5533a61a3d1cb9cd6632c74fc804647cffa999adfe8e8dd.ts"
+            }
+        },
+        {
+            "type": "sync",
+            "description": "Make US state map geometries and geographic attributes available as records.",
+            "auto_start": true,
+            "endpoints": [],
+            "input": "SyncMetadata_trading_economics_syncgisusstatefeatures",
+            "name": "sync-gis-us-state-features",
+            "output": [
+                "GisUsStateFeatures"
+            ],
+            "runs": "every day",
+            "scopes": [],
+            "sync_type": "full",
+            "track_deletes": false,
+            "usedModels": [
+                "GisUsStateFeatures",
+                "SyncMetadata_trading_economics_syncgisusstatefeatures"
+            ],
+            "version": "1.0.0",
+            "webhookSubscriptions": [],
+            "json_schema": {
+                "definitions": {
+                    "GisUsStateFeatures": {
+                        "type": "object",
+                        "properties": {
+                            "id": {
+                                "type": "string",
+                                "description": "Stable US state geographic feature key."
+                            },
+                            "geometry": {
+                                "anyOf": [
+                                    {
+                                        "$ref": "#/definitions/__schema0"
+                                    },
+                                    {
+                                        "type": "null"
+                                    }
+                                ],
+                                "description": "Structured source state geometry or null."
+                            },
+                            "properties": {
+                                "anyOf": [
+                                    {
+                                        "type": "object",
+                                        "propertyNames": {
+                                            "type": "string"
+                                        },
+                                        "additionalProperties": {
+                                            "description": "An original geographic attribute value."
+                                        }
+                                    },
+                                    {
+                                        "type": "null"
+                                    }
+                                ],
+                                "description": "Source geographic attributes with original keys and recursive JSON values."
+                            }
+                        },
+                        "required": [
+                            "id",
+                            "geometry",
+                            "properties"
+                        ],
+                        "additionalProperties": false,
+                        "description": "A US state map feature with its source geometry and geographic attributes.",
+                        "$id": "urn:nango:trading-economics:GisUsStateFeatures",
+                        "definitions": {
+                            "__schema0": {
+                                "type": "object",
+                                "properties": {
+                                    "type": {
+                                        "type": "string",
+                                        "description": "Source GeoJSON geometry type."
+                                    },
+                                    "geometries": {
+                                        "description": "Member source geometries; omitted when absent.",
+                                        "type": "array",
+                                        "items": {
+                                            "allOf": [
+                                                {
+                                                    "$ref": "#/definitions/__schema0"
+                                                }
+                                            ]
+                                        }
+                                    },
+                                    "coordinates": {
+                                        "description": "Unrounded source coordinate nesting and order; omitted for collections.",
+                                        "type": "array",
+                                        "items": {
+                                            "$ref": "#/definitions/__schema1"
+                                        }
+                                    }
+                                },
+                                "required": [
+                                    "type"
+                                ],
+                                "additionalProperties": false,
+                                "description": "A source GeoJSON geometry with coordinates or collection members."
+                            },
+                            "__schema1": {
+                                "anyOf": [
+                                    {
+                                        "type": "number"
+                                    },
+                                    {
+                                        "type": "array",
+                                        "items": {
+                                            "allOf": [
+                                                {
+                                                    "$ref": "#/definitions/__schema1"
+                                                }
+                                            ]
+                                        }
+                                    }
+                                ],
+                                "description": "A source coordinate number or a nested array of source coordinates."
+                            }
+                        }
+                    },
+                    "SyncMetadata_trading_economics_syncgisusstatefeatures": {
+                        "type": "object",
+                        "properties": {
+                            "geometry": {
+                                "description": "Provider geometry representation included in records; defaults to polygon.",
+                                "default": "polygon",
+                                "type": "string",
+                                "minLength": 1
+                            }
+                        },
+                        "additionalProperties": false,
+                        "description": "Configuration for the representation of synced US state geometries."
+                    }
+                }
+            },
+            "features": [],
+            "location": {
+                "js": "templates-zero/trading-economics/syncs/sync-gis-us-state-features/d8dd21aac959edb3a41a1744dd7147fab8eebc1fa116ffaad9c7e5b90e490f67.cjs",
+                "ts": "templates-zero/trading-economics/syncs/sync-gis-us-state-features/d8dd21aac959edb3a41a1744dd7147fab8eebc1fa116ffaad9c7e5b90e490f67.ts"
+            }
+        },
+        {
+            "type": "sync",
+            "description": "Make world map geometries and geographic attributes available as records.",
+            "auto_start": false,
+            "endpoints": [],
+            "input": "SyncMetadata_trading_economics_syncgisworldfeatures",
+            "name": "sync-gis-world-features",
+            "output": [
+                "GisWorldFeatures"
+            ],
+            "runs": "every day",
+            "scopes": [],
+            "sync_type": "full",
+            "track_deletes": false,
+            "usedModels": [
+                "GisWorldFeatures",
+                "SyncMetadata_trading_economics_syncgisworldfeatures"
+            ],
+            "version": "",
+            "webhookSubscriptions": [],
+            "json_schema": {
+                "definitions": {
+                    "GisWorldFeatures": {
+                        "type": "object",
+                        "properties": {
+                            "id": {
+                                "type": "string",
+                                "description": "Stable geographic feature key within the world map dataset."
+                            },
+                            "geometry": {
+                                "anyOf": [
+                                    {
+                                        "$ref": "#/definitions/__schema0"
+                                    },
+                                    {
+                                        "type": "null"
+                                    }
+                                ],
+                                "description": "Structured source geometry or null."
+                            },
+                            "properties": {
+                                "anyOf": [
+                                    {
+                                        "type": "object",
+                                        "propertyNames": {
+                                            "type": "string",
+                                            "description": "Original geographic attribute name."
+                                        },
+                                        "additionalProperties": {
+                                            "description": "Original JSON value of a geographic attribute."
+                                        }
+                                    },
+                                    {
+                                        "type": "null"
+                                    }
+                                ],
+                                "description": "Source geographic attributes with original field names and recursive JSON values."
+                            }
+                        },
+                        "required": [
+                            "id",
+                            "geometry",
+                            "properties"
+                        ],
+                        "additionalProperties": false,
+                        "description": "A geographic feature from the world map dataset.",
+                        "$id": "urn:nango:trading-economics:sync-gis-world-features:GisWorldFeatures",
+                        "definitions": {
+                            "__schema0": {
+                                "type": "object",
+                                "properties": {
+                                    "type": {
+                                        "type": "string",
+                                        "description": "Source GeoJSON geometry type."
+                                    },
+                                    "geometries": {
+                                        "description": "Member source geometries; omitted when absent.",
+                                        "type": "array",
+                                        "items": {
+                                            "$ref": "#/definitions/__schema0"
+                                        }
+                                    },
+                                    "coordinates": {
+                                        "description": "Unrounded source coordinate nesting and order; omitted for collections.",
+                                        "type": "array",
+                                        "items": {
+                                            "$ref": "#/definitions/__schema1"
+                                        }
+                                    }
+                                },
+                                "required": [
+                                    "type"
+                                ],
+                                "additionalProperties": false,
+                                "description": "Source GeoJSON geometry, including any member geometries."
+                            },
+                            "__schema1": {
+                                "description": "Source coordinate value or nested coordinate array.",
+                                "anyOf": [
+                                    {
+                                        "type": "number",
+                                        "description": "Source coordinate value."
+                                    },
+                                    {
+                                        "type": "array",
+                                        "items": {
+                                            "$ref": "#/definitions/__schema1"
+                                        },
+                                        "description": "Nested source coordinate array."
+                                    }
+                                ]
+                            }
+                        }
+                    },
+                    "SyncMetadata_trading_economics_syncgisworldfeatures": {
+                        "type": "object",
+                        "properties": {
+                            "geometry": {
+                                "description": "Provider geometry representation included in records; defaults to polygon.",
+                                "default": "polygon",
+                                "type": "string",
+                                "minLength": 1
+                            }
+                        },
+                        "additionalProperties": false,
+                        "description": "Settings for the world map geometry representation."
+                    }
+                }
+            },
+            "features": [],
+            "location": {
+                "js": "templates-zero/trading-economics/syncs/sync-gis-world-features/e96aed4eb0138134f6ec9f1ef587aa15af47f5f66def88dc8180643498c97878.cjs",
+                "ts": "templates-zero/trading-economics/syncs/sync-gis-world-features/e96aed4eb0138134f6ec9f1ef587aa15af47f5f66def88dc8180643498c97878.ts"
             }
         },
         {
@@ -8205,6 +9673,164 @@
         },
         {
             "type": "tool",
+            "name": "list-gis-bond-features",
+            "integrationId": "trading-economics",
+            "description": "List bond-market geographic features, optionally restricted to a country and geometry representation.",
+            "trigger": {
+                "kind": "http"
+            },
+            "requires": {
+                "connection": true,
+                "outbound": true,
+                "invoke": false
+            },
+            "capabilities": {
+                "usesRecords": false,
+                "usesCheckpoints": false,
+                "usesMetadata": false,
+                "usesOutbound": true,
+                "usesInvoke": false
+            },
+            "limits": {
+                "concurrency": {
+                    "perConnection": "max"
+                }
+            },
+            "input_schema_ref": "#/definitions/FunctionInput_trading_economics_listgisbondfeatures",
+            "output_schema_ref": "#/definitions/FunctionOutput_trading_economics_listgisbondfeatures",
+            "model_schema_refs": [],
+            "metadata_schema_ref": null,
+            "checkpoint_schema_ref": null,
+            "json_schema": {
+                "definitions": {
+                    "FunctionInput_trading_economics_listgisbondfeatures": {
+                        "type": "object",
+                        "properties": {
+                            "country": {
+                                "description": "Optional country or aggregate name, such as Denmark or European Union.",
+                                "type": "string",
+                                "minLength": 1
+                            },
+                            "geometry": {
+                                "description": "Provider geometry representation name; defaults to polygon.",
+                                "default": "polygon",
+                                "type": "string",
+                                "minLength": 1
+                            }
+                        },
+                        "additionalProperties": false,
+                        "description": "Filters for the bond-market geographic features."
+                    },
+                    "FunctionOutput_trading_economics_listgisbondfeatures": {
+                        "type": "object",
+                        "properties": {
+                            "items": {
+                                "type": "array",
+                                "items": {
+                                    "type": "object",
+                                    "properties": {
+                                        "id": {
+                                            "description": "Opaque source bond feature ID; omitted when unavailable.",
+                                            "type": "string"
+                                        },
+                                        "geometry": {
+                                            "anyOf": [
+                                                {
+                                                    "type": "object",
+                                                    "properties": {
+                                                        "type": {
+                                                            "type": "string",
+                                                            "description": "Source GeoJSON geometry type."
+                                                        },
+                                                        "geometries": {
+                                                            "description": "Member source geometries for collections; omitted otherwise.",
+                                                            "type": "array",
+                                                            "items": {
+                                                                "$ref": "urn:nango:trading-economics:list-gis-bond-features:geometry"
+                                                            }
+                                                        },
+                                                        "coordinates": {
+                                                            "description": "Source coordinate nesting, order, and precision; omitted for collections.",
+                                                            "type": "array",
+                                                            "items": {
+                                                                "anyOf": [
+                                                                    {
+                                                                        "type": "number"
+                                                                    },
+                                                                    {
+                                                                        "type": "array",
+                                                                        "items": {
+                                                                            "$ref": "urn:nango:trading-economics:list-gis-bond-features:coordinate"
+                                                                        }
+                                                                    }
+                                                                ],
+                                                                "description": "A source coordinate value or a nested array of coordinate values.",
+                                                                "$id": "urn:nango:trading-economics:list-gis-bond-features:coordinate"
+                                                            }
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "type"
+                                                    ],
+                                                    "additionalProperties": false,
+                                                    "description": "Source GeoJSON geometry.",
+                                                    "$id": "urn:nango:trading-economics:list-gis-bond-features:geometry"
+                                                },
+                                                {
+                                                    "type": "null"
+                                                }
+                                            ],
+                                            "description": "Structured source geographic geometry or explicit null."
+                                        },
+                                        "properties": {
+                                            "anyOf": [
+                                                {
+                                                    "type": "object",
+                                                    "propertyNames": {
+                                                        "type": "string"
+                                                    },
+                                                    "additionalProperties": {}
+                                                },
+                                                {
+                                                    "type": "null"
+                                                }
+                                            ],
+                                            "description": "Source bond/market/geographic attributes, preserving names, units, date semantics, and recursive JSON values."
+                                        }
+                                    },
+                                    "required": [
+                                        "geometry",
+                                        "properties"
+                                    ],
+                                    "additionalProperties": false,
+                                    "description": "One bond-market geographic feature."
+                                },
+                                "description": "Bond market features in source response order."
+                            }
+                        },
+                        "required": [
+                            "items"
+                        ],
+                        "additionalProperties": false,
+                        "description": "One response of bond-market geographic features."
+                    }
+                }
+            },
+            "tags": {
+                "read_only_hint": "true",
+                "destructive_hint": "false",
+                "idempotent_hint": "true",
+                "instructions": "Use this for bond-market map data. Supply a country name when restricting the map; omit it for the provider's default scope. Use `list-gis-currency-features` or `list-gis-index-features` for other market layers. Returns one response."
+            },
+            "filePath": "./trading-economics/tools/list-gis-bond-features.ts",
+            "version": "de29f6a09604b7727f600c8275767162b56357d5ad4ff89d0b33c9e643440a98",
+            "location": {
+                "js": "templates-zero/trading-economics/tools/list-gis-bond-features/de29f6a09604b7727f600c8275767162b56357d5ad4ff89d0b33c9e643440a98.cjs",
+                "ts": "templates-zero/trading-economics/tools/list-gis-bond-features/de29f6a09604b7727f600c8275767162b56357d5ad4ff89d0b33c9e643440a98.ts"
+            }
+        },
+        {
+            "type": "tool",
             "name": "list-gis-collections",
             "integrationId": "trading-economics",
             "description": "List the geographic datasets available from the GIS service.",
@@ -8290,6 +9916,1608 @@
             "location": {
                 "js": "templates-zero/trading-economics/tools/list-gis-collections/3b6fb18151823bcfdc56ed637616f87e0cf136d45f5928985662de9bc90b72c1.cjs",
                 "ts": "templates-zero/trading-economics/tools/list-gis-collections/3b6fb18151823bcfdc56ed637616f87e0cf136d45f5928985662de9bc90b72c1.ts"
+            }
+        },
+        {
+            "type": "tool",
+            "name": "list-gis-county-indicator-features",
+            "integrationId": "trading-economics",
+            "description": "List FRED-based economic map features for US counties, optionally selecting an indicator, states, and geometry representation.",
+            "trigger": {
+                "kind": "http"
+            },
+            "requires": {
+                "connection": true,
+                "outbound": true,
+                "invoke": false
+            },
+            "capabilities": {
+                "usesRecords": false,
+                "usesCheckpoints": false,
+                "usesMetadata": false,
+                "usesOutbound": true,
+                "usesInvoke": false
+            },
+            "limits": {
+                "concurrency": {
+                    "perConnection": "max"
+                }
+            },
+            "input_schema_ref": "#/definitions/FunctionInput_trading_economics_listgiscountyindicatorfeatures",
+            "output_schema_ref": "#/definitions/FunctionOutput_trading_economics_listgiscountyindicatorfeatures",
+            "model_schema_refs": [],
+            "metadata_schema_ref": null,
+            "checkpoint_schema_ref": null,
+            "json_schema": {
+                "definitions": {
+                    "FunctionInput_trading_economics_listgiscountyindicatorfeatures": {
+                        "type": "object",
+                        "properties": {
+                            "states": {
+                                "uniqueItems": true,
+                                "description": "US state names such as texas; omit for the provider's default geographic scope.",
+                                "minItems": 1,
+                                "type": "array",
+                                "items": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "description": "US state name."
+                                }
+                            },
+                            "geometry": {
+                                "default": "polygon",
+                                "description": "Provider geometry representation name; defaults to polygon. Other accepted names depend on the GIS service.",
+                                "type": "string",
+                                "minLength": 1
+                            },
+                            "indicator": {
+                                "description": "Economic indicator name; omit to use the provider's default selection.",
+                                "type": "string",
+                                "minLength": 1
+                            }
+                        },
+                        "additionalProperties": false,
+                        "description": "Optional filters for county-level economic map features."
+                    },
+                    "FunctionOutput_trading_economics_listgiscountyindicatorfeatures": {
+                        "type": "object",
+                        "properties": {
+                            "items": {
+                                "type": "array",
+                                "items": {
+                                    "type": "object",
+                                    "properties": {
+                                        "id": {
+                                            "description": "Opaque source feature ID; omitted if unavailable.",
+                                            "type": "string"
+                                        },
+                                        "geometry": {
+                                            "anyOf": [
+                                                {
+                                                    "$ref": "#/definitions/__schema0"
+                                                },
+                                                {
+                                                    "type": "null"
+                                                }
+                                            ],
+                                            "description": "Structured county geometry or explicit source null."
+                                        },
+                                        "properties": {
+                                            "anyOf": [
+                                                {
+                                                    "type": "object",
+                                                    "propertyNames": {
+                                                        "type": "string"
+                                                    },
+                                                    "additionalProperties": {
+                                                        "description": "Original JSON value of a source attribute."
+                                                    }
+                                                },
+                                                {
+                                                    "type": "null"
+                                                }
+                                            ],
+                                            "description": "County and indicator attributes with original names, units, and JSON values; dates retain their source semantics."
+                                        }
+                                    },
+                                    "required": [
+                                        "geometry",
+                                        "properties"
+                                    ],
+                                    "additionalProperties": false,
+                                    "description": "A county indicator feature."
+                                },
+                                "description": "County indicator features in this response, in source order."
+                            }
+                        },
+                        "required": [
+                            "items"
+                        ],
+                        "additionalProperties": false,
+                        "$id": "urn:nango:trading-economics:list-gis-county-indicator-features:output",
+                        "description": "One collection of county-level economic map features.",
+                        "definitions": {
+                            "__schema0": {
+                                "type": "object",
+                                "properties": {
+                                    "type": {
+                                        "type": "string",
+                                        "description": "Source GeoJSON geometry type."
+                                    },
+                                    "geometries": {
+                                        "description": "Member geometries for a source geometry collection; omitted otherwise.",
+                                        "type": "array",
+                                        "items": {
+                                            "allOf": [
+                                                {
+                                                    "$ref": "#/definitions/__schema0"
+                                                }
+                                            ]
+                                        }
+                                    },
+                                    "coordinates": {
+                                        "description": "Source coordinate nesting, order, and precision; omitted for geometry collections.",
+                                        "type": "array",
+                                        "items": {
+                                            "$ref": "#/definitions/__schema1"
+                                        }
+                                    }
+                                },
+                                "required": [
+                                    "type"
+                                ],
+                                "additionalProperties": false,
+                                "description": "Source GeoJSON geometry."
+                            },
+                            "__schema1": {
+                                "anyOf": [
+                                    {
+                                        "type": "number"
+                                    },
+                                    {
+                                        "type": "array",
+                                        "items": {
+                                            "allOf": [
+                                                {
+                                                    "$ref": "#/definitions/__schema1"
+                                                }
+                                            ]
+                                        }
+                                    }
+                                ],
+                                "description": "A source coordinate number or a nested array of source coordinates."
+                            }
+                        }
+                    }
+                }
+            },
+            "tags": {
+                "read_only_hint": "true",
+                "destructive_hint": "false",
+                "idempotent_hint": "true",
+                "instructions": "Use this for county-level economic maps; use `list-gis-state-indicator-features` for state-level maps and `list-gis-us-county-features` for boundaries alone. Supply indicator and state names when known, or omit them for the provider's default selection. One call returns one response."
+            },
+            "filePath": "./trading-economics/tools/list-gis-county-indicator-features.ts",
+            "version": "e665d2d370b47749f06a6e6d9a591e399d524ae54d284211cfbe7f2c14e853ea",
+            "location": {
+                "js": "templates-zero/trading-economics/tools/list-gis-county-indicator-features/e665d2d370b47749f06a6e6d9a591e399d524ae54d284211cfbe7f2c14e853ea.cjs",
+                "ts": "templates-zero/trading-economics/tools/list-gis-county-indicator-features/e665d2d370b47749f06a6e6d9a591e399d524ae54d284211cfbe7f2c14e853ea.ts"
+            }
+        },
+        {
+            "type": "tool",
+            "name": "list-gis-currency-features",
+            "integrationId": "trading-economics",
+            "description": "List currency-market map features with optional country selection, cross currency, and geometry representation.",
+            "trigger": {
+                "kind": "http"
+            },
+            "requires": {
+                "connection": true,
+                "outbound": true,
+                "invoke": false
+            },
+            "capabilities": {
+                "usesRecords": false,
+                "usesCheckpoints": false,
+                "usesMetadata": false,
+                "usesOutbound": true,
+                "usesInvoke": false
+            },
+            "limits": {
+                "concurrency": {
+                    "perConnection": "max"
+                }
+            },
+            "input_schema_ref": "#/definitions/FunctionInput_trading_economics_listgiscurrencyfeatures",
+            "output_schema_ref": "#/definitions/FunctionOutput_trading_economics_listgiscurrencyfeatures",
+            "model_schema_refs": [],
+            "metadata_schema_ref": null,
+            "checkpoint_schema_ref": null,
+            "json_schema": {
+                "definitions": {
+                    "FunctionInput_trading_economics_listgiscurrencyfeatures": {
+                        "type": "object",
+                        "properties": {
+                            "cross": {
+                                "description": "Provider cross-currency selector, default USD; quote direction remains as supplied by the provider.",
+                                "default": "USD",
+                                "type": "string",
+                                "minLength": 1
+                            },
+                            "country": {
+                                "description": "Optional country or aggregate name; omit for provider-default geographic scope.",
+                                "type": "string",
+                                "minLength": 1
+                            },
+                            "geometry": {
+                                "description": "Provider geometry representation name; defaults to polygon.",
+                                "default": "polygon",
+                                "type": "string",
+                                "minLength": 1
+                            }
+                        },
+                        "additionalProperties": false,
+                        "description": "Filters for a single currency-market map response."
+                    },
+                    "FunctionOutput_trading_economics_listgiscurrencyfeatures": {
+                        "type": "object",
+                        "properties": {
+                            "items": {
+                                "type": "array",
+                                "items": {
+                                    "type": "object",
+                                    "properties": {
+                                        "id": {
+                                            "description": "Opaque source currency feature ID; omitted when unavailable.",
+                                            "type": "string"
+                                        },
+                                        "geometry": {
+                                            "anyOf": [
+                                                {
+                                                    "$ref": "#/definitions/__schema0"
+                                                },
+                                                {
+                                                    "type": "null"
+                                                }
+                                            ],
+                                            "description": "Structured source geographic geometry or explicit null."
+                                        },
+                                        "properties": {
+                                            "anyOf": [
+                                                {
+                                                    "type": "object",
+                                                    "propertyNames": {
+                                                        "type": "string"
+                                                    },
+                                                    "additionalProperties": {}
+                                                },
+                                                {
+                                                    "type": "null"
+                                                }
+                                            ],
+                                            "description": "Currency and geographic attributes retaining original names, quote direction, units, date meanings, and recursive JSON values."
+                                        }
+                                    },
+                                    "required": [
+                                        "geometry",
+                                        "properties"
+                                    ],
+                                    "additionalProperties": false,
+                                    "description": "A source currency-market feature with its geometry and market attributes."
+                                },
+                                "description": "Currency-market features in source response order."
+                            }
+                        },
+                        "required": [
+                            "items"
+                        ],
+                        "additionalProperties": false,
+                        "description": "Currency-market features returned by the map query.",
+                        "$id": "urn:nango:trading-economics:list-gis-currency-features:output",
+                        "definitions": {
+                            "__schema0": {
+                                "type": "object",
+                                "properties": {
+                                    "type": {
+                                        "type": "string",
+                                        "description": "Source GeoJSON geometry type."
+                                    },
+                                    "geometries": {
+                                        "description": "Member source geometries for collections; omitted otherwise.",
+                                        "type": "array",
+                                        "items": {
+                                            "allOf": [
+                                                {
+                                                    "$ref": "#/definitions/__schema0"
+                                                }
+                                            ]
+                                        }
+                                    },
+                                    "coordinates": {
+                                        "description": "Source coordinate nesting, order, and precision; omitted for collections.",
+                                        "type": "array",
+                                        "items": {
+                                            "$ref": "#/definitions/__schema1"
+                                        }
+                                    }
+                                },
+                                "required": [
+                                    "type"
+                                ],
+                                "additionalProperties": false,
+                                "description": "Source GeoJSON geometry with coordinate arrays or collection members."
+                            },
+                            "__schema1": {
+                                "description": "Source coordinate number or recursively nested coordinate array.",
+                                "anyOf": [
+                                    {
+                                        "type": "number"
+                                    },
+                                    {
+                                        "type": "array",
+                                        "items": {
+                                            "$ref": "#/definitions/__schema1"
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }
+            },
+            "tags": {
+                "read_only_hint": "true",
+                "destructive_hint": "false",
+                "idempotent_hint": "true",
+                "instructions": "Use this for currency-market maps. USD is the default cross; choose another cross explicitly when needed. The tool preserves provider quote direction and does not invert exchange rates. One call returns one response."
+            },
+            "filePath": "./trading-economics/tools/list-gis-currency-features.ts",
+            "version": "ec561ea2947ab6e6837aa1286ba550541baf2fd9858f8607029cc7d775201e39",
+            "location": {
+                "js": "templates-zero/trading-economics/tools/list-gis-currency-features/ec561ea2947ab6e6837aa1286ba550541baf2fd9858f8607029cc7d775201e39.cjs",
+                "ts": "templates-zero/trading-economics/tools/list-gis-currency-features/ec561ea2947ab6e6837aa1286ba550541baf2fd9858f8607029cc7d775201e39.ts"
+            }
+        },
+        {
+            "type": "tool",
+            "name": "list-gis-export-features",
+            "integrationId": "trading-economics",
+            "description": "List geographic export data for a reporting country, optionally restricted to trading partners and years.",
+            "trigger": {
+                "kind": "http"
+            },
+            "requires": {
+                "connection": true,
+                "outbound": true,
+                "invoke": false
+            },
+            "capabilities": {
+                "usesRecords": false,
+                "usesCheckpoints": false,
+                "usesMetadata": false,
+                "usesOutbound": true,
+                "usesInvoke": false
+            },
+            "limits": {
+                "concurrency": {
+                    "perConnection": "max"
+                }
+            },
+            "input_schema_ref": "#/definitions/FunctionInput_trading_economics_listgisexportfeatures",
+            "output_schema_ref": "#/definitions/FunctionOutput_trading_economics_listgisexportfeatures",
+            "model_schema_refs": [],
+            "metadata_schema_ref": null,
+            "checkpoint_schema_ref": null,
+            "json_schema": {
+                "definitions": {
+                    "FunctionInput_trading_economics_listgisexportfeatures": {
+                        "type": "object",
+                        "properties": {
+                            "country": {
+                                "type": "string",
+                                "minLength": 1,
+                                "description": "Reporting country or aggregate name, for example Denmark or European Union."
+                            },
+                            "partners": {
+                                "description": "Partner country names to include; omit to retain the provider's unrestricted partner selection.",
+                                "minItems": 1,
+                                "type": "array",
+                                "items": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "description": "Partner country name."
+                                },
+                                "uniqueItems": true
+                            },
+                            "yearFrom": {
+                                "description": "First calendar year requested; omitted means the provider's default lower bound.",
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 9999
+                            },
+                            "yearTo": {
+                                "description": "Last calendar year requested; omitted means the provider's default upper bound.",
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 9999
+                            }
+                        },
+                        "required": [
+                            "country"
+                        ],
+                        "additionalProperties": false,
+                        "description": "Reporting country and optional partner and year filters for geographic exports."
+                    },
+                    "FunctionOutput_trading_economics_listgisexportfeatures": {
+                        "type": "object",
+                        "properties": {
+                            "items": {
+                                "type": "array",
+                                "items": {
+                                    "type": "object",
+                                    "properties": {
+                                        "id": {
+                                            "description": "Opaque source feature identifier, omitted if the source supplies none.",
+                                            "type": "string"
+                                        },
+                                        "geometry": {
+                                            "anyOf": [
+                                                {
+                                                    "$ref": "#/definitions/__schema0"
+                                                },
+                                                {
+                                                    "type": "null"
+                                                }
+                                            ],
+                                            "description": "Structured source geometry, or null when explicitly unavailable."
+                                        },
+                                        "properties": {
+                                            "anyOf": [
+                                                {
+                                                    "type": "object",
+                                                    "propertyNames": {
+                                                        "type": "string"
+                                                    },
+                                                    "additionalProperties": {}
+                                                },
+                                                {
+                                                    "type": "null"
+                                                }
+                                            ],
+                                            "description": "Trade attributes keyed by source field name, preserving numbers, units, dates, nulls, and nested values without interpretation."
+                                        }
+                                    },
+                                    "required": [
+                                        "geometry",
+                                        "properties"
+                                    ],
+                                    "additionalProperties": false,
+                                    "description": "An export feature with source geometry and trade attributes."
+                                },
+                                "description": "Export features in this response, in provider order."
+                            }
+                        },
+                        "required": [
+                            "items"
+                        ],
+                        "additionalProperties": false,
+                        "$id": "urn:nango:trading-economics:list-gis-export-features:output",
+                        "description": "Geographic export features returned in one Trading Economics response.",
+                        "definitions": {
+                            "__schema0": {
+                                "type": "object",
+                                "properties": {
+                                    "type": {
+                                        "type": "string",
+                                        "description": "GeoJSON geometry type, preserved without changing geographic meaning."
+                                    },
+                                    "coordinates": {
+                                        "description": "Nested coordinate positions in source order and precision; omitted for geometry collections.",
+                                        "type": "array",
+                                        "items": {
+                                            "$ref": "#/definitions/__schema1"
+                                        }
+                                    },
+                                    "geometries": {
+                                        "description": "Member geometries for a geometry collection; omitted for ordinary geometries.",
+                                        "type": "array",
+                                        "items": {
+                                            "allOf": [
+                                                {
+                                                    "$ref": "#/definitions/__schema0"
+                                                }
+                                            ]
+                                        }
+                                    }
+                                },
+                                "required": [
+                                    "type"
+                                ],
+                                "additionalProperties": false,
+                                "description": "A geographic shape or nested collection of shapes."
+                            },
+                            "__schema1": {
+                                "anyOf": [
+                                    {
+                                        "type": "number"
+                                    },
+                                    {
+                                        "type": "array",
+                                        "items": {
+                                            "allOf": [
+                                                {
+                                                    "$ref": "#/definitions/__schema1"
+                                                }
+                                            ]
+                                        }
+                                    }
+                                ],
+                                "description": "A numeric coordinate or a nested array of coordinate positions."
+                            }
+                        }
+                    }
+                }
+            },
+            "tags": {
+                "read_only_hint": "true",
+                "destructive_hint": "false",
+                "idempotent_hint": "true",
+                "instructions": "Use this for an export map, and `list-gis-import-features` for imports. Supply a country name such as Denmark or European Union. Optional partner names and year bounds narrow the response. One call returns one provider response; it does not traverse history."
+            },
+            "filePath": "./trading-economics/tools/list-gis-export-features.ts",
+            "version": "60fc12db90d0a057b22648f49f1dc818c2243581bc52bf51ec58e00d3a65cf7c",
+            "location": {
+                "js": "templates-zero/trading-economics/tools/list-gis-export-features/60fc12db90d0a057b22648f49f1dc818c2243581bc52bf51ec58e00d3a65cf7c.cjs",
+                "ts": "templates-zero/trading-economics/tools/list-gis-export-features/60fc12db90d0a057b22648f49f1dc818c2243581bc52bf51ec58e00d3a65cf7c.ts"
+            }
+        },
+        {
+            "type": "tool",
+            "name": "list-gis-import-features",
+            "integrationId": "trading-economics",
+            "description": "List geographic import data for a reporting country, optionally restricted to trading partners and calendar years.",
+            "trigger": {
+                "kind": "http"
+            },
+            "requires": {
+                "connection": true,
+                "outbound": true,
+                "invoke": false
+            },
+            "capabilities": {
+                "usesRecords": false,
+                "usesCheckpoints": false,
+                "usesMetadata": false,
+                "usesOutbound": true,
+                "usesInvoke": false
+            },
+            "limits": {
+                "concurrency": {
+                    "perConnection": "max"
+                }
+            },
+            "input_schema_ref": "#/definitions/FunctionInput_trading_economics_listgisimportfeatures",
+            "output_schema_ref": "#/definitions/FunctionOutput_trading_economics_listgisimportfeatures",
+            "model_schema_refs": [],
+            "metadata_schema_ref": null,
+            "checkpoint_schema_ref": null,
+            "json_schema": {
+                "definitions": {
+                    "FunctionInput_trading_economics_listgisimportfeatures": {
+                        "type": "object",
+                        "properties": {
+                            "yearTo": {
+                                "description": "Optional last calendar year requested.",
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 9999
+                            },
+                            "country": {
+                                "type": "string",
+                                "minLength": 1,
+                                "description": "Reporting country or aggregate name, such as Denmark or European Union."
+                            },
+                            "partners": {
+                                "description": "Partner country names; omit for the provider's unrestricted selection.",
+                                "minItems": 1,
+                                "type": "array",
+                                "items": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "description": "A trading partner country name."
+                                },
+                                "uniqueItems": true
+                            },
+                            "yearFrom": {
+                                "description": "Optional first calendar year requested.",
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 9999
+                            }
+                        },
+                        "required": [
+                            "country"
+                        ],
+                        "additionalProperties": false,
+                        "description": "Reporting country and optional trading partner and calendar year filters for the import map."
+                    },
+                    "FunctionOutput_trading_economics_listgisimportfeatures": {
+                        "type": "object",
+                        "properties": {
+                            "items": {
+                                "type": "array",
+                                "items": {
+                                    "type": "object",
+                                    "properties": {
+                                        "id": {
+                                            "description": "Opaque source feature ID; omitted if unavailable.",
+                                            "type": "string"
+                                        },
+                                        "geometry": {
+                                            "anyOf": [
+                                                {
+                                                    "$ref": "#/definitions/__schema0"
+                                                },
+                                                {
+                                                    "type": "null"
+                                                }
+                                            ],
+                                            "description": "Structured geographic geometry or explicit source null."
+                                        },
+                                        "properties": {
+                                            "anyOf": [
+                                                {
+                                                    "type": "object",
+                                                    "propertyNames": {
+                                                        "type": "string"
+                                                    },
+                                                    "additionalProperties": {
+                                                        "description": "An unchanged JSON value from the source attributes."
+                                                    }
+                                                },
+                                                {
+                                                    "type": "null"
+                                                }
+                                            ],
+                                            "description": "Import attributes with original keys and JSON values, preserving units and opaque date semantics."
+                                        }
+                                    },
+                                    "required": [
+                                        "geometry",
+                                        "properties"
+                                    ],
+                                    "additionalProperties": false,
+                                    "description": "One geographic import feature with its source attributes."
+                                },
+                                "description": "Import features from this single response, in source order."
+                            }
+                        },
+                        "required": [
+                            "items"
+                        ],
+                        "additionalProperties": false,
+                        "$id": "urn:nango:trading-economics:list-gis-import-features:output",
+                        "description": "Geographic import features for the reporting country from one service response.",
+                        "definitions": {
+                            "__schema0": {
+                                "type": "object",
+                                "properties": {
+                                    "type": {
+                                        "type": "string",
+                                        "description": "Source GeoJSON geometry type."
+                                    },
+                                    "geometries": {
+                                        "description": "Member geometries for a source geometry collection; otherwise omitted.",
+                                        "type": "array",
+                                        "items": {
+                                            "description": "A source member geometry.",
+                                            "allOf": [
+                                                {
+                                                    "$ref": "#/definitions/__schema0"
+                                                }
+                                            ]
+                                        }
+                                    },
+                                    "coordinates": {
+                                        "description": "Source coordinate nesting, order, and precision; omitted for collections.",
+                                        "type": "array",
+                                        "items": {
+                                            "$ref": "#/definitions/__schema1"
+                                        }
+                                    }
+                                },
+                                "required": [
+                                    "type"
+                                ],
+                                "additionalProperties": false
+                            },
+                            "__schema1": {
+                                "description": "A source coordinate number or nested coordinate array.",
+                                "anyOf": [
+                                    {
+                                        "type": "number"
+                                    },
+                                    {
+                                        "type": "array",
+                                        "items": {
+                                            "$ref": "#/definitions/__schema1"
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }
+            },
+            "tags": {
+                "read_only_hint": "true",
+                "destructive_hint": "false",
+                "idempotent_hint": "true",
+                "instructions": "Use this for import maps; use `list-gis-export-features` for exports. Supply a reporting country name and optional partner/year restrictions. One call returns one service response."
+            },
+            "filePath": "./trading-economics/tools/list-gis-import-features.ts",
+            "version": "6e601e58555f6278a95f329fe2c2fbdbe2b7d6644e9d80943d0b5095d72a7a2d",
+            "location": {
+                "js": "templates-zero/trading-economics/tools/list-gis-import-features/6e601e58555f6278a95f329fe2c2fbdbe2b7d6644e9d80943d0b5095d72a7a2d.cjs",
+                "ts": "templates-zero/trading-economics/tools/list-gis-import-features/6e601e58555f6278a95f329fe2c2fbdbe2b7d6644e9d80943d0b5095d72a7a2d.ts"
+            }
+        },
+        {
+            "type": "tool",
+            "name": "list-gis-indicator-features",
+            "integrationId": "trading-economics",
+            "description": "List country-level economic map features with optional indicators, countries, calendar date, year range, and geometry selection.",
+            "trigger": {
+                "kind": "http"
+            },
+            "requires": {
+                "connection": true,
+                "outbound": true,
+                "invoke": false
+            },
+            "capabilities": {
+                "usesRecords": false,
+                "usesCheckpoints": false,
+                "usesMetadata": false,
+                "usesOutbound": true,
+                "usesInvoke": false
+            },
+            "limits": {
+                "concurrency": {
+                    "perConnection": "max"
+                }
+            },
+            "input_schema_ref": "#/definitions/FunctionInput_trading_economics_listgisindicatorfeatures",
+            "output_schema_ref": "#/definitions/FunctionOutput_trading_economics_listgisindicatorfeatures",
+            "model_schema_refs": [],
+            "metadata_schema_ref": null,
+            "checkpoint_schema_ref": null,
+            "json_schema": {
+                "definitions": {
+                    "FunctionInput_trading_economics_listgisindicatorfeatures": {
+                        "type": "object",
+                        "properties": {
+                            "date": {
+                                "description": "Optional calendar-date selector in YYYY-MM-DD form, with no timezone conversion.",
+                                "type": "string",
+                                "format": "date",
+                                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                            },
+                            "yearTo": {
+                                "description": "Optional last calendar year requested.",
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 9999
+                            },
+                            "geometry": {
+                                "default": "polygon",
+                                "description": "Provider geometry representation name; defaults to polygon.",
+                                "type": "string",
+                                "minLength": 1
+                            },
+                            "yearFrom": {
+                                "description": "Optional first calendar year requested.",
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 9999
+                            },
+                            "countries": {
+                                "uniqueItems": true,
+                                "description": "Country or aggregate names; omitted means provider-default geographic scope.",
+                                "minItems": 1,
+                                "type": "array",
+                                "items": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "description": "One country or aggregate name."
+                                }
+                            },
+                            "indicators": {
+                                "uniqueItems": true,
+                                "description": "Indicator names to include; omitted means provider-default selection.",
+                                "minItems": 1,
+                                "type": "array",
+                                "items": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "description": "One economic indicator name."
+                                }
+                            }
+                        },
+                        "additionalProperties": false,
+                        "description": "Selectors for a single country-level economic map response."
+                    },
+                    "FunctionOutput_trading_economics_listgisindicatorfeatures": {
+                        "type": "object",
+                        "properties": {
+                            "items": {
+                                "type": "array",
+                                "items": {
+                                    "type": "object",
+                                    "properties": {
+                                        "id": {
+                                            "description": "Opaque source feature ID; omitted when unavailable.",
+                                            "type": "string"
+                                        },
+                                        "geometry": {
+                                            "anyOf": [
+                                                {
+                                                    "$ref": "#/definitions/__schema0"
+                                                },
+                                                {
+                                                    "type": "null"
+                                                }
+                                            ],
+                                            "description": "Structured geographic geometry or explicit source null."
+                                        },
+                                        "properties": {
+                                            "anyOf": [
+                                                {
+                                                    "type": "object",
+                                                    "propertyNames": {
+                                                        "type": "string"
+                                                    },
+                                                    "additionalProperties": {
+                                                        "description": "An original JSON attribute value."
+                                                    }
+                                                },
+                                                {
+                                                    "type": "null"
+                                                }
+                                            ],
+                                            "description": "Source country and indicator attributes, preserving field names, units, periods, and recursive JSON values."
+                                        }
+                                    },
+                                    "required": [
+                                        "geometry",
+                                        "properties"
+                                    ],
+                                    "additionalProperties": false,
+                                    "description": "One country economic feature."
+                                },
+                                "description": "Country economic features from this single response, in source order."
+                            }
+                        },
+                        "required": [
+                            "items"
+                        ],
+                        "additionalProperties": false,
+                        "description": "Country-level economic map features returned by Trading Economics.",
+                        "$id": "urn:nango:trading-economics:list-gis-indicator-features:output",
+                        "definitions": {
+                            "__schema0": {
+                                "type": "object",
+                                "properties": {
+                                    "type": {
+                                        "type": "string",
+                                        "description": "Source GeoJSON geometry type."
+                                    },
+                                    "coordinates": {
+                                        "description": "Source coordinate nesting, order, and precision; omitted for collections.",
+                                        "type": "array",
+                                        "items": {
+                                            "$ref": "#/definitions/__schema1"
+                                        }
+                                    },
+                                    "geometries": {
+                                        "description": "Source geometry collection members; otherwise omitted.",
+                                        "type": "array",
+                                        "items": {
+                                            "$ref": "#/definitions/__schema0"
+                                        }
+                                    }
+                                },
+                                "required": [
+                                    "type"
+                                ],
+                                "additionalProperties": false,
+                                "description": "One source GeoJSON geometry."
+                            },
+                            "__schema1": {
+                                "description": "A source coordinate number or nested array of coordinates.",
+                                "anyOf": [
+                                    {
+                                        "type": "number",
+                                        "description": "One numeric coordinate component."
+                                    },
+                                    {
+                                        "type": "array",
+                                        "items": {
+                                            "$ref": "#/definitions/__schema1"
+                                        },
+                                        "description": "Nested coordinate components."
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }
+            },
+            "tags": {
+                "read_only_hint": "true",
+                "destructive_hint": "false",
+                "idempotent_hint": "true",
+                "instructions": "Use this for country economic maps, not FRED US state/county maps. Use `list-gis-collections` to discover datasets. Dates are calendar dates, not instants. One call returns one provider response; omit selectors to retain provider defaults."
+            },
+            "filePath": "./trading-economics/tools/list-gis-indicator-features.ts",
+            "version": "8b8824be439b37c5cf7479abb091f96e1ed6c475a95bf2fd5a910f080e7bebfd",
+            "location": {
+                "js": "templates-zero/trading-economics/tools/list-gis-indicator-features/8b8824be439b37c5cf7479abb091f96e1ed6c475a95bf2fd5a910f080e7bebfd.cjs",
+                "ts": "templates-zero/trading-economics/tools/list-gis-indicator-features/8b8824be439b37c5cf7479abb091f96e1ed6c475a95bf2fd5a910f080e7bebfd.ts"
+            }
+        },
+        {
+            "type": "tool",
+            "name": "list-gis-state-indicator-features",
+            "integrationId": "trading-economics",
+            "description": "List FRED economic map features for US states with optional indicator, state, and geometry selection.",
+            "trigger": {
+                "kind": "http"
+            },
+            "requires": {
+                "connection": true,
+                "outbound": true,
+                "invoke": false
+            },
+            "capabilities": {
+                "usesRecords": false,
+                "usesCheckpoints": false,
+                "usesMetadata": false,
+                "usesOutbound": true,
+                "usesInvoke": false
+            },
+            "limits": {
+                "concurrency": {
+                    "perConnection": "max"
+                }
+            },
+            "input_schema_ref": "#/definitions/FunctionInput_trading_economics_listgisstateindicatorfeatures",
+            "output_schema_ref": "#/definitions/FunctionOutput_trading_economics_listgisstateindicatorfeatures",
+            "model_schema_refs": [],
+            "metadata_schema_ref": null,
+            "checkpoint_schema_ref": null,
+            "json_schema": {
+                "definitions": {
+                    "FunctionInput_trading_economics_listgisstateindicatorfeatures": {
+                        "type": "object",
+                        "properties": {
+                            "states": {
+                                "uniqueItems": true,
+                                "description": "US state names such as texas; omit for provider-default geographic scope.",
+                                "minItems": 1,
+                                "type": "array",
+                                "items": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "description": "US state name such as texas."
+                                }
+                            },
+                            "geometry": {
+                                "default": "polygon",
+                                "description": "Provider geometry representation name; defaults to polygon. Other supported names are provider-defined.",
+                                "type": "string",
+                                "minLength": 1
+                            },
+                            "indicator": {
+                                "description": "Economic indicator name; omit for the provider's default selection.",
+                                "type": "string",
+                                "minLength": 1
+                            }
+                        },
+                        "additionalProperties": false,
+                        "description": "State, indicator, and geometry selectors for FRED economic map features."
+                    },
+                    "FunctionOutput_trading_economics_listgisstateindicatorfeatures": {
+                        "type": "object",
+                        "properties": {
+                            "items": {
+                                "type": "array",
+                                "items": {
+                                    "type": "object",
+                                    "properties": {
+                                        "id": {
+                                            "description": "Opaque source feature ID, omitted when unavailable.",
+                                            "type": "string"
+                                        },
+                                        "geometry": {
+                                            "anyOf": [
+                                                {
+                                                    "$ref": "#/definitions/__schema0"
+                                                },
+                                                {
+                                                    "type": "null"
+                                                }
+                                            ],
+                                            "description": "Structured state geometry or explicit source null."
+                                        },
+                                        "properties": {
+                                            "anyOf": [
+                                                {
+                                                    "type": "object",
+                                                    "propertyNames": {
+                                                        "type": "string"
+                                                    },
+                                                    "additionalProperties": {}
+                                                },
+                                                {
+                                                    "type": "null"
+                                                }
+                                            ],
+                                            "description": "Source state and economic attributes, preserving names, units, periods, and nested JSON values."
+                                        }
+                                    },
+                                    "required": [
+                                        "geometry",
+                                        "properties"
+                                    ],
+                                    "additionalProperties": false,
+                                    "description": "A state economic map feature."
+                                },
+                                "description": "State economic features from this response, in source order."
+                            }
+                        },
+                        "required": [
+                            "items"
+                        ],
+                        "additionalProperties": false,
+                        "description": "State economic map features returned by one provider response.",
+                        "definitions": {
+                            "__schema0": {
+                                "type": "object",
+                                "properties": {
+                                    "type": {
+                                        "type": "string",
+                                        "description": "Source GeoJSON geometry type."
+                                    },
+                                    "geometries": {
+                                        "description": "Source geometry collection members; omitted otherwise.",
+                                        "type": "array",
+                                        "items": {
+                                            "$ref": "#/definitions/__schema0"
+                                        }
+                                    },
+                                    "coordinates": {
+                                        "description": "Source coordinate nesting, order, and precision; omitted for collections.",
+                                        "type": "array",
+                                        "items": {
+                                            "$ref": "#/definitions/__schema1"
+                                        }
+                                    }
+                                },
+                                "required": [
+                                    "type"
+                                ],
+                                "additionalProperties": false,
+                                "description": "Source GeoJSON geometry."
+                            },
+                            "__schema1": {
+                                "description": "A numeric coordinate or a nested array of source coordinates.",
+                                "anyOf": [
+                                    {
+                                        "type": "number"
+                                    },
+                                    {
+                                        "type": "array",
+                                        "items": {
+                                            "$ref": "#/definitions/__schema1"
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }
+            },
+            "tags": {
+                "read_only_hint": "true",
+                "destructive_hint": "false",
+                "idempotent_hint": "true",
+                "instructions": "Use this for state-level economic maps. Use `list-gis-county-indicator-features` for counties or `list-gis-us-state-features` for boundaries without economic data. One call returns one provider response."
+            },
+            "filePath": "./trading-economics/tools/list-gis-state-indicator-features.ts",
+            "version": "9f39821bb5457f5176b06ac9ebb1bfbb45db857a8e4f7d9585afc13da894d143",
+            "location": {
+                "js": "templates-zero/trading-economics/tools/list-gis-state-indicator-features/9f39821bb5457f5176b06ac9ebb1bfbb45db857a8e4f7d9585afc13da894d143.cjs",
+                "ts": "templates-zero/trading-economics/tools/list-gis-state-indicator-features/9f39821bb5457f5176b06ac9ebb1bfbb45db857a8e4f7d9585afc13da894d143.ts"
+            }
+        },
+        {
+            "type": "tool",
+            "name": "list-gis-us-county-features",
+            "integrationId": "trading-economics",
+            "description": "List US county map features without requesting economic observations.",
+            "trigger": {
+                "kind": "http"
+            },
+            "requires": {
+                "connection": true,
+                "outbound": true,
+                "invoke": false
+            },
+            "capabilities": {
+                "usesRecords": false,
+                "usesCheckpoints": false,
+                "usesMetadata": false,
+                "usesOutbound": true,
+                "usesInvoke": false
+            },
+            "limits": {
+                "concurrency": {
+                    "perConnection": "max"
+                }
+            },
+            "input_schema_ref": "#/definitions/FunctionInput_trading_economics_listgisuscountyfeatures",
+            "output_schema_ref": "#/definitions/FunctionOutput_trading_economics_listgisuscountyfeatures",
+            "model_schema_refs": [],
+            "metadata_schema_ref": null,
+            "checkpoint_schema_ref": null,
+            "json_schema": {
+                "definitions": {
+                    "FunctionInput_trading_economics_listgisuscountyfeatures": {
+                        "type": "object",
+                        "properties": {
+                            "geometry": {
+                                "description": "Provider geometry representation name; defaults to polygon. Other accepted values are provider-defined.",
+                                "default": "polygon",
+                                "type": "string",
+                                "minLength": 1
+                            }
+                        },
+                        "additionalProperties": false,
+                        "description": "Options for listing US county map features."
+                    },
+                    "FunctionOutput_trading_economics_listgisuscountyfeatures": {
+                        "type": "object",
+                        "properties": {
+                            "items": {
+                                "type": "array",
+                                "items": {
+                                    "type": "object",
+                                    "properties": {
+                                        "id": {
+                                            "description": "Opaque source county feature ID; omitted if unavailable.",
+                                            "type": "string"
+                                        },
+                                        "geometry": {
+                                            "anyOf": [
+                                                {
+                                                    "type": "object",
+                                                    "properties": {
+                                                        "type": {
+                                                            "type": "string",
+                                                            "description": "Source GeoJSON geometry type."
+                                                        },
+                                                        "coordinates": {
+                                                            "description": "Source coordinate nesting, order, and precision; omitted for collections.",
+                                                            "type": "array",
+                                                            "items": {
+                                                                "anyOf": [
+                                                                    {
+                                                                        "type": "number"
+                                                                    },
+                                                                    {
+                                                                        "type": "array",
+                                                                        "items": {
+                                                                            "$ref": "urn:nango:trading-economics:list-gis-us-county-features:coordinate"
+                                                                        }
+                                                                    }
+                                                                ],
+                                                                "description": "Source coordinate number or recursively nested coordinate array.",
+                                                                "$id": "urn:nango:trading-economics:list-gis-us-county-features:coordinate"
+                                                            }
+                                                        },
+                                                        "geometries": {
+                                                            "description": "Member geometries for collections; omitted otherwise.",
+                                                            "type": "array",
+                                                            "items": {
+                                                                "$ref": "urn:nango:trading-economics:list-gis-us-county-features:geometry"
+                                                            }
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "type"
+                                                    ],
+                                                    "additionalProperties": false,
+                                                    "description": "Source GeoJSON geometry.",
+                                                    "$id": "urn:nango:trading-economics:list-gis-us-county-features:geometry"
+                                                },
+                                                {
+                                                    "type": "null"
+                                                }
+                                            ],
+                                            "description": "Structured source county geometry or explicit null."
+                                        },
+                                        "properties": {
+                                            "anyOf": [
+                                                {
+                                                    "type": "object",
+                                                    "propertyNames": {
+                                                        "type": "string"
+                                                    },
+                                                    "additionalProperties": {}
+                                                },
+                                                {
+                                                    "type": "null"
+                                                }
+                                            ],
+                                            "description": "Geographic attributes with original names and JSON values, preserving geographic codes as supplied."
+                                        }
+                                    },
+                                    "required": [
+                                        "geometry",
+                                        "properties"
+                                    ],
+                                    "additionalProperties": false,
+                                    "description": "A US county map feature."
+                                },
+                                "description": "US county map features in the source response order."
+                            }
+                        },
+                        "required": [
+                            "items"
+                        ],
+                        "additionalProperties": false,
+                        "description": "US county map features from one service response."
+                    }
+                }
+            },
+            "tags": {
+                "read_only_hint": "true",
+                "destructive_hint": "false",
+                "idempotent_hint": "true",
+                "instructions": "Use this for county map geometry and geographic attributes. Use `list-gis-county-indicator-features` for economic values. Defaults to polygon geometry and returns one service response."
+            },
+            "filePath": "./trading-economics/tools/list-gis-us-county-features.ts",
+            "version": "d7af642f51815b1549f236abb6e474d9ad2eb17918d31298dac81e7a678db4c4",
+            "location": {
+                "js": "templates-zero/trading-economics/tools/list-gis-us-county-features/d7af642f51815b1549f236abb6e474d9ad2eb17918d31298dac81e7a678db4c4.cjs",
+                "ts": "templates-zero/trading-economics/tools/list-gis-us-county-features/d7af642f51815b1549f236abb6e474d9ad2eb17918d31298dac81e7a678db4c4.ts"
+            }
+        },
+        {
+            "type": "tool",
+            "name": "list-gis-us-state-features",
+            "integrationId": "trading-economics",
+            "description": "List US state map geometries and geographic attributes without economic observations.",
+            "trigger": {
+                "kind": "http"
+            },
+            "requires": {
+                "connection": true,
+                "outbound": true,
+                "invoke": false
+            },
+            "capabilities": {
+                "usesRecords": false,
+                "usesCheckpoints": false,
+                "usesMetadata": false,
+                "usesOutbound": true,
+                "usesInvoke": false
+            },
+            "limits": {
+                "concurrency": {
+                    "perConnection": "max"
+                }
+            },
+            "input_schema_ref": "#/definitions/FunctionInput_trading_economics_listgisusstatefeatures",
+            "output_schema_ref": "#/definitions/FunctionOutput_trading_economics_listgisusstatefeatures",
+            "model_schema_refs": [],
+            "metadata_schema_ref": null,
+            "checkpoint_schema_ref": null,
+            "json_schema": {
+                "definitions": {
+                    "FunctionInput_trading_economics_listgisusstatefeatures": {
+                        "type": "object",
+                        "properties": {
+                            "geometry": {
+                                "description": "Provider geometry representation name; defaults to polygon. Other accepted values are provider-defined.",
+                                "type": "string",
+                                "minLength": 1
+                            }
+                        },
+                        "additionalProperties": false,
+                        "description": "Geometry selection for the US state map."
+                    },
+                    "FunctionOutput_trading_economics_listgisusstatefeatures": {
+                        "type": "object",
+                        "properties": {
+                            "items": {
+                                "type": "array",
+                                "items": {
+                                    "type": "object",
+                                    "properties": {
+                                        "id": {
+                                            "description": "Opaque source state feature ID; omitted if unavailable.",
+                                            "type": "string"
+                                        },
+                                        "geometry": {
+                                            "anyOf": [
+                                                {
+                                                    "$ref": "#/definitions/__schema0"
+                                                },
+                                                {
+                                                    "type": "null"
+                                                }
+                                            ],
+                                            "description": "Structured state geometry or explicit source null."
+                                        },
+                                        "properties": {
+                                            "anyOf": [
+                                                {
+                                                    "type": "object",
+                                                    "propertyNames": {
+                                                        "type": "string"
+                                                    },
+                                                    "additionalProperties": {
+                                                        "description": "Original JSON value of a geographic attribute."
+                                                    }
+                                                },
+                                                {
+                                                    "type": "null"
+                                                }
+                                            ],
+                                            "description": "Geographic attributes preserving original keys, JSON values, and code types."
+                                        }
+                                    },
+                                    "required": [
+                                        "geometry",
+                                        "properties"
+                                    ],
+                                    "additionalProperties": false,
+                                    "description": "A source state map feature."
+                                },
+                                "description": "US state map features in source response order."
+                            }
+                        },
+                        "required": [
+                            "items"
+                        ],
+                        "additionalProperties": false,
+                        "description": "US state geometries and geographic attributes from one response.",
+                        "$id": "urn:nango:trading-economics:list-gis-us-state-features:output",
+                        "definitions": {
+                            "__schema0": {
+                                "type": "object",
+                                "properties": {
+                                    "type": {
+                                        "type": "string",
+                                        "description": "Source GeoJSON geometry type."
+                                    },
+                                    "geometries": {
+                                        "description": "Member geometries for collections; omitted otherwise.",
+                                        "type": "array",
+                                        "items": {
+                                            "$ref": "#/definitions/__schema0"
+                                        }
+                                    },
+                                    "coordinates": {
+                                        "description": "Source coordinate nesting, order, and precision; omitted for collections.",
+                                        "type": "array",
+                                        "items": {
+                                            "$ref": "#/definitions/__schema1"
+                                        }
+                                    }
+                                },
+                                "required": [
+                                    "type"
+                                ],
+                                "additionalProperties": false,
+                                "description": "A source GeoJSON geometry, with coordinates or member geometries."
+                            },
+                            "__schema1": {
+                                "description": "A source coordinate number or a nested array of coordinates.",
+                                "anyOf": [
+                                    {
+                                        "type": "number"
+                                    },
+                                    {
+                                        "type": "array",
+                                        "items": {
+                                            "$ref": "#/definitions/__schema1"
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }
+            },
+            "tags": {
+                "read_only_hint": "true",
+                "destructive_hint": "false",
+                "idempotent_hint": "true",
+                "instructions": "Use this for state map geometry. Use `list-gis-state-indicator-features` for state economic values or `list-gis-us-county-features` for county boundaries. One call returns one response; polygon is the default geometry."
+            },
+            "filePath": "./trading-economics/tools/list-gis-us-state-features.ts",
+            "version": "844cf0f6224892b82539284ecb180a1bf6f3c855979564ef95375be457579098",
+            "location": {
+                "js": "templates-zero/trading-economics/tools/list-gis-us-state-features/844cf0f6224892b82539284ecb180a1bf6f3c855979564ef95375be457579098.cjs",
+                "ts": "templates-zero/trading-economics/tools/list-gis-us-state-features/844cf0f6224892b82539284ecb180a1bf6f3c855979564ef95375be457579098.ts"
+            }
+        },
+        {
+            "type": "tool",
+            "name": "list-gis-world-features",
+            "integrationId": "trading-economics",
+            "description": "List world map geometries and geographic attributes without economic or trade values.",
+            "trigger": {
+                "kind": "http"
+            },
+            "requires": {
+                "connection": true,
+                "outbound": true,
+                "invoke": false
+            },
+            "capabilities": {
+                "usesRecords": false,
+                "usesCheckpoints": false,
+                "usesMetadata": false,
+                "usesOutbound": true,
+                "usesInvoke": false
+            },
+            "limits": {
+                "concurrency": {
+                    "perConnection": "max"
+                }
+            },
+            "input_schema_ref": "#/definitions/FunctionInput_trading_economics_listgisworldfeatures",
+            "output_schema_ref": "#/definitions/FunctionOutput_trading_economics_listgisworldfeatures",
+            "model_schema_refs": [],
+            "metadata_schema_ref": null,
+            "checkpoint_schema_ref": null,
+            "json_schema": {
+                "definitions": {
+                    "FunctionInput_trading_economics_listgisworldfeatures": {
+                        "type": "object",
+                        "properties": {
+                            "geometry": {
+                                "description": "Provider geometry representation name; defaults to polygon. Other accepted values are provider-defined.",
+                                "default": "polygon",
+                                "type": "string",
+                                "minLength": 1
+                            }
+                        },
+                        "additionalProperties": false,
+                        "description": "Options for the world base map."
+                    },
+                    "FunctionOutput_trading_economics_listgisworldfeatures": {
+                        "type": "object",
+                        "properties": {
+                            "items": {
+                                "type": "array",
+                                "items": {
+                                    "type": "object",
+                                    "properties": {
+                                        "id": {
+                                            "description": "Opaque source geographic feature ID; omitted when unavailable.",
+                                            "type": "string"
+                                        },
+                                        "geometry": {
+                                            "anyOf": [
+                                                {
+                                                    "$ref": "#/definitions/__schema0"
+                                                },
+                                                {
+                                                    "type": "null"
+                                                }
+                                            ],
+                                            "description": "Structured source geographic geometry or explicit null."
+                                        },
+                                        "properties": {
+                                            "anyOf": [
+                                                {
+                                                    "type": "object",
+                                                    "propertyNames": {
+                                                        "type": "string"
+                                                    },
+                                                    "additionalProperties": {}
+                                                },
+                                                {
+                                                    "type": "null"
+                                                }
+                                            ],
+                                            "description": "Geographic attributes preserving original keys, code types, and recursive JSON values."
+                                        }
+                                    },
+                                    "required": [
+                                        "geometry",
+                                        "properties"
+                                    ],
+                                    "additionalProperties": false,
+                                    "description": "One geographic feature from the world base map."
+                                },
+                                "description": "World map features in source response order."
+                            }
+                        },
+                        "required": [
+                            "items"
+                        ],
+                        "additionalProperties": false,
+                        "description": "World base-map geometries and geographic attributes.",
+                        "$id": "urn:nango:trading-economics:list-gis-world-features:output",
+                        "definitions": {
+                            "__schema0": {
+                                "type": "object",
+                                "properties": {
+                                    "type": {
+                                        "type": "string",
+                                        "description": "Source GeoJSON geometry type."
+                                    },
+                                    "coordinates": {
+                                        "description": "Source coordinate nesting, order, and precision; omitted for collections.",
+                                        "type": "array",
+                                        "items": {
+                                            "$ref": "#/definitions/__schema1"
+                                        }
+                                    },
+                                    "geometries": {
+                                        "description": "Member source geometries for collections; omitted otherwise.",
+                                        "type": "array",
+                                        "items": {
+                                            "allOf": [
+                                                {
+                                                    "$ref": "#/definitions/__schema0"
+                                                }
+                                            ]
+                                        }
+                                    }
+                                },
+                                "required": [
+                                    "type"
+                                ],
+                                "additionalProperties": false,
+                                "description": "The source geometry, with coordinates or collection members."
+                            },
+                            "__schema1": {
+                                "description": "A source coordinate number or a nested array of source coordinates.",
+                                "anyOf": [
+                                    {
+                                        "type": "number"
+                                    },
+                                    {
+                                        "type": "array",
+                                        "items": {
+                                            "$ref": "#/definitions/__schema1"
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }
+            },
+            "tags": {
+                "read_only_hint": "true",
+                "destructive_hint": "false",
+                "idempotent_hint": "true",
+                "instructions": "Use this for a world base map. Use `list-gis-indicator-features` for economic map values or the GIS import/export tools for trade. Polygon is the default; one call returns one response."
+            },
+            "filePath": "./trading-economics/tools/list-gis-world-features.ts",
+            "version": "3aa5edf1c6de21cfc7c28e2e666adcf97f5ff4b1ac6c9454e71aaafd708eabe1",
+            "location": {
+                "js": "templates-zero/trading-economics/tools/list-gis-world-features/3aa5edf1c6de21cfc7c28e2e666adcf97f5ff4b1ac6c9454e71aaafd708eabe1.cjs",
+                "ts": "templates-zero/trading-economics/tools/list-gis-world-features/3aa5edf1c6de21cfc7c28e2e666adcf97f5ff4b1ac6c9454e71aaafd708eabe1.ts"
             }
         },
         {

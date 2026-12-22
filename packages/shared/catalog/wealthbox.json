@@ -1073,6 +1073,242 @@
         },
         {
             "type": "sync",
+            "description": "Make accessible task and subtask records available, including completed records, scheduling, assignments, links, and custom fields.",
+            "auto_start": true,
+            "endpoints": [],
+            "input": null,
+            "name": "sync-tasks",
+            "output": [
+                "Tasks"
+            ],
+            "runs": "every hour",
+            "scopes": [],
+            "sync_type": "full",
+            "track_deletes": false,
+            "usedModels": [
+                "Tasks"
+            ],
+            "version": "1.0.0",
+            "webhookSubscriptions": [],
+            "json_schema": {
+                "definitions": {
+                    "Tasks": {
+                        "type": "object",
+                        "properties": {
+                            "id": {
+                                "type": "string",
+                                "description": "Workspace task or subtask identifier."
+                            },
+                            "name": {
+                                "type": "string",
+                                "description": "Task name."
+                            },
+                            "dueAt": {
+                                "description": "Due instant in UTC.",
+                                "anyOf": [
+                                    {
+                                        "type": "string",
+                                        "format": "date-time",
+                                        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                    },
+                                    {
+                                        "type": "null"
+                                    }
+                                ]
+                            },
+                            "frame": {
+                                "description": "Opaque provider scheduling frame.",
+                                "type": "string"
+                            },
+                            "parents": {
+                                "description": "Parent task or workflow-step references.",
+                                "type": "array",
+                                "items": {
+                                    "type": "object",
+                                    "properties": {
+                                        "id": {
+                                            "description": "Referenced resource identifier.",
+                                            "type": "string"
+                                        },
+                                        "name": {
+                                            "description": "Referenced display name when supplied.",
+                                            "type": "string"
+                                        },
+                                        "type": {
+                                            "description": "Provider resource type.",
+                                            "type": "string"
+                                        }
+                                    },
+                                    "additionalProperties": false,
+                                    "description": "Reference to a related Wealthbox resource."
+                                }
+                            },
+                            "repeats": {
+                                "description": "Provider repetition flag.",
+                                "type": "boolean"
+                            },
+                            "complete": {
+                                "description": "Completion state.",
+                                "type": "boolean"
+                            },
+                            "dueLater": {
+                                "description": "Original relative due expression; not converted to a duration.",
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            },
+                            "priority": {
+                                "description": "Provider priority value.",
+                                "type": "string"
+                            },
+                            "subtasks": {
+                                "description": "Nested subtasks supplied for a parent record.",
+                                "type": "array",
+                                "items": {
+                                    "$ref": "#"
+                                }
+                            },
+                            "createdAt": {
+                                "description": "Creation instant in UTC.",
+                                "type": "string",
+                                "format": "date-time",
+                                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                            },
+                            "creatorId": {
+                                "description": "Creating user identifier.",
+                                "type": "string"
+                            },
+                            "updatedAt": {
+                                "description": "Modification instant in UTC.",
+                                "type": "string",
+                                "format": "date-time",
+                                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                            },
+                            "visibleTo": {
+                                "description": "Provider visibility value.",
+                                "type": "string"
+                            },
+                            "categoryId": {
+                                "description": "Category identifier or opaque category text; string null and JSON null remain distinct.",
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            },
+                            "completerId": {
+                                "description": "Completing user identifier.",
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            },
+                            "description": {
+                                "description": "Plain task explanation.",
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            },
+                            "customFields": {
+                                "description": "Custom-field values and metadata.",
+                                "type": "array",
+                                "items": {
+                                    "type": "object",
+                                    "properties": {
+                                        "id": {
+                                            "description": "Field identifier.",
+                                            "type": "string"
+                                        },
+                                        "name": {
+                                            "description": "Field label.",
+                                            "type": "string"
+                                        },
+                                        "value": {
+                                            "description": "Unscaled field value.",
+                                            "type": [
+                                                "string",
+                                                "null"
+                                            ]
+                                        },
+                                        "fieldType": {
+                                            "description": "Provider field type.",
+                                            "type": "string"
+                                        },
+                                        "documentType": {
+                                            "description": "Provider document type.",
+                                            "type": "string"
+                                        }
+                                    },
+                                    "additionalProperties": false,
+                                    "description": "Wealthbox custom field and its value."
+                                }
+                            },
+                            "assignedTeamId": {
+                                "description": "Assigned team identifier, independently preserved.",
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            },
+                            "assignedUserId": {
+                                "description": "Assigned user identifier.",
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            },
+                            "descriptionHtml": {
+                                "description": "HTML explanation as ordinary text.",
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            },
+                            "linkedResources": {
+                                "description": "Associated resources.",
+                                "type": "array",
+                                "items": {
+                                    "type": "object",
+                                    "properties": {
+                                        "id": {
+                                            "description": "Referenced resource identifier.",
+                                            "type": "string"
+                                        },
+                                        "name": {
+                                            "description": "Referenced display name when supplied.",
+                                            "type": "string"
+                                        },
+                                        "type": {
+                                            "description": "Provider resource type.",
+                                            "type": "string"
+                                        }
+                                    },
+                                    "additionalProperties": false,
+                                    "description": "Reference to a related Wealthbox resource."
+                                }
+                            }
+                        },
+                        "required": [
+                            "id",
+                            "name"
+                        ],
+                        "additionalProperties": false,
+                        "$id": "urn:nango:wealthbox:sync-tasks:Tasks",
+                        "description": "An accessible Wealthbox task or subtask."
+                    }
+                }
+            },
+            "features": [
+                "checkpoints"
+            ],
+            "location": {
+                "js": "templates-zero/wealthbox/syncs/sync-tasks/3d6a63081d81388d79534796c9e46b00ffd677aae4e5ca49b36aabf687634f83.cjs",
+                "ts": "templates-zero/wealthbox/syncs/sync-tasks/3d6a63081d81388d79534796c9e46b00ffd677aae4e5ca49b36aabf687634f83.ts"
+            }
+        },
+        {
+            "type": "sync",
             "description": "Make workspace team records available with member login profiles.",
             "auto_start": true,
             "endpoints": [],
@@ -6083,6 +6319,273 @@
             "location": {
                 "js": "templates-zero/wealthbox/tools/get-project/bc247a4f8c0b70c0ac38230d24b1ff0e056c2f3f8d04eebab5d59cb07e3a4d76.cjs",
                 "ts": "templates-zero/wealthbox/tools/get-project/bc247a4f8c0b70c0ac38230d24b1ff0e056c2f3f8d04eebab5d59cb07e3a4d76.ts"
+            }
+        },
+        {
+            "type": "tool",
+            "name": "get-task",
+            "integrationId": "wealthbox",
+            "description": "Retrieve a task, including its parent references, subtasks, assignments, links, and custom fields when available.",
+            "trigger": {
+                "kind": "http"
+            },
+            "requires": {
+                "connection": true,
+                "outbound": true,
+                "invoke": false
+            },
+            "capabilities": {
+                "usesRecords": false,
+                "usesCheckpoints": false,
+                "usesMetadata": false,
+                "usesOutbound": true,
+                "usesInvoke": false
+            },
+            "limits": {
+                "concurrency": {
+                    "perConnection": "max"
+                }
+            },
+            "input_schema_ref": "#/definitions/FunctionInput_wealthbox_gettask",
+            "output_schema_ref": "#/definitions/FunctionOutput_wealthbox_gettask",
+            "model_schema_refs": [],
+            "metadata_schema_ref": null,
+            "checkpoint_schema_ref": null,
+            "json_schema": {
+                "definitions": {
+                    "FunctionInput_wealthbox_gettask": {
+                        "type": "object",
+                        "properties": {
+                            "taskId": {
+                                "type": "string",
+                                "pattern": "^[0-9]+$",
+                                "description": "Workspace task identifier, including a subtask identifier when supported."
+                            }
+                        },
+                        "required": [
+                            "taskId"
+                        ],
+                        "additionalProperties": false,
+                        "description": "Identifier of the Wealthbox task to retrieve."
+                    },
+                    "FunctionOutput_wealthbox_gettask": {
+                        "type": "object",
+                        "properties": {
+                            "id": {
+                                "type": "string",
+                                "description": "Task or subtask identifier."
+                            },
+                            "name": {
+                                "type": "string",
+                                "description": "Task name."
+                            },
+                            "dueAt": {
+                                "description": "Due instant in UTC, or null.",
+                                "anyOf": [
+                                    {
+                                        "type": "string",
+                                        "format": "date-time",
+                                        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                    },
+                                    {
+                                        "type": "null"
+                                    }
+                                ]
+                            },
+                            "frame": {
+                                "description": "Provider scheduling frame, preserved without reinterpretation.",
+                                "type": "string"
+                            },
+                            "parents": {
+                                "description": "Parent task or workflow-step references when supplied.",
+                                "type": "array",
+                                "items": {
+                                    "type": "object",
+                                    "properties": {
+                                        "id": {
+                                            "description": "Referenced workspace resource identifier.",
+                                            "type": "string"
+                                        },
+                                        "name": {
+                                            "description": "Referenced display name when supplied.",
+                                            "type": "string"
+                                        },
+                                        "type": {
+                                            "description": "Provider resource type.",
+                                            "type": "string"
+                                        }
+                                    },
+                                    "additionalProperties": false,
+                                    "description": "Reference to a Wealthbox workspace resource."
+                                }
+                            },
+                            "repeats": {
+                                "description": "Whether the provider reports repetition.",
+                                "type": "boolean"
+                            },
+                            "complete": {
+                                "description": "Saved completion state.",
+                                "type": "boolean"
+                            },
+                            "dueLater": {
+                                "description": "Original relative due expression; no duration or timezone is inferred.",
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            },
+                            "priority": {
+                                "description": "Provider priority, including None when returned.",
+                                "type": "string"
+                            },
+                            "subtasks": {
+                                "description": "Nested subtasks when supplied for a parent task.",
+                                "type": "array",
+                                "items": {
+                                    "$ref": "#"
+                                }
+                            },
+                            "createdAt": {
+                                "description": "Creation instant in UTC.",
+                                "type": "string",
+                                "format": "date-time",
+                                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                            },
+                            "creatorId": {
+                                "description": "Creating user's identifier.",
+                                "type": "string"
+                            },
+                            "updatedAt": {
+                                "description": "Modification instant in UTC.",
+                                "type": "string",
+                                "format": "date-time",
+                                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                            },
+                            "visibleTo": {
+                                "description": "Provider visibility value.",
+                                "type": "string"
+                            },
+                            "categoryId": {
+                                "description": "Category identifier or original opaque category text; literal string null is not silently interpreted.",
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            },
+                            "completerId": {
+                                "description": "Completing user's identifier, or null.",
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            },
+                            "description": {
+                                "description": "Plain task explanation when returned.",
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            },
+                            "customFields": {
+                                "description": "Custom-field values and metadata.",
+                                "type": "array",
+                                "items": {
+                                    "type": "object",
+                                    "properties": {
+                                        "id": {
+                                            "description": "Field identifier.",
+                                            "type": "string"
+                                        },
+                                        "name": {
+                                            "description": "Field label.",
+                                            "type": "string"
+                                        },
+                                        "value": {
+                                            "description": "Unscaled field value.",
+                                            "type": [
+                                                "string",
+                                                "null"
+                                            ]
+                                        },
+                                        "fieldType": {
+                                            "description": "Provider field type.",
+                                            "type": "string"
+                                        },
+                                        "documentType": {
+                                            "description": "Provider document type.",
+                                            "type": "string"
+                                        }
+                                    },
+                                    "additionalProperties": false,
+                                    "description": "Value and metadata for a Wealthbox custom field."
+                                }
+                            },
+                            "assignedTeamId": {
+                                "description": "Assigned workspace team identifier; may coexist with a user assignment.",
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            },
+                            "assignedUserId": {
+                                "description": "Assigned workspace user identifier.",
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            },
+                            "descriptionHtml": {
+                                "description": "HTML explanation without transport escaping.",
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            },
+                            "linkedResources": {
+                                "description": "Associated resources.",
+                                "type": "array",
+                                "items": {
+                                    "type": "object",
+                                    "properties": {
+                                        "id": {
+                                            "description": "Referenced workspace resource identifier.",
+                                            "type": "string"
+                                        },
+                                        "name": {
+                                            "description": "Referenced display name when supplied.",
+                                            "type": "string"
+                                        },
+                                        "type": {
+                                            "description": "Provider resource type.",
+                                            "type": "string"
+                                        }
+                                    },
+                                    "additionalProperties": false,
+                                    "description": "Reference to a Wealthbox workspace resource."
+                                }
+                            }
+                        },
+                        "required": [
+                            "id",
+                            "name"
+                        ],
+                        "additionalProperties": false,
+                        "description": "A Wealthbox task or subtask with its details and related resources.",
+                        "$id": "urn:nango:wealthbox:get-task:task"
+                    }
+                }
+            },
+            "tags": {
+                "read_only_hint": "true",
+                "destructive_hint": "false",
+                "idempotent_hint": "true",
+                "instructions": "Use a task ID from `list-tasks`. Parent tasks include subtasks. Use `update-task` to modify task properties, including completion."
+            },
+            "filePath": "./wealthbox/tools/get-task.ts",
+            "version": "26debd11a94293eb5fe0dcadd1e8b97d73bf2a67e54863b9bd060a4d2c173ae9",
+            "location": {
+                "js": "templates-zero/wealthbox/tools/get-task/26debd11a94293eb5fe0dcadd1e8b97d73bf2a67e54863b9bd060a4d2c173ae9.cjs",
+                "ts": "templates-zero/wealthbox/tools/get-task/26debd11a94293eb5fe0dcadd1e8b97d73bf2a67e54863b9bd060a4d2c173ae9.ts"
             }
         },
         {

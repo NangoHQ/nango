@@ -63,8 +63,8 @@ describe(`GET ${route}`, () => {
         isSuccess(res.json);
         expect(res.json.data.length).toBeGreaterThan(0);
 
-        const issues = res.json.data.find((value) => value.name === 'issues');
-        expect(issues).toMatchObject({ name: 'issues', type: 'sync' });
+        const issues = res.json.data.find((value) => value.name === 'sync-issues');
+        expect(issues).toMatchObject({ name: 'sync-issues', type: 'sync' });
         // The public catalog listing carries no deployment metadata.
         expect(issues).not.toHaveProperty('source');
         expect(issues).not.toHaveProperty('id');

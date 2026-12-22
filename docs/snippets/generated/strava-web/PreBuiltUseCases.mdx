@@ -2,36 +2,44 @@
 
 | Function name | Description | Type |
 | - | - | - |
-| `create-activity` | Create a manual activity. | [Tool](/guides/tools/customize-tools) |
-| `explore-segments` | Search for popular segments within a bounding box. | [Tool](/guides/tools/customize-tools) |
-| `get-activity-streams` | Get the time-series data streams (latlng, distance, altitude, heartrate, etc.) for an activity. | [Tool](/guides/tools/customize-tools) |
-| `get-activity-zones` | Get an activity's heart rate and power zone distribution. | [Tool](/guides/tools/customize-tools) |
-| `get-activity` | Retrieve an activity | [Tool](/guides/tools/customize-tools) |
-| `get-athlete-stats` | Get an athlete's recent, year-to-date, and all-time ride/run/swim totals. | [Tool](/guides/tools/customize-tools) |
-| `get-athlete-zones` | Get the authenticated athlete's heart rate and power zones. | [Tool](/guides/tools/customize-tools) |
-| `get-athlete` | Get authenticated athlete. | [Tool](/guides/tools/customize-tools) |
-| `get-club` | Retrieve a club. | [Tool](/guides/tools/customize-tools) |
-| `get-route-streams` | Get the distance/altitude/latlng streams for a route. | [Tool](/guides/tools/customize-tools) |
-| `get-route` | Retrieve a route. | [Tool](/guides/tools/customize-tools) |
-| `get-segment-streams` | Get the distance/altitude/latlng streams for a segment. | [Tool](/guides/tools/customize-tools) |
-| `get-segment` | Retrieve a segment. | [Tool](/guides/tools/customize-tools) |
-| `get-upload-status` | Check the processing status of an activity file upload. | [Tool](/guides/tools/customize-tools) |
-| `list-activity-comments` | List the comments on an activity. | [Tool](/guides/tools/customize-tools) |
-| `list-activity-kudoers` | List the athletes who gave kudos on an activity. | [Tool](/guides/tools/customize-tools) |
-| `list-activity-laps` | List the laps of an activity. | [Tool](/guides/tools/customize-tools) |
-| `list-athlete-activities` | List athlete activities. | [Tool](/guides/tools/customize-tools) |
-| `list-athlete-clubs` | List athlete clubs. | [Tool](/guides/tools/customize-tools) |
-| `list-athlete-routes` | List athlete routes. | [Tool](/guides/tools/customize-tools) |
-| `list-club-admins` | List a club's administrators. | [Tool](/guides/tools/customize-tools) |
-| `list-club-members` | List a club's members. | [Tool](/guides/tools/customize-tools) |
-| `list-segment-efforts` | List the authenticated athlete's efforts on a segment. | [Tool](/guides/tools/customize-tools) |
-| `list-starred-segments` | List the authenticated athlete's starred segments. | [Tool](/guides/tools/customize-tools) |
-| `star-segment` | Star or unstar a segment for the authenticated athlete. | [Tool](/guides/tools/customize-tools) |
-| `update-activity` | Update an activity. | [Tool](/guides/tools/customize-tools) |
-| `update-athlete` | Update athlete profile fields. | [Tool](/guides/tools/customize-tools) |
-| `activities` | Sync activities. | [Sync](/guides/syncs/sync-functions) |
-| `club-activities` | Sync club activities. | [Sync](/guides/syncs/sync-functions) |
-| `clubs` | Sync clubs. | [Sync](/guides/syncs/sync-functions) |
-| `gear` | Sync gear. | [Sync](/guides/syncs/sync-functions) |
-| `routes` | Sync routes. | [Sync](/guides/syncs/sync-functions) |
-| `starred-segments` | Sync the authenticated athlete's starred segments. | [Sync](/guides/syncs/sync-functions) |
+| `sync-activities` | Make the connected athlete's readable activity summaries available as records. Only Me activities require activity:read_all. | [Sync](/guides/syncs/sync-functions) |
+| `sync-activity-streams` | Make selected measurement streams from explicitly selected activities available as records, one record per activity and measurement type. | [Sync](/guides/syncs/sync-functions) |
+| `sync-clubs` | Make clubs whose membership includes the connected athlete available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-route-streams` | Make the available streams of explicitly selected routes available as records, one record per route and provider measurement type. | [Sync](/guides/syncs/sync-functions) |
+| `sync-routes` | Make routes created by the connected athlete available as records. Private routes are available with read_all. | [Sync](/guides/syncs/sync-functions) |
+| `sync-segment-effort-streams` | Make selected measurements from explicitly selected efforts completed by the connected athlete available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-segment-efforts` | Make the connected athlete's effort records for one configured segment available as a dataset. Requires a subscription. | [Sync](/guides/syncs/sync-functions) |
+| `sync-segment-streams` | Make selected distance, coordinate and altitude streams of explicitly selected segments available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-starred-segments` | Make the connected athlete's readable starred segment summaries available as records. Private segments are available with read_all. | [Sync](/guides/syncs/sync-functions) |
+| `sync-uploads` | Make current processing information for explicitly selected activity uploads available as upload records. | [Sync](/guides/syncs/sync-functions) |
+| `add-starred-segment` | Add a segment to the connected athlete's starred segments without changing the segment's course. | [Tool](/guides/tools/customize-tools) |
+| `create-activity` | Create a manual activity for the connected athlete with a sport, local start time, duration, distance, and optional tags. | [Tool](/guides/tools/customize-tools) |
+| `export-route` | Export one route as an original GPX or TCX document for use outside Strava, up to 1 MiB of source file bytes. | [Tool](/guides/tools/customize-tools) |
+| `get-activity` | Get an activity owned by the connected athlete, optionally including all segment efforts. | [Tool](/guides/tools/customize-tools) |
+| `get-activity-streams` | Get a bounded window of selected sampled measurements from an activity. | [Tool](/guides/tools/customize-tools) |
+| `get-activity-zones` | Get an activity's zone distributions. Requires the athlete's subscription-dependent Summit feature. | [Tool](/guides/tools/customize-tools) |
+| `get-athlete` | Get the connected athlete's profile; profile:read_all adds detailed fields. | [Tool](/guides/tools/customize-tools) |
+| `get-athlete-stats` | Get the connected athlete's recent, year-to-date, and all-time activity totals. Only Everyone-visible activities contribute. | [Tool](/guides/tools/customize-tools) |
+| `get-athlete-zones` | Get the connected athlete's configured heart-rate and power zone boundaries. | [Tool](/guides/tools/customize-tools) |
+| `get-club` | Get details of a club by identifier. | [Tool](/guides/tools/customize-tools) |
+| `get-gear` | Get details of a bike, shoe, or other gear by its gear identifier. | [Tool](/guides/tools/customize-tools) |
+| `get-route` | Get route details, including private routes accessible to the connection. | [Tool](/guides/tools/customize-tools) |
+| `get-route-streams` | Get a bounded sample window from the streams describing a route. | [Tool](/guides/tools/customize-tools) |
+| `get-segment` | Get a segment's course details and available athlete-specific information, including accessible private segments. | [Tool](/guides/tools/customize-tools) |
+| `get-segment-effort` | Get a segment effort from an activity owned by the connected athlete. Requires a subscription. | [Tool](/guides/tools/customize-tools) |
+| `get-segment-effort-streams` | Get a bounded window of selected sampled measurements from an effort completed by the connected athlete. | [Tool](/guides/tools/customize-tools) |
+| `get-segment-streams` | Get a bounded sample window of a segment's distance, coordinates and altitude. | [Tool](/guides/tools/customize-tools) |
+| `get-upload` | Get one upload's current processing status, reported error and resulting activity identifier when available. | [Tool](/guides/tools/customize-tools) |
+| `list-activities` | List one page of the connected athlete's activities, optionally bounded by start time. Only Me activities are filtered out without activity:read_all. | [Tool](/guides/tools/customize-tools) |
+| `list-activity-comments` | Read one cursor-based page of comments on an accessible activity. | [Tool](/guides/tools/customize-tools) |
+| `list-activity-kudoers` | List one page of athletes who gave kudos to an activity. | [Tool](/guides/tools/customize-tools) |
+| `list-activity-laps` | Read the laps returned for one activity in an unpaginated response. | [Tool](/guides/tools/customize-tools) |
+| `list-clubs` | List one page of clubs whose membership includes the connected athlete. | [Tool](/guides/tools/customize-tools) |
+| `list-routes` | List one page of routes created by the connected athlete. Private routes are filtered out without read_all. | [Tool](/guides/tools/customize-tools) |
+| `list-segment-efforts` | Read one bounded result set of the connected athlete's efforts on a segment, optionally filtered by local start time. Requires a subscription. | [Tool](/guides/tools/customize-tools) |
+| `list-starred-segments` | List one page of the connected athlete's starred segments. Private segments are filtered out without read_all. | [Tool](/guides/tools/customize-tools) |
+| `remove-starred-segment` | Remove a segment from the connected athlete's starred segments without deleting the segment. | [Tool](/guides/tools/customize-tools) |
+| `search-segments` | Find the top 10 segments matching geographic bounds, activity type, and optional climbing categories. Available only to permitted Extended Access Tier applications. | [Tool](/guides/tools/customize-tools) |
+| `update-activity` | Modify selected metadata of an activity owned by the connected athlete without replacing its recorded track. | [Tool](/guides/tools/customize-tools) |
+| `update-athlete` | Update the connected athlete's weight in kilograms without replacing other profile details. | [Tool](/guides/tools/customize-tools) |
+| `upload-activity` | Upload one FIT, TCX or GPX file, optionally gzip-compressed, for Strava to create an activity. Return the upload record without waiting for background processing. | [Tool](/guides/tools/customize-tools) |
