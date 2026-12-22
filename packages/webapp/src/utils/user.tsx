@@ -41,7 +41,6 @@ export async function signout({ expired = false }: { expired?: boolean } = {}) {
     const target = expired ? signinPathWithNext(window.location, { expired: true }) : '/signin';
 
     storage.clearSession();
-    clearPlainChatStorage();
     resetPlayground(); // playground selections belong to the session's account/env
     clearAgentPlaygroundChats();
     resetAnalytics();
@@ -55,15 +54,20 @@ export async function signout({ expired = false }: { expired?: boolean } = {}) {
     await queryClient.cancelQueries();
     queryClient.clear();
 
+    // Last, because the chat widget keeps running until the reload and can write its state back.
+    clearPlainChatStorage();
+
     // force a full reload to ensure all state is cleared
     window.location.href = target;
 }
 
-// The Plain chat widget keeps its session token and the user's email and name under `plain:*` keys.
+// The Plain chat widget keeps its session in localStorage and unsent drafts in sessionStorage, all under `plain:*` keys.
 function clearPlainChatStorage() {
-    const keys = Object.keys(localStorage).filter((key) => key.startsWith('plain:'));
-    for (const key of keys) {
-        localStorage.removeItem(key);
+    for (const store of [localStorage, sessionStorage]) {
+        const keys = Object.keys(store).filter((key) => key.startsWith('plain:'));
+        for (const key of keys) {
+            store.removeItem(key);
+        }
     }
 }
 
