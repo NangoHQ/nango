@@ -52,7 +52,7 @@
         "@nangohq/utils": "file:../utils",
         "@nangohq/webhooks": "file:../webhooks",
         "@posthog/mcp": "0.23.0",
-        "@workos-inc/node": "6.2.0",
+        "@workos-inc/node": "9.3.1",
         "ai": "7.1.17",
         "axios": "1.22.0",
         "body-parser": "2.4.0",
