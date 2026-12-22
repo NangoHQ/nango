@@ -15,7 +15,7 @@ export function getApiKeyIpAllowlistAvailability(plan: Plan): ApiKeyIpAllowlistA
     return enabled ? 'enabled' : 'not_available';
 }
 
-/** Clearing the list is always allowed, so an account that loses the feature can still remove a restriction. */
+/** Clearing the list is always allowed, so an account that loses the feature can still remove a saved list. */
 export function canSetApiKeyAllowedIps(allowedIps: string[] | undefined, plan: Plan): boolean {
     return !allowedIps?.length || getApiKeyIpAllowlistAvailability(plan) === 'enabled';
 }

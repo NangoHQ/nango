@@ -9642,7 +9642,7 @@ The allowlist applies to requests authenticated with the key itself. It does not
 You can also set `allowed_ips` when you [create](/reference/backend/http-api/environments/create-api-key) or [update](/reference/backend/http-api/environments/update-api-key) a key through the API.
 
 <Info>
-    IP allowlists are available on [Growth and Enterprise plans](https://nango.dev/pricing), and with the Growth add-on.
+    IP allowlists are available on [Growth and Enterprise plans](https://nango.dev/pricing), and with the Growth add-on. If your account moves to a plan without them, saved allowlists are kept but no longer applied, and the keys can be used from any address.
 </Info>
 
 ### Using an Environment API key

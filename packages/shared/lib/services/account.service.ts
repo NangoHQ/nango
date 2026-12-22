@@ -1,7 +1,7 @@
 import { isIP } from 'node:net';
 
 import db from '@nangohq/database';
-import { Err, FixedSizeMap, flagHasPlan, getLogger, isCloud, metrics, Ok, report, TTLFixedSizeMap } from '@nangohq/utils';
+import { Err, FixedSizeMap, flagHasPlan, flags, getLogger, isCloud, metrics, Ok, report, TTLFixedSizeMap } from '@nangohq/utils';
 
 import { envs } from '../env.js';
 import { LogActionEnum } from '../models/Telemetry.js';
@@ -798,7 +798,10 @@ class AccountService {
         return hashed.value;
     }
 
-    /** An API key with an IP allowlist resolves only when `ip` is in it, so a caller that passes no `ip` cannot use such a key. */
+    /**
+     * An API key with an IP allowlist resolves only when `ip` is in it, so a caller that passes no `ip` cannot use such a key.
+     * The allowlist is ignored while the account does not have the feature.
+     */
     private async getApiKeyContextByCustomerKey(secretKey: string, ip?: string): Promise<ApiKeyContext | null> {
         const hash = await this.hashSecretWithCache(secretKey);
         const wouldHit = customerKeyShadowCache.wouldHit(hash);
@@ -826,8 +829,14 @@ class AccountService {
             `
                 WITH matched_customer_key AS (
                     SELECT ck.id, ck.uuid, ck.account_id, ck.scopes, ck.display_name,
-                        COALESCE(cardinality(ck.allowed_ips) = 0 OR ?::inet <<= ANY(ck.allowed_ips::inet[]), false) AS ip_allowed
+                        COALESCE(
+                            cardinality(ck.allowed_ips) = 0
+                                OR NOT COALESCE(?::boolean, key_plan.has_api_key_ip_allowlist, false)
+                                OR ?::inet <<= ANY(ck.allowed_ips::inet[]),
+                            false
+                        ) AS ip_allowed
                     FROM customer_keys ck
+                    LEFT JOIN plans key_plan ON key_plan.account_id = ck.account_id
                     WHERE ck.hashed = ?
                       AND ck.key_type = 'api'
                       AND ck.deleted_at IS NULL
@@ -887,7 +896,7 @@ class AccountService {
                 LEFT JOIN plans ON plans.account_id = _nango_accounts.id
                 LIMIT 1;
             `,
-            [allowlistIp(ip), hash]
+            [flagHasPlan ? null : flags.hasPaidFeaturesWithoutPlan, allowlistIp(ip), hash]
         );
         if (!row) {
             return null;

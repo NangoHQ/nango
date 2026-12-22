@@ -1,7 +1,7 @@
 import { Plus, X } from 'lucide-react';
 import * as z from 'zod';
 
-import { Button, Field, FieldError, IconButton, Input } from '@nangohq/design-system';
+import { Button, Field, FieldDescription, FieldError, IconButton, Input } from '@nangohq/design-system';
 
 import { useMeta } from '@/hooks/useMeta';
 import { PermissionGate } from './PermissionGate';
@@ -12,9 +12,18 @@ const MAX_ENTRIES = 100;
 const entrySchema = z.union([z.ipv4(), z.cidrv4()]);
 const isValidEntry = (entry: string) => entrySchema.safeParse(entry).success;
 
-export function allowedIpsLabel(allowedIps: string[]): string {
-    if (allowedIps.length === 0) return 'Anywhere';
-    return allowedIps.length === 1 ? '1 IP address' : `${allowedIps.length} IP addresses`;
+const NOT_APPLIED = "These addresses aren't applied on your plan, so the key can be used from anywhere.";
+
+export function useApiKeyIpAllowlistAvailable(): boolean {
+    const { data: meta } = useMeta();
+    return meta?.data.apiKeyIpAllowlist === 'enabled';
+}
+
+export function allowedIpsLabel(allowedIps: string[], available: boolean): { label: string; title: string } {
+    if (allowedIps.length === 0) return { label: 'Anywhere', title: '' };
+    const addresses = allowedIps.join(', ');
+    if (!available) return { label: 'Anywhere (allowlist not applied)', title: `${NOT_APPLIED} ${addresses}` };
+    return { label: allowedIps.length === 1 ? '1 IP address' : `${allowedIps.length} IP addresses`, title: addresses };
 }
 
 interface AllowedIps {
@@ -25,8 +34,7 @@ interface AllowedIps {
 }
 
 export function useAllowedIps(rows: string[], saved: string[] = []): AllowedIps {
-    const { data: meta } = useMeta();
-    const available = meta?.data.apiKeyIpAllowlist === 'enabled';
+    const available = useApiKeyIpAllowlistAvailable();
     const entries = rows.map((row) => row.trim()).filter(Boolean);
     const changed = entries.join(',') !== saved.join(',');
 
@@ -36,7 +44,7 @@ export function useAllowedIps(rows: string[], saved: string[] = []): AllowedIps 
     } else if (entries.length > MAX_ENTRIES) {
         error = `A key can have up to ${MAX_ENTRIES} addresses.`;
     } else if (!available && changed && entries.length > 0) {
-        error = "IP allowlists aren't available on your plan. Remove every address to remove the restriction.";
+        error = "IP allowlists aren't available on your plan. You can only remove addresses.";
     }
 
     return { entries, changed, error, available };
@@ -48,7 +56,7 @@ export const AllowedIpsInput: React.FC<{
     onChange: (rows: string[]) => void;
     allowedIps: AllowedIps;
     disabled?: boolean;
-}> = ({ id, rows, onChange, allowedIps: { error, available }, disabled = false }) => {
+}> = ({ id, rows, onChange, allowedIps: { entries, error, available }, disabled = false }) => {
     return (
         <Field data-invalid={!!error}>
             <div className="flex w-full flex-col gap-2">
@@ -100,6 +108,7 @@ export const AllowedIpsInput: React.FC<{
                     </PermissionGate>
                 </div>
             </div>
+            {!available && !error && entries.length > 0 && <FieldDescription>{NOT_APPLIED}</FieldDescription>}
             {error && <FieldError>{error}</FieldError>}
         </Field>
     );

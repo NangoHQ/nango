@@ -488,8 +488,8 @@ describe('Account service', () => {
     });
 
     describe('customer keys with an IP allowlist', () => {
-        async function createKey(allowedIps: string[]) {
-            const { account, env } = await seedAccountEnvAndUser();
+        async function createKey(allowedIps: string[], hasFeature = true) {
+            const { account, env } = await seedAccountEnvAndUser({ plan: { has_api_key_ip_allowlist: hasFeature } });
             return (
                 await customerKeyService.createApiKey(db.knex, { accountId: account.id, environmentId: env.id, displayName: `allowlist-${uuid()}`, allowedIps })
             ).unwrap();
@@ -512,6 +512,14 @@ describe('Account service', () => {
             }
             const row = await db.knex<DBCustomerKey>('customer_keys').select('last_used_at').where({ id: apiKey.id }).first();
             expect(row?.last_used_at).toBeNull();
+        });
+
+        it('resolves a key from any address while the plan does not have the feature', async () => {
+            const apiKey = await createKey(['203.0.113.7'], false);
+
+            for (const ip of ['203.0.113.8', undefined]) {
+                expect(await accountService.getAccountContextByApiKey({ secretKey: apiKey.secret, ip }), String(ip)).not.toBeNull();
+            }
         });
 
         it('resolves a key with an empty allowlist from any address', async () => {

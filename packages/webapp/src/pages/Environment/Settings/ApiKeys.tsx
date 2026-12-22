@@ -20,7 +20,7 @@ import {
     SecretInput
 } from '@nangohq/design-system';
 
-import { AllowedIpsInput, allowedIpsLabel, useAllowedIps } from '@/components/patterns/AllowedIpsInput';
+import { AllowedIpsInput, allowedIpsLabel, useAllowedIps, useApiKeyIpAllowlistAvailable } from '@/components/patterns/AllowedIpsInput';
 import { CopyInput } from '@/components/patterns/CopyInput';
 import { DestructiveActionModal } from '@/components/patterns/DestructiveActionModal';
 import { PERMISSION_DENIED_REASON } from '@/components/patterns/PermissionGate';
@@ -432,6 +432,7 @@ export const ApiKeys: React.FC<{ subPath?: string }> = ({ subPath }) => {
     const env = useStore((state) => state.env);
     const navigate = useNavigate();
     const { data, isLoading } = useApiKeys(env);
+    const ipAllowlistAvailable = useApiKeyIpAllowlistAvailable();
     const { data: envData } = useEnvironment(env);
     const [createdKey, setCreatedKey] = useState<ApiKeyListItem | null>(null);
 
@@ -570,8 +571,10 @@ export const ApiKeys: React.FC<{ subPath?: string }> = ({ subPath }) => {
                                     <ListCell>
                                         <span className="type-text-regular-xs text-text-secondary">{accessLabel(renameLegacyScopes(key.scopes))}</span>
                                     </ListCell>
-                                    <ListCell title={key.allowed_ips.join(', ')}>
-                                        <span className="type-text-regular-xs text-text-secondary">{allowedIpsLabel(key.allowed_ips)}</span>
+                                    <ListCell title={allowedIpsLabel(key.allowed_ips, ipAllowlistAvailable).title}>
+                                        <span className="type-text-regular-xs text-text-secondary">
+                                            {allowedIpsLabel(key.allowed_ips, ipAllowlistAvailable).label}
+                                        </span>
                                     </ListCell>
                                     <ListCell title={formatFullDate(key.created_at)}>
                                         <span className="type-code-regular-xs text-text-secondary">{formatShortDate(key.created_at)}</span>

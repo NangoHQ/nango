@@ -21,7 +21,7 @@ describe('API key IP allowlist', () => {
     }
 
     it('should authenticate an environment API key only from an address in its allowlist', async () => {
-        const { account, env } = await seeders.seedAccountEnvAndUser();
+        const { account, env } = await seeders.seedAccountEnvAndUser({ plan: { has_api_key_ip_allowlist: true } });
         const key = (
             await customerKeyService.createApiKey(db.knex, {
                 accountId: account.id,
@@ -41,8 +41,25 @@ describe('API key IP allowlist', () => {
         }
     });
 
+    it('should stop applying the allowlist when the plan loses the feature', async () => {
+        const { account, env } = await seeders.seedAccountEnvAndUser({ plan: { has_api_key_ip_allowlist: true } });
+        const key = (
+            await customerKeyService.createApiKey(db.knex, {
+                accountId: account.id,
+                environmentId: env.id,
+                displayName: 'restricted',
+                allowedIps: ['203.0.113.9']
+            })
+        ).unwrap();
+        expect((await listIntegrations(key.secret, '198.51.100.1')).res.status).toBe(401);
+
+        await db.knex('plans').where({ account_id: account.id }).update({ has_api_key_ip_allowlist: false });
+
+        expect((await listIntegrations(key.secret, '198.51.100.1')).res.status).toBe(200);
+    });
+
     it('should use the address added by the last proxy, not one the client sent', async () => {
-        const { account, env } = await seeders.seedAccountEnvAndUser();
+        const { account, env } = await seeders.seedAccountEnvAndUser({ plan: { has_api_key_ip_allowlist: true } });
         const key = (
             await customerKeyService.createApiKey(db.knex, {
                 accountId: account.id,
@@ -57,7 +74,7 @@ describe('API key IP allowlist', () => {
     });
 
     it('should authenticate an account API key only from an address in its allowlist', async () => {
-        const { account, env } = await seeders.seedAccountEnvAndUser();
+        const { account, env } = await seeders.seedAccountEnvAndUser({ plan: { has_api_key_ip_allowlist: true } });
         const key = (
             await customerKeyService.createAccountApiKey(db.knex, {
                 accountId: account.id,
