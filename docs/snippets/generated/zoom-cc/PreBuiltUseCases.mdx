@@ -2,62 +2,18 @@
 
 | Function name | Description | Type |
 | - | - | - |
-| `sync-call-history` | Account-wide Zoom Phone call history summaries identified by history UUID, including phone call identity and outcome. | [Sync](/guides/syncs/sync-functions) |
-| `sync-meeting-registrants` | A dataset of meeting registration records for selected meeting and optional occurrence scopes, retaining form answers and approval status. | [Sync](/guides/syncs/sync-functions) |
-| `sync-meeting-summaries` | Sync meeting summaries. Make available meeting and webinar AI Companion summaries with full Markdown content and instance metadata. | [Sync](/guides/syncs/sync-functions) |
-| `sync-meetings` | A dataset of unexpired scheduled meetings for explicitly selected account hosts, including full agendas, instance references, and occurrence schedules. | [Sync](/guides/syncs/sync-functions) |
-| `sync-past-meeting-attendance` | A dataset with one attendance report per explicitly selected ended meeting UUID, containing participant attendance records and privacy-preserving identities. | [Sync](/guides/syncs/sync-functions) |
-| `sync-past-meetings` | A dataset of accessible ended meeting instances for selected meeting numbers, with actual times and attendance metrics. | [Sync](/guides/syncs/sync-functions) |
-| `sync-recordings` | Recording-session metadata across the account's users, including available cloud, uploaded and My Notes recordings and nested file references, excluding trash. Requires a Pro or higher plan and Cloud Recording enabled on the users' account; this dataset contains metadata, not downloaded content or recording passcodes. | [Sync](/guides/syncs/sync-functions) |
-| `sync-users` | Make available active, inactive and pending account users with profile and membership metadata. | [Sync](/guides/syncs/sync-functions) |
-| `sync-webinar-registrants` | A dataset of webinar registrations for configured webinar and optional occurrence scopes, including approved, pending, and denied registrants with profile and custom-question responses. | [Sync](/guides/syncs/sync-functions) |
-| `sync-webinars` | A dataset of unexpired webinars scheduled by or for configured hosts, with complete agendas and scheduling details available from webinar reads. | [Sync](/guides/syncs/sync-functions) |
-| `add-webinar-panelist` | Add one person as a panelist to a scheduled webinar, with optional name-tag and background assignments. | [Tool](/guides/tools/customize-tools) |
-| `create-meeting` | Create a meeting for an explicit host, with scheduling, recurrence, registration, and admission settings and provider-generated passcode behavior. | [Tool](/guides/tools/customize-tools) |
-| `create-meeting-registrant` | Submit a person's registration for a meeting, optionally selecting recurring occurrences and overriding manual approval for that registration. | [Tool](/guides/tools/customize-tools) |
-| `create-user` | Create or invite one Zoom user, including passwordless API-user and pre-provisioned SSO modes. | [Tool](/guides/tools/customize-tools) |
-| `create-webinar` | Schedule a webinar for an explicit host, including recurrence, registration rules, template-based scheduling, and simulive playback. | [Tool](/guides/tools/customize-tools) |
-| `create-webinar-registrant` | Submit a person's webinar registration, including profile and custom-question responses, and return approval and available join or recording links. | [Tool](/guides/tools/customize-tools) |
-| `delete-meeting` | Delete a meeting, an entire recurring series, or a selected occurrence, with explicit cancellation-email choices. | [Tool](/guides/tools/customize-tools) |
-| `delete-webinar` | Delete a webinar or one recurring occurrence, optionally emailing panelists and registrants about cancellation. Recovery is not established by this API. | [Tool](/guides/tools/customize-tools) |
-| `end-meeting` | End an ongoing meeting for its participants without deleting its scheduled meeting identity. | [Tool](/guides/tools/customize-tools) |
-| `get-call-history` | Get the elements that make up one Zoom Phone call history. | [Tool](/guides/tools/customize-tools) |
-| `get-meeting` | Get a meeting's complete agenda, joining links, current scheduling details, recurrence, and selected operational settings. | [Tool](/guides/tools/customize-tools) |
-| `get-meeting-invitation` | Get the invitation text and SIP addresses for a meeting. | [Tool](/guides/tools/customize-tools) |
-| `get-meeting-recordings` | Get a meeting or webinar instance's recording metadata, file links and participant audio files without downloading bytes. | [Tool](/guides/tools/customize-tools) |
-| `get-meeting-summary` | Get the full Markdown summary of a meeting or webinar instance, together with its metadata and Zoom Docs link. | [Tool](/guides/tools/customize-tools) |
-| `get-meeting-transcript` | Get transcript metadata, availability, and the documented download link for a meeting or webinar instance; does not download file bytes. | [Tool](/guides/tools/customize-tools) |
-| `get-past-meeting` | Get an ended meeting instance's actual times, attendance totals, and host details. | [Tool](/guides/tools/customize-tools) |
-| `get-user` | Get a user's account profile using a Zoom ID, email or employee unique ID. | [Tool](/guides/tools/customize-tools) |
-| `get-voicemail` | Get voicemail metadata, transcript, intent detection and extracted task information. | [Tool](/guides/tools/customize-tools) |
-| `get-webinar` | Get webinar details, its complete agenda, scheduling configuration, and recurring occurrences. | [Tool](/guides/tools/customize-tools) |
-| `list-call-history` | List one page of account-wide Zoom Phone call summaries, with optional search and business filters. | [Tool](/guides/tools/customize-tools) |
-| `list-chat-messages` | List one page of messages and shared files between an explicit user and a contact or channel. | [Tool](/guides/tools/customize-tools) |
-| `list-group-members` | List one page of people in a user-management group. | [Tool](/guides/tools/customize-tools) |
-| `list-groups` | List one page of user-management groups under the connected Zoom account. | [Tool](/guides/tools/customize-tools) |
-| `list-meeting-registrants` | List one page of a meeting's registrations filtered by approval status and optionally occurrence. | [Tool](/guides/tools/customize-tools) |
-| `list-meeting-reports` | List one page of past meeting and webinar reports for an explicitly identified user and date range. | [Tool](/guides/tools/customize-tools) |
-| `list-meeting-summaries` | List one page of available meeting and webinar summary metadata in the account. | [Tool](/guides/tools/customize-tools) |
-| `list-meetings` | List one page of a specified host's unexpired scheduled meetings, with state and calendar-date filters. | [Tool](/guides/tools/customize-tools) |
-| `list-past-meeting-instances` | List ended instances of a meeting and their UUIDs, optionally within a UTC calendar-date range. | [Tool](/guides/tools/customize-tools) |
-| `list-past-meeting-participants` | List one page of participant attendance records for an ended meeting instance. | [Tool](/guides/tools/customize-tools) |
-| `list-past-webinar-instances` | List the ended instances of a webinar, with UUIDs usable for instance-specific attendance reporting. | [Tool](/guides/tools/customize-tools) |
-| `list-past-webinar-participants` | List one page of attendance sessions for a past webinar instance, retaining separate leave-and-rejoin sessions. | [Tool](/guides/tools/customize-tools) |
-| `list-phone-users` | List one page of Zoom Phone users, optionally filtered by site, plan, status, department, cost center or a partial name/number. | [Tool](/guides/tools/customize-tools) |
-| `list-public-chat-channels` | List one page of public Team Chat channels created by account users. | [Tool](/guides/tools/customize-tools) |
-| `list-recordings` | List one page of an explicit user's recorded meeting/webinar instances, uploaded recordings or My Notes, optionally from trash. | [Tool](/guides/tools/customize-tools) |
-| `list-upcoming-meetings` | List a user's hosted and invited Zoom meetings within the next 24 hours. | [Tool](/guides/tools/customize-tools) |
-| `list-users` | List one page of account users by activation status, with optional role and license filters. | [Tool](/guides/tools/customize-tools) |
-| `list-voicemails` | List one page of account voicemail metadata, including caller/callee information and optional trash records. | [Tool](/guides/tools/customize-tools) |
-| `list-webinar-panelists` | List a webinar's panelists, their personal join links, and name-tag and background assignments. | [Tool](/guides/tools/customize-tools) |
-| `list-webinar-registrants` | List one page of webinar registrations by approval status, with optional occurrence and tracking-source filters. | [Tool](/guides/tools/customize-tools) |
-| `list-webinars` | List one page of a host's unexpired webinars, optionally limited to upcoming and live webinars. | [Tool](/guides/tools/customize-tools) |
-| `move-meeting-recordings-to-trash` | Move all recording files of one meeting or webinar instance to trash. | [Tool](/guides/tools/customize-tools) |
-| `reply-chat-message` | Send a text reply under an existing main Team Chat message as an explicit account user. | [Tool](/guides/tools/customize-tools) |
-| `search-chat-messages` | Find one page of an explicit user's matching messages or shared files across contacts and channels, optionally narrowed to one conversation. | [Tool](/guides/tools/customize-tools) |
-| `send-chat-message` | Send or schedule a new Team Chat message as an explicit account user to one contact or channel, with optional stored files and interactive cards. | [Tool](/guides/tools/customize-tools) |
-| `update-meeting` | Partially modify a meeting's schedule, recurrence, host assignment, and operational settings, or supported fields of one occurrence. | [Tool](/guides/tools/customize-tools) |
-| `update-meeting-registrant-status` | Approve, deny, or cancel approval of one meeting registration without deleting the registration. | [Tool](/guides/tools/customize-tools) |
-| `update-user` | Partially update a user's profile, meeting preferences and license assignments. | [Tool](/guides/tools/customize-tools) |
-| `update-webinar` | Partially modify a scheduled webinar or supported fields of one recurring occurrence, including registration and simulive settings. | [Tool](/guides/tools/customize-tools) |
-| `update-webinar-registrant-status` | Approve or deny one webinar registration, or cancel its approval without requesting registration deletion. | [Tool](/guides/tools/customize-tools) |
+| `cancel-data-request` | Cancel a pending data export/deletion request. | [Tool](/guides/tools/customize-tools) |
+| `create-data-request` | File a GDPR-style data export or deletion request for a specific internal user by email | [Tool](/guides/tools/customize-tools) |
+| `delete-information-barrier-policy` | Delete an information barrier policy. | [Tool](/guides/tools/customize-tools) |
+| `get-account-details` | Get the connected account's own basic details (plan type, seats, owner, creation date). | [Tool](/guides/tools/customize-tools) |
+| `get-aic-roi-kpis` | Get account-wide AI Companion return-on-investment KPI metrics | [Tool](/guides/tools/customize-tools) |
+| `get-data-request-files` | List the downloadable export files produced by a completed EXPORT data request. | [Tool](/guides/tools/customize-tools) |
+| `get-webinar-participant-qos` | Get QoS data for one specific participant of a specific webinar. | [Tool](/guides/tools/customize-tools) |
+| `list-data-requests` | List the history of data export/deletion requests filed on this account. | [Tool](/guides/tools/customize-tools) |
+| `list-sub-accounts` | List sub-accounts managed by this master account. | [Tool](/guides/tools/customize-tools) |
+| `list-trusted-domains` | List domains trusted by this account (used for auto-provisioning/SSO). | [Tool](/guides/tools/customize-tools) |
+| `update-lock-settings` | Update account-wide locked settings. | [Tool](/guides/tools/customize-tools) |
+| `update-registration-settings` | Update account-wide webinar registration settings. | [Tool](/guides/tools/customize-tools) |
+| `upload-virtual-background-file` | Upload a new account-wide virtual background image file. Must be implemented as a proxy script, not an action, due to multipart/form-data requirements. | [Tool](/guides/tools/customize-tools) |
+| `data_requests` | Sync the history of data export/deletion requests filed on this account. | [Sync](/guides/syncs/sync-functions) |
+| `sub_accounts` | Sync sub-accounts managed by this master account. | [Sync](/guides/syncs/sync-functions) |

@@ -1,62 +1,62 @@
+### Releases
+
+| Function name | Description | Type |
+| - | - | - |
+| `releases` | Sync releases from GitLab. | [Sync](/guides/syncs/sync-functions) |
+
 ### Others
 
 | Function name | Description | Type |
 | - | - | - |
-| `sync-branches` | Repository branch names, tip SHAs, protection and push/merge indicators for configured projects. | [Sync](/guides/syncs/sync-functions) |
-| `sync-commits` | Commit metadata across all references in configured repositories, including authorship, parent SHAs, message and Git timestamps. | [Sync](/guides/syncs/sync-functions) |
-| `sync-group-members` | Direct or effective group membership records for selected groups, including access level, membership expiry, and visible seat/security indicators. | [Sync](/guides/syncs/sync-functions) |
-| `sync-groups` | Basic identity, namespace, parent, description and visibility records for groups visible to the connection. | [Sync](/guides/syncs/sync-functions) |
-| `sync-merge-request-discussions` | Make available discussion records and embedded note text and resolution state for one selected merge request. | [Sync](/guides/syncs/sync-functions) |
-| `sync-pipelines` | Make available pipeline summary records for a selected project, with an optional source selection including child pipelines. | [Sync](/guides/syncs/sync-functions) |
-| `sync-project-labels` | Make available labels visible in a selected project, retaining inherited-group origin, descriptions, priorities, archive state, and returned usage counts. | [Sync](/guides/syncs/sync-functions) |
-| `sync-project-members` | Sync project members. Make direct or effective memberships in configured projects available as project-user records. Effective membership represents the highest visible permission including inherited and invited access. Requires read_api or api. | [Sync](/guides/syncs/sync-functions) |
-| `sync-projects` | Make projects visible to the connected user available as records with repository location, visibility and lifecycle details. | [Sync](/guides/syncs/sync-functions) |
-| `sync-repository-tags` | Make a project's repository tags, targets, annotations, protection state, and release summaries available as a replicated dataset. | [Sync](/guides/syncs/sync-functions) |
-| `add-merge-request-approval` | Approve a merge request as the connected eligible approver, optionally guarding against a changed HEAD commit. | [Tool](/guides/tools/customize-tools) |
-| `add-project-member` | Add a direct project membership by user ID or username, or submit the membership for administrator approval when required. | [Tool](/guides/tools/customize-tools) |
-| `cancel-pipeline` | Request cancellation of all jobs for a pipeline without deleting the pipeline or its history. | [Tool](/guides/tools/customize-tools) |
-| `create-branch` | Create a repository branch from an existing branch or commit SHA. | [Tool](/guides/tools/customize-tools) |
-| `create-commit` | Create one commit containing up to 100 native file actions, or an explicitly allowed empty commit. Can create a branch or deliberately replace its history from a selected parent. | [Tool](/guides/tools/customize-tools) |
-| `create-commit-comment` | Post a comment on a commit, optionally anchored to a file line. Return GitLab's actual stored text and placement. | [Tool](/guides/tools/customize-tools) |
-| `create-draft-note` | Create a private unpublished merge request draft note, optionally anchored to a text, file, or image diff. | [Tool](/guides/tools/customize-tools) |
-| `create-group` | Create a GitLab group or subgroup with a name, namespace path, optional description, and visibility. | [Tool](/guides/tools/customize-tools) |
-| `create-pipeline` | Create and start a project pipeline for a branch or tag, with optional non-secret variables and typed inputs. | [Tool](/guides/tools/customize-tools) |
-| `create-pipeline-retry` | Retry the failed or canceled jobs in an existing pipeline. | [Tool](/guides/tools/customize-tools) |
-| `create-project` | Create a GitLab project in the user's namespace or a specified namespace. | [Tool](/guides/tools/customize-tools) |
-| `create-project-fork` | Start creation of a project fork and return the new project's available identity and import status without waiting for background copying. | [Tool](/guides/tools/customize-tools) |
-| `create-project-label` | Create a project label with a name, color, and optional description, priority, and archive state. | [Tool](/guides/tools/customize-tools) |
-| `create-repository-file` | Create a repository file and a commit on a specified branch, optionally creating that branch from a base branch. | [Tool](/guides/tools/customize-tools) |
-| `delete-branch` | Delete a non-default, unprotected branch reference. This is not secure erasure of its commits or related history. | [Tool](/guides/tools/customize-tools) |
-| `delete-issue-discussion-note` | Delete a single existing note from an issue discussion. | [Tool](/guides/tools/customize-tools) |
-| `delete-repository-file` | Remove a file from a branch in a new commit. This does not erase the file from existing Git history. | [Tool](/guides/tools/customize-tools) |
-| `download-repository-file` | Download exact repository file bytes, optionally resolving Git LFS contents, for files up to 1 MiB. | [Tool](/guides/tools/customize-tools) |
-| `get-branch` | Get a named branch's tip and protection and permission indicators. | [Tool](/guides/tools/customize-tools) |
-| `get-commit` | Resolve a commit SHA, branch, or tag to commit details and optional statistics. | [Tool](/guides/tools/customize-tools) |
-| `get-connected-user` | Get the GraphQL identity of the user represented by the connection. | [Tool](/guides/tools/customize-tools) |
-| `get-group` | Get a group by ID or namespace path. | [Tool](/guides/tools/customize-tools) |
-| `get-merge-request-approval-details` | Get approval rules, eligible users, and rule-matching approvals for a merge request. Requires Premium or Ultimate. | [Tool](/guides/tools/customize-tools) |
-| `get-merge-request-approvals` | Get approval status, all approving users, and the connected user's approval eligibility for a merge request. | [Tool](/guides/tools/customize-tools) |
-| `get-pipeline` | Get the current state and execution details of a single project pipeline, including a child pipeline. | [Tool](/guides/tools/customize-tools) |
-| `get-project` | Get a project's identity, repository location, visibility and lifecycle details. | [Tool](/guides/tools/customize-tools) |
-| `get-project-member` | Get a known user's direct or effective membership in a project. | [Tool](/guides/tools/customize-tools) |
-| `get-repository-file` | Get a repository file's text and revision metadata. GitLab may transcode non-UTF-8 text; use Download repository file for exact stored bytes. | [Tool](/guides/tools/customize-tools) |
-| `get-user` | Get a user's visible GitLab profile by user ID. | [Tool](/guides/tools/customize-tools) |
-| `list-branches` | List one alphabetical page of a project's repository branches, optionally matching a name or regular expression. | [Tool](/guides/tools/customize-tools) |
-| `list-commit-comments` | List one page of comments on the commit selected by SHA, branch, or tag. | [Tool](/guides/tools/customize-tools) |
-| `list-commits` | List one page of repository history with revision, author, file, time, and traversal filters. | [Tool](/guides/tools/customize-tools) |
-| `list-group-members` | List one page of direct group members or effective members including inherited and invited-group access. | [Tool](/guides/tools/customize-tools) |
-| `list-group-projects` | List one page of projects returned by the group-projects collection, with optional subgroup and shared-project inclusion choices. | [Tool](/guides/tools/customize-tools) |
-| `list-groups` | List one page of groups visible to the connected user. | [Tool](/guides/tools/customize-tools) |
-| `list-merge-request-discussions` | List one page of merge request discussions, including note text, authors, resolution state, and diff positions. | [Tool](/guides/tools/customize-tools) |
-| `list-namespaces` | List one page of namespaces accessible through the connected user. | [Tool](/guides/tools/customize-tools) |
-| `list-pipelines` | List one page of a project's pipelines with status, ref, source, date, and ordering filters. | [Tool](/guides/tools/customize-tools) |
-| `list-project-labels` | List one page of project labels, optionally including inherited group labels, counts, and keyword or archive filtering. | [Tool](/guides/tools/customize-tools) |
-| `list-project-members` | List one page of direct project memberships or effective memberships including inherited and invited users. | [Tool](/guides/tools/customize-tools) |
-| `list-projects` | List one page of projects visible to the connected user, ordered by project ID ascending. | [Tool](/guides/tools/customize-tools) |
-| `list-repository-tags` | List one page of a project's repository tags, optionally matching tag names and choosing name, update, or semantic-version order. | [Tool](/guides/tools/customize-tools) |
-| `list-user-projects` | List one page of projects belonging to a specified user's personal namespace that the connected user can see. | [Tool](/guides/tools/customize-tools) |
-| `remove-merge-request-approval` | Withdraw only the connected user's approval from a merge request. | [Tool](/guides/tools/customize-tools) |
-| `reply-to-discussion-with-draft-note` | Create an unpublished draft reply in an existing merge request discussion, optionally recording intent to resolve it. | [Tool](/guides/tools/customize-tools) |
-| `update-issue-discussion-note` | Replace the text of one existing note in an issue discussion. | [Tool](/guides/tools/customize-tools) |
-| `update-project-label` | Partially modify a project label's name, color, description, priority, or archived state while preserving omitted settings. | [Tool](/guides/tools/customize-tools) |
-| `update-repository-file` | Replace a repository file's complete contents with a new commit, optionally changing its execute flag and checking its last known file commit. | [Tool](/guides/tools/customize-tools) |
+| `cancel-pipeline` | Cancel a GitLab pipeline. | [Tool](/guides/tools/customize-tools) |
+| `create-branch` | Create a branch in GitLab. | [Tool](/guides/tools/customize-tools) |
+| `create-commit` | Create a commit in GitLab | [Tool](/guides/tools/customize-tools) |
+| `create-file` | Create a GitLab repository file. | [Tool](/guides/tools/customize-tools) |
+| `create-group` | Create a group in GitLab. | [Tool](/guides/tools/customize-tools) |
+| `create-issue` | Create an issue in GitLab. | [Tool](/guides/tools/customize-tools) |
+| `create-merge-request` | Create a merge request in GitLab | [Tool](/guides/tools/customize-tools) |
+| `create-project` | Create a project in GitLab. | [Tool](/guides/tools/customize-tools) |
+| `create-pipeline` | Create a pipeline in GitLab. | [Tool](/guides/tools/customize-tools) |
+| `create-release` | Create a release in GitLab. | [Tool](/guides/tools/customize-tools) |
+| `delete-branch` | Delete or archive a branch in GitLab. | [Tool](/guides/tools/customize-tools) |
+| `delete-file` | Delete a GitLab repository file. | [Tool](/guides/tools/customize-tools) |
+| `delete-group` | Delete or archive a group in GitLab. | [Tool](/guides/tools/customize-tools) |
+| `delete-issue` | Delete or archive a issue in GitLab. | [Tool](/guides/tools/customize-tools) |
+| `delete-merge-request` | Delete a merge request in GitLab. | [Tool](/guides/tools/customize-tools) |
+| `delete-pipeline` | Delete a pipeline in GitLab. This permanently deletes the pipeline and all immediately related objects, such as builds, logs, artifacts, and triggers. This action cannot be undone. | [Tool](/guides/tools/customize-tools) |
+| `delete-project` | Delete or archive a project in GitLab. | [Tool](/guides/tools/customize-tools) |
+| `delete-release` | Delete a release in GitLab. | [Tool](/guides/tools/customize-tools) |
+| `get-branch` | Retrieve a single branch from GitLab. | [Tool](/guides/tools/customize-tools) |
+| `get-commit` | Retrieve a single commit from GitLab. | [Tool](/guides/tools/customize-tools) |
+| `get-file` | Fetch a GitLab repository file. | [Tool](/guides/tools/customize-tools) |
+| `get-group` | Retrieve a single group from GitLab. | [Tool](/guides/tools/customize-tools) |
+| `get-issue` | Retrieve a single issue from GitLab. | [Tool](/guides/tools/customize-tools) |
+| `get-job` | Retrieve a single job from GitLab. | [Tool](/guides/tools/customize-tools) |
+| `get-merge-request` | Retrieve a single merge request from GitLab. | [Tool](/guides/tools/customize-tools) |
+| `get-pipeline` | Retrieve a single pipeline from GitLab. | [Tool](/guides/tools/customize-tools) |
+| `get-project` | Retrieve a single project from GitLab. | [Tool](/guides/tools/customize-tools) |
+| `get-release` | Retrieve a single release from GitLab. | [Tool](/guides/tools/customize-tools) |
+| `list-branches` | List branches from GitLab. | [Tool](/guides/tools/customize-tools) |
+| `list-commits` | List commits from GitLab. | [Tool](/guides/tools/customize-tools) |
+| `list-groups` | List groups from GitLab. | [Tool](/guides/tools/customize-tools) |
+| `list-issues` | List issues from GitLab | [Tool](/guides/tools/customize-tools) |
+| `list-jobs` | List jobs from GitLab. | [Tool](/guides/tools/customize-tools) |
+| `list-merge-requests` | List merge requests from GitLab. | [Tool](/guides/tools/customize-tools) |
+| `list-pipelines` | List pipelines from GitLab. | [Tool](/guides/tools/customize-tools) |
+| `list-projects` | List projects from GitLab. | [Tool](/guides/tools/customize-tools) |
+| `list-releases` | List releases from GitLab. | [Tool](/guides/tools/customize-tools) |
+| `retry-job` | Retry a GitLab CI job. | [Tool](/guides/tools/customize-tools) |
+| `update-file` | Update a GitLab repository file. | [Tool](/guides/tools/customize-tools) |
+| `update-group` | Update a group in GitLab | [Tool](/guides/tools/customize-tools) |
+| `update-issue` | Update an issue in GitLab. | [Tool](/guides/tools/customize-tools) |
+| `update-merge-request` | Update a merge request in GitLab. | [Tool](/guides/tools/customize-tools) |
+| `update-project` | Update a project in GitLab. | [Tool](/guides/tools/customize-tools) |
+| `update-release` | Update a release in GitLab. | [Tool](/guides/tools/customize-tools) |
+| `branches` | Sync branches from GitLab | [Sync](/guides/syncs/sync-functions) |
+| `commits` | Sync commits from GitLab. | [Sync](/guides/syncs/sync-functions) |
+| `groups` | Sync groups from GitLab. | [Sync](/guides/syncs/sync-functions) |
+| `issues` | Sync issues from GitLab | [Sync](/guides/syncs/sync-functions) |
+| `jobs` | Sync jobs from GitLab. | [Sync](/guides/syncs/sync-functions) |
+| `merge-requests` | Sync merge requests from GitLab | [Sync](/guides/syncs/sync-functions) |
+| `pipelines` | Sync pipelines from GitLab. | [Sync](/guides/syncs/sync-functions) |
+| `projects` | Sync projects from GitLab | [Sync](/guides/syncs/sync-functions) |

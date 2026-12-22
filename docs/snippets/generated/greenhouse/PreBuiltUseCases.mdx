@@ -2,62 +2,6 @@
 
 | Function name | Description | Type |
 | - | - | - |
-| `sync-application-stages` | Application stage-history facts with entry and exit instants, current occupancy, and provider calendar days in stage. Requires Site Admin authorization. | [Sync](/guides/syncs/sync-functions) |
-| `sync-applications` | Candidate and prospect applications with pipeline state, attribution, placements, form answers, and custom fields. Requires Site Admin authorization. | [Sync](/guides/syncs/sync-functions) |
-| `sync-candidates` | Candidate personal profiles, including contact methods, privacy, tags, linked users and dynamic custom fields. Applications, attachments, education and employment are separate resources. Requires Site Admin read authority. | [Sync](/guides/syncs/sync-functions) |
-| `sync-departments` | Make departments available with their immediate-parent relationships and external HRIS identifiers. Requires Site Admin authorization. | [Sync](/guides/syncs/sync-functions) |
-| `sync-interviews` | Interview event records with application and plan-slot relationships, scheduling metadata, lifecycle state, timed instants and all-day calendar dates. Requires Site Admin authorization and harvest:interviews:list. | [Sync](/guides/syncs/sync-functions) |
-| `sync-job-posts` | Job listing records with parent references, content, publication state, and application questions. | [Sync](/guides/syncs/sync-functions) |
-| `sync-jobs` | Internal requisitions and template jobs with lifecycle, organizational assignments, external reconciliation keys, and custom values. | [Sync](/guides/syncs/sync-functions) |
-| `sync-offers` | Offer-version records with application/candidate references, compensation/custom values, lifecycle state, and dates. User-authorized access requires the advanced private-compensation/offer permission. | [Sync](/guides/syncs/sync-functions) |
-| `sync-scorecards` | Replicate evaluation summaries with lifecycle, recommendation, visible notes, interview/submission instants, and application/interviewer references. Responses and attribute ratings are separate resources. Requires Site Admin access. | [Sync](/guides/syncs/sync-functions) |
-| `sync-users` | Make organization user profiles available as records, including active and deactivated users and service accounts, profile fields, HRIS linkage, assignments, custom fields, and Site Admin status. Requires a Site Admin authorizing user. | [Sync](/guides/syncs/sync-functions) |
-| `add-tag-to-candidate` | Associate an existing candidate tag with an existing candidate person. | [Tool](/guides/tools/customize-tools) |
-| `create-application` | Create an application for an existing candidate person, either on a job or in the prospect pipeline. | [Tool](/guides/tools/customize-tools) |
-| `create-candidate` | Create a candidate profile and its first applicant or prospect application. Omitted application creates a jobless prospect using the organization's default pool when configured. | [Tool](/guides/tools/customize-tools) |
-| `create-candidate-note` | Create a candidate Notes-tab note, optionally tied to one application. | [Tool](/guides/tools/customize-tools) |
-| `create-interview` | Record an interview already scheduled on an external calendar. Does not create the calendar event or send invitations; Greenhouse scorecard reminders still apply. | [Tool](/guides/tools/customize-tools) |
-| `create-job` | Create a requisition and openings from a template with organizational assignments and custom values. | [Tool](/guides/tools/customize-tools) |
-| `create-scorecard` | Create an interview evaluation as a draft or submit it immediately, with question responses and candidate-attribute ratings written together. | [Tool](/guides/tools/customize-tools) |
-| `get-application` | Get one candidate or prospect application and its pipeline, attribution, form-answer, and custom-field context. | [Tool](/guides/tools/customize-tools) |
-| `get-attachment` | Get one attachment's metadata and a fresh expiring download URL. Requires Site Admin list access. | [Tool](/guides/tools/customize-tools) |
-| `get-candidate` | Get one candidate's personal profile, including contact methods, tags, privacy, and custom fields. Requires a Site Admin authorizing user. | [Tool](/guides/tools/customize-tools) |
-| `get-interview` | Get an interview event by its record ID, retaining timed versus all-day scheduling and lifecycle state. | [Tool](/guides/tools/customize-tools) |
-| `get-job` | Get one internal requisition and its organizational assignments, lifecycle, and custom fields. | [Tool](/guides/tools/customize-tools) |
-| `get-job-post` | Get a job post by ID, optionally looking among deleted posts. | [Tool](/guides/tools/customize-tools) |
-| `get-offer` | Get one offer version by its Greenhouse row ID, including configured compensation/custom values. | [Tool](/guides/tools/customize-tools) |
-| `get-scorecard` | Get one interview evaluation summary by scorecard ID. Requires Site Admin access. | [Tool](/guides/tools/customize-tools) |
-| `get-user` | Get one organization user by ID, including service accounts, profile, lifecycle, assignments, and administrator information. | [Tool](/guides/tools/customize-tools) |
-| `hire-application` | Hire a candidate application, fill an opening, and trigger Greenhouse's hire workflow. The API cannot undo the hire. | [Tool](/guides/tools/customize-tools) |
-| `list-applications` | List one page of applications, with lifecycle, candidate, job, attribution, and current-stage context. | [Tool](/guides/tools/customize-tools) |
-| `list-attachments` | List one page of application attachment metadata and expiring download URLs. Requires a Site Admin authorizing user. | [Tool](/guides/tools/customize-tools) |
-| `list-candidate-notes` | Browse one page of candidate notes, logged correspondence, and activity entries, including feature-generated note types. | [Tool](/guides/tools/customize-tools) |
-| `list-candidate-tags` | List one page of the organization's reusable candidate-tag dictionary, not candidate-to-tag assignments. Requires Site Admin authorization. | [Tool](/guides/tools/customize-tools) |
-| `list-candidates` | List one page of candidate personal profiles, optionally filtered by identity, email, tags, privacy, custom-field selection, or activity. Requires Site Admin authority. | [Tool](/guides/tools/customize-tools) |
-| `list-custom-fields` | List custom field definitions, including stable integration keys, visibility, approval settings, and archival state. | [Tool](/guides/tools/customize-tools) |
-| `list-departments` | List organizational departments with immediate-parent relationships and external-system identifiers. | [Tool](/guides/tools/customize-tools) |
-| `list-interviews` | List a page of interview events, including unscheduled placeholders, timed events, all-day events, and take-home states. | [Tool](/guides/tools/customize-tools) |
-| `list-job-interview-stages` | List a page of current or retired stages in job interview plans. | [Tool](/guides/tools/customize-tools) |
-| `list-job-posts` | Browse one page of candidate-facing job posts, including internal or deleted posts when requested. | [Tool](/guides/tools/customize-tools) |
-| `list-jobs` | Browse one page of internal requisitions by lifecycle, organization, or exact requisition identifier. | [Tool](/guides/tools/customize-tools) |
-| `list-offers` | Browse one page of offer versions by application, candidate, job, opening, or lifecycle state. | [Tool](/guides/tools/customize-tools) |
-| `list-offices` | Browse one page of recruiting offices by hierarchy or external reconciliation key. | [Tool](/guides/tools/customize-tools) |
-| `list-openings` | List one page of job headcount slots, with lifecycle, hiring links, external identifiers, and custom fields. | [Tool](/guides/tools/customize-tools) |
-| `list-rejection-reasons` | List a page of rejection reason definitions and their reporting categories, optionally including built-in defaults. | [Tool](/guides/tools/customize-tools) |
-| `list-scorecards` | List one page of interview evaluation summaries, including lifecycle, recommendations, and visible notes. Requires Site Admin access. | [Tool](/guides/tools/customize-tools) |
-| `list-sources` | List one page of built-in and organization-defined candidate sourcing channels and reporting strategies. Requires Site Admin access. | [Tool](/guides/tools/customize-tools) |
-| `list-users` | List one page of organization users with profile, activation, administrator, assignment, and HRIS-linkage information. Look up accounts by exact email or external identifiers without first resolving a Greenhouse ID. | [Tool](/guides/tools/customize-tools) |
-| `move-application` | Advance an application to its next stage, move it to a chosen stage, or transfer it to another job with a current-stage guard. | [Tool](/guides/tools/customize-tools) |
-| `reject-application` | Reject an application with a reason, notes, optional custom values, and an immediate or scheduled templated rejection email. | [Tool](/guides/tools/customize-tools) |
-| `remove-tag-from-candidate` | Remove one candidate-tag association without deleting the candidate or the tag dictionary entry. | [Tool](/guides/tools/customize-tools) |
-| `search-candidates` | Search one page of candidate profiles through the full-text index and pipeline filters. Requires Site Admin authority. | [Tool](/guides/tools/customize-tools) |
-| `search-jobs` | Find one page of jobs by free text, hiring-team assignment, template status, and custom-field answer. | [Tool](/guides/tools/customize-tools) |
-| `unreject-application` | Return a rejected application to in-process consideration at its former stage, clearing the rejection reason and notes. | [Tool](/guides/tools/customize-tools) |
-| `update-application` | Partially update application attribution, historical calendar dates, prospect metadata, and custom values without changing lifecycle. | [Tool](/guides/tools/customize-tools) |
-| `update-candidate` | Partially modify a candidate profile. Supplied collections replace their entire existing contents; omitted fields remain unchanged. | [Tool](/guides/tools/customize-tools) |
-| `update-interview` | Partially update an interview's Greenhouse scheduling metadata or replace its complete panel, without updating external calendar events. | [Tool](/guides/tools/customize-tools) |
-| `update-job` | Partially modify a requisition, including assignments, internal notes, custom fields, and historical open/close dates. | [Tool](/guides/tools/customize-tools) |
-| `update-job-post` | Modify a listing's public title, HTML body, or draft/live publication intent. | [Tool](/guides/tools/customize-tools) |
-| `update-offer` | Partially modify an offer's terms or backfill dates for externally managed offers; tracked changes may create a new version. | [Tool](/guides/tools/customize-tools) |
-| `upload-attachment` | Upload a file to an existing application. A new resume or cover letter reclassifies the previous attachment of that type as other. | [Tool](/guides/tools/customize-tools) |
-| `upsert-offer` | Create an application's offer chain or apply supplied terms to its existing chain using Greenhouse's versioning rules. | [Tool](/guides/tools/customize-tools) |
+| `applications` | Fetches a list of all organization's applications from greenhouse | [Sync](/guides/syncs/sync-functions) |
+| `candidates` | Fetches a list of all organization's candidates from greenhouse | [Sync](/guides/syncs/sync-functions) |
+| `jobs` | Fetches a list of all organization's jobs from greenhouse | [Sync](/guides/syncs/sync-functions) |

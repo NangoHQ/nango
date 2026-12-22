@@ -31,24 +31,14 @@
                 "tools": 58
             }
         },
-        "7shifts": {
-            "file": "catalog/7shifts.json",
-            "sha256": "e4641a2e3c899bb6f4b2288b2512c59147629a8eb438c752c30f4b02c2010a9f",
-            "counts": {
-                "actions": 0,
-                "syncs": 30,
-                "functions": 153,
-                "tools": 153
-            }
-        },
         "8x8": {
             "file": "catalog/8x8.json",
-            "sha256": "e3a1436c9960c06ceb9e4260ba4b1b8b41617af7e01803fc6c0b605bfc966e27",
+            "sha256": "5b8171e7fd5c4ad6a214cd38f6a97bd96951817cc67ca48a550f67b07bb8d831",
             "counts": {
                 "actions": 0,
                 "syncs": 6,
-                "functions": 28,
-                "tools": 28
+                "functions": 29,
+                "tools": 29
             }
         },
         "a-leads": {
@@ -73,22 +63,22 @@
         },
         "active-campaign": {
             "file": "catalog/active-campaign.json",
-            "sha256": "ddbe7874e6714ea45489fb5a97b8230de2b08fb0182c40126174ea24ceaa07fc",
+            "sha256": "8a43e82802269c7f56a9831ed7aa061d379252bef91a18a682f597d109f2fb14",
             "counts": {
-                "actions": 0,
-                "syncs": 10,
-                "functions": 49,
-                "tools": 49
+                "actions": 56,
+                "syncs": 11,
+                "functions": 0,
+                "tools": 0
             }
         },
         "acuity-scheduling": {
             "file": "catalog/acuity-scheduling.json",
-            "sha256": "2867667323b5aab9e6986b723fa22a1854c5d02a73fe04a80b496d4d53eca62a",
+            "sha256": "6e8cee5662a2ab0ac5f7d1fb237a0799b2f3fea28788e4fc99b5723096209bec",
             "counts": {
-                "actions": 0,
-                "syncs": 2,
-                "functions": 13,
-                "tools": 13
+                "actions": 33,
+                "syncs": 10,
+                "functions": 0,
+                "tools": 0
             }
         },
         "adobe": {
@@ -101,24 +91,14 @@
                 "tools": 4
             }
         },
-        "adobe-analytics": {
-            "file": "catalog/adobe-analytics.json",
-            "sha256": "94956d3057844d620b72df6149240e4defd5d2c6bcb9235c034c346d67c3a1ab",
-            "counts": {
-                "actions": 0,
-                "syncs": 27,
-                "functions": 135,
-                "tools": 135
-            }
-        },
         "adobe-commerce": {
             "file": "catalog/adobe-commerce.json",
-            "sha256": "c9e29e32a20573dcc3964b0b960e7db4088f645f16aa68dced98abd6124b4b0c",
+            "sha256": "c08387c33eb5168871e7dca08da4076be8624bdb5ba837f5153dcefb7137dc3f",
             "counts": {
                 "actions": 0,
-                "syncs": 21,
-                "functions": 90,
-                "tools": 90
+                "syncs": 20,
+                "functions": 88,
+                "tools": 88
             }
         },
         "adobe-umapi": {
@@ -133,12 +113,12 @@
         },
         "adp": {
             "file": "catalog/adp.json",
-            "sha256": "bae258870cf4ff70b7e7eb1e52d9ab688a46850c22c412055b7d7445012afa24",
+            "sha256": "54b8db03e2a0b6b03a4390d0fa2686ebea51ac6dd9204f2ed9ca49d359d66a3b",
             "counts": {
                 "actions": 0,
-                "syncs": 8,
-                "functions": 41,
-                "tools": 41
+                "syncs": 1,
+                "functions": 0,
+                "tools": 0
             }
         },
         "adyen": {
@@ -193,12 +173,12 @@
         },
         "agentcard": {
             "file": "catalog/agentcard.json",
-            "sha256": "e14031ae3c381134c1cf74ceb0fc7529cfcd2a9ec75e262acb5dba8f376e844b",
+            "sha256": "264601209cd5759fa4df148edb6b3aef0a6796f4bc847b5850d7cd457b0f51af",
             "counts": {
-                "actions": 0,
-                "syncs": 10,
-                "functions": 33,
-                "tools": 33
+                "actions": 16,
+                "syncs": 0,
+                "functions": 0,
+                "tools": 0
             }
         },
         "agentline": {
@@ -223,22 +203,22 @@
         },
         "aimfox": {
             "file": "catalog/aimfox.json",
-            "sha256": "6b2732e4b002df1c62d0f9cf90cbacd9e31d1306196cbe243cfba2672d176311",
+            "sha256": "86694780bd4d9bd8eac511676407684727db7303da276fef5046f9b74516cd29",
             "counts": {
                 "actions": 0,
                 "syncs": 19,
-                "functions": 88,
-                "tools": 88
+                "functions": 90,
+                "tools": 90
             }
         },
         "aircall": {
             "file": "catalog/aircall.json",
-            "sha256": "db9c679a7377f995016beb86eedfca84b2112e1d01359154107da3305587dd1c",
+            "sha256": "a363e160fd223411994b754d3da1ae642e04769d9618e5d5aa8b8a5509455624",
             "counts": {
-                "actions": 0,
-                "syncs": 10,
-                "functions": 50,
-                "tools": 50
+                "actions": 33,
+                "syncs": 7,
+                "functions": 0,
+                "tools": 0
             }
         },
         "aircall-basic": {
@@ -246,12 +226,12 @@
         },
         "airtable": {
             "file": "catalog/airtable.json",
-            "sha256": "edc4956f788beb06be3b3e604b778481eef1447889cacdfde0ec2aa4707865c7",
+            "sha256": "64a40e013c9cd3f8c8b6a86658238e41ae2d58337369be90b5e003c9684acad1",
             "counts": {
-                "actions": 0,
-                "syncs": 6,
-                "functions": 38,
-                "tools": 38
+                "actions": 32,
+                "syncs": 5,
+                "functions": 0,
+                "tools": 0
             }
         },
         "airtable-pat": {
@@ -259,12 +239,12 @@
         },
         "algolia": {
             "file": "catalog/algolia.json",
-            "sha256": "640d72ee76719d33694a4a584009e68be478305c4ff835e021382c9baf6b9a10",
+            "sha256": "6e29eff7b051eb7b23af50cca9b405b91f3bca723cd21115d243b466b0754ac1",
             "counts": {
-                "actions": 0,
-                "syncs": 8,
-                "functions": 40,
-                "tools": 40
+                "actions": 32,
+                "syncs": 5,
+                "functions": 0,
+                "tools": 0
             }
         },
         "amazon": {
@@ -279,12 +259,12 @@
         },
         "amazon-selling-partner": {
             "file": "catalog/amazon-selling-partner.json",
-            "sha256": "c7281d285db42b4bc983799c6cc737109b3d7ca9bbba4ffabc04dfd5c36879ac",
+            "sha256": "415b2d99db13b043217ed2e19e19ad201fed13d31d50fd90ba594bac6bab8cbb",
             "counts": {
                 "actions": 0,
                 "syncs": 43,
-                "functions": 309,
-                "tools": 309
+                "functions": 308,
+                "tools": 308
             }
         },
         "amplemarket": {
@@ -299,22 +279,22 @@
         },
         "amplitude": {
             "file": "catalog/amplitude.json",
-            "sha256": "673695ffff934392156d472c30125d91ed95d80e762ba81c912c65c5e0e4fee6",
+            "sha256": "672ffdce6b02c91ddc3e28769f8c4e68091bc55e348779bd631e177815f85941",
             "counts": {
-                "actions": 0,
+                "actions": 63,
                 "syncs": 10,
-                "functions": 79,
-                "tools": 79
+                "functions": 0,
+                "tools": 0
             }
         },
         "anrok": {
             "file": "catalog/anrok.json",
-            "sha256": "bac69bc30f69a7d0835edd47ed8be598b9d7709c3c1e8c2eb282222ae8067030",
+            "sha256": "ada0110209f6977d416b240fa98964e45d07939e210ba7f2e59d6a224c7e8552",
             "counts": {
-                "actions": 0,
-                "syncs": 8,
-                "functions": 29,
-                "tools": 29
+                "actions": 4,
+                "syncs": 0,
+                "functions": 0,
+                "tools": 0
             }
         },
         "anthropic": {
@@ -339,12 +319,12 @@
         },
         "apollo": {
             "file": "catalog/apollo.json",
-            "sha256": "b659f259a369fc6bca7482eb277b34e12ac2a225a70184f97d5ba9864b242f4a",
+            "sha256": "8db02d620223ea796764cd016d5019cfee0755e5f0ca5c773676ad857b2c0742",
             "counts": {
-                "actions": 0,
-                "syncs": 10,
-                "functions": 50,
-                "tools": 50
+                "actions": 26,
+                "syncs": 6,
+                "functions": 0,
+                "tools": 0
             }
         },
         "apollo-oauth": {
@@ -372,12 +352,12 @@
         },
         "asana": {
             "file": "catalog/asana.json",
-            "sha256": "e7dffde4314e34fe574a31132ac7b0fb6cf0c7c34bfdf41e053a9855c7ac72aa",
+            "sha256": "f9169b2406ef2d063714bbf3554c280001774d5158a7b34a89fb0e983ba95024",
             "counts": {
-                "actions": 0,
-                "syncs": 10,
-                "functions": 48,
-                "tools": 48
+                "actions": 42,
+                "syncs": 8,
+                "functions": 0,
+                "tools": 0
             }
         },
         "asana-scim": {
@@ -392,12 +372,12 @@
         },
         "ashby": {
             "file": "catalog/ashby.json",
-            "sha256": "045d33814f24023b1c1421aa847a485a80c083d7c30bb8fa9b59bfb052a80ac6",
+            "sha256": "d93a2cc3869b7d68f36e62ef6f142d9828e2e3487ca239ee1f5a1bf65abd1118",
             "counts": {
-                "actions": 0,
-                "syncs": 52,
-                "functions": 252,
-                "tools": 252
+                "actions": 23,
+                "syncs": 8,
+                "functions": 0,
+                "tools": 0
             }
         },
         "atlas-so": {
@@ -422,12 +402,12 @@
         },
         "attention": {
             "file": "catalog/attention.json",
-            "sha256": "22f2f5e79c737af011f11479a96a49fc1ccc8e3f1b3d576a6b4249ccbad7c3f7",
+            "sha256": "6141d0a3dba363d9b35ead0cec9eee72b93bbc71e82096ec833bebbf89ab9598",
             "counts": {
                 "actions": 0,
                 "syncs": 24,
-                "functions": 95,
-                "tools": 95
+                "functions": 92,
+                "tools": 92
             }
         },
         "attentive-api-key": {
@@ -442,23 +422,16 @@
         },
         "attio": {
             "file": "catalog/attio.json",
-            "sha256": "cf76a57559feb27060350973dcbf82794183e5857f8205c753da922f5750e46f",
+            "sha256": "af7d64840d0ca530b3f29267f3f133e32fba207022cbefe52b28fcdc049a9cbb",
             "counts": {
-                "actions": 0,
-                "syncs": 14,
-                "functions": 70,
-                "tools": 70
+                "actions": 39,
+                "syncs": 12,
+                "functions": 0,
+                "tools": 0
             }
         },
         "auth0": {
-            "file": "catalog/auth0.json",
-            "sha256": "d31c410592920346e1ad7263be44c2f8c162f290269cf5d40053aead8a89b359",
-            "counts": {
-                "actions": 0,
-                "syncs": 10,
-                "functions": 50,
-                "tools": 50
-            }
+            "aliasOf": "auth0-cc"
         },
         "auth0-cc": {
             "file": "catalog/auth0-cc.json",
@@ -502,12 +475,12 @@
         },
         "avalara": {
             "file": "catalog/avalara.json",
-            "sha256": "1aeaf046b1903b8e8f4a06ef807be325b8b0276b5c19d94d905a8d1abb2a302c",
+            "sha256": "cf507e4b999b0c9dcef5dcbb6e09d339b4a152b1f3425f0feeea11d92a8bb38e",
             "counts": {
-                "actions": 0,
-                "syncs": 10,
-                "functions": 50,
-                "tools": 50
+                "actions": 3,
+                "syncs": 1,
+                "functions": 0,
+                "tools": 0
             }
         },
         "avalara-sandbox": {
@@ -525,22 +498,22 @@
         },
         "aws-iam": {
             "file": "catalog/aws-iam.json",
-            "sha256": "cc328652d7edcdac6bd0da77b9f780966f0aa9fb5f828ce80eafc3435fb0c18c",
+            "sha256": "c2aefbd2fc571a67f71f939cea892d309c8960d875eacb1a561f78632bb163a4",
             "counts": {
-                "actions": 0,
-                "syncs": 2,
-                "functions": 12,
-                "tools": 12
+                "actions": 2,
+                "syncs": 1,
+                "functions": 0,
+                "tools": 0
             }
         },
         "aws-inspector2": {
             "file": "catalog/aws-inspector2.json",
-            "sha256": "d8883402d7c8ad5480bfa07da957732950b8c0fa113273113b8c0ba977a09b41",
+            "sha256": "9cc2890ab48bcb4ef2df36d6f7e64593c04f4a1802254d73091e59fafb6b07a2",
             "counts": {
                 "actions": 0,
                 "syncs": 13,
-                "functions": 93,
-                "tools": 93
+                "functions": 91,
+                "tools": 91
             }
         },
         "aws-scim": {
@@ -565,33 +538,26 @@
         },
         "azure-devops": {
             "file": "catalog/azure-devops.json",
-            "sha256": "5d28164b48a207020f9eab2e2b8fc57f1d3ce3faa9ae75c73c8efd88c03f7e4c",
+            "sha256": "fa14d14849641eab0dd6b8c8a700284873c9e8750600cb23df21963003103d90",
             "counts": {
-                "actions": 0,
-                "syncs": 2,
-                "functions": 14,
-                "tools": 14
+                "actions": 29,
+                "syncs": 12,
+                "functions": 0,
+                "tools": 0
             }
         },
         "back-market": {
             "file": "catalog/back-market.json",
-            "sha256": "5382c506869798abcc85b37d2a80a0e22b0c902db0511756310cf2b07963a673",
+            "sha256": "f98a914935203621b9f117bbfb0d7c606e57657f0a16d063830c12b537ca78a0",
             "counts": {
                 "actions": 0,
                 "syncs": 10,
-                "functions": 43,
-                "tools": 43
+                "functions": 42,
+                "tools": 42
             }
         },
         "bamboohr": {
-            "file": "catalog/bamboohr.json",
-            "sha256": "3735e48dc344da9ebbf6adb9db77dd40508afce4628764dcb5c87afdb2280ba3",
-            "counts": {
-                "actions": 0,
-                "syncs": 10,
-                "functions": 37,
-                "tools": 37
-            }
+            "aliasOf": "bamboohr-basic"
         },
         "bamboohr-basic": {
             "file": "catalog/bamboohr-basic.json",
@@ -615,32 +581,32 @@
         },
         "basecamp": {
             "file": "catalog/basecamp.json",
-            "sha256": "b55e3fb0b7930c5ddfd248a7195239fe70244031f52610ef352c0ad7dfe903a2",
+            "sha256": "861e1cc60d9f0e202a5bd41b3c42c3db1a31ed50800d57a1a20032a330f4e86f",
             "counts": {
-                "actions": 0,
-                "syncs": 10,
-                "functions": 50,
-                "tools": 50
+                "actions": 102,
+                "syncs": 11,
+                "functions": 0,
+                "tools": 0
             }
         },
         "baserow": {
             "file": "catalog/baserow.json",
-            "sha256": "8e0a286ae22dabef379a5508d6fa3a23017cdeff2396e1b8f945689a03810a87",
+            "sha256": "146b76d2fbc953eee2cbcfeabea3d257029dee63a82501ffa465d0ed4915fa07",
             "counts": {
-                "actions": 0,
+                "actions": 14,
                 "syncs": 3,
-                "functions": 13,
-                "tools": 13
+                "functions": 0,
+                "tools": 0
             }
         },
         "basin": {
             "file": "catalog/basin.json",
-            "sha256": "59f30f579ab95e4a036c6f5ab7e0ff9510df2e4e372b2c2cd509aad9ddaf8d23",
+            "sha256": "5e295920a33b011aa378de50a2a0348b5a608f03a48f905676c77fabf9aec97a",
             "counts": {
-                "actions": 0,
-                "syncs": 7,
-                "functions": 31,
-                "tools": 31
+                "actions": 22,
+                "syncs": 4,
+                "functions": 0,
+                "tools": 0
             }
         },
         "bettercontact": {
@@ -655,22 +621,22 @@
         },
         "bigcommerce": {
             "file": "catalog/bigcommerce.json",
-            "sha256": "79c8814d8de6f227d5bf99355887a47d376b84f5c8bb677a210809e5dc75ae83",
+            "sha256": "415ec96e0e51c149ec81c1bc31e423b056dc5ccc7407c37ed73a93b4eadbb2cd",
             "counts": {
-                "actions": 0,
-                "syncs": 10,
-                "functions": 50,
-                "tools": 50
+                "actions": 46,
+                "syncs": 11,
+                "functions": 0,
+                "tools": 0
             }
         },
         "bill": {
             "file": "catalog/bill.json",
-            "sha256": "e5c53977a800f313774a4b756d332e8a5e800040f552c743b8a7e874d66e5e92",
+            "sha256": "cd54ddc68274e71f3983142911dd405f6e9bd5da6b4782151a2de80f95beae5a",
             "counts": {
-                "actions": 0,
-                "syncs": 10,
-                "functions": 49,
-                "tools": 49
+                "actions": 2,
+                "syncs": 1,
+                "functions": 0,
+                "tools": 0
             }
         },
         "bill-sandbox": {
@@ -688,12 +654,12 @@
         },
         "bitbucket": {
             "file": "catalog/bitbucket.json",
-            "sha256": "aca7213287d7816d193f1a86768bd51f9842cb1db1e9276fed3a1cc2fb736784",
+            "sha256": "527ca84cf815e7e5bc2031191edcc25b3dc49e86bcc3810f18275f4b17f17bd1",
             "counts": {
-                "actions": 0,
-                "syncs": 10,
-                "functions": 50,
-                "tools": 50
+                "actions": 34,
+                "syncs": 8,
+                "functions": 0,
+                "tools": 0
             }
         },
         "bitdefender": {
@@ -728,12 +694,12 @@
         },
         "bol-com": {
             "file": "catalog/bol-com.json",
-            "sha256": "7b82998d5df57aa7ef88f1a94d30e0d5e20259cd7652647446546e6680f6b11b",
+            "sha256": "5c9c001f6e84bc8128d6e5459ce95e17051c2f9faf473010411b5946c246ece8",
             "counts": {
                 "actions": 0,
                 "syncs": 13,
-                "functions": 83,
-                "tools": 83
+                "functions": 81,
+                "tools": 81
             }
         },
         "boldsign": {
@@ -758,12 +724,12 @@
         },
         "box": {
             "file": "catalog/box.json",
-            "sha256": "5907c06d1733292159debcffbec9275f3ad551ae6f20dc13bab9f70a52a42525",
+            "sha256": "8dbe5b904a56a4c207b3ed3bdbf80121629c549a223dcc12c9145d16d0ec6548",
             "counts": {
-                "actions": 0,
-                "syncs": 10,
-                "functions": 50,
-                "tools": 50
+                "actions": 28,
+                "syncs": 4,
+                "functions": 0,
+                "tools": 0
             }
         },
         "breezy-hr": {
@@ -778,12 +744,12 @@
         },
         "brevo-api-key": {
             "file": "catalog/brevo-api-key.json",
-            "sha256": "59209f531e7c3c8e414abfa40eb9b1056a3b3af59d717c49428e38f1d02e1847",
+            "sha256": "60342685f7e34aefd687321241d1374ae212400275673c3e45047971a36c266e",
             "counts": {
-                "actions": 0,
-                "syncs": 10,
-                "functions": 164,
-                "tools": 164
+                "actions": 59,
+                "syncs": 6,
+                "functions": 0,
+                "tools": 0
             }
         },
         "brex-api-key": {
@@ -807,33 +773,26 @@
             }
         },
         "cal-com-oauth": {
-            "file": "catalog/cal-com-oauth.json",
-            "sha256": "ebdc5d082f6438547ba39419234c2303b3f7b04111f5e68203caf2f3adddce2c",
-            "counts": {
-                "actions": 0,
-                "syncs": 10,
-                "functions": 47,
-                "tools": 47
-            }
+            "aliasOf": "cal-com-v2"
         },
         "cal-com-v2": {
             "file": "catalog/cal-com-v2.json",
-            "sha256": "00e0dcbf22a9d43ba80d8afb4725deb621675ca6f721cf6d932fbe8236c3e66a",
+            "sha256": "a3491b0884819ccf1b62f8994004d386af2551628b103f52379ded1bd6530140",
             "counts": {
-                "actions": 0,
-                "syncs": 10,
-                "functions": 49,
-                "tools": 49
+                "actions": 28,
+                "syncs": 7,
+                "functions": 0,
+                "tools": 0
             }
         },
         "calendly": {
             "file": "catalog/calendly.json",
-            "sha256": "61c64740ff3dccca8eb14cc233a26f4435489ab91c7549eb0b50fa6227c8a7fa",
+            "sha256": "61c93159cd7e9b572427980e6ac05643b797fe491c43a927670ba96d7c27d103",
             "counts": {
-                "actions": 0,
-                "syncs": 10,
-                "functions": 41,
-                "tools": 41
+                "actions": 18,
+                "syncs": 6,
+                "functions": 0,
+                "tools": 0
             }
         },
         "callrail": {
@@ -868,12 +827,12 @@
         },
         "canva": {
             "file": "catalog/canva.json",
-            "sha256": "51b565d40aa02f85baa98e10129d63e9c8109a3680a2be3f0b014f78e4154e7b",
+            "sha256": "877d1e4c2a5e314de9cc550771eeea81d03573c90de8cbc4f9fb8a4698c469fd",
             "counts": {
-                "actions": 0,
-                "syncs": 7,
-                "functions": 53,
-                "tools": 53
+                "actions": 36,
+                "syncs": 4,
+                "functions": 0,
+                "tools": 0
             }
         },
         "canva-scim": {
@@ -908,12 +867,12 @@
         },
         "chargebee": {
             "file": "catalog/chargebee.json",
-            "sha256": "f3415e66fa0060f7a6278a2ba7a81ed982993fb2255d9bcc2edd5a2b92d776a4",
+            "sha256": "2b71408186fafd7f09399728844620bcf2bfac3cbf3f9c358a2a14da03b6f96a",
             "counts": {
-                "actions": 0,
+                "actions": 32,
                 "syncs": 10,
-                "functions": 50,
-                "tools": 50
+                "functions": 0,
+                "tools": 0
             }
         },
         "chattermill": {
@@ -928,12 +887,12 @@
         },
         "checkr-partner": {
             "file": "catalog/checkr-partner.json",
-            "sha256": "e3950b2cea15a2bc189ddb4b31e2f341785fa19e40415bc86858649ccaca5cbf",
+            "sha256": "ae6b50245db012e8e85b31c51fa7b78ba6dadd5341a4cccac2e9110340df6f27",
             "counts": {
-                "actions": 0,
-                "syncs": 10,
-                "functions": 48,
-                "tools": 48
+                "actions": 4,
+                "syncs": 1,
+                "functions": 0,
+                "tools": 0
             }
         },
         "checkr-partner-staging": {
@@ -968,62 +927,62 @@
         },
         "clari-copilot": {
             "file": "catalog/clari-copilot.json",
-            "sha256": "ab3b46212dbb08a54469b025c22aa9f425b8fb7f802480b1b0ca98e1752eb124",
+            "sha256": "649ab42b1983eae2b0a6e3c64c8f4314dfe8e7550bb2245c529be6e49761c812",
             "counts": {
                 "actions": 0,
-                "syncs": 6,
-                "functions": 20,
-                "tools": 20
+                "syncs": 1,
+                "functions": 0,
+                "tools": 0
             }
         },
         "clarify": {
             "file": "catalog/clarify.json",
-            "sha256": "73f4364fe68ee863f5414427e5c4d7170c9b7d39758392185f1eff91e6971a8b",
+            "sha256": "c4dfa828e375c511a41f943056b69e09a6ee3cb6725e14f0602a1a28034c7906",
             "counts": {
-                "actions": 0,
-                "syncs": 5,
-                "functions": 43,
-                "tools": 43
+                "actions": 3,
+                "syncs": 0,
+                "functions": 0,
+                "tools": 0
             }
         },
         "clerk": {
             "file": "catalog/clerk.json",
-            "sha256": "9024ac909a68546a7d73f840d26ab6d827314448fb2d35e16f57a3d0834f8398",
+            "sha256": "d889eb593f64fee3361d569b2b8edd534a548d84ed80fecd720bb69b586fe15e",
             "counts": {
-                "actions": 0,
-                "syncs": 10,
-                "functions": 50,
-                "tools": 50
+                "actions": 42,
+                "syncs": 0,
+                "functions": 0,
+                "tools": 0
             }
         },
         "cleverreach": {
             "file": "catalog/cleverreach.json",
-            "sha256": "e0e52184d9a522b312a80b10345e9697192ff15294f461c175e86ce6bcca92ba",
+            "sha256": "6a5ff80e36b7b1453ff6ad5a6e21b5ebd75bc806d4deb5531a359db697e58aa8",
             "counts": {
                 "actions": 0,
-                "syncs": 18,
-                "functions": 115,
-                "tools": 115
+                "syncs": 17,
+                "functions": 114,
+                "tools": 114
             }
         },
         "clicksend": {
             "file": "catalog/clicksend.json",
-            "sha256": "fef4f7642c5b56d694edd8fade9177a337ecee55c950c3d475412d760f58ee7d",
+            "sha256": "a5d480d3c391aff2913474bf6469bf057fd62ad07afeec4e9dc98c0117fbd211",
             "counts": {
-                "actions": 0,
-                "syncs": 10,
-                "functions": 48,
-                "tools": 48
+                "actions": 2,
+                "syncs": 1,
+                "functions": 0,
+                "tools": 0
             }
         },
         "clickup": {
             "file": "catalog/clickup.json",
-            "sha256": "57fdec3cd9e90ed8a1c801d4eaaf4825402e77a5f5f7df13843dd7a580f5c417",
+            "sha256": "2056699b5de86ef6461693d41d8569cfcb831da3a147516c0b8afa73cff44f19",
             "counts": {
-                "actions": 0,
-                "syncs": 10,
-                "functions": 50,
-                "tools": 50
+                "actions": 36,
+                "syncs": 8,
+                "functions": 0,
+                "tools": 0
             }
         },
         "clio": {
@@ -1038,12 +997,12 @@
         },
         "close": {
             "file": "catalog/close.json",
-            "sha256": "803ca53620f7cdbac7b014c395026deb979d171295a3dea73cfb2042e048baca",
+            "sha256": "49fddfacd1f14fe63def125faac273019d0ef84850814071dd7ef9cce5d50adb",
             "counts": {
-                "actions": 0,
+                "actions": 30,
                 "syncs": 8,
-                "functions": 31,
-                "tools": 31
+                "functions": 0,
+                "tools": 0
             }
         },
         "cloudtalk": {
@@ -1058,22 +1017,22 @@
         },
         "coda": {
             "file": "catalog/coda.json",
-            "sha256": "0c8c90bc3b174afddf5060be5a4785279c331286895e4c821d403cba0e85ae2b",
+            "sha256": "fb05f3d2dd53b2752a4aeca9220a847291d1d7392f889779be03f3d52dbd68f0",
             "counts": {
-                "actions": 0,
-                "syncs": 10,
-                "functions": 41,
-                "tools": 41
+                "actions": 30,
+                "syncs": 8,
+                "functions": 0,
+                "tools": 0
             }
         },
         "codegen": {
             "file": "catalog/codegen.json",
-            "sha256": "deb2f67c36b5bea71257577ec4e20dd52690dc405100cdb6e9ae778897f1a3c9",
+            "sha256": "146ea676fe215abf9179340d0d68972e17c62df003b8cff7f4706149a27fa43a",
             "counts": {
                 "actions": 0,
                 "syncs": 4,
-                "functions": 22,
-                "tools": 22
+                "functions": 23,
+                "tools": 23
             }
         },
         "companycam": {
@@ -1098,12 +1057,12 @@
         },
         "confluence": {
             "file": "catalog/confluence.json",
-            "sha256": "6f6ccddea53096ea422cc09224fc111e399269331c4186327b00609389e9416a",
+            "sha256": "5cac59d2e573a15c5acd3094b34dfb7046f14a4170d55dbe52b53416293537d4",
             "counts": {
-                "actions": 0,
-                "syncs": 9,
-                "functions": 52,
-                "tools": 52
+                "actions": 36,
+                "syncs": 6,
+                "functions": 0,
+                "tools": 0
             }
         },
         "connectsecure": {
@@ -1118,22 +1077,22 @@
         },
         "constant-contact": {
             "file": "catalog/constant-contact.json",
-            "sha256": "18948bd7bdc6843b78bbf40afb3659d317ed64dfbfe3e0a46970fd93360b3e25",
+            "sha256": "e4737412cb0c0e7e277d51164dc29aafdaa0585d62e5b2f2e27a8c073f292cc0",
             "counts": {
-                "actions": 0,
-                "syncs": 10,
-                "functions": 47,
-                "tools": 47
+                "actions": 38,
+                "syncs": 5,
+                "functions": 0,
+                "tools": 0
             }
         },
         "conta-azul": {
             "file": "catalog/conta-azul.json",
-            "sha256": "8972636878f40965baa366c1032946c28b8042a1929756a5f183ab433b7ee26f",
+            "sha256": "ef29d08ec80bba4a4d22808e090387a924532de0595675fb88055e9efca9e8e3",
             "counts": {
                 "actions": 0,
                 "syncs": 19,
-                "functions": 97,
-                "tools": 97
+                "functions": 94,
+                "tools": 94
             }
         },
         "contactout": {
@@ -1178,22 +1137,22 @@
         },
         "databricks-workspace": {
             "file": "catalog/databricks-workspace.json",
-            "sha256": "ddcef27c3d7eae1125132e1f7630c41b86fb06357d0229dc496f74396a9bb2a9",
+            "sha256": "59b186a792be3746e90a5d722f031d9ec4556b03122f9f2db83fd2f4baa7c294",
             "counts": {
-                "actions": 0,
-                "syncs": 10,
-                "functions": 49,
-                "tools": 49
+                "actions": 1,
+                "syncs": 0,
+                "functions": 0,
+                "tools": 0
             }
         },
         "datadog": {
             "file": "catalog/datadog.json",
-            "sha256": "1911408e9dd6f00f73444a58cd9422b40dced9c8f12ed4cde6118289938db647",
+            "sha256": "e3020dbc2d2aef43b454490f3c83bdbc923d9b32deb52414813216498d8a9a0f",
             "counts": {
-                "actions": 0,
-                "syncs": 10,
-                "functions": 67,
-                "tools": 67
+                "actions": 122,
+                "syncs": 13,
+                "functions": 0,
+                "tools": 0
             }
         },
         "datadog-oauth": {
@@ -1211,22 +1170,22 @@
         },
         "demodesk": {
             "file": "catalog/demodesk.json",
-            "sha256": "f8589fc31448b71ad389444a6a596b24f2a9f2d41b182c7fab9c78e0a0394d10",
+            "sha256": "1e3ca7214645dff5a801f51e737e7729859758a3b17f74a8f34c98abb5217bcb",
             "counts": {
                 "actions": 0,
                 "syncs": 5,
-                "functions": 34,
-                "tools": 34
+                "functions": 35,
+                "tools": 35
             }
         },
         "dialpad": {
             "file": "catalog/dialpad.json",
-            "sha256": "d33c84516b61e36b1b5d88085e52525a7bb2424c95af6a5248a38168e60c36e2",
+            "sha256": "aeef81899a6e52b803078e11acea069900deb3d96b669262c03d53947fb2e468",
             "counts": {
-                "actions": 0,
-                "syncs": 10,
-                "functions": 50,
-                "tools": 50
+                "actions": 2,
+                "syncs": 1,
+                "functions": 0,
+                "tools": 0
             }
         },
         "dialpad-sandbox": {
@@ -1294,22 +1253,22 @@
         },
         "discord": {
             "file": "catalog/discord.json",
-            "sha256": "eabd08721b1f55cde7098f94e9c3e86d1a6d5c8ef9ce0ddf2d7d3e993dceb622",
+            "sha256": "16d4092f20f10014815448aeb7f142302982f3a2ab1030135ab0a591a88655b5",
             "counts": {
-                "actions": 0,
-                "syncs": 4,
-                "functions": 29,
-                "tools": 29
+                "actions": 33,
+                "syncs": 6,
+                "functions": 0,
+                "tools": 0
             }
         },
         "discourse": {
             "file": "catalog/discourse.json",
-            "sha256": "978a11a39c75471a058b57e72d7f23b1724232c07abdda0b709d8ca2bc0168c0",
+            "sha256": "e7428285bcd5859f824d84867e81d5a9dc5a97e40c768520f1d50d8aa0de6d32",
             "counts": {
-                "actions": 0,
-                "syncs": 10,
-                "functions": 50,
-                "tools": 50
+                "actions": 3,
+                "syncs": 2,
+                "functions": 0,
+                "tools": 0
             }
         },
         "document360": {
@@ -1324,12 +1283,12 @@
         },
         "docusign": {
             "file": "catalog/docusign.json",
-            "sha256": "a2858450153cdab96810b9478e0a6967dfb0abcb7acf5328959b39820f9dbf41",
+            "sha256": "95f4abd04016d40acb17b44f5fdbaf9e4773993604f13006a759a71213cdb776",
             "counts": {
-                "actions": 0,
+                "actions": 47,
                 "syncs": 10,
-                "functions": 321,
-                "tools": 321
+                "functions": 0,
+                "tools": 0
             }
         },
         "docusign-sandbox": {
@@ -1347,42 +1306,42 @@
         },
         "dope-security": {
             "file": "catalog/dope-security.json",
-            "sha256": "03b6227a4b9892986f58710434473f958685aafcfd3fb55a26465924fd7330a2",
+            "sha256": "675c844ca24959ddb436a5f70c45b0489ead4089b59ff52b6b82e27b81045378",
             "counts": {
-                "actions": 0,
-                "syncs": 4,
-                "functions": 33,
-                "tools": 33
+                "actions": 25,
+                "syncs": 3,
+                "functions": 0,
+                "tools": 0
             }
         },
         "dropbox": {
             "file": "catalog/dropbox.json",
-            "sha256": "404842c7f96c57b3f84ec47da20b73c4a75302b51f70fe1ba5cbd0867c02bd7f",
+            "sha256": "2ce4e39ae5fb9bf9537ecab61c6f20b861cc3c56bf859fb10f17f256d862788d",
             "counts": {
-                "actions": 0,
-                "syncs": 10,
-                "functions": 49,
-                "tools": 49
+                "actions": 32,
+                "syncs": 4,
+                "functions": 0,
+                "tools": 0
             }
         },
         "dropbox-sign": {
             "file": "catalog/dropbox-sign.json",
-            "sha256": "f67b7ee91ee511e23d506c99316651fb143f1683706f5d1b326954122d70516a",
+            "sha256": "10b29bd9fbe8ff45e63028e4df4d28b3062f201425ff62f378e1b918f683811b",
             "counts": {
                 "actions": 0,
                 "syncs": 8,
-                "functions": 66,
-                "tools": 66
+                "functions": 67,
+                "tools": 67
             }
         },
         "dynamic-mockups": {
             "file": "catalog/dynamic-mockups.json",
-            "sha256": "107a7549be161537afe1ac5dd81c376e152d91323dbbdf49eb2965c15cd7bc83",
+            "sha256": "2bd1b8884676ae11008b6699fdb5017929f397ec7e32381ca4b985cbf173cc45",
             "counts": {
-                "actions": 0,
+                "actions": 13,
                 "syncs": 3,
-                "functions": 17,
-                "tools": 17
+                "functions": 0,
+                "tools": 0
             }
         },
         "dynatrace": {
@@ -1417,12 +1376,12 @@
         },
         "elevenlabs": {
             "file": "catalog/elevenlabs.json",
-            "sha256": "a58bd96e6ace9cbc8be03f3f7a7445e9bc78ff93c1d2bb642bb6a5d1e8fc9ed6",
+            "sha256": "dbd582e0990e00d91f46b31d59b943c108545c0fc09622facb5bfde708d3f0cd",
             "counts": {
-                "actions": 0,
-                "syncs": 10,
-                "functions": 49,
-                "tools": 49
+                "actions": 29,
+                "syncs": 5,
+                "functions": 0,
+                "tools": 0
             }
         },
         "embat": {
@@ -1447,12 +1406,12 @@
         },
         "evaluagent": {
             "file": "catalog/evaluagent.json",
-            "sha256": "b189351f72c3752380fd59b92892da1982222a633da524f798be5653b12fd72b",
+            "sha256": "4a7ddb5dd3fc1d7b6f8b2e11501007f3c0d4b6c3660636aca971d6eef6640b3e",
             "counts": {
                 "actions": 0,
-                "syncs": 10,
-                "functions": 42,
-                "tools": 42
+                "syncs": 3,
+                "functions": 0,
+                "tools": 0
             }
         },
         "eventbrite": {
@@ -1477,62 +1436,52 @@
         },
         "exa": {
             "file": "catalog/exa.json",
-            "sha256": "b871450c078d42363eeebbb7f3e45aa46ed64467511f42c49a1201484fe287d5",
+            "sha256": "753db34687fba24c2f615696a3cdfc9e73378409f07f8fccce514099700cd193",
             "counts": {
-                "actions": 0,
-                "syncs": 10,
-                "functions": 47,
-                "tools": 47
+                "actions": 4,
+                "syncs": 1,
+                "functions": 0,
+                "tools": 0
             }
         },
         "exact-online": {
             "file": "catalog/exact-online.json",
-            "sha256": "a480302dce6cc14ab8a462593d08c58c8e37703bd9ca9007c97584f1334e59fc",
+            "sha256": "8b7a4f42da445e3baba6c1d67e69f7274d017926aa9406835a66e0180abec2c4",
             "counts": {
-                "actions": 0,
-                "syncs": 10,
-                "functions": 46,
-                "tools": 46
+                "actions": 34,
+                "syncs": 16,
+                "functions": 0,
+                "tools": 0
             }
         },
         "exist": {
             "file": "catalog/exist.json",
-            "sha256": "8e63a600c23561ae2401898e20d46f1fa0f52c69086d81a9455bc3f34960b47e",
+            "sha256": "1b741a90a5342b8a4088903e1fab3e18092088d2216313d4b64851e76323d5fb",
             "counts": {
-                "actions": 0,
-                "syncs": 6,
-                "functions": 19,
-                "tools": 19
-            }
-        },
-        "exotel": {
-            "file": "catalog/exotel.json",
-            "sha256": "535d41c8b64fe416b80065175f6405ddcda94982dfd7f500c8b1ebe8ac716edc",
-            "counts": {
-                "actions": 0,
-                "syncs": 19,
-                "functions": 154,
-                "tools": 154
+                "actions": 17,
+                "syncs": 4,
+                "functions": 0,
+                "tools": 0
             }
         },
         "expensify": {
             "file": "catalog/expensify.json",
-            "sha256": "ed265478c5f6c62ddb0a0514aa625fb3acc6856db309e5cde8044910d1d59644",
+            "sha256": "4bff096c376104674626fdb73e1c74c7fdc1d995c42b9f3a405c412a8d2a60cb",
             "counts": {
-                "actions": 0,
-                "syncs": 4,
-                "functions": 25,
-                "tools": 25
+                "actions": 3,
+                "syncs": 1,
+                "functions": 0,
+                "tools": 0
             }
         },
         "facebook": {
             "file": "catalog/facebook.json",
-            "sha256": "75b9d83a6559a01e8e493d53661cacd539183f3daf6024a68baf954944b5c14f",
+            "sha256": "5f14c96fb28bf52dc75d07b54c49710868b73607a54bf96a182addd30ae202e8",
             "counts": {
-                "actions": 0,
-                "syncs": 9,
-                "functions": 16,
-                "tools": 16
+                "actions": 19,
+                "syncs": 4,
+                "functions": 0,
+                "tools": 0
             }
         },
         "factorial-api-key": {
@@ -1547,10 +1496,10 @@
         },
         "fairing": {
             "file": "catalog/fairing.json",
-            "sha256": "a7f3f9a4b32f0cdb23c87b9ebeb9d6fa22b00d3b7e7d011633ff0d3a92101fbc",
+            "sha256": "4c38040c619ecea11405bf5d327ee0359d8566e0da94b0ff84c25f9bb2104050",
             "counts": {
                 "actions": 0,
-                "syncs": 2,
+                "syncs": 1,
                 "functions": 4,
                 "tools": 4
             }
@@ -1587,12 +1536,12 @@
         },
         "figma": {
             "file": "catalog/figma.json",
-            "sha256": "0b677ead199f1bc451004f3889288fab02fba3992cf8ef53c0a9214206643da2",
+            "sha256": "bf672badeab6324c8bea3e064ae3ae7b11837c34ef5555927a9a115de192f57f",
             "counts": {
-                "actions": 0,
+                "actions": 36,
                 "syncs": 10,
-                "functions": 49,
-                "tools": 49
+                "functions": 0,
+                "tools": 0
             }
         },
         "fillout": {
@@ -1637,12 +1586,12 @@
         },
         "fireflies": {
             "file": "catalog/fireflies.json",
-            "sha256": "5ffb340704f967097b1a00faa7a521915dfaf74f08a6287c1c636a2b3eb42e66",
+            "sha256": "c8445e4852df1f29a29466283fe899e189045ea20780e4e1a179f4232339dc75",
             "counts": {
-                "actions": 0,
-                "syncs": 0,
-                "functions": 10,
-                "tools": 10
+                "actions": 29,
+                "syncs": 8,
+                "functions": 0,
+                "tools": 0
             }
         },
         "firstbase": {
@@ -1687,52 +1636,42 @@
         },
         "freshbooks": {
             "file": "catalog/freshbooks.json",
-            "sha256": "f43a38ebf9cecc1c4104567810aa6bb66b52fb1b0c5d65b4d64b43d7f5ff17c8",
+            "sha256": "3b7ec09725825f5769f42c2c27aa7d15c3601f578981ebca148b300757e9f045",
             "counts": {
-                "actions": 0,
-                "syncs": 4,
-                "functions": 17,
-                "tools": 17
+                "actions": 35,
+                "syncs": 7,
+                "functions": 0,
+                "tools": 0
             }
         },
         "freshdesk": {
             "file": "catalog/freshdesk.json",
-            "sha256": "883d8f3bc4d3367a36ab58b19b570a7478f20fd8ab89e7b1a5305fdde2365b21",
+            "sha256": "61c9436711c1820ba31fce310a0e179c6caa86a7cad59aa46d4f3c7ac9a922bc",
             "counts": {
-                "actions": 0,
-                "syncs": 10,
-                "functions": 49,
-                "tools": 49
-            }
-        },
-        "freshsales": {
-            "file": "catalog/freshsales.json",
-            "sha256": "191114eea5c2895699120abd64815c12509e541654c5c3b3595e45937157ccb3",
-            "counts": {
-                "actions": 0,
-                "syncs": 7,
-                "functions": 123,
-                "tools": 123
+                "actions": 80,
+                "syncs": 16,
+                "functions": 0,
+                "tools": 0
             }
         },
         "freshteam": {
             "file": "catalog/freshteam.json",
-            "sha256": "6b1ea3b184dc8b7d87c41bccbde81ecaf9d4d1c637c4dc72a9f6ddb14e888422",
+            "sha256": "6fd65477455de6f3d77b74f1d6f68f83b7c4c13eabb7b943f782f9f7660de146",
             "counts": {
                 "actions": 0,
                 "syncs": 17,
-                "functions": 33,
-                "tools": 33
+                "functions": 32,
+                "tools": 32
             }
         },
         "front": {
             "file": "catalog/front.json",
-            "sha256": "871ebc625981c1e8e29d21b9f3c82f75f3bc539323ddd64961e6c3e9223c4a48",
+            "sha256": "17ecbf2d8149b2245ea041f8782a602f4ed81d8e13a2fcd78b6fd885b5bef599",
             "counts": {
-                "actions": 0,
-                "syncs": 10,
-                "functions": 49,
-                "tools": 49
+                "actions": 27,
+                "syncs": 5,
+                "functions": 0,
+                "tools": 0
             }
         },
         "fullenrich": {
@@ -1757,22 +1696,22 @@
         },
         "gamma": {
             "file": "catalog/gamma.json",
-            "sha256": "de165419c5a7697c67dab1bdd213af67fdc56868ec7ec0c7618ca85332487159",
+            "sha256": "ce3e34b659357caed691e49666c147756dd051a744f1f90be43f81c23ec92100",
             "counts": {
                 "actions": 0,
-                "syncs": 4,
-                "functions": 24,
-                "tools": 24
+                "syncs": 2,
+                "functions": 14,
+                "tools": 14
             }
         },
         "gem": {
             "file": "catalog/gem.json",
-            "sha256": "5eb69b273fec95f96b1f5ec7d974793f49eccabfceb0740692da4072f534751d",
+            "sha256": "42e62eacb703f5e9036e098b387219ea7d7e0a4f16f44c92fbf5c84e9c9f114a",
             "counts": {
-                "actions": 0,
-                "syncs": 10,
-                "functions": 38,
-                "tools": 38
+                "actions": 4,
+                "syncs": 7,
+                "functions": 0,
+                "tools": 0
             }
         },
         "gerrit": {
@@ -1807,12 +1746,12 @@
         },
         "github": {
             "file": "catalog/github.json",
-            "sha256": "53af628098c660dac1df77d0fbb8c00b0a98c365204e2cb85f8550f4ce2698a6",
+            "sha256": "a08c776572f8030e07f8665fe339e91c10d14ee05fa2737e35cb976621d646f8",
             "counts": {
-                "actions": 0,
-                "syncs": 21,
-                "functions": 172,
-                "tools": 172
+                "actions": 53,
+                "syncs": 8,
+                "functions": 0,
+                "tools": 0
             }
         },
         "github-app": {
@@ -1840,12 +1779,12 @@
         },
         "gitlab": {
             "file": "catalog/gitlab.json",
-            "sha256": "96570bee611342427f9598e22cf73f49c629c154d913238512a0b05a8eec5043",
+            "sha256": "783685c2fc65c13aa31c4241d5fac0987656d77dd794f134400db1c4b7309cfd",
             "counts": {
-                "actions": 0,
-                "syncs": 10,
-                "functions": 48,
-                "tools": 48
+                "actions": 44,
+                "syncs": 9,
+                "functions": 0,
+                "tools": 0
             }
         },
         "glyphic": {
@@ -1869,14 +1808,7 @@
             }
         },
         "gong-oauth": {
-            "file": "catalog/gong-oauth.json",
-            "sha256": "e1d6e2f8deaba4e96df5f5b2403c22b3d7751cd35afedde443e07ba33bc92466",
-            "counts": {
-                "actions": 0,
-                "syncs": 16,
-                "functions": 37,
-                "tools": 37
-            }
+            "aliasOf": "gong"
         },
         "google": {
             "file": "catalog/google.json",
@@ -1890,22 +1822,22 @@
         },
         "google-ads": {
             "file": "catalog/google-ads.json",
-            "sha256": "0acf0e16e6c20ecb0fa11c4e4ec306af60fb991169309abf9de949a1fd1b541a",
+            "sha256": "b195a0fb8927db64dba2943d0626f81430127237fe116eae9bf8aa274f0aa4d9",
             "counts": {
-                "actions": 0,
-                "syncs": 12,
-                "functions": 311,
-                "tools": 311
+                "actions": 28,
+                "syncs": 8,
+                "functions": 0,
+                "tools": 0
             }
         },
         "google-analytics": {
             "file": "catalog/google-analytics.json",
-            "sha256": "9b2beb2989848e1b22a39f2b38e8f2817ba4b8099d7f2c48c52dc784cca66030",
+            "sha256": "b2284ef46bd90010a14289b90e269c7db76eb95921dfee802bd274122979878a",
             "counts": {
-                "actions": 0,
-                "syncs": 36,
-                "functions": 171,
-                "tools": 171
+                "actions": 11,
+                "syncs": 5,
+                "functions": 0,
+                "tools": 0
             }
         },
         "google-bigquery": {
@@ -1920,12 +1852,12 @@
         },
         "google-calendar": {
             "file": "catalog/google-calendar.json",
-            "sha256": "7afef5ac274c761cb763203c272a4392a30244cc788170e5ffbee8f3fd972a6e",
+            "sha256": "f00cb91ca1d1846dedf8375a1a23c07e45d3d86d43b73c28fa01f4278509dd8e",
             "counts": {
-                "actions": 0,
-                "syncs": 5,
-                "functions": 30,
-                "tools": 30
+                "actions": 43,
+                "syncs": 3,
+                "functions": 0,
+                "tools": 0
             }
         },
         "google-chat": {
@@ -1950,22 +1882,22 @@
         },
         "google-docs": {
             "file": "catalog/google-docs.json",
-            "sha256": "3130af3e07bb98ec495a58ea3c3a3111ce0732be4475d788bebb7dc40638d238",
+            "sha256": "be06fd823442129297a7bd0b13805d78fbbe0f177a5ef60317e4a2d264082279",
             "counts": {
-                "actions": 0,
-                "syncs": 1,
-                "functions": 58,
-                "tools": 58
+                "actions": 38,
+                "syncs": 5,
+                "functions": 0,
+                "tools": 0
             }
         },
         "google-drive": {
             "file": "catalog/google-drive.json",
-            "sha256": "e7bbe1a459fc420cb48aaa69030ed255f9cab4a16ecc08e0029e1543db534add",
+            "sha256": "db2f96aa243f2610c44153f9ccf8fb0c7b6aaa9ca47470650b7d0abfd59450d1",
             "counts": {
-                "actions": 0,
-                "syncs": 6,
-                "functions": 60,
-                "tools": 60
+                "actions": 30,
+                "syncs": 4,
+                "functions": 0,
+                "tools": 0
             }
         },
         "google-forms": {
@@ -1980,12 +1912,12 @@
         },
         "google-gemini": {
             "file": "catalog/google-gemini.json",
-            "sha256": "d946e7cc1294739e79acfe0f3f20c9de807563d74aeaf83fcafbb53f8d64f3f8",
+            "sha256": "6c102f0a08bd0e1fb24acecd25b4acd6225d69dbb30c6f3cdadc15b31d2ee77d",
             "counts": {
-                "actions": 0,
-                "syncs": 9,
-                "functions": 40,
-                "tools": 40
+                "actions": 10,
+                "syncs": 2,
+                "functions": 0,
+                "tools": 0
             }
         },
         "google-health": {
@@ -2000,12 +1932,12 @@
         },
         "google-mail": {
             "file": "catalog/google-mail.json",
-            "sha256": "81a8f4d7a0d092385149997b1c1cabd4fe90b72891f87664aa13b43b3e4e5d6d",
+            "sha256": "af54f9348a8c227abc865c031451c514eaabba883cde775d9dd24833cd9f5577",
             "counts": {
-                "actions": 0,
+                "actions": 54,
                 "syncs": 5,
-                "functions": 46,
-                "tools": 46
+                "functions": 0,
+                "tools": 0
             }
         },
         "google-maps": {
@@ -2040,32 +1972,32 @@
         },
         "google-sheet": {
             "file": "catalog/google-sheet.json",
-            "sha256": "46545c24c180731a5f01d9b89a305bc3260d50b3c2fa3954314e853c5d290c79",
+            "sha256": "6e0725e9e9f12de7b07d63f5b74725d55b57b31e85b0f0d06aca93b7fa3ddd72",
             "counts": {
-                "actions": 0,
-                "syncs": 4,
-                "functions": 25,
-                "tools": 25
+                "actions": 18,
+                "syncs": 2,
+                "functions": 0,
+                "tools": 0
             }
         },
         "google-slides": {
             "file": "catalog/google-slides.json",
-            "sha256": "836dc492ac6e1c50b9d91b737d30a0d048c41f8af1c7123e0e81595ee84d07c8",
+            "sha256": "d790fc5c1f1053b661ebbd1f1db807f3f204607ac44a5b662ece013e909f5ab1",
             "counts": {
-                "actions": 0,
-                "syncs": 2,
-                "functions": 48,
-                "tools": 48
+                "actions": 27,
+                "syncs": 1,
+                "functions": 0,
+                "tools": 0
             }
         },
         "google-tasks": {
             "file": "catalog/google-tasks.json",
-            "sha256": "c5f4e0f6e5a98c005e83e5ac96938632be642f9fcfd2d54943f9b6d169fbb0cd",
+            "sha256": "7dc2220a79f49722626856865ffea8a52d12bbd9408c457e5c9c071a14b643b2",
             "counts": {
-                "actions": 0,
+                "actions": 17,
                 "syncs": 2,
-                "functions": 12,
-                "tools": 12
+                "functions": 0,
+                "tools": 0
             }
         },
         "google-workspace-admin": {
@@ -2080,12 +2012,12 @@
         },
         "gorgias": {
             "file": "catalog/gorgias.json",
-            "sha256": "8447c310a289d0ac912a70bcd7bf2c9094d255d010ad9da43299814012a68a52",
+            "sha256": "b068d00bb9cebe518ac2307962815350ca2c63406f677aa0a4c85bf143da09e2",
             "counts": {
-                "actions": 0,
-                "syncs": 4,
-                "functions": 34,
-                "tools": 34
+                "actions": 84,
+                "syncs": 13,
+                "functions": 0,
+                "tools": 0
             }
         },
         "gorgias-basic": {
@@ -2103,33 +2035,26 @@
         },
         "grammarly": {
             "file": "catalog/grammarly.json",
-            "sha256": "7a5df7bf5fd19d93e035c51fae91b0ec37f0ff58955acf3bfdd97f5b6b876660",
+            "sha256": "87522c92a1e522722e91db87e7447551bde53972f233e0be7d6f0a4c4ee77aa2",
             "counts": {
-                "actions": 0,
-                "syncs": 4,
-                "functions": 12,
-                "tools": 12
+                "actions": 1,
+                "syncs": 1,
+                "functions": 0,
+                "tools": 0
             }
         },
         "granola": {
             "file": "catalog/granola.json",
-            "sha256": "ca7e8092b11495fbdb85a177dc52dc6d12c9b540d4a82d318b758171385bbaea",
+            "sha256": "09d9f41314527c21ec319326c30350efd3a8c8676db0af2822a0512b80d328d0",
             "counts": {
-                "actions": 0,
-                "syncs": 7,
-                "functions": 26,
-                "tools": 26
+                "actions": 4,
+                "syncs": 2,
+                "functions": 0,
+                "tools": 0
             }
         },
         "greenhouse": {
-            "file": "catalog/greenhouse.json",
-            "sha256": "fe4450a3b50d26fefcb03d555c0f7f51605cb90f8a30a53627298e281ef786bd",
-            "counts": {
-                "actions": 0,
-                "syncs": 10,
-                "functions": 49,
-                "tools": 49
-            }
+            "aliasOf": "greenhouse-basic"
         },
         "greenhouse-basic": {
             "file": "catalog/greenhouse-basic.json",
@@ -2143,12 +2068,12 @@
         },
         "greenhouse-job-board": {
             "file": "catalog/greenhouse-job-board.json",
-            "sha256": "868ff0bc710e59cb02e7b51b8ec964984da04fd47308f850a422bf49427c13cb",
+            "sha256": "00053ccd2259bdcc11f09a76469c8f1886339372dc34a1265aabd0de3e3b6b8b",
             "counts": {
                 "actions": 0,
                 "syncs": 7,
-                "functions": 11,
-                "tools": 11
+                "functions": 9,
+                "tools": 9
             }
         },
         "greenhouse-onboarding": {
@@ -2173,12 +2098,12 @@
         },
         "gusto": {
             "file": "catalog/gusto.json",
-            "sha256": "fee092a96752926d47a255495cc22042a0d306595d47592150397368e490890f",
+            "sha256": "7bd9b95584620397852a1bef7ca7eb9d58772e3b75d6a37fcbdcaa86ebd059c3",
             "counts": {
-                "actions": 0,
-                "syncs": 10,
-                "functions": 41,
-                "tools": 41
+                "actions": 3,
+                "syncs": 2,
+                "functions": 0,
+                "tools": 0
             }
         },
         "gusto-demo": {
@@ -2186,12 +2111,12 @@
         },
         "hackerrank-work": {
             "file": "catalog/hackerrank-work.json",
-            "sha256": "dc61d8d72e866db418ee3c3eaf5f7082882ada41c6ee9c6ebfecd1aec64c9d14",
+            "sha256": "8c5e152cd74a73986683df910635c709a45a182652a1906122a379a23e73dd54",
             "counts": {
-                "actions": 0,
-                "syncs": 10,
-                "functions": 44,
-                "tools": 44
+                "actions": 2,
+                "syncs": 4,
+                "functions": 0,
+                "tools": 0
             }
         },
         "hail": {
@@ -2216,12 +2141,12 @@
         },
         "harvest": {
             "file": "catalog/harvest.json",
-            "sha256": "e77af419e5e2df6982373cad8cbbf55dfa4c1568089ef32d98c069056360873b",
+            "sha256": "cc340efaeadd9730e0207f03a394cbbc4b9e2a86f1f73606708630bab588a020",
             "counts": {
-                "actions": 0,
-                "syncs": 10,
-                "functions": 50,
-                "tools": 50
+                "actions": 2,
+                "syncs": 1,
+                "functions": 0,
+                "tools": 0
             }
         },
         "helpscout-docs": {
@@ -2264,16 +2189,6 @@
                 "tools": 90
             }
         },
-        "hibob-oauth": {
-            "file": "catalog/hibob-oauth.json",
-            "sha256": "f9a0bcd4b544191b4e4af070d37d86f9d529de5c4f6a707cd4157b9b63ca4bc5",
-            "counts": {
-                "actions": 0,
-                "syncs": 80,
-                "functions": 258,
-                "tools": 258
-            }
-        },
         "hibob-service-user": {
             "file": "catalog/hibob-service-user.json",
             "sha256": "895a1f194e824bdb72cddbec2e02a01af7aa2a49b3796d502782018d886ac089",
@@ -2286,12 +2201,12 @@
         },
         "highlevel": {
             "file": "catalog/highlevel.json",
-            "sha256": "6ce4d8b8ae8843ca16fd7d966d6b9c85634259828fa0b098992c3902d17d6286",
+            "sha256": "3fd57cb8ecff292ea69adddae4cea8ab92eb909b7ddff930614c63fe1b5ea162",
             "counts": {
-                "actions": 0,
-                "syncs": 10,
-                "functions": 50,
-                "tools": 50
+                "actions": 54,
+                "syncs": 8,
+                "functions": 0,
+                "tools": 0
             }
         },
         "highq": {
@@ -2316,22 +2231,22 @@
         },
         "hubspot": {
             "file": "catalog/hubspot.json",
-            "sha256": "e6cf7fb31259ad616e050618cf94f6f7a011194dc7b065ef0875f05e15181404",
+            "sha256": "cc04531ad23b7a7332568f605e30bb2af592e8e780c3e65a3925c6668204d6de",
             "counts": {
-                "actions": 0,
-                "syncs": 26,
-                "functions": 175,
-                "tools": 175
+                "actions": 49,
+                "syncs": 9,
+                "functions": 0,
+                "tools": 0
             }
         },
         "hubstaff": {
             "file": "catalog/hubstaff.json",
-            "sha256": "20c5b4ffb53ff7ba475908ade60c7183c22c5d59cc8b13fb1bb7e3a7a6896936",
+            "sha256": "d60daff00e5240edf940a94cec4bedac7f256945f1854861a79db323fa1c6909",
             "counts": {
-                "actions": 0,
-                "syncs": 10,
-                "functions": 142,
-                "tools": 142
+                "actions": 21,
+                "syncs": 4,
+                "functions": 0,
+                "tools": 0
             }
         },
         "huntress": {
@@ -2346,12 +2261,12 @@
         },
         "icypeas": {
             "file": "catalog/icypeas.json",
-            "sha256": "1adadeb9f3a1a74baa890860dce7f0eac6765ac3d1861db63cce90341095c3cd",
+            "sha256": "8228003f31fe3896025d6d377a4e45ddfbcffe7e0a22169297a3007af6b3703c",
             "counts": {
                 "actions": 0,
                 "syncs": 2,
-                "functions": 24,
-                "tools": 24
+                "functions": 27,
+                "tools": 27
             }
         },
         "ids-fulfillment": {
@@ -2366,22 +2281,22 @@
         },
         "incident-io": {
             "file": "catalog/incident-io.json",
-            "sha256": "d8d298bf965e76d606a22a54e998332ec8481ab60bec5939a2d6579a34cc2ecc",
+            "sha256": "8d3eaff0a9854043fd2aad660ff26b39a91f9c6a9e2e2e80ffcea414df0ed29b",
             "counts": {
-                "actions": 0,
-                "syncs": 10,
-                "functions": 37,
-                "tools": 37
+                "actions": 66,
+                "syncs": 0,
+                "functions": 0,
+                "tools": 0
             }
         },
         "ingenious-build": {
             "file": "catalog/ingenious-build.json",
-            "sha256": "9c093702672c334f90670449131887ef422897f9d503f6b4f9ec1f45d2800c0e",
+            "sha256": "20aadb47c0a3a70ae48389a5ead83ca99f239b01d7ecb4426a3cd6f55225c6e7",
             "counts": {
-                "actions": 0,
-                "syncs": 10,
-                "functions": 50,
-                "tools": 50
+                "actions": 54,
+                "syncs": 12,
+                "functions": 0,
+                "tools": 0
             }
         },
         "ingenious-build-pat": {
@@ -2409,32 +2324,32 @@
         },
         "instantly": {
             "file": "catalog/instantly.json",
-            "sha256": "7d36146c09f7a8edafd549247cecb82e9c86731bed62d59875785345f2253f3f",
+            "sha256": "11d84cf9115c5b75d342bd6f65c5408bc12ba31df3e506cbd0d25f8a1342e97e",
             "counts": {
-                "actions": 0,
+                "actions": 77,
                 "syncs": 10,
-                "functions": 49,
-                "tools": 49
+                "functions": 0,
+                "tools": 0
             }
         },
         "intercom": {
             "file": "catalog/intercom.json",
-            "sha256": "3cfea88f9531cb3f26e17d9fd2380cc55fdcf69416b1a4573ff956f688143d83",
+            "sha256": "3a2f24f0cc7517da7013db01ade78849cab65cada20dd13a033dd11872153295",
             "counts": {
-                "actions": 0,
-                "syncs": 28,
-                "functions": 149,
-                "tools": 149
+                "actions": 42,
+                "syncs": 9,
+                "functions": 0,
+                "tools": 0
             }
         },
         "ironclad": {
             "file": "catalog/ironclad.json",
-            "sha256": "fd8b4d470816737154829931cbbed12c17588647e53b104f2d92321d10a36707",
+            "sha256": "4260a183a7e1169a88f71f9103089d50ef7e11d78c22756b520bccf11826d6d2",
             "counts": {
-                "actions": 0,
-                "syncs": 10,
-                "functions": 75,
-                "tools": 75
+                "actions": 46,
+                "syncs": 3,
+                "functions": 0,
+                "tools": 0
             }
         },
         "jamie": {
@@ -2459,12 +2374,12 @@
         },
         "jira": {
             "file": "catalog/jira.json",
-            "sha256": "652a1e8573f6d8bc64f74cce2647fef2101c683d6bb0df5a2b8ea1bd1b7b6a91",
+            "sha256": "c882939b2d0ac0d88c6124b05f687170e8d11de3bd9dbe362d57f0457a90c366",
             "counts": {
-                "actions": 0,
-                "syncs": 16,
-                "functions": 78,
-                "tools": 78
+                "actions": 40,
+                "syncs": 7,
+                "functions": 0,
+                "tools": 0
             }
         },
         "jira-basic": {
@@ -2517,16 +2432,6 @@
                 "tools": 0
             }
         },
-        "judgeme": {
-            "file": "catalog/judgeme.json",
-            "sha256": "b6dbb342d7fd759db1432c0a2dacd36e9549320cf2a58e9e179d06357ffda723",
-            "counts": {
-                "actions": 0,
-                "syncs": 3,
-                "functions": 28,
-                "tools": 28
-            }
-        },
         "judgeme-oauth": {
             "file": "catalog/judgeme-oauth.json",
             "sha256": "d0970cc1b545d3c94c3bdba51920f4bd66184e65ed8c3f7596c7f85f7ee0e035",
@@ -2549,32 +2454,32 @@
         },
         "justworks": {
             "file": "catalog/justworks.json",
-            "sha256": "e4cf0d8a17e630a9ed4acf49d616460521c5ee0ba39ef2d9bf1db1c4d8fbc6d4",
+            "sha256": "8445b1a35b458f905347e2a4181f26edd5ffa502a0d6fb08e1da209d2a4ffa06",
             "counts": {
                 "actions": 0,
                 "syncs": 7,
-                "functions": 24,
-                "tools": 24
+                "functions": 26,
+                "tools": 26
             }
         },
         "keeper-scim": {
             "file": "catalog/keeper-scim.json",
-            "sha256": "485974c009abf581e81992e2f43ffca79a8403fe396f984777d261c67a6afcc9",
+            "sha256": "859158fbef424be7a52221662773bdbd6b428665800b231aabf1a385966bd9f2",
             "counts": {
-                "actions": 0,
-                "syncs": 2,
-                "functions": 19,
-                "tools": 19
+                "actions": 2,
+                "syncs": 1,
+                "functions": 0,
+                "tools": 0
             }
         },
         "klaviyo": {
             "file": "catalog/klaviyo.json",
-            "sha256": "76cf4ab6401bf9d54d159d4ee1de7dea6fdd55a88f84057e5f9ffb28bd756d2c",
+            "sha256": "afa5a2435b58112c9c147b4be6165be1eb7d2867005cead6f3053b96e2c10183",
             "counts": {
-                "actions": 0,
-                "syncs": 10,
-                "functions": 223,
-                "tools": 223
+                "actions": 69,
+                "syncs": 16,
+                "functions": 0,
+                "tools": 0
             }
         },
         "klaviyo-oauth": {
@@ -2612,12 +2517,12 @@
         },
         "kustomer": {
             "file": "catalog/kustomer.json",
-            "sha256": "8b9ce2a8c772b5ce2e22d4c6f9ba0dd608bf455c935bfd2d65507ccd7b6125cb",
+            "sha256": "8ab3ed72792b588b6d9d44cd3222d842ef343b0784894260c16d51faa0e4cd1b",
             "counts": {
                 "actions": 0,
-                "syncs": 10,
-                "functions": 47,
-                "tools": 47
+                "syncs": 1,
+                "functions": 0,
+                "tools": 0
             }
         },
         "lagrowthmachine": {
@@ -2642,22 +2547,22 @@
         },
         "lattice": {
             "file": "catalog/lattice.json",
-            "sha256": "25c04b799dcf8e9b108811aaf50af55be91884f4afab165f237ea67be34ad0f0",
+            "sha256": "acf3fa010b945ea0e08740832ed0f87d1f0a0e90cf28a0846c65e50c5559ee9e",
             "counts": {
                 "actions": 0,
-                "syncs": 10,
-                "functions": 32,
-                "tools": 32
+                "syncs": 1,
+                "functions": 0,
+                "tools": 0
             }
         },
         "leadfeeder": {
             "file": "catalog/leadfeeder.json",
-            "sha256": "fead40cf36dab31a6a765e38c44ddce0152a2b7cbfadae8bbd21e20a0f73b66f",
+            "sha256": "ecc14991af147e3794fee0049566ebdf6fe74ead767a92de739a11aaf643c6fa",
             "counts": {
                 "actions": 0,
                 "syncs": 19,
-                "functions": 104,
-                "tools": 104
+                "functions": 101,
+                "tools": 101
             }
         },
         "leadmagic": {
@@ -2682,12 +2587,12 @@
         },
         "lemlist": {
             "file": "catalog/lemlist.json",
-            "sha256": "22e53e785b0bf1994b515aabf59848c03d1cd9adfaef3a432e3c37444871ac58",
+            "sha256": "1412bb94a3b934d107c7e2415d793192508528749a26d0b9db56f8266ac68469",
             "counts": {
-                "actions": 0,
-                "syncs": 10,
-                "functions": 48,
-                "tools": 48
+                "actions": 21,
+                "syncs": 2,
+                "functions": 0,
+                "tools": 0
             }
         },
         "lessonly": {
@@ -2702,12 +2607,12 @@
         },
         "lever": {
             "file": "catalog/lever.json",
-            "sha256": "0d761f16ba67c7a6f7e7bb0b58b4201f9f65c40d21a8abf60ab532d619670b05",
+            "sha256": "6c9b01beb6249a4f12a15bec731b4737d5701ea35146c735e6a2259f2567ff22",
             "counts": {
-                "actions": 0,
-                "syncs": 10,
-                "functions": 48,
-                "tools": 48
+                "actions": 13,
+                "syncs": 17,
+                "functions": 0,
+                "tools": 0
             }
         },
         "lever-basic": {
@@ -2731,22 +2636,22 @@
         },
         "linear": {
             "file": "catalog/linear.json",
-            "sha256": "da46cd789735034ea8426eff3bfe8c3644523ede6b90221e4b09b84b95f44b7a",
+            "sha256": "6a9eceb572ffaad5fe244dad687b27b3306dbbc4c160229ca5713a4e2472a015",
             "counts": {
-                "actions": 0,
-                "syncs": 3,
-                "functions": 35,
-                "tools": 35
+                "actions": 46,
+                "syncs": 9,
+                "functions": 0,
+                "tools": 0
             }
         },
         "linkedin": {
             "file": "catalog/linkedin.json",
-            "sha256": "5f5488c71931fed8f753f913b919b0379ae0a39f54b04dc477e2c454c35958b4",
+            "sha256": "955af457712aa914f1779008e7bbf391e8654b87b7fd4b51877ab980273d4fc7",
             "counts": {
-                "actions": 0,
-                "syncs": 8,
-                "functions": 29,
-                "tools": 29
+                "actions": 17,
+                "syncs": 4,
+                "functions": 0,
+                "tools": 0
             }
         },
         "linkly": {
@@ -2861,32 +2766,32 @@
         },
         "mailchimp": {
             "file": "catalog/mailchimp.json",
-            "sha256": "7229fce8c9425ecef5c8778b3ef056da477c9282b5de9a26ecc15f86af25ab76",
+            "sha256": "890e663e333a3c66f7175b19977f5003e9c8edaf136299e7189ec7e6af2a2022",
             "counts": {
-                "actions": 0,
-                "syncs": 10,
-                "functions": 229,
-                "tools": 229
+                "actions": 34,
+                "syncs": 5,
+                "functions": 0,
+                "tools": 0
             }
         },
         "mailgun": {
             "file": "catalog/mailgun.json",
-            "sha256": "175464302fdc607f16ac09c3fe7a47679ba145ca2bd24d3212b44caa2009272e",
+            "sha256": "91264a3d9f0ab27872fcd6dc309ec13797f301dc7a58c992dffd2ea906741aac",
             "counts": {
-                "actions": 0,
-                "syncs": 10,
-                "functions": 151,
-                "tools": 151
+                "actions": 37,
+                "syncs": 8,
+                "functions": 0,
+                "tools": 0
             }
         },
         "make": {
             "file": "catalog/make.json",
-            "sha256": "f997cd26d84583e546f0951c0a4421c7d51074f1c13c76afd31b8627e73db65b",
+            "sha256": "b180939ce1a56b2cfbfc88378446908f51e7d3022758efb8993cf54fc8987e88",
             "counts": {
-                "actions": 0,
-                "syncs": 10,
-                "functions": 46,
-                "tools": 46
+                "actions": 52,
+                "syncs": 9,
+                "functions": 0,
+                "tools": 0
             }
         },
         "malwarebytes": {
@@ -2901,32 +2806,32 @@
         },
         "mandrill": {
             "file": "catalog/mandrill.json",
-            "sha256": "ca815526db3a260ac488156b9614552666b97c268fc07f54ec9f23be5450f036",
+            "sha256": "f3c43ec6001577c0b1e967f6aa5d3aef61db55ab62cf0769aae98449750e1b4e",
             "counts": {
-                "actions": 0,
-                "syncs": 10,
-                "functions": 80,
-                "tools": 80
+                "actions": 71,
+                "syncs": 17,
+                "functions": 0,
+                "tools": 0
             }
         },
         "meilisearch": {
             "file": "catalog/meilisearch.json",
-            "sha256": "c1441cd8fe76d1e07916630fa8f7c662662d69a88feea3a11f30e73880c77733",
+            "sha256": "b59f0356f15fd7cf334199d5cb662f01f88a6af2fd8f1bc6ca8143b00dfb2464",
             "counts": {
-                "actions": 0,
-                "syncs": 6,
-                "functions": 41,
-                "tools": 41
+                "actions": 7,
+                "syncs": 0,
+                "functions": 0,
+                "tools": 0
             }
         },
         "metabase": {
             "file": "catalog/metabase.json",
-            "sha256": "d85494ed46e1c01365160a6be0db762ad8b2a18d56d8f79114d452640a672b0f",
+            "sha256": "4562b8428330725b706c1b6d663ed668fdfb45e1216724937c6248c0aac9a19f",
             "counts": {
-                "actions": 0,
-                "syncs": 10,
-                "functions": 50,
-                "tools": 50
+                "actions": 5,
+                "syncs": 1,
+                "functions": 0,
+                "tools": 0
             }
         },
         "microsoft": {
@@ -2963,14 +2868,7 @@
             }
         },
         "microsoft-excel": {
-            "file": "catalog/microsoft-excel.json",
-            "sha256": "f8fa81e85364c7bdfa19a97bd44b600dd499ead5642a34294f074c016b73903b",
-            "counts": {
-                "actions": 0,
-                "syncs": 10,
-                "functions": 50,
-                "tools": 50
-            }
+            "aliasOf": "microsoft-excel-oauth2-cc"
         },
         "microsoft-excel-oauth2-cc": {
             "file": "catalog/microsoft-excel-oauth2-cc.json",
@@ -3002,16 +2900,6 @@
                 "tools": 52
             }
         },
-        "microsoft-power-bi": {
-            "file": "catalog/microsoft-power-bi.json",
-            "sha256": "8e01536cd801c9a99a70dc179f5707ff2586880e687c09133a78bb98cd9a0b26",
-            "counts": {
-                "actions": 0,
-                "syncs": 10,
-                "functions": 50,
-                "tools": 50
-            }
-        },
         "microsoft-power-bi-oauth2-cc": {
             "file": "catalog/microsoft-power-bi-oauth2-cc.json",
             "sha256": "0c16c3d172b9003705a2bd3ea0754eadc878fd6c573b2c877f50541acac492c3",
@@ -3034,12 +2922,12 @@
         },
         "microsoft-teams": {
             "file": "catalog/microsoft-teams.json",
-            "sha256": "c7685756f806f201c71d36fc7b9c1f3a7758630eccf5bf6086adaf46b692f2b3",
+            "sha256": "12fbae83f3fa0c990d09ef1e5173587a51a8af582b666eef5cc735261c800b4d",
             "counts": {
-                "actions": 0,
-                "syncs": 17,
-                "functions": 86,
-                "tools": 86
+                "actions": 25,
+                "syncs": 10,
+                "functions": 0,
+                "tools": 0
             }
         },
         "microsoft-teams-bot": {
@@ -3067,12 +2955,12 @@
         },
         "millionverifier": {
             "file": "catalog/millionverifier.json",
-            "sha256": "788a78ee536924113e1443929d0491849791c7bbc8423e426ae0c4e8e59a323b",
+            "sha256": "9195c83aca1a83efcfa4f11969d3b084102a22ae4ffd8a0128d3420c6fdc0d26",
             "counts": {
-                "actions": 0,
+                "actions": 7,
                 "syncs": 1,
-                "functions": 7,
-                "tools": 7
+                "functions": 0,
+                "tools": 0
             }
         },
         "miro-scim": {
@@ -3097,12 +2985,12 @@
         },
         "mixpanel": {
             "file": "catalog/mixpanel.json",
-            "sha256": "4be55a619cbce0431836e287b7f6735c4f7a11c0245c71b665b98a715ee58641",
+            "sha256": "a13e12f18ac0f3bbde42829b4c6fca2fa831785e0abe8771b53e31b2f26d2264",
             "counts": {
-                "actions": 0,
-                "syncs": 9,
-                "functions": 48,
-                "tools": 48
+                "actions": 34,
+                "syncs": 5,
+                "functions": 0,
+                "tools": 0
             }
         },
         "modmed": {
@@ -3137,22 +3025,22 @@
         },
         "monday": {
             "file": "catalog/monday.json",
-            "sha256": "7789cccc1e40a3687b67f82cc2c7d3f7a46c8c255c30ceb3b41a63dd9602e8c7",
+            "sha256": "97d34b17d5e3789d2438f87c81ebbf18adb19c9f9a4ee9444d48243c8f7a2061",
             "counts": {
-                "actions": 0,
-                "syncs": 2,
-                "functions": 40,
-                "tools": 40
+                "actions": 38,
+                "syncs": 9,
+                "functions": 0,
+                "tools": 0
             }
         },
         "mural": {
             "file": "catalog/mural.json",
-            "sha256": "11c300b3d893a2c239cdc0b6039973c143f946d54ded9658cd70db4973f66a22",
+            "sha256": "aaeb9199a91feeae73391781351ab0ab2bd1f2ec93d7f62a9bb3812b8b5baec4",
             "counts": {
-                "actions": 0,
-                "syncs": 10,
-                "functions": 90,
-                "tools": 90
+                "actions": 51,
+                "syncs": 3,
+                "functions": 0,
+                "tools": 0
             }
         },
         "nable-ncentral": {
@@ -3165,16 +3053,6 @@
                 "tools": 65
             }
         },
-        "namely": {
-            "file": "catalog/namely.json",
-            "sha256": "d528ed84b250682a535abcd5066edd96ea185e97227e38208d893522b17ccfa1",
-            "counts": {
-                "actions": 0,
-                "syncs": 9,
-                "functions": 42,
-                "tools": 42
-            }
-        },
         "namely-pat": {
             "file": "catalog/namely-pat.json",
             "sha256": "a9f775170792d918927fa1d104ec4533ca27ac02ff495a6b1a893f8a6a36f0d9",
@@ -3183,16 +3061,6 @@
                 "syncs": 1,
                 "functions": 0,
                 "tools": 0
-            }
-        },
-        "netsuite": {
-            "file": "catalog/netsuite.json",
-            "sha256": "81e620a372c50e9077b207310e0381e837349188f292389835a5a16bd127c801",
-            "counts": {
-                "actions": 0,
-                "syncs": 16,
-                "functions": 193,
-                "tools": 193
             }
         },
         "netsuite-tba": {
@@ -3207,12 +3075,12 @@
         },
         "next-cloud-ocs": {
             "file": "catalog/next-cloud-ocs.json",
-            "sha256": "3122ae08c2c1d3c4a8ee4dcd7ae309a322954d3183bf483166e98370b783e4e3",
+            "sha256": "2e77d9a8c8b4ec4cd0d6a18f061c338110544c717dccfdaeb3bf42265e4b323b",
             "counts": {
                 "actions": 0,
-                "syncs": 10,
-                "functions": 46,
-                "tools": 46
+                "syncs": 1,
+                "functions": 0,
+                "tools": 0
             }
         },
         "nexthink": {
@@ -3227,12 +3095,12 @@
         },
         "ninety-io": {
             "file": "catalog/ninety-io.json",
-            "sha256": "24a954b6d17f2693523d780ed2195c2f7ceabe4ef83cdf0a5d6ea3cc8fa8a57c",
+            "sha256": "84550bd095db2494244d2122255ffc3d1513c5b9d591305535cb74b66be85056",
             "counts": {
-                "actions": 0,
-                "syncs": 10,
-                "functions": 45,
-                "tools": 45
+                "actions": 25,
+                "syncs": 5,
+                "functions": 0,
+                "tools": 0
             }
         },
         "ninjaone-rmm-oauth2": {
@@ -3257,12 +3125,12 @@
         },
         "notion": {
             "file": "catalog/notion.json",
-            "sha256": "e04ada22a7b055f8d6734fc8cff54a235bb1891cbb0c0291b519d76ddac0e7f1",
+            "sha256": "f74d935233e275ac9a351795d2ed7fd4417223caf87825410ab326daa6538a54",
             "counts": {
-                "actions": 0,
-                "syncs": 8,
-                "functions": 56,
-                "tools": 56
+                "actions": 44,
+                "syncs": 5,
+                "functions": 0,
+                "tools": 0
             }
         },
         "notion-scim": {
@@ -3317,12 +3185,12 @@
         },
         "okta": {
             "file": "catalog/okta.json",
-            "sha256": "e18217a798c9a023fce8a91ed0a48aa10c75f4b3bfbfd95e770934a0a7963b8f",
+            "sha256": "e527d382f0015fa695ea481495b438e5ba03d8128f06ee9fe6b6ed3e8970ca38",
             "counts": {
-                "actions": 0,
-                "syncs": 10,
-                "functions": 50,
-                "tools": 50
+                "actions": 64,
+                "syncs": 11,
+                "functions": 0,
+                "tools": 0
             }
         },
         "okta-cc": {
@@ -3333,22 +3201,22 @@
         },
         "omnisend": {
             "file": "catalog/omnisend.json",
-            "sha256": "f4b59cc817eb316890260f4d20d7e5123efdc4c732b00a547f5917169115fa5b",
+            "sha256": "99e03e5339dbcd2b59319846237daecde9375ae1e94a44f20131822430f65d99",
             "counts": {
-                "actions": 0,
+                "actions": 82,
                 "syncs": 9,
-                "functions": 38,
-                "tools": 38
+                "functions": 0,
+                "tools": 0
             }
         },
         "one-drive": {
             "file": "catalog/one-drive.json",
-            "sha256": "2fdd65dfe2bdb078ab0df9c0ace0a3689e262971e81d8074ee7303e63f8d3388",
+            "sha256": "f9f2362cbdc22317121d9d6457ff7fd1dbc3628307d3aae0d4154dec1586c2f1",
             "counts": {
-                "actions": 0,
+                "actions": 20,
                 "syncs": 6,
-                "functions": 51,
-                "tools": 51
+                "functions": 0,
+                "tools": 0
             }
         },
         "one-drive-personal": {
@@ -3383,12 +3251,12 @@
         },
         "openai": {
             "file": "catalog/openai.json",
-            "sha256": "6f39c6fddabd2834b2c4a9b539a329fe8895142f9fd1eb8e73c535299362a574",
+            "sha256": "45eec30b5cf6269649accd3890ea00c7a437a69bc393cde4ecab0b2fba0d7760",
             "counts": {
-                "actions": 0,
-                "syncs": 12,
-                "functions": 69,
-                "tools": 69
+                "actions": 29,
+                "syncs": 5,
+                "functions": 0,
+                "tools": 0
             }
         },
         "optum-real": {
@@ -3421,16 +3289,6 @@
                 "tools": 0
             }
         },
-        "orb": {
-            "file": "catalog/orb.json",
-            "sha256": "3087b46c60315b1af1874bab0eebf2c5ea22baae9e755d678dfc880a2e34b454",
-            "counts": {
-                "actions": 0,
-                "syncs": 25,
-                "functions": 157,
-                "tools": 157
-            }
-        },
         "ordinal": {
             "file": "catalog/ordinal.json",
             "sha256": "e4faa3bc95746988e87db20d2c5b254688cbf69170c73ee383f255c47fa3bc8b",
@@ -3453,32 +3311,32 @@
         },
         "outlook": {
             "file": "catalog/outlook.json",
-            "sha256": "4616f93fb057a5a3f8d901a9c135ead4558796f8edd4aa80856adaf593e4403f",
+            "sha256": "2007f0cf9eaf26e29c23acb70b53d2743c409f9c3ad492501127a0e00ed52531",
             "counts": {
-                "actions": 0,
-                "syncs": 1,
-                "functions": 145,
-                "tools": 145
+                "actions": 30,
+                "syncs": 4,
+                "functions": 0,
+                "tools": 0
             }
         },
         "pagerduty": {
             "file": "catalog/pagerduty.json",
-            "sha256": "cb2fdcd79f7a578aa5b61e35658f1b04cf700be1c6802813e26b9aaa844eac58",
+            "sha256": "d1630ae59a84194736f748763ae554693673b1eb701a62881d27ae0b1d4da470",
             "counts": {
-                "actions": 0,
-                "syncs": 10,
-                "functions": 230,
-                "tools": 230
+                "actions": 91,
+                "syncs": 12,
+                "functions": 0,
+                "tools": 0
             }
         },
         "paligo": {
             "file": "catalog/paligo.json",
-            "sha256": "3a25e0d04744533934d085a51ce14a1b467c4c259f3bbf6dc413d075ef0d2ad2",
+            "sha256": "e690c145e6f67900ca7b45465fc00372ead2267aaa85f9853df2f4e643850e6c",
             "counts": {
                 "actions": 0,
-                "syncs": 17,
-                "functions": 69,
-                "tools": 69
+                "syncs": 16,
+                "functions": 68,
+                "tools": 68
             }
         },
         "pave": {
@@ -3523,22 +3381,22 @@
         },
         "paylocity": {
             "file": "catalog/paylocity.json",
-            "sha256": "155a52c4f80ada1b3bae5fbd7ba46435e1be270355b45872584d3e2f88e796e1",
+            "sha256": "413f035903fa6ff435d49993e57e6542c3606080b111fd38972ed48b78d5e285",
             "counts": {
                 "actions": 0,
-                "syncs": 10,
-                "functions": 36,
-                "tools": 36
+                "syncs": 1,
+                "functions": 0,
+                "tools": 0
             }
         },
         "paypal": {
             "file": "catalog/paypal.json",
-            "sha256": "56340fb82a4586f5ae30b5356bb185f75e381bc2940f75d79d8ef71fbad64675",
+            "sha256": "adfb8b6fc1caf444e8d1ed138d99532b551822047e8c28f3042b9875c84ed30c",
             "counts": {
-                "actions": 0,
-                "syncs": 10,
-                "functions": 50,
-                "tools": 50
+                "actions": 34,
+                "syncs": 6,
+                "functions": 0,
+                "tools": 0
             }
         },
         "paypal-sandbox": {
@@ -3546,12 +3404,12 @@
         },
         "pennylane": {
             "file": "catalog/pennylane.json",
-            "sha256": "098ba39c99b2d48aee78cb64d285c364aa7732b17d3e574ebc9e87b4ffb913ff",
+            "sha256": "80219c7db9ca882d9efa3c074bc0a9b0c90d7a56082bd415e292c78d73302c66",
             "counts": {
-                "actions": 0,
-                "syncs": 10,
-                "functions": 50,
-                "tools": 50
+                "actions": 127,
+                "syncs": 25,
+                "functions": 0,
+                "tools": 0
             }
         },
         "peopledatalabs": {
@@ -3586,12 +3444,12 @@
         },
         "personio-v2": {
             "file": "catalog/personio-v2.json",
-            "sha256": "6a518933848a832e6247763945bba60a8ab14ee1b1af0623fa6a91b11c809248",
+            "sha256": "04728f4865b1a938edcb17cfc26584a4c1fb9e0819e29d23ca7df1f078b96ddc",
             "counts": {
                 "actions": 0,
                 "syncs": 23,
-                "functions": 74,
-                "tools": 74
+                "functions": 75,
+                "tools": 75
             }
         },
         "phrase": {
@@ -3606,32 +3464,32 @@
         },
         "pinterest": {
             "file": "catalog/pinterest.json",
-            "sha256": "b6b8db135398500dbc1d6a3e2cdebad100acb17ab677d3d6da7dbac64e172a11",
+            "sha256": "22aa99874736dca073d2da8a75d9ecb49bf52c2c0a8a172ba382bf55c6d197a2",
             "counts": {
-                "actions": 0,
-                "syncs": 10,
-                "functions": 50,
-                "tools": 50
+                "actions": 106,
+                "syncs": 21,
+                "functions": 0,
+                "tools": 0
             }
         },
         "pipedrive": {
             "file": "catalog/pipedrive.json",
-            "sha256": "87605196f9106194110eef68145648ef4b7730c48efac5d3ce9da9c3fbb95e6a",
+            "sha256": "4a260cabf10027c4360c88c634110519d5451a04fae05698c55b7b98d174ce11",
             "counts": {
-                "actions": 0,
+                "actions": 47,
                 "syncs": 10,
-                "functions": 198,
-                "tools": 198
+                "functions": 0,
+                "tools": 0
             }
         },
         "pipelinecrm": {
             "file": "catalog/pipelinecrm.json",
-            "sha256": "347c1a63d42af6ae2e3504556638fad151672d5c3ddec3dd815c396fa57e3d0a",
+            "sha256": "2b20b36abc415f1812db42d144a18c5bff2f2e0a7261bf01e853b42a0a117db9",
             "counts": {
-                "actions": 0,
-                "syncs": 10,
-                "functions": 49,
-                "tools": 49
+                "actions": 78,
+                "syncs": 8,
+                "functions": 0,
+                "tools": 0
             }
         },
         "podscribe": {
@@ -3646,12 +3504,12 @@
         },
         "posthog": {
             "file": "catalog/posthog.json",
-            "sha256": "85912caf8e2b2f2f88fe233cd2cb3edf68a4a77f96036ce4361ca67a51230ce4",
+            "sha256": "5131d94bfbcf30eac53e52d4502af77aae3e75a364328a561e35893ae9245038",
             "counts": {
-                "actions": 0,
-                "syncs": 10,
-                "functions": 50,
-                "tools": 50
+                "actions": 66,
+                "syncs": 14,
+                "functions": 0,
+                "tools": 0
             }
         },
         "posthog-capture": {
@@ -3666,12 +3524,12 @@
         },
         "prive": {
             "file": "catalog/prive.json",
-            "sha256": "1c4b14267c616ffdc980a1c412312e721da9ff523322f1e06842770079512837",
+            "sha256": "d4ae6f4587499fc8f220a24d234a13195881aca4d5e567d5963c17059e62e86b",
             "counts": {
                 "actions": 0,
                 "syncs": 16,
-                "functions": 55,
-                "tools": 55
+                "functions": 54,
+                "tools": 54
             }
         },
         "productboard": {
@@ -3686,7 +3544,7 @@
         },
         "prospeo": {
             "file": "catalog/prospeo.json",
-            "sha256": "76699583b741414c1c1aab93948be72fb522a8a1878fecb4fd91d6cbf94d6065",
+            "sha256": "b89b99213a1795aa8562d9a8bdf673bd36e41b4153487d74a5af8b0f96d49709",
             "counts": {
                 "actions": 0,
                 "syncs": 2,
@@ -3746,12 +3604,12 @@
         },
         "quickbooks": {
             "file": "catalog/quickbooks.json",
-            "sha256": "c94aa0f56fda37d508123c573cdc7b131c6fad05cfc73c1eea7e02ff532148b7",
+            "sha256": "81cc572f5a91eea66ece0f7d929fe7663c8904418aae2612831f110ea6dd4d55",
             "counts": {
-                "actions": 0,
-                "syncs": 1,
-                "functions": 6,
-                "tools": 6
+                "actions": 50,
+                "syncs": 14,
+                "functions": 0,
+                "tools": 0
             }
         },
         "quickbooks-sandbox": {
@@ -3759,22 +3617,22 @@
         },
         "quipteams": {
             "file": "catalog/quipteams.json",
-            "sha256": "f86235794feddf128c05cb23ea5d13e577f09c61543370d3dfc22ffa490b2f23",
+            "sha256": "06151f8a6e87918a4cbcd06866763cc29357895a2aca5f2b34550cf638a8c8f2",
             "counts": {
                 "actions": 0,
                 "syncs": 8,
-                "functions": 27,
-                "tools": 27
+                "functions": 26,
+                "tools": 26
             }
         },
         "ramp": {
             "file": "catalog/ramp.json",
-            "sha256": "c94da7010a90765c22a6d23f503d3757d3b0644f17ef8d0b456109754cd05c21",
+            "sha256": "991a1f85fc7f167e8f09c86fe5b7c5de329d3f7a87d7891f433b5320795eddeb",
             "counts": {
-                "actions": 0,
-                "syncs": 10,
-                "functions": 50,
-                "tools": 50
+                "actions": 91,
+                "syncs": 11,
+                "functions": 0,
+                "tools": 0
             }
         },
         "ramp-sandbox": {
@@ -3822,12 +3680,12 @@
         },
         "recharge": {
             "file": "catalog/recharge.json",
-            "sha256": "fa980026c1f9471a30fdfe40476a7ef721e9d6946e01c9968626c47ebb65783a",
+            "sha256": "8882da07bae7e90ae07f14197653c6ddb346a9bfa9410cf9c8381220854dd540",
             "counts": {
-                "actions": 0,
-                "syncs": 10,
-                "functions": 48,
-                "tools": 48
+                "actions": 1,
+                "syncs": 1,
+                "functions": 0,
+                "tools": 0
             }
         },
         "recruitee": {
@@ -3842,12 +3700,12 @@
         },
         "recruiterflow": {
             "file": "catalog/recruiterflow.json",
-            "sha256": "6876b4b98ab57a8f8ba568343ea2c00b72f0650f1d036f4b7297ab80ccbb26c6",
+            "sha256": "e269d42fdc161a69e24bcd1179463218dadf8eee95cde54e02e6b3962cdc82c2",
             "counts": {
-                "actions": 0,
-                "syncs": 10,
-                "functions": 50,
-                "tools": 50
+                "actions": 4,
+                "syncs": 11,
+                "functions": 0,
+                "tools": 0
             }
         },
         "redo": {
@@ -3872,12 +3730,12 @@
         },
         "resend": {
             "file": "catalog/resend.json",
-            "sha256": "7e3d8ee9ae77cb3d63a41a87c4074fe1d268ec3277cd709eb64f426a7e227192",
+            "sha256": "ad5df1071654f67f1187a09bbc2e06730f1bcd25e6eddd46f2e240b9030fd3cf",
             "counts": {
-                "actions": 0,
-                "syncs": 10,
-                "functions": 46,
-                "tools": 46
+                "actions": 80,
+                "syncs": 0,
+                "functions": 0,
+                "tools": 0
             }
         },
         "resova": {
@@ -3902,12 +3760,12 @@
         },
         "ring-central": {
             "file": "catalog/ring-central.json",
-            "sha256": "18e6eedb1c8e1e9706f013b4ff899dc2dc2304e4c306a792f36e4c01bc25de2f",
+            "sha256": "39f256de9915a02c8e7e76b4013757483a5197756ae131fa0d33f18912f2acb9",
             "counts": {
-                "actions": 0,
-                "syncs": 10,
-                "functions": 50,
-                "tools": 50
+                "actions": 4,
+                "syncs": 2,
+                "functions": 0,
+                "tools": 0
             }
         },
         "ring-central-sandbox": {
@@ -3975,12 +3833,12 @@
         },
         "salesforce": {
             "file": "catalog/salesforce.json",
-            "sha256": "0a6123a65199816d112c1537881da06f75126eeff5416c9cbe29a54927a24951",
+            "sha256": "6cce505d30dafa7e87d0f2ce316187e891ab9e401c17d187894d2ebae5db4902",
             "counts": {
-                "actions": 0,
-                "syncs": 0,
-                "functions": 13,
-                "tools": 13
+                "actions": 28,
+                "syncs": 8,
+                "functions": 0,
+                "tools": 0
             }
         },
         "salesforce-sandbox": {
@@ -4038,42 +3896,35 @@
         },
         "sendgrid": {
             "file": "catalog/sendgrid.json",
-            "sha256": "13efe91450fcb2520c99d2e14cb0865af91455672e71a0321de2d46e78db1659",
+            "sha256": "72f5c8658a3ebaf9a08be9b77ec620340a465898019ebe4c9ff183f8e18b927e",
             "counts": {
-                "actions": 0,
-                "syncs": 10,
-                "functions": 50,
-                "tools": 50
+                "actions": 53,
+                "syncs": 8,
+                "functions": 0,
+                "tools": 0
             }
         },
         "sentry": {
             "file": "catalog/sentry.json",
-            "sha256": "8dbc8672bf589e939fd0f87d64edbbb5e91033f00f60aa9aef0f9e33d14e3d22",
+            "sha256": "d386b01ba0d933a03f6ae12ec8a6e9fed853e7d69674212906994f190801b994",
             "counts": {
-                "actions": 0,
-                "syncs": 10,
-                "functions": 182,
-                "tools": 182
+                "actions": 69,
+                "syncs": 9,
+                "functions": 0,
+                "tools": 0
             }
         },
         "sentry-oauth": {
-            "file": "catalog/sentry-oauth.json",
-            "sha256": "2dc689cc6c4fa171a3c21e6f090aa77b5ad5d16e39799c94404ba9077e652ad6",
-            "counts": {
-                "actions": 0,
-                "syncs": 10,
-                "functions": 280,
-                "tools": 280
-            }
+            "aliasOf": "sentry"
         },
         "servicenow": {
             "file": "catalog/servicenow.json",
-            "sha256": "b2676636d857e45740952d34481278498c62075e086bf360345c17d5c7673b48",
+            "sha256": "ed094cd3d1a60a6af0fd0b344a0e2fd0fc6e5e8617bb59359e32ac00eeac7077",
             "counts": {
-                "actions": 0,
-                "syncs": 17,
-                "functions": 118,
-                "tools": 118
+                "actions": 40,
+                "syncs": 10,
+                "functions": 0,
+                "tools": 0
             }
         },
         "setmore": {
@@ -4088,32 +3939,32 @@
         },
         "sharepoint-online": {
             "file": "catalog/sharepoint-online.json",
-            "sha256": "74b787a596cc68afa9d98525ed614466a808ba94554a89227b31566f0c89f441",
+            "sha256": "282d2a010f40f6758634ecd21a4ecc79737cb3a0908f5e1d4b1da00f36a75eb8",
             "counts": {
-                "actions": 0,
-                "syncs": 5,
-                "functions": 34,
-                "tools": 34
+                "actions": 53,
+                "syncs": 15,
+                "functions": 0,
+                "tools": 0
             }
         },
         "shipbob-pat": {
             "file": "catalog/shipbob-pat.json",
-            "sha256": "811c07840e228e13e6e091b00455792b24fb34ad02d42602e93476b7c8befc37",
+            "sha256": "902f5b25f578b5c4937a7162150ae3f4b1f61eafe1427b9f70800294142f25c2",
             "counts": {
                 "actions": 0,
                 "syncs": 16,
-                "functions": 91,
-                "tools": 91
+                "functions": 90,
+                "tools": 90
             }
         },
         "shippo": {
             "file": "catalog/shippo.json",
-            "sha256": "38f7d0b91d511592719157114eb367b4357de81ace214aa31201fb4b6c9f64ed",
+            "sha256": "3c98d9e00023604cc60cbf0ad4903407494c90cb27e91c351a42c47a794a6122",
             "counts": {
                 "actions": 0,
                 "syncs": 20,
-                "functions": 87,
-                "tools": 87
+                "functions": 86,
+                "tools": 86
             }
         },
         "shipstation": {
@@ -4128,12 +3979,12 @@
         },
         "shopify": {
             "file": "catalog/shopify.json",
-            "sha256": "0f1a7fd23b987e45455312cab8d9ebfb3f32aacb5455b484132ce957f85ce653",
+            "sha256": "3de33c0aa8e799d117f7f8495078c7d4b22acaa60e8de9b5afd1154fcee51449",
             "counts": {
-                "actions": 0,
-                "syncs": 2,
-                "functions": 11,
-                "tools": 11
+                "actions": 133,
+                "syncs": 17,
+                "functions": 0,
+                "tools": 0
             }
         },
         "shopify-partner": {
@@ -4144,16 +3995,6 @@
                 "syncs": 2,
                 "functions": 0,
                 "tools": 0
-            }
-        },
-        "shopline": {
-            "file": "catalog/shopline.json",
-            "sha256": "95a9590f1a8a18a38ee5c3dbcf75752f5d440af3c4f2230eb4abd9f16ea686cd",
-            "counts": {
-                "actions": 0,
-                "syncs": 10,
-                "functions": 99,
-                "tools": 99
             }
         },
         "shopline-oauth": {
@@ -4168,32 +4009,32 @@
         },
         "shopvox": {
             "file": "catalog/shopvox.json",
-            "sha256": "80c8df8828c6bc80f62a9dc33bb673282e9c1a24b25161e8de5f292f313aff1c",
+            "sha256": "f18e1b984a25f0a4928ce8b791a6d430f423546f1f9c8b976b457cdbfec2030e",
             "counts": {
                 "actions": 0,
                 "syncs": 12,
-                "functions": 39,
-                "tools": 39
+                "functions": 40,
+                "tools": 40
             }
         },
         "shopware": {
             "file": "catalog/shopware.json",
-            "sha256": "8342f904292a8b731bf08db6a607f00c37cdfd83bdd05996addd4017e9717284",
+            "sha256": "50580c6f1f33b8fd0f0f582d6a635e416f5e8bcce3df5f22ed3f4a220223a39d",
             "counts": {
                 "actions": 0,
                 "syncs": 21,
-                "functions": 82,
-                "tools": 82
+                "functions": 81,
+                "tools": 81
             }
         },
         "shortcut": {
             "file": "catalog/shortcut.json",
-            "sha256": "e068499ea28ea3276dc8f2df73fe1d3a9906813b30dea5bd22092e65cbd72ce9",
+            "sha256": "994be2fb1d943b7182d0b1e95599cbc497dfc8c3b902edd62a878aebb83c4563",
             "counts": {
-                "actions": 0,
-                "syncs": 10,
-                "functions": 128,
-                "tools": 128
+                "actions": 45,
+                "syncs": 11,
+                "functions": 0,
+                "tools": 0
             }
         },
         "simpplr": {
@@ -4208,12 +4049,12 @@
         },
         "slack": {
             "file": "catalog/slack.json",
-            "sha256": "e38b648a1be1aba8e902ca69b28fb8a407a32507ca59e91e44908694ef27f83f",
+            "sha256": "69708d745f6dec054c8bccb79c70ab47f463405fb0907b42062e0963eaff87b7",
             "counts": {
-                "actions": 0,
-                "syncs": 15,
-                "functions": 79,
-                "tools": 79
+                "actions": 53,
+                "syncs": 4,
+                "functions": 0,
+                "tools": 0
             }
         },
         "slack-app-configuration": {
@@ -4238,22 +4079,12 @@
         },
         "smartsheet": {
             "file": "catalog/smartsheet.json",
-            "sha256": "eebdd4d09459ee603db5ae6e789c2bb52d1349366d668a73fdf288189d2e2991",
+            "sha256": "9e126f12f06228e5facddffa2732126c872e825d6716f3237d4b6e90073bf228",
             "counts": {
-                "actions": 0,
-                "syncs": 10,
-                "functions": 50,
-                "tools": 50
-            }
-        },
-        "snowflake": {
-            "file": "catalog/snowflake.json",
-            "sha256": "f2423e778cd0ef295209c52848edabc79f3ed8d204410e7e4eadf58648fd46a6",
-            "counts": {
-                "actions": 0,
-                "syncs": 3,
-                "functions": 9,
-                "tools": 9
+                "actions": 3,
+                "syncs": 1,
+                "functions": 0,
+                "tools": 0
             }
         },
         "snowflake-jwt": {
@@ -4278,12 +4109,12 @@
         },
         "spotify": {
             "file": "catalog/spotify.json",
-            "sha256": "cfa65d57dea335a59b6274f8a0597ef4d6dbcad39e4eb1f90236a149d4ecb828",
+            "sha256": "b35943f1b2d1df023a6c5f3f47c3436c897d100a96f90d5c9006e918e8fdaaa7",
             "counts": {
-                "actions": 0,
-                "syncs": 10,
-                "functions": 50,
-                "tools": 50
+                "actions": 41,
+                "syncs": 9,
+                "functions": 0,
+                "tools": 0
             }
         },
         "squarespace": {
@@ -4298,12 +4129,12 @@
         },
         "squareup": {
             "file": "catalog/squareup.json",
-            "sha256": "368c91b3867059c86640c63d9d72a7d33eb07e3f3c5f8879e321553a2337f094",
+            "sha256": "fb5cd421b569b5a3ecbbdd2c7e3b326a0a56103f5572847b4bc0ad0fd731730f",
             "counts": {
-                "actions": 0,
-                "syncs": 10,
-                "functions": 49,
-                "tools": 49
+                "actions": 42,
+                "syncs": 9,
+                "functions": 0,
+                "tools": 0
             }
         },
         "squareup-sandbox": {
@@ -4361,22 +4192,22 @@
         },
         "strava-web": {
             "file": "catalog/strava-web.json",
-            "sha256": "b9b02f791ad9d46f0e4da1bd3ad767561cb6d522c04cec6a44737b7a1ae19d9f",
+            "sha256": "648ad8ff95be8a57b329558f77c197bdcfba8996839e191a1f965dd7fb593308",
             "counts": {
-                "actions": 0,
-                "syncs": 10,
-                "functions": 31,
-                "tools": 31
+                "actions": 27,
+                "syncs": 6,
+                "functions": 0,
+                "tools": 0
             }
         },
         "stripe": {
             "file": "catalog/stripe.json",
-            "sha256": "3ec287c6dcd220dd3579bb85e1f136d61ec8b640ef83a53a9ffc35e9888e4eed",
+            "sha256": "9256f5df8373a0a8173273ebe508670e054ed6a8dd529ce2464c84deb10bf3e4",
             "counts": {
-                "actions": 0,
-                "syncs": 30,
-                "functions": 151,
-                "tools": 151
+                "actions": 59,
+                "syncs": 12,
+                "functions": 0,
+                "tools": 0
             }
         },
         "stripe-api-key": {
@@ -4393,12 +4224,12 @@
         },
         "supabase": {
             "file": "catalog/supabase.json",
-            "sha256": "a27ab45b7ad9097b92421c00f90d4a53c14d8192af4a7b515e1432fe3a8b41c1",
+            "sha256": "56e753f6fe8ee90f4a7a25c1e986162430094d333938ce3d6c688f01800f3915",
             "counts": {
-                "actions": 0,
-                "syncs": 8,
-                "functions": 40,
-                "tools": 40
+                "actions": 27,
+                "syncs": 4,
+                "functions": 0,
+                "tools": 0
             }
         },
         "tailscale": {
@@ -4433,12 +4264,12 @@
         },
         "teamtailor": {
             "file": "catalog/teamtailor.json",
-            "sha256": "aeb923e2c352fa6ce43a51ab2f1866d346e8b81a6cacbc5ec5b4261111fb415b",
+            "sha256": "a9bc8d5fe7d06f19a47a80f3f780d1919845a4281fdbc15c84aeca7adc93dd52",
             "counts": {
                 "actions": 0,
-                "syncs": 10,
-                "functions": 49,
-                "tools": 49
+                "syncs": 1,
+                "functions": 0,
+                "tools": 0
             }
         },
         "teamwork": {
@@ -4473,32 +4304,32 @@
         },
         "ticktick": {
             "file": "catalog/ticktick.json",
-            "sha256": "2c7b3f6c3b8939e2f607b593270dfce6b9558b5a4dd65975e93cd8053a829683",
+            "sha256": "bed153845c214974695185b00eceb7deb2f99b32932ca4f850d70ca26b4ec0dc",
             "counts": {
-                "actions": 0,
-                "syncs": 10,
-                "functions": 43,
-                "tools": 43
+                "actions": 34,
+                "syncs": 2,
+                "functions": 0,
+                "tools": 0
             }
         },
         "tiktok-accounts": {
             "file": "catalog/tiktok-accounts.json",
-            "sha256": "6b628fc5a3129b19cbd51b9990ca87381afc9c746260eca7cf601348455eaf94",
+            "sha256": "4eb1854e9aaea3f10d56eae2703eeffeda381ac51c4f90fc90685ecf33b4d16c",
             "counts": {
-                "actions": 0,
-                "syncs": 0,
-                "functions": 1,
-                "tools": 1
+                "actions": 6,
+                "syncs": 2,
+                "functions": 0,
+                "tools": 0
             }
         },
         "tiktok-ads": {
             "file": "catalog/tiktok-ads.json",
-            "sha256": "0b8f1ca902c970fe0ef5d300f5ac9aabf530c6f5e3ce122258f7674c111f3941",
+            "sha256": "5d4b65696c3ab7d85a520eee0e37e6b876a3f041b9b78f477bdb58023c1f3970",
             "counts": {
-                "actions": 0,
-                "syncs": 7,
-                "functions": 45,
-                "tools": 45
+                "actions": 57,
+                "syncs": 10,
+                "functions": 0,
+                "tools": 0
             }
         },
         "tiktok-personal": {
@@ -4523,12 +4354,12 @@
         },
         "timetastic": {
             "file": "catalog/timetastic.json",
-            "sha256": "eafb27f49329234b5f6d93b4a92afe77c324aae7b2f9bb7f6d79385fdfa43ee2",
+            "sha256": "0bcc958436fcff0844eed752526ca590e1dcb613dc245c50336d71b3ae8d9699",
             "counts": {
-                "actions": 0,
-                "syncs": 9,
-                "functions": 42,
-                "tools": 42
+                "actions": 40,
+                "syncs": 7,
+                "functions": 0,
+                "tools": 0
             }
         },
         "tldv": {
@@ -4543,12 +4374,12 @@
         },
         "todoist": {
             "file": "catalog/todoist.json",
-            "sha256": "74cb944ad310942108c7e74c4d6096a097b13f691e8555befac4d012d60fad37",
+            "sha256": "7782cb28882ca4949bc980a2af0d53653f2499da8f6fc9d870c9521c062b07b1",
             "counts": {
-                "actions": 0,
-                "syncs": 10,
-                "functions": 48,
-                "tools": 48
+                "actions": 37,
+                "syncs": 5,
+                "functions": 0,
+                "tools": 0
             }
         },
         "toggl": {
@@ -4563,22 +4394,22 @@
         },
         "tracify": {
             "file": "catalog/tracify.json",
-            "sha256": "9d0a5a3fb4c84a8206809b2238ed3a94b91e94a6f7073b28e7e9ca697dd28427",
+            "sha256": "7db5bbffe93af792f0dbd782cbe45a584265f5ca390b9bebaf274f3d0a8d4ff6",
             "counts": {
-                "actions": 0,
-                "syncs": 3,
-                "functions": 16,
-                "tools": 16
+                "actions": 8,
+                "syncs": 4,
+                "functions": 0,
+                "tools": 0
             }
         },
         "trading-economics": {
             "file": "catalog/trading-economics.json",
-            "sha256": "8cf190be4756f880452163be5b6811ad09740bf4040d9e80111b86db00fe5ffd",
+            "sha256": "bfd64d01c876e75633a110e60c7e9e858619d5eeab18d99cee0c2ba915fd9a85",
             "counts": {
                 "actions": 0,
-                "syncs": 31,
-                "functions": 86,
-                "tools": 86
+                "syncs": 21,
+                "functions": 76,
+                "tools": 76
             }
         },
         "transporeon-carrier-basic": {
@@ -4593,12 +4424,12 @@
         },
         "trello": {
             "file": "catalog/trello.json",
-            "sha256": "6a617ee5af689f9617263b621b60067a1ceb069e45d01426f4fccd843906a15c",
+            "sha256": "7e9e1d0997f2192ccc18ba6de8e361e6845ddcf750e06eaab31890ba77df36df",
             "counts": {
-                "actions": 0,
-                "syncs": 9,
-                "functions": 104,
-                "tools": 104
+                "actions": 42,
+                "syncs": 10,
+                "functions": 0,
+                "tools": 0
             }
         },
         "trigger-dev": {
@@ -4613,42 +4444,42 @@
         },
         "tripletex": {
             "file": "catalog/tripletex.json",
-            "sha256": "13e02d352ac67d919a0ad054a0d73bf42f6b4681920310e3c809d86c004eb837",
+            "sha256": "3a1a9eedbb1fc85194273587b2ab9c105489c98816ef57469ffb463f45019cbf",
             "counts": {
-                "actions": 0,
-                "syncs": 10,
-                "functions": 79,
-                "tools": 79
+                "actions": 45,
+                "syncs": 9,
+                "functions": 0,
+                "tools": 0
             }
         },
         "twilio": {
             "file": "catalog/twilio.json",
-            "sha256": "5eb45a38910bc177154c30349674b3afc853f9cd83358c11ed0b51d0d51ab29a",
+            "sha256": "98ae4606e9df9c769c5dfe107ea450f5bda9a259b09f0e3bb1aed95cc2a497cf",
             "counts": {
-                "actions": 0,
-                "syncs": 10,
-                "functions": 48,
-                "tools": 48
+                "actions": 52,
+                "syncs": 14,
+                "functions": 0,
+                "tools": 0
             }
         },
         "twitter-v2": {
             "file": "catalog/twitter-v2.json",
-            "sha256": "2e176639d5e3096cacff6858bb7efe1beb50505dc9c75885298c31ded6020549",
+            "sha256": "99fb998a0edb879ca1577e633ff543be1c131eed9b81d367d3842eab45bb674a",
             "counts": {
-                "actions": 0,
-                "syncs": 10,
-                "functions": 50,
-                "tools": 50
+                "actions": 25,
+                "syncs": 6,
+                "functions": 0,
+                "tools": 0
             }
         },
         "typeform": {
             "file": "catalog/typeform.json",
-            "sha256": "01c9d475edac8c2e11a244a6f33e0a18dda4b0422f89293655216e3ff3be5c17",
+            "sha256": "64e15ca7974b081cfc9acda796f53c6c454d505c7f7ea77fd9b301e4d6faa2b5",
             "counts": {
-                "actions": 0,
-                "syncs": 7,
-                "functions": 29,
-                "tools": 29
+                "actions": 26,
+                "syncs": 6,
+                "functions": 0,
+                "tools": 0
             }
         },
         "typefully-v2": {
@@ -4663,12 +4494,12 @@
         },
         "ukg-pro": {
             "file": "catalog/ukg-pro.json",
-            "sha256": "174a674e9bae79892aa3882450b5b307e7c6dafb6ee19459091a673ce68d4f1e",
+            "sha256": "a55de31c6a86494376d2f500833ea8028db18ebe101b350f3e480ec804434f0f",
             "counts": {
                 "actions": 0,
-                "syncs": 91,
-                "functions": 197,
-                "tools": 197
+                "syncs": 1,
+                "functions": 0,
+                "tools": 0
             }
         },
         "ukg-ready": {
@@ -4683,12 +4514,12 @@
         },
         "unanet": {
             "file": "catalog/unanet.json",
-            "sha256": "fe71e00e5139c9f79b49bb43f5a5ef0782fb18753b0a80b6dd9cf37acfbf72a5",
+            "sha256": "8f9b44d1680c3b778102d120e7a1e37a830f4a09b1098969cf54d47670fb7fbd",
             "counts": {
-                "actions": 0,
-                "syncs": 7,
-                "functions": 42,
-                "tools": 42
+                "actions": 9,
+                "syncs": 0,
+                "functions": 0,
+                "tools": 0
             }
         },
         "unipile": {
@@ -4763,12 +4594,12 @@
         },
         "wakatime": {
             "file": "catalog/wakatime.json",
-            "sha256": "198e28b50c98fb11c2e58c3499603f5ac0a5de6c009a79eb1d41c38388c459f3",
+            "sha256": "9c7aa3cec126e45bcbdb0579d316b66b2f7b410822285804ddbf85cbbe49da7e",
             "counts": {
-                "actions": 0,
-                "syncs": 10,
-                "functions": 49,
-                "tools": 49
+                "actions": 19,
+                "syncs": 4,
+                "functions": 0,
+                "tools": 0
             }
         },
         "wappalyzer": {
@@ -4783,12 +4614,12 @@
         },
         "wealthbox": {
             "file": "catalog/wealthbox.json",
-            "sha256": "15f47cc85ae17219c6421da011effe15e57f0562542a7a87c78db12c13d3295d",
+            "sha256": "2edfe0b48b8acc9edca1e1c0e5c39e0ab916b624c6bd3bcaa74e6c71767d1905",
             "counts": {
                 "actions": 0,
-                "syncs": 14,
-                "functions": 51,
-                "tools": 51
+                "syncs": 13,
+                "functions": 50,
+                "tools": 50
             }
         },
         "webinarjam": {
@@ -4823,12 +4654,12 @@
         },
         "whatsapp-business": {
             "file": "catalog/whatsapp-business.json",
-            "sha256": "6868723787c2c864ccd8d7f291f86576e492950ea6d432f231f55ab518f1304e",
+            "sha256": "e28fa5857bbd5f5698ab8281b4b9437953835cdef38c1f96cf290bb51ce28b0e",
             "counts": {
                 "actions": 0,
                 "syncs": 28,
-                "functions": 197,
-                "tools": 197
+                "functions": 188,
+                "tools": 188
             }
         },
         "whoop": {
@@ -4843,12 +4674,12 @@
         },
         "wildix-pbx": {
             "file": "catalog/wildix-pbx.json",
-            "sha256": "705836f502170a8a525481d82cfe24cba9aeb6631d18c62abf39af6cbd855245",
+            "sha256": "e072aaf1e9ff49c58f53be2a4b92af5d86ecfe931a87c582f713915b2f2045fd",
             "counts": {
                 "actions": 0,
-                "syncs": 10,
-                "functions": 46,
-                "tools": 46
+                "syncs": 1,
+                "functions": 0,
+                "tools": 0
             }
         },
         "wiza": {
@@ -4863,22 +4694,22 @@
         },
         "woocommerce": {
             "file": "catalog/woocommerce.json",
-            "sha256": "f27ab1fc133c8f40e4749f540438b87d332571ad11e4167c704f5bb0a7281935",
+            "sha256": "96f2b0f14d89effef7ed6c64f8672ecf39b3b11834e187b506bb22f31bfb4bef",
             "counts": {
-                "actions": 0,
-                "syncs": 10,
-                "functions": 49,
-                "tools": 49
+                "actions": 54,
+                "syncs": 8,
+                "functions": 0,
+                "tools": 0
             }
         },
         "workable": {
             "file": "catalog/workable.json",
-            "sha256": "5434c5de26ff4edf91982dacd9a590e0e75c4be126a5a93e2221346e5f691372",
+            "sha256": "74f70ddadd95c764e5d9865c526c498ba9ae6ee774faf68ab3f0dae037a12c10",
             "counts": {
-                "actions": 0,
-                "syncs": 10,
-                "functions": 65,
-                "tools": 65
+                "actions": 69,
+                "syncs": 24,
+                "functions": 0,
+                "tools": 0
             }
         },
         "workday": {
@@ -4899,22 +4730,22 @@
         },
         "workday-refresh-token": {
             "file": "catalog/workday-refresh-token.json",
-            "sha256": "dc6e4a0927f43aab4078e79bb438ff97958777a9004de149d5e841afb5407bb3",
+            "sha256": "d77ed8dea8957fbfb316b7ab4dc44a64daee1bab37f609f1ae46dcef0e0c2ed7",
             "counts": {
-                "actions": 0,
-                "syncs": 9,
-                "functions": 45,
-                "tools": 45
+                "actions": 15,
+                "syncs": 2,
+                "functions": 0,
+                "tools": 0
             }
         },
         "workos": {
             "file": "catalog/workos.json",
-            "sha256": "1efe96a1c8b808218fccd1c5980e59c273d573808225b078bd2b2ce5dd98d7bb",
+            "sha256": "d876907e5fbead73cbf3b230b9b74d581fe606ecf8252990c121effe0d0aace1",
             "counts": {
-                "actions": 0,
-                "syncs": 10,
-                "functions": 44,
-                "tools": 44
+                "actions": 40,
+                "syncs": 0,
+                "functions": 0,
+                "tools": 0
             }
         },
         "workpath": {
@@ -4929,22 +4760,22 @@
         },
         "wrike": {
             "file": "catalog/wrike.json",
-            "sha256": "a395a3b521a23498cdd366c0f7a9b4fbcf5b177badb1637cb44b2715b98b7fc7",
+            "sha256": "343e62d86deffaaf3dfdb7e88b37e75d50399290075c5bfd86102ae14bbb8278",
             "counts": {
-                "actions": 0,
-                "syncs": 10,
-                "functions": 148,
-                "tools": 148
+                "actions": 39,
+                "syncs": 5,
+                "functions": 0,
+                "tools": 0
             }
         },
         "xero": {
             "file": "catalog/xero.json",
-            "sha256": "e96cb5997c0e887407a70a474d2a3132496c4940ce6ac230c207ac406bc8546b",
+            "sha256": "8ab647ac06a794fee5de6b62ea25614b7e30f06040c523721a08fba2fa7d6aad",
             "counts": {
-                "actions": 0,
-                "syncs": 22,
-                "functions": 105,
-                "tools": 105
+                "actions": 33,
+                "syncs": 10,
+                "functions": 0,
+                "tools": 0
             }
         },
         "yotpo": {
@@ -4959,12 +4790,12 @@
         },
         "youcanbook-me": {
             "file": "catalog/youcanbook-me.json",
-            "sha256": "4dd8622408b156b1c1e45259c8a2815f4fe22539e95151302cfbce0d505ecaec",
+            "sha256": "6ec697d409c05629ca711fcf6d2c09e44aa801f3776d71e52c87f6c49ea0dab9",
             "counts": {
-                "actions": 0,
-                "syncs": 4,
-                "functions": 28,
-                "tools": 28
+                "actions": 8,
+                "syncs": 1,
+                "functions": 0,
+                "tools": 0
             }
         },
         "youcanbook-me-public": {
@@ -4979,22 +4810,22 @@
         },
         "youtube": {
             "file": "catalog/youtube.json",
-            "sha256": "07b011daeb220ca0a51537c86a68eddd92cd421b7d49abe5ece233996d2d8486",
+            "sha256": "1f35f083d463a201ff0c28876b9f0780aeb8cce2f2ea69c2c34211985314551f",
             "counts": {
-                "actions": 0,
-                "syncs": 10,
-                "functions": 48,
-                "tools": 48
+                "actions": 21,
+                "syncs": 6,
+                "functions": 0,
+                "tools": 0
             }
         },
         "zendesk": {
             "file": "catalog/zendesk.json",
-            "sha256": "6dfe4e62c64d3b505d868cfdd69642a4163e14c3b70d0f01f351ebf80f7ed577",
+            "sha256": "f31b34c56588bf073632b85ebee180f8b789f534d55cde4b1049897fc2368c54",
             "counts": {
-                "actions": 0,
-                "syncs": 66,
-                "functions": 364,
-                "tools": 364
+                "actions": 27,
+                "syncs": 12,
+                "functions": 0,
+                "tools": 0
             }
         },
         "zigpoll": {
@@ -5019,12 +4850,12 @@
         },
         "zoho-books": {
             "file": "catalog/zoho-books.json",
-            "sha256": "4cacfb6a71ccbc135d4eaa357e85f054d691e86f72e8ddd6452e95d5fe693ad4",
+            "sha256": "c17a7e2201c727767b20c4f8bf202fe8cf250b1152051eb45bdf04c89d169b7b",
             "counts": {
-                "actions": 0,
-                "syncs": 10,
-                "functions": 86,
-                "tools": 86
+                "actions": 71,
+                "syncs": 14,
+                "functions": 0,
+                "tools": 0
             }
         },
         "zoho-calendar": {
@@ -5039,72 +4870,72 @@
         },
         "zoho-crm": {
             "file": "catalog/zoho-crm.json",
-            "sha256": "77bf89823926375b6fac07361d66ff2f826e8f2d3264f2746c21bf6b3b833596",
+            "sha256": "d43448cf37014a628e276ce055e276b2f3eea28a7d57a70036363a5a10c0852a",
             "counts": {
-                "actions": 0,
+                "actions": 50,
                 "syncs": 10,
-                "functions": 45,
-                "tools": 45
+                "functions": 0,
+                "tools": 0
             }
         },
         "zoho-desk": {
             "file": "catalog/zoho-desk.json",
-            "sha256": "928ebe66b2f424b0080c7fa1bdf569ceb970badcd019bb4f5e43a4f3f0c4dc52",
+            "sha256": "5b9926a7b804d6238013ca339c813d2b47d46614c2ee89e39089114ceaa7d672",
             "counts": {
-                "actions": 0,
-                "syncs": 10,
-                "functions": 26,
-                "tools": 26
+                "actions": 14,
+                "syncs": 6,
+                "functions": 0,
+                "tools": 0
             }
         },
         "zoho-inventory": {
             "file": "catalog/zoho-inventory.json",
-            "sha256": "ef7df29290e07766444a5765b59e23e4e87acfba2a5930b14c3353eab5719749",
+            "sha256": "2f452a9a1641a1cd195829235994941d142921b289faaf0f47259b901c6e0d49",
             "counts": {
-                "actions": 0,
-                "syncs": 10,
-                "functions": 146,
-                "tools": 146
+                "actions": 61,
+                "syncs": 8,
+                "functions": 0,
+                "tools": 0
             }
         },
         "zoho-invoice": {
             "file": "catalog/zoho-invoice.json",
-            "sha256": "45aacff26084f7f2d2d8482216a8a70f0cc86f4dbff92d9fab279f55ce2ec3b2",
+            "sha256": "c4b06a378a67656df519decdc4fe104fbca267df84c3f40473e9e11f6fadb786",
             "counts": {
-                "actions": 0,
-                "syncs": 10,
-                "functions": 83,
-                "tools": 83
+                "actions": 51,
+                "syncs": 7,
+                "functions": 0,
+                "tools": 0
             }
         },
         "zoho-mail": {
             "file": "catalog/zoho-mail.json",
-            "sha256": "7310eebcb2787b23e14a8b8756bb9d69696eef9002a147de9c9b3dbd3334da54",
+            "sha256": "fa65a78477525398e51760ee78827a1c553f597a4f3de6800503e67153cba37f",
             "counts": {
-                "actions": 0,
-                "syncs": 8,
-                "functions": 45,
-                "tools": 45
+                "actions": 36,
+                "syncs": 5,
+                "functions": 0,
+                "tools": 0
             }
         },
         "zoho-people": {
             "file": "catalog/zoho-people.json",
-            "sha256": "85ef5350a6dd3ad79609071f40c9c98e2fab350449eb87132401a13de11abedb",
+            "sha256": "def4ef26568d86a7b2ad7bd87d6bc32f4ece5f3448296557f8160e004edf925e",
             "counts": {
-                "actions": 0,
-                "syncs": 10,
-                "functions": 46,
-                "tools": 46
+                "actions": 20,
+                "syncs": 9,
+                "functions": 0,
+                "tools": 0
             }
         },
         "zoho-recruit": {
             "file": "catalog/zoho-recruit.json",
-            "sha256": "5f057a8bf648c9f9c791ba1dde013cc9a8ea83fe0bcf452f882d106fe3662ded",
+            "sha256": "11743414218431baebba0e4cd52e7e7eb7d0dac7c1de67bf6efbfdc97cdcbefe",
             "counts": {
                 "actions": 0,
                 "syncs": 11,
-                "functions": 87,
-                "tools": 87
+                "functions": 88,
+                "tools": 88
             }
         },
         "zoom": {
@@ -5119,12 +4950,12 @@
         },
         "zoom-cc": {
             "file": "catalog/zoom-cc.json",
-            "sha256": "366e37483fa62a1e3e14bce9f6f8de5b259676655d1dd3c728e2ddfb33bb667f",
+            "sha256": "ba79b0cbdcae39bc95764b01a0d46e158b455256037e8a1fed3c2391a6475464",
             "counts": {
-                "actions": 0,
-                "syncs": 10,
-                "functions": 49,
-                "tools": 49
+                "actions": 13,
+                "syncs": 2,
+                "functions": 0,
+                "tools": 0
             }
         },
         "zoominfo": {

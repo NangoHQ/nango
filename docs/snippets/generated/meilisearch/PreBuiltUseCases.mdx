@@ -2,50 +2,10 @@
 
 | Function name | Description | Type |
 | - | - | - |
-| `sync-api-keys` | Nonsecret API-key inventory records for administration and audits, including authority, index access, expiration and descriptive metadata. | [Sync](/guides/syncs/sync-functions) |
-| `sync-batches` | Make processing batch identities, aggregate task counts, progress, and diagnostics available as a replicated dataset. | [Sync](/guides/syncs/sync-functions) |
-| `sync-documents` | Documents from a configured index, retaining their complete JSON attributes and optionally stored embeddings. | [Sync](/guides/syncs/sync-functions) |
-| `sync-index-settings` | Make the effective configuration of accessible indexes available as records keyed by index identifier, including search, indexing, chat, embedding and faceting settings. Credentials and custom embedder headers are excluded. | [Sync](/guides/syncs/sync-functions) |
-| `sync-indexes` | Index metadata records containing index identity, document primary key, and creation and update instants. | [Sync](/guides/syncs/sync-functions) |
-| `sync-tasks` | Make asynchronous task identities, lifecycle states, event times, and operation diagnostics available as a replicated dataset. | [Sync](/guides/syncs/sync-functions) |
-| `batch-delete-documents` | Enqueue deletion of up to 1000 document IDs from one index in a native batch. | [Tool](/guides/tools/customize-tools) |
-| `batch-search-documents` | Run up to 10 independent document searches in one native request and return one page for each query. A query error rejects the entire call. | [Tool](/guides/tools/customize-tools) |
-| `batch-upsert-documents` | Enqueue up to 100 documents for create-or-update processing in one index, using merge or replacement. | [Tool](/guides/tools/customize-tools) |
-| `cancel-task` | Request cancellation of one enqueued or processing task and return the cancellation request's task receipt. | [Tool](/guides/tools/customize-tools) |
-| `create-index` | Create an index, optionally selecting its document primary key, and return the submitted task. | [Tool](/guides/tools/customize-tools) |
-| `create-index-swap` | Exchange two indexes' documents, primary keys, settings and task-history references, returning a task receipt. | [Tool](/guides/tools/customize-tools) |
-| `delete-all-documents` | Enqueue permanent deletion of every document in an index while preserving settings and index metadata. | [Tool](/guides/tools/customize-tools) |
-| `delete-api-key` | Permanently delete an API-key resource by its nonsecret UUID, invalidating that key for authentication. | [Tool](/guides/tools/customize-tools) |
-| `delete-document` | Enqueue deletion of one document by its primary-key value, preserving its index and settings. | [Tool](/guides/tools/customize-tools) |
-| `delete-documents-by-filter` | Enqueue deletion of all documents matching a nonempty filter without deleting their index. | [Tool](/guides/tools/customize-tools) |
-| `delete-index` | Submit permanent deletion of an index, including its documents, settings and task history. | [Tool](/guides/tools/customize-tools) |
-| `get-api-key` | Get one API key's administrative metadata using its nonsecret UUID, without exposing its credential value. | [Tool](/guides/tools/customize-tools) |
-| `get-batch` | Get aggregate task counts, processing progress, and diagnostics for one processing batch. | [Tool](/guides/tools/customize-tools) |
-| `get-document` | Retrieve a document by its primary-key value, with optional field projection and stored vectors. | [Tool](/guides/tools/customize-tools) |
-| `get-health` | Read whether the instance is available or must be restarted by an administrator. | [Tool](/guides/tools/customize-tools) |
-| `get-index` | Get one index's identity, document primary key, and creation and update instants. | [Tool](/guides/tools/customize-tools) |
-| `get-index-filterable-attributes` | Get the filterable-attribute configuration of one index, including pattern-based filtering and facet-search features. | [Tool](/guides/tools/customize-tools) |
-| `get-index-ranking-rules` | Get an index's ordered ranking rules, including custom ascending and descending field rules. | [Tool](/guides/tools/customize-tools) |
-| `get-index-stats` | Get document and embedding counts, storage sizes in bytes, field distribution, and indexing status for one index. | [Tool](/guides/tools/customize-tools) |
-| `get-instance-statistics` | Get current database usage and statistics for every index, including document counts, field distribution, indexing status, and optional internal database sizes. | [Tool](/guides/tools/customize-tools) |
-| `get-task` | Get the state, outcome, and diagnostic details of one asynchronous task. | [Tool](/guides/tools/customize-tools) |
-| `get-task-documents` | Get the submitted document payload of an enqueued or processing document-related task as parsed document objects. | [Tool](/guides/tools/customize-tools) |
-| `get-version` | Get the running engine's package version, build commit identifier, and provider-reported build date. | [Tool](/guides/tools/customize-tools) |
-| `list-api-keys` | List one page of API-key identity, permissions, index access and expiration metadata without returning secret key values. | [Tool](/guides/tools/customize-tools) |
-| `list-batches` | List one page of processing batches with aggregate task statistics and progress, optionally filtered by their tasks. | [Tool](/guides/tools/customize-tools) |
-| `list-documents` | Return one page of documents with optional ID selection, filters, sorting, projection and vectors. | [Tool](/guides/tools/customize-tools) |
-| `list-index-fields` | List one page of index fields and their search, display, sorting, filtering, ranking and localization capabilities. | [Tool](/guides/tools/customize-tools) |
-| `list-indexes` | List one page of index metadata accessible to the connection. | [Tool](/guides/tools/customize-tools) |
-| `list-tasks` | List one filtered page of asynchronous tasks, including their outcomes and diagnostics. | [Tool](/guides/tools/customize-tools) |
-| `restore-index-ranking-rules` | Reset an index's ordered ranking rules to provider defaults. | [Tool](/guides/tools/customize-tools) |
-| `search-documents` | Search one index and return one ranked page with optional filters, facets, semantic search, personalization, highlighting and relevance diagnostics. | [Tool](/guides/tools/customize-tools) |
-| `search-documents-across-indexes` | Return one merged ranked page from up to 10 index searches, with query weighting, remote routing, cross-index distinct values, merged facets and personalization. | [Tool](/guides/tools/customize-tools) |
-| `search-facet-values` | Find string facet values and their document counts, optionally restricting the underlying documents with text, filters or semantic search. | [Tool](/guides/tools/customize-tools) |
-| `search-similar-documents` | Find one page of documents semantically similar to a reference document using an index's configured embedder, with optional filtering, field selection, vectors, and ranking diagnostics. | [Tool](/guides/tools/customize-tools) |
-| `update-api-key` | Partially update an API key's name or description using its nonsecret UUID; null clears a value. | [Tool](/guides/tools/customize-tools) |
-| `update-document` | Enqueue a merge or full replacement for an existing document; missing document IDs are skipped rather than created. | [Tool](/guides/tools/customize-tools) |
-| `update-documents-by-function` | Enqueue a server-side RHAI transformation on selected documents or the whole index; the function may modify or delete documents. | [Tool](/guides/tools/customize-tools) |
-| `update-index` | Submit a partial change to an index identifier or document primary key. Primary-key changes require an index without documents. | [Tool](/guides/tools/customize-tools) |
-| `update-index-filterable-attributes` | Replace an index's complete filterable-attribute configuration, or reset it to its provider default. | [Tool](/guides/tools/customize-tools) |
-| `update-index-ranking-rules` | Replace an index's complete ordered ranking-rule configuration. | [Tool](/guides/tools/customize-tools) |
-| `upsert-document` | Enqueue creation or modification of one document by primary-key value, using top-level merge or full replacement. | [Tool](/guides/tools/customize-tools) |
+| `add-documents` | Add or replace documents in a Meilisearch index (batch). Returns the enqueued task. | [Tool](/guides/tools/customize-tools) |
+| `delete-documents` | Delete documents from a Meilisearch index by ids or by filter (exactly one must be provided). Returns the enqueued task. | [Tool](/guides/tools/customize-tools) |
+| `generate-tenant-token` | Generate a Meilisearch tenant token: a scoped, signed search JWT carrying per-index ACL rules. Expires after 1 hour unless expiresAt or expiresInSeconds is set. | [Tool](/guides/tools/customize-tools) |
+| `get-documents` | Fetch documents from a Meilisearch index, optionally filtered or by ids. | [Tool](/guides/tools/customize-tools) |
+| `get-task` | Fetch the status of a Meilisearch async task by its uid. | [Tool](/guides/tools/customize-tools) |
+| `search-documents` | Search documents in a Meilisearch index. | [Tool](/guides/tools/customize-tools) |
+| `update-documents` | Add or partially update documents in a Meilisearch index (batch). Returns the enqueued task. | [Tool](/guides/tools/customize-tools) |

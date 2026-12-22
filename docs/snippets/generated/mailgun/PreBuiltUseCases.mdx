@@ -2,164 +2,48 @@
 
 | Function name | Description | Type |
 | - | - | - |
-| `sync-bounces` | Make one sending domain's bounce suppression records and stored SMTP details available as replicated records. | [Sync](/guides/syncs/sync-functions) |
-| `sync-complaints` | Make one sending domain's complaint suppression records available as replicated records. | [Sync](/guides/syncs/sync-functions) |
-| `sync-domains` | A dataset of registered domains with verification, disablement, delivery, tracking and inbound-mail settings. SMTP passwords are excluded. | [Sync](/guides/syncs/sync-functions) |
-| `sync-events` | Inbound and outbound message events for a configured sending domain, with message metadata and delivery diagnostics. | [Sync](/guides/syncs/sync-functions) |
-| `sync-logs` | Make the connected account's customer event logs available as records with event identity, recipients, message metadata, delivery diagnostics and contextual references. | [Sync](/guides/syncs/sync-functions) |
-| `sync-mailing-list-members` | List-scoped member records across account mailing lists, including mailbox, name, personalization variables, and subscription state. | [Sync](/guides/syncs/sync-functions) |
-| `sync-mailing-lists` | Mailing lists in the connected account, including their address, posting and reply preferences, creation time, and member count. | [Sync](/guides/syncs/sync-functions) |
-| `sync-routes` | Make account-wide inbound route records available with matching expressions, ordered actions, priorities, and creation times. | [Sync](/guides/syncs/sync-functions) |
-| `sync-templates` | Make template metadata available as records for a configured sending domain. | [Sync](/guides/syncs/sync-functions) |
-| `sync-unsubscribes` | A sending domain's unsubscribe records, retaining recipient addresses, unsubscribe tags, and event times. | [Sync](/guides/syncs/sync-functions) |
-| `add-allowlist-entry` | Add an email address or recipient domain to a sending domain's allowlist. | [Tool](/guides/tools/customize-tools) |
-| `add-mailing-list-member` | Add one mailbox to a mailing list without overwriting an existing membership. | [Tool](/guides/tools/customize-tools) |
-| `add-sandbox-recipient` | Add an email address to the connected account's authorized sandbox recipients. | [Tool](/guides/tools/customize-tools) |
-| `batch-add-ip-to-domains` | Submit Mailgun's native request to assign one account IP to all account domains. | [Tool](/guides/tools/customize-tools) |
-| `batch-add-mailing-list-members` | Submit up to 1,000 members to one list using native batch addition, optionally updating existing memberships. | [Tool](/guides/tools/customize-tools) |
-| `batch-copy-templates` | Copy one source template to up to 10 named account destinations using the native multiple-destination operation. | [Tool](/guides/tools/customize-tools) |
-| `batch-create-complaints` | Submit up to 1000 complaint suppression events for one sending domain in one native request. | [Tool](/guides/tools/customize-tools) |
-| `batch-create-unsubscribes` | Submit up to 1,000 unsubscribe records for one sending domain in a native multi-record request. | [Tool](/guides/tools/customize-tools) |
-| `batch-delete-account-webhooks` | Request native deletion of up to 100 selected account-level webhook registrations. | [Tool](/guides/tools/customize-tools) |
-| `batch-remove-domain-webhook-urls` | Remove up to 20 destination URLs from all their event-type associations on a single domain. | [Tool](/guides/tools/customize-tools) |
-| `batch-send-emails` | Submit one shared email with recipient-specific personalization for up to 1,000 recipients using native batch sending. | [Tool](/guides/tools/customize-tools) |
-| `copy-account-template-version` | Copy an existing account-level template version to a new tag within the same template. | [Tool](/guides/tools/customize-tools) |
-| `copy-template-version` | Create a new tagged copy of a version within the same template. | [Tool](/guides/tools/customize-tools) |
-| `create-account-template` | Create an account-level template, optionally with an initial active version. | [Tool](/guides/tools/customize-tools) |
-| `create-account-template-version` | Create a tagged account-level template version, optionally making it active. A template supports up to 40 versions. | [Tool](/guides/tools/customize-tools) |
-| `create-bounce` | Record one recipient bounce in a sending domain's bounce suppression list. | [Tool](/guides/tools/customize-tools) |
-| `create-complaint` | Record one recipient complaint in a sending domain's complaint suppression list. | [Tool](/guides/tools/customize-tools) |
-| `create-domain` | Register a sending domain with delivery, tracking, DKIM, inbound-mail and IP assignment choices, returning its DNS requirements. No SMTP password or notification destination is accepted. | [Tool](/guides/tools/customize-tools) |
-| `create-mailing-list` | Create an addressable mailing list with posting and reply preferences. | [Tool](/guides/tools/customize-tools) |
-| `create-route` | Create an account-wide inbound mail routing rule with a matching expression and optional actions. | [Tool](/guides/tools/customize-tools) |
-| `create-send-alert` | Create an account monitoring rule for a send-rate threshold, optionally selecting existing alert channels. | [Tool](/guides/tools/customize-tools) |
-| `create-template` | Create a domain template, optionally with an initial active version and stored message headers. | [Tool](/guides/tools/customize-tools) |
-| `create-template-version` | Create a uniquely tagged template version and optionally make it active. | [Tool](/guides/tools/customize-tools) |
-| `create-unsubscribe` | Record an address's unsubscribe for selected tags or all correspondence from a sending domain. | [Tool](/guides/tools/customize-tools) |
-| `delete-account-template-version` | Delete one tagged account-level template version. No recovery mechanism is documented. | [Tool](/guides/tools/customize-tools) |
-| `delete-account-webhook` | Remove one account-level webhook registration from all associated event types. | [Tool](/guides/tools/customize-tools) |
-| `delete-all-account-templates` | Delete every account-level template and all their versions in the connected account. No undo is documented. | [Tool](/guides/tools/customize-tools) |
-| `delete-all-account-webhooks` | Remove all account-level webhook registrations for the connected Mailgun account. | [Tool](/guides/tools/customize-tools) |
-| `delete-all-allowlist-entries` | Delete every allowlist membership belonging to one sending domain. | [Tool](/guides/tools/customize-tools) |
-| `delete-all-bounces` | Clear all bounce suppression records for one sending domain. | [Tool](/guides/tools/customize-tools) |
-| `delete-all-complaints` | Clear every complaint suppression record for one sending domain. | [Tool](/guides/tools/customize-tools) |
-| `delete-all-smtp-credentials` | Delete every SMTP credential belonging to one sending domain and return Mailgun's deleted count. | [Tool](/guides/tools/customize-tools) |
-| `delete-all-templates` | Delete every template and all version histories for one sending domain. | [Tool](/guides/tools/customize-tools) |
-| `delete-all-unsubscribes` | Clear every unsubscribe record for a sending domain, lifting unsubscribe-based delivery suppression for those addresses. | [Tool](/guides/tools/customize-tools) |
-| `delete-bounce` | Delete one bounce suppression record, permitting delivery to resume until the address bounces again. | [Tool](/guides/tools/customize-tools) |
-| `delete-complaint` | Delete one complaint suppression record, permitting delivery to resume until another complaint occurs. | [Tool](/guides/tools/customize-tools) |
-| `delete-custom-sending-limit` | Remove the connected account's custom sending cap without removing other account or plan restrictions. | [Tool](/guides/tools/customize-tools) |
-| `delete-domain` | Delete a registered non-sandbox domain that is neither disabled nor used as another domain's authority. | [Tool](/guides/tools/customize-tools) |
-| `delete-domain-ip-pool` | Remove the entire domain IP pool. Mailgun warns that the domain will no longer exist as far as this IP system is concerned; restoration is not documented. | [Tool](/guides/tools/customize-tools) |
-| `delete-domain-key` | Permanently delete a DKIM key identified by signing domain and selector. Deleted key material cannot be recovered. | [Tool](/guides/tools/customize-tools) |
-| `delete-domain-webhook` | Remove every destination URL registered for one domain webhook event type, stopping that domain-level notification delivery. | [Tool](/guides/tools/customize-tools) |
-| `delete-forward-rule` | Delete an inbound forwarding rule, optionally restricting deletion to a known domain scope. | [Tool](/guides/tools/customize-tools) |
-| `delete-limit-warning-settings` | Delete the connected parent account's shared limit-warning settings. No restore operation is documented. | [Tool](/guides/tools/customize-tools) |
-| `delete-mailing-list` | Delete an entire mailing list. No restore is promised. | [Tool](/guides/tools/customize-tools) |
-| `delete-queued-emails` | Delete all scheduled and undelivered mail for a domain on the storage host identified by a generated email storage URL. | [Tool](/guides/tools/customize-tools) |
-| `delete-route` | Remove an inbound routing rule from the account, stopping future processing by that rule. | [Tool](/guides/tools/customize-tools) |
-| `delete-template` | Delete one domain template and all of its versions. No undo is documented. | [Tool](/guides/tools/customize-tools) |
-| `delete-template-version` | Delete one tagged version while retaining its parent template. No undo is documented. | [Tool](/guides/tools/customize-tools) |
-| `delete-unsubscribe` | Delete one address's unsubscribe record, lifting that unsubscribe suppression until it unsubscribes again. | [Tool](/guides/tools/customize-tools) |
-| `disable-domain-key` | Stop using a known authority-domain key for DKIM signing without deleting its key material, even when DNS is valid. | [Tool](/guides/tools/customize-tools) |
-| `enable-account-after-sending-limit` | Re-enable the connected account when it was disabled for reaching its custom sending limit. | [Tool](/guides/tools/customize-tools) |
-| `forward-email` | Forward a retained email's text and HTML content with new sender, explicit recipients, and forwarding context. Source attachments are not included. | [Tool](/guides/tools/customize-tools) |
-| `get-account-tag-limits` | Get the connected account's unique-tag count, tag capacity, and provider-reported limit-reached state. | [Tool](/guides/tools/customize-tools) |
-| `get-account-template` | Get account-level template metadata and, by default, the active version's content. | [Tool](/guides/tools/customize-tools) |
-| `get-allowlist-entry` | Look up one address or recipient domain in a sending domain's allowlist. | [Tool](/guides/tools/customize-tools) |
-| `get-bounce` | Retrieve the stored bounce suppression event for one recipient in a sending domain. | [Tool](/guides/tools/customize-tools) |
-| `get-complaint` | Look up one recipient's stored complaint suppression within a sending domain. | [Tool](/guides/tools/customize-tools) |
-| `get-domain` | Get a registered domain's settings, verification state and available sending and receiving DNS requirements. | [Tool](/guides/tools/customize-tools) |
-| `get-domain-webhook` | Get the destination URLs registered for one domain webhook event type. | [Tool](/guides/tools/customize-tools) |
-| `get-forward-rule` | Get one inbound forwarding rule by its known identifier. | [Tool](/guides/tools/customize-tools) |
-| `get-ip` | Get an account IP's address, reverse DNS, and dedicated/shared status. | [Tool](/guides/tools/customize-tools) |
-| `get-limit-warning-settings` | Get the connected parent account's shared warning channel selections, percentages and evaluation metadata. | [Tool](/guides/tools/customize-tools) |
-| `get-mailing-list` | Get a mailing list by its email address. | [Tool](/guides/tools/customize-tools) |
-| `get-mailing-list-member` | Get a member's list-specific attributes and subscription state. | [Tool](/guides/tools/customize-tools) |
-| `get-matching-route` | Test a recipient address against account routes and return the matching route reported by Mailgun. | [Tool](/guides/tools/customize-tools) |
-| `get-route` | Get an inbound mail route by its account-wide identifier. | [Tool](/guides/tools/customize-tools) |
-| `get-send-alert` | Get one account send-alert monitoring configuration by its exact name. | [Tool](/guides/tools/customize-tools) |
-| `get-stored-email` | Get retained email content, headers, and template metadata using an event storage key. | [Tool](/guides/tools/customize-tools) |
-| `get-template` | Get template metadata and its active version, when one exists. | [Tool](/guides/tools/customize-tools) |
-| `get-template-version` | Get a particular template version's content, source, headers, and metadata. | [Tool](/guides/tools/customize-tools) |
-| `get-tracking-certificate` | Get a tracking hostname's TLS certificate status, generation error, and public PEM certificate when available. | [Tool](/guides/tools/customize-tools) |
-| `get-tracking-settings` | Get a sending domain's click, open, and unsubscribe tracking settings and URL scheme. | [Tool](/guides/tools/customize-tools) |
-| `get-unsubscribe` | Check whether a known recipient address has an unsubscribe record for a sending domain and retrieve that record. | [Tool](/guides/tools/customize-tools) |
-| `get-user` | Retrieve one account user's identity, role, security status, authentication configuration, and preferences by user ID. | [Tool](/guides/tools/customize-tools) |
-| `get-webhook-signing-key` | Retrieve the connected account's secret webhook verification key. | [Tool](/guides/tools/customize-tools) |
-| `import-bounces` | Submit up to 1000 external bounce records, using documented import defaults for omitted SMTP details and receipt times. | [Tool](/guides/tools/customize-tools) |
-| `import-complaints` | Submit up to 1000 external complaint rows, using provider current time when receipt time is omitted. | [Tool](/guides/tools/customize-tools) |
-| `import-mailing-list-members-csv` | Submit CSV text containing up to 1,000 member rows for import into one list. | [Tool](/guides/tools/customize-tools) |
-| `list-account-tags` | List one page of account-scoped tags, optionally filtered by prefix, including subaccount records and reported metrics when requested. | [Tool](/guides/tools/customize-tools) |
-| `list-account-template-versions` | List one page of versions and available content for an account-level template. | [Tool](/guides/tools/customize-tools) |
-| `list-account-templates` | List one page of account-level template metadata. | [Tool](/guides/tools/customize-tools) |
-| `list-account-webhooks` | List account-level webhook registrations and their subscribed event types, optionally restricted to specified IDs. | [Tool](/guides/tools/customize-tools) |
-| `list-alert-event-types` | List the current event types available for Mailgun alerts. | [Tool](/guides/tools/customize-tools) |
-| `list-allowlist-entries` | Return one page of a sending domain's allowlist, optionally restricted by address prefix. | [Tool](/guides/tools/customize-tools) |
-| `list-bounce-classification-metrics` | Return one page of grouped bounce and delay counts and percentage rates for a time range, with filtering, sorting and optional subaccount inclusion. | [Tool](/guides/tools/customize-tools) |
-| `list-bounces` | Return one page of bounce suppression records for a sending domain, optionally restricted by recipient-address prefix. | [Tool](/guides/tools/customize-tools) |
-| `list-complaints` | Return one page of a sending domain's complaint suppressions, optionally by recipient-address prefix. | [Tool](/guides/tools/customize-tools) |
-| `list-delegated-ip-pools` | List dedicated IP pool-to-subaccount delegations for the connected parent account. | [Tool](/guides/tools/customize-tools) |
-| `list-domain-keys-for-authority` | List every DKIM key for a known domain authority, including active, inactive, valid and invalid keys. | [Tool](/guides/tools/customize-tools) |
-| `list-domains` | List one page of registered domains, with optional name, verification-state, authority and subaccount filters. | [Tool](/guides/tools/customize-tools) |
-| `list-dynamic-ip-pool-history` | List one page of account assignment-history records, optionally including subaccounts and filtering domains, movements, or time. | [Tool](/guides/tools/customize-tools) |
-| `list-email-metrics` | Query one page of account sending, delivery, and engagement metrics with dimensions, filters, time bounds, and optional aggregates. | [Tool](/guides/tools/customize-tools) |
-| `list-events` | List one time-ordered page of inbound and outbound message events for a sending domain, with message, recipient, content, tag, and failure filters. | [Tool](/guides/tools/customize-tools) |
-| `list-forward-rules` | List one page of inbound forwarding rules, optionally scoped to a domain or matched by a case-insensitive literal substring. | [Tool](/guides/tools/customize-tools) |
-| `list-ip-allowlist-entries` | List the connected account's allowed IP addresses and their descriptions. | [Tool](/guides/tools/customize-tools) |
-| `list-ip-assignments` | List one page of IP ownership and dedicated-pool assignments across the account and its subaccounts. Requires the detailed IP view feature. | [Tool](/guides/tools/customize-tools) |
-| `list-ip-domains` | List one page of account domains assigned to an IP, optionally matching domain-name search terms. | [Tool](/guides/tools/customize-tools) |
-| `list-ips` | List account IP addresses with enabled, dedicated, warmup, and dedicated-pool eligibility information. | [Tool](/guides/tools/customize-tools) |
-| `list-logs` | Return one page of account customer event logs with optional event, metric-event and attribute filters. | [Tool](/guides/tools/customize-tools) |
-| `list-mailing-list-members` | Return one page of list-scoped members, optionally filtered by subscription state or address. | [Tool](/guides/tools/customize-tools) |
-| `list-mailing-lists` | Return one page of mailing lists, optionally matching an address. | [Tool](/guides/tools/customize-tools) |
-| `list-routes` | List one page of account-wide inbound mail routes with matching expressions, actions, and priorities. | [Tool](/guides/tools/customize-tools) |
-| `list-sandbox-recipients` | List the connected account's authorized sandbox recipients and verification status. | [Tool](/guides/tools/customize-tools) |
-| `list-send-alerts` | List the account's send-alert monitoring rules with thresholds, filters, and channel selections. | [Tool](/guides/tools/customize-tools) |
-| `list-smtp-credentials` | Return one page of a sending domain's SMTP credential metadata without passwords. | [Tool](/guides/tools/customize-tools) |
-| `list-subaccounts` | List one page of subaccounts with optional name and lifecycle filters. | [Tool](/guides/tools/customize-tools) |
-| `list-template-versions` | List one page of a template's versions, including returned source, content, headers, and active state. | [Tool](/guides/tools/customize-tools) |
-| `list-templates` | List one page of template metadata for a sending domain. | [Tool](/guides/tools/customize-tools) |
-| `list-unsubscribes` | Browse one page of a sending domain's unsubscribe records, optionally matching an address prefix. | [Tool](/guides/tools/customize-tools) |
-| `list-users` | Browse one page of account users, optionally restricted by account role, including security status and preferences. | [Tool](/guides/tools/customize-tools) |
-| `remove-allowlist-entry` | Remove one address or recipient-domain membership from a sending domain's allowlist. | [Tool](/guides/tools/customize-tools) |
-| `remove-domain-from-dynamic-ip-pools` | Unenroll a domain and replace its Dynamic IP Pool assignment with dedicated IPs, eligible shared IP service, or a standard dedicated IP pool. | [Tool](/guides/tools/customize-tools) |
-| `remove-domain-webhook-url` | Remove one destination URL from every webhook event type with which it is associated on a domain. | [Tool](/guides/tools/customize-tools) |
-| `remove-mailing-list-member` | Remove one list membership and its list-specific attributes without deleting the list. | [Tool](/guides/tools/customize-tools) |
-| `reply-email` | Submit a reply to a retained email with explicit recipients and automatically constructed reply-thread headers. | [Tool](/guides/tools/customize-tools) |
-| `send-account-activation-email` | Request another account activation email to the connected account's owner. | [Tool](/guides/tools/customize-tools) |
-| `send-email` | Submit a composed or templated email with attachments, scheduling, tracking, and delivery controls. Success establishes submission, not delivery. | [Tool](/guides/tools/customize-tools) |
-| `send-email-mime` | Submit an existing MIME document as exact bytes to explicit envelope recipients. | [Tool](/guides/tools/customize-tools) |
-| `send-stored-email` | Resubmit a retained email to explicit recipients without rebuilding its content. | [Tool](/guides/tools/customize-tools) |
-| `send-test-email-alert` | Send a dummy-data alert email for an event type to specified recipients without creating an alert subscription. | [Tool](/guides/tools/customize-tools) |
-| `send-test-webhook-alert` | Send a dummy-data alert webhook request to a specified endpoint without registering a notification subscription. | [Tool](/guides/tools/customize-tools) |
-| `update-account-features` | Enable or disable AI insights and webhook PII redaction for the connected account. | [Tool](/guides/tools/customize-tools) |
-| `update-account-ip-spillover-settings` | Choose the account-wide dedicated IP spillover pool or disable account spillover. A selected pool must contain at least one fully warmed IP. | [Tool](/guides/tools/customize-tools) |
-| `update-account-settings` | Partially update the connected account's organization, login-session settings, or logout redirect URL. | [Tool](/guides/tools/customize-tools) |
-| `update-account-tag` | Replace an existing account tag's description without renaming the tag. | [Tool](/guides/tools/customize-tools) |
-| `update-account-template` | Update the description of an account-level template without changing its name or version content. | [Tool](/guides/tools/customize-tools) |
-| `update-account-template-active-version` | Make an existing account-level template version active without changing its content, comment, or headers. | [Tool](/guides/tools/customize-tools) |
-| `update-account-template-name` | Rename an existing account-level template. | [Tool](/guides/tools/customize-tools) |
-| `update-account-template-version` | Partially update an account-level template version's content, comment, or stored headers, and optionally make it active. | [Tool](/guides/tools/customize-tools) |
-| `update-alert-webhook-signing-key` | Reset the shared Alerts webhook signing key and return the new sensitive verification key. | [Tool](/guides/tools/customize-tools) |
-| `update-click-tracking-settings` | Choose disabled, HTML-only, or full click tracking for a sending domain. | [Tool](/guides/tools/customize-tools) |
-| `update-custom-sending-limit` | Create or replace the connected account's monthly custom message-sending cap. | [Tool](/guides/tools/customize-tools) |
-| `update-domain` | Partially modify a domain's delivery, inbound-mail, tracking, personal-information redaction and Automatic Sender Security settings, without accepting credentials or notification destinations. | [Tool](/guides/tools/customize-tools) |
-| `update-domain-dkim-authority` | Choose whether a domain is its own DKIM authority or inherits the registered root domain's authority, and return the resulting sending DNS records. | [Tool](/guides/tools/customize-tools) |
-| `update-domain-ip-spillover-settings` | Set a domain's dedicated IP spillover pool or disable its spillover setting. A selected pool must contain at least one fully warmed IP. | [Tool](/guides/tools/customize-tools) |
-| `update-domain-key` | Immediately trigger DKIM key rotation for an Automatic Sender Security domain, even when automatic rotation is disabled. | [Tool](/guides/tools/customize-tools) |
-| `update-domain-key-rotation` | Enable or disable Automatic Sender Security DKIM rotation and optionally change its interval for a domain. | [Tool](/guides/tools/customize-tools) |
-| `update-domain-verification` | Request a DNS verification check for a registered domain and return its resulting state and DNS checks. | [Tool](/guides/tools/customize-tools) |
-| `update-ip-allowlist-entry` | Replace an existing IP allowlist entry's description without changing its address. | [Tool](/guides/tools/customize-tools) |
-| `update-limit-warning-settings` | Partially modify the warning percentages and channel selections shared by all limits in the connected parent account. | [Tool](/guides/tools/customize-tools) |
-| `update-mailing-list` | Partially modify a list, including its address, posting policy, reply preference, or opaque list-id setting. | [Tool](/guides/tools/customize-tools) |
-| `update-mailing-list-member` | Partially modify a list member's address, name, variables, or subscription state. | [Tool](/guides/tools/customize-tools) |
-| `update-open-tracking-settings` | Partially update open-tracking activity or pixel placement for a sending domain. | [Tool](/guides/tools/customize-tools) |
-| `update-route` | Modify selected fields of an existing inbound mail route, leaving omitted fields unchanged. | [Tool](/guides/tools/customize-tools) |
-| `update-send-alert` | Modify selected fields of an existing send-alert monitoring rule while retaining omitted configuration. | [Tool](/guides/tools/customize-tools) |
-| `update-smtp-credential` | Replace one domain SMTP login's password with a newly generated Mailgun password. | [Tool](/guides/tools/customize-tools) |
-| `update-template` | Replace a template's description without changing version content. | [Tool](/guides/tools/customize-tools) |
-| `update-template-name` | Rename a stored domain template. | [Tool](/guides/tools/customize-tools) |
-| `update-template-version` | Partially update version content, comment, stored headers, or select the version as active. | [Tool](/guides/tools/customize-tools) |
-| `update-unsubscribe-tracking-settings` | Partially update unsubscribe tracking activity and HTML or plain-text footers for a sending domain. | [Tool](/guides/tools/customize-tools) |
-| `update-webhook-signing-key` | Create an account webhook signing key if none exists, or replace the current key with a generated secret. | [Tool](/guides/tools/customize-tools) |
+| `add-list-member` | Add a member (subscriber) to a Mailgun mailing list. | [Tool](/guides/tools/customize-tools) |
+| `create-bounce` | Manually add an address to a domain's bounce suppression list. | [Tool](/guides/tools/customize-tools) |
+| `create-complaint` | Manually add an address to a domain's spam-complaint suppression list | [Tool](/guides/tools/customize-tools) |
+| `create-list` | Create a new mailing list | [Tool](/guides/tools/customize-tools) |
+| `create-template` | Create a new message template (with its initial version). | [Tool](/guides/tools/customize-tools) |
+| `create-unsubscribe` | Manually add an address to a domain's unsubscribe suppression list. | [Tool](/guides/tools/customize-tools) |
+| `create-whitelist-entry` | Add an address or domain to a domain's sending allowlist, bypassing spam filtering for it. | [Tool](/guides/tools/customize-tools) |
+| `delete-bounce` | Remove an address from a domain's bounce suppression list. | [Tool](/guides/tools/customize-tools) |
+| `delete-complaint` | Remove an address from a domain's spam-complaint suppression list | [Tool](/guides/tools/customize-tools) |
+| `delete-list` | Delete a mailing list. | [Tool](/guides/tools/customize-tools) |
+| `delete-template` | Delete a template and all its versions. | [Tool](/guides/tools/customize-tools) |
+| `delete-unsubscribe` | Remove an address from a domain unsubscribe suppression list. | [Tool](/guides/tools/customize-tools) |
+| `delete-whitelist-entry` | Remove an address or domain from the sending allowlist of a Mailgun domain. | [Tool](/guides/tools/customize-tools) |
+| `get-bounce` | Check whether a specific address is on a domain bounce suppression list | [Tool](/guides/tools/customize-tools) |
+| `get-complaint` | Check whether a specific address is on a domain's spam-complaint suppression list. | [Tool](/guides/tools/customize-tools) |
+| `get-domain` | Retrieve a single sending domain's details, including DNS records. | [Tool](/guides/tools/customize-tools) |
+| `get-list-member` | Retrieve a single mailing list member by email. | [Tool](/guides/tools/customize-tools) |
+| `get-list-with-members` | Retrieves a mailing list's details together with its full member roster in one call. | [Tool](/guides/tools/customize-tools) |
+| `get-list` | Retrieve a single mailing list by its address | [Tool](/guides/tools/customize-tools) |
+| `get-template` | Retrieve a single template's details by name | [Tool](/guides/tools/customize-tools) |
+| `get-unsubscribe` | Check whether a specific address is on a domain's unsubscribe suppression list. | [Tool](/guides/tools/customize-tools) |
+| `get-whitelist-entry` | Retrieve a single allowlist (whitelist) entry by address. | [Tool](/guides/tools/customize-tools) |
+| `list-bounces` | List hard-bounce suppression entries for a domain. | [Tool](/guides/tools/customize-tools) |
+| `list-complaints` | List spam-complaint suppression entries for a domain. | [Tool](/guides/tools/customize-tools) |
+| `list-domains` | List sending domains on the account. | [Tool](/guides/tools/customize-tools) |
+| `list-events` | List delivery/open/click/bounce/complaint event log entries for a domain | [Tool](/guides/tools/customize-tools) |
+| `list-list-members` | List members of a mailing list. | [Tool](/guides/tools/customize-tools) |
+| `list-lists` | List mailing lists on the account. | [Tool](/guides/tools/customize-tools) |
+| `list-templates` | List stored message templates for a domain | [Tool](/guides/tools/customize-tools) |
+| `list-unsubscribes` | List unsubscribe suppression entries for a Mailgun domain. | [Tool](/guides/tools/customize-tools) |
+| `list-whitelist-entries` | List a domain's sending allowlist (whitelist) entries | [Tool](/guides/tools/customize-tools) |
+| `remove-list-member` | Remove a member from a mailing list. | [Tool](/guides/tools/customize-tools) |
+| `send-email-safely` | Checks a recipient against the domain's bounce, complaint, and unsubscribe suppression lists and only sends the message if the address is not suppressed. | [Tool](/guides/tools/customize-tools) |
+| `send-message` | Send an email message through a domain. | [Tool](/guides/tools/customize-tools) |
+| `subscribe-email-to-list` | Add a member to a mailing list, automatically creating the list first if it does not exist yet. | [Tool](/guides/tools/customize-tools) |
+| `update-list-member` | Update a mailing list member's subscription status, name, or custom variables. | [Tool](/guides/tools/customize-tools) |
+| `update-template` | Update a template's metadata (description and/or name). | [Tool](/guides/tools/customize-tools) |
+| `bounces` | Sync hard-bounce suppression entries, fanned out across all domains on the Mailgun account. | [Sync](/guides/syncs/sync-functions) |
+| `complaints` | Sync spam-complaint suppression entries, fanned out across all Mailgun domains on the connection | [Sync](/guides/syncs/sync-functions) |
+| `domains` | Sync all sending domains on the Mailgun account. | [Sync](/guides/syncs/sync-functions) |
+| `events` | Syncs Mailgun event log entries (accepted, delivered, failed, rejected, opened, clicked, complained, etc.) across all domains on the connection. Incremental via a per-domain timestamp high-watermark; only covers the Mailgun event retention window, not a permanent archive. | [Sync](/guides/syncs/sync-functions) |
+| `list-members` | Sync members across all Mailgun mailing lists: enumerate every mailing list, then fetch every member of each list tagged with its parent list address | [Sync](/guides/syncs/sync-functions) |
+| `lists` | Sync mailing lists on the account. | [Sync](/guides/syncs/sync-functions) |
+| `templates` | Syncs stored message templates, fanned out across all Mailgun domains on the account | [Sync](/guides/syncs/sync-functions) |
+| `unsubscribes` | Sync domain-wide unsubscribe suppression entries, fanned out across all Mailgun domains | [Sync](/guides/syncs/sync-functions) |

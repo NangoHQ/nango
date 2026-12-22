@@ -2,99 +2,88 @@
 
 | Function name | Description | Type |
 | - | - | - |
-| `sync-accounts` | An organization-scoped dataset of chart-of-accounts accounts, including classification, hierarchy, currency, custom fields, status, and available balance values. | [Sync](/guides/syncs/sync-functions) |
-| `sync-bills` | Make bills for a configured Books organization available as accounting records with vendor references, dates, amounts, status, and expense lines. | [Sync](/guides/syncs/sync-functions) |
-| `sync-contacts` | Make an organization's customer and vendor directory available as contact records, including lifecycle, primary communication details, payment terms and receivables. | [Sync](/guides/syncs/sync-functions) |
-| `sync-credit-notes` | A replicated collection of an organization's credit notes, including accounting totals, workflow status, document text and line items. | [Sync](/guides/syncs/sync-functions) |
-| `sync-customer-payments` | Make customer payments for a configured organization available as records with customer, currency, payment status, invoice allocations, tags, and custom fields. | [Sync](/guides/syncs/sync-functions) |
-| `sync-expenses` | Make the organization's expense summaries available as replicated records, including totals, billing state, customer references, and receipt filenames. | [Sync](/guides/syncs/sync-functions) |
-| `sync-items` | Make all active and inactive items in a configured organization available as a catalog dataset, including tax, custom-field and location details when supplied. | [Sync](/guides/syncs/sync-functions) |
-| `sync-journals` | Make journals and their accounting lines available as records across the connected user's accessible organizations. | [Sync](/guides/syncs/sync-functions) |
-| `sync-sales-orders` | Make an organization's sales order records available with customer references, lifecycle, dates, totals and modification instants. | [Sync](/guides/syncs/sync-functions) |
-| `sync-vendor-payments` | A dataset of vendor payments in one configured organization, with their accounting amounts, bill allocations, reporting tags, and custom-field values. | [Sync](/guides/syncs/sync-functions) |
-| `batch-download-invoices` | Export up to 25 selected invoices into one PDF for use outside Zoho Books. | [Tool](/guides/tools/customize-tools) |
-| `batch-download-invoices-for-printing` | Produce the provider's print-ready PDF for up to 25 selected invoices. This does not operate a local or physical printer. | [Tool](/guides/tools/customize-tools) |
-| `batch-download-sales-orders` | Export up to 25 selected sales orders as one PDF, bounded to 1 MiB. | [Tool](/guides/tools/customize-tools) |
-| `batch-download-sales-orders-for-printing` | Produce the provider's print PDF for up to 25 sales orders. It does not control a local printer. | [Tool](/guides/tools/customize-tools) |
-| `batch-get-items` | Retrieve details for up to 10 known item IDs in one organization using the native multiple-ID lookup. | [Tool](/guides/tools/customize-tools) |
-| `batch-send-invoice-payment-reminders` | Email payment reminders for up to 10 open or overdue invoices using their configured customer recipients. | [Tool](/guides/tools/customize-tools) |
-| `create-bill` | Create a bill received from a vendor, including its expense lines, dates, currency, and tax treatment. | [Tool](/guides/tools/customize-tools) |
-| `create-contact` | Create a customer or vendor with business identity, addresses, contact persons, payment terms, and tax classification. | [Tool](/guides/tools/customize-tools) |
-| `create-credit-note` | Create a customer credit note with itemized credits, optional source invoice, currency, tax treatment, and document notes. | [Tool](/guides/tools/customize-tools) |
-| `create-customer-payment` | Record a customer payment and its invoice allocations, with optional deposit account, charges, tags, custom fields, and thank-you email recipients. | [Tool](/guides/tools/customize-tools) |
-| `create-estimate` | Create a customer estimate with quoted line items, pricing, dates, and tax choices, without emailing it. | [Tool](/guides/tools/customize-tools) |
-| `create-expense` | Create a billable or non-billable expense, with optional itemization, mileage, reporting tags, and edition-specific tax treatment. | [Tool](/guides/tools/customize-tools) |
-| `create-item` | Create an item with sales, purchase or inventory settings, custom fields and applicable regional tax classifications. | [Tool](/guides/tools/customize-tools) |
-| `create-journal` | Create an accounting journal with debit and credit lines and optional regional tax treatment, custom fields, and reporting tags. | [Tool](/guides/tools/customize-tools) |
-| `create-time-entry` | Record work against a project task for a user, using a duration or local start and end times, or start a running timer. | [Tool](/guides/tools/customize-tools) |
-| `create-vendor-payment` | Record a payment made to a vendor and optionally apply it partially or fully to bills. This records accounting data and does not promise transfer of funds. | [Tool](/guides/tools/customize-tools) |
-| `delete-invoice` | Delete an existing invoice that has no applied payments or credit notes. Recovery is not documented. | [Tool](/guides/tools/customize-tools) |
-| `download-invoice-attachment` | Download the last attached invoice file or its thumbnail, with a 1 MB decoded-content limit. | [Tool](/guides/tools/customize-tools) |
-| `download-purchase-order` | Download the provider-rendered PDF or HTML representation of a purchase order, up to 1 MiB of original content. | [Tool](/guides/tools/customize-tools) |
-| `download-sales-order` | Export one sales order in a selected original document format, up to 1 MiB. | [Tool](/guides/tools/customize-tools) |
-| `enable-bank-account` | Make an existing bank or credit card accounting account active without creating a new identity. | [Tool](/guides/tools/customize-tools) |
-| `enable-contact-payment-reminders` | Enable all automated payment reminders associated with a contact using the provider's configured reminder behavior. | [Tool](/guides/tools/customize-tools) |
-| `get-account` | Get the details of one chart-of-accounts account, including currency, custom fields, hierarchy, and closing balance. | [Tool](/guides/tools/customize-tools) |
-| `get-bill` | Get one bill's accounting details, expense lines, totals, linked purchase orders, and attached-document references. | [Tool](/guides/tools/customize-tools) |
-| `get-contact` | Get a customer or vendor's business details, addresses, contact persons, payment settings, tax classification, and receivables. | [Tool](/guides/tools/customize-tools) |
-| `get-contact-person` | Read one person associated with a customer or vendor contact, including communication preferences, primary-contact status, and portal access. | [Tool](/guides/tools/customize-tools) |
-| `get-contact-statement-email-content` | Preview the provider-generated statement email subject, HTML body, candidate recipients and sender addresses without sending. | [Tool](/guides/tools/customize-tools) |
-| `get-credit-note` | Get a credit note's accounting summary, line items, invoice associations, and document text. | [Tool](/guides/tools/customize-tools) |
-| `get-currency` | Get an organization's currency definition and display settings by ID. | [Tool](/guides/tools/customize-tools) |
-| `get-customer-payment` | Get a customer payment's details, invoice allocations, reporting tags, and custom fields. | [Tool](/guides/tools/customize-tools) |
-| `get-estimate` | Get an estimate's customer, line items, totals, addresses, tax settings, and lifecycle details. | [Tool](/guides/tools/customize-tools) |
-| `get-estimate-email-content` | Get generated email content, recipient suggestions, sender options, and email templates for an estimate without sending it. | [Tool](/guides/tools/customize-tools) |
-| `get-expense` | Get an expense's accounting, billing, tax, mileage, and receipt metadata. | [Tool](/guides/tools/customize-tools) |
-| `get-invoice` | Get an invoice's customer, accounting details, line items, balances, addresses, and customer-facing link. | [Tool](/guides/tools/customize-tools) |
-| `get-invoice-email-content` | Get prepared invoice email content, recipient suggestions, sender options, and available email templates without sending. | [Tool](/guides/tools/customize-tools) |
-| `get-invoice-payment-reminder-content` | Get the prepared email content and recipient suggestions for an invoice payment reminder without sending it. | [Tool](/guides/tools/customize-tools) |
-| `get-item` | Retrieve one item's catalog details, tax preferences and location stock information. | [Tool](/guides/tools/customize-tools) |
-| `get-journal` | Get an organization's journal, including debit and credit lines, currency, reporting tags, and tax details. | [Tool](/guides/tools/customize-tools) |
-| `get-organization` | Get an organization's contact, address, currency, tax-label, and regional settings. | [Tool](/guides/tools/customize-tools) |
-| `get-purchase-order` | Get a purchase order's vendor, dates, totals, line items, billing address and attached-document identities. | [Tool](/guides/tools/customize-tools) |
-| `get-sales-order` | Get the business details, line items, addresses, and terms of one sales order. | [Tool](/guides/tools/customize-tools) |
-| `list-accounts` | Browse one page of an organization's chart of accounts, optionally filtering names, codes, status, classification, or a custom view. | [Tool](/guides/tools/customize-tools) |
-| `list-bank-account-transactions` | List transaction entries for one bank account, including classification and imported-entry references when available. | [Tool](/guides/tools/customize-tools) |
-| `list-bank-accounts` | List one page of an organization's bank and credit card accounts, optionally filtered by activity and sorted by a supported field. | [Tool](/guides/tools/customize-tools) |
-| `list-bank-reconciliations` | List a bank account's reconciliations with their statement periods, balances and status when available. | [Tool](/guides/tools/customize-tools) |
-| `list-base-currency-adjustments` | List one page of base currency adjustments, optionally restricted to a relative accounting date period and sorted by a supported field. | [Tool](/guides/tools/customize-tools) |
-| `list-bill-comments` | Read the complete comment and activity-history collection for one bill, including authors and related transaction references. | [Tool](/guides/tools/customize-tools) |
-| `list-bill-payments` | Read the payments recorded against one bill, distinguishing payment records from bill-payment allocation IDs. | [Tool](/guides/tools/customize-tools) |
-| `list-bills` | Browse one page of bill summaries, optionally narrowed by vendor, status, dates, purchase order, or matching text. | [Tool](/guides/tools/customize-tools) |
-| `list-contact-persons-across-contacts` | List people associated with all contacts in an organization in the provider's single collection response. | [Tool](/guides/tools/customize-tools) |
-| `list-contacts` | List one page of customers and vendors, optionally filtered by business details, lifecycle status, financial state, or CRM linkage. | [Tool](/guides/tools/customize-tools) |
-| `list-credit-notes` | Browse one page of credit notes, optionally narrowed by customer, status, date, or text. | [Tool](/guides/tools/customize-tools) |
-| `list-customer-payments` | List one page of customer payments in an organization, optionally finding payments by customer, reference, date, amount, notes, or payment mode. | [Tool](/guides/tools/customize-tools) |
-| `list-employees` | List one page of employees available for expenses in an organization. | [Tool](/guides/tools/customize-tools) |
-| `list-estimate-comments` | List the complete comments and history entries for one estimate. | [Tool](/guides/tools/customize-tools) |
-| `list-estimates` | List one page of estimates in an organization, optionally filtering by customer, status, dates, or a keyword. | [Tool](/guides/tools/customize-tools) |
-| `list-exchange-rates` | List configured exchange rates for one currency, optionally using the provider's date-selection behavior. | [Tool](/guides/tools/customize-tools) |
-| `list-expense-comments` | Get the history and comments associated with one expense. | [Tool](/guides/tools/customize-tools) |
-| `list-expenses` | List one page of expenses, optionally narrowed by text, dates, status, or related business records. | [Tool](/guides/tools/customize-tools) |
-| `list-invoice-credits` | List credit-note allocations applied to one invoice as returned by the credits endpoint. | [Tool](/guides/tools/customize-tools) |
-| `list-invoice-payments` | List payments allocated to one invoice, including the invoice-payment IDs used to delete those entries. | [Tool](/guides/tools/customize-tools) |
-| `list-items` | List one page of items in an organization, optionally filtering by text, status, rate, tax and accounting classifications. | [Tool](/guides/tools/customize-tools) |
-| `list-journals` | List one page of journal summaries in an organization, optionally filtered by accounting references, dates, status, or text. | [Tool](/guides/tools/customize-tools) |
-| `list-organizations` | List the organizations available to the connected user, including base currency, activity, default selection, and plan information. | [Tool](/guides/tools/customize-tools) |
-| `list-project-tasks` | List one page of a project's tasks with recorded, billed and unbilled time. | [Tool](/guides/tools/customize-tools) |
-| `list-projects` | Browse one page of projects, optionally narrowed by customer or lifecycle status. | [Tool](/guides/tools/customize-tools) |
-| `list-purchase-orders` | Browse or find purchase orders using vendor, document, date, item and status filters. | [Tool](/guides/tools/customize-tools) |
-| `list-recurring-invoice-history` | Read the complete history and comments returned for one recurring invoice profile. | [Tool](/guides/tools/customize-tools) |
-| `list-sales-orders` | List one page of sales orders, optionally matching a customer, order number, status, date, or cross-field text. | [Tool](/guides/tools/customize-tools) |
-| `list-tax-exemptions` | List customer and item tax exemptions in a US-edition organization with Sales Tax enabled. | [Tool](/guides/tools/customize-tools) |
-| `list-taxes` | List one page of simple and compound taxes configured in an organization. | [Tool](/guides/tools/customize-tools) |
-| `list-vendor-credits` | List one page of vendor credits with text, accounting, status, item, tax, and location filters. | [Tool](/guides/tools/customize-tools) |
-| `list-vendor-payments` | List one page of vendor payments in an organization, optionally narrowing by vendor, bill, date, reference, payment mode, amount, or matching text. | [Tool](/guides/tools/customize-tools) |
-| `mark-invoice-sent` | Change a draft invoice's status to sent without sending an email. | [Tool](/guides/tools/customize-tools) |
-| `send-estimate-email` | Email an existing estimate to explicit recipients or use the provider's default email and recipient selection. | [Tool](/guides/tools/customize-tools) |
-| `send-invoice` | Email an invoice to explicit recipients, with optional custom content, customer statement, saved invoice attachment, and additional files. | [Tool](/guides/tools/customize-tools) |
-| `send-invoice-payment-reminder` | Email a payment reminder for an open or overdue invoice to explicit recipients. | [Tool](/guides/tools/customize-tools) |
-| `update-account` | Modify selected chart-of-accounts account details and settings without deliberately clearing omitted fields. | [Tool](/guides/tools/customize-tools) |
-| `update-bill` | Partially modify bill header fields or replace its complete expense-line collection while preserving omitted bill data. | [Tool](/guides/tools/customize-tools) |
-| `update-contact` | Modify selected customer or vendor details while preserving omitted fields. Replacing the contact-person list can remove existing people. | [Tool](/guides/tools/customize-tools) |
-| `update-estimate` | Partially modify an estimate's header or replace its quoted line collection while preserving omitted fields. | [Tool](/guides/tools/customize-tools) |
-| `update-invoice` | Modify invoice accounting fields and optionally replace its line-item collection. Omitted top-level fields are preserved. | [Tool](/guides/tools/customize-tools) |
-| `update-item` | Update an item's name and sales price and optionally its accounting, inventory, custom-field and regional tax settings. | [Tool](/guides/tools/customize-tools) |
-| `update-sales-order` | Partially edit sales order fields, with explicit complete replacement when a line item list is supplied. | [Tool](/guides/tools/customize-tools) |
-| `update-sales-order-template` | Change the PDF presentation template associated with one sales order. | [Tool](/guides/tools/customize-tools) |
-| `void-invoice` | Void an invoice and release its associated payments and credits into customer credits. | [Tool](/guides/tools/customize-tools) |
+| `create-bank-account` | Create a bank account in Zoho Books. | [Tool](/guides/tools/customize-tools) |
+| `create-bill` | Create a bill in Zoho Books | [Tool](/guides/tools/customize-tools) |
+| `create-chart-of-account` | Create a chart of account entry in Zoho Books | [Tool](/guides/tools/customize-tools) |
+| `create-contact` | Create a contact in Zoho Books. | [Tool](/guides/tools/customize-tools) |
+| `create-credit-note` | Create a credit note in Zoho Books. | [Tool](/guides/tools/customize-tools) |
+| `create-estimate` | Create an estimate in Zoho Books | [Tool](/guides/tools/customize-tools) |
+| `create-expense` | Create an expense in Zoho Books. | [Tool](/guides/tools/customize-tools) |
+| `create-invoice` | Create an invoice in Zoho Books. | [Tool](/guides/tools/customize-tools) |
+| `create-item` | Create an item in Zoho Books. | [Tool](/guides/tools/customize-tools) |
+| `create-journal` | Create a manual journal entry in Zoho Books. | [Tool](/guides/tools/customize-tools) |
+| `create-payment` | Create a customer payment in Zoho Books. | [Tool](/guides/tools/customize-tools) |
+| `create-purchase-order` | Create a purchase order in Zoho Books. | [Tool](/guides/tools/customize-tools) |
+| `create-vendor-payment` | Create a vendor payment in Zoho Books. | [Tool](/guides/tools/customize-tools) |
+| `delete-bank-account` | Delete a bank account in Zoho Books. | [Tool](/guides/tools/customize-tools) |
+| `delete-bill` | Delete or archive a bill in Zoho Books. | [Tool](/guides/tools/customize-tools) |
+| `delete-chart-of-account` | Delete a chart of account entry in Zoho Books. | [Tool](/guides/tools/customize-tools) |
+| `delete-contact` | Delete or archive a contact in Zoho Books. | [Tool](/guides/tools/customize-tools) |
+| `delete-credit-note` | Delete or archive a credit note in Zoho Books. | [Tool](/guides/tools/customize-tools) |
+| `delete-estimate` | Delete or archive an estimate in Zoho Books. | [Tool](/guides/tools/customize-tools) |
+| `delete-expense` | Delete or archive an expense in Zoho Books. | [Tool](/guides/tools/customize-tools) |
+| `delete-invoice` | Delete or archive an invoice in Zoho Books. | [Tool](/guides/tools/customize-tools) |
+| `delete-item` | Delete or archive an item in Zoho Books. | [Tool](/guides/tools/customize-tools) |
+| `delete-journal` | Delete a manual journal entry in Zoho Books. | [Tool](/guides/tools/customize-tools) |
+| `delete-payment` | Delete or archive a customer payment in Zoho Books. | [Tool](/guides/tools/customize-tools) |
+| `delete-purchase-order` | Delete or archive a purchase order in Zoho Books. | [Tool](/guides/tools/customize-tools) |
+| `delete-vendor-payment` | Delete a vendor payment in Zoho Books. | [Tool](/guides/tools/customize-tools) |
+| `get-bank-account` | Retrieve a single bank account from Zoho Books. | [Tool](/guides/tools/customize-tools) |
+| `get-bill` | Retrieve a single bill from Zoho Books. | [Tool](/guides/tools/customize-tools) |
+| `get-chart-of-account` | Retrieve a single chart of account entry from Zoho Books. | [Tool](/guides/tools/customize-tools) |
+| `get-contact` | Retrieve a single contact from Zoho Books. | [Tool](/guides/tools/customize-tools) |
+| `get-credit-note` | Retrieve a single credit note from Zoho Books. | [Tool](/guides/tools/customize-tools) |
+| `get-estimate` | Retrieve a single estimate from Zoho Books. | [Tool](/guides/tools/customize-tools) |
+| `get-expense` | Retrieve a single expense from Zoho Books. | [Tool](/guides/tools/customize-tools) |
+| `get-invoice` | Retrieve a single invoice from Zoho Books. | [Tool](/guides/tools/customize-tools) |
+| `get-item` | Retrieve a single item from Zoho Books | [Tool](/guides/tools/customize-tools) |
+| `get-journal` | Retrieve a single manual journal entry from Zoho Books. | [Tool](/guides/tools/customize-tools) |
+| `get-payment` | Retrieve a single customer payment from Zoho Books. | [Tool](/guides/tools/customize-tools) |
+| `get-purchase-order` | Retrieve a single purchase order from Zoho Books. | [Tool](/guides/tools/customize-tools) |
+| `get-vendor-payment` | Retrieve a single vendor payment from Zoho Books. | [Tool](/guides/tools/customize-tools) |
+| `list-bank-accounts` | List bank accounts from Zoho Books. | [Tool](/guides/tools/customize-tools) |
+| `list-bills` | List bills from Zoho Books. | [Tool](/guides/tools/customize-tools) |
+| `list-chart-of-accounts` | List chart of accounts from Zoho Books. | [Tool](/guides/tools/customize-tools) |
+| `list-contacts` | List contacts from Zoho Books. | [Tool](/guides/tools/customize-tools) |
+| `list-credit-notes` | List credit notes from Zoho Books. | [Tool](/guides/tools/customize-tools) |
+| `list-currencies` | List configured currencies from Zoho Books. | [Tool](/guides/tools/customize-tools) |
+| `list-estimates` | List estimates from Zoho Books. | [Tool](/guides/tools/customize-tools) |
+| `list-expenses` | List expenses from Zoho Books. | [Tool](/guides/tools/customize-tools) |
+| `list-invoices` | List invoices from Zoho Books. | [Tool](/guides/tools/customize-tools) |
+| `list-items` | List items from Zoho Books. | [Tool](/guides/tools/customize-tools) |
+| `list-journals` | List manual journal entries from Zoho Books. | [Tool](/guides/tools/customize-tools) |
+| `list-organizations` | List all Zoho Books organizations accessible with the current credentials. | [Tool](/guides/tools/customize-tools) |
+| `list-payments` | List customer payments from Zoho Books. | [Tool](/guides/tools/customize-tools) |
+| `list-purchase-orders` | List purchase orders from Zoho Books. | [Tool](/guides/tools/customize-tools) |
+| `list-taxes` | List taxes configured in Zoho Books. | [Tool](/guides/tools/customize-tools) |
+| `list-vendor-payments` | List vendor payments from Zoho Books | [Tool](/guides/tools/customize-tools) |
+| `mark-invoice-sent` | Mark a Zoho Books invoice as sent | [Tool](/guides/tools/customize-tools) |
+| `send-invoice-email` | Email a Zoho Books invoice. | [Tool](/guides/tools/customize-tools) |
+| `update-bank-account` | Update a bank account in Zoho Books. | [Tool](/guides/tools/customize-tools) |
+| `update-bill` | Update a bill in Zoho Books. | [Tool](/guides/tools/customize-tools) |
+| `update-chart-of-account` | Update a chart of account entry in Zoho Books. | [Tool](/guides/tools/customize-tools) |
+| `update-contact` | Update a contact in Zoho Books. | [Tool](/guides/tools/customize-tools) |
+| `update-credit-note` | Update a credit note in Zoho Books. | [Tool](/guides/tools/customize-tools) |
+| `update-estimate` | Update an estimate in Zoho Books. | [Tool](/guides/tools/customize-tools) |
+| `update-expense` | Update an expense in Zoho Books | [Tool](/guides/tools/customize-tools) |
+| `update-invoice` | Update an invoice in Zoho Books | [Tool](/guides/tools/customize-tools) |
+| `update-item` | Update an item in Zoho Books. | [Tool](/guides/tools/customize-tools) |
+| `update-journal` | Update a manual journal entry in Zoho Books. | [Tool](/guides/tools/customize-tools) |
+| `update-payment` | Update a customer payment in Zoho Books. | [Tool](/guides/tools/customize-tools) |
+| `update-purchase-order` | Update a purchase order in Zoho Books. | [Tool](/guides/tools/customize-tools) |
+| `update-vendor-payment` | Update a vendor payment in Zoho Books. | [Tool](/guides/tools/customize-tools) |
+| `void-invoice` | Void a Zoho Books invoice. | [Tool](/guides/tools/customize-tools) |
+| `bank-accounts` | Sync bank accounts from Zoho Books. | [Sync](/guides/syncs/sync-functions) |
+| `bills` | Sync bills from Zoho Books. | [Sync](/guides/syncs/sync-functions) |
+| `chart-of-accounts` | Sync chart of accounts from Zoho Books | [Sync](/guides/syncs/sync-functions) |
+| `contacts` | Sync contacts from Zoho Books | [Sync](/guides/syncs/sync-functions) |
+| `credit-notes` | Sync credit notes from Zoho Books. | [Sync](/guides/syncs/sync-functions) |
+| `estimates` | Sync estimates from Zoho Books | [Sync](/guides/syncs/sync-functions) |
+| `expenses` | Sync expenses from Zoho Books. | [Sync](/guides/syncs/sync-functions) |
+| `invoices` | Sync invoices from Zoho Books. | [Sync](/guides/syncs/sync-functions) |
+| `items` | Sync items from Zoho Books. | [Sync](/guides/syncs/sync-functions) |
+| `journals` | Sync manual journal entries from Zoho Books. | [Sync](/guides/syncs/sync-functions) |
+| `payments` | Sync customer payments from Zoho Books | [Sync](/guides/syncs/sync-functions) |
+| `purchase-orders` | Sync purchase orders from Zoho Books | [Sync](/guides/syncs/sync-functions) |
+| `taxes` | Sync taxes configured in Zoho Books. | [Sync](/guides/syncs/sync-functions) |
+| `vendor-payments` | Sync vendor payments from Zoho Books. | [Sync](/guides/syncs/sync-functions) |

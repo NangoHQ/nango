@@ -2,63 +2,43 @@
 
 | Function name | Description | Type |
 | - | - | - |
-| `sync-brand-templates` | Metadata for brand templates accessible to the connected user, including viewing and design-creation URLs. Requires a brand-template-enabled plan. | [Sync](/guides/syncs/sync-functions) |
-| `sync-comment-replies` | Replies to explicitly selected design comment or suggestion threads, preserving discussion identity, content, people, and timestamps. Uses preview APIs. | [Sync](/guides/syncs/sync-functions) |
-| `sync-design-analytics` | Aggregate engagement metrics for an explicitly configured set of designs. Requires Enterprise membership and uses a preview API. | [Sync](/guides/syncs/sync-functions) |
-| `sync-design-reviews` | Pending design reviews assigned to the connected reviewer, including design metadata, deadlines, request messages, and owning team. Requires an eligible design-approvals plan, excludes Education, and uses a preview API. | [Sync](/guides/syncs/sync-functions) |
-| `sync-designs` | Design metadata from the connected user's projects, including owned and shared designs returned by Canva. | [Sync](/guides/syncs/sync-functions) |
-| `sync-folders` | Folder metadata for folders directly contained in caller-selected locations, not a complete team directory or a recursive tree. | [Sync](/guides/syncs/sync-functions) |
-| `sync-image-assets` | Image-asset metadata directly contained in selected Canva folders. This dataset excludes videos and does not include file bytes. | [Sync](/guides/syncs/sync-functions) |
-| `copy-design` | Create a new design by copying all or selected pages of an existing design. This is a preview feature. | [Tool](/guides/tools/customize-tools) |
-| `create-autofilled-design` | Start creating a new design by autofilling a brand template or existing design with text, image/video assets, charts, or sheets. Requires an eligible plan or available trial usage. | [Tool](/guides/tools/customize-tools) |
-| `create-brand-template` | Publish a design as a new brand template, or republish its existing template when the design is a template draft. Requires a brand-template plan and appropriate administrative or brand-design authority; this API is preview. | [Tool](/guides/tools/customize-tools) |
-| `create-comment-thread` | Create a plaintext comment thread on a design, with optional inline user mentions and assignment. Uses a preview API. | [Tool](/guides/tools/customize-tools) |
-| `create-design` | Create a preset or custom-sized design, optionally placing an existing image asset into it as a single flat image. | [Tool](/guides/tools/customize-tools) |
-| `create-design-export-job` | Start an asynchronous design export with format, page, and quality choices. Returns a job, not a promise that the file is ready. | [Tool](/guides/tools/customize-tools) |
-| `create-design-from-brand-template` | Create a design by copying a brand template, optionally selecting pages. This is a preview feature. | [Tool](/guides/tools/customize-tools) |
-| `create-design-from-pages` | Start a preview job creating a new design from selected pages of existing designs, leaving source designs unchanged. | [Tool](/guides/tools/customize-tools) |
-| `create-design-generation-job` | Start generating a document or presentation from a text brief and optional slide outline. This preview task consumes AI credits and requires the design_generation capability. | [Tool](/guides/tools/customize-tools) |
-| `create-design-import-job` | Start importing an external file as one or more Canva designs, from a public URL or exact file bytes. | [Tool](/guides/tools/customize-tools) |
-| `create-design-resize-job` | Start a job resizing all pages into a new design saved in top-level projects. Requires premium features or an available free trial. | [Tool](/guides/tools/customize-tools) |
-| `create-folder` | Create a named folder in projects, Uploads, or another folder. | [Tool](/guides/tools/customize-tools) |
-| `create-image-generation-job` | Start preview image generation or prompt-based image editing, optionally saving the result as a Canva asset. Starting work consumes AI credits. | [Tool](/guides/tools/customize-tools) |
-| `create-image-to-design-import-job` | Start a Magic Layers conversion of an existing Canva image asset into an editable design. This preview task consumes AI credits. | [Tool](/guides/tools/customize-tools) |
-| `delete-asset` | Move an asset to Canva trash without removing it from designs already using it. This is not permanent erasure. | [Tool](/guides/tools/customize-tools) |
-| `delete-folder` | Delete a folder, moving the user's content in it to Trash and other owners' content to their top-level projects. | [Tool](/guides/tools/customize-tools) |
-| `get-asset` | Get an asset's name, user tags, ownership, thumbnail, and available image or video metadata. | [Tool](/guides/tools/customize-tools) |
-| `get-asset-upload-job` | Get the state, created asset identifier, or failure details of an asset upload from bytes or URL. | [Tool](/guides/tools/customize-tools) |
-| `get-brand-template` | Get metadata and direct viewing/design-creation URLs for a known brand template. Requires a plan with brand-template access. | [Tool](/guides/tools/customize-tools) |
-| `get-brand-template-dataset` | Get the exact named text, image, chart, and sheet data fields a brand template accepts for autofill. Requires a brand-template-enabled plan. | [Tool](/guides/tools/customize-tools) |
-| `get-comment-reply` | Get one reply in a design's comment or suggestion thread. Uses a preview API. | [Tool](/guides/tools/customize-tools) |
-| `get-comment-thread` | Get a comment or suggestion thread on a design, including content, people, and suggested edits. Uses a preview API. | [Tool](/guides/tools/customize-tools) |
-| `get-current-user` | Get the user and team IDs associated with the connection. | [Tool](/guides/tools/customize-tools) |
-| `get-design` | Get a design's metadata, ownership, thumbnails, and temporary editing and viewing links. | [Tool](/guides/tools/customize-tools) |
-| `get-design-autofill-job` | Get the current state and completed design result of an autofill creation or in-place update job. Requires an eligible plan or available trial access. | [Tool](/guides/tools/customize-tools) |
-| `get-design-dataset` | Get the named autofill fields in a design and the types of data they accept. | [Tool](/guides/tools/customize-tools) |
-| `get-design-export-job` | Get the state and completed download links of an ordinary or Print Partner export job. | [Tool](/guides/tools/customize-tools) |
-| `get-design-generation-job` | Get the current state, resulting design, and optional credit snapshot for a generation job. This preview read consumes no AI credits. | [Tool](/guides/tools/customize-tools) |
-| `get-design-import-job` | Get the current state and all resulting designs of a file or URL import. | [Tool](/guides/tools/customize-tools) |
-| `get-design-merge-job` | Get the current state and created or updated design of a preview page-composition job. | [Tool](/guides/tools/customize-tools) |
-| `get-design-resize-job` | Get the state, new resized design, and available trial information of a design resize job. | [Tool](/guides/tools/customize-tools) |
-| `get-folder` | Get a known folder's name, timestamps, and thumbnail. | [Tool](/guides/tools/customize-tools) |
-| `get-image-generation-job` | Get a preview image-generation job's current state, generated image, and optional saved asset. | [Tool](/guides/tools/customize-tools) |
-| `get-image-to-design-import-job` | Get the current state and resulting design of an image-to-design conversion job. This preview read consumes no AI credits. | [Tool](/guides/tools/customize-tools) |
-| `get-oidc-public-keys` | Get Canva's public OIDC JSON Web Key Set for verifying JWT signatures. | [Tool](/guides/tools/customize-tools) |
-| `get-user-profile` | Get the connected user's display profile, currently its display name. | [Tool](/guides/tools/customize-tools) |
-| `get-webhook-signing-keys` | Get Canva's current public JSON Web Key Set for webhook signature verification. This preview read does not register notifications. | [Tool](/guides/tools/customize-tools) |
-| `list-brand-templates` | List a page of accessible brand templates, optionally matching search terms, ownership, sorting, and autofill readiness. Requires a plan with brand-template access. | [Tool](/guides/tools/customize-tools) |
-| `list-comment-replies` | List one page of replies to a comment or suggestion thread. Uses a preview API. | [Tool](/guides/tools/customize-tools) |
-| `list-design-export-formats` | List the file formats available for a design, preserving restrictions to particular pages. | [Tool](/guides/tools/customize-tools) |
-| `list-design-pages` | List one range of page metadata, thumbnails, and bounded dimensions for a design. Uses a preview API. | [Tool](/guides/tools/customize-tools) |
-| `list-design-reviews` | List one page of pending design reviews assigned to the connected user. Requires a Canva plan with design approvals and uses a preview API. | [Tool](/guides/tools/customize-tools) |
-| `list-designs` | List one page of designs in the connected user's projects, including shared designs, with optional search terms. | [Tool](/guides/tools/customize-tools) |
-| `list-folder-items` | List one page of items directly inside a folder, optionally restricted by resource type or pinned status. Video assets are not returned. | [Tool](/guides/tools/customize-tools) |
-| `list-user-capabilities` | List the API capabilities available to the connected user's account. | [Tool](/guides/tools/customize-tools) |
-| `move-folder-item` | Move an existing item into another folder or top-level projects without creating a copy. | [Tool](/guides/tools/customize-tools) |
-| `reply-to-comment-thread` | Post a plaintext reply with optional inline mentions to a comment or suggestion thread. Uses a preview API. | [Tool](/guides/tools/customize-tools) |
-| `update-asset` | Partially update an asset's user-visible name or replace its complete user-tag collection, without modifying its media content. | [Tool](/guides/tools/customize-tools) |
-| `update-design-autofill` | Start an asynchronous in-place update of an existing design's named autofill fields. Supplied values overwrite matching field content; requires an eligible plan or available trial usage. | [Tool](/guides/tools/customize-tools) |
-| `update-design-pages` | Start a preview job to insert, move, or delete pages in an existing design, optionally changing its title. | [Tool](/guides/tools/customize-tools) |
-| `update-design-review` | Submit a design-review decision: approve the design or request changes, optionally including reviewer feedback. Requires design approvals and uses a preview API. | [Tool](/guides/tools/customize-tools) |
-| `update-folder` | Change a folder's name without changing its location or contents. | [Tool](/guides/tools/customize-tools) |
-| `upload-asset` | Start an asynchronous image or video upload to the connected user's content library, using exact file bytes or a public URL. | [Tool](/guides/tools/customize-tools) |
+| `create-asset-upload-job` | Start an asset upload job from raw bytes. | [Tool](/guides/tools/customize-tools) |
+| `create-comment-reply` | Create a reply to an inline annotation comment. | [Tool](/guides/tools/customize-tools) |
+| `create-comment` | Create an inline annotation comment on a specific design element | [Tool](/guides/tools/customize-tools) |
+| `create-design-comment-reply` | Create a reply in a design comment thread. | [Tool](/guides/tools/customize-tools) |
+| `create-design-comment` | Create a floating comment thread on a design. | [Tool](/guides/tools/customize-tools) |
+| `create-design-export-job` | Create an export job for a design. | [Tool](/guides/tools/customize-tools) |
+| `create-design-import-job` | Start a binary design import job | [Tool](/guides/tools/customize-tools) |
+| `create-design-resize-job` | Start a design resize job. | [Tool](/guides/tools/customize-tools) |
+| `create-design` | Create a design from a preset design type or custom dimensions | [Tool](/guides/tools/customize-tools) |
+| `create-folder` | Create a folder. | [Tool](/guides/tools/customize-tools) |
+| `create-url-asset-upload-job` | Start an asset upload job from a source URL. | [Tool](/guides/tools/customize-tools) |
+| `create-url-design-import-job` | Start a design import job from a source URL. | [Tool](/guides/tools/customize-tools) |
+| `delete-asset` | Delete an asset. | [Tool](/guides/tools/customize-tools) |
+| `delete-folder` | Delete a folder. | [Tool](/guides/tools/customize-tools) |
+| `get-asset-upload-job` | Retrieve asset upload job status/result. | [Tool](/guides/tools/customize-tools) |
+| `get-asset` | Retrieve asset metadata. | [Tool](/guides/tools/customize-tools) |
+| `get-brand-template` | Retrieve brand template metadata. | [Tool](/guides/tools/customize-tools) |
+| `get-current-user-capabilities` | Retrieve current Canva user capabilities. | [Tool](/guides/tools/customize-tools) |
+| `get-current-user-profile` | Retrieve current Canva user profile details. | [Tool](/guides/tools/customize-tools) |
+| `get-current-user` | Retrieve the current Canva user. | [Tool](/guides/tools/customize-tools) |
+| `get-design-comment-reply` | Retrieve one reply in a design comment thread. | [Tool](/guides/tools/customize-tools) |
+| `get-design-comment-thread` | Retrieve a design comment thread. | [Tool](/guides/tools/customize-tools) |
+| `get-design-export-formats` | List export formats available for a design. | [Tool](/guides/tools/customize-tools) |
+| `get-design-export-job` | Retrieve export job status/result and download URLs. | [Tool](/guides/tools/customize-tools) |
+| `get-design-import-job` | Retrieve design import job status/result. | [Tool](/guides/tools/customize-tools) |
+| `get-design-pages` | List pages in a design. | [Tool](/guides/tools/customize-tools) |
+| `get-design` | Retrieve design metadata. | [Tool](/guides/tools/customize-tools) |
+| `get-folder` | Retrieve folder metadata. | [Tool](/guides/tools/customize-tools) |
+| `get-url-asset-upload-job` | Retrieve URL asset upload job status and result. | [Tool](/guides/tools/customize-tools) |
+| `get-url-design-import-job` | Retrieve URL design import job status/result. | [Tool](/guides/tools/customize-tools) |
+| `list-brand-templates` | List brand templates. | [Tool](/guides/tools/customize-tools) |
+| `list-design-comment-replies` | List replies in a design comment thread. | [Tool](/guides/tools/customize-tools) |
+| `list-designs` | List design metadata with optional text search, type, and ownership filters. | [Tool](/guides/tools/customize-tools) |
+| `move-folder-item` | Move a folder item to another folder. | [Tool](/guides/tools/customize-tools) |
+| `update-asset` | Update asset name and tags. | [Tool](/guides/tools/customize-tools) |
+| `update-folder` | Update a folder name. | [Tool](/guides/tools/customize-tools) |
+| `brand-templates` | Sync brand template metadata | [Sync](/guides/syncs/sync-functions) |
+| `design-pages` | Sync pages for configured Canva designs. | [Sync](/guides/syncs/sync-functions) |
+| `designs` | Sync design metadata. | [Sync](/guides/syncs/sync-functions) |
+| `folder-items` | Sync the contents of configured Canva folders. | [Sync](/guides/syncs/sync-functions) |

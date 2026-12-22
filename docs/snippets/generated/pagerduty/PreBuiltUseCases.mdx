@@ -2,243 +2,106 @@
 
 | Function name | Description | Type |
 | - | - | - |
-| `sync-escalation-policies` | Make escalation policies available as records with ordered routing rules, normalized target kinds, repeat behavior, and available team and service IDs. | [Sync](/guides/syncs/sync-functions) |
-| `sync-incident-alerts` | Make incident-associated alert identity, parent, origin, state, severity, and details available; excludes parentless suppressed alerts. | [Sync](/guides/syncs/sync-functions) |
-| `sync-incident-notes` | Make note text, incident identity, author/source provenance, and timestamps available as replicated records. | [Sync](/guides/syncs/sync-functions) |
-| `sync-incidents` | Make incident identity, lifecycle, service, assignment, priority, and timing available as replicated records. | [Sync](/guides/syncs/sync-functions) |
-| `sync-log-entries` | Replicate incident activity records with event, actor, and channel evidence. | [Sync](/guides/syncs/sync-functions) |
-| `sync-on-calls` | Replicate on-call assignment periods, including permanent direct-user coverage, with users, escalation levels and schedule context. The provider's future coverage horizon is 90 days. | [Sync](/guides/syncs/sync-functions) |
-| `sync-schedules` | Make saved on-call schedule configuration available as records, including ordered rotation layers, local-time restrictions, and resource associations. Time-window-dependent rendered coverage is not part of this dataset. | [Sync](/guides/syncs/sync-functions) |
-| `sync-services` | Make technical service identities, operational states, descriptions, escalation references and incident timeout settings available as records. | [Sync](/guides/syncs/sync-functions) |
-| `sync-teams` | Make account teams available with identifiers, names, descriptions, visibility and display metadata. | [Sync](/guides/syncs/sync-functions) |
-| `sync-users` | Account user profiles and available team memberships, excluding private calendar bearer URLs. | [Sync](/guides/syncs/sync-functions) |
-| `add-escalation-policy-to-team` | Associate an existing escalation policy with a team. | [Tool](/guides/tools/customize-tools) |
-| `add-service-dependency` | Add a directed association from a dependent service to a supporting service without creating either service. | [Tool](/guides/tools/customize-tools) |
-| `add-tag-to-entity` | Assign an existing tag or a label-selected tag to one user, team or escalation policy. A missing label creates a tag if permitted. | [Tool](/guides/tools/customize-tools) |
-| `add-user-to-team` | Add an existing user to a team with an optional team role. | [Tool](/guides/tools/customize-tools) |
-| `batch-add-service-dependencies` | Add up to 50 directed service dependency associations using one native request. | [Tool](/guides/tools/customize-tools) |
-| `batch-add-tags-to-entity` | Assign up to 50 existing or label-selected tags to one entity in one native request. | [Tool](/guides/tools/customize-tools) |
-| `batch-create-schedule-overrides` | Create up to 25 temporary coverage overrides in one schedule, preserving the provider's individual outcomes. | [Tool](/guides/tools/customize-tools) |
-| `batch-get-service-standards-scores` | Get standards evaluations for up to 100 known technical services in one native request. | [Tool](/guides/tools/customize-tools) |
-| `batch-remove-business-service-subscribers` | Remove up to 100 explicit user or team notification subscriptions from one business service and return aggregate outcome counts. | [Tool](/guides/tools/customize-tools) |
-| `batch-remove-incident-notification-subscribers` | Remove matching subscriptions for up to 100 users/teams on one incident, returning aggregate counts. | [Tool](/guides/tools/customize-tools) |
-| `batch-remove-tags-from-entity` | Remove up to 50 tag assignments from one entity without deleting the tags. | [Tool](/guides/tools/customize-tools) |
-| `batch-remove-team-notification-subscriptions` | Unsubscribe one team from notifications on up to 50 incidents or business services, returning aggregate outcome counts. | [Tool](/guides/tools/customize-tools) |
-| `batch-remove-user-notification-subscriptions` | Unsubscribe one user from up to 50 incident or business-service notification relationships and return provider aggregate counts. | [Tool](/guides/tools/customize-tools) |
-| `batch-update-incident-alerts` | Apply state changes and/or parent moves to up to 100 selected alerts from one incident. | [Tool](/guides/tools/customize-tools) |
-| `batch-upsert-incident-type-custom-field-options` | Submit the complete desired choice set: update choices matched by ID, create choices without IDs and remove omitted choices, subject to provider default protection. | [Tool](/guides/tools/customize-tools) |
-| `cancel-maintenance-window` | Delete a future maintenance window or end an ongoing one. Already-ended windows cannot be deleted. | [Tool](/guides/tools/customize-tools) |
-| `create-add-on` | Install a UI add-on that embeds an HTTPS source URL in PagerDuty. | [Tool](/guides/tools/customize-tools) |
-| `create-business-service` | Create a business-service catalog entry with optional ownership and contact details. | [Tool](/guides/tools/customize-tools) |
-| `create-escalation-policy` | Create an escalation policy with ordered rules, user or schedule targets, repeat behavior, and an optional team association. | [Tool](/guides/tools/customize-tools) |
-| `create-event-orchestration` | Create a named Global Event Orchestration with optional purpose text and team ownership. | [Tool](/guides/tools/customize-tools) |
-| `create-event-orchestration-cache-variable` | Create a recent-value, trigger-event-count, or external-data cache-variable definition for a Global Event Orchestration. | [Tool](/guides/tools/customize-tools) |
-| `create-event-orchestration-integration` | Create an inbound Event Orchestration integration and obtain its provider-generated routing key. | [Tool](/guides/tools/customize-tools) |
-| `create-incident` | Create an incident on a technical service with optional routing, urgency, priority, and context. | [Tool](/guides/tools/customize-tools) |
-| `create-incident-note` | Append an ordinary-text note to an incident. | [Tool](/guides/tools/customize-tools) |
-| `create-incident-type` | Create an incident classification under a specified parent incident type. | [Tool](/guides/tools/customize-tools) |
-| `create-incident-type-custom-field` | Create a custom field definition with typed defaults and initial string choices for fixed-choice fields. | [Tool](/guides/tools/customize-tools) |
-| `create-incident-type-custom-field-option` | Create one selectable string choice without replacing a field's other options. | [Tool](/guides/tools/customize-tools) |
-| `create-incident-workflow` | Create an incident workflow with ordered action steps and optional team-scoped editing. | [Tool](/guides/tools/customize-tools) |
-| `create-incident-workflow-instance` | Start an incident workflow execution for an incident and return its accepted instance reference without waiting for actions to finish. | [Tool](/guides/tools/customize-tools) |
-| `create-incident-workflow-trigger` | Create an internal workflow activation rule with conditional, manual, or incident-type activation and an explicit service scope. | [Tool](/guides/tools/customize-tools) |
-| `create-maintenance-window` | Schedule a maintenance period during which selected services will not create new incidents. | [Tool](/guides/tools/customize-tools) |
-| `create-schedule` | Create an on-call schedule with ordered rotation layers, users, and timezone-local assignment restrictions. | [Tool](/guides/tools/customize-tools) |
-| `create-schedule-override` | Assign one user temporary coverage of a schedule for an interval, taking priority over existing overlapping coverage. | [Tool](/guides/tools/customize-tools) |
-| `create-service` | Create an active technical service with an escalation policy and optional incident timeout settings. | [Tool](/guides/tools/customize-tools) |
-| `create-service-cache-variable` | Create a cache-variable definition for a service's Event Orchestration, using recent event values, trigger counts, or externally supplied data. | [Tool](/guides/tools/customize-tools) |
-| `create-service-integration` | Create an inbound event or email integration belonging to a technical service. | [Tool](/guides/tools/customize-tools) |
-| `create-template` | Create a reusable status update template with short-message and HTML email content. Saving a template does not send a status update. | [Tool](/guides/tools/customize-tools) |
-| `create-user` | Create an account user with profile, account role and optional license assignment. | [Tool](/guides/tools/customize-tools) |
-| `create-user-notification-rule` | Create an incident-assignment notification preference using one of a user's existing contact destinations. | [Tool](/guides/tools/customize-tools) |
-| `create-user-status-update-notification-rule` | Create a personal incident status-update preference using one of the user's existing contact methods. | [Tool](/guides/tools/customize-tools) |
-| `delete-add-on` | Remove an installed UI add-on from the account. No restore operation is documented. | [Tool](/guides/tools/customize-tools) |
-| `delete-alert-grouping-setting` | Delete an alert grouping configuration. No restore operation is documented. | [Tool](/guides/tools/customize-tools) |
-| `delete-business-service` | Delete a business service, removing it from the web UI and preventing new incidents from being created for it. Recoverability is undocumented. | [Tool](/guides/tools/customize-tools) |
-| `delete-escalation-policy` | Delete an escalation policy and its rules when no services use it. Restoration is not documented. | [Tool](/guides/tools/customize-tools) |
-| `delete-event-orchestration` | Delete a Global Event Orchestration and stop ingestion through its routing key. Recovery is not documented. | [Tool](/guides/tools/customize-tools) |
-| `delete-event-orchestration-cache-variable` | Delete one cache-variable definition. Rules referring to it may need correction; recovery is not documented. | [Tool](/guides/tools/customize-tools) |
-| `delete-event-orchestration-integration` | Delete an inbound integration and its routing key; future events sent using that key are dropped. | [Tool](/guides/tools/customize-tools) |
-| `delete-extension` | Delete an existing service-attached extension. It becomes inaccessible in the web UI; no restore operation is documented. | [Tool](/guides/tools/customize-tools) |
-| `delete-incident-type-custom-field` | Delete a custom field definition for an incident type. Recovery and effects on historical incident values are not documented. | [Tool](/guides/tools/customize-tools) |
-| `delete-incident-type-custom-field-option` | Delete one selectable choice without deleting the field or its other choices. | [Tool](/guides/tools/customize-tools) |
-| `delete-incident-workflow` | Delete a workflow resource. Recovery and effects on running instances or associated triggers are not documented. | [Tool](/guides/tools/customize-tools) |
-| `delete-schedule` | Delete an on-call schedule rather than temporarily overriding coverage. No restoration mechanism is established. | [Tool](/guides/tools/customize-tools) |
-| `delete-schedule-override` | Delete a future schedule override or end an active override immediately by truncating it to the current time. Past overrides cannot be removed. | [Tool](/guides/tools/customize-tools) |
-| `delete-service` | Delete a technical service, removing its web UI accessibility and preventing new incidents for it. Restoration is not promised. | [Tool](/guides/tools/customize-tools) |
-| `delete-service-cache-variable` | Delete a cache-variable definition from a service's Event Orchestration. No restore operation is documented. | [Tool](/guides/tools/customize-tools) |
-| `delete-tag` | Delete a tag resource, rather than only an assignment to one entity. | [Tool](/guides/tools/customize-tools) |
-| `delete-team` | Delete a team with no dependent escalation policies, services, schedules or subteams, optionally reassigning unresolved incidents. | [Tool](/guides/tools/customize-tools) |
-| `delete-template` | Delete a saved reusable template from the connected account. Restoration is not documented. | [Tool](/guides/tools/customize-tools) |
-| `delete-user` | Remove an account user. Assigned incidents may block deletion unless account offboarding features and configuration permit it. | [Tool](/guides/tools/customize-tools) |
-| `delete-user-contact-method` | Remove one user's contact destination, potentially affecting notification rules that use it. | [Tool](/guides/tools/customize-tools) |
-| `delete-user-handoff-notification-rule` | Remove a user's on-call handoff notification preference without deleting its contact destination. | [Tool](/guides/tools/customize-tools) |
-| `delete-user-notification-rule` | Remove one incident-assignment notification preference without deleting its contact destination. | [Tool](/guides/tools/customize-tools) |
-| `delete-user-status-update-notification-rule` | Delete one user's incident status-update notification rule without deleting its contact method. | [Tool](/guides/tools/customize-tools) |
-| `delete-webhook-subscription` | Delete an existing webhook subscription, removing its configured event-delivery registration. | [Tool](/guides/tools/customize-tools) |
-| `delete-workflow-integration-connection` | Delete a saved Workflow Integration Connection without deleting the integration catalog entry. | [Tool](/guides/tools/customize-tools) |
-| `disable-incident-workflow` | Prevent a workflow from being triggered without deleting its configuration or counting it toward the enabled-workflow limit. | [Tool](/guides/tools/customize-tools) |
-| `disable-webhook-subscription` | Stop an existing webhook subscription from producing events while retaining its registration. | [Tool](/guides/tools/customize-tools) |
-| `enable-incident-workflow` | Enable a workflow so it may be triggered and counts toward the enabled-workflow limit. | [Tool](/guides/tools/customize-tools) |
-| `enable-service` | Re-enable incident creation on a disabled technical service. | [Tool](/guides/tools/customize-tools) |
-| `enable-service-orchestration` | Select a service's stored Service Orchestration graph rather than its service ruleset for event evaluation. | [Tool](/guides/tools/customize-tools) |
-| `get-ability-availability` | Determine whether the connected account has a named feature ability. | [Tool](/guides/tools/customize-tools) |
-| `get-add-on` | Get one installed UI add-on's name, placement and embedded source URL. | [Tool](/guides/tools/customize-tools) |
-| `get-business-service` | Get the catalog details of one business service. | [Tool](/guides/tools/customize-tools) |
-| `get-business-service-impact-priority-threshold` | Read the account-wide incident-priority threshold that governs business-service impact. | [Tool](/guides/tools/customize-tools) |
-| `get-change-event` | Get a change event's content, emitting-tool time, associations and supporting details. | [Tool](/guides/tools/customize-tools) |
-| `get-current-user` | Get the connected user's identity, profile, teams, and contact and notification-rule references. | [Tool](/guides/tools/customize-tools) |
-| `get-escalation-policy` | Get an escalation policy with its ordered rules, targets, repeat behavior, and available team and service associations. | [Tool](/guides/tools/customize-tools) |
-| `get-event-orchestration` | Get a Global Event Orchestration's metadata and inbound integrations, including returned routing keys. | [Tool](/guides/tools/customize-tools) |
-| `get-event-orchestration-cache-variable` | Get one cache-variable definition and its configuration, rather than the current cached data. | [Tool](/guides/tools/customize-tools) |
-| `get-event-orchestration-router` | Read ordered first-match routing rules and the fallback destination for an Event Orchestration. | [Tool](/guides/tools/customize-tools) |
-| `get-extension` | Inspect an existing extension's destination, vendor configuration, service associations, and available temporary-disabled state. | [Tool](/guides/tools/customize-tools) |
-| `get-extension-schema` | Get one extension vendor's catalog details, including supported incident events and documentation links. | [Tool](/guides/tools/customize-tools) |
-| `get-incident` | Get incident state, routing, timing, and conference details by ID or account incident number. | [Tool](/guides/tools/customize-tools) |
-| `get-incident-alert` | Get alert state, origin, original details, and attached links or images. | [Tool](/guides/tools/customize-tools) |
-| `get-incident-custom-field-values` | Get custom field values with stable names, types, and display metadata. | [Tool](/guides/tools/customize-tools) |
-| `get-incident-type` | Get one incident type by ID or immutable name. | [Tool](/guides/tools/customize-tools) |
-| `get-incident-type-custom-field` | Read one incident type custom field definition, including its default and selectable choices. | [Tool](/guides/tools/customize-tools) |
-| `get-incident-type-custom-field-option` | Read one selectable option on an incident type custom field. | [Tool](/guides/tools/customize-tools) |
-| `get-incident-workflow-action` | Retrieve a catalog action's input and output definitions, package identity, feature tier, and metadata. | [Tool](/guides/tools/customize-tools) |
-| `get-incident-workflow-trigger` | Retrieve an internal workflow trigger's activation mode, parent workflow, service scope, condition and manual-start policy. | [Tool](/guides/tools/customize-tools) |
-| `get-log-entry` | Get a known incident log entry and its event and channel evidence. | [Tool](/guides/tools/customize-tools) |
-| `get-maintenance-window` | Get one maintenance window's effective schedule, covered services, and attribution. | [Tool](/guides/tools/customize-tools) |
-| `get-paused-incident-count-report` | Get totals for paused alerts and alerts triggered or resolved after pause in a reporting period. Requires Event Intelligence or the Digital Operations plan. | [Tool](/guides/tools/customize-tools) |
-| `get-rendered-template` | Preview saved template content using incident context, an optional status update message, and optional external data. Return rendered channels and diagnostics without sending a notification. | [Tool](/guides/tools/customize-tools) |
-| `get-schedule` | Get a schedule's ordered rotation configuration, associations, and optional rendered shifts and coverage for an interval. | [Tool](/guides/tools/customize-tools) |
-| `get-schedule-preview` | Compute on-call shifts and coverage for proposed schedule configuration without saving it. | [Tool](/guides/tools/customize-tools) |
-| `get-service` | Get a technical service's operational state, escalation policy, timeouts, urgency and support-hour configuration. | [Tool](/guides/tools/customize-tools) |
-| `get-service-cache-variable` | Get one cache-variable definition from a service's Event Orchestration, without reading its live cached value. | [Tool](/guides/tools/customize-tools) |
-| `get-service-custom-field-values` | Get a service's custom field metadata and decoded typed values. | [Tool](/guides/tools/customize-tools) |
-| `get-service-integration` | Get an inbound integration's metadata and typed email acceptance, matching and extraction configuration. | [Tool](/guides/tools/customize-tools) |
-| `get-service-orchestration` | Read a service's event-processing graph and optional legacy-rule conversion metadata. | [Tool](/guides/tools/customize-tools) |
-| `get-service-orchestration-active-status` | Determine whether a service selects Service Orchestration or the service ruleset for event evaluation. | [Tool](/guides/tools/customize-tools) |
-| `get-service-standards-score` | Get PagerDuty's standards counts and per-standard evaluation results for one technical service. | [Tool](/guides/tools/customize-tools) |
-| `get-tag` | Get an existing account tag by ID. | [Tool](/guides/tools/customize-tools) |
-| `get-team` | Get a team's details and optionally its privilege information. | [Tool](/guides/tools/customize-tools) |
-| `get-template` | Get a reusable status update template, including its unrendered channel content, links, and audit references. | [Tool](/guides/tools/customize-tools) |
-| `get-unrouted-orchestration` | Read transformations for events reaching the Unrouted Orchestration, which never routes them to a service. | [Tool](/guides/tools/customize-tools) |
-| `get-user` | Get an account user's profile and team membership, optionally including private on-call calendar feed links. | [Tool](/guides/tools/customize-tools) |
-| `get-user-contact-method` | Get one notification destination and its channel-specific settings. | [Tool](/guides/tools/customize-tools) |
-| `get-user-handoff-notification-rule` | Get one user's notification preference for on-call handoffs. | [Tool](/guides/tools/customize-tools) |
-| `get-user-license` | Get the license allocated to a user, including its description and compatible account roles. | [Tool](/guides/tools/customize-tools) |
-| `get-user-notification-rule` | Get one incident-assignment notification preference for a user. | [Tool](/guides/tools/customize-tools) |
-| `get-user-status-update-notification-rule` | Get the contact method selected by one user's incident status-update notification rule. | [Tool](/guides/tools/customize-tools) |
-| `get-vendor` | Get one integration vendor's identity, description, branding, website, and integration guide. | [Tool](/guides/tools/customize-tools) |
-| `get-webhook-subscription` | Inspect an existing webhook subscription's scope, event types, and delivery state without changing its registration. | [Tool](/guides/tools/customize-tools) |
-| `get-workflow-integration` | Get a Workflow Integration catalog entry and its integration-specific configuration and credential requirement schemas. | [Tool](/guides/tools/customize-tools) |
-| `get-workflow-integration-connection` | Get a configured Workflow Integration Connection's metadata, configuration, access associations, and reported health, excluding stored credentials. | [Tool](/guides/tools/customize-tools) |
-| `list-abilities` | List all feature abilities available to the connected account. | [Tool](/guides/tools/customize-tools) |
-| `list-add-ons` | List one page of installed UI add-ons, optionally filtered by placement and service. | [Tool](/guides/tools/customize-tools) |
-| `list-alert-grouping-settings` | List one page of single-service and global alert grouping settings, optionally restricted to related services. | [Tool](/guides/tools/customize-tools) |
-| `list-business-service-dependencies` | List all immediate directed relationships returned for a business service. | [Tool](/guides/tools/customize-tools) |
-| `list-business-service-impactors` | List the highest-priority incidents impacting top-level or selected business services. | [Tool](/guides/tools/customize-tools) |
-| `list-business-service-impacts` | Inspect impact status for selected business services or a capped ranking of top-level business services. | [Tool](/guides/tools/customize-tools) |
-| `list-business-service-subscribers` | Inspect the explicitly added user and team notification subscribers on one business service. | [Tool](/guides/tools/customize-tools) |
-| `list-business-services` | Browse one page of business services, including ownership and contact information. | [Tool](/guides/tools/customize-tools) |
-| `list-change-events` | Browse one page of change events with optional team, integration and time filters. | [Tool](/guides/tools/customize-tools) |
-| `list-entity-tags` | List one page of tags assigned to a user, team or escalation policy. | [Tool](/guides/tools/customize-tools) |
-| `list-escalation-policies` | List one page of escalation policies, optionally filtering by name, target users, or associated teams. | [Tool](/guides/tools/customize-tools) |
-| `list-escalation-policy-audit-records` | List one page of an escalation policy's audit records, newest first, with available actor, execution, and change details. The account must support audit access. | [Tool](/guides/tools/customize-tools) |
-| `list-event-orchestration-cache-variables` | List cache-variable definitions for one Global Event Orchestration, not their current cached values. | [Tool](/guides/tools/customize-tools) |
-| `list-event-orchestrations` | Browse one page of Global Event Orchestration metadata, ownership, routing counts, and audit information. | [Tool](/guides/tools/customize-tools) |
-| `list-extensions` | Browse one page of existing service-attached extensions, optionally filtered by name, service, or vendor. | [Tool](/guides/tools/customize-tools) |
-| `list-incident-alerts` | List one page of incident alerts with optional state, key, and ordering filters. | [Tool](/guides/tools/customize-tools) |
-| `list-incident-business-service-impacts` | List one provider page of an incident's business-service impact records. | [Tool](/guides/tools/customize-tools) |
-| `list-incident-log-entries` | List one incident timeline page with optional time bounds and important-change filtering. | [Tool](/guides/tools/customize-tools) |
-| `list-incident-notes` | List incident notes with text, author provenance, source, and timestamps. | [Tool](/guides/tools/customize-tools) |
-| `list-incident-notification-subscribers` | Inspect one provider page of incident status-update subscribers and indirect subscription context. | [Tool](/guides/tools/customize-tools) |
-| `list-incident-related-change-events` | Inspect change events correlated with an incident and the provider's reason for each correlation. | [Tool](/guides/tools/customize-tools) |
-| `list-incident-responses` | List the analytics response-request records returned for one incident, including how responders were requested and whether they joined, declined or remain pending. This does not send any response request. | [Tool](/guides/tools/customize-tools) |
-| `list-incident-type-custom-field-options` | List selectable string choices for one incident type custom field. | [Tool](/guides/tools/customize-tools) |
-| `list-incident-type-custom-fields` | List a type's custom field definitions with typed defaults and selectable options when applicable. | [Tool](/guides/tools/customize-tools) |
-| `list-incident-types` | List incident classifications, optionally restricted to enabled or disabled incident types. | [Tool](/guides/tools/customize-tools) |
-| `list-incident-workflow-actions` | Browse one page of available workflow actions, optionally filtered by tagged keyword. | [Tool](/guides/tools/customize-tools) |
-| `list-incident-workflow-triggers` | Browse one page of internal activation rules by workflow, incident service, explicit service, mode or workflow name. | [Tool](/guides/tools/customize-tools) |
-| `list-incident-workflows` | Browse one page of workflow metadata, optionally matching workflow names. | [Tool](/guides/tools/customize-tools) |
-| `list-incidents` | List one page of incidents with time, lifecycle, service, team, assignee, urgency, key, and ordering filters. | [Tool](/guides/tools/customize-tools) |
-| `list-licenses` | List account licenses, eligible roles, current allocations, and remaining capacity. | [Tool](/guides/tools/customize-tools) |
-| `list-log-entries` | List incident activity across the account, optionally by time, team, or overview importance. | [Tool](/guides/tools/customize-tools) |
-| `list-maintenance-windows` | List maintenance windows by lifecycle state, services, teams, or the provider's text-match filter. | [Tool](/guides/tools/customize-tools) |
-| `list-notifications` | List incident notification history for a time range, optionally restricted to a channel. | [Tool](/guides/tools/customize-tools) |
-| `list-on-calls` | List on-call assignment periods with users, escalation policies, escalation levels and schedule context. | [Tool](/guides/tools/customize-tools) |
-| `list-past-incidents` | List same-service similar incidents from the past six months with provider similarity scores. | [Tool](/guides/tools/customize-tools) |
-| `list-priorities` | List incident priority definitions from most to least severe. | [Tool](/guides/tools/customize-tools) |
-| `list-related-incidents` | List the 20 most recent related incidents affecting other responders/services, retaining relationship reasons. | [Tool](/guides/tools/customize-tools) |
-| `list-responder-incident-analytics` | List one page of incident participation analytics for a particular responder, retaining escalation direction, interruptions and acknowledgement time. | [Tool](/guides/tools/customize-tools) |
-| `list-schedule-audit-records` | List one page of a schedule's audit history, newest execution first, including actors, field/reference changes, and execution context. | [Tool](/guides/tools/customize-tools) |
-| `list-schedule-on-call-users` | List the users on call in one schedule during a specified interval, not every user belonging to its rotation. | [Tool](/guides/tools/customize-tools) |
-| `list-schedule-overrides` | List coverage overrides for a schedule over an interval, optionally restricting results to editable future overrides. | [Tool](/guides/tools/customize-tools) |
-| `list-schedules` | List one page of on-call schedules, optionally filtered by name or team, with an optional user's next on-call interval. | [Tool](/guides/tools/customize-tools) |
-| `list-service-audit-records` | List one page of service audit actions newest first over a time range of at most 31 days. | [Tool](/guides/tools/customize-tools) |
-| `list-service-cache-variables` | List cache-variable definitions on one service's Event Orchestration. Live cached values are not included. | [Tool](/guides/tools/customize-tools) |
-| `list-service-change-events` | Browse one page of change events associated with a technical service. | [Tool](/guides/tools/customize-tools) |
-| `list-service-dependencies` | List all immediate directed dependency relationships returned for a technical service. | [Tool](/guides/tools/customize-tools) |
-| `list-service-enablement-settings` | List a service's feature enablement states, update times and entitlement warnings. | [Tool](/guides/tools/customize-tools) |
-| `list-service-integrations` | List inbound integration identities and metadata included in a service's detail response. | [Tool](/guides/tools/customize-tools) |
-| `list-services` | List one page of technical services, optionally matching a name or belonging to specified teams. | [Tool](/guides/tools/customize-tools) |
-| `list-standards` | List account standard definitions and their explicit technical service inclusion and exclusion references. | [Tool](/guides/tools/customize-tools) |
-| `list-status-dashboards` | Browse one page of the account's custom status dashboard definitions. | [Tool](/guides/tools/customize-tools) |
-| `list-status-pages` | List one page of status pages, optionally filtered by visibility. | [Tool](/guides/tools/customize-tools) |
-| `list-supporting-business-service-impacts` | Inspect the most impacted business services supporting a specified business service. | [Tool](/guides/tools/customize-tools) |
-| `list-tagged-entities` | List one page of user, team or escalation-policy references carrying a tag. | [Tool](/guides/tools/customize-tools) |
-| `list-team-audit-records` | List one page of a team's audit records, newest first, over a time range of at most 31 days. | [Tool](/guides/tools/customize-tools) |
-| `list-team-members` | List one page of a team's users with their team roles. | [Tool](/guides/tools/customize-tools) |
-| `list-team-notification-subscriptions` | Inspect one page of explicitly registered notification subscriptions for a team. | [Tool](/guides/tools/customize-tools) |
-| `list-teams` | List one page of account teams, optionally matching a name query. | [Tool](/guides/tools/customize-tools) |
-| `list-template-fields` | List the standard and custom fields available for account-template substitutions, with type, example, default, and domain metadata. | [Tool](/guides/tools/customize-tools) |
-| `list-templates` | List one page of reusable status update templates, optionally matching a name or description. | [Tool](/guides/tools/customize-tools) |
-| `list-user-audit-records` | List one page of changes made to a user, newest first, including available actors, field changes and relationship changes. | [Tool](/guides/tools/customize-tools) |
-| `list-user-contact-methods` | List a user's notification destinations and channel-specific capability settings. | [Tool](/guides/tools/customize-tools) |
-| `list-user-handoff-notification-rules` | List a user's preferences for notifications when starting or ending on-call duty. | [Tool](/guides/tools/customize-tools) |
-| `list-user-notification-rules` | List a user's incident-assignment notification preferences by urgency. | [Tool](/guides/tools/customize-tools) |
-| `list-user-notification-subscriptions` | List one page of explicitly registered incident and business-service notification relationships for a user. | [Tool](/guides/tools/customize-tools) |
-| `list-user-status-update-notification-rules` | List a user's rules for receiving incident status updates through existing contact methods. | [Tool](/guides/tools/customize-tools) |
-| `list-users` | List one page of account users, optionally matching a name or belonging to selected teams. | [Tool](/guides/tools/customize-tools) |
-| `list-vendors` | Browse one page of PagerDuty's supported integration vendor catalog. | [Tool](/guides/tools/customize-tools) |
-| `list-webhook-subscriptions` | Inspect one page of existing webhook subscriptions, optionally filtered by account, service, or team, without registering delivery. | [Tool](/guides/tools/customize-tools) |
-| `list-workflow-integration-connections` | List one page of configured Workflow Integration Connections across the account or within a selected integration, optionally filtered by partial name. | [Tool](/guides/tools/customize-tools) |
-| `list-workflow-integrations` | Browse one page of the Workflow Integration catalog with entitlement, metadata, and dynamic configuration schemas. | [Tool](/guides/tools/customize-tools) |
-| `move-event-orchestration-integration` | Move an existing inbound integration and routing key to another Event Orchestration, changing which rules process future events. | [Tool](/guides/tools/customize-tools) |
-| `move-incident-alert` | Change an alert's parent incident while preserving alert identity and content. | [Tool](/guides/tools/customize-tools) |
-| `remove-business-service-account-subscription` | Unsubscribe the connected account from a business service without deleting the service. | [Tool](/guides/tools/customize-tools) |
-| `remove-business-service-subscriber` | Remove one explicit user or team notification subscription from a business service and report the provider's outcome counts. | [Tool](/guides/tools/customize-tools) |
-| `remove-escalation-policy-from-team` | Remove an escalation policy's team association without deleting the policy. | [Tool](/guides/tools/customize-tools) |
-| `remove-incident-notification-subscriber` | Remove one matching user/team subscription to incident status notifications without deleting the entity. | [Tool](/guides/tools/customize-tools) |
-| `remove-service-from-incident-workflow-trigger` | Remove one explicit association between a service and workflow trigger without deleting either resource. | [Tool](/guides/tools/customize-tools) |
-| `remove-tag-from-entity` | Remove one tag assignment without deleting the tag or the entity. | [Tool](/guides/tools/customize-tools) |
-| `remove-team-notification-subscription` | Unsubscribe a team from notifications on one incident or business service. | [Tool](/guides/tools/customize-tools) |
-| `remove-user-from-team` | Remove a user's team membership without deleting the account user. | [Tool](/guides/tools/customize-tools) |
-| `remove-user-notification-subscription` | Unsubscribe one user from notifications on one incident or business service without deleting either resource. | [Tool](/guides/tools/customize-tools) |
-| `send-incident-responder-request` | Request incident help from users or escalation policies via high-urgency notification rules. | [Tool](/guides/tools/customize-tools) |
-| `send-incident-status-update` | Post an incident status update and initiate stakeholder notifications, optionally customizing email subject/HTML. | [Tool](/guides/tools/customize-tools) |
-| `send-webhook-subscription-test-event` | Request a pagey.ping test event for an existing webhook subscription without registering or renewing delivery. | [Tool](/guides/tools/customize-tools) |
-| `update-add-on` | Replace an installed UI add-on's name, placement and embedded source URL. | [Tool](/guides/tools/customize-tools) |
-| `update-business-service` | Partially modify a business service's catalog fields, leaving omitted fields unchanged. | [Tool](/guides/tools/customize-tools) |
-| `update-business-service-impact-priority-threshold` | Replace the account-wide incident-priority threshold governing business-service impact. | [Tool](/guides/tools/customize-tools) |
-| `update-change-event` | Partially modify a change event's summary or replace its custom-details object while leaving omitted fields unchanged. | [Tool](/guides/tools/customize-tools) |
-| `update-escalation-policy` | Partially modify an escalation policy, optionally replacing its complete ordered rule set or assigning its team. Omitted configuration is retained through a read-modify-write. | [Tool](/guides/tools/customize-tools) |
-| `update-event-orchestration` | Partially modify an orchestration's name, purpose text, or owning team without changing its rules or integrations. | [Tool](/guides/tools/customize-tools) |
-| `update-event-orchestration-integration` | Replace an inbound integration's label without intentionally changing its routing key or parent. | [Tool](/guides/tools/customize-tools) |
-| `update-event-orchestration-router` | Replace ordered first-match service routing rules and the fallback destination for an Event Orchestration. | [Tool](/guides/tools/customize-tools) |
-| `update-global-orchestration` | Replace global non-webhook processing rules and fallback actions, preserving existing external webhook actions only on retained rule IDs and fallback. | [Tool](/guides/tools/customize-tools) |
-| `update-incident` | Partially update incident metadata and routing, including acknowledging, resolving, reopening, escalating, and reassigning. | [Tool](/guides/tools/customize-tools) |
-| `update-incident-alert` | Change one alert to triggered or resolved without requesting a parent change. | [Tool](/guides/tools/customize-tools) |
-| `update-incident-business-service-impact` | Manually mark whether an incident impacts a business service. | [Tool](/guides/tools/customize-tools) |
-| `update-incident-snooze` | Snooze an incident for whole seconds before it returns to triggered. | [Tool](/guides/tools/customize-tools) |
-| `update-incident-type` | Partially modify an incident type's label, description or enabled state, preserving omitted properties. | [Tool](/guides/tools/customize-tools) |
-| `update-incident-type-custom-field` | Partially modify a field's label, description, enabled state or typed default without replacing its choices. | [Tool](/guides/tools/customize-tools) |
-| `update-incident-type-custom-field-option` | Replace the selectable text of one field option while keeping its identity and other choices. | [Tool](/guides/tools/customize-tools) |
-| `update-incident-workflow` | Partially modify workflow metadata or replace its complete ordered step configuration. | [Tool](/guides/tools/customize-tools) |
-| `update-incidents-by-merging` | Consolidate up to 50 source incidents into an open target, moving source alerts and resolving sources. | [Tool](/guides/tools/customize-tools) |
-| `update-maintenance-window` | Modify a maintenance window's schedule, covered services, or explanation, retaining omitted values under the provisional sparse-update reading. | [Tool](/guides/tools/customize-tools) |
-| `update-schedule` | Partially change schedule metadata or replace its ordered rotation-layer membership, preserving omitted existing values through a read-modify-write. | [Tool](/guides/tools/customize-tools) |
-| `update-service` | Partially modify service identity, escalation policy, timeouts, support hours, urgency and transient-alert suspension settings. | [Tool](/guides/tools/customize-tools) |
-| `update-service-cache-variable` | Partially modify a service cache-variable definition, including its evaluation state, name, conditions, or complete value acquisition settings. | [Tool](/guides/tools/customize-tools) |
-| `update-service-orchestration` | Replace service non-webhook event rules, including native Automation Action assignments, while preserving unchanged external actions on retained rule identities and fallback. | [Tool](/guides/tools/customize-tools) |
-| `update-standard` | Partially modify a standard's activation, description, regular expression and explicit technical service inclusion or exclusion lists. | [Tool](/guides/tools/customize-tools) |
-| `update-team` | Partially modify a team's name, description or visibility while preserving unspecified modeled fields. | [Tool](/guides/tools/customize-tools) |
-| `update-template` | Partially modify a saved status update template, preserving writable fields the caller omits. | [Tool](/guides/tools/customize-tools) |
-| `update-unrouted-orchestration` | Replace writable transformations for unrouted events without introducing service routing. | [Tool](/guides/tools/customize-tools) |
-| `update-user-handoff-notification-rule` | Partially modify an existing on-call handoff preference while preserving omitted settings. | [Tool](/guides/tools/customize-tools) |
+| `add-incident-status-update-subscribers` | Subscribe users or teams to status updates for a PagerDuty incident. | [Tool](/guides/tools/customize-tools) |
+| `add-team-escalation-policy` | Associate an escalation policy with a team. | [Tool](/guides/tools/customize-tools) |
+| `add-team-member` | Add a user to a team with a given role. | [Tool](/guides/tools/customize-tools) |
+| `assign-entity-tags` | Add and/or remove tags on a user, team, or escalation policy in one call. | [Tool](/guides/tools/customize-tools) |
+| `bulk-update-incident-alerts` | Manage or unmanage multiple alerts on an incident in a single call. | [Tool](/guides/tools/customize-tools) |
+| `bulk-update-incidents` | Acknowledge, resolve, reassign, or escalate multiple incidents in a single call. | [Tool](/guides/tools/customize-tools) |
+| `count-incidents` | Get a count of incidents matching a filter, without fetching the incident records themselves. | [Tool](/guides/tools/customize-tools) |
+| `create-business-service` | Create a business service. | [Tool](/guides/tools/customize-tools) |
+| `create-escalation-policy` | Create an escalation policy with one or more escalation rules. | [Tool](/guides/tools/customize-tools) |
+| `create-incident-note` | Add a note to an incident. | [Tool](/guides/tools/customize-tools) |
+| `create-incident-responder-request` | Request additional responders (users, teams, or escalation policies) join an incident. | [Tool](/guides/tools/customize-tools) |
+| `create-incident-status-update` | Post a human-readable status update on an incident (visible to subscribers). | [Tool](/guides/tools/customize-tools) |
+| `create-incident` | Create a new incident against a service. | [Tool](/guides/tools/customize-tools) |
+| `create-maintenance-window` | Create a maintenance window suppressing alerts on one or more services for a time range. | [Tool](/guides/tools/customize-tools) |
+| `create-schedule-overrides` | Create one or more overrides on a schedule (temporarily replace who is on-call for a time window). | [Tool](/guides/tools/customize-tools) |
+| `create-schedule` | Create an on-call schedule with one or more layers. | [Tool](/guides/tools/customize-tools) |
+| `create-service-integration` | Create a new integration (event source) on a service. | [Tool](/guides/tools/customize-tools) |
+| `create-service` | Create a service under an escalation policy. | [Tool](/guides/tools/customize-tools) |
+| `create-tag` | Create a tag. | [Tool](/guides/tools/customize-tools) |
+| `create-team` | Create a team. | [Tool](/guides/tools/customize-tools) |
+| `create-user-contact-method` | Add a new contact method to a user. | [Tool](/guides/tools/customize-tools) |
+| `create-user-notification-rule` | Add a new notification rule to a user. | [Tool](/guides/tools/customize-tools) |
+| `create-user` | Create a new user on the account. | [Tool](/guides/tools/customize-tools) |
+| `delete-business-service` | Delete a business service. | [Tool](/guides/tools/customize-tools) |
+| `delete-escalation-policy` | Delete an escalation policy. | [Tool](/guides/tools/customize-tools) |
+| `delete-incident-note` | Delete a note from an incident. | [Tool](/guides/tools/customize-tools) |
+| `delete-maintenance-window` | Delete or end a maintenance window. | [Tool](/guides/tools/customize-tools) |
+| `delete-schedule-override` | Delete a single override from a schedule. | [Tool](/guides/tools/customize-tools) |
+| `delete-schedule` | Delete a schedule. | [Tool](/guides/tools/customize-tools) |
+| `delete-service` | Delete a service. | [Tool](/guides/tools/customize-tools) |
+| `delete-tag` | Delete a tag. | [Tool](/guides/tools/customize-tools) |
+| `delete-team` | Delete a team. | [Tool](/guides/tools/customize-tools) |
+| `delete-user-notification-rule` | Delete a notification rule from a user. | [Tool](/guides/tools/customize-tools) |
+| `delete-user` | Delete a user from the account. | [Tool](/guides/tools/customize-tools) |
+| `get-business-service` | Retrieve a single business service. | [Tool](/guides/tools/customize-tools) |
+| `get-current-user` | Retrieve the user associated with the current API credentials. | [Tool](/guides/tools/customize-tools) |
+| `get-entity-tags` | List the tags assigned to a user, team, or escalation policy. | [Tool](/guides/tools/customize-tools) |
+| `get-incident-alert` | Retrieve a single alert on an incident. | [Tool](/guides/tools/customize-tools) |
+| `get-incident` | Retrieve a single incident. | [Tool](/guides/tools/customize-tools) |
+| `get-log-entry` | Retrieve a single log entry. | [Tool](/guides/tools/customize-tools) |
+| `get-maintenance-window` | Retrieve a single maintenance window. | [Tool](/guides/tools/customize-tools) |
+| `get-schedule` | Retrieve a single schedule, including its layers and assigned users. | [Tool](/guides/tools/customize-tools) |
+| `get-service-integration` | Retrieve a single integration on a service. | [Tool](/guides/tools/customize-tools) |
+| `get-service` | Retrieve a single service, including its embedded escalation policy and integrations. | [Tool](/guides/tools/customize-tools) |
+| `get-tag` | Retrieve a single tag. | [Tool](/guides/tools/customize-tools) |
+| `get-tagged-entities` | List the users, teams, or escalation policies that carry a given tag. | [Tool](/guides/tools/customize-tools) |
+| `get-team` | Retrieve a single team. | [Tool](/guides/tools/customize-tools) |
+| `get-user-contact-method` | Retrieve a single contact method for a user. | [Tool](/guides/tools/customize-tools) |
+| `get-user-notification-rule` | Retrieve a single notification rule for a user. | [Tool](/guides/tools/customize-tools) |
+| `get-user` | Retrieve a single user. | [Tool](/guides/tools/customize-tools) |
+| `get-vendor` | Retrieve a single vendor. | [Tool](/guides/tools/customize-tools) |
+| `list-business-services` | List business services (higher-level business-facing services distinct from technical Services). | [Tool](/guides/tools/customize-tools) |
+| `list-escalation-policies` | List escalation policies, optionally filtered by user or team. | [Tool](/guides/tools/customize-tools) |
+| `list-incident-alerts` | List the alerts attached to an incident. | [Tool](/guides/tools/customize-tools) |
+| `list-incident-log-entries` | List the timeline of log entries (state changes) for an incident. | [Tool](/guides/tools/customize-tools) |
+| `list-incident-notes` | List notes (annotations) on an incident | [Tool](/guides/tools/customize-tools) |
+| `list-incident-status-update-subscribers` | List users/teams subscribed to status updates for an incident. | [Tool](/guides/tools/customize-tools) |
+| `list-incidents` | List incidents, optionally filtered by service, team, user, status, urgency, or date range. | [Tool](/guides/tools/customize-tools) |
+| `list-log-entries` | List the account-wide log entries feed (every incident/alert state-change event across the account). | [Tool](/guides/tools/customize-tools) |
+| `list-maintenance-windows` | List maintenance windows, optionally filtered by service or team. | [Tool](/guides/tools/customize-tools) |
+| `list-oncalls` | List who is currently on-call across every escalation policy and schedule on the account. | [Tool](/guides/tools/customize-tools) |
+| `list-priorities` | List the account's configured incident priority levels (P1-P5). | [Tool](/guides/tools/customize-tools) |
+| `list-schedule-overrides` | List overrides on a schedule within a time window. | [Tool](/guides/tools/customize-tools) |
+| `list-schedule-users` | List the users who are on-call according to a schedule within a time window. | [Tool](/guides/tools/customize-tools) |
+| `list-schedules` | List on-call schedules (legacy/v2 schedule model). | [Tool](/guides/tools/customize-tools) |
+| `list-services` | List services, optionally filtered by team or name. | [Tool](/guides/tools/customize-tools) |
+| `list-tags` | List tags on the account. | [Tool](/guides/tools/customize-tools) |
+| `list-team-members` | List the members of a team. | [Tool](/guides/tools/customize-tools) |
+| `list-teams` | List teams on the account. | [Tool](/guides/tools/customize-tools) |
+| `list-user-contact-methods` | List a user's contact methods (email, SMS, phone, push channels). | [Tool](/guides/tools/customize-tools) |
+| `list-user-notification-rules` | List a user's notification rules (how/when they get notified of assignments). | [Tool](/guides/tools/customize-tools) |
+| `list-users` | List users on the account, optionally filtered by team. | [Tool](/guides/tools/customize-tools) |
+| `list-vendors` | List the global catalog of integration vendor types | [Tool](/guides/tools/customize-tools) |
+| `merge-incident` | Merge one or more source incidents into a destination incident. | [Tool](/guides/tools/customize-tools) |
+| `preview-schedule` | Preview the computed on-call entries for a schedule definition without saving it. | [Tool](/guides/tools/customize-tools) |
+| `remove-incident-status-update-subscriber` | Unsubscribe a single user or team from status updates for an incident. | [Tool](/guides/tools/customize-tools) |
+| `remove-team-escalation-policy` | Remove an escalation policy's association with a team. | [Tool](/guides/tools/customize-tools) |
+| `remove-team-member` | Remove a user from a team. | [Tool](/guides/tools/customize-tools) |
+| `snooze-incident` | Snooze an incident for a given duration (re-triggers it later if not resolved). | [Tool](/guides/tools/customize-tools) |
+| `update-business-service` | Update a PagerDuty business service. | [Tool](/guides/tools/customize-tools) |
+| `update-escalation-policy` | Update an escalation policy's name, description, or rules. | [Tool](/guides/tools/customize-tools) |
+| `update-incident-alert` | Manage or unmanage (resolve/trigger) a single alert on an incident. | [Tool](/guides/tools/customize-tools) |
+| `update-incident-note` | Update the content of an existing incident note. | [Tool](/guides/tools/customize-tools) |
+| `update-incident` | Update an incident: acknowledge, resolve, reassign, escalate, retitle, or change urgency/priority | [Tool](/guides/tools/customize-tools) |
+| `update-maintenance-window` | Update a maintenance window's time range, description, or scoped services. | [Tool](/guides/tools/customize-tools) |
+| `update-schedule` | Update a schedule's name, time zone, or layers. | [Tool](/guides/tools/customize-tools) |
+| `update-service-integration` | Update an existing integration on a service | [Tool](/guides/tools/customize-tools) |
+| `update-service` | Update an existing PagerDuty service's fields, including reassigning its escalation policy. | [Tool](/guides/tools/customize-tools) |
+| `update-team` | Update a PagerDuty team name, description, or default role. | [Tool](/guides/tools/customize-tools) |
+| `update-user-notification-rule` | Update an existing notification rule. | [Tool](/guides/tools/customize-tools) |
+| `update-user` | Update a user's fields (name, job title, role, time zone, etc). | [Tool](/guides/tools/customize-tools) |
+| `business-services` | Sync business services. | [Sync](/guides/syncs/sync-functions) |
+| `incidents` | Sync incidents. | [Sync](/guides/syncs/sync-functions) |
+| `log-entries` | Sync the account-wide log entries feed (every incident/alert state-change event across the account). | [Sync](/guides/syncs/sync-functions) |
+| `maintenance-windows` | Sync maintenance windows. | [Sync](/guides/syncs/sync-functions) |
+| `oncalls` | Sync the current on-call snapshot across every escalation policy and schedule on the account. | [Sync](/guides/syncs/sync-functions) |
+| `priorities` | Sync the account's configured incident priority levels. | [Sync](/guides/syncs/sync-functions) |
+| `schedules` | Sync on-call schedules (legacy/v2 schedule model), including each schedule's layers and assigned users | [Sync](/guides/syncs/sync-functions) |
+| `services` | Sync PagerDuty services, including each service's embedded escalation-policy reference and integrations array. | [Sync](/guides/syncs/sync-functions) |
+| `tags` | Sync tags | [Sync](/guides/syncs/sync-functions) |
+| `teams` | Sync teams. | [Sync](/guides/syncs/sync-functions) |
+| `users` | Sync PagerDuty users. | [Sync](/guides/syncs/sync-functions) |
+| `vendors` | Sync the global integration-vendor-type catalog. | [Sync](/guides/syncs/sync-functions) |

@@ -2,141 +2,59 @@
 
 | Function name | Description | Type |
 | - | - | - |
-| `sync-epics` | Make workspace epics available as planning records with content, lifecycle, relationships, deadlines, and progress totals. | [Sync](/guides/syncs/sync-functions) |
-| `sync-iterations` | Make workspace iterations available with descriptions, calendar schedules, lifecycle states, follower associations, and calculated progress metrics. | [Sync](/guides/syncs/sync-functions) |
-| `sync-labels` | Make workspace labels available with descriptions, colors, archive state, external identifiers, and available aggregate statistics. | [Sync](/guides/syncs/sync-functions) |
-| `sync-members` | Workspace member identities, membership states, group references, profile flags, and available membership timestamps. | [Sync](/guides/syncs/sync-functions) |
-| `sync-objectives` | Workspace objectives with lifecycle, ordering, category summaries, key-result references, and aggregate statistics. | [Sync](/guides/syncs/sync-functions) |
-| `sync-stories` | Make workspace stories available with ordinary text, lifecycle, ownership, planning references, external identity, and modification instants. | [Sync](/guides/syncs/sync-functions) |
-| `sync-story-comments` | Make story discussion comments available with parent-story and thread identity, ordinary text, author, deletion state, mentions, reactions, and timestamps. | [Sync](/guides/syncs/sync-functions) |
-| `sync-tasks` | Make workspace story checklist tasks available with parent identity, text, completion, owners, mentions, external identity, ordering and timestamps. | [Sync](/guides/syncs/sync-functions) |
-| `sync-teams` | Make workspace teams available with membership, workflow associations, archive state, appearance, and card-aging settings. | [Sync](/guides/syncs/sync-functions) |
-| `sync-workflows` | Make workspace workflows available with nested state definitions, defaults, project membership, assignment settings, counts and timestamps. | [Sync](/guides/syncs/sync-functions) |
-| `add-reaction-to-story-comment` | Add an emoji reaction to a story comment and return Shortcut's reaction groups. | [Tool](/guides/tools/customize-tools) |
-| `archive-category` | Mark a category archived without deleting its identity. | [Tool](/guides/tools/customize-tools) |
-| `archive-epic` | Archive an epic without deleting its identity or planning content. | [Tool](/guides/tools/customize-tools) |
-| `archive-objective` | Archive an objective without deleting its identity or requesting a workflow-state change. | [Tool](/guides/tools/customize-tools) |
-| `archive-story` | Put an existing story into its archived state without deleting it. | [Tool](/guides/tools/customize-tools) |
-| `batch-create-stories` | Create up to 25 stories in one native request with content, planning, assignments and initial checklist tasks. | [Tool](/guides/tools/customize-tools) |
-| `batch-delete-stories` | Delete up to 25 already-archived stories in one native request. Recovery is not documented. | [Tool](/guides/tools/customize-tools) |
-| `batch-update-stories` | Apply the same partial planning, lifecycle and association changes to up to 25 stories in one native request. | [Tool](/guides/tools/customize-tools) |
-| `batch-upload-files` | Upload up to four files in one native multipart request, optionally associating all of them with one story. | [Tool](/guides/tools/customize-tools) |
-| `create-category` | Create a category for organizing Objectives. | [Tool](/guides/tools/customize-tools) |
-| `create-entity-template` | Create a reusable entity template with typed Story defaults, checklist tasks, attachments, and optional sub-task defaults. | [Tool](/guides/tools/customize-tools) |
-| `create-epic` | Create an epic with planning fields, attribution, relationships, labels, and optional historical metadata. | [Tool](/guides/tools/customize-tools) |
-| `create-epic-comment` | Create a top-level epic discussion comment with optional historical metadata. | [Tool](/guides/tools/customize-tools) |
-| `create-epic-health-report` | Create a new health status report for an epic, optionally with an explanation. | [Tool](/guides/tools/customize-tools) |
-| `create-iteration` | Create a time-boxed iteration with calendar dates, description, labels, and follower associations. | [Tool](/guides/tools/customize-tools) |
-| `create-label` | Create a workspace label for organizing stories and epics. | [Tool](/guides/tools/customize-tools) |
-| `create-linked-file` | Create a reference to an externally hosted file, optionally associating it with a story. No file bytes are uploaded. | [Tool](/guides/tools/customize-tools) |
-| `create-objective` | Create an objective, optionally with categories, workflow state, and historical lifecycle overrides. | [Tool](/guides/tools/customize-tools) |
-| `create-objective-health-report` | Create a new objective health status with optional explanatory text. | [Tool](/guides/tools/customize-tools) |
-| `create-project` | Create a project under a known team, with optional display settings, followers, iteration length, external reference, and historical timestamps. | [Tool](/guides/tools/customize-tools) |
-| `create-story` | Create a story in a workflow state with content, ownership, planning references, optional checklist tasks, labels, comments, and sub-tasks. | [Tool](/guides/tools/customize-tools) |
-| `create-story-comment` | Create a top-level comment on a story, optionally preserving author attribution and historical timestamps. | [Tool](/guides/tools/customize-tools) |
-| `create-story-from-template` | Create a new story derived from a template with optional content, planning and association overrides. | [Tool](/guides/tools/customize-tools) |
-| `create-story-link` | Create a blocks, duplicates, or relates-to relationship directed from a subject story to an object story. | [Tool](/guides/tools/customize-tools) |
-| `create-task` | Create a checklist task within a story, optionally assigning owners and preserving imported timestamps. | [Tool](/guides/tools/customize-tools) |
-| `delete-category` | Delete a category from the workspace. Recovery and effects on category associations are not documented. | [Tool](/guides/tools/customize-tools) |
-| `delete-entity-template` | Delete a reusable entity template. Recovery is not documented. | [Tool](/guides/tools/customize-tools) |
-| `delete-epic` | Delete an epic rather than archive it. Recovery and effects on related resources are not documented. | [Tool](/guides/tools/customize-tools) |
-| `delete-epic-comment` | Delete an epic discussion comment. Recovery and effects on nested replies are not documented. | [Tool](/guides/tools/customize-tools) |
-| `delete-file` | Delete a previously uploaded file, rather than merely removing a story association. Recovery is not documented. | [Tool](/guides/tools/customize-tools) |
-| `delete-iteration` | Delete an iteration record. Recoverability and detailed story-association effects are not documented. | [Tool](/guides/tools/customize-tools) |
-| `delete-label` | Delete a workspace label rather than removing it from one resource. Recoverability is not documented. | [Tool](/guides/tools/customize-tools) |
-| `delete-linked-file` | Delete a linked-file record from Shortcut, not the externally hosted file. | [Tool](/guides/tools/customize-tools) |
-| `delete-objective` | Delete an objective. Recovery of a deleted objective is not promised. | [Tool](/guides/tools/customize-tools) |
-| `delete-story` | Delete an existing story. Recovery and effects on related records are not documented. | [Tool](/guides/tools/customize-tools) |
-| `delete-story-comment` | Delete a comment from a story. A deleted placeholder may remain, and recovery is not documented. | [Tool](/guides/tools/customize-tools) |
-| `delete-story-link` | Delete a story-link resource, removing its relationship without deleting either story. | [Tool](/guides/tools/customize-tools) |
-| `delete-task` | Delete a checklist task from its story. Recovery is not documented. | [Tool](/guides/tools/customize-tools) |
-| `delete-webhook-integration` | Delete an existing webhook integration, stopping its future registration. Recoverability is not documented. | [Tool](/guides/tools/customize-tools) |
-| `disable-iterations` | Disable the iterations feature in the connected workspace. | [Tool](/guides/tools/customize-tools) |
-| `disable-story-templates` | Disable the Story Template feature for the connected workspace, rather than deleting one template. | [Tool](/guides/tools/customize-tools) |
-| `enable-iterations` | Enable the iterations feature in the connected workspace. | [Tool](/guides/tools/customize-tools) |
-| `enable-story-templates` | Enable the Story Template feature for the connected workspace. | [Tool](/guides/tools/customize-tools) |
-| `get-category` | Get one category by its workspace ID. | [Tool](/guides/tools/customize-tools) |
-| `get-current-member` | Get the member represented by the API token, together with role, workspace, and organization context. | [Tool](/guides/tools/customize-tools) |
-| `get-custom-field` | Get a custom-field definition with allowed values, applicability, and ordering constraints. | [Tool](/guides/tools/customize-tools) |
-| `get-epic` | Get an epic's planning content, lifecycle, relationships, dates, and progress totals. | [Tool](/guides/tools/customize-tools) |
-| `get-epic-comment` | Get a known epic comment with its nested replies and deletion marker. | [Tool](/guides/tools/customize-tools) |
-| `get-epic-health` | Get an epic's current health status, explanation, and available report metadata. | [Tool](/guides/tools/customize-tools) |
-| `get-epic-workflow` | Get the workspace's epic workflow, state definitions, ordering, and default state. | [Tool](/guides/tools/customize-tools) |
-| `get-iteration` | Get an iteration's description, schedule, status, associations, and progress figures. | [Tool](/guides/tools/customize-tools) |
-| `get-key-result` | Get a key result's measurement type, baseline, observed value, target, and progress. | [Tool](/guides/tools/customize-tools) |
-| `get-label` | Get a label's attributes and available aggregate statistics. | [Tool](/guides/tools/customize-tools) |
-| `get-linked-file` | Get a linked file's external URL, metadata, and story associations. | [Tool](/guides/tools/customize-tools) |
-| `get-member` | Get a member's identity, workspace membership state, groups, and assignment-related profile flags. | [Tool](/guides/tools/customize-tools) |
-| `get-objective` | Get one objective's lifecycle, categories, key results, ordering, and aggregate statistics. | [Tool](/guides/tools/customize-tools) |
-| `get-objective-health` | Get an objective's current health status and any available report text, author, and timestamps. | [Tool](/guides/tools/customize-tools) |
-| `get-story` | Get a story's text, planning references, ownership, lifecycle, and attached-resource identifiers. | [Tool](/guides/tools/customize-tools) |
-| `get-story-comment` | Get a known story comment's text, thread reference, author, deletion state, mentions, and reactions. | [Tool](/guides/tools/customize-tools) |
-| `get-story-link` | Get a story link's endpoint stories, relationship, subject workflow state and timestamps. | [Tool](/guides/tools/customize-tools) |
-| `get-task` | Get one checklist task by its task ID and containing story ID. | [Tool](/guides/tools/customize-tools) |
-| `get-team` | Get one team's membership, workflow associations, appearance, and card-aging settings. | [Tool](/guides/tools/customize-tools) |
-| `get-webhook-integration` | Check availability of a known webhook integration. This endpoint provides no configuration body. | [Tool](/guides/tools/customize-tools) |
-| `get-workflow` | Get a workflow with its nested states, default state, project membership and auto-assignment settings. | [Tool](/guides/tools/customize-tools) |
-| `list-categories` | List all categories and their attributes in the connected workspace. | [Tool](/guides/tools/customize-tools) |
-| `list-category-objectives` | List the Objectives associated with a category, including lifecycle and planning attributes. | [Tool](/guides/tools/customize-tools) |
-| `list-custom-fields` | List workspace custom-field definitions and their allowed enum values. | [Tool](/guides/tools/customize-tools) |
-| `list-entity-templates` | List workspace entity-template summaries to discover reusable Story defaults. | [Tool](/guides/tools/customize-tools) |
-| `list-epic-comments` | List an epic's discussion comments with nested replies, attribution, and deletion markers. | [Tool](/guides/tools/customize-tools) |
-| `list-epic-docs` | List Doc references related to an epic, including titles and Shortcut application links. | [Tool](/guides/tools/customize-tools) |
-| `list-epic-health-reports` | List an epic's health status history, most recent first. | [Tool](/guides/tools/customize-tools) |
-| `list-epic-stories` | List stories belonging to an epic, with content, workflow, assignment, and lifecycle information. | [Tool](/guides/tools/customize-tools) |
-| `list-epics` | List one page of workspace epics, including descriptions, lifecycle, planning relationships, and progress totals. | [Tool](/guides/tools/customize-tools) |
-| `list-files` | List workspace uploaded-file metadata and provider URLs, excluding files linked from third-party services. | [Tool](/guides/tools/customize-tools) |
-| `list-iteration-stories` | List the stories assigned to one iteration, optionally including descriptions. | [Tool](/guides/tools/customize-tools) |
-| `list-iterations` | List workspace iterations with calendar dates, status, labels, followers, and team associations. | [Tool](/guides/tools/customize-tools) |
-| `list-label-epics` | List epics associated with a workspace label. | [Tool](/guides/tools/customize-tools) |
-| `list-label-stories` | List the stories associated with a label, including descriptions and workflow and ownership references. | [Tool](/guides/tools/customize-tools) |
-| `list-labels` | List workspace labels with optional aggregate statistics. | [Tool](/guides/tools/customize-tools) |
-| `list-linked-files` | List externally hosted linked-file references, their metadata, and story associations. | [Tool](/guides/tools/customize-tools) |
-| `list-members` | List members and their membership state, profile identity, groups, and assignment-related flags. | [Tool](/guides/tools/customize-tools) |
-| `list-objective-epics` | List epics associated with an objective, including planning, ownership, and progress summaries. | [Tool](/guides/tools/customize-tools) |
-| `list-objective-health-reports` | List an objective's historical health reports, most recent first. | [Tool](/guides/tools/customize-tools) |
-| `list-objectives` | List workspace objectives with lifecycle, categories, key-result references, and aggregate statistics. | [Tool](/guides/tools/customize-tools) |
-| `list-repositories` | List the workspace's connected VCS repositories and their metadata. | [Tool](/guides/tools/customize-tools) |
-| `list-story-comments` | List a story's discussion comments, including thread references, deletion placeholders, mentions, and reactions. | [Tool](/guides/tools/customize-tools) |
-| `list-story-history` | Read a story's transactional history with actors, actions, changed values, and contextual references. | [Tool](/guides/tools/customize-tools) |
-| `list-story-links` | List the semantic story relationships attached to a story with explicit subject, object, and relationship direction. | [Tool](/guides/tools/customize-tools) |
-| `list-story-sub-tasks` | List sub-task stories belonging to a parent story, distinct from checklist tasks. | [Tool](/guides/tools/customize-tools) |
-| `list-tasks` | List the checklist tasks embedded in a known story, preserving completion, ordering, ownership, mentions, and timestamps. | [Tool](/guides/tools/customize-tools) |
-| `list-team-stories` | List one page of stories assigned to a team. | [Tool](/guides/tools/customize-tools) |
-| `list-teams` | List workspace teams and their membership, workflows, appearance, and card-aging settings. | [Tool](/guides/tools/customize-tools) |
-| `list-workflows` | List workspace workflows with nested states, default states, project membership and auto-assignment settings. | [Tool](/guides/tools/customize-tools) |
-| `move-epic` | Move an epic before or after another epic in ordering, optionally changing its workflow state. | [Tool](/guides/tools/customize-tools) |
-| `move-objective` | Move an objective immediately before or after another objective in workspace ordering. | [Tool](/guides/tools/customize-tools) |
-| `move-story` | Move a story to a workflow state and optionally position it within that state. | [Tool](/guides/tools/customize-tools) |
-| `move-task` | Move a checklist task immediately before or after another task in the same story. | [Tool](/guides/tools/customize-tools) |
-| `remove-reaction-from-story-comment` | Remove the token identity's specified emoji reaction from a story comment under the stated actor interpretation. | [Tool](/guides/tools/customize-tools) |
-| `reply-epic-comment` | Create a nested reply to an existing epic comment, with explicit author and optional historical metadata. | [Tool](/guides/tools/customize-tools) |
-| `reply-story-comment` | Post a threaded reply under an existing comment on a story. | [Tool](/guides/tools/customize-tools) |
-| `restore-category` | Unarchive a category; this does not recover a deleted category. | [Tool](/guides/tools/customize-tools) |
-| `restore-epic` | Remove an epic's archived state. This does not recover a deleted epic. | [Tool](/guides/tools/customize-tools) |
-| `restore-objective` | Unarchive an objective. This cannot restore a deleted objective. | [Tool](/guides/tools/customize-tools) |
-| `restore-story` | Unarchive an existing story without recreating it. This cannot restore a deleted story. | [Tool](/guides/tools/customize-tools) |
-| `search-epics` | Find epics using Shortcut search text and operators and return one ranked page of lifecycle and ownership summaries. | [Tool](/guides/tools/customize-tools) |
-| `search-iterations` | Find iterations with Shortcut search text and operators, returning one ranked page of status and team references. | [Tool](/guides/tools/customize-tools) |
-| `search-objectives` | Find objectives using Shortcut search text and operators and return one ranked page of lifecycle summaries. | [Tool](/guides/tools/customize-tools) |
-| `search-stories` | Find stories through Shortcut search text and operators, returning one ranked page of planning and lifecycle summaries. | [Tool](/guides/tools/customize-tools) |
-| `search-stories-by-external-link` | Find stories that have a given external link associated with them. | [Tool](/guides/tools/customize-tools) |
-| `search-stories-by-filters` | Find stories using planning, ownership, lifecycle, external identity and inclusive timestamp filters. | [Tool](/guides/tools/customize-tools) |
-| `search-workspace-resources` | Search stories, epics, iterations, and objectives together and return typed identity summaries from one multi-entity search response. | [Tool](/guides/tools/customize-tools) |
-| `update-category` | Partially update a category's name or display color. | [Tool](/guides/tools/customize-tools) |
-| `update-custom-field` | Edit a custom-field definition, enable or disable it, replace its ordered enum domain, or reposition it among other fields. | [Tool](/guides/tools/customize-tools) |
-| `update-entity-template` | Change a template's name and selected Story defaults without creating Stories. | [Tool](/guides/tools/customize-tools) |
-| `update-epic` | Partially update an epic's planning fields, attribution, and relationships without archiving, deleting, or reordering it. | [Tool](/guides/tools/customize-tools) |
-| `update-epic-comment` | Replace the text of an existing epic comment without creating a new comment. | [Tool](/guides/tools/customize-tools) |
-| `update-health-report` | Update an existing epic or objective health report's status or explanatory text. | [Tool](/guides/tools/customize-tools) |
-| `update-iteration` | Partially update an iteration's schedule, description, labels, and follower associations. | [Tool](/guides/tools/customize-tools) |
-| `update-key-result` | Partially update a key result's name, baseline measurement, current observation, or target. | [Tool](/guides/tools/customize-tools) |
-| `update-label` | Partially update a label's name, description, color, or archive state. | [Tool](/guides/tools/customize-tools) |
-| `update-linked-file` | Partially modify a linked file's metadata and optional story association without changing the externally hosted content. | [Tool](/guides/tools/customize-tools) |
-| `update-objective` | Partially update an objective's text, workflow state, categories, and manual lifecycle overrides. | [Tool](/guides/tools/customize-tools) |
-| `update-story` | Partially edit a story's content, ownership, planning associations, attachments, custom fields, and ordered sub-task membership. | [Tool](/guides/tools/customize-tools) |
-| `update-story-comment` | Replace the entire text of an existing story comment without changing its thread placement. | [Tool](/guides/tools/customize-tools) |
-| `update-story-link` | Partially change the verb or endpoint stories of an existing story link while retaining its link identity. | [Tool](/guides/tools/customize-tools) |
-| `update-task` | Partially edit a checklist task's text, completion state, or owners. | [Tool](/guides/tools/customize-tools) |
-| `update-team` | Partially modify a team's identity, membership and workflow additions, appearance, archive state, or card-aging policy. | [Tool](/guides/tools/customize-tools) |
-| `upload-file` | Upload one file's exact bytes, optionally associating it with one story. | [Tool](/guides/tools/customize-tools) |
+| `create-category` | Create a category. | [Tool](/guides/tools/customize-tools) |
+| `create-custom-field` | Create a workspace custom field. | [Tool](/guides/tools/customize-tools) |
+| `create-epic-comment` | Add a comment to an epic. | [Tool](/guides/tools/customize-tools) |
+| `create-epic` | Create an epic. | [Tool](/guides/tools/customize-tools) |
+| `create-iteration` | Create an iteration. | [Tool](/guides/tools/customize-tools) |
+| `create-label` | Create a label. | [Tool](/guides/tools/customize-tools) |
+| `create-linked-file` | Attach a URL-based linked file. Associate it with stories afterward via update-story's linked_file_ids. | [Tool](/guides/tools/customize-tools) |
+| `create-milestone` | Create an Objective. | [Tool](/guides/tools/customize-tools) |
+| `create-story-comment` | Add a comment to a story. | [Tool](/guides/tools/customize-tools) |
+| `create-story-link` | Link two stories with a relationship verb (blocks, duplicates, relates to). | [Tool](/guides/tools/customize-tools) |
+| `create-story-task` | Add a checklist task to a story | [Tool](/guides/tools/customize-tools) |
+| `create-story` | Create a story. | [Tool](/guides/tools/customize-tools) |
+| `delete-category` | Delete a category. | [Tool](/guides/tools/customize-tools) |
+| `delete-custom-field` | Delete a workspace custom field. | [Tool](/guides/tools/customize-tools) |
+| `delete-epic` | Delete an epic. | [Tool](/guides/tools/customize-tools) |
+| `delete-iteration` | Delete an iteration. | [Tool](/guides/tools/customize-tools) |
+| `delete-label` | Delete a label | [Tool](/guides/tools/customize-tools) |
+| `delete-linked-file` | Delete a linked file. | [Tool](/guides/tools/customize-tools) |
+| `delete-milestone` | Delete an Objective | [Tool](/guides/tools/customize-tools) |
+| `delete-story-comment` | Delete a comment from a story. | [Tool](/guides/tools/customize-tools) |
+| `delete-story-link` | Remove a link between two stories. | [Tool](/guides/tools/customize-tools) |
+| `delete-story-task` | Delete a task from a story. | [Tool](/guides/tools/customize-tools) |
+| `delete-story` | Delete a story. | [Tool](/guides/tools/customize-tools) |
+| `get-current-member` | Get the authenticated member and their workspace context. | [Tool](/guides/tools/customize-tools) |
+| `get-epic` | Retrieve a single epic. | [Tool](/guides/tools/customize-tools) |
+| `get-story-task` | Retrieve a single task on a story. | [Tool](/guides/tools/customize-tools) |
+| `get-story` | Retrieve a single story with its embedded comments, tasks, and links. | [Tool](/guides/tools/customize-tools) |
+| `list-categories` | List categories (used to group Objectives/Milestones). | [Tool](/guides/tools/customize-tools) |
+| `list-custom-fields` | List workspace custom fields available on stories. | [Tool](/guides/tools/customize-tools) |
+| `list-epics` | List epics. | [Tool](/guides/tools/customize-tools) |
+| `list-groups` | List groups (the modern Team concept). | [Tool](/guides/tools/customize-tools) |
+| `list-iterations` | List iterations (sprints). | [Tool](/guides/tools/customize-tools) |
+| `list-labels` | List labels. | [Tool](/guides/tools/customize-tools) |
+| `list-linked-files` | List linked (URL-based) files. | [Tool](/guides/tools/customize-tools) |
+| `list-members` | List workspace members. | [Tool](/guides/tools/customize-tools) |
+| `list-milestones` | List Objectives (called milestones in the Shortcut API). | [Tool](/guides/tools/customize-tools) |
+| `list-projects` | List projects — a deprecated, pre-Epics/Groups feature. | [Tool](/guides/tools/customize-tools) |
+| `list-stories` | Search/list stories with rich filters. | [Tool](/guides/tools/customize-tools) |
+| `list-workflows` | List story workflows and their states. | [Tool](/guides/tools/customize-tools) |
+| `update-epic` | Update an epic. | [Tool](/guides/tools/customize-tools) |
+| `update-iteration` | Update an iteration. | [Tool](/guides/tools/customize-tools) |
+| `update-label` | Update a label. | [Tool](/guides/tools/customize-tools) |
+| `update-milestone` | Update an Objective. | [Tool](/guides/tools/customize-tools) |
+| `update-story-task` | Update or complete a task on a story. | [Tool](/guides/tools/customize-tools) |
+| `update-story` | Update a story. | [Tool](/guides/tools/customize-tools) |
+| `categories` | Sync categories (used to group Objectives). | [Sync](/guides/syncs/sync-functions) |
+| `custom-fields` | Sync workspace custom field definitions. | [Sync](/guides/syncs/sync-functions) |
+| `epics` | Sync epics. | [Sync](/guides/syncs/sync-functions) |
+| `groups` | Sync groups. | [Sync](/guides/syncs/sync-functions) |
+| `iterations` | Sync iterations. | [Sync](/guides/syncs/sync-functions) |
+| `labels` | Sync labels. | [Sync](/guides/syncs/sync-functions) |
+| `members` | Sync workspace members. | [Sync](/guides/syncs/sync-functions) |
+| `milestones` | Sync Objectives (API resource name is milestone). | [Sync](/guides/syncs/sync-functions) |
+| `projects` | Sync projects (legacy feature). | [Sync](/guides/syncs/sync-functions) |
+| `stories` | Sync stories. | [Sync](/guides/syncs/sync-functions) |
+| `workflows` | Sync story workflows and their states. | [Sync](/guides/syncs/sync-functions) |

@@ -1,53 +1,5 @@
-### Others
+### Unified HRIS API
 
 | Function name | Description | Type |
 | - | - | - |
-| `sync-code-list-entries` | Make entries from one configured employment-profile, benefits, or personal-information code list available as reference records, preserving opaque codes and labels. | [Sync](/guides/syncs/sync-functions) |
-| `sync-event-notifications` | Make notification messages exposed by the latest-notification source available as records with message IDs and structured event content. This dataset is not a guaranteed complete event history. | [Sync](/guides/syncs/sync-functions) |
-| `sync-job-applications` | Make visible job applications available as records with applicant identity, requisition context and available submission details. | [Sync](/guides/syncs/sync-functions) |
-| `sync-job-requisitions` | Make visible job requisitions available as records with position descriptions, status and available posting-channel references. | [Sync](/guides/syncs/sync-functions) |
-| `sync-organization-departments` | Make organization departments available as records with stable identifiers, business codes and display names. | [Sync](/guides/syncs/sync-functions) |
-| `sync-payroll-outputs` | Make payroll output metadata for a configured region, company, payroll year and week available as records. File bytes are not included. | [Sync](/guides/syncs/sync-functions) |
-| `sync-worker-demographics` | Make authorized worker demographic records available with legal names, calendar birth dates and distinct provider demographic codes. | [Sync](/guides/syncs/sync-functions) |
-| `sync-workers` | Make worker identities, legal names, personal email addresses, status codes and work-assignment references available as replicated records. | [Sync](/guides/syncs/sync-functions) |
-| `add-worker-personal-email` | Submit addition of a personal email address to a worker's HR record. Does not send an email message. | [Tool](/guides/tools/customize-tools) |
-| `batch-add-worker-personal-emails` | Submit personal-email additions for up to 10 workers in one event request without sending messages. | [Tool](/guides/tools/customize-tools) |
-| `batch-create-workers` | Submit up to 5 new worker hires in one event request. Requires hiring authority; aggregate acknowledgment does not establish each hire's success. | [Tool](/guides/tools/customize-tools) |
-| `batch-remove-worker-additional-remunerations` | Submit removal of up to 10 additional pay-rate entries across worker assignments in one request. Requires compensation-write authority. | [Tool](/guides/tools/customize-tools) |
-| `batch-remove-worker-personal-emails` | Submit personal-email removals for up to 10 workers in one event request, without deleting workers or mailboxes. | [Tool](/guides/tools/customize-tools) |
-| `batch-restore-workers` | Submit rehire events for up to 5 eligible former workers using their existing identities. Requires rehiring authority. | [Tool](/guides/tools/customize-tools) |
-| `batch-update-worker-personal-emails` | Submit existing personal-email replacements for up to 10 workers without targeting unrelated worker fields. | [Tool](/guides/tools/customize-tools) |
-| `create-applicant-onboarding` | Start the new-hire wizard with applicant and offer details for a person to finish hiring inside ADP. This does not complete a hire. | [Tool](/guides/tools/customize-tools) |
-| `create-job-application` | Submit an applicant's identity, qualifications, history, text attachments and attestations for one requisition and posting channel. | [Tool](/guides/tools/customize-tools) |
-| `create-paydata-batch` | Create a new paydata batch containing earnings, deductions and reimbursements for up to 25 payroll input lines. This does not run or finalize payroll. | [Tool](/guides/tools/customize-tools) |
-| `create-worker` | Submit a new worker hire with legal identity, personal details and an initial payroll assignment. Requires organizational hiring authority. | [Tool](/guides/tools/customize-tools) |
-| `delete-event-notification` | Remove one event notification by its message identifier, without deleting the worker or business record described in its content. Notification recovery is not documented. | [Tool](/guides/tools/customize-tools) |
-| `enable-general-deduction-instruction` | Add a general deduction or restart a previously stopped deduction for a worker's payroll agreement. | [Tool](/guides/tools/customize-tools) |
-| `get-applicant-onboarding-metadata` | Get organization-specific requirements and configured choices for starting the new-hire wizard. | [Tool](/guides/tools/customize-tools) |
-| `get-certification-operation-metadata` | Get the definition metadata for adding, changing, or removing an associate certification, without performing the selected operation. | [Tool](/guides/tools/customize-tools) |
-| `get-competency-operation-metadata` | Get the definition metadata for adding, changing, or removing an associate competency, without performing the selected operation. | [Tool](/guides/tools/customize-tools) |
-| `get-educational-degree-operation-metadata` | Get definition metadata for adding, changing, or removing an associate educational degree, without performing that operation. | [Tool](/guides/tools/customize-tools) |
-| `get-general-deduction-instruction-metadata` | Get request requirements and configured choices for starting, changing or stopping a scheduled general deduction. | [Tool](/guides/tools/customize-tools) |
-| `get-job-application` | Get one job application by item identifier, including available applicant and submission details. | [Tool](/guides/tools/customize-tools) |
-| `get-job-application-submission-metadata` | Get field requirements and configured choices for submitting job applications. | [Tool](/guides/tools/customize-tools) |
-| `get-job-requisition` | Get a requisition by item identifier with available position description and posting information. | [Tool](/guides/tools/customize-tools) |
-| `get-language-operation-metadata` | Get definition metadata for adding, changing, or removing an associate language entry, without performing that operation. | [Tool](/guides/tools/customize-tools) |
-| `get-latest-event-notification` | Retrieve the latest available event notification with its message identifier and structured content. This does not explicitly delete or acknowledge the notification. | [Tool](/guides/tools/customize-tools) |
-| `get-membership-operation-metadata` | Get definition metadata for adding, changing, or removing an associate membership entry, without performing that operation. | [Tool](/guides/tools/customize-tools) |
-| `get-pay-distribution-change-metadata` | Get request requirements and configured choices for changing direct-deposit pay distributions. | [Tool](/guides/tools/customize-tools) |
-| `get-paydata-batch-metadata` | Get field requirements and configured choices for creating a paydata batch. | [Tool](/guides/tools/customize-tools) |
-| `get-recognition-operation-metadata` | Get definition metadata for adding, changing, or removing an associate recognition entry, without performing that operation. | [Tool](/guides/tools/customize-tools) |
-| `get-worker-metadata` | Get field definitions, code choices, and constraints for worker records, demographic records, or a worker action. Retrieving metadata does not perform the action. | [Tool](/guides/tools/customize-tools) |
-| `get-worker-request-status` | Check the current status and diagnostics of an existing asynchronous Worker API request without waiting for completion. | [Tool](/guides/tools/customize-tools) |
-| `list-code-list-entries` | List the valid codes and labels in a named employment-profile, benefits, or personal-information reference table. | [Tool](/guides/tools/customize-tools) |
-| `list-job-applications` | List one provider page of visible job application summaries. | [Tool](/guides/tools/customize-tools) |
-| `list-job-requisitions` | List one provider page of job requisitions visible to the connected organization. | [Tool](/guides/tools/customize-tools) |
-| `list-organization-departments` | List the connected organization's departments with their identifiers, business codes and display names. | [Tool](/guides/tools/customize-tools) |
-| `list-payroll-outputs` | List one provider page of payroll output records for a region, company, payroll year and week, without downloading files. | [Tool](/guides/tools/customize-tools) |
-| `list-worker-demographics` | List one page of authorized worker demographic records, retaining calendar birth dates and distinct opaque demographic codes. | [Tool](/guides/tools/customize-tools) |
-| `list-workers` | List one page of worker identities, names, personal email addresses, status codes, and work-assignment references. | [Tool](/guides/tools/customize-tools) |
-| `remove-worker-additional-remuneration` | Submit removal of one additional pay-rate entry from a worker's work assignment. Requires compensation-write authority. | [Tool](/guides/tools/customize-tools) |
-| `remove-worker-personal-email` | Submit removal of the personal-email association stored on a worker, without deleting the worker or a mailbox. | [Tool](/guides/tools/customize-tools) |
-| `restore-worker` | Restore an eligible former worker to employment by submitting a rehire event for the existing worker identity. Requires organizational rehiring authority. | [Tool](/guides/tools/customize-tools) |
-| `update-general-deduction-instruction` | Change the rate and currency of an existing scheduled general deduction at a selected effective instant. | [Tool](/guides/tools/customize-tools) |
-| `update-worker-personal-email` | Submit replacement of an existing worker personal email without targeting unrelated worker fields. | [Tool](/guides/tools/customize-tools) |
+| `unified-employees` | Fetches a list of current employees from ADP and maps them to the standard HRIS model | [Sync](/guides/syncs/sync-functions) |

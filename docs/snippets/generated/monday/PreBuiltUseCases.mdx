@@ -2,45 +2,50 @@
 
 | Function name | Description | Type |
 | - | - | - |
-| `sync-user-configs` | Make account user-kind configurations, role references, and visibility settings available as records. | [Sync](/guides/syncs/sync-functions) |
-| `sync-users` | Make the accessible account user directory available as records, including active, inactive, and pending users. | [Sync](/guides/syncs/sync-functions) |
-| `activate-user` | Activate or reactivate an account user. | [Tool](/guides/tools/customize-tools) |
-| `add-user-to-board` | Add an existing user to a board as subscriber or owner. | [Tool](/guides/tools/customize-tools) |
-| `add-user-to-team` | Add an existing account user to a team. | [Tool](/guides/tools/customize-tools) |
-| `add-user-to-workspace` | Add an existing user to a workspace as subscriber or owner. | [Tool](/guides/tools/customize-tools) |
-| `batch-activate-users` | Activate or reactivate up to 200 account users with provider-reported successes and errors. | [Tool](/guides/tools/customize-tools) |
-| `batch-add-users-to-board` | Add up to 100 existing users to one board with a common owner or subscriber role. | [Tool](/guides/tools/customize-tools) |
-| `batch-add-users-to-team` | Add up to 100 existing users to a team and return the provider's successful and failed user lists. | [Tool](/guides/tools/customize-tools) |
-| `batch-add-users-to-workspace` | Add up to 100 existing users to one workspace with a common role. | [Tool](/guides/tools/customize-tools) |
-| `batch-clear-user-departments` | Remove department assignments for up to 100 account users. | [Tool](/guides/tools/customize-tools) |
-| `batch-deactivate-users` | Deactivate up to 200 users, including their integrations and automations. Requires an administrator. | [Tool](/guides/tools/customize-tools) |
-| `batch-generate-embeddings` | Generate vectors for up to 16 texts in one native embedding request. | [Tool](/guides/tools/customize-tools) |
-| `batch-get-users` | Look up up to 100 known users in one request, including inactive users. | [Tool](/guides/tools/customize-tools) |
-| `batch-invite-users` | Invite up to 100 people with a common product and role, preserving partial outcomes. | [Tool](/guides/tools/customize-tools) |
-| `batch-remove-users-from-board` | Remove up to 100 users' subscriptions from one board. | [Tool](/guides/tools/customize-tools) |
-| `batch-remove-users-from-team` | Remove up to 100 users from a team with provider-reported successful and failed lists. | [Tool](/guides/tools/customize-tools) |
-| `batch-remove-users-from-workspace` | Remove up to 100 users' explicit memberships from one workspace. | [Tool](/guides/tools/customize-tools) |
-| `batch-update-user-email-domains` | Change the email domain for up to 200 account users, preserving provider-reported partial outcomes. | [Tool](/guides/tools/customize-tools) |
-| `batch-update-user-roles` | Apply one default or custom account role to up to 200 users. Requires an administrator. | [Tool](/guides/tools/customize-tools) |
-| `batch-update-users` | Apply separate partial profile changes to up to 100 account users. | [Tool](/guides/tools/customize-tools) |
-| `clear-item-files` | Remove all files, external links, and documents from an item's files column. This cannot be undone through the API. | [Tool](/guides/tools/customize-tools) |
-| `clear-user-department` | Remove a user's department assignment without deleting the user or department. | [Tool](/guides/tools/customize-tools) |
-| `complete-lifecycle-event-job` | Report successful processing of an existing asynchronous app lifecycle event job. | [Tool](/guides/tools/customize-tools) |
-| `deactivate-user` | Deactivate an account user and the integrations and automations they created. Requires an administrator. | [Tool](/guides/tools/customize-tools) |
-| `generate-chat-completion` | Generate a text response from an explicitly supplied conversation using Monday's AI gateway and account AI tokens. | [Tool](/guides/tools/customize-tools) |
-| `generate-embedding` | Convert text into a numeric vector using a Monday AI gateway embedding model. | [Tool](/guides/tools/customize-tools) |
-| `generate-image` | Generate one image from text through Monday's AI gateway and return its temporary URL. | [Tool](/guides/tools/customize-tools) |
-| `generate-speech` | Generate a short MP3 speech clip from ordinary text through Monday's AI gateway. | [Tool](/guides/tools/customize-tools) |
-| `get-files-column-settings` | Get a files column's configuration and effective footer visibility. | [Tool](/guides/tools/customize-tools) |
-| `get-user` | Get an account user's identity, activation state, role, and profile information. | [Tool](/guides/tools/customize-tools) |
-| `invite-user` | Invite a person to the account with an optional product and role. | [Tool](/guides/tools/customize-tools) |
-| `list-item-files` | List uploaded files, documents, external links, and invalid asset references in one item's files column. | [Tool](/guides/tools/customize-tools) |
-| `list-user-configs` | List account user-kind configurations and their role IDs and visibility settings. | [Tool](/guides/tools/customize-tools) |
-| `list-users` | Browse one page of account users, optionally matching a fuzzy name, exact email addresses, or activation states. | [Tool](/guides/tools/customize-tools) |
-| `remove-user-from-board` | Remove a user's board subscription without deleting the user or board. | [Tool](/guides/tools/customize-tools) |
-| `remove-user-from-team` | Remove an existing user's team membership without deleting either entity. | [Tool](/guides/tools/customize-tools) |
-| `remove-user-from-workspace` | Remove a user's explicit workspace membership without deleting the account user. | [Tool](/guides/tools/customize-tools) |
-| `update-user` | Partially update an account user's profile attributes. | [Tool](/guides/tools/customize-tools) |
-| `update-user-email-domain` | Change the domain portion of an account user's email address. | [Tool](/guides/tools/customize-tools) |
-| `update-user-role` | Change a user's default or custom account role. Requires an administrator; custom roles require Enterprise. | [Tool](/guides/tools/customize-tools) |
-| `upload-item-file` | Upload bytes and append a file to an item's files column without replacing existing attachments. | [Tool](/guides/tools/customize-tools) |
+| `archive-item` | Archive an item in monday.com (sets state to archived, distinct from delete). | [Tool](/guides/tools/customize-tools) |
+| `change-column-value` | Change a monday.com item column value. | [Tool](/guides/tools/customize-tools) |
+| `create-board` | Create a board in monday.com. | [Tool](/guides/tools/customize-tools) |
+| `create-column` | Create a column in monday.com. | [Tool](/guides/tools/customize-tools) |
+| `create-group` | Create a group in monday.com. | [Tool](/guides/tools/customize-tools) |
+| `create-item` | Create an item in monday.com. | [Tool](/guides/tools/customize-tools) |
+| `create-subitem` | Create a subitem under a parent item in monday.com. | [Tool](/guides/tools/customize-tools) |
+| `create-update` | Create a update in monday.com. | [Tool](/guides/tools/customize-tools) |
+| `delete-board` | Delete or archive a board in monday.com. | [Tool](/guides/tools/customize-tools) |
+| `delete-column` | Delete or archive a column in monday.com. | [Tool](/guides/tools/customize-tools) |
+| `delete-group` | Delete or archive a group in monday.com. | [Tool](/guides/tools/customize-tools) |
+| `delete-item` | Delete or archive an item in monday.com. | [Tool](/guides/tools/customize-tools) |
+| `delete-update` | Delete an update in monday.com. | [Tool](/guides/tools/customize-tools) |
+| `duplicate-board` | Duplicate a board in monday.com. | [Tool](/guides/tools/customize-tools) |
+| `get-board` | Retrieve a single board from monday.com. | [Tool](/guides/tools/customize-tools) |
+| `get-column` | Retrieve a single column from monday.com. | [Tool](/guides/tools/customize-tools) |
+| `get-group` | Retrieve a single group from monday.com. | [Tool](/guides/tools/customize-tools) |
+| `get-item` | Retrieve a single item from monday.com. | [Tool](/guides/tools/customize-tools) |
+| `get-subitem` | Retrieve a single subitem from monday.com. | [Tool](/guides/tools/customize-tools) |
+| `get-team` | Retrieve a single team from monday.com. | [Tool](/guides/tools/customize-tools) |
+| `get-update` | Retrieve a single update from monday.com. | [Tool](/guides/tools/customize-tools) |
+| `get-user` | Retrieve a single user from monday.com | [Tool](/guides/tools/customize-tools) |
+| `get-workspace` | Retrieve a single workspace from monday.com. | [Tool](/guides/tools/customize-tools) |
+| `list-boards` | List boards from monday.com | [Tool](/guides/tools/customize-tools) |
+| `list-columns` | List columns from monday.com | [Tool](/guides/tools/customize-tools) |
+| `list-groups` | List groups from monday.com. | [Tool](/guides/tools/customize-tools) |
+| `list-items` | List items from monday.com. | [Tool](/guides/tools/customize-tools) |
+| `list-subitems` | List subitems of a parent item in monday.com. | [Tool](/guides/tools/customize-tools) |
+| `list-teams` | List teams from monday.com. | [Tool](/guides/tools/customize-tools) |
+| `list-updates` | List updates from monday.com. | [Tool](/guides/tools/customize-tools) |
+| `list-users` | List users from monday.com | [Tool](/guides/tools/customize-tools) |
+| `list-workspaces` | List workspaces from monday.com. | [Tool](/guides/tools/customize-tools) |
+| `move-item-to-board` | Move an item to another board. | [Tool](/guides/tools/customize-tools) |
+| `move-item-to-group` | Move an item to a different group within the same board. | [Tool](/guides/tools/customize-tools) |
+| `update-board` | Update a board in monday.com. | [Tool](/guides/tools/customize-tools) |
+| `update-column` | Update a column in monday.com | [Tool](/guides/tools/customize-tools) |
+| `update-group` | Update a group in monday.com. | [Tool](/guides/tools/customize-tools) |
+| `update-item` | Update a item in monday.com | [Tool](/guides/tools/customize-tools) |
+| `boards` | Sync boards from monday.com. | [Sync](/guides/syncs/sync-functions) |
+| `columns` | Sync columns from monday.com | [Sync](/guides/syncs/sync-functions) |
+| `groups` | Sync groups from monday.com | [Sync](/guides/syncs/sync-functions) |
+| `items` | Sync items from monday.com | [Sync](/guides/syncs/sync-functions) |
+| `subitems` | Sync subitems from monday.com | [Sync](/guides/syncs/sync-functions) |
+| `teams` | Sync teams from monday.com | [Sync](/guides/syncs/sync-functions) |
+| `updates` | Sync updates from monday.com. | [Sync](/guides/syncs/sync-functions) |
+| `users` | Sync users from monday.com. | [Sync](/guides/syncs/sync-functions) |
+| `workspaces` | Sync workspaces from monday.com. | [Sync](/guides/syncs/sync-functions) |

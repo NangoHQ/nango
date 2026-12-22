@@ -1,40 +1,29 @@
+### Accounts
+
+| Function name | Description | Type |
+| - | - | - |
+| `accounts` | Sync accounts | [Sync](/guides/syncs/sync-functions) |
+
 ### Others
 
 | Function name | Description | Type |
 | - | - | - |
-| `sync-agents` | Agent identities, activation state, contact details, role/profile references, and department memberships in the connected organization. | [Sync](/guides/syncs/sync-functions) |
-| `sync-contact-accounts` | Account associations for explicitly configured contacts, with account identity and contact context. | [Sync](/guides/syncs/sync-functions) |
-| `sync-department-teams` | Teams in the connected organization's departments, with explicit and derived agent memberships, role rules, and subteam relationships. | [Sync](/guides/syncs/sync-functions) |
-| `sync-departments` | Department configuration, help-center visibility, logo presence, and associated agent identifiers. | [Sync](/guides/syncs/sync-functions) |
-| `sync-organizations` | Organization memberships of the connected user, with portal identity, edition, and administrative membership flags. | [Sync](/guides/syncs/sync-functions) |
-| `sync-roles` | Role definitions, organization hierarchy, visibility, and peer data-sharing settings. | [Sync](/guides/syncs/sync-functions) |
-| `sync-ticket-conversations` | Mixed thread and comment entries on tickets, retaining kind, returned content, author identity, visibility, and timestamps. | [Sync](/guides/syncs/sync-functions) |
-| `sync-ticket-history` | Sync ticket history: audit events with actor identity, occurrence time, source, and structured property values. | [Sync](/guides/syncs/sync-functions) |
-| `sync-ticket-threads` | Ticket threads with original content, plain-text rendering, channel state, author details, and attachment references. | [Sync](/guides/syncs/sync-functions) |
-| `sync-tickets` | Tickets with content, lifecycle, assignment, relationship identifiers, timestamps, custom fields, and current resolution authorship. | [Sync](/guides/syncs/sync-functions) |
-| `batch-get-roles` | Get the role definitions returned for up to 50 known role IDs using one native multiple-ID lookup. | [Tool](/guides/tools/customize-tools) |
-| `count-agents` | Count agents by activation and confirmation status, with optional inclusion of light agents. | [Tool](/guides/tools/customize-tools) |
-| `count-departments` | Count departments configured in the connected help desk, optionally by enabled state. | [Tool](/guides/tools/customize-tools) |
-| `create-ticket` | Create a ticket for an existing contact, or resolve/create its contact from contact details. | [Tool](/guides/tools/customize-tools) |
-| `download-department-logo` | Download actual-size or thumbnail department logo bytes within a bounded response size. | [Tool](/guides/tools/customize-tools) |
-| `get-agent` | Get an agent's identity, contact details, role references, and department memberships. | [Tool](/guides/tools/customize-tools) |
-| `get-department` | Get a department's configuration, visibility, logo presence, and associated agent IDs. | [Tool](/guides/tools/customize-tools) |
-| `get-latest-ticket-thread` | Get the newest ticket thread matching optional public-only, incoming-only, and receipt-status restrictions. | [Tool](/guides/tools/customize-tools) |
-| `get-role` | Get one known role's definition and hierarchy. | [Tool](/guides/tools/customize-tools) |
-| `get-ticket` | Get a ticket's content, lifecycle, assignment, timestamps, relationship identifiers, and custom fields. | [Tool](/guides/tools/customize-tools) |
-| `get-ticket-resolution` | Get a ticket's current resolution notes, author, and modification instant. | [Tool](/guides/tools/customize-tools) |
-| `get-ticket-thread` | Get a ticket thread's content, plain-text rendering, channel context, visibility, and attachment references. | [Tool](/guides/tools/customize-tools) |
-| `list-agents` | List one page of agents with activation, membership, permission-category, and text filters. | [Tool](/guides/tools/customize-tools) |
-| `list-contact-accounts` | List one page of accounts associated with a known contact, optionally matching account-name prefix. | [Tool](/guides/tools/customize-tools) |
-| `list-department-teams` | List one bounded page of teams in a department, optionally matching the team name. | [Tool](/guides/tools/customize-tools) |
-| `list-departments` | List one page of departments filtered by enabled state, chat state, or matching name, help-center name, and description. | [Tool](/guides/tools/customize-tools) |
-| `list-organizations` | List organizations to which the connected user belongs. | [Tool](/guides/tools/customize-tools) |
-| `list-roles` | List one page of role definitions and hierarchy with visibility, default-role, and text filters. | [Tool](/guides/tools/customize-tools) |
-| `list-ticket-conversations` | List one page of mixed thread and comment entries recorded on a ticket. | [Tool](/guides/tools/customize-tools) |
-| `list-ticket-history` | List one page of actions recorded on a ticket, optionally filtered by event type, actor, or field. | [Tool](/guides/tools/customize-tools) |
-| `list-ticket-threads` | List one page of a ticket's thread summaries in send-time order. | [Tool](/guides/tools/customize-tools) |
-| `list-tickets` | List one page of tickets with department, assignment, lifecycle, channel, priority, and saved-view filters. | [Tool](/guides/tools/customize-tools) |
-| `update-account` | Partially modify an account's name, contact details, address, ownership, layout, and SLA associations. | [Tool](/guides/tools/customize-tools) |
-| `update-ticket` | Partially modify a ticket's content, assignment, lifecycle, due time, and relationships, with control over closure notification. | [Tool](/guides/tools/customize-tools) |
-| `upload-department-logo` | Upload an image as a department's logo, replacing the existing logo. | [Tool](/guides/tools/customize-tools) |
-| `upload-ticket-attachment` | Upload one file and attach it to a ticket with explicit public or private visibility. | [Tool](/guides/tools/customize-tools) |
+| `create-contact` | Create a contact. | [Tool](/guides/tools/customize-tools) |
+| `create-ticket` | Create a ticket | [Tool](/guides/tools/customize-tools) |
+| `delete-ticket` | Delete a ticket | [Tool](/guides/tools/customize-tools) |
+| `get-ticket` | Retrieve a ticket. | [Tool](/guides/tools/customize-tools) |
+| `list-accounts` | List accounts. | [Tool](/guides/tools/customize-tools) |
+| `list-agents` | List agents. | [Tool](/guides/tools/customize-tools) |
+| `list-articles` | List knowledge base articles. | [Tool](/guides/tools/customize-tools) |
+| `list-contacts` | List contacts | [Tool](/guides/tools/customize-tools) |
+| `list-departments` | List departments | [Tool](/guides/tools/customize-tools) |
+| `list-ticket-threads` | List ticket threads. | [Tool](/guides/tools/customize-tools) |
+| `list-tickets` | List tickets. | [Tool](/guides/tools/customize-tools) |
+| `send-ticket-reply` | Send a ticket reply. | [Tool](/guides/tools/customize-tools) |
+| `update-contact` | Update a contact. | [Tool](/guides/tools/customize-tools) |
+| `update-ticket` | Update a ticket. | [Tool](/guides/tools/customize-tools) |
+| `agents` | Sync agents. | [Sync](/guides/syncs/sync-functions) |
+| `articles` | Sync articles. | [Sync](/guides/syncs/sync-functions) |
+| `contacts` | Sync contacts. | [Sync](/guides/syncs/sync-functions) |
+| `departments` | Sync departments. | [Sync](/guides/syncs/sync-functions) |
+| `tickets` | Sync tickets. | [Sync](/guides/syncs/sync-functions) |
