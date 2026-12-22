@@ -111,9 +111,9 @@ describe(`POST ${route}`, () => {
         expect(await userService.getUserByEmail(email)).toBeNull();
     });
 
-    it('should not create an account for an email outside AUTH_SIGNUP_ALLOWED_DOMAINS', async () => {
+    it('should not create an account for an email outside AUTH_SIGNUP_ALLOWED_EMAIL_DOMAINS', async () => {
         const email = `${nanoid()}@other.example`;
-        envs.AUTH_SIGNUP_ALLOWED_DOMAINS = ['example.com'];
+        envs.AUTH_SIGNUP_ALLOWED_EMAIL_DOMAINS = ['example.com'];
 
         workosMocks.authenticateWithCode.mockResolvedValue({
             user: { email, firstName: 'Managed', lastName: 'User' },
@@ -129,7 +129,7 @@ describe(`POST ${route}`, () => {
             expect(callbackRes.headers.get('location')).toBe('http://localhost:3003/signin?error=signup_domain_not_allowed');
             expect(await userService.getUserByEmail(email)).toBeNull();
         } finally {
-            envs.AUTH_SIGNUP_ALLOWED_DOMAINS = [];
+            envs.AUTH_SIGNUP_ALLOWED_EMAIL_DOMAINS = [];
         }
     });
 

@@ -561,18 +561,18 @@ describe('parse', () => {
         }).toThrow(/invalid Kubernetes label value/);
     });
 
-    it('should default AUTH_SIGNUP_ALLOWED_DOMAINS to every domain', () => {
+    it('should default AUTH_SIGNUP_ALLOWED_EMAIL_DOMAINS to every domain', () => {
         const res = parseEnvs(ENVS, {});
-        expect(res.AUTH_SIGNUP_ALLOWED_DOMAINS).toEqual([]);
+        expect(res.AUTH_SIGNUP_ALLOWED_EMAIL_DOMAINS).toEqual([]);
     });
 
-    it('should parse a comma-separated AUTH_SIGNUP_ALLOWED_DOMAINS list', () => {
-        const res = parseEnvs(ENVS, { AUTH_SIGNUP_ALLOWED_DOMAINS: ' Example.com, example.org,,example.com ' });
-        expect(res.AUTH_SIGNUP_ALLOWED_DOMAINS).toEqual(['example.com', 'example.org']);
+    it('should parse a comma-separated AUTH_SIGNUP_ALLOWED_EMAIL_DOMAINS list', () => {
+        const res = parseEnvs(ENVS, { AUTH_SIGNUP_ALLOWED_EMAIL_DOMAINS: ' Example.com, example.org,,example.com ' });
+        expect(res.AUTH_SIGNUP_ALLOWED_EMAIL_DOMAINS).toEqual(['example.com', 'example.org']);
     });
 
-    it('should treat a blank AUTH_SIGNUP_ALLOWED_DOMAINS as unset', () => {
-        expect(parseEnvs(ENVS, { AUTH_SIGNUP_ALLOWED_DOMAINS: '  ' }).AUTH_SIGNUP_ALLOWED_DOMAINS).toEqual([]);
+    it('should treat a blank AUTH_SIGNUP_ALLOWED_EMAIL_DOMAINS as unset', () => {
+        expect(parseEnvs(ENVS, { AUTH_SIGNUP_ALLOWED_EMAIL_DOMAINS: '  ' }).AUTH_SIGNUP_ALLOWED_EMAIL_DOMAINS).toEqual([]);
     });
 
     // Each is a domain no signup email can have, so listing it could never match.
@@ -588,20 +588,20 @@ describe('parse', () => {
         '1.2.3.4',
         'exa mple.com',
         'bücher.example'
-    ])('should throw on %s in AUTH_SIGNUP_ALLOWED_DOMAINS', (value) => {
+    ])('should throw on %s in AUTH_SIGNUP_ALLOWED_EMAIL_DOMAINS', (value) => {
         expect(() => {
-            parseEnvs(ENVS, { AUTH_SIGNUP_ALLOWED_DOMAINS: value });
-        }).toThrow(/Invalid domain in AUTH_SIGNUP_ALLOWED_DOMAINS/);
+            parseEnvs(ENVS, { AUTH_SIGNUP_ALLOWED_EMAIL_DOMAINS: value });
+        }).toThrow(/Invalid domain in AUTH_SIGNUP_ALLOWED_EMAIL_DOMAINS/);
     });
 
-    it('should throw on an AUTH_SIGNUP_ALLOWED_DOMAINS with only separators, rather than allow every domain', () => {
+    it('should throw on an AUTH_SIGNUP_ALLOWED_EMAIL_DOMAINS with only separators, rather than allow every domain', () => {
         expect(() => {
-            parseEnvs(ENVS, { AUTH_SIGNUP_ALLOWED_DOMAINS: ', ,' });
-        }).toThrow(/AUTH_SIGNUP_ALLOWED_DOMAINS must include at least one domain/);
+            parseEnvs(ENVS, { AUTH_SIGNUP_ALLOWED_EMAIL_DOMAINS: ', ,' });
+        }).toThrow(/AUTH_SIGNUP_ALLOWED_EMAIL_DOMAINS must include at least one domain/);
     });
 
     it('should accept an internationalized domain in its ASCII (punycode) form, as signup emails use it', () => {
-        expect(parseEnvs(ENVS, { AUTH_SIGNUP_ALLOWED_DOMAINS: 'xn--bcher-kva.example' }).AUTH_SIGNUP_ALLOWED_DOMAINS).toEqual(['xn--bcher-kva.example']);
+        expect(parseEnvs(ENVS, { AUTH_SIGNUP_ALLOWED_EMAIL_DOMAINS: 'xn--bcher-kva.example' }).AUTH_SIGNUP_ALLOWED_EMAIL_DOMAINS).toEqual(['xn--bcher-kva.example']);
     });
 
     it('should default RUNNER_EGRESS_NANGO_PORTS to the jobs, persist, and server pod ports', () => {

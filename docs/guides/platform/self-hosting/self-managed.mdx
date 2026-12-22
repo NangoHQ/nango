@@ -325,11 +325,11 @@ Treat the token as a secret, and remove it once it has been used. It is not cons
 
 ### Limiting signup by email domain
 
-To let your own people sign up without an invitation while keeping everyone else out, leave `AUTH_ALLOW_SIGNUP` on and list your domains in `AUTH_SIGNUP_ALLOWED_DOMAINS`:
+To let your own people sign up without an invitation while keeping everyone else out, leave `AUTH_ALLOW_SIGNUP` on and list your domains in `AUTH_SIGNUP_ALLOWED_EMAIL_DOMAINS`:
 
 ```bash
 AUTH_ALLOW_SIGNUP=true
-AUTH_SIGNUP_ALLOWED_DOMAINS=example.com,example.org
+AUTH_SIGNUP_ALLOWED_EMAIL_DOMAINS=example.com,example.org
 ```
 
 Only an email on one of these domains can create a team, with a password or with Google or GitHub. A domain matches exactly, so `example.com` doesn't let in `eu.example.com`; list each one you need. Invited users can still join from any address. Password signups have to verify their email address before they can sign in, so typing an address on your domain isn't enough to get in.

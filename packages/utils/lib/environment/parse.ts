@@ -337,7 +337,7 @@ const ENVS_SHAPE = z.object({
     LOCAL_NANGO_USER_ID: z.coerce.number().int().nonnegative().optional(),
     AUTH_ALLOW_SIGNUP: z.stringbool().optional().default(true),
     // Email domains that may create a team when AUTH_ALLOW_SIGNUP is on. Empty allows every domain. Invitations are not affected.
-    AUTH_SIGNUP_ALLOWED_DOMAINS: emailDomainListSchema('AUTH_SIGNUP_ALLOWED_DOMAINS'),
+    AUTH_SIGNUP_ALLOWED_EMAIL_DOMAINS: emailDomainListSchema('AUTH_SIGNUP_ALLOWED_EMAIL_DOMAINS'),
     AUTH_SIGNUP_BLOCKED_EMAIL_DOMAINS: z
         .string()
         .optional()

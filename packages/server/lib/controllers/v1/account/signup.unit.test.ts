@@ -94,7 +94,7 @@ function signupRequest(body: Record<string, unknown>): Request {
 
 describe('signup', () => {
     afterEach(() => {
-        envs.AUTH_SIGNUP_ALLOWED_DOMAINS = [];
+        envs.AUTH_SIGNUP_ALLOWED_EMAIL_DOMAINS = [];
     });
 
     beforeEach(() => {
@@ -310,9 +310,9 @@ describe('signup', () => {
         expect(status).toHaveBeenCalledWith(200);
     });
 
-    describe('with AUTH_SIGNUP_ALLOWED_DOMAINS', () => {
+    describe('with AUTH_SIGNUP_ALLOWED_EMAIL_DOMAINS', () => {
         beforeEach(() => {
-            envs.AUTH_SIGNUP_ALLOWED_DOMAINS = ['example.com'];
+            envs.AUTH_SIGNUP_ALLOWED_EMAIL_DOMAINS = ['example.com'];
         });
 
         it('rejects a new team from another domain before looking up the user', async () => {
