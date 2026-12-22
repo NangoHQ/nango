@@ -1,9 +1,9 @@
 import tracer from 'dd-trace';
 
+import type { Request } from 'express';
+
 tracer.init({
     service: 'nango',
-    clientIpEnabled: true,
-    clientIpHeader: 'x-forwarded-for',
     samplingRules: [
         { service: 'server-net', sampleRate: 0.01, name: '*' },
         { service: 'nango-elasticsearch', sampleRate: 0.1, name: '*' },
@@ -16,9 +16,19 @@ tracer.use('pg', {
 tracer.use('elasticsearch', {
     service: 'nango-elasticsearch'
 });
-tracer.use('express');
-tracer.use('http', {
+tracer.use('express', {
     headers: ['x-forwarded-for'],
+    hooks: {
+        request: (span, req) => {
+            // dd-trace's clientIpHeader option takes the leftmost address, which the client can forge.
+            const { ip } = req as Request;
+            if (ip) {
+                span?.setTag('http.client_ip', ip);
+            }
+        }
+    }
+});
+tracer.use('http', {
     blocklist: ['/health', '/favicon.ico', '/logo-dark.svg', '/logo-text.svg', /^\/static\//, /^\/images\//, '/manifest.json']
 });
 tracer.use('net', {
