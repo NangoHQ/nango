@@ -281,7 +281,7 @@ describe('signup', () => {
 
         expect(status).toHaveBeenCalledWith(400);
         const payload = send.mock.calls[0]?.[0] as { error: { code: string } } | undefined;
-        expect(payload?.error.code).toBe('disposable_email');
+        expect(payload?.error.code).toBe('email_domain_not_allowed');
         expect(mockGetUserByEmail).not.toHaveBeenCalled();
         expect(mockCreateAccount).not.toHaveBeenCalled();
         expect(mockCreateUser).not.toHaveBeenCalled();
@@ -328,7 +328,7 @@ describe('signup', () => {
             // 400, as the signup form only shows the server's message for a 400.
             expect(status).toHaveBeenCalledWith(400);
             const payload = send.mock.calls[0]?.[0] as { error: { code: string } } | undefined;
-            expect(payload?.error.code).toBe('signup_domain_not_allowed');
+            expect(payload?.error.code).toBe('email_domain_not_allowed');
             expect(mockGetUserByEmail).not.toHaveBeenCalled();
             expect(mockCreateAccount).not.toHaveBeenCalled();
             expect(mockCreateUser).not.toHaveBeenCalled();

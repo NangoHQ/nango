@@ -107,7 +107,7 @@ describe(`POST ${route}`, () => {
         });
 
         expect(callbackRes.status).toBe(302);
-        expect(callbackRes.headers.get('location')).toBe('http://localhost:3003/signin?error=disposable_email');
+        expect(callbackRes.headers.get('location')).toBe('http://localhost:3003/signin?error=email_domain_not_allowed');
         expect(await userService.getUserByEmail(email)).toBeNull();
     });
 
@@ -126,7 +126,7 @@ describe(`POST ${route}`, () => {
             });
 
             expect(callbackRes.status).toBe(302);
-            expect(callbackRes.headers.get('location')).toBe('http://localhost:3003/signin?error=signup_domain_not_allowed');
+            expect(callbackRes.headers.get('location')).toBe('http://localhost:3003/signin?error=email_domain_not_allowed');
             expect(await userService.getUserByEmail(email)).toBeNull();
         } finally {
             envs.AUTH_SIGNUP_ALLOWED_EMAIL_DOMAINS = [];

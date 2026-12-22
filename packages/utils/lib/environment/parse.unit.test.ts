@@ -895,7 +895,7 @@ describe('parse', () => {
             expect(res.AUTH_SIGNUP_BLOCKED_EMAIL_DOMAINS).toStrictEqual(['one.example', 'two.example']);
         });
 
-        it.each(['@one.example', 'https://one.example', '*.one.example', 'localhost'])('should reject %s', (value) => {
+        it.each(['@one.example', 'https://one.example', '*.one.example', 'localhost', ', ,'])('should reject %s', (value) => {
             expect(() => parseEnvs(ENVS, { AUTH_SIGNUP_BLOCKED_EMAIL_DOMAINS: value })).toThrow();
         });
     });

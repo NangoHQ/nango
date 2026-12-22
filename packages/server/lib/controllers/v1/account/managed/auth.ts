@@ -9,11 +9,10 @@ import { requireUserRole } from '../../../../formatters/user.js';
 import { parseAnalyticsSessionId } from '../../../../middleware/productTracking.middleware.js';
 import { identifyAccountMembership } from '../../../../services/accountAnalytics.service.js';
 import { linkNewTeamToBilling } from '../../../../utils/billing.js';
-import { isDisposableEmail } from '../../../../utils/disposableEmail.js';
+import { isSignupEmailDomainAllowed } from '../../../../utils/emailDomain.js';
 import { environmentRolesDisabledError, invitedRoleAllowed } from '../../../../utils/rbac.js';
 import { signupAcquisitionSchema } from '../../../../utils/signupAcquisition.js';
 import { signupAdvertisingFromRequest } from '../../../../utils/signupAdvertising.js';
-import { isSignupDomainAllowed } from '../../../../utils/signupDomain.js';
 import { loginOrStartPendingMfa } from '../mfa/login.js';
 import { isOAuthConsentReturnTo, safeReturnTo } from '../returnTo.js';
 
@@ -244,18 +243,12 @@ export async function finalizeManagedAuthentication({
                 return;
             }
 
-            let signupError: 'disposable_email' | 'signup_domain_not_allowed' | null = null;
-            if (isDisposableEmail(authorizedUser.email)) {
-                signupError = 'disposable_email';
-            } else if (!isSignupDomainAllowed(authorizedUser.email)) {
-                signupError = 'signup_domain_not_allowed';
-            }
-            if (signupError) {
+            if (!isSignupEmailDomainAllowed(authorizedUser.email)) {
                 clearManagedAuthEmailVerification(req);
                 req.audit = { ...req.audit, managedSignup: false };
 
                 const signinUrl = new URL('/signin', basePublicUrl);
-                signinUrl.searchParams.set('error', signupError);
+                signinUrl.searchParams.set('error', 'email_domain_not_allowed');
                 if (state?.returnTo) {
                     signinUrl.searchParams.set('next', state.returnTo);
                 }

@@ -12,15 +12,14 @@ import { sendVerificationEmail } from '../../../helpers/email.js';
 import { identifyAccountMembership } from '../../../services/accountAnalytics.service.js';
 import { asyncWrapper } from '../../../utils/asyncWrapper.js';
 import { linkNewTeamToBilling } from '../../../utils/billing.js';
-import { isDisposableEmail } from '../../../utils/disposableEmail.js';
+import { isSignupEmailDomainAllowed } from '../../../utils/emailDomain.js';
 import { environmentRolesDisabledError, invitedRoleAllowed } from '../../../utils/rbac.js';
 import { signupAcquisitionSchema } from '../../../utils/signupAcquisition.js';
 import { signupAdvertisingFromRequest } from '../../../utils/signupAdvertising.js';
-import { isSignupDomainAllowed } from '../../../utils/signupDomain.js';
 
 import type { DBTeam, PostSignup, UserRole } from '@nangohq/types';
 
-export const signupDomainNotAllowedMessage = 'Signup is not open to this email domain. Ask a team administrator to invite you.';
+export const emailDomainNotAllowedMessage = "Signup isn't open to this email address. Use your work email, or ask a team administrator to invite you.";
 
 export const passwordSchema = z
     .string()
@@ -58,15 +57,9 @@ export const signup = asyncWrapper<PostSignup>(async (req, res) => {
 
     const { email, password, name, token, foundUs, acquisition }: PostSignup['Body'] = val.data;
 
-    // Before the user lookup, so an unverified disposable signup can't get a fresh verification email.
-    if (!token && envs.AUTH_ALLOW_SIGNUP && isDisposableEmail(email)) {
-        res.status(400).send({ error: { code: 'disposable_email', message: 'Please sign up with a permanent email address.' } });
-        return;
-    }
-
-    // Also before the user lookup, so it can't be used to check whether an outside address has an account.
-    if (!token && envs.AUTH_ALLOW_SIGNUP && !isSignupDomainAllowed(email)) {
-        res.status(400).send({ error: { code: 'signup_domain_not_allowed', message: signupDomainNotAllowedMessage } });
+    // Before the user lookup, so a refused address can't get a fresh verification email or learn whether it has an account.
+    if (!token && envs.AUTH_ALLOW_SIGNUP && !isSignupEmailDomainAllowed(email)) {
+        res.status(400).send({ error: { code: 'email_domain_not_allowed', message: emailDomainNotAllowedMessage } });
         return;
     }
 
