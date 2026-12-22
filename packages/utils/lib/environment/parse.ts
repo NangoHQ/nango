@@ -349,6 +349,7 @@ const ENVS_SHAPE = z.object({
     NANGO_OAUTH_SERVER_COOKIE_KEYS: z.string().optional(),
     NANGO_OAUTH_SERVER_JWKS: z.string().optional(),
     NANGO_SERVER_KEEP_ALIVE_TIMEOUT: z.coerce.number().optional().default(61_000),
+    NANGO_SERVER_TRUSTED_PROXY_COUNT: z.coerce.number().int().min(0).optional().default(1),
     DEFAULT_RATE_LIMIT_PER_MIN: z.coerce.number().min(1).optional().default(200),
     NANGO_CATALOG_CODE_RATE_LIMIT_PER_DAY: z.coerce.number().int().min(0).optional().default(500),
     AGENT_SIGNUP_ENABLED: z.stringbool().optional().default(false),
