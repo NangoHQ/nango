@@ -601,7 +601,9 @@ describe('parse', () => {
     });
 
     it('should accept an internationalized domain in its ASCII (punycode) form, as signup emails use it', () => {
-        expect(parseEnvs(ENVS, { AUTH_SIGNUP_ALLOWED_EMAIL_DOMAINS: 'xn--bcher-kva.example' }).AUTH_SIGNUP_ALLOWED_EMAIL_DOMAINS).toEqual(['xn--bcher-kva.example']);
+        expect(parseEnvs(ENVS, { AUTH_SIGNUP_ALLOWED_EMAIL_DOMAINS: 'xn--bcher-kva.example' }).AUTH_SIGNUP_ALLOWED_EMAIL_DOMAINS).toEqual([
+            'xn--bcher-kva.example'
+        ]);
     });
 
     it('should default RUNNER_EGRESS_NANGO_PORTS to the jobs, persist, and server pod ports', () => {
