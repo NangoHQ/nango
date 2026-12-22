@@ -73,7 +73,8 @@ Nango-maintained guides for common use cases.
 <Accordion title="Receive ServiceNow webhooks">
     Configure a separate outbound REST message for each ServiceNow connection.
 
-    1. Generate a unique random password for the connection. Store it in the connection's `metadata.webhookSecret`. Preserve the other metadata fields.
+    1. Generate a unique random password for the connection. From your backend, call [`PATCH /connections/metadata`](/reference/backend/http-api/connections/update-metadata) with a Nango API key that has the `environment:connections:update` scope.
+       Set `provider_config_key` to the integration ID, `connection_id` to the connection ID, and `metadata.webhookSecret` to the password. This keeps the other metadata fields.
     2. Copy the webhook URL for the integration from Nango. Append `?nangoConnectionId=<URL-encoded connection ID>`.
     3. In ServiceNow, configure a POST method for that HTTPS URL. Use a Basic authentication profile with username `nango` and the password from step 1. Keep API keys and OAuth credentials out of this profile.
     4. Use an after business rule to send a JSON object on insert and update. Set the top-level `event` field to `current.operation()`. Include the record identifiers your function needs.
