@@ -5,12 +5,14 @@ import { CustomerKeyError, customerKeyService } from '@nangohq/shared';
 import { report, requireEmptyQuery, zodErrorToHTTP } from '@nangohq/utils';
 
 import { asyncWrapper } from '../../../../utils/asyncWrapper.js';
+import { apiKeyAllowedIpsDisabledError, apiKeyAllowedIpsSchema, canSetApiKeyAllowedIps } from '../../../shared/environments/apiKeyAllowedIps.js';
 
 import type { AccountApiKeyScope, CreateAccountApiKey } from '@nangohq/types';
 
 const validationBody = z
     .object({
-        display_name: z.string().min(1).max(255)
+        display_name: z.string().min(1).max(255),
+        allowed_ips: apiKeyAllowedIpsSchema.optional()
     })
     .strict();
 
@@ -27,10 +29,16 @@ export const createAccountApiKey = asyncWrapper<CreateAccountApiKey>(async (req,
         return;
     }
 
+    if (!canSetApiKeyAllowedIps(valBody.data.allowed_ips, res.locals.plan)) {
+        res.status(403).send({ error: apiKeyAllowedIpsDisabledError });
+        return;
+    }
+
     const result = await customerKeyService.createAccountApiKey(db.knex, {
         accountId: res.locals.account.id,
         displayName: valBody.data.display_name,
-        scopes: ['account:*']
+        scopes: ['account:*'],
+        allowedIps: valBody.data.allowed_ips
     });
 
     if (result.isErr()) {
@@ -53,6 +61,7 @@ export const createAccountApiKey = asyncWrapper<CreateAccountApiKey>(async (req,
             display_name: key.display_name,
             scopes: (key.scopes ?? []) as AccountApiKeyScope[],
             secret: key.secret,
+            allowed_ips: key.allowed_ips,
             created_at: key.created_at.toISOString()
         }
     });
