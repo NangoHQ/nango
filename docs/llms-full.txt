@@ -4175,7 +4175,7 @@ There are three ways to use or develop Nango functions. Start with the path that
 
 <a id="custom-function-access"></a>
 <Note>
-  Custom functions (options 2 and 3) aren't enabled on new free accounts. This includes templates you pull and deploy yourself. To get access, upgrade to a paid plan or contact support@nango.dev. Catalog tools and sync templates you enable in Nango work on every plan.
+  Custom functions (options 2 and 3) aren't enabled on free accounts by default. This includes templates you pull and deploy yourself. To get access, upgrade to a paid plan or contact support@nango.dev. Catalog tools and sync templates you enable in Nango work on every plan.
 </Note>
 
 <a id="build-with-a-coding-agent"></a>
@@ -10688,7 +10688,7 @@ Source: https://nango.dev/docs/reference/backend/http-api/functions/compile.md
 
 Compiles TypeScript function source code and returns the bundled JavaScript.
 
-New free accounts get a `403` with the code `custom_code_not_enabled` until [custom functions are enabled](/guides/platform/functions/functions-guide#custom-function-access).
+Free accounts get a `403` with the code `custom_code_not_enabled` until [custom functions are enabled](/guides/platform/functions/functions-guide#custom-function-access).
 
 ## Dry run a function
 
@@ -10700,7 +10700,7 @@ Source: https://nango.dev/docs/reference/backend/http-api/functions/dryruns-crea
 
 Starts an asynchronous dry run for TypeScript function source code against a connection without deploying it.
 
-New free accounts get a `403` with the code `custom_code_not_enabled` until [custom functions are enabled](/guides/platform/functions/functions-guide#custom-function-access).
+Free accounts get a `403` with the code `custom_code_not_enabled` until [custom functions are enabled](/guides/platform/functions/functions-guide#custom-function-access).
 
 ## Get dry run results
 
@@ -10722,7 +10722,7 @@ Source: https://nango.dev/docs/reference/backend/http-api/functions/deployments-
 
 Deploys a function to an existing integration: either submitted TypeScript source code (`type: function`) or a template from the provider catalog (`type: template`).
 
-With `type: function`, new free accounts get a `403` with the code `custom_code_not_enabled` until [custom functions are enabled](/guides/platform/functions/functions-guide#custom-function-access).
+With `type: function`, free accounts get a `403` with the code `custom_code_not_enabled` until [custom functions are enabled](/guides/platform/functions/functions-guide#custom-function-access).
 
 ## Get a function deployment
 
@@ -14088,7 +14088,7 @@ See [Take ownership of a function](/guides/platform/functions/functions-guide#ta
 
 ## Deploy
 
-On new free accounts, `nango deploy` fails until [custom functions are enabled](/guides/platform/functions/functions-guide#custom-function-access). `nango dryrun` runs on your machine, so it isn't affected.
+On free accounts, `nango deploy` fails until [custom functions are enabled](/guides/platform/functions/functions-guide#custom-function-access). `nango dryrun` runs on your machine, so it isn't affected.
 
 `nango deploy <environment>` without selectors reconciles all repo-managed functions in the target environment: it deploys functions present locally and removes remote ones that aren't, even when the project no longer contains any. Projects can contain sync functions, tools, event functions, and deprecated actions together. The CLI previews the selected functions, shows one combined plan, and asks for confirmation at most once before deploying.
 
