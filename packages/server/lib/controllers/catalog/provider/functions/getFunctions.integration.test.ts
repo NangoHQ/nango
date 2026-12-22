@@ -59,15 +59,15 @@ describe(`GET ${route}`, () => {
 
     it('lists functions sorted by name', async () => {
         const { apiKey } = await seeders.seedAccountEnvAndUser();
-        const res = await api.fetch(route, { method: 'GET', token: apiKey.secret, params: { provider: 'instagram' }, query: { limit: 100 } });
+        const res = await api.fetch(route, { method: 'GET', token: apiKey.secret, params: { provider: 'google-calendar' }, query: { limit: 100 } });
 
         isSuccess(res.json);
         expect(res.res.status).toBe(200);
         expect(res.json.data.length).toBeGreaterThan(0);
         const names = res.json.data.map(({ name }) => name);
         expect(names).toStrictEqual([...names].sort((a, b) => a.localeCompare(b)));
-        expect(res.json.data.find(({ name }) => name === 'create-comment-reply')).toStrictEqual({
-            name: 'create-comment-reply',
+        expect(res.json.data.find(({ name }) => name === 'add-attendee')).toStrictEqual({
+            name: 'add-attendee',
             type: 'tool',
             description: expect.any(String),
             meta: { tags: {}, required_scopes: { all: expect.arrayContaining([expect.any(String)]) } }
@@ -113,10 +113,10 @@ describe(`GET ${route}`, () => {
 
     it('searches function names', async () => {
         const { apiKey } = await seeders.seedAccountEnvAndUser();
-        const res = await api.fetch(route, { method: 'GET', token: apiKey.secret, params: { provider: 'instagram' }, query: { search: 'comment reply' } });
+        const res = await api.fetch(route, { method: 'GET', token: apiKey.secret, params: { provider: 'google-calendar' }, query: { search: 'add attendee' } });
 
         isSuccess(res.json);
-        expect(res.json.data.map(({ name }) => name)).toContain('create-comment-reply');
+        expect(res.json.data.map(({ name }) => name)).toContain('add-attendee');
     });
 
     it('paginates', async () => {

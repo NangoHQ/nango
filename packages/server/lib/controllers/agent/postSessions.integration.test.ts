@@ -5,7 +5,7 @@ import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import db from '@nangohq/database';
 import { getFlags } from '@nangohq/feature-flags';
 import * as keystore from '@nangohq/keystore';
-import { customerKeyService, functionConfigService, listCatalogEntries, seeders } from '@nangohq/shared';
+import { customerKeyService, listCatalogTools, seeders } from '@nangohq/shared';
 import { baseUrl } from '@nangohq/utils';
 
 import { getAgentSessionByToken } from '../../services/agentSession.service.js';
@@ -50,11 +50,9 @@ async function insertAction({
     });
 }
 
-/** The deployed tools plus the provider's callable catalog entries (legacy actions and native tools) they don't shadow. */
 function searchableToolCount(provider: string, deployedToolNames: string[]): number {
     const deployed = new Set(deployedToolNames);
-    const catalog = listCatalogEntries(provider).filter((entry) => entry.type === 'action' || ('trigger' in entry && functionConfigService.isTool(entry)));
-    return catalog.filter(({ name }) => !deployed.has(name)).length + deployedToolNames.length;
+    return listCatalogTools(provider).filter(({ name }) => !deployed.has(name)).length + deployedToolNames.length;
 }
 
 async function seedEnvironment(): Promise<{ account: DBTeam; env: DBEnvironment; token: string }> {

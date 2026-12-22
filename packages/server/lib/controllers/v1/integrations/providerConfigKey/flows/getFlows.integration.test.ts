@@ -49,33 +49,33 @@ describe(`GET ${route}`, () => {
         });
     });
 
-    it('should get anthropic templates', async () => {
+    it('should get github templates', async () => {
         const { env, apiKey } = await seeders.seedAccountEnvAndUser();
-        await seeders.createConfigSeed(env, 'anthropic', 'anthropic');
+        await seeders.createConfigSeed(env, 'github', 'github');
 
         const res = await api.fetch(route, {
             method: 'GET',
             query: { env: 'dev' },
-            params: { providerConfigKey: 'anthropic' },
+            params: { providerConfigKey: 'github' },
             token: apiKey.secret
         });
 
         expect(res.res.status).toBe(200);
         isSuccess(res.json);
-        const scriptCreateMessage = res.json.data.flows.find((value) => value.name === 'create-message');
-        expect(scriptCreateMessage).not.toBeUndefined();
-        expect(scriptCreateMessage).toMatchObject({
+        const scriptCreateOrUpdateFile = res.json.data.flows.find((value) => value.name === 'create-or-update-file');
+        expect(scriptCreateOrUpdateFile).not.toBeUndefined();
+        expect(scriptCreateOrUpdateFile).toMatchObject({
             description: expect.any(String),
             enabled: false,
             endpoints: [],
-            input: 'ActionInput_anthropic_createmessage',
+            input: 'ActionInput_github_createorupdatefile',
             source: 'catalog',
             json_schema: expect.any(Object),
             last_deployed: null,
-            name: 'create-message',
-            returns: ['ActionOutput_anthropic_createmessage'],
+            name: 'create-or-update-file',
+            returns: ['ActionOutput_github_createorupdatefile'],
             runs: '',
-            scopes: [],
+            scopes: ['repo'],
             type: 'action',
             version: expect.any(String),
             webhookSubscriptions: []
@@ -84,44 +84,44 @@ describe(`GET ${route}`, () => {
 
     it('should create same template and deduplicate correctly', async () => {
         const { env, apiKey } = await seeders.seedAccountEnvAndUser();
-        const config = await seeders.createConfigSeed(env, 'anthropic', 'anthropic');
-        const connection = await seeders.createConnectionSeed({ env, provider: 'anthropic' });
+        const config = await seeders.createConfigSeed(env, 'github', 'github');
+        const connection = await seeders.createConnectionSeed({ env, provider: 'github' });
 
         await seeders.createSyncSeeds({
             connectionId: connection.id,
             environment_id: env.id,
             nango_config_id: config.id!,
-            sync_name: 'create-message',
+            sync_name: 'create-or-update-file',
             type: 'action',
             models: [],
-            endpoints: [{ group: 'Messages', method: 'POST', path: '/actions/create-message' }]
+            endpoints: [{ group: 'Repositories', method: 'POST', path: '/actions/create-or-update-file' }]
         });
 
         const res = await api.fetch(route, {
             method: 'GET',
             query: { env: 'dev' },
-            params: { providerConfigKey: 'anthropic' },
+            params: { providerConfigKey: 'github' },
             token: apiKey.secret
         });
 
         expect(res.res.status).toBe(200);
         isSuccess(res.json);
-        const scriptCreateMessage = res.json.data.flows.find((value) => value.name === 'create-message');
-        expect(scriptCreateMessage).not.toBeUndefined();
-        expect(scriptCreateMessage).toMatchObject({
+        const scriptCreateOrUpdateFile = res.json.data.flows.find((value) => value.name === 'create-or-update-file');
+        expect(scriptCreateOrUpdateFile).not.toBeUndefined();
+        expect(scriptCreateOrUpdateFile).toMatchObject({
             enabled: true,
-            endpoints: [{ group: 'Messages', method: 'POST', path: '/actions/create-message' }],
+            endpoints: [{ group: 'Repositories', method: 'POST', path: '/actions/create-or-update-file' }],
             source: 'repo',
-            name: 'create-message',
+            name: 'create-or-update-file',
             type: 'action'
         });
 
         // Should not duplicate template vs enabled
-        expect(res.json.data.flows.filter((value) => value.name === 'create-message')).toHaveLength(1);
+        expect(res.json.data.flows.filter((value) => value.name === 'create-or-update-file')).toHaveLength(1);
 
         // Should not dedup the sync with the same endpoint path
-        const scriptFiles = res.json.data.flows.find((value) => value.name === 'files');
-        expect(scriptFiles).not.toBeUndefined();
+        const scriptListFile = res.json.data.flows.find((value) => value.name === 'list-files');
+        expect(scriptListFile).not.toBeUndefined();
     });
 
     it('should keep renamed templates visible when an older sync with the same model name exists', async () => {

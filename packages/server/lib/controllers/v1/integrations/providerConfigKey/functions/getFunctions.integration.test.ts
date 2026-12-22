@@ -34,15 +34,12 @@ function deployedOnly<T extends { source: string }>(fns: T[]): T[] {
     return fns.filter((fn) => fn.source !== 'tools-catalog');
 }
 
-/** A provider whose catalog still publishes legacy actions, and no native tools. */
-const legacyCatalogProvider = 'anthropic';
-
-function catalogActionsNotDeployed(deployedNames: Iterable<string> = []): number {
+function githubCatalogToolsNotDeployed(deployedNames: Iterable<string> = []): number {
     const deployed = new Set(deployedNames);
-    return listCatalogTools(legacyCatalogProvider).filter((tool) => !deployed.has(tool.name)).length;
+    return listCatalogTools('github').filter((tool) => !deployed.has(tool.name)).length;
 }
 
-function expectedMergedKeys({
+function expectedMergedGithubKeys({
     occupiedActionNames,
     onEventKeys,
     syncKeys
@@ -53,7 +50,7 @@ function expectedMergedKeys({
 }): string[] {
     const occupied = new Set(occupiedActionNames);
     const actionNames = [
-        ...listCatalogTools(legacyCatalogProvider)
+        ...listCatalogTools('github')
             .filter((action) => !occupied.has(action.name))
             .map((action) => action.name),
         ...occupiedActionNames
@@ -108,28 +105,28 @@ describe(`GET ${route}`, () => {
 
     it('should return only tools-catalog actions when integration has no deployed functions', async () => {
         const { env, apiKey } = await seeders.seedAccountEnvAndUser();
-        await seeders.createConfigSeed(env, legacyCatalogProvider, legacyCatalogProvider);
+        await seeders.createConfigSeed(env, 'github', 'github');
 
         const res = await api.fetch(route, {
             method: 'GET',
             query: { env: 'dev', limit: 100 },
-            params: { providerConfigKey: legacyCatalogProvider },
+            params: { providerConfigKey: 'github' },
             token: apiKey.secret
         });
 
         expect(res.res.status).toBe(200);
         isSuccess(res.json);
         expect(deployedOnly(res.json.data)).toEqual([]);
-        expect(res.json.pagination.total).toBe(catalogActionsNotDeployed());
-        expect(res.json.data).toHaveLength(catalogActionsNotDeployed());
-        expect(res.json.data.some((fn) => fn.name === 'create-message' && fn.source === 'tools-catalog')).toBe(true);
+        expect(res.json.pagination.total).toBe(githubCatalogToolsNotDeployed());
+        expect(res.json.data).toHaveLength(githubCatalogToolsNotDeployed());
+        expect(res.json.data.some((fn) => fn.name === 'create-issue' && fn.source === 'tools-catalog')).toBe(true);
         expect(res.json.data.every((fn) => fn.source === 'tools-catalog')).toBe(true);
     });
 
     it('should aggregate sync, action, and on-event functions', async () => {
         const { env, apiKey } = await seeders.seedAccountEnvAndUser();
-        const integration = await seeders.createConfigSeed(env, legacyCatalogProvider, legacyCatalogProvider);
-        const connection = await seeders.createConnectionSeed({ env, provider: legacyCatalogProvider });
+        const integration = await seeders.createConfigSeed(env, 'github', 'github');
+        const connection = await seeders.createConnectionSeed({ env, provider: 'github' });
 
         await seeders.createSyncSeeds({
             connectionId: connection.id,
@@ -153,13 +150,13 @@ describe(`GET ${route}`, () => {
         const res = await api.fetch(route, {
             method: 'GET',
             query: { env: 'dev', limit: 100 },
-            params: { providerConfigKey: legacyCatalogProvider },
+            params: { providerConfigKey: 'github' },
             token: apiKey.secret
         });
 
         expect(res.res.status).toBe(200);
         isSuccess(res.json);
-        expect(res.json.pagination).toStrictEqual({ total: catalogActionsNotDeployed(['my-action']) + 3, page: 0, limit: 100 });
+        expect(res.json.pagination).toStrictEqual({ total: githubCatalogToolsNotDeployed(['my-action']) + 3, page: 0, limit: 100 });
         expect(deployedOnly(res.json.data).map((f) => ({ name: f.name, type: f.type }))).toStrictEqual([
             { name: 'my-action', type: 'action' },
             { name: 'my-on-event', type: 'on-event' },
@@ -181,12 +178,12 @@ describe(`GET ${route}`, () => {
             await functionConfigService.upsert(db.knex, [
                 {
                     environmentId: env.id,
-                    integrationId: legacyCatalogProvider,
+                    integrationId: 'github',
                     name: 'my-tool',
                     version: {
                         description: 'Native HTTP tool',
                         tags: {},
-                        file_location: 'anthropic/functions/my-tool.js',
+                        file_location: 'github/functions/my-tool.js',
                         version: 'test',
                         source: 'repo',
                         trigger: { kind: 'http' },
@@ -210,7 +207,7 @@ describe(`GET ${route}`, () => {
             const response = await api.fetch(route, {
                 method: 'GET',
                 token: apiKey.secret,
-                params: { providerConfigKey: legacyCatalogProvider },
+                params: { providerConfigKey: 'github' },
                 query: { env: 'dev', type: 'tool', search: 'my-', limit: 1, page }
             });
             expect(response.res.status).toBe(200);
@@ -227,7 +224,7 @@ describe(`GET ${route}`, () => {
         const actions = await api.fetch(route, {
             method: 'GET',
             token: apiKey.secret,
-            params: { providerConfigKey: legacyCatalogProvider },
+            params: { providerConfigKey: 'github' },
             query: { env: 'dev', type: 'action', search: 'my-', limit: 100 }
         });
         expect(actions.res.status).toBe(200);
@@ -356,8 +353,8 @@ describe(`GET ${route}`, () => {
 
     it('should paginate merged function listings deterministically across function tables', async () => {
         const { env, apiKey } = await seeders.seedAccountEnvAndUser();
-        const integration = await seeders.createConfigSeed(env, legacyCatalogProvider, legacyCatalogProvider);
-        const connection = await seeders.createConnectionSeed({ env, provider: legacyCatalogProvider });
+        const integration = await seeders.createConfigSeed(env, 'github', 'github');
+        const connection = await seeders.createConnectionSeed({ env, provider: 'github' });
 
         await seeders.createSyncSeeds({
             connectionId: connection.id,
@@ -395,7 +392,7 @@ describe(`GET ${route}`, () => {
             ]
         });
 
-        const expected = expectedMergedKeys({
+        const expected = expectedMergedGithubKeys({
             occupiedActionNames: ['action-a', 'action-b'],
             onEventKeys: ['on-event:shared-script:post-connection-creation', 'on-event:shared-script:pre-connection-deletion'],
             syncKeys: ['sync:sync-a:', 'sync:sync-b:']
@@ -404,7 +401,7 @@ describe(`GET ${route}`, () => {
         const all = await api.fetch(route, {
             method: 'GET',
             query: { env: 'dev', page: 0, limit: 100 },
-            params: { providerConfigKey: legacyCatalogProvider },
+            params: { providerConfigKey: 'github' },
             token: apiKey.secret
         });
         isSuccess(all.json);
@@ -414,7 +411,7 @@ describe(`GET ${route}`, () => {
         const page0 = await api.fetch(route, {
             method: 'GET',
             query: { env: 'dev', page: 0, limit: 3 },
-            params: { providerConfigKey: legacyCatalogProvider },
+            params: { providerConfigKey: 'github' },
             token: apiKey.secret
         });
         isSuccess(page0.json);
@@ -423,7 +420,7 @@ describe(`GET ${route}`, () => {
         const page1 = await api.fetch(route, {
             method: 'GET',
             query: { env: 'dev', page: 1, limit: 3 },
-            params: { providerConfigKey: legacyCatalogProvider },
+            params: { providerConfigKey: 'github' },
             token: apiKey.secret
         });
         isSuccess(page1.json);
@@ -474,14 +471,14 @@ describe(`GET ${route}`, () => {
 
     it('should filter by case-insensitive search on name across all function types', async () => {
         const { env, apiKey } = await seeders.seedAccountEnvAndUser();
-        const integration = await seeders.createConfigSeed(env, legacyCatalogProvider, legacyCatalogProvider);
-        const connection = await seeders.createConnectionSeed({ env, provider: legacyCatalogProvider });
+        const integration = await seeders.createConfigSeed(env, 'github', 'github');
+        const connection = await seeders.createConnectionSeed({ env, provider: 'github' });
 
         await seeders.createSyncSeeds({
             connectionId: connection.id,
             environment_id: env.id,
             nango_config_id: integration.id!,
-            sync_name: 'fetch-messages',
+            sync_name: 'fetch-issues',
             type: 'sync'
         });
         await seeders.createSyncSeeds({
@@ -495,37 +492,36 @@ describe(`GET ${route}`, () => {
             connectionId: connection.id,
             environment_id: env.id,
             nango_config_id: integration.id!,
-            sync_name: 'create-message',
+            sync_name: 'create-issue',
             type: 'action'
         });
         await insertOnEventScripts({
             configId: integration.id!,
             scripts: [
-                { name: 'message-listener', event: 'POST_CONNECTION_CREATION' },
+                { name: 'issue-listener', event: 'POST_CONNECTION_CREATION' },
                 { name: 'unrelated-listener', event: 'POST_CONNECTION_CREATION' }
             ]
         });
 
         const res = await api.fetch(route, {
             method: 'GET',
-            query: { env: 'dev', search: 'MESSAGE', limit: 100 },
-            params: { providerConfigKey: legacyCatalogProvider },
+            query: { env: 'dev', search: 'ISSUE', limit: 100 },
+            params: { providerConfigKey: 'github' },
             token: apiKey.secret
         });
 
         expect(res.res.status).toBe(200);
         isSuccess(res.json);
-        const occupied = new Set(['create-message']);
-        const catalogMessageHits = listCatalogTools(legacyCatalogProvider).filter(
-            (action) => !occupied.has(action.name) && action.name.toLowerCase().includes('message')
+        const occupied = new Set(['create-issue']);
+        const catalogIssueHits = listCatalogTools('github').filter(
+            (action) => !occupied.has(action.name) && action.name.toLowerCase().includes('issue')
         ).length;
-        expect(catalogMessageHits).toBeGreaterThan(0);
-        expect(res.json.pagination.total).toBe(catalogMessageHits + 3);
+        expect(res.json.pagination.total).toBe(catalogIssueHits + 3);
         expect(
             deployedOnly(res.json.data)
                 .map((f) => `${f.type}:${f.name}`)
                 .sort()
-        ).toStrictEqual(['action:create-message', 'on-event:message-listener', 'sync:fetch-messages']);
+        ).toStrictEqual(['action:create-issue', 'on-event:issue-listener', 'sync:fetch-issues']);
     });
 
     it('should match LIKE wildcards literally in search', async () => {

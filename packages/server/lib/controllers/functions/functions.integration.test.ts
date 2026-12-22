@@ -4,7 +4,7 @@ import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 
 import db from '@nangohq/database';
 import { sandboxApiKeyService } from '@nangohq/sandbox';
-import { catalogStore, customerKeyService, remoteFileService, seeders, updatePlanByTeam } from '@nangohq/shared';
+import { customerKeyService, remoteFileService, seeders, updatePlanByTeam } from '@nangohq/shared';
 
 import { isError, isSuccess, runServer, shouldBeProtected } from '../../utils/tests.js';
 
@@ -453,7 +453,7 @@ describe('functions public API', () => {
             method: 'POST',
             token: apiKey.secret,
             // function_type omitted: inferred from the template name
-            body: { type: 'template', integration_id: 'airtable', template: 'sync-table-schemas' }
+            body: { type: 'template', integration_id: 'airtable', template: 'tables' }
         });
 
         expect(res.res.status).toBe(202);
@@ -475,7 +475,7 @@ describe('functions public API', () => {
             id: res.json.id,
             status: 'success',
             integration_id: 'airtable',
-            function_name: 'sync-table-schemas',
+            function_name: 'tables',
             function_type: 'sync',
             deployed: true
         });
@@ -483,30 +483,18 @@ describe('functions public API', () => {
 
     it('returns 409 ambiguous_function when a sync and an action share the template name', async () => {
         const { env, apiKey } = await seedAccount(['environment:deploy']);
-        await seeders.createConfigSeed(env, 'anthropic', 'anthropic');
-        // No published provider has a sync and an action sharing a name, so give anthropic an action named after its `models` sync.
-        const anthropic = catalogStore.getEntry('anthropic');
-        const action = anthropic?.actions[0];
-        if (!anthropic || !action) {
-            throw new Error('Expected anthropic catalog actions');
-        }
-        const withSharedName = { ...anthropic, actions: [...anthropic.actions, { ...action, name: 'models' }] };
-        const getEntry = catalogStore.getEntry.bind(catalogStore);
-        const spy = vi.spyOn(catalogStore, 'getEntry').mockImplementation((provider) => (provider === 'anthropic' ? withSharedName : getEntry(provider)));
+        // google-calendar has both a sync and an action named 'settings' in the catalog.
+        await seeders.createConfigSeed(env, 'google-calendar', 'google-calendar');
 
-        try {
-            const res = await api.fetch('/functions/deployments', {
-                method: 'POST',
-                token: apiKey.secret,
-                body: { type: 'template', integration_id: 'anthropic', template: 'models' }
-            });
+        const res = await api.fetch('/functions/deployments', {
+            method: 'POST',
+            token: apiKey.secret,
+            body: { type: 'template', integration_id: 'google-calendar', template: 'settings' }
+        });
 
-            isError(res.json);
-            expect(res.res.status).toBe(409);
-            expect(res.json.error.code).toBe('ambiguous_function');
-        } finally {
-            spy.mockRestore();
-        }
+        isError(res.json);
+        expect(res.res.status).toBe(409);
+        expect(res.json.error.code).toBe('ambiguous_function');
     });
 
     it('returns 409 template_already_deployed when the template is already deployed', async () => {
@@ -514,7 +502,7 @@ describe('functions public API', () => {
         const { env, apiKey } = await seedAccount(['environment:deploy']);
         await seeders.createConfigSeed(env, 'airtable', 'airtable');
 
-        const body = { type: 'template', integration_id: 'airtable', template: 'sync-table-schemas' } as const;
+        const body = { type: 'template', integration_id: 'airtable', template: 'tables' } as const;
         const first = await api.fetch('/functions/deployments', { method: 'POST', token: apiKey.secret, body });
         expect(first.res.status).toBe(202);
 

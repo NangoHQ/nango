@@ -24,15 +24,7 @@ describe(`PUT ${endpoint}`, () => {
         const res = await api.fetch(endpoint, {
             method: 'PUT',
             query: { env: 'dev' },
-            body: {
-                id: 1,
-                provider: 'airtable',
-                scriptName: 'sync-table-schemas',
-                type: 'sync',
-                upgradeVersion: '1.0.0',
-                lastDeployed: '',
-                providerConfigKey: 'airtable'
-            }
+            body: { id: 1, provider: 'airtable', scriptName: 'tables', type: 'sync', upgradeVersion: '1.0.0', lastDeployed: '', providerConfigKey: 'airtable' }
         });
 
         shouldBeProtected(res);
@@ -46,14 +38,14 @@ describe(`PUT ${endpoint}`, () => {
             method: 'POST',
             query: { env: 'dev' },
             token: apiKey.secret,
-            body: { providerConfigKey: 'airtable', scriptName: 'sync-table-schemas', type: 'sync' }
+            body: { providerConfigKey: 'airtable', scriptName: 'tables', type: 'sync' }
         });
         isSuccess(deployed.json);
         copy.mockClear();
 
-        const template = flowService.getFlowByIntegrationAndName({ provider: 'airtable', type: 'sync', scriptName: 'sync-table-schemas' });
+        const template = flowService.getFlowByIntegrationAndName({ provider: 'airtable', type: 'sync', scriptName: 'tables' });
         if (!template?.version) {
-            throw new Error('Expected Airtable sync-table-schemas template to exist');
+            throw new Error('Expected Airtable tables template to exist');
         }
         const res = await api.fetch(endpoint, {
             method: 'PUT',
@@ -62,7 +54,7 @@ describe(`PUT ${endpoint}`, () => {
             body: {
                 id: deployed.json.data.id,
                 provider: 'airtable',
-                scriptName: 'sync-table-schemas',
+                scriptName: 'tables',
                 type: 'sync',
                 upgradeVersion: template.version,
                 lastDeployed: new Date().toISOString(),
@@ -72,8 +64,8 @@ describe(`PUT ${endpoint}`, () => {
 
         isSuccess(res.json);
         expect(res.json).toStrictEqual({ success: true });
-        const location = catalogStore.getEntry('airtable')?.syncs.find((sync) => sync.name === 'sync-table-schemas')?.location;
-        expect(location?.js).toMatch(/^templates-zero\/airtable\/syncs\/sync-table-schemas\/[0-9a-f]{64}\.cjs$/);
+        const location = catalogStore.getEntry('airtable')?.syncs.find((sync) => sync.name === 'tables')?.location;
+        expect(location?.js).toMatch(/^templates-zero\/airtable\/syncs\/tables\/[0-9a-f]{64}\.cjs$/);
         expect(copy.mock.calls.map(([args]) => args.sourcePath)).toStrictEqual([location?.js, location?.ts]);
     });
 });

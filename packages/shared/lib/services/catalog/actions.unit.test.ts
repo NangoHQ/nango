@@ -5,15 +5,15 @@ import { catalogStore } from './store.js';
 import { generateCatalogFunctionUuid } from './uuid.js';
 
 describe('catalog tools reader', () => {
-    it('returns anthropic create-message from the catalog', () => {
-        const tool = getCatalogTool('anthropic', 'create-message');
+    it('returns github create-issue from the catalog', () => {
+        const tool = getCatalogTool('github', 'create-issue');
         expect(tool).toBeDefined();
-        expect(tool?.name).toBe('create-message');
+        expect(tool?.name).toBe('create-issue');
         expect(tool?.type).toBe('action');
         expect(tool?.output.length).toBeGreaterThan(0);
         expect(tool?.sdkVersion.endsWith('-zero')).toBe(true);
-        expect(tool?.fileLocation).toBe('templates-zero/anthropic/build/anthropic_actions_create-message.cjs');
-        expect(tool?.sourceLocation).toBe('templates-zero/anthropic/actions/create-message.ts');
+        expect(tool?.fileLocation).toBe('templates-zero/github/build/github_actions_create-issue.cjs');
+        expect(tool?.sourceLocation).toBe('templates-zero/github/actions/create-issue.ts');
         expect(tool?.capabilities.usesRecords).toBe(false);
         expect(tool?.capabilities.usesOutbound).toBe(false);
         expect(tool?.capabilities.usesMetadata).toBe(false);
@@ -23,8 +23,8 @@ describe('catalog tools reader', () => {
     });
 
     it('lists catalog tools for a provider and omits unknown providers', () => {
-        const anthropic = listCatalogTools('anthropic');
-        expect(anthropic.some((tool) => tool.name === 'create-message')).toBe(true);
+        const github = listCatalogTools('github');
+        expect(github.some((tool) => tool.name === 'create-issue')).toBe(true);
         expect(listCatalogTools('this-provider-does-not-exist')).toEqual([]);
     });
 
@@ -48,7 +48,7 @@ describe('catalog tools reader', () => {
     }, 30_000);
 
     it('does not treat a reserved UUID as catalog membership or turn a legacy action into a native function', () => {
-        const uuid = generateCatalogFunctionUuid({ provider: 'anthropic', name: 'create-message' });
+        const uuid = generateCatalogFunctionUuid({ provider: 'github', name: 'create-issue' });
 
         expect(getCatalogFunctionByUuid(uuid)).toBeUndefined();
         expect(getCatalogFunctionByUuid('not-a-uuid')).toBeUndefined();
@@ -60,8 +60,8 @@ describe('catalog tools reader', () => {
     });
 
     it('resolves aliased providers to the canonical templates-zero folder', () => {
-        const tool = getCatalogTool('microsoft-word', 'create-word-document');
-        expect(tool?.fileLocation).toBe('templates-zero/microsoft-word-oauth2-cc/build/microsoft-word-oauth2-cc_actions_create-word-document.cjs');
-        expect(tool?.sourceLocation).toBe('templates-zero/microsoft-word-oauth2-cc/actions/create-word-document.ts');
+        const tool = getCatalogTool('airtable-pat', 'batch-create-records');
+        expect(tool?.fileLocation).toBe('templates-zero/airtable/build/airtable_actions_batch-create-records.cjs');
+        expect(tool?.sourceLocation).toBe('templates-zero/airtable/actions/batch-create-records.ts');
     });
 });

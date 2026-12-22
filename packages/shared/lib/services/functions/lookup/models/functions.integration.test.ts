@@ -252,7 +252,6 @@ describe(findToolsetInventory, () => {
         const environment = await createEnvironmentSeed(account.id);
         const notion = await createConfigSeed(environment, 'notion', 'notion');
         const github = await createConfigSeed(environment, 'github', 'github');
-        await createConfigSeed(environment, 'anthropic', 'anthropic');
         await createConfigSeed(environment, 'gmail', 'google');
 
         await insertSyncConfig({ environmentId: environment.id, integration: notion, name: 'upsert_doc', type: 'action', metadata: { description: 'Upsert' } });
@@ -274,7 +273,7 @@ describe(findToolsetInventory, () => {
             { integration_id: 'gmail', provider: 'google', name: null, type: null, description: null, enabled: null }
         ]);
         expect(functions).toEqual(
-            expect.arrayContaining([expect.objectContaining({ integration_id: 'anthropic', name: 'create-message', type: 'action', enabled: true })])
+            expect.arrayContaining([expect.objectContaining({ integration_id: 'github', name: 'create-issue', type: 'action', enabled: true })])
         );
     });
 
@@ -602,16 +601,16 @@ describe(findInputSchemas, () => {
     it('returns the catalog schema when the name is unoccupied', async () => {
         const account = await createAccount();
         const environment = await createEnvironmentSeed(account.id);
-        await createConfigSeed(environment, 'anthropic', 'anthropic');
+        await createConfigSeed(environment, 'github', 'github');
 
-        const catalog = getCatalogTool('anthropic', 'create-message');
+        const catalog = getCatalogTool('github', 'create-issue');
         const rows = await findInputSchemas({
             environmentId: environment.id,
-            actions: [{ integrationId: 'anthropic', name: 'create-message' }]
+            actions: [{ integrationId: 'github', name: 'create-issue' }]
         });
 
         expect(rows).toHaveLength(1);
-        expect(rows[0]?.name).toBe('create-message');
+        expect(rows[0]?.name).toBe('create-issue');
         expect(rows[0]?.input).toBe(catalog?.input ?? null);
         expect(rows[0]?.models_json_schema).toEqual(catalog?.jsonSchema);
     });
