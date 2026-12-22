@@ -3715,9 +3715,8 @@ paths:
                                                     - 203.0.113.7
                                                     - 10.0.0.0/8
                                             expires_at:
-                                                type: string
+                                                type: [string, 'null']
                                                 format: date-time
-                                                nullable: true
                                                 description: When the key stops working. `null` if the key never expires.
                                             created_at:
                                                 type: string
