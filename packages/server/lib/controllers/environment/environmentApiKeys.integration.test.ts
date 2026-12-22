@@ -285,7 +285,7 @@ describe('Public environment API key management', () => {
             const { account, env } = await seedAccount();
             const accountKey = await createAccountKey(account.id, ['account:environments:api_keys:create']);
 
-            for (const expiresAt of [new Date(Date.now() - 1000).toISOString(), '2099-01-01', 'tomorrow', '', null]) {
+            for (const expiresAt of [new Date(Date.now() - 1000).toISOString(), '2099-02-30T00:00:00Z', '2099-01-01', 'tomorrow', '', null]) {
                 const res = await api.fetch('/environments/:environmentUuid/api-keys', {
                     method: 'POST',
                     token: accountKey.secret,
