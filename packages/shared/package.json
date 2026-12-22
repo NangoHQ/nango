@@ -84,7 +84,7 @@
         "@types/xmldom": "0.1.34",
         "express": "5.1.0",
         "json-schema": "0.4.0",
-        "knex": "3.1.0",
+        "knex": "3.2.9",
         "type-fest": "4.41.0",
         "typescript": "5.8.3",
         "vitest": "4.1.12"
