@@ -1,20 +1,11 @@
+### Users
+
+| Function name | Description | Type |
+| - | - | - |
+| `users` | Fetches a list of users from Grammarly | [Sync](/guides/syncs/sync-functions) |
+
 ### Others
 
 | Function name | Description | Type |
 | - | - | - |
-| `sync-institution-summaries` | Make the connected institution's subscription and license-utilization summary available as an institution record. | [Sync](/guides/syncs/sync-functions) |
-| `sync-invitees` | Make institution invitations available as invitee records with validity, administrator status, and creation time. | [Sync](/guides/syncs/sync-functions) |
-| `sync-user-analytics` | Make per-user Grammarly usage aggregates for a configured calendar-date range available as records. | [Sync](/guides/syncs/sync-functions) |
-| `sync-users` | Make the connected institution's users available as records with names, email addresses, administrator status, and last recorded activity. | [Sync](/guides/syncs/sync-functions) |
-| `create-ai-detection-request` | Create an AI-detection evaluation request and obtain its identifier and short-lived document upload URL. This does not upload or evaluate document content by itself. | [Tool](/guides/tools/customize-tools) |
-| `create-plagiarism-request` | Create a plagiarism evaluation request and return its identifier and short-lived upload URL. This does not upload a document or complete plagiarism analysis. | [Tool](/guides/tools/customize-tools) |
-| `create-writing-score-request` | Create a writing-quality evaluation request and obtain its ID and short-lived document upload URL. This does not upload or score document content by itself. | [Tool](/guides/tools/customize-tools) |
-| `get-ai-detection-request` | Get an AI-detection request's current processing status and available score. These scores estimate AI-like writing patterns, not definitive authorship. | [Tool](/guides/tools/customize-tools) |
-| `get-institution-summary` | Get the connected institution's subscription expiration, purchased licenses, enrollment, and license-utilization counts. | [Tool](/guides/tools/customize-tools) |
-| `get-plagiarism-request` | Get a plagiarism evaluation request's current processing state and available originality score. | [Tool](/guides/tools/customize-tools) |
-| `get-writing-score-request` | Get a writing evaluation request's processing state and available overall, engagement, correctness, delivery, and clarity scores. | [Tool](/guides/tools/customize-tools) |
-| `list-invitees` | List one page of institution invitees, including invitation validity, administrator status, and invitation creation time. | [Tool](/guides/tools/customize-tools) |
-| `list-user-analytics` | List one page of users and their Grammarly usage metrics for a specified calendar-date range. | [Tool](/guides/tools/customize-tools) |
-| `list-users` | List one page of the connected institution's users, administrator status, and last recorded activity. | [Tool](/guides/tools/customize-tools) |
-| `remove-invitee-from-institution` | Remove an invitation from the connected institution, including an expired invitee that still occupies a license. | [Tool](/guides/tools/customize-tools) |
-| `remove-user-from-institution` | Remove a non-administrator user's membership in the connected institution's Grammarly subscription. This is not a documented deletion of the user's global Grammarly account. | [Tool](/guides/tools/customize-tools) |
+| `delete-user` | Deletes a user in Grammarly | [Tool](/guides/tools/customize-tools) |

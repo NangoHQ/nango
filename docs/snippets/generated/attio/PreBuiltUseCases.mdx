@@ -2,87 +2,54 @@
 
 | Function name | Description | Type |
 | - | - | - |
-| `sync-attributes` | Attribute definitions for a configured object, list or activity, retaining rules, defaults, relationships, configuration and archive state. | [Sync](/guides/syncs/sync-functions) |
-| `sync-comments` | Comments in selected discussion threads with plaintext, parent context, attribution and resolution metadata. | [Sync](/guides/syncs/sync-functions) |
-| `sync-files` | Native and connected file/folder entry metadata for a selected record, excluding bytes and temporary download links. | [Sync](/guides/syncs/sync-functions) |
-| `sync-list-entries` | Entries of a selected list with parent references, entry creation time and attribute values including activation provenance. | [Sync](/guides/syncs/sync-functions) |
-| `sync-list-views` | Saved view summaries across all lists accessible to the connection, including archived views. Records contain view identities, parent list identities, titles, and creation instants, not full view configurations. | [Sync](/guides/syncs/sync-functions) |
-| `sync-lists` | Make accessible list configurations available as records, including legacy parent objects and workspace/member access grants. | [Sync](/guides/syncs/sync-functions) |
-| `sync-meetings` | Make workspace meetings available as records with date-aware schedules, participants, linked records and creator metadata. Requires workspace-level authority. | [Sync](/guides/syncs/sync-functions) |
-| `sync-notes` | Make accessible notes available as records with plain-text and Markdown bodies, parent and meeting references, mentions and creator metadata. API Markdown excludes embedded images. | [Sync](/guides/syncs/sync-functions) |
-| `sync-object-views` | Saved view summaries across all objects accessible to the connection, including archived views. Records contain view identities, parent object identities, titles, and creation instants, not full view configurations. | [Sync](/guides/syncs/sync-functions) |
-| `sync-objects` | Make system and custom object configurations available as records with stable UUIDs, slugs and display nouns. | [Sync](/guides/syncs/sync-functions) |
-| `sync-records` | Records in a configured Attio object, including natural attribute values, activity intervals and creator provenance. | [Sync](/guides/syncs/sync-functions) |
-| `sync-statuses` | Status choices across all accessible object and list status attributes, including archived choices, celebration settings, and target durations. | [Sync](/guides/syncs/sync-functions) |
-| `sync-tasks` | Workspace tasks with plaintext content, deadlines, completion, record links, assignees and creator provenance. | [Sync](/guides/syncs/sync-functions) |
-| `sync-workspace-members` | Make workspace members available as identity and access-state records, including suspended members retained for historical attribution. | [Sync](/guides/syncs/sync-functions) |
-| `add-record-to-meeting` | Link one existing record to a meeting without removing its existing links. | [Tool](/guides/tools/customize-tools) |
-| `batch-add-records-to-meeting` | Append up to 50 existing record links to one meeting in a native request, retaining its existing links. | [Tool](/guides/tools/customize-tools) |
-| `create-attribute` | Create an attribute on an object, list or activity, optionally with a default or a bidirectional record-reference relationship. | [Tool](/guides/tools/customize-tools) |
-| `create-comment` | Create a plaintext comment on a record or list entry, optionally backdated. | [Tool](/guides/tools/customize-tools) |
-| `create-folder` | Create a native Attio folder on a record, optionally nested inside a native folder. | [Tool](/guides/tools/customize-tools) |
-| `create-list` | Create a list for one parent object with explicit workspace and member access settings. | [Tool](/guides/tools/customize-tools) |
-| `create-list-entry` | Add an existing record to a list as a new entry, optionally with entry-specific attribute values. | [Tool](/guides/tools/customize-tools) |
-| `create-meeting` | Create a timed or all-day meeting with participants and optional record links. Participant emails may automatically create person and company records. | [Tool](/guides/tools/customize-tools) |
-| `create-note` | Create a plain-text or supported Markdown note on a record, optionally associated with a meeting or backdated for migration. | [Tool](/guides/tools/customize-tools) |
-| `create-record` | Create a person, company, or custom-object record with attribute values. | [Tool](/guides/tools/customize-tools) |
-| `create-select-option` | Create a selectable choice on an existing select attribute. | [Tool](/guides/tools/customize-tools) |
-| `create-status` | Create a status choice with an optional UI celebration and target duration. | [Tool](/guides/tools/customize-tools) |
-| `create-task` | Create a plaintext task with optional deadline, completion state, workspace-member assignees and record links. | [Tool](/guides/tools/customize-tools) |
-| `delete-comment` | Delete a comment; deleting the opening comment also deletes every message in its thread. | [Tool](/guides/tools/customize-tools) |
-| `delete-file` | Delete an Attio file entry; deleting a folder also deletes its descendants. | [Tool](/guides/tools/customize-tools) |
-| `delete-list-entry` | Delete one list entry occurrence and its entry-specific state without requesting deletion of its parent record. | [Tool](/guides/tools/customize-tools) |
-| `delete-meeting` | Delete an Attio meeting by UUID. Calendar-synced meetings cannot be deleted through this API. | [Tool](/guides/tools/customize-tools) |
-| `delete-note` | Delete a note without deleting its parent record. | [Tool](/guides/tools/customize-tools) |
-| `delete-record` | Delete one person, company, or custom-object record. Recovery and cascade behavior are not guaranteed. | [Tool](/guides/tools/customize-tools) |
-| `delete-task` | Delete one task by ID, without a recovery guarantee. | [Tool](/guides/tools/customize-tools) |
-| `get-attribute` | Get one attribute definition and its rules, defaults, configuration and relationship. | [Tool](/guides/tools/customize-tools) |
-| `get-comment` | Get one comment's plaintext, context, author and resolution metadata. | [Tool](/guides/tools/customize-tools) |
-| `get-connection-identity` | Identify the connected workspace, authorization level and granted scopes without returning credentials. | [Tool](/guides/tools/customize-tools) |
-| `get-file` | Get a native or connected file/folder entry and its metadata. | [Tool](/guides/tools/customize-tools) |
-| `get-list` | Get one list's configuration, parent objects, and access grants. | [Tool](/guides/tools/customize-tools) |
-| `get-list-entry` | Get a list entry with its parent reference and entry-specific attribute values and provenance. | [Tool](/guides/tools/customize-tools) |
-| `get-meeting` | Get a meeting's date-aware schedule, participants, linked records and creator metadata. | [Tool](/guides/tools/customize-tools) |
-| `get-note` | Get one note with readable plain-text and Markdown bodies, mentions and parent/meeting references. | [Tool](/guides/tools/customize-tools) |
-| `get-object` | Get an object configuration by UUID or API slug. | [Tool](/guides/tools/customize-tools) |
-| `get-record` | Get a person, company, or custom-object record with all returned attribute values and provenance. | [Tool](/guides/tools/customize-tools) |
-| `get-task` | Get a task's plaintext, deadline, completion, linked records, assignees and creator. | [Tool](/guides/tools/customize-tools) |
-| `get-thread` | Get thread metadata and one oldest-first page of comments, optionally created after an instant. | [Tool](/guides/tools/customize-tools) |
-| `get-workspace-member` | Get a workspace member's identity, contact details and access state by member ID, including a suspended member. | [Tool](/guides/tools/customize-tools) |
-| `list-attributes` | List one page of attribute definitions for an object, list or activity in UI order, optionally including archived attributes. | [Tool](/guides/tools/customize-tools) |
-| `list-call-recordings` | List one page of recording summaries belonging to a meeting. | [Tool](/guides/tools/customize-tools) |
-| `list-files` | List one page of native files, folders and connected storage entries on a record. | [Tool](/guides/tools/customize-tools) |
-| `list-list-entries` | List one page of entries, optionally using attribute filters or a saved view and explicit sorting. | [Tool](/guides/tools/customize-tools) |
-| `list-list-entry-attribute-values` | List a page of one entry attribute's current values or historical activation intervals. | [Tool](/guides/tools/customize-tools) |
-| `list-list-views` | List one page of saved views belonging to a list, optionally including archived views. | [Tool](/guides/tools/customize-tools) |
-| `list-lists` | List accessible list configurations in sidebar order, including their parent objects and access grants. | [Tool](/guides/tools/customize-tools) |
-| `list-meetings` | List one deterministically ordered page of workspace meetings, optionally filtered by participants, linked record, and schedule boundaries. Requires workspace-level authority. | [Tool](/guides/tools/customize-tools) |
-| `list-notes` | List one page of notes across accessible records or for a selected parent record, with plain-text and Markdown bodies. | [Tool](/guides/tools/customize-tools) |
-| `list-object-views` | List one page of saved views belonging to an object, optionally including archived views. | [Tool](/guides/tools/customize-tools) |
-| `list-objects` | List system and custom object configurations, not the records contained in those objects. | [Tool](/guides/tools/customize-tools) |
-| `list-record-attribute-values` | List one page of current values or historical values for one record attribute. | [Tool](/guides/tools/customize-tools) |
-| `list-record-list-entries` | List one page of list-entry memberships for which a record is the parent, across lists. | [Tool](/guides/tools/customize-tools) |
-| `list-records` | List one page of object records, with optional attribute filters, saved-view filtering, and ordered sorts. | [Tool](/guides/tools/customize-tools) |
-| `list-select-options` | List all select options for one attribute, optionally including archived options. | [Tool](/guides/tools/customize-tools) |
-| `list-statuses` | List the choices of a status attribute on an object or list, including celebration and target-duration settings. | [Tool](/guides/tools/customize-tools) |
-| `list-tasks` | List one page of tasks, optionally filtered by linked record, assignee or completion state. | [Tool](/guides/tools/customize-tools) |
-| `list-threads` | List one page of comment threads on a selected record or list entry, with an initial comment preview. | [Tool](/guides/tools/customize-tools) |
-| `list-workspace-members` | List the connected workspace's members, including suspended members retained for historical attribution. | [Tool](/guides/tools/customize-tools) |
-| `merge-records` | Merge two records of one object into a new record, preferring the primary record's attribute values. | [Tool](/guides/tools/customize-tools) |
-| `reply-comment` | Post a plaintext reply to an existing discussion thread with explicit member attribution. | [Tool](/guides/tools/customize-tools) |
-| `search-records` | Find up to 25 fuzzy record matches across selected objects, workspace-wide or as visible to a workspace member. | [Tool](/guides/tools/customize-tools) |
-| `update-attribute` | Partially modify attribute configuration, including defaults, rules and archive state. Setting isArchived false restores an archived attribute. | [Tool](/guides/tools/customize-tools) |
-| `update-list` | Partially update a list's name, API slug, or access grants without changing its parent objects. | [Tool](/guides/tools/customize-tools) |
-| `update-list-entry` | Partially modify entry attributes, replacing or prepending supplied multiselect values. | [Tool](/guides/tools/customize-tools) |
-| `update-list-entry-attribute-history` | Replace one entry attribute's complete value history with supplied timed intervals, destroying all existing values for that attribute. | [Tool](/guides/tools/customize-tools) |
-| `update-meeting-linked-records` | Replace a meeting's entire linked-record set with up to 50 supplied records, or clear it with an empty array. Does not edit other meeting fields. | [Tool](/guides/tools/customize-tools) |
-| `update-note` | Partially update a note's title or replace its entire body with plain text or supported Markdown. Parent and meeting associations are unchanged. | [Tool](/guides/tools/customize-tools) |
-| `update-object` | Partially update an object's API slug and singular or plural display nouns. | [Tool](/guides/tools/customize-tools) |
-| `update-record` | Partially update record attributes, replacing supplied multivalued attributes or prepending values without removing existing ones. | [Tool](/guides/tools/customize-tools) |
-| `update-record-attribute-history` | Replace one record attribute's entire value history for migration, destroying all existing values for that attribute. | [Tool](/guides/tools/customize-tools) |
-| `update-select-option` | Rename a select option or change its archive state while preserving its identity. | [Tool](/guides/tools/customize-tools) |
-| `update-status` | Partially modify a status choice's title, archive state, celebration or target duration while preserving identity. | [Tool](/guides/tools/customize-tools) |
-| `update-task` | Partially update a task's deadline, completion state, linked records or assignees. Task text cannot be edited. | [Tool](/guides/tools/customize-tools) |
-| `upload-file` | Upload original file bytes to native Attio storage on a record, optionally inside a native folder. | [Tool](/guides/tools/customize-tools) |
-| `upsert-list-entry` | Create or update a list entry matched by its parent record within the selected list. | [Tool](/guides/tools/customize-tools) |
-| `upsert-record` | Create or update a record by an explicit matching attribute within an object. | [Tool](/guides/tools/customize-tools) |
+| `create-comment` | Create a comment on a record or list entry in Attio. | [Tool](/guides/tools/customize-tools) |
+| `create-list-entry` | Create a list entry in Attio by adding a record to a list | [Tool](/guides/tools/customize-tools) |
+| `create-list` | Create a list in Attio. | [Tool](/guides/tools/customize-tools) |
+| `create-note` | Create a note in Attio. | [Tool](/guides/tools/customize-tools) |
+| `create-object` | Create a custom object in Attio | [Tool](/guides/tools/customize-tools) |
+| `create-record` | Create a record in Attio | [Tool](/guides/tools/customize-tools) |
+| `create-task` | Create a task in Attio. | [Tool](/guides/tools/customize-tools) |
+| `create-webhook` | Create a webhook in Attio. | [Tool](/guides/tools/customize-tools) |
+| `delete-comment` | Delete a comment in Attio | [Tool](/guides/tools/customize-tools) |
+| `delete-list-entry` | Delete or archive a list entry in Attio | [Tool](/guides/tools/customize-tools) |
+| `delete-note` | Delete or archive a note in Attio. | [Tool](/guides/tools/customize-tools) |
+| `delete-record` | Delete or archive a record in Attio. | [Tool](/guides/tools/customize-tools) |
+| `delete-task` | Delete or archive a task in Attio. | [Tool](/guides/tools/customize-tools) |
+| `delete-webhook` | Delete or archive a webhook in Attio | [Tool](/guides/tools/customize-tools) |
+| `get-comment` | Retrieve a single comment from Attio. | [Tool](/guides/tools/customize-tools) |
+| `get-list-entry` | Retrieve a single list entry from Attio. | [Tool](/guides/tools/customize-tools) |
+| `get-list` | Retrieve a single list from Attio. | [Tool](/guides/tools/customize-tools) |
+| `get-note` | Retrieve a single note from Attio. | [Tool](/guides/tools/customize-tools) |
+| `get-object` | Retrieve a single object from Attio. | [Tool](/guides/tools/customize-tools) |
+| `get-record` | Retrieve a single record from Attio. | [Tool](/guides/tools/customize-tools) |
+| `get-task` | Retrieve a single task from Attio. | [Tool](/guides/tools/customize-tools) |
+| `get-webhook` | Retrieve a single webhook from Attio. | [Tool](/guides/tools/customize-tools) |
+| `get-workspace-member` | Retrieve a single workspace member from Attio. | [Tool](/guides/tools/customize-tools) |
+| `list-list-entries` | List list entries from Attio. | [Tool](/guides/tools/customize-tools) |
+| `list-lists` | List lists from Attio. | [Tool](/guides/tools/customize-tools) |
+| `list-notes` | List notes from Attio. | [Tool](/guides/tools/customize-tools) |
+| `list-objects` | List objects from Attio. | [Tool](/guides/tools/customize-tools) |
+| `list-records` | List records from Attio | [Tool](/guides/tools/customize-tools) |
+| `list-tasks` | List tasks from Attio. | [Tool](/guides/tools/customize-tools) |
+| `list-webhooks` | List webhooks from Attio. | [Tool](/guides/tools/customize-tools) |
+| `list-workspace-members` | List all workspace members in Attio. | [Tool](/guides/tools/customize-tools) |
+| `update-list-entry` | Update a list entry in Attio. | [Tool](/guides/tools/customize-tools) |
+| `update-list` | Update a list in Attio. | [Tool](/guides/tools/customize-tools) |
+| `update-object` | Update an object in Attio. | [Tool](/guides/tools/customize-tools) |
+| `update-record` | Update a record in Attio. | [Tool](/guides/tools/customize-tools) |
+| `update-task` | Update a task in Attio. | [Tool](/guides/tools/customize-tools) |
+| `update-webhook` | Update a webhook in Attio. | [Tool](/guides/tools/customize-tools) |
+| `upsert-list-entry` | Create or update a list entry in Attio by matching parent record. | [Tool](/guides/tools/customize-tools) |
+| `upsert-record` | Create or update a record in Attio by matching attribute value. | [Tool](/guides/tools/customize-tools) |
+| `companies` | Sync Attio company records. | [Sync](/guides/syncs/sync-functions) |
+| `deals` | Sync Attio deal records | [Sync](/guides/syncs/sync-functions) |
+| `list-entries` | Sync list entries from Attio. | [Sync](/guides/syncs/sync-functions) |
+| `lists` | Sync lists from Attio | [Sync](/guides/syncs/sync-functions) |
+| `meetings` | Sync meetings from Attio. | [Sync](/guides/syncs/sync-functions) |
+| `notes` | Sync notes from Attio. | [Sync](/guides/syncs/sync-functions) |
+| `objects` | Sync objects from Attio. | [Sync](/guides/syncs/sync-functions) |
+| `people` | Sync Attio person records. | [Sync](/guides/syncs/sync-functions) |
+| `records` | Sync records from Attio. | [Sync](/guides/syncs/sync-functions) |
+| `tasks` | Sync tasks from Attio | [Sync](/guides/syncs/sync-functions) |
+| `webhooks` | Sync webhooks from Attio. | [Sync](/guides/syncs/sync-functions) |
+| `workspace-members` | Sync workspace member profiles from Attio. | [Sync](/guides/syncs/sync-functions) |

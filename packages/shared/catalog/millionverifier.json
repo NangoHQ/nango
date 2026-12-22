@@ -1,141 +1,706 @@
 {
     "providerConfigKey": "millionverifier",
-    "actions": [],
+    "actions": [
+        {
+            "type": "action",
+            "description": "Remove an uploaded bulk file from the account.",
+            "endpoint": null,
+            "input": "ActionInput_millionverifier_deletebulkfile",
+            "name": "delete-bulk-file",
+            "output": [
+                "ActionOutput_millionverifier_deletebulkfile"
+            ],
+            "scopes": [],
+            "usedModels": [
+                "ActionInput_millionverifier_deletebulkfile",
+                "ActionOutput_millionverifier_deletebulkfile"
+            ],
+            "version": "1.0.0",
+            "json_schema": {
+                "definitions": {
+                    "ActionInput_millionverifier_deletebulkfile": {
+                        "type": "object",
+                        "properties": {
+                            "file_id": {
+                                "type": "string",
+                                "description": "The ID of the bulk file to delete. Example: \"12345\""
+                            }
+                        },
+                        "required": [
+                            "file_id"
+                        ],
+                        "additionalProperties": false
+                    },
+                    "ActionOutput_millionverifier_deletebulkfile": {
+                        "type": "object",
+                        "properties": {
+                            "success": {
+                                "type": "boolean"
+                            },
+                            "message": {
+                                "type": "string"
+                            }
+                        },
+                        "required": [
+                            "success"
+                        ],
+                        "additionalProperties": false
+                    }
+                }
+            },
+            "features": []
+        },
+        {
+            "type": "action",
+            "description": "Download the verification results report for a completed bulk file",
+            "endpoint": null,
+            "input": "ActionInput_millionverifier_downloadbulkfilereport",
+            "name": "download-bulk-file-report",
+            "output": [
+                "ActionOutput_millionverifier_downloadbulkfilereport"
+            ],
+            "scopes": [],
+            "usedModels": [
+                "ActionInput_millionverifier_downloadbulkfilereport",
+                "ActionOutput_millionverifier_downloadbulkfilereport"
+            ],
+            "version": "1.0.0",
+            "json_schema": {
+                "definitions": {
+                    "ActionInput_millionverifier_downloadbulkfilereport": {
+                        "type": "object",
+                        "properties": {
+                            "file_id": {
+                                "type": "string",
+                                "description": "The ID of the uploaded file. Example: \"940\""
+                            },
+                            "filter": {
+                                "type": "string",
+                                "enum": [
+                                    "ok",
+                                    "ok_and_catch_all",
+                                    "unknown",
+                                    "invalid",
+                                    "all",
+                                    "custom"
+                                ],
+                                "description": "Result filter preset. Example: \"all\""
+                            },
+                            "statuses": {
+                                "description": "When filter is \"custom\", comma-separated statuses. Example: \"ok,disposable,invalid\"",
+                                "type": "string"
+                            },
+                            "free": {
+                                "description": "When filter is \"custom\", \"1\" or \"0\" to filter free domains",
+                                "type": "string"
+                            },
+                            "role": {
+                                "description": "When filter is \"custom\", \"1\" or \"0\" to filter role emails",
+                                "type": "string"
+                            }
+                        },
+                        "required": [
+                            "file_id",
+                            "filter"
+                        ],
+                        "additionalProperties": false
+                    },
+                    "ActionOutput_millionverifier_downloadbulkfilereport": {
+                        "type": "object",
+                        "properties": {
+                            "content": {
+                                "type": "string",
+                                "description": "The downloaded report content as a CSV string"
+                            },
+                            "content_type": {
+                                "description": "The content type of the downloaded report",
+                                "type": "string"
+                            }
+                        },
+                        "required": [
+                            "content"
+                        ],
+                        "additionalProperties": false
+                    }
+                }
+            },
+            "features": []
+        },
+        {
+            "type": "action",
+            "description": "Retrieve processing status and result counts for an uploaded bulk file.",
+            "endpoint": null,
+            "input": "ActionInput_millionverifier_getbulkfileinfo",
+            "name": "get-bulk-file-info",
+            "output": [
+                "ActionOutput_millionverifier_getbulkfileinfo"
+            ],
+            "scopes": [],
+            "usedModels": [
+                "ActionInput_millionverifier_getbulkfileinfo",
+                "ActionOutput_millionverifier_getbulkfileinfo"
+            ],
+            "version": "1.0.0",
+            "json_schema": {
+                "definitions": {
+                    "ActionInput_millionverifier_getbulkfileinfo": {
+                        "type": "object",
+                        "properties": {
+                            "file_id": {
+                                "type": "string",
+                                "description": "The ID of the uploaded bulk file. Example: \"940\""
+                            },
+                            "api_key": {
+                                "description": "Optional API key override for the bulk API. If omitted, the connection credentials are used.",
+                                "type": "string"
+                            }
+                        },
+                        "required": [
+                            "file_id"
+                        ],
+                        "additionalProperties": false
+                    },
+                    "ActionOutput_millionverifier_getbulkfileinfo": {
+                        "type": "object",
+                        "properties": {
+                            "file_id": {
+                                "type": "string"
+                            },
+                            "file_name": {
+                                "type": "string"
+                            },
+                            "status": {
+                                "type": "string"
+                            },
+                            "unique_emails": {
+                                "type": "number"
+                            },
+                            "updated_at": {
+                                "type": "string"
+                            },
+                            "createdate": {
+                                "type": "string"
+                            },
+                            "percent": {
+                                "type": "number"
+                            },
+                            "total_rows": {
+                                "type": "number"
+                            },
+                            "verified": {
+                                "type": "number"
+                            },
+                            "unverified": {
+                                "type": "number"
+                            },
+                            "ok": {
+                                "type": "number"
+                            },
+                            "catch_all": {
+                                "type": "number"
+                            },
+                            "disposable": {
+                                "type": "number"
+                            },
+                            "invalid": {
+                                "type": "number"
+                            },
+                            "unknown": {
+                                "type": "number"
+                            },
+                            "reverify": {
+                                "type": "number"
+                            },
+                            "credit": {
+                                "type": "number"
+                            },
+                            "estimated_time_sec": {
+                                "type": "number"
+                            },
+                            "error": {
+                                "type": "string"
+                            }
+                        },
+                        "required": [
+                            "file_id",
+                            "file_name",
+                            "status",
+                            "unique_emails"
+                        ],
+                        "additionalProperties": false
+                    }
+                }
+            },
+            "features": []
+        },
+        {
+            "type": "action",
+            "description": "Check the remaining single-verification and bulk credit balance.",
+            "endpoint": null,
+            "input": "ActionInput_millionverifier_getcredits",
+            "name": "get-credits",
+            "output": [
+                "ActionOutput_millionverifier_getcredits"
+            ],
+            "scopes": [],
+            "usedModels": [
+                "ActionInput_millionverifier_getcredits",
+                "ActionOutput_millionverifier_getcredits"
+            ],
+            "version": "1.0.0",
+            "json_schema": {
+                "definitions": {
+                    "ActionInput_millionverifier_getcredits": {
+                        "type": "object",
+                        "properties": {},
+                        "additionalProperties": false
+                    },
+                    "ActionOutput_millionverifier_getcredits": {
+                        "type": "object",
+                        "properties": {
+                            "credits": {
+                                "type": "number"
+                            },
+                            "bulk_credits": {
+                                "type": "number"
+                            },
+                            "renewing_credits": {
+                                "type": "number"
+                            },
+                            "plan": {
+                                "type": "number"
+                            }
+                        },
+                        "required": [
+                            "credits",
+                            "bulk_credits",
+                            "renewing_credits",
+                            "plan"
+                        ],
+                        "additionalProperties": false
+                    }
+                }
+            },
+            "features": []
+        },
+        {
+            "type": "action",
+            "description": "List uploaded bulk verification files, with filtering.",
+            "endpoint": null,
+            "input": "ActionInput_millionverifier_listbulkfiles",
+            "name": "list-bulk-files",
+            "output": [
+                "ActionOutput_millionverifier_listbulkfiles"
+            ],
+            "scopes": [],
+            "usedModels": [
+                "ActionInput_millionverifier_listbulkfiles",
+                "ActionOutput_millionverifier_listbulkfiles"
+            ],
+            "version": "1.0.0",
+            "json_schema": {
+                "definitions": {
+                    "ActionInput_millionverifier_listbulkfiles": {
+                        "type": "object",
+                        "properties": {
+                            "offset": {
+                                "description": "Offset for pagination. Example: 0",
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 9007199254740991
+                            },
+                            "limit": {
+                                "description": "The amount of files to show on one page. Defaults to 50, max 50. Example: 25",
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 50
+                            },
+                            "id": {
+                                "description": "Filter for file IDs. Comma separated values allowed. Example: \"1,2,3\"",
+                                "type": "string"
+                            },
+                            "name": {
+                                "description": "Filter for file name. Example: \"myfile.txt\"",
+                                "type": "string"
+                            },
+                            "status": {
+                                "description": "Filter for file state. Example: \"in_progress,finished\"",
+                                "type": "string"
+                            },
+                            "updated_at_from": {
+                                "description": "Filter for files updated after the given date time. Format: yyyy-MM-dd HH:mm:ss. Example: \"2023-01-01 15:00:05\"",
+                                "type": "string",
+                                "pattern": "^\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}$"
+                            },
+                            "updated_at_to": {
+                                "description": "Filter for files updated before the given date time. Format: yyyy-MM-dd HH:mm:ss. Example: \"2023-01-01 15:00:05\"",
+                                "type": "string",
+                                "pattern": "^\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}$"
+                            },
+                            "createdate_from": {
+                                "description": "Filter for files created after the given date time. Format: yyyy-MM-dd HH:mm:ss. Example: \"2023-01-01 15:00:05\"",
+                                "type": "string",
+                                "pattern": "^\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}$"
+                            },
+                            "createdate_to": {
+                                "description": "Filter for files created before the given date time. Format: yyyy-MM-dd HH:mm:ss. Example: \"2023-01-01 15:00:05\"",
+                                "type": "string",
+                                "pattern": "^\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}$"
+                            },
+                            "percent_from": {
+                                "description": "Filter for files with progress over the given percentage. Example: 50",
+                                "type": "number"
+                            },
+                            "percent_to": {
+                                "description": "Filter for files with progress below the given percentage. Example: 75",
+                                "type": "number"
+                            },
+                            "has_error": {
+                                "description": "Filter for files that had or did not have errors. Example: \"true\" or \"false\"",
+                                "type": "string"
+                            }
+                        },
+                        "additionalProperties": false
+                    },
+                    "ActionOutput_millionverifier_listbulkfiles": {
+                        "type": "object",
+                        "properties": {
+                            "files": {
+                                "type": "array",
+                                "items": {
+                                    "type": "object",
+                                    "properties": {
+                                        "file_id": {
+                                            "type": "string"
+                                        },
+                                        "file_name": {
+                                            "type": "string"
+                                        },
+                                        "status": {
+                                            "type": "string"
+                                        },
+                                        "unique_emails": {
+                                            "type": "number"
+                                        },
+                                        "updated_at": {
+                                            "type": "string"
+                                        },
+                                        "createdate": {
+                                            "type": "string"
+                                        },
+                                        "percent": {
+                                            "type": "number"
+                                        },
+                                        "total_rows": {
+                                            "type": "number"
+                                        },
+                                        "verified": {
+                                            "type": "number"
+                                        },
+                                        "unverified": {
+                                            "type": "number"
+                                        },
+                                        "ok": {
+                                            "type": "number"
+                                        },
+                                        "catch_all": {
+                                            "type": "number"
+                                        },
+                                        "disposable": {
+                                            "type": "number"
+                                        },
+                                        "invalid": {
+                                            "type": "number"
+                                        },
+                                        "unknown": {
+                                            "type": "number"
+                                        },
+                                        "reverify": {
+                                            "type": "number"
+                                        },
+                                        "credit": {
+                                            "type": "number"
+                                        },
+                                        "estimated_time_sec": {
+                                            "type": "number"
+                                        },
+                                        "error": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "file_id",
+                                        "file_name",
+                                        "status",
+                                        "unique_emails",
+                                        "updated_at",
+                                        "createdate",
+                                        "percent",
+                                        "total_rows",
+                                        "verified",
+                                        "unverified",
+                                        "ok",
+                                        "catch_all",
+                                        "disposable",
+                                        "invalid",
+                                        "unknown",
+                                        "reverify",
+                                        "credit",
+                                        "estimated_time_sec",
+                                        "error"
+                                    ],
+                                    "additionalProperties": false
+                                }
+                            },
+                            "total": {
+                                "type": "number"
+                            }
+                        },
+                        "required": [
+                            "files",
+                            "total"
+                        ],
+                        "additionalProperties": false
+                    }
+                }
+            },
+            "features": []
+        },
+        {
+            "type": "action",
+            "description": "Halt in-progress verification of an uploaded bulk file.",
+            "endpoint": null,
+            "input": "ActionInput_millionverifier_stopbulkfile",
+            "name": "stop-bulk-file",
+            "output": [
+                "ActionOutput_millionverifier_stopbulkfile"
+            ],
+            "scopes": [],
+            "usedModels": [
+                "ActionInput_millionverifier_stopbulkfile",
+                "ActionOutput_millionverifier_stopbulkfile"
+            ],
+            "version": "1.0.0",
+            "json_schema": {
+                "definitions": {
+                    "ActionInput_millionverifier_stopbulkfile": {
+                        "type": "object",
+                        "properties": {
+                            "file_id": {
+                                "type": "string",
+                                "description": "The ID of the bulk file to stop processing. Example: \"940\""
+                            }
+                        },
+                        "required": [
+                            "file_id"
+                        ],
+                        "additionalProperties": false
+                    },
+                    "ActionOutput_millionverifier_stopbulkfile": {
+                        "type": "object",
+                        "properties": {
+                            "success": {
+                                "type": "boolean"
+                            },
+                            "message": {
+                                "type": "string"
+                            }
+                        },
+                        "required": [
+                            "success"
+                        ],
+                        "additionalProperties": false
+                    }
+                }
+            },
+            "features": []
+        },
+        {
+            "type": "action",
+            "description": "Verify a single email address in real time.",
+            "endpoint": null,
+            "input": "ActionInput_millionverifier_verifyemail",
+            "name": "verify-email",
+            "output": [
+                "ActionOutput_millionverifier_verifyemail"
+            ],
+            "scopes": [],
+            "usedModels": [
+                "ActionInput_millionverifier_verifyemail",
+                "ActionOutput_millionverifier_verifyemail"
+            ],
+            "version": "1.0.0",
+            "json_schema": {
+                "definitions": {
+                    "ActionInput_millionverifier_verifyemail": {
+                        "type": "object",
+                        "properties": {
+                            "email": {
+                                "type": "string",
+                                "description": "Email address to verify. Example: \"user@example.com\""
+                            },
+                            "timeout": {
+                                "description": "Timeout in seconds (2-60). Default: 20",
+                                "type": "number",
+                                "minimum": 2,
+                                "maximum": 60
+                            }
+                        },
+                        "required": [
+                            "email"
+                        ],
+                        "additionalProperties": false
+                    },
+                    "ActionOutput_millionverifier_verifyemail": {
+                        "type": "object",
+                        "properties": {
+                            "email": {
+                                "type": "string"
+                            },
+                            "quality": {
+                                "type": "string",
+                                "enum": [
+                                    "good",
+                                    "bad"
+                                ]
+                            },
+                            "result": {
+                                "type": "string"
+                            },
+                            "resultcode": {
+                                "type": "number"
+                            },
+                            "subresult": {
+                                "type": "string"
+                            },
+                            "free": {
+                                "type": "boolean"
+                            },
+                            "role": {
+                                "type": "boolean"
+                            },
+                            "didyoumean": {
+                                "type": "string"
+                            },
+                            "credits": {
+                                "type": "number"
+                            },
+                            "executiontime": {
+                                "type": "number"
+                            },
+                            "error": {
+                                "type": "string"
+                            },
+                            "livemode": {
+                                "type": "boolean"
+                            }
+                        },
+                        "required": [
+                            "email",
+                            "quality",
+                            "result",
+                            "resultcode",
+                            "subresult"
+                        ],
+                        "additionalProperties": false
+                    }
+                }
+            },
+            "features": []
+        }
+    ],
     "syncs": [
         {
             "type": "sync",
-            "description": "Make uploaded verification-file records available as a dataset, including identity, state, progress, classification counts, and processing errors. Report bytes are not part of this dataset.",
+            "description": "Sync uploaded bulk verification file records (job history).",
             "auto_start": true,
             "endpoints": [],
             "input": null,
-            "name": "sync-files",
+            "name": "bulk-files",
             "output": [
-                "Files"
+                "BulkFile"
             ],
             "runs": "every hour",
             "scopes": [],
             "sync_type": "full",
             "track_deletes": false,
             "usedModels": [
-                "Files"
+                "BulkFile"
             ],
-            "version": "1.0.0",
+            "version": "1.0.1",
             "webhookSubscriptions": [],
             "json_schema": {
                 "definitions": {
-                    "Files": {
+                    "BulkFile": {
                         "type": "object",
                         "properties": {
                             "id": {
-                                "type": "string",
-                                "minLength": 1,
-                                "description": "Nonempty opaque identifier of this uploaded verification file."
-                            },
-                            "ok": {
-                                "description": "Provider count classified ok.",
-                                "type": "integer",
-                                "minimum": -9007199254740991,
-                                "maximum": 9007199254740991
-                            },
-                            "name": {
-                                "description": "Provider-reported filename.",
                                 "type": "string"
                             },
-                            "error": {
-                                "description": "File-processing error text, preserving an explicit empty string.",
+                            "file_id": {
+                                "type": "string"
+                            },
+                            "file_name": {
                                 "type": "string"
                             },
                             "status": {
-                                "description": "Processing state, preserving unfamiliar future values.",
                                 "type": "string"
                             },
-                            "invalid": {
-                                "description": "Provider count classified invalid.",
-                                "type": "integer",
-                                "minimum": -9007199254740991,
-                                "maximum": 9007199254740991
-                            },
-                            "unknown": {
-                                "description": "Provider count classified unknown.",
-                                "type": "integer",
-                                "minimum": -9007199254740991,
-                                "maximum": 9007199254740991
-                            },
-                            "catchAll": {
-                                "description": "Provider count classified catch_all.",
-                                "type": "integer",
-                                "minimum": -9007199254740991,
-                                "maximum": 9007199254740991
-                            },
-                            "reverify": {
-                                "description": "Provider reverify counter without inferred eligibility rules.",
-                                "type": "integer",
-                                "minimum": -9007199254740991,
-                                "maximum": 9007199254740991
-                            },
-                            "verified": {
-                                "description": "Provider verified-entry count.",
-                                "type": "integer",
-                                "minimum": -9007199254740991,
-                                "maximum": 9007199254740991
-                            },
-                            "createdAt": {
-                                "description": "Creation instant normalized to UTC with Z; timezone-less source values are provisionally interpreted as UTC.",
-                                "type": "string",
-                                "format": "date-time",
-                                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
-                            },
-                            "totalRows": {
-                                "description": "Provider file row count.",
-                                "type": "integer",
-                                "minimum": -9007199254740991,
-                                "maximum": 9007199254740991
-                            },
-                            "updatedAt": {
-                                "description": "Update instant normalized to UTC with Z under the same provisional timezone reading.",
-                                "type": "string",
-                                "format": "date-time",
-                                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
-                            },
-                            "disposable": {
-                                "description": "Provider count classified disposable.",
-                                "type": "integer",
-                                "minimum": -9007199254740991,
-                                "maximum": 9007199254740991
-                            },
-                            "unverified": {
-                                "description": "Provider unverified-entry count.",
-                                "type": "integer",
-                                "minimum": -9007199254740991,
-                                "maximum": 9007199254740991
-                            },
-                            "creditValue": {
-                                "description": "Exact decimal provider credit quantity; its accounting meaning is not established.",
-                                "type": "string",
-                                "pattern": "^-?[0-9]+$"
-                            },
-                            "uniqueEmails": {
-                                "description": "Provider unique-address count.",
-                                "type": "integer",
-                                "minimum": -9007199254740991,
-                                "maximum": 9007199254740991
-                            },
-                            "progressPercent": {
-                                "description": "Provider verification progress in percent, without recomputation.",
+                            "unique_emails": {
                                 "type": "number"
                             },
-                            "estimatedTimeSeconds": {
-                                "description": "Provider estimate in seconds without assuming total or remaining duration.",
-                                "type": "integer",
-                                "minimum": -9007199254740991,
-                                "maximum": 9007199254740991
+                            "updated_at": {
+                                "type": "string"
+                            },
+                            "createdate": {
+                                "type": "string"
+                            },
+                            "percent": {
+                                "type": "number"
+                            },
+                            "total_rows": {
+                                "type": "number"
+                            },
+                            "verified": {
+                                "type": "number"
+                            },
+                            "unverified": {
+                                "type": "number"
+                            },
+                            "ok": {
+                                "type": "number"
+                            },
+                            "catch_all": {
+                                "type": "number"
+                            },
+                            "disposable": {
+                                "type": "number"
+                            },
+                            "invalid": {
+                                "type": "number"
+                            },
+                            "unknown": {
+                                "type": "number"
+                            },
+                            "reverify": {
+                                "type": "number"
+                            },
+                            "credit": {
+                                "type": "number"
+                            },
+                            "estimated_time_sec": {
+                                "type": "number"
+                            },
+                            "error": {
+                                "type": "string"
                             }
                         },
                         "required": [
-                            "id"
+                            "id",
+                            "file_id",
+                            "updated_at"
                         ],
-                        "additionalProperties": false,
-                        "description": "Uploaded verification-file identity, processing state, progress, classification counts, and errors; excludes report bytes."
+                        "additionalProperties": false
                     }
                 }
             },
@@ -143,8 +708,8 @@
                 "checkpoints"
             ],
             "location": {
-                "js": "templates-zero/millionverifier/syncs/sync-files/9ac454ed39b0cb63bab633d8c31d11387374d2901df9aa112168a12feca91581.cjs",
-                "ts": "templates-zero/millionverifier/syncs/sync-files/9ac454ed39b0cb63bab633d8c31d11387374d2901df9aa112168a12feca91581.ts"
+                "js": "templates-zero/millionverifier/syncs/bulk-files/98654ca769bc63cf26666607cd543561753598d6fa7b1a38865a16f3d5bde718.cjs",
+                "ts": "templates-zero/millionverifier/syncs/bulk-files/98654ca769bc63cf26666607cd543561753598d6fa7b1a38865a16f3d5bde718.ts"
             }
         }
     ],
@@ -153,1070 +718,6 @@
         "pre-connection-deletion": [],
         "validate-connection": []
     },
-    "functions": [
-        {
-            "type": "tool",
-            "name": "cancel-file-verification",
-            "integrationId": "millionverifier",
-            "description": "Cancel remaining verification of an in-progress file while keeping results for already verified addresses.",
-            "trigger": {
-                "kind": "http"
-            },
-            "requires": {
-                "connection": true,
-                "outbound": true,
-                "invoke": false
-            },
-            "capabilities": {
-                "usesRecords": false,
-                "usesCheckpoints": false,
-                "usesMetadata": false,
-                "usesOutbound": true,
-                "usesInvoke": false
-            },
-            "limits": {
-                "concurrency": {
-                    "perConnection": "max"
-                }
-            },
-            "input_schema_ref": "#/definitions/FunctionInput_millionverifier_cancelfileverification",
-            "output_schema_ref": "#/definitions/FunctionOutput_millionverifier_cancelfileverification",
-            "model_schema_refs": [],
-            "metadata_schema_ref": null,
-            "checkpoint_schema_ref": null,
-            "json_schema": {
-                "definitions": {
-                    "FunctionInput_millionverifier_cancelfileverification": {
-                        "type": "object",
-                        "properties": {
-                            "fileId": {
-                                "type": "string",
-                                "minLength": 1,
-                                "description": "Opaque identifier of the in-progress uploaded file whose remaining verification should be canceled."
-                            }
-                        },
-                        "required": [
-                            "fileId"
-                        ],
-                        "additionalProperties": false,
-                        "description": "The uploaded file whose remaining verification should be canceled."
-                    },
-                    "FunctionOutput_millionverifier_cancelfileverification": {
-                        "type": "object",
-                        "properties": {
-                            "fileId": {
-                                "type": "string",
-                                "minLength": 1,
-                                "description": "Identifier of the file whose cancellation the provider acknowledged."
-                            },
-                            "result": {
-                                "type": "string",
-                                "enum": [
-                                    "ok"
-                                ],
-                                "description": "Provider cancellation acknowledgment, not proof that report generation has completed."
-                            }
-                        },
-                        "required": [
-                            "fileId",
-                            "result"
-                        ],
-                        "additionalProperties": false,
-                        "description": "Acknowledgment of cancellation, without waiting for report readiness."
-                    }
-                }
-            },
-            "tags": {
-                "read_only_hint": "false",
-                "destructive_hint": "true",
-                "idempotent_hint": "false",
-                "instructions": "Use an id from `upload-file` or `list-files`; `get-file` can inspect its state first. Cancellation stops remaining work but does not delete the file. Already verified results become downloadable after a few seconds with `download-report`. Use `delete-file` to remove the file instead. Resume and refunds are not promised."
-            },
-            "filePath": "./millionverifier/tools/cancel-file-verification.ts",
-            "version": "5db8b8f585f4f367c105b123bb7234df2a32aee17eb3b89ae42d54e1677e3d24",
-            "location": {
-                "js": "templates-zero/millionverifier/tools/cancel-file-verification/5db8b8f585f4f367c105b123bb7234df2a32aee17eb3b89ae42d54e1677e3d24.cjs",
-                "ts": "templates-zero/millionverifier/tools/cancel-file-verification/5db8b8f585f4f367c105b123bb7234df2a32aee17eb3b89ae42d54e1677e3d24.ts"
-            }
-        },
-        {
-            "type": "tool",
-            "name": "delete-file",
-            "integrationId": "millionverifier",
-            "description": "Delete an uploaded bulk-verification file. Recovery is not available through these tools; save needed reports first.",
-            "trigger": {
-                "kind": "http"
-            },
-            "requires": {
-                "connection": true,
-                "outbound": true,
-                "invoke": false
-            },
-            "capabilities": {
-                "usesRecords": false,
-                "usesCheckpoints": false,
-                "usesMetadata": false,
-                "usesOutbound": true,
-                "usesInvoke": false
-            },
-            "limits": {
-                "concurrency": {
-                    "perConnection": "max"
-                }
-            },
-            "input_schema_ref": "#/definitions/FunctionInput_millionverifier_deletefile",
-            "output_schema_ref": "#/definitions/FunctionOutput_millionverifier_deletefile",
-            "model_schema_refs": [],
-            "metadata_schema_ref": null,
-            "checkpoint_schema_ref": null,
-            "json_schema": {
-                "definitions": {
-                    "FunctionInput_millionverifier_deletefile": {
-                        "type": "object",
-                        "properties": {
-                            "fileId": {
-                                "type": "string",
-                                "minLength": 1,
-                                "description": "Opaque identifier of the uploaded file to delete from the connected account."
-                            }
-                        },
-                        "required": [
-                            "fileId"
-                        ],
-                        "additionalProperties": false,
-                        "description": "Uploaded bulk-verification file to delete."
-                    },
-                    "FunctionOutput_millionverifier_deletefile": {
-                        "type": "object",
-                        "properties": {
-                            "fileId": {
-                                "type": "string",
-                                "minLength": 1,
-                                "description": "Identifier of the file whose deletion the provider acknowledged."
-                            },
-                            "result": {
-                                "type": "string",
-                                "enum": [
-                                    "ok"
-                                ],
-                                "description": "Provider deletion acknowledgment; not a statement about physical erasure, retention, or refunds."
-                            }
-                        },
-                        "required": [
-                            "fileId",
-                            "result"
-                        ],
-                        "additionalProperties": false,
-                        "description": "Acknowledgment of deletion of the requested uploaded file."
-                    }
-                }
-            },
-            "tags": {
-                "read_only_hint": "false",
-                "destructive_hint": "true",
-                "idempotent_hint": "false",
-                "instructions": "Use an id from `upload-file` or `list-files`. Download needed results using `download-report` before deletion. This removes the uploaded file rather than merely stopping work; use `cancel-file-verification` to stop remaining verification while retaining completed results. Treat deletion as non-recoverable through these tools; provider retention and physical-erasure guarantees are undocumented."
-            },
-            "filePath": "./millionverifier/tools/delete-file.ts",
-            "version": "524aecd2fc512ff7131fc335c26a39174c93bc28faa535be5917dad1efeb0755",
-            "location": {
-                "js": "templates-zero/millionverifier/tools/delete-file/524aecd2fc512ff7131fc335c26a39174c93bc28faa535be5917dad1efeb0755.cjs",
-                "ts": "templates-zero/millionverifier/tools/delete-file/524aecd2fc512ff7131fc335c26a39174c93bc28faa535be5917dad1efeb0755.ts"
-            }
-        },
-        {
-            "type": "tool",
-            "name": "download-report",
-            "integrationId": "millionverifier",
-            "description": "Download an uploaded file's original verification report, optionally filtering classifications, free domains, and role addresses. This tool returns reports no larger than 1 MiB.",
-            "trigger": {
-                "kind": "http"
-            },
-            "requires": {
-                "connection": true,
-                "outbound": true,
-                "invoke": false
-            },
-            "capabilities": {
-                "usesRecords": false,
-                "usesCheckpoints": false,
-                "usesMetadata": false,
-                "usesOutbound": true,
-                "usesInvoke": false
-            },
-            "limits": {
-                "concurrency": {
-                    "perConnection": "max"
-                }
-            },
-            "input_schema_ref": "#/definitions/FunctionInput_millionverifier_downloadreport",
-            "output_schema_ref": "#/definitions/FunctionOutput_millionverifier_downloadreport",
-            "model_schema_refs": [],
-            "metadata_schema_ref": null,
-            "checkpoint_schema_ref": null,
-            "json_schema": {
-                "definitions": {
-                    "FunctionInput_millionverifier_downloadreport": {
-                        "type": "object",
-                        "properties": {
-                            "fileId": {
-                                "type": "string",
-                                "minLength": 1,
-                                "description": "Opaque identifier of the uploaded file whose report is requested."
-                            },
-                            "filter": {
-                                "description": "Preset report selection; defaults to all. Use custom for statuses, isFree, or isRole.",
-                                "default": "all",
-                                "type": "string",
-                                "enum": [
-                                    "all",
-                                    "ok",
-                                    "ok_and_catch_all",
-                                    "unknown",
-                                    "invalid",
-                                    "custom"
-                                ]
-                            },
-                            "isFree": {
-                                "description": "With custom filtering, true selects free domains and false non-free domains; omission includes both. Requires filter custom.",
-                                "type": "boolean"
-                            },
-                            "isRole": {
-                                "description": "With custom filtering, true selects role addresses and false non-role addresses; omission includes both. Requires filter custom.",
-                                "type": "boolean"
-                            },
-                            "statuses": {
-                                "description": "Result classes to include with custom filtering; omission includes all classes. Requires filter custom.",
-                                "uniqueItems": true,
-                                "minItems": 1,
-                                "type": "array",
-                                "items": {
-                                    "type": "string",
-                                    "enum": [
-                                        "ok",
-                                        "catch_all",
-                                        "unknown",
-                                        "invalid",
-                                        "disposable"
-                                    ],
-                                    "description": "Verification result class to include."
-                                }
-                            }
-                        },
-                        "required": [
-                            "fileId"
-                        ],
-                        "additionalProperties": false,
-                        "description": "Select an uploaded file and optional report filters.",
-                        "allOf": [
-                            {
-                                "if": {
-                                    "type": "object",
-                                    "required": [
-                                        "statuses"
-                                    ],
-                                    "properties": {
-                                        "statuses": {}
-                                    }
-                                },
-                                "then": {
-                                    "type": "object",
-                                    "required": [
-                                        "filter"
-                                    ],
-                                    "properties": {
-                                        "filter": {
-                                            "type": "string",
-                                            "const": "custom"
-                                        }
-                                    }
-                                },
-                                "type": "object"
-                            },
-                            {
-                                "if": {
-                                    "type": "object",
-                                    "required": [
-                                        "isFree"
-                                    ],
-                                    "properties": {
-                                        "isFree": {}
-                                    }
-                                },
-                                "then": {
-                                    "type": "object",
-                                    "required": [
-                                        "filter"
-                                    ],
-                                    "properties": {
-                                        "filter": {
-                                            "type": "string",
-                                            "const": "custom"
-                                        }
-                                    }
-                                },
-                                "type": "object"
-                            },
-                            {
-                                "if": {
-                                    "type": "object",
-                                    "required": [
-                                        "isRole"
-                                    ],
-                                    "properties": {
-                                        "isRole": {}
-                                    }
-                                },
-                                "then": {
-                                    "type": "object",
-                                    "required": [
-                                        "filter"
-                                    ],
-                                    "properties": {
-                                        "filter": {
-                                            "type": "string",
-                                            "const": "custom"
-                                        }
-                                    }
-                                },
-                                "type": "object"
-                            }
-                        ]
-                    },
-                    "FunctionOutput_millionverifier_downloadreport": {
-                        "type": "object",
-                        "properties": {
-                            "fileId": {
-                                "type": "string",
-                                "minLength": 1,
-                                "description": "Identifier of the uploaded file associated with this report."
-                            },
-                            "byteLength": {
-                                "type": "integer",
-                                "minimum": 0,
-                                "maximum": 1048576,
-                                "description": "Exact decoded report size in bytes, at most 1 MiB (1,048,576 bytes)."
-                            },
-                            "contentBase64": {
-                                "type": "string",
-                                "maxLength": 1398104,
-                                "description": "Standard padded base64 of the exact original report bytes; decode to obtain the file, without CSV parsing, text decoding, or newline rewriting.",
-                                "contentEncoding": "base64"
-                            }
-                        },
-                        "required": [
-                            "fileId",
-                            "byteLength",
-                            "contentBase64"
-                        ],
-                        "additionalProperties": false,
-                        "description": "The complete bounded original report encoded as base64."
-                    }
-                }
-            },
-            "tags": {
-                "read_only_hint": "true",
-                "destructive_hint": "false",
-                "idempotent_hint": "true",
-                "instructions": "Use an id from `upload-file` or `list-files` and inspect readiness with `get-file`. After cancellation, verified results may take a few seconds to become downloadable. Choose a preset or custom selections. The result contains exact report bytes as base64, not parsed email records. This call does not wait for verification. Reports over 1 MiB require narrower filters, smaller input files, or downloading outside these tools."
-            },
-            "filePath": "./millionverifier/tools/download-report.ts",
-            "version": "31e94ea335c49ce2e0c315f0ead613c08b780aaf554373e906082b4752de1e6f",
-            "location": {
-                "js": "templates-zero/millionverifier/tools/download-report/31e94ea335c49ce2e0c315f0ead613c08b780aaf554373e906082b4752de1e6f.cjs",
-                "ts": "templates-zero/millionverifier/tools/download-report/31e94ea335c49ce2e0c315f0ead613c08b780aaf554373e906082b4752de1e6f.ts"
-            }
-        },
-        {
-            "type": "tool",
-            "name": "get-credits",
-            "integrationId": "millionverifier",
-            "description": "Get available verification credits and the account's separate provider-reported balance categories.",
-            "trigger": {
-                "kind": "http"
-            },
-            "requires": {
-                "connection": true,
-                "outbound": true,
-                "invoke": false
-            },
-            "capabilities": {
-                "usesRecords": false,
-                "usesCheckpoints": false,
-                "usesMetadata": false,
-                "usesOutbound": true,
-                "usesInvoke": false
-            },
-            "limits": {
-                "concurrency": {
-                    "perConnection": "max"
-                }
-            },
-            "input_schema_ref": "#/definitions/FunctionInput_millionverifier_getcredits",
-            "output_schema_ref": "#/definitions/FunctionOutput_millionverifier_getcredits",
-            "model_schema_refs": [],
-            "metadata_schema_ref": null,
-            "checkpoint_schema_ref": null,
-            "json_schema": {
-                "definitions": {
-                    "FunctionInput_millionverifier_getcredits": {
-                        "type": "object",
-                        "properties": {},
-                        "additionalProperties": false,
-                        "description": "No input is needed to inspect the connected account balance."
-                    },
-                    "FunctionOutput_millionverifier_getcredits": {
-                        "type": "object",
-                        "properties": {
-                            "plan": {
-                                "description": "Opaque provider plan code, serialized losslessly as text; not an interpreted plan name.",
-                                "type": "string"
-                            },
-                            "credits": {
-                                "description": "Available account credits as an exact decimal integer string; omitted if not supplied.",
-                                "type": "string",
-                                "pattern": "^-?[0-9]+$"
-                            },
-                            "bulkCredits": {
-                                "description": "Separate bulk_credits quantity as an exact decimal integer string; its relationship to credits is undocumented.",
-                                "type": "string",
-                                "pattern": "^-?[0-9]+$"
-                            },
-                            "renewingCredits": {
-                                "description": "Separate renewing_credits quantity as an exact decimal integer string; renewal rules are undocumented.",
-                                "type": "string",
-                                "pattern": "^-?[0-9]+$"
-                            }
-                        },
-                        "additionalProperties": false,
-                        "description": "Independent provider-reported account balance categories and opaque plan code."
-                    }
-                }
-            },
-            "tags": {
-                "read_only_hint": "true",
-                "destructive_hint": "false",
-                "idempotent_hint": "true",
-                "instructions": "Use before `verify-email` or `upload-file` to inspect the balance. This does not reserve credits or guarantee that a particular verification job will be accepted. Balance categories are reported separately and should not be added together."
-            },
-            "filePath": "./millionverifier/tools/get-credits.ts",
-            "version": "b27ebca9a31595c79e61f5041cfba9b45271c3bfcf4d1592d72d2d0b6cde825f",
-            "location": {
-                "js": "templates-zero/millionverifier/tools/get-credits/b27ebca9a31595c79e61f5041cfba9b45271c3bfcf4d1592d72d2d0b6cde825f.cjs",
-                "ts": "templates-zero/millionverifier/tools/get-credits/b27ebca9a31595c79e61f5041cfba9b45271c3bfcf4d1592d72d2d0b6cde825f.ts"
-            }
-        },
-        {
-            "type": "tool",
-            "name": "get-file",
-            "integrationId": "millionverifier",
-            "description": "Get one uploaded verification file's state, progress, classification counts, and processing error.",
-            "trigger": {
-                "kind": "http"
-            },
-            "requires": {
-                "connection": true,
-                "outbound": true,
-                "invoke": false
-            },
-            "capabilities": {
-                "usesRecords": false,
-                "usesCheckpoints": false,
-                "usesMetadata": false,
-                "usesOutbound": true,
-                "usesInvoke": false
-            },
-            "limits": {
-                "concurrency": {
-                    "perConnection": "max"
-                }
-            },
-            "input_schema_ref": "#/definitions/FunctionInput_millionverifier_getfile",
-            "output_schema_ref": "#/definitions/FunctionOutput_millionverifier_getfile",
-            "model_schema_refs": [],
-            "metadata_schema_ref": null,
-            "checkpoint_schema_ref": null,
-            "json_schema": {
-                "definitions": {
-                    "FunctionInput_millionverifier_getfile": {
-                        "type": "object",
-                        "properties": {
-                            "fileId": {
-                                "type": "string",
-                                "minLength": 1,
-                                "description": "Opaque identifier of the uploaded file in the connected account."
-                            }
-                        },
-                        "required": [
-                            "fileId"
-                        ],
-                        "additionalProperties": false,
-                        "description": "Identify one uploaded verification file to inspect."
-                    },
-                    "FunctionOutput_millionverifier_getfile": {
-                        "type": "object",
-                        "properties": {
-                            "id": {
-                                "type": "string",
-                                "minLength": 1,
-                                "description": "Opaque identifier of this uploaded file."
-                            },
-                            "ok": {
-                                "description": "Provider count classified ok.",
-                                "type": "integer",
-                                "minimum": -9007199254740991,
-                                "maximum": 9007199254740991
-                            },
-                            "name": {
-                                "description": "Provider-reported filename.",
-                                "type": "string"
-                            },
-                            "error": {
-                                "description": "File-processing error text, preserving an empty string when no error is reported; a processing failure does not make the lookup fail.",
-                                "type": "string"
-                            },
-                            "status": {
-                                "description": "Processing state, preserved including unfamiliar states; known examples include in_progress, finished, error, canceled, paused, and in_queue_to_start.",
-                                "type": "string"
-                            },
-                            "invalid": {
-                                "description": "Provider count classified invalid.",
-                                "type": "integer",
-                                "minimum": -9007199254740991,
-                                "maximum": 9007199254740991
-                            },
-                            "unknown": {
-                                "description": "Provider count classified unknown.",
-                                "type": "integer",
-                                "minimum": -9007199254740991,
-                                "maximum": 9007199254740991
-                            },
-                            "catchAll": {
-                                "description": "Provider count classified catch_all.",
-                                "type": "integer",
-                                "minimum": -9007199254740991,
-                                "maximum": 9007199254740991
-                            },
-                            "reverify": {
-                                "description": "Provider reverify counter; eligibility rules are undocumented.",
-                                "type": "integer",
-                                "minimum": -9007199254740991,
-                                "maximum": 9007199254740991
-                            },
-                            "verified": {
-                                "description": "Provider count of verified entries.",
-                                "type": "integer",
-                                "minimum": -9007199254740991,
-                                "maximum": 9007199254740991
-                            },
-                            "createdAt": {
-                                "description": "Creation instant normalized to UTC with Z; timezone-less provider values are provisionally interpreted as UTC.",
-                                "type": "string",
-                                "format": "date-time",
-                                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
-                            },
-                            "totalRows": {
-                                "description": "Provider-reported number of file rows.",
-                                "type": "integer",
-                                "minimum": -9007199254740991,
-                                "maximum": 9007199254740991
-                            },
-                            "updatedAt": {
-                                "description": "Update instant normalized to UTC with Z under the same provisional provider-timezone interpretation.",
-                                "type": "string",
-                                "format": "date-time",
-                                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
-                            },
-                            "disposable": {
-                                "description": "Provider count classified disposable.",
-                                "type": "integer",
-                                "minimum": -9007199254740991,
-                                "maximum": 9007199254740991
-                            },
-                            "unverified": {
-                                "description": "Provider count of unverified entries.",
-                                "type": "integer",
-                                "minimum": -9007199254740991,
-                                "maximum": 9007199254740991
-                            },
-                            "creditValue": {
-                                "description": "Exact decimal representation of the provider credit quantity; not assumed to mean credits spent.",
-                                "type": "string",
-                                "pattern": "^-?[0-9]+$"
-                            },
-                            "uniqueEmails": {
-                                "description": "Provider-reported number of unique addresses.",
-                                "type": "integer",
-                                "minimum": -9007199254740991,
-                                "maximum": 9007199254740991
-                            },
-                            "progressPercent": {
-                                "description": "Provider verification progress in percent, without recomputation or rounding.",
-                                "type": "number"
-                            },
-                            "estimatedTimeSeconds": {
-                                "description": "Provider estimate in seconds; total-versus-remaining meaning is undocumented.",
-                                "type": "integer",
-                                "minimum": -9007199254740991,
-                                "maximum": 9007199254740991
-                            }
-                        },
-                        "required": [
-                            "id"
-                        ],
-                        "additionalProperties": false,
-                        "description": "Current uploaded-file state, provider progress, counts, and processing error."
-                    }
-                }
-            },
-            "tags": {
-                "read_only_hint": "true",
-                "destructive_hint": "false",
-                "idempotent_hint": "true",
-                "instructions": "Use an id from `upload-file` or `list-files` to inspect one job. This does not wait for completion. Use `download-report` for report bytes, `cancel-file-verification` to stop remaining work while retaining verified results, or `delete-file` to remove the file. A file's processing error is returned as record data."
-            },
-            "filePath": "./millionverifier/tools/get-file.ts",
-            "version": "73ac76c6c8601ad1fa08d00103936df8d6e8234447643e81bd33a901632fbd84",
-            "location": {
-                "js": "templates-zero/millionverifier/tools/get-file/73ac76c6c8601ad1fa08d00103936df8d6e8234447643e81bd33a901632fbd84.cjs",
-                "ts": "templates-zero/millionverifier/tools/get-file/73ac76c6c8601ad1fa08d00103936df8d6e8234447643e81bd33a901632fbd84.ts"
-            }
-        },
-        {
-            "type": "tool",
-            "name": "list-files",
-            "integrationId": "millionverifier",
-            "description": "List one page of uploaded verification files, optionally filtering by identifiers, filename, state, timestamps, progress, or processing errors.",
-            "trigger": {
-                "kind": "http"
-            },
-            "requires": {
-                "connection": true,
-                "outbound": true,
-                "invoke": false
-            },
-            "capabilities": {
-                "usesRecords": false,
-                "usesCheckpoints": false,
-                "usesMetadata": false,
-                "usesOutbound": true,
-                "usesInvoke": false
-            },
-            "limits": {
-                "concurrency": {
-                    "perConnection": "max"
-                }
-            },
-            "input_schema_ref": "#/definitions/FunctionInput_millionverifier_listfiles",
-            "output_schema_ref": "#/definitions/FunctionOutput_millionverifier_listfiles",
-            "model_schema_refs": [],
-            "metadata_schema_ref": null,
-            "checkpoint_schema_ref": null,
-            "json_schema": {
-                "definitions": {
-                    "FunctionInput_millionverifier_listfiles": {
-                        "type": "object",
-                        "properties": {
-                            "limit": {
-                                "description": "Maximum files in this page, from 1 through 50; defaults to 50.",
-                                "default": 50,
-                                "type": "integer",
-                                "minimum": 1,
-                                "maximum": 50
-                            },
-                            "cursor": {
-                                "description": "Opaque continuation from this tool for the same connection, filters, and limit; omit for the first page.",
-                                "type": "string",
-                                "minLength": 1
-                            },
-                            "fileIds": {
-                                "description": "Match any listed opaque file identifier; identifiers cannot contain the provider's comma separator.",
-                                "uniqueItems": true,
-                                "minItems": 1,
-                                "type": "array",
-                                "items": {
-                                    "type": "string",
-                                    "minLength": 1,
-                                    "pattern": "^[^,]+$",
-                                    "description": "An opaque file identifier without a comma separator."
-                                }
-                            },
-                            "hasError": {
-                                "description": "True selects files with processing errors, false selects files without them, and omission includes both.",
-                                "type": "boolean"
-                            },
-                            "statuses": {
-                                "description": "Match any selected processing state; omit to include all states.",
-                                "uniqueItems": true,
-                                "minItems": 1,
-                                "type": "array",
-                                "items": {
-                                    "type": "string",
-                                    "enum": [
-                                        "in_progress",
-                                        "error",
-                                        "finished",
-                                        "canceled",
-                                        "paused",
-                                        "in_queue_to_start"
-                                    ],
-                                    "description": "A processing state to include."
-                                }
-                            },
-                            "createdAfter": {
-                                "description": "Exclusive lower creation-time bound at whole-second precision with Z or a numeric offset; provisionally converted to the provider's UTC time basis.",
-                                "type": "string",
-                                "allOf": [
-                                    {
-                                        "type": "string",
-                                        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
-                                    },
-                                    {
-                                        "type": "string",
-                                        "pattern": "T[0-9]{2}:[0-9]{2}:[0-9]{2}(Z|[+-][0-9]{2}:[0-9]{2})$"
-                                    }
-                                ]
-                            },
-                            "nameContains": {
-                                "description": "Filename substring to match; provider case sensitivity is unspecified.",
-                                "type": "string",
-                                "minLength": 1
-                            },
-                            "updatedAfter": {
-                                "description": "Exclusive lower update-time bound at whole-second precision with Z or a numeric offset.",
-                                "type": "string",
-                                "allOf": [
-                                    {
-                                        "type": "string",
-                                        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
-                                    },
-                                    {
-                                        "type": "string",
-                                        "pattern": "T[0-9]{2}:[0-9]{2}:[0-9]{2}(Z|[+-][0-9]{2}:[0-9]{2})$"
-                                    }
-                                ]
-                            },
-                            "createdBefore": {
-                                "description": "Exclusive upper creation-time bound at whole-second precision with Z or a numeric offset.",
-                                "type": "string",
-                                "allOf": [
-                                    {
-                                        "type": "string",
-                                        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
-                                    },
-                                    {
-                                        "type": "string",
-                                        "pattern": "T[0-9]{2}:[0-9]{2}:[0-9]{2}(Z|[+-][0-9]{2}:[0-9]{2})$"
-                                    }
-                                ]
-                            },
-                            "progressAbove": {
-                                "description": "Exclusive lower progress bound in percent.",
-                                "type": "integer",
-                                "minimum": 0,
-                                "maximum": 100
-                            },
-                            "progressBelow": {
-                                "description": "Exclusive upper progress bound in percent.",
-                                "type": "integer",
-                                "minimum": 0,
-                                "maximum": 100
-                            },
-                            "updatedBefore": {
-                                "description": "Exclusive upper update-time bound at whole-second precision with Z or a numeric offset.",
-                                "type": "string",
-                                "allOf": [
-                                    {
-                                        "type": "string",
-                                        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
-                                    },
-                                    {
-                                        "type": "string",
-                                        "pattern": "T[0-9]{2}:[0-9]{2}:[0-9]{2}(Z|[+-][0-9]{2}:[0-9]{2})$"
-                                    }
-                                ]
-                            }
-                        },
-                        "additionalProperties": false,
-                        "description": "Filters and continuation for one page of uploaded verification files."
-                    },
-                    "FunctionOutput_millionverifier_listfiles": {
-                        "type": "object",
-                        "properties": {
-                            "items": {
-                                "type": "array",
-                                "items": {
-                                    "type": "object",
-                                    "properties": {
-                                        "id": {
-                                            "type": "string",
-                                            "minLength": 1,
-                                            "description": "Opaque identifier of this uploaded file."
-                                        },
-                                        "ok": {
-                                            "description": "Provider count classified ok.",
-                                            "type": "integer",
-                                            "minimum": -9007199254740991,
-                                            "maximum": 9007199254740991
-                                        },
-                                        "name": {
-                                            "description": "Provider-reported filename.",
-                                            "type": "string"
-                                        },
-                                        "error": {
-                                            "description": "Processing-error text, retaining an explicit empty string; this is readable record data.",
-                                            "type": "string"
-                                        },
-                                        "status": {
-                                            "description": "Provider processing state, preserving unfamiliar future values.",
-                                            "type": "string"
-                                        },
-                                        "invalid": {
-                                            "description": "Provider count classified invalid.",
-                                            "type": "integer",
-                                            "minimum": -9007199254740991,
-                                            "maximum": 9007199254740991
-                                        },
-                                        "unknown": {
-                                            "description": "Provider count classified unknown.",
-                                            "type": "integer",
-                                            "minimum": -9007199254740991,
-                                            "maximum": 9007199254740991
-                                        },
-                                        "catchAll": {
-                                            "description": "Provider count classified catch_all.",
-                                            "type": "integer",
-                                            "minimum": -9007199254740991,
-                                            "maximum": 9007199254740991
-                                        },
-                                        "reverify": {
-                                            "description": "Provider reverify counter without inferred eligibility rules.",
-                                            "type": "integer",
-                                            "minimum": -9007199254740991,
-                                            "maximum": 9007199254740991
-                                        },
-                                        "verified": {
-                                            "description": "Provider verified-entry count.",
-                                            "type": "integer",
-                                            "minimum": -9007199254740991,
-                                            "maximum": 9007199254740991
-                                        },
-                                        "createdAt": {
-                                            "description": "Creation instant normalized to UTC with Z, provisionally interpreting timezone-less provider values as UTC.",
-                                            "type": "string",
-                                            "format": "date-time",
-                                            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
-                                        },
-                                        "totalRows": {
-                                            "description": "Provider-reported file row count.",
-                                            "type": "integer",
-                                            "minimum": -9007199254740991,
-                                            "maximum": 9007199254740991
-                                        },
-                                        "updatedAt": {
-                                            "description": "Update instant normalized to UTC with Z under the same provisional timezone reading.",
-                                            "type": "string",
-                                            "format": "date-time",
-                                            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
-                                        },
-                                        "disposable": {
-                                            "description": "Provider count classified disposable.",
-                                            "type": "integer",
-                                            "minimum": -9007199254740991,
-                                            "maximum": 9007199254740991
-                                        },
-                                        "unverified": {
-                                            "description": "Provider unverified-entry count.",
-                                            "type": "integer",
-                                            "minimum": -9007199254740991,
-                                            "maximum": 9007199254740991
-                                        },
-                                        "creditValue": {
-                                            "description": "Exact decimal provider credit quantity; its accounting meaning is undocumented.",
-                                            "type": "string",
-                                            "pattern": "^-?[0-9]+$"
-                                        },
-                                        "uniqueEmails": {
-                                            "description": "Provider-reported unique-address count.",
-                                            "type": "integer",
-                                            "minimum": -9007199254740991,
-                                            "maximum": 9007199254740991
-                                        },
-                                        "progressPercent": {
-                                            "description": "Provider verification progress in percent, without recomputation.",
-                                            "type": "number"
-                                        },
-                                        "estimatedTimeSeconds": {
-                                            "description": "Provider estimate in seconds without assuming total or remaining time.",
-                                            "type": "integer",
-                                            "minimum": -9007199254740991,
-                                            "maximum": 9007199254740991
-                                        }
-                                    },
-                                    "required": [
-                                        "id"
-                                    ],
-                                    "additionalProperties": false,
-                                    "description": "An uploaded verification file with available provider-reported details."
-                                },
-                                "description": "Files from this one provider page, in provider order; empty when no matches are returned."
-                            },
-                            "total": {
-                                "description": "Provider-reported filtered collection size when supplied, not the current page length; it can change between calls.",
-                                "type": "integer",
-                                "minimum": -9007199254740991,
-                                "maximum": 9007199254740991
-                            },
-                            "nextCursor": {
-                                "description": "Opaque continuation scoped to the same connection, filters, and limit; omitted when the available end signal is reached.",
-                                "type": "string",
-                                "minLength": 1
-                            }
-                        },
-                        "required": [
-                            "items"
-                        ],
-                        "additionalProperties": false,
-                        "description": "One page of verification files and an optional continuation."
-                    }
-                }
-            },
-            "tags": {
-                "read_only_hint": "true",
-                "destructive_hint": "false",
-                "idempotent_hint": "true",
-                "instructions": "Use to locate uploaded jobs and browse their progress. Use `get-file` for a known id. Each page contains at most 50 files, default 50. Continue with nextCursor as cursor and the same filters and limit. Provider ordering and a stable snapshot are not guaranteed. Timestamp filters require whole-second instants with an explicit offset; provider timezone interpretation is provisionally UTC."
-            },
-            "filePath": "./millionverifier/tools/list-files.ts",
-            "version": "3e348d7da18b52189482a8e9938605625df7aa3fc961e8f7e9f0ba8a4a6a7234",
-            "location": {
-                "js": "templates-zero/millionverifier/tools/list-files/3e348d7da18b52189482a8e9938605625df7aa3fc961e8f7e9f0ba8a4a6a7234.cjs",
-                "ts": "templates-zero/millionverifier/tools/list-files/3e348d7da18b52189482a8e9938605625df7aa3fc961e8f7e9f0ba8a4a6a7234.ts"
-            }
-        },
-        {
-            "type": "tool",
-            "name": "verify-email",
-            "integrationId": "millionverifier",
-            "description": "Verify an email address in real time and return its classification, flags, and spelling suggestion. Live verification may consume credits.",
-            "trigger": {
-                "kind": "http"
-            },
-            "requires": {
-                "connection": true,
-                "outbound": true,
-                "invoke": false
-            },
-            "capabilities": {
-                "usesRecords": false,
-                "usesCheckpoints": false,
-                "usesMetadata": false,
-                "usesOutbound": true,
-                "usesInvoke": false
-            },
-            "limits": {
-                "concurrency": {
-                    "perConnection": "max"
-                }
-            },
-            "input_schema_ref": "#/definitions/FunctionInput_millionverifier_verifyemail",
-            "output_schema_ref": "#/definitions/FunctionOutput_millionverifier_verifyemail",
-            "model_schema_refs": [],
-            "metadata_schema_ref": null,
-            "checkpoint_schema_ref": null,
-            "json_schema": {
-                "definitions": {
-                    "FunctionInput_millionverifier_verifyemail": {
-                        "type": "object",
-                        "properties": {
-                            "email": {
-                                "type": "string",
-                                "minLength": 1,
-                                "description": "Address to verify as ordinary text, including an uncertain or malformed address; do not URL-encode it."
-                            },
-                            "timeoutSeconds": {
-                                "default": 20,
-                                "description": "Recipient-server response wait in seconds, from 2 through 60; defaults to 20, not a client network timeout.",
-                                "type": "integer",
-                                "minimum": 2,
-                                "maximum": 60
-                            }
-                        },
-                        "required": [
-                            "email"
-                        ],
-                        "additionalProperties": false,
-                        "description": "One address to verify and the optional recipient-server response wait."
-                    },
-                    "FunctionOutput_millionverifier_verifyemail": {
-                        "type": "object",
-                        "properties": {
-                            "email": {
-                                "type": "string",
-                                "description": "Address reported by the provider for this verification."
-                            },
-                            "isFree": {
-                                "description": "Whether the provider identifies a free email domain; omitted when unavailable.",
-                                "type": "boolean"
-                            },
-                            "isLive": {
-                                "description": "Provider livemode flag; false indicates a non-live result.",
-                                "type": "boolean"
-                            },
-                            "isRole": {
-                                "description": "Whether the provider identifies a role address; omitted when unavailable.",
-                                "type": "boolean"
-                            },
-                            "result": {
-                                "type": "string",
-                                "description": "Verification classification such as invalid or unknown; these classifications are successful tool results, not failures."
-                            },
-                            "credits": {
-                                "description": "Account balance reported with the response as an exact decimal integer string, not the request price.",
-                                "type": "string",
-                                "pattern": "^-?[0-9]+$"
-                            },
-                            "quality": {
-                                "description": "Independent provider quality label, retained even if it appears inconsistent with result; omitted when unavailable.",
-                                "type": "string"
-                            },
-                            "subresult": {
-                                "description": "More detailed provider classification; an explicit empty string is retained.",
-                                "type": "string"
-                            },
-                            "resultCode": {
-                                "description": "Provider classification code; no undocumented code dictionary is imposed.",
-                                "type": "integer",
-                                "minimum": -9007199254740991,
-                                "maximum": 9007199254740991
-                            },
-                            "suggestedEmail": {
-                                "description": "Nonempty provider spelling suggestion; omitted when absent or empty, and never automatically substituted.",
-                                "type": "string"
-                            }
-                        },
-                        "required": [
-                            "email",
-                            "result"
-                        ],
-                        "additionalProperties": false,
-                        "description": "Provider classification, independent quality, available flags, balance, and spelling suggestion."
-                    }
-                }
-            },
-            "tags": {
-                "read_only_hint": "false",
-                "destructive_hint": "true",
-                "idempotent_hint": "false",
-                "instructions": "Use for one address, even when its syntax or validity is uncertain. Use `upload-file` for an existing CSV list and `get-credits` to inspect the balance. Verification is not a message send or a delivery guarantee. Repeating the call may spend more credits. The recipient-server wait is at most 60 seconds."
-            },
-            "filePath": "./millionverifier/tools/verify-email.ts",
-            "version": "1e01148d8c8051f579a642a28c84e6e3c834295605e9c6d3d857675c9c3e965d",
-            "location": {
-                "js": "templates-zero/millionverifier/tools/verify-email/1e01148d8c8051f579a642a28c84e6e3c834295605e9c6d3d857675c9c3e965d.cjs",
-                "ts": "templates-zero/millionverifier/tools/verify-email/1e01148d8c8051f579a642a28c84e6e3c834295605e9c6d3d857675c9c3e965d.ts"
-            }
-        }
-    ],
+    "functions": [],
     "sdkVersion": "0.72.6"
 }

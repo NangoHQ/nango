@@ -36,7 +36,7 @@ describe(`GET ${route}`, () => {
         const res = await api.fetch(route, {
             method: 'GET',
             query: { env: 'dev' },
-            params: { providerConfigKey: 'anthropic' },
+            params: { providerConfigKey: 'github' },
             token: apiKey.secret
         });
 
@@ -44,26 +44,26 @@ describe(`GET ${route}`, () => {
         isSuccess(res.json);
         expect(res.json.data.length).toBeGreaterThan(0);
 
-        const createMessage = res.json.data.find((value) => value.name === 'create-message');
-        expect(createMessage).toMatchObject({
-            name: 'create-message',
+        const createOrUpdateFile = res.json.data.find((value) => value.name === 'create-or-update-file');
+        expect(createOrUpdateFile).toMatchObject({
+            name: 'create-or-update-file',
             type: 'action'
         });
-        expect(createMessage).not.toHaveProperty('runs');
-        expect(createMessage).not.toHaveProperty('auto_start');
-        expect(createMessage).not.toHaveProperty('track_deletes');
-        expect(createMessage).not.toHaveProperty('source');
-        expect(createMessage).not.toHaveProperty('id');
+        expect(createOrUpdateFile).not.toHaveProperty('runs');
+        expect(createOrUpdateFile).not.toHaveProperty('auto_start');
+        expect(createOrUpdateFile).not.toHaveProperty('track_deletes');
+        expect(createOrUpdateFile).not.toHaveProperty('source');
+        expect(createOrUpdateFile).not.toHaveProperty('id');
 
-        const models = res.json.data.find((value) => value.name === 'models');
-        expect(models).toMatchObject({
-            name: 'models',
+        const issues = res.json.data.find((value) => value.name === 'issues');
+        expect(issues).toMatchObject({
+            name: 'issues',
             type: 'sync'
         });
-        if (models?.type !== 'sync') throw new Error('expected models to be a sync');
-        expect(models.runs).toBeDefined();
-        expect(models.auto_start).toBeDefined();
-        expect(models.track_deletes).toBeDefined();
+        if (issues?.type !== 'sync') throw new Error('expected issues to be a sync');
+        expect(issues.runs).toBeDefined();
+        expect(issues.auto_start).toBeDefined();
+        expect(issues.track_deletes).toBeDefined();
     });
 
     it('should return an empty array for a provider with no templates', async () => {

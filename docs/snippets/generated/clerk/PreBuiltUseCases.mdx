@@ -2,63 +2,45 @@
 
 | Function name | Description | Type |
 | - | - | - |
-| `sync-invitations` | Application invitation records exposed by Clerk, including recipient, lifecycle, public metadata, and acceptance link. The default collection is documented as non-revoked. | [Sync](/guides/syncs/sync-functions) |
-| `sync-organization-domains` | Organization domain records with enrollment policy, separate affiliation and ownership proofs, pending invitation/suggestion counts and public organization context. | [Sync](/guides/syncs/sync-functions) |
-| `sync-organization-invitations` | Make instance-wide organization invitation identities, recipients, roles, lifecycle timestamps, and metadata available as replicated records. | [Sync](/guides/syncs/sync-functions) |
-| `sync-organization-memberships` | Make instance-wide organization membership identities, relationship IDs, roles, effective permission keys, metadata, and timestamps available as replicated records. | [Sync](/guides/syncs/sync-functions) |
-| `sync-organization-roles` | Make instance role definitions and their assigned permission definitions available as replicated records. | [Sync](/guides/syncs/sync-functions) |
-| `sync-organizations` | Make organization identities, metadata, membership settings, optional summaries, and lifecycle timestamps available as replicated records. | [Sync](/guides/syncs/sync-functions) |
-| `sync-sessions` | Make retained session records for a configured user or client available with lifecycle, deadlines, actor, tasks and latest activity. This dataset is not a complete historical session audit. | [Sync](/guides/syncs/sync-functions) |
-| `sync-subscription-items` | Make free and paid subscription-item core records available with lifecycle, plan and payer relationships, billing periods, trial state and seat quantity. | [Sync](/guides/syncs/sync-functions) |
-| `sync-users` | Make user identities, profile information, contact values, metadata and security state available as replicated records. | [Sync](/guides/syncs/sync-functions) |
-| `sync-waitlist-entries` | Make instance waitlist entries available as records with lifecycle, lock, and associated invitation state. | [Sync](/guides/syncs/sync-functions) |
-| `add-member-to-organization` | Add an existing same-instance user to an organization with a chosen role and optional membership metadata. | [Tool](/guides/tools/customize-tools) |
-| `ban-user` | Ban a user from signing in and revoke all current sessions; plan support is required. | [Tool](/guides/tools/customize-tools) |
-| `count-users` | Count users in the instance, optionally applying identity, membership, partial-text, ban-state, and time filters. | [Tool](/guides/tools/customize-tools) |
-| `create-email-address` | Create an email address for a user, optionally administratively verifying it or making it primary. | [Tool](/guides/tools/customize-tools) |
-| `create-invitation` | Create an application invitation, optionally sending the invitation email. | [Tool](/guides/tools/customize-tools) |
-| `create-organization` | Create an organization with optional administrator, metadata, role set, membership cap, and historical creation time. | [Tool](/guides/tools/customize-tools) |
-| `create-organization-invitation` | Create an organization invitation and optionally send its acceptance email. Public and private metadata transfer to the membership on acceptance. | [Tool](/guides/tools/customize-tools) |
-| `create-phone-number` | Create a user's phone-number identity, optionally administratively verify it, make it primary, or reserve it for MFA. | [Tool](/guides/tools/customize-tools) |
-| `create-user` | Provision one user with sign-in identifiers, profile information, metadata and administrative settings, without taking passwords or authentication secrets. | [Tool](/guides/tools/customize-tools) |
-| `delete-email-address` | Delete an email-address record from its user. | [Tool](/guides/tools/customize-tools) |
-| `delete-organization` | Irreversibly delete an organization, its memberships, and its invitations, and clear the deleted organization from affected active sessions. | [Tool](/guides/tools/customize-tools) |
-| `delete-phone-number` | Delete a user's phone-number identity, potentially removing a sign-in identifier or second factor. | [Tool](/guides/tools/customize-tools) |
-| `delete-user` | Delete one user from the connected instance. No recovery or undo is promised. | [Tool](/guides/tools/customize-tools) |
-| `disable-user-mfa` | Disable all MFA methods for one user together, including SMS second factor and authenticator-app TOTP. | [Tool](/guides/tools/customize-tools) |
-| `get-email-address` | Retrieve an email address, verification details, and linked-account references by its ID. | [Tool](/guides/tools/customize-tools) |
-| `get-organization` | Retrieve an organization's profile, metadata, membership settings, and optional membership summaries by ID or slug. | [Tool](/guides/tools/customize-tools) |
-| `get-organization-billing-subscription` | Retrieve an organization's billing subscription, item lifecycle, plan references, and scheduled payment amounts. | [Tool](/guides/tools/customize-tools) |
-| `get-organization-invitation` | Retrieve a known organization invitation, including its acceptance URL, role, metadata, and lifecycle timestamps. | [Tool](/guides/tools/customize-tools) |
-| `get-organization-membership` | Look up one user's membership in a known organization without browsing the organization's member pages. | [Tool](/guides/tools/customize-tools) |
-| `get-phone-number` | Retrieve a phone-number identity, verification state, linked OAuth references, and MFA flags. | [Tool](/guides/tools/customize-tools) |
-| `get-session` | Retrieve a session's lifecycle, deadlines, actor, outstanding tasks, and latest activity. | [Tool](/guides/tools/customize-tools) |
-| `get-user` | Retrieve a user's profile, sign-in identifiers, linked account references, metadata and security settings without returning authentication secrets. | [Tool](/guides/tools/customize-tools) |
-| `get-user-billing-subscription` | Retrieve a user's billing subscription, plan-item lifecycle and next-payment summary. | [Tool](/guides/tools/customize-tools) |
-| `invite-waitlist-entry` | Send a sign-up invitation to a waitlist entry's email address and return the updated entry. | [Tool](/guides/tools/customize-tools) |
-| `list-invitations` | List one page of application invitations, with optional recipient, ID, status, and ordering filters. | [Tool](/guides/tools/customize-tools) |
-| `list-organization-domains` | List one page of organization domains across the instance or for one organization, with enrollment and separate affiliation and ownership verification details. | [Tool](/guides/tools/customize-tools) |
-| `list-organization-invitations` | List one page of invitations across the instance or within an organization, optionally filtering by status or invited email. | [Tool](/guides/tools/customize-tools) |
-| `list-organization-memberships` | List one page of memberships across the instance or within an organization, including role, effective permission keys, and membership metadata. | [Tool](/guides/tools/customize-tools) |
-| `list-organization-roles` | List one page of instance role definitions and assigned permissions, optionally matching a role ID, name, or key. | [Tool](/guides/tools/customize-tools) |
-| `list-organizations` | Browse one page of organizations, optionally filtering by identity text, organization IDs, or membership. | [Tool](/guides/tools/customize-tools) |
-| `list-sessions` | List one page of retained sessions for a user or client, newest first, optionally filtered by lifecycle status. | [Tool](/guides/tools/customize-tools) |
-| `list-user-oauth-access-tokens` | Retrieve one page of tokens for a user's connected accounts at an OAuth provider; Clerk may transparently refresh expired OAuth 2.0 tokens. | [Tool](/guides/tools/customize-tools) |
-| `list-user-organization-invitations` | List one page of invitations associated with a user, optionally filtered by invitation status. | [Tool](/guides/tools/customize-tools) |
-| `list-user-organization-memberships` | List one page of a user's organization memberships, including organization identity, role, permissions and metadata. | [Tool](/guides/tools/customize-tools) |
-| `list-users` | Browse one page of users with exact identifiers, partial profile queries, lifecycle filters and ordering. | [Tool](/guides/tools/customize-tools) |
-| `list-waitlist-entries` | Browse one page of instance waitlist entries, optionally filtering by email or ID query and lifecycle status. | [Tool](/guides/tools/customize-tools) |
-| `lock-user` | Block a user's sign-in until the instance-configured lock expires. | [Tool](/guides/tools/customize-tools) |
-| `remove-member-from-organization` | Remove a user's membership and its organization access without deleting the user or organization. | [Tool](/guides/tools/customize-tools) |
-| `revoke-invitation` | Disable an active application invitation's acceptance link while retaining its record. This does not block ordinary sign-up. | [Tool](/guides/tools/customize-tools) |
-| `revoke-organization-invitation` | Invalidate a pending organization invitation so its recipient can no longer join using that invitation. | [Tool](/guides/tools/customize-tools) |
-| `unban-user` | Remove the ban mark from one user without promising removal of other sign-in restrictions. | [Tool](/guides/tools/customize-tools) |
-| `unlock-user` | Remove a user's lock while retaining the separately reported ban state. | [Tool](/guides/tools/customize-tools) |
-| `update-email-address` | Administratively verify an existing email address or make it the user's primary address without changing its text. | [Tool](/guides/tools/customize-tools) |
-| `update-organization` | Partially update an organization's profile, membership cap, administrator-deletion setting, self-serve SSO, creation time, or role set and role reassignment mappings. | [Tool](/guides/tools/customize-tools) |
-| `update-organization-membership` | Change the role of an existing organization membership without replacing its metadata. | [Tool](/guides/tools/customize-tools) |
-| `update-organization-membership-metadata` | Deep-merge public and private membership metadata, deleting individual keys with null values. | [Tool](/guides/tools/customize-tools) |
-| `update-organization-metadata` | Deep-merge public or private organization metadata and remove individual keys using null values. | [Tool](/guides/tools/customize-tools) |
-| `update-phone-number` | Partially update a phone-number identity's administrative verification, primary selection, or MFA reservation without changing its digits. | [Tool](/guides/tools/customize-tools) |
-| `update-user` | Partially modify a user's profile, primary identifiers, signup/legal dates and frontend permissions without taking authentication secrets. | [Tool](/guides/tools/customize-tools) |
-| `update-user-metadata` | Deep-merge selected metadata namespaces or replace their complete contents. | [Tool](/guides/tools/customize-tools) |
+| `assign-organization-role-permission` | Assign a permission to a Clerk organization role. | [Tool](/guides/tools/customize-tools) |
+| `create-email-address` | Create a Clerk email address. | [Tool](/guides/tools/customize-tools) |
+| `create-organization-domain` | Create a verified domain for a Clerk organization. | [Tool](/guides/tools/customize-tools) |
+| `create-organization-invitation` | Create an invitation for a Clerk organization. | [Tool](/guides/tools/customize-tools) |
+| `create-organization-membership` | Create a membership in a Clerk organization. | [Tool](/guides/tools/customize-tools) |
+| `create-organization-role` | Create a Clerk organization role. | [Tool](/guides/tools/customize-tools) |
+| `create-organization` | Create an organization in Clerk. | [Tool](/guides/tools/customize-tools) |
+| `create-phone-number` | Create a Clerk phone number. | [Tool](/guides/tools/customize-tools) |
+| `create-user` | Create a user in Clerk. | [Tool](/guides/tools/customize-tools) |
+| `delete-email-address` | Delete a Clerk email address. | [Tool](/guides/tools/customize-tools) |
+| `delete-organization-domain` | Delete a verified domain from a Clerk organization. | [Tool](/guides/tools/customize-tools) |
+| `delete-organization-membership` | Delete a membership from a Clerk organization. | [Tool](/guides/tools/customize-tools) |
+| `delete-organization-role` | Delete a Clerk organization role. | [Tool](/guides/tools/customize-tools) |
+| `delete-organization` | Delete a Clerk organization. | [Tool](/guides/tools/customize-tools) |
+| `delete-phone-number` | Delete a Clerk phone number. | [Tool](/guides/tools/customize-tools) |
+| `delete-user` | Delete a Clerk user. | [Tool](/guides/tools/customize-tools) |
+| `get-email-address` | Get a Clerk email address. | [Tool](/guides/tools/customize-tools) |
+| `get-organization-invitation` | Get a Clerk organization invitation. | [Tool](/guides/tools/customize-tools) |
+| `get-organization-role` | Get a Clerk organization role. | [Tool](/guides/tools/customize-tools) |
+| `get-organization` | Retrieve a Clerk organization by ID. | [Tool](/guides/tools/customize-tools) |
+| `get-phone-number` | Get a Clerk phone number. | [Tool](/guides/tools/customize-tools) |
+| `get-session` | Get a Clerk session. | [Tool](/guides/tools/customize-tools) |
+| `get-user` | Retrieve a Clerk user by ID. | [Tool](/guides/tools/customize-tools) |
+| `list-organization-domains` | List verified domains for a Clerk organization. | [Tool](/guides/tools/customize-tools) |
+| `list-organization-invitations` | List invitations for a Clerk organization. | [Tool](/guides/tools/customize-tools) |
+| `list-organization-memberships` | List memberships for a Clerk organization. | [Tool](/guides/tools/customize-tools) |
+| `list-organization-roles` | List Clerk organization roles. | [Tool](/guides/tools/customize-tools) |
+| `list-organizations` | List organizations from Clerk. | [Tool](/guides/tools/customize-tools) |
+| `list-sessions` | List Clerk sessions. | [Tool](/guides/tools/customize-tools) |
+| `list-users` | List users from Clerk. | [Tool](/guides/tools/customize-tools) |
+| `remove-organization-role-permission` | Remove a permission from a Clerk organization role. | [Tool](/guides/tools/customize-tools) |
+| `revoke-organization-invitation` | Revoke a Clerk organization invitation. | [Tool](/guides/tools/customize-tools) |
+| `revoke-session` | Revoke a Clerk session. | [Tool](/guides/tools/customize-tools) |
+| `update-email-address` | Update a Clerk email address. | [Tool](/guides/tools/customize-tools) |
+| `update-organization-domain` | Update a verified domain for a Clerk organization. | [Tool](/guides/tools/customize-tools) |
+| `update-organization-membership-metadata` | Update metadata for a Clerk organization membership. | [Tool](/guides/tools/customize-tools) |
+| `update-organization-membership` | Update a Clerk organization membership role. | [Tool](/guides/tools/customize-tools) |
+| `update-organization-role` | Update a Clerk organization role. | [Tool](/guides/tools/customize-tools) |
+| `update-organization` | Update a Clerk organization. | [Tool](/guides/tools/customize-tools) |
+| `update-phone-number` | Update a Clerk phone number. | [Tool](/guides/tools/customize-tools) |
+| `update-user` | Update a Clerk user. | [Tool](/guides/tools/customize-tools) |
+| `verify-organization-domain` | Verify ownership of a Clerk organization domain. | [Tool](/guides/tools/customize-tools) |

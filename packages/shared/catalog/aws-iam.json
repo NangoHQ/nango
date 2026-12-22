@@ -1,238 +1,184 @@
 {
     "providerConfigKey": "aws-iam",
-    "actions": [],
-    "syncs": [
+    "actions": [
         {
-            "type": "sync",
-            "description": "Make an explicitly configured set of delegation requests available as records containing lifecycle, ownership, permission policy, and key timestamps. This dataset does not discover other requests or initiate permission checks.",
-            "auto_start": false,
-            "endpoints": [],
-            "input": "SyncMetadata_aws_iam_syncdelegationrequests",
-            "name": "sync-delegation-requests",
+            "type": "action",
+            "description": "Creates a user in AWS IAM.",
+            "endpoint": null,
+            "input": "ActionInput_aws_iam_createuser",
+            "name": "create-user",
             "output": [
-                "DelegationRequests"
+                "ActionOutput_aws_iam_createuser"
             ],
-            "runs": "every hour",
-            "scopes": [
-                "iam:GetDelegationRequest"
-            ],
-            "sync_type": "full",
-            "track_deletes": false,
+            "scopes": [],
             "usedModels": [
-                "DelegationRequests",
-                "SyncMetadata_aws_iam_syncdelegationrequests"
+                "ActionInput_aws_iam_createuser",
+                "ActionOutput_aws_iam_createuser"
             ],
-            "version": "1.0.0",
-            "webhookSubscriptions": [],
+            "version": "1.0.1",
             "json_schema": {
                 "definitions": {
-                    "DelegationRequests": {
+                    "ActionInput_aws_iam_createuser": {
                         "type": "object",
                         "properties": {
-                            "id": {
-                                "type": "string",
-                                "minLength": 1,
-                                "description": "Unique delegation-request identifier, using the configured request ID if AWS omits the optional response identifier."
-                            },
-                            "notes": {
-                                "description": "Notes attached to the request, when present.",
+                            "firstName": {
                                 "type": "string"
                             },
-                            "state": {
-                                "description": "Provider lifecycle state, including UNASSIGNED, ASSIGNED, PENDING_APPROVAL, FINALIZED, ACCEPTED, REJECTED, or EXPIRED.",
+                            "lastName": {
                                 "type": "string"
                             },
-                            "ownerId": {
-                                "description": "Owner ARN when assigned.",
+                            "email": {
                                 "type": "string"
                             },
-                            "createdAt": {
-                                "description": "Creation instant normalized to UTC when supplied.",
-                                "type": "string",
-                                "format": "date-time",
-                                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
-                            },
-                            "expiresAt": {
-                                "description": "Expiration instant normalized to UTC when supplied.",
-                                "type": "string",
-                                "format": "date-time",
-                                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
-                            },
-                            "updatedAt": {
-                                "description": "Last-update instant normalized to UTC when supplied.",
-                                "type": "string",
-                                "format": "date-time",
-                                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
-                            },
-                            "description": {
-                                "description": "Partner's explanation of the request, when present.",
+                            "userName": {
                                 "type": "string"
-                            },
-                            "requestorId": {
-                                "description": "Requestor's opaque AWS account ID.",
-                                "type": "string"
-                            },
-                            "requestorName": {
-                                "description": "Friendly requestor name.",
-                                "type": "string"
-                            },
-                            "ownerAccountId": {
-                                "description": "Owner's opaque AWS account ID when assigned.",
-                                "type": "string"
-                            },
-                            "requestMessage": {
-                                "description": "Partner's request-specific message, when present.",
-                                "type": "string"
-                            },
-                            "onlySendByOwner": {
-                                "description": "Whether only the owner may send a delegation token.",
-                                "type": "boolean"
-                            },
-                            "rejectionReason": {
-                                "description": "Provider's rejection explanation, if present.",
-                                "type": "string"
-                            },
-                            "permissionPolicy": {
-                                "description": "Parsed IAM policy JSON with arbitrary policy keys and values preserved.",
-                                "type": "object",
-                                "propertyNames": {
-                                    "type": "string"
-                                },
-                                "additionalProperties": {}
-                            },
-                            "rolePermissionRestrictionArns": {
-                                "description": "Permissions-boundary policy ARNs associated with role creation; an explicit empty list stays empty.",
-                                "type": "array",
-                                "items": {
-                                    "type": "string",
-                                    "description": "A permissions-boundary policy ARN associated with role creation."
-                                }
                             }
                         },
                         "required": [
-                            "id"
+                            "firstName",
+                            "lastName",
+                            "email"
                         ],
-                        "additionalProperties": false,
-                        "description": "A configured delegation request with lifecycle, ownership, permission policy, and key timestamps."
+                        "additionalProperties": false
                     },
-                    "SyncMetadata_aws_iam_syncdelegationrequests": {
-                        "type": "object",
-                        "properties": {
-                            "delegationRequestIds": {
-                                "minItems": 1,
-                                "type": "array",
-                                "items": {
-                                    "type": "string",
-                                    "minLength": 16,
-                                    "maxLength": 128,
-                                    "pattern": "^[\\w-]+$",
-                                    "description": "An opaque delegation-request ID selected for this dataset."
-                                },
-                                "uniqueItems": true,
-                                "description": "Known delegation-request IDs selected for this dataset, supplied by the partner or application."
-                            }
-                        },
-                        "required": [
-                            "delegationRequestIds"
-                        ],
-                        "additionalProperties": false,
-                        "description": "Configured delegation requests selected for this dataset."
-                    }
-                }
-            },
-            "features": [
-                "checkpoints"
-            ],
-            "location": {
-                "js": "templates-zero/aws-iam/syncs/sync-delegation-requests/016ae277fb40c582a3f6ebec418494f87bdedde2aca043540cf08390bb9a04dc.cjs",
-                "ts": "templates-zero/aws-iam/syncs/sync-delegation-requests/016ae277fb40c582a3f6ebec418494f87bdedde2aca043540cf08390bb9a04dc.ts"
-            }
-        },
-        {
-            "type": "sync",
-            "description": "Make tags for an explicitly configured set of IAM instance profiles available as individual records, preserving their profile association and values.",
-            "auto_start": false,
-            "endpoints": [],
-            "input": "SyncMetadata_aws_iam_syncinstanceprofiletags",
-            "name": "sync-instance-profile-tags",
-            "output": [
-                "InstanceProfileTags"
-            ],
-            "runs": "every hour",
-            "scopes": [
-                "iam:ListInstanceProfileTags"
-            ],
-            "sync_type": "full",
-            "track_deletes": false,
-            "usedModels": [
-                "InstanceProfileTags",
-                "SyncMetadata_aws_iam_syncinstanceprofiletags"
-            ],
-            "version": "1.0.0",
-            "webhookSubscriptions": [],
-            "json_schema": {
-                "definitions": {
-                    "InstanceProfileTags": {
+                    "ActionOutput_aws_iam_createuser": {
                         "type": "object",
                         "properties": {
                             "id": {
-                                "type": "string",
-                                "minLength": 1,
-                                "description": "SHA-256 hex digest of the JSON array [instanceProfileName,key], identifying this tag within the connection."
+                                "type": "string"
                             },
-                            "instanceProfileName": {
-                                "type": "string",
-                                "description": "IAM instance profile carrying the tag."
+                            "firstName": {
+                                "type": "string"
                             },
-                            "key": {
-                                "type": "string",
-                                "description": "Exact tag key, preserved without case folding or Unicode normalization."
+                            "lastName": {
+                                "type": "string"
                             },
-                            "value": {
-                                "type": "string",
-                                "description": "Exact tag value; an empty string remains empty."
+                            "email": {
+                                "type": "string"
                             }
                         },
                         "required": [
                             "id",
-                            "instanceProfileName",
-                            "key",
-                            "value"
+                            "firstName",
+                            "lastName",
+                            "email"
                         ],
-                        "additionalProperties": false,
-                        "description": "An individual IAM instance profile tag with its parent association and exact value."
-                    },
-                    "SyncMetadata_aws_iam_syncinstanceprofiletags": {
-                        "type": "object",
-                        "properties": {
-                            "instanceProfileNames": {
-                                "minItems": 1,
-                                "type": "array",
-                                "items": {
-                                    "type": "string",
-                                    "minLength": 1,
-                                    "maxLength": 128,
-                                    "pattern": "^[\\w+=,.@-]+$",
-                                    "description": "Account-local IAM instance profile name, preserved exactly."
-                                },
-                                "uniqueItems": true,
-                                "description": "Account-local instance profile names whose tags belong in this dataset; discovery of other profiles is not included."
-                            }
-                        },
-                        "required": [
-                            "instanceProfileNames"
-                        ],
-                        "additionalProperties": false,
-                        "description": "Explicit selection of IAM instance profiles whose tags are synced."
+                        "additionalProperties": false
                     }
                 }
             },
-            "features": [
-                "checkpoints"
+            "features": []
+        },
+        {
+            "type": "action",
+            "description": "Delete an existing user in AWS IAM. When you delete a user, you must delete the items attached to the user manually, or the deletion fails.",
+            "endpoint": null,
+            "input": "ActionInput_aws_iam_deleteuser",
+            "name": "delete-user",
+            "output": [
+                "ActionOutput_aws_iam_deleteuser"
             ],
+            "scopes": [],
+            "usedModels": [
+                "ActionInput_aws_iam_deleteuser",
+                "ActionOutput_aws_iam_deleteuser"
+            ],
+            "version": "1.0.1",
+            "json_schema": {
+                "definitions": {
+                    "ActionInput_aws_iam_deleteuser": {
+                        "type": "object",
+                        "properties": {
+                            "userName": {
+                                "type": "string"
+                            }
+                        },
+                        "required": [
+                            "userName"
+                        ],
+                        "additionalProperties": false
+                    },
+                    "ActionOutput_aws_iam_deleteuser": {
+                        "type": "object",
+                        "properties": {
+                            "success": {
+                                "type": "boolean"
+                            }
+                        },
+                        "required": [
+                            "success"
+                        ],
+                        "additionalProperties": false
+                    }
+                }
+            },
+            "features": []
+        }
+    ],
+    "syncs": [
+        {
+            "type": "sync",
+            "description": "Fetches a list of users from AWS IAM",
+            "auto_start": true,
+            "endpoints": [
+                {
+                    "method": "GET",
+                    "path": "/users",
+                    "group": "Users"
+                }
+            ],
+            "input": "SyncMetadata_aws_iam_users",
+            "name": "users",
+            "output": [
+                "User"
+            ],
+            "runs": "every day",
+            "scopes": [],
+            "sync_type": "full",
+            "track_deletes": false,
+            "usedModels": [
+                "User",
+                "SyncMetadata_aws_iam_users"
+            ],
+            "version": "1.1.0",
+            "webhookSubscriptions": [],
+            "json_schema": {
+                "definitions": {
+                    "User": {
+                        "type": "object",
+                        "properties": {
+                            "id": {
+                                "type": "string"
+                            },
+                            "firstName": {
+                                "type": "string"
+                            },
+                            "lastName": {
+                                "type": "string"
+                            },
+                            "email": {
+                                "type": "string"
+                            }
+                        },
+                        "required": [
+                            "id",
+                            "firstName",
+                            "lastName",
+                            "email"
+                        ],
+                        "additionalProperties": false
+                    },
+                    "SyncMetadata_aws_iam_users": {
+                        "type": "object",
+                        "properties": {},
+                        "additionalProperties": false
+                    }
+                }
+            },
+            "features": [],
             "location": {
-                "js": "templates-zero/aws-iam/syncs/sync-instance-profile-tags/7938626a7d24fdb1a4a3106c0c21f7232e6c38ea1b1c051a248158a580f1f133.cjs",
-                "ts": "templates-zero/aws-iam/syncs/sync-instance-profile-tags/7938626a7d24fdb1a4a3106c0c21f7232e6c38ea1b1c051a248158a580f1f133.ts"
+                "js": "templates-zero/aws-iam/syncs/users/59c53797faf1eb5ca17373b1a2f15f111cd8f619ef9a739eeed607c47d552a94.cjs",
+                "ts": "templates-zero/aws-iam/syncs/users/59c53797faf1eb5ca17373b1a2f15f111cd8f619ef9a739eeed607c47d552a94.ts"
             }
         }
     ],
@@ -241,1452 +187,6 @@
         "pre-connection-deletion": [],
         "validate-connection": []
     },
-    "functions": [
-        {
-            "type": "tool",
-            "name": "cancel-workload-identity-provider-outbound-signer-rotation",
-            "integrationId": "aws-iam",
-            "description": "Cancel a pending X.509 outbound-signer rotation by selecting the authority that is currently signing, leaving that authority in service.",
-            "trigger": {
-                "kind": "http"
-            },
-            "requires": {
-                "connection": true,
-                "outbound": true,
-                "invoke": false
-            },
-            "capabilities": {
-                "usesRecords": false,
-                "usesCheckpoints": false,
-                "usesMetadata": false,
-                "usesOutbound": true,
-                "usesInvoke": false
-            },
-            "limits": {
-                "concurrency": {
-                    "perConnection": "max"
-                }
-            },
-            "input_schema_ref": "#/definitions/FunctionInput_aws_iam_cancelworkloadidentityprovideroutboundsignerrotation",
-            "output_schema_ref": "#/definitions/FunctionOutput_aws_iam_cancelworkloadidentityprovideroutboundsignerrotation",
-            "model_schema_refs": [],
-            "metadata_schema_ref": null,
-            "checkpoint_schema_ref": null,
-            "json_schema": {
-                "definitions": {
-                    "FunctionInput_aws_iam_cancelworkloadidentityprovideroutboundsignerrotation": {
-                        "type": "object",
-                        "properties": {
-                            "workloadIdentityProviderArn": {
-                                "type": "string",
-                                "minLength": 20,
-                                "maxLength": 2048,
-                                "description": "ARN of the workload identity provider with the pending rotation."
-                            },
-                            "currentCertificateAuthorityId": {
-                                "type": "string",
-                                "minLength": 1,
-                                "maxLength": 256,
-                                "pattern": "^[a-zA-Z0-9_-]+$",
-                                "description": "ID of the currently signing certificate authority, as obtained from current AWS state. Correct current-signer selection is required for cancellation."
-                            },
-                            "currentCertificateAuthorityAccountId": {
-                                "type": "string",
-                                "pattern": "^[0-9]{12}$",
-                                "description": "Owning account of the authority that is currently signing, not the incoming authority."
-                            }
-                        },
-                        "required": [
-                            "workloadIdentityProviderArn",
-                            "currentCertificateAuthorityId",
-                            "currentCertificateAuthorityAccountId"
-                        ],
-                        "additionalProperties": false,
-                        "description": "Workload identity provider and its currently signing certificate authority, obtained from current AWS state."
-                    },
-                    "FunctionOutput_aws_iam_cancelworkloadidentityprovideroutboundsignerrotation": {
-                        "type": "object",
-                        "properties": {
-                            "accepted": {
-                                "type": "boolean",
-                                "const": true,
-                                "description": "AWS acknowledged selection of the supplied current signer. Cancellation follows only if it was still the currently signing authority; this response has no verified state readback."
-                            }
-                        },
-                        "required": [
-                            "accepted"
-                        ],
-                        "additionalProperties": false,
-                        "description": "Acknowledgment of signer selection, without verification of cancellation or resulting signer state."
-                    }
-                }
-            },
-            "tags": {
-                "read_only_hint": "false",
-                "destructive_hint": "true",
-                "idempotent_hint": "false",
-                "instructions": "Provide the provider ARN and the CA account/ID that is currently signing, from current AWS state. Do not pass the incoming CA: AWS would reschedule rather than cancel. If nothing is pending, selecting the current signer makes no change. Use `rotate-workload-identity-provider-outbound-signer` to rotate or re-time. Organization-scoped providers require management-account or delegated-administrator authority and appropriate CA access.",
-                "required_scopes": {
-                    "all": [
-                        "iam:UpdateWorkloadIdentityProviderOutboundSigner"
-                    ]
-                }
-            },
-            "filePath": "./aws-iam/tools/cancel-workload-identity-provider-outbound-signer-rotation.ts",
-            "version": "98e6f9e7d6689110fbcf18572bd6bab03fbc54b04322fcc7954de6f1ad711e35",
-            "location": {
-                "js": "templates-zero/aws-iam/tools/cancel-workload-identity-provider-outbound-signer-rotation/98e6f9e7d6689110fbcf18572bd6bab03fbc54b04322fcc7954de6f1ad711e35.cjs",
-                "ts": "templates-zero/aws-iam/tools/cancel-workload-identity-provider-outbound-signer-rotation/98e6f9e7d6689110fbcf18572bd6bab03fbc54b04322fcc7954de6f1ad711e35.ts"
-            }
-        },
-        {
-            "type": "tool",
-            "name": "check-delegation-request-permissions",
-            "integrationId": "aws-iam",
-            "description": "Start an asynchronous check of whether the connected principal covers the permissions requested by a delegation request, returning the immediately available approximate result.",
-            "trigger": {
-                "kind": "http"
-            },
-            "requires": {
-                "connection": true,
-                "outbound": true,
-                "invoke": false
-            },
-            "capabilities": {
-                "usesRecords": false,
-                "usesCheckpoints": false,
-                "usesMetadata": false,
-                "usesOutbound": true,
-                "usesInvoke": false
-            },
-            "limits": {
-                "concurrency": {
-                    "perConnection": "max"
-                }
-            },
-            "input_schema_ref": "#/definitions/FunctionInput_aws_iam_checkdelegationrequestpermissions",
-            "output_schema_ref": "#/definitions/FunctionOutput_aws_iam_checkdelegationrequestpermissions",
-            "model_schema_refs": [],
-            "metadata_schema_ref": null,
-            "checkpoint_schema_ref": null,
-            "json_schema": {
-                "definitions": {
-                    "FunctionInput_aws_iam_checkdelegationrequestpermissions": {
-                        "type": "object",
-                        "properties": {
-                            "delegationRequestId": {
-                                "type": "string",
-                                "minLength": 16,
-                                "maxLength": 128,
-                                "pattern": "^[\\w-]+$",
-                                "description": "Opaque identifier of the delegation request to check."
-                            }
-                        },
-                        "required": [
-                            "delegationRequestId"
-                        ],
-                        "additionalProperties": false,
-                        "description": "Delegation request whose requested permissions should be checked."
-                    },
-                    "FunctionOutput_aws_iam_checkdelegationrequestpermissions": {
-                        "type": "object",
-                        "properties": {
-                            "delegationRequestId": {
-                                "type": "string",
-                                "description": "Request ID submitted for the check."
-                            },
-                            "permissionCheckResult": {
-                                "description": "Approximate ALLOWED, DENIED, or UNSURE result, omitted until AWS supplies it.",
-                                "type": "string"
-                            },
-                            "permissionCheckStatus": {
-                                "description": "Immediate check status as returned by AWS, including IN_PROGRESS, COMPLETE, COMPLETED, or FAILED; omitted if not returned.",
-                                "type": "string"
-                            }
-                        },
-                        "required": [
-                            "delegationRequestId"
-                        ],
-                        "additionalProperties": false,
-                        "description": "Immediately available permission check status and approximate result, without waiting for completion."
-                    }
-                }
-            },
-            "tags": {
-                "read_only_hint": "false",
-                "destructive_hint": "false",
-                "idempotent_hint": "false",
-                "instructions": "Obtain the request ID from the partner or `get-delegation-request`. This starts a check; it does not approve the request or guarantee a completed answer. If the result is still in progress, use `get-delegation-request` later rather than repeatedly starting new checks.",
-                "required_scopes": {
-                    "all": [
-                        "iam:GetDelegationRequest"
-                    ]
-                }
-            },
-            "filePath": "./aws-iam/tools/check-delegation-request-permissions.ts",
-            "version": "a4180e5f25eee5ce49b826d35644db3414a82ffb7f2da32dee6f4f9905350d38",
-            "location": {
-                "js": "templates-zero/aws-iam/tools/check-delegation-request-permissions/a4180e5f25eee5ce49b826d35644db3414a82ffb7f2da32dee6f4f9905350d38.cjs",
-                "ts": "templates-zero/aws-iam/tools/check-delegation-request-permissions/a4180e5f25eee5ce49b826d35644db3414a82ffb7f2da32dee6f4f9905350d38.ts"
-            }
-        },
-        {
-            "type": "tool",
-            "name": "get-delegation-request",
-            "integrationId": "aws-iam",
-            "description": "Get a delegation request's ownership, lifecycle, requested permissions, and latest permission-check information without starting a new check.",
-            "trigger": {
-                "kind": "http"
-            },
-            "requires": {
-                "connection": true,
-                "outbound": true,
-                "invoke": false
-            },
-            "capabilities": {
-                "usesRecords": false,
-                "usesCheckpoints": false,
-                "usesMetadata": false,
-                "usesOutbound": true,
-                "usesInvoke": false
-            },
-            "limits": {
-                "concurrency": {
-                    "perConnection": "max"
-                }
-            },
-            "input_schema_ref": "#/definitions/FunctionInput_aws_iam_getdelegationrequest",
-            "output_schema_ref": "#/definitions/FunctionOutput_aws_iam_getdelegationrequest",
-            "model_schema_refs": [],
-            "metadata_schema_ref": null,
-            "checkpoint_schema_ref": null,
-            "json_schema": {
-                "definitions": {
-                    "FunctionInput_aws_iam_getdelegationrequest": {
-                        "type": "object",
-                        "properties": {
-                            "delegationRequestId": {
-                                "type": "string",
-                                "minLength": 16,
-                                "maxLength": 128,
-                                "pattern": "^[\\w-]+$",
-                                "description": "Opaque identifier of the delegation request supplied by the partner or application."
-                            }
-                        },
-                        "required": [
-                            "delegationRequestId"
-                        ],
-                        "additionalProperties": false,
-                        "description": "Identify the delegation request to read without starting a permission check."
-                    },
-                    "FunctionOutput_aws_iam_getdelegationrequest": {
-                        "type": "object",
-                        "properties": {
-                            "id": {
-                                "description": "Unique delegation-request identifier; omitted if AWS omits it.",
-                                "type": "string"
-                            },
-                            "notes": {
-                                "description": "Notes attached through a request update.",
-                                "type": "string"
-                            },
-                            "state": {
-                                "description": "Request lifecycle state, including UNASSIGNED, ASSIGNED, PENDING_APPROVAL, FINALIZED, ACCEPTED, REJECTED, or EXPIRED.",
-                                "type": "string"
-                            },
-                            "ownerId": {
-                                "description": "ARN of the request owner, when assigned.",
-                                "type": "string"
-                            },
-                            "createdAt": {
-                                "description": "Request creation instant normalized to UTC.",
-                                "type": "string",
-                                "format": "date-time",
-                                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
-                            },
-                            "expiresAt": {
-                                "description": "Request expiration instant normalized to UTC.",
-                                "type": "string",
-                                "format": "date-time",
-                                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
-                            },
-                            "updatedAt": {
-                                "description": "Last request-update instant normalized to UTC.",
-                                "type": "string",
-                                "format": "date-time",
-                                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
-                            },
-                            "approverId": {
-                                "description": "Approver ARN when provided.",
-                                "type": "string"
-                            },
-                            "description": {
-                                "description": "Partner's general explanation of the requested delegation.",
-                                "type": "string"
-                            },
-                            "permissions": {
-                                "description": "Policy-template delegation details, when present.",
-                                "type": "object",
-                                "properties": {
-                                    "parameters": {
-                                        "description": "Policy parameters constraining the delegation.",
-                                        "type": "array",
-                                        "items": {
-                                            "type": "object",
-                                            "properties": {
-                                                "name": {
-                                                    "description": "Policy parameter name.",
-                                                    "type": "string"
-                                                },
-                                                "type": {
-                                                    "description": "Provider parameter type, such as string or stringList.",
-                                                    "type": "string"
-                                                },
-                                                "values": {
-                                                    "description": "Allowed values supplied for this parameter.",
-                                                    "type": "array",
-                                                    "items": {
-                                                        "type": "string",
-                                                        "description": "An allowed parameter value."
-                                                    }
-                                                }
-                                            },
-                                            "additionalProperties": false,
-                                            "description": "A policy parameter constraining the delegation."
-                                        }
-                                    },
-                                    "policyTemplateArn": {
-                                        "description": "ARN identifying the partner's registered policy template.",
-                                        "type": "string"
-                                    }
-                                },
-                                "additionalProperties": false
-                            },
-                            "redirectUrl": {
-                                "description": "Partner-provided post-approval URL; returned as data, never followed by this tool.",
-                                "type": "string"
-                            },
-                            "requestorId": {
-                                "description": "Opaque AWS account ID of the requesting partner.",
-                                "type": "string"
-                            },
-                            "requestorName": {
-                                "description": "Partner's friendly requestor name.",
-                                "type": "string"
-                            },
-                            "ownerAccountId": {
-                                "description": "Opaque AWS account ID of the owner, when assigned.",
-                                "type": "string"
-                            },
-                            "requestMessage": {
-                                "description": "Partner's message specific to this request.",
-                                "type": "string"
-                            },
-                            "onlySendByOwner": {
-                                "description": "Whether only the owner may send the delegation token.",
-                                "type": "boolean"
-                            },
-                            "rejectionReason": {
-                                "description": "Reason for rejection when supplied.",
-                                "type": "string"
-                            },
-                            "sessionDuration": {
-                                "description": "Requested credential lifetime in AWS's duration units; not converted because the type page does not establish units.",
-                                "type": "integer",
-                                "minimum": -9007199254740991,
-                                "maximum": 9007199254740991
-                            },
-                            "permissionPolicy": {
-                                "description": "Parsed IAM permission-policy JSON, preserving arbitrary policy keys and values.",
-                                "type": "object",
-                                "propertyNames": {
-                                    "type": "string"
-                                },
-                                "additionalProperties": {}
-                            },
-                            "permissionCheckResult": {
-                                "description": "Approximate permission coverage result: ALLOWED, DENIED, or UNSURE.",
-                                "type": "string"
-                            },
-                            "permissionCheckStatus": {
-                                "description": "Latest asynchronous check status; COMPLETE, COMPLETED, IN_PROGRESS, and FAILED are preserved without conflating the two documented completion spellings.",
-                                "type": "string"
-                            },
-                            "rolePermissionRestrictionArns": {
-                                "description": "Permissions-boundary policy ARNs associated with requested role creation; an explicitly empty list is preserved.",
-                                "type": "array",
-                                "items": {
-                                    "type": "string",
-                                    "description": "A permissions-boundary policy ARN."
-                                }
-                            }
-                        },
-                        "additionalProperties": false,
-                        "description": "Delegation request details and the latest available permission-check information."
-                    }
-                }
-            },
-            "tags": {
-                "read_only_hint": "true",
-                "destructive_hint": "false",
-                "idempotent_hint": "true",
-                "instructions": "Use a request ID supplied by the requesting partner or your application. Use `check-delegation-request-permissions` to start a new permission check. Reading does not approve, accept, or reject the request. Access depends on the request's ownership: an unowned request can be read by any account; an account-owned request is restricted to that account; a fully owned request requires appropriate access.",
-                "required_scopes": {
-                    "all": [
-                        "iam:GetDelegationRequest"
-                    ]
-                }
-            },
-            "filePath": "./aws-iam/tools/get-delegation-request.ts",
-            "version": "d5d7113709a879727c0c1d771fe42d10faee5c598e6b1e0ed9a4109700e3ba05",
-            "location": {
-                "js": "templates-zero/aws-iam/tools/get-delegation-request/d5d7113709a879727c0c1d771fe42d10faee5c598e6b1e0ed9a4109700e3ba05.cjs",
-                "ts": "templates-zero/aws-iam/tools/get-delegation-request/d5d7113709a879727c0c1d771fe42d10faee5c598e6b1e0ed9a4109700e3ba05.ts"
-            }
-        },
-        {
-            "type": "tool",
-            "name": "list-instance-profile-tags",
-            "integrationId": "aws-iam",
-            "description": "List one page of key-sorted tags attached to a known IAM instance profile.",
-            "trigger": {
-                "kind": "http"
-            },
-            "requires": {
-                "connection": true,
-                "outbound": true,
-                "invoke": false
-            },
-            "capabilities": {
-                "usesRecords": false,
-                "usesCheckpoints": false,
-                "usesMetadata": false,
-                "usesOutbound": true,
-                "usesInvoke": false
-            },
-            "limits": {
-                "concurrency": {
-                    "perConnection": "max"
-                }
-            },
-            "input_schema_ref": "#/definitions/FunctionInput_aws_iam_listinstanceprofiletags",
-            "output_schema_ref": "#/definitions/FunctionOutput_aws_iam_listinstanceprofiletags",
-            "model_schema_refs": [],
-            "metadata_schema_ref": null,
-            "checkpoint_schema_ref": null,
-            "json_schema": {
-                "definitions": {
-                    "FunctionInput_aws_iam_listinstanceprofiletags": {
-                        "type": "object",
-                        "properties": {
-                            "limit": {
-                                "description": "Requested maximum tags on this page; AWS may return fewer while still supplying a continuation token.",
-                                "type": "integer",
-                                "minimum": 1,
-                                "maximum": 1000
-                            },
-                            "cursor": {
-                                "description": "Opaque continuation token returned for this same instance profile; omit for the first page.",
-                                "type": "string",
-                                "minLength": 1
-                            },
-                            "instanceProfileName": {
-                                "type": "string",
-                                "minLength": 1,
-                                "maxLength": 128,
-                                "pattern": "^[\\w+=,.@-]+$",
-                                "description": "Account-local IAM instance profile name, not its ARN or path."
-                            }
-                        },
-                        "required": [
-                            "instanceProfileName"
-                        ],
-                        "additionalProperties": false,
-                        "description": "The known IAM instance profile and optional page controls."
-                    },
-                    "FunctionOutput_aws_iam_listinstanceprofiletags": {
-                        "type": "object",
-                        "properties": {
-                            "items": {
-                                "type": "array",
-                                "items": {
-                                    "type": "object",
-                                    "properties": {
-                                        "key": {
-                                            "type": "string",
-                                            "description": "Case-preserved tag key."
-                                        },
-                                        "value": {
-                                            "type": "string",
-                                            "description": "Associated tag value, including an explicitly empty string."
-                                        }
-                                    },
-                                    "required": [
-                                        "key",
-                                        "value"
-                                    ],
-                                    "additionalProperties": false,
-                                    "description": "One tag attached to the instance profile."
-                                },
-                                "description": "This page of tags, sorted by tag key; empty when no tags are returned."
-                            },
-                            "nextCursor": {
-                                "description": "Opaque token for the next page of this instance profile's tags; omitted when IsTruncated is false.",
-                                "type": "string"
-                            }
-                        },
-                        "required": [
-                            "items"
-                        ],
-                        "additionalProperties": false,
-                        "description": "One provider-ordered page of instance profile tags and its optional continuation token."
-                    }
-                }
-            },
-            "tags": {
-                "read_only_hint": "true",
-                "destructive_hint": "false",
-                "idempotent_hint": "true",
-                "instructions": "Provide the instance profile name from your AWS configuration. Each call returns one page, with a default limit of 100 and an allowed range of 1–1000. Pass nextCursor back as cursor with the same instanceProfileName to continue; a short page does not prove completion.",
-                "required_scopes": {
-                    "all": [
-                        "iam:ListInstanceProfileTags"
-                    ]
-                }
-            },
-            "filePath": "./aws-iam/tools/list-instance-profile-tags.ts",
-            "version": "752f57edbf707003cd7ebe10c0261f3c4d5a57895cc43333e3a1cbcbd1e3b819",
-            "location": {
-                "js": "templates-zero/aws-iam/tools/list-instance-profile-tags/752f57edbf707003cd7ebe10c0261f3c4d5a57895cc43333e3a1cbcbd1e3b819.cjs",
-                "ts": "templates-zero/aws-iam/tools/list-instance-profile-tags/752f57edbf707003cd7ebe10c0261f3c4d5a57895cc43333e3a1cbcbd1e3b819.ts"
-            }
-        },
-        {
-            "type": "tool",
-            "name": "rotate-workload-identity-provider-outbound-signer",
-            "integrationId": "aws-iam",
-            "description": "Request an X.509 signer rotation within an existing key-algorithm slot, or re-time a pending rotation by specifying its incoming certificate authority. Acknowledgment does not wait for activation.",
-            "trigger": {
-                "kind": "http"
-            },
-            "requires": {
-                "connection": true,
-                "outbound": true,
-                "invoke": false
-            },
-            "capabilities": {
-                "usesRecords": false,
-                "usesCheckpoints": false,
-                "usesMetadata": false,
-                "usesOutbound": true,
-                "usesInvoke": false
-            },
-            "limits": {
-                "concurrency": {
-                    "perConnection": "max"
-                }
-            },
-            "input_schema_ref": "#/definitions/FunctionInput_aws_iam_rotateworkloadidentityprovideroutboundsigner",
-            "output_schema_ref": "#/definitions/FunctionOutput_aws_iam_rotateworkloadidentityprovideroutboundsigner",
-            "model_schema_refs": [],
-            "metadata_schema_ref": null,
-            "checkpoint_schema_ref": null,
-            "json_schema": {
-                "definitions": {
-                    "FunctionInput_aws_iam_rotateworkloadidentityprovideroutboundsigner": {
-                        "type": "object",
-                        "properties": {
-                            "signingDelayHours": {
-                                "default": 24,
-                                "description": "Hours from this request until the incoming CA starts signing; defaults to 24. Repeating a pending-CA request moves the start time again.",
-                                "type": "integer",
-                                "minimum": 1,
-                                "maximum": 48
-                            },
-                            "certificateAuthorityId": {
-                                "type": "string",
-                                "minLength": 1,
-                                "maxLength": 256,
-                                "pattern": "^[a-zA-Z0-9_-]+$",
-                                "description": "CA ID, the last segment of its ARN. Supplying a new or previously stopped CA rotates it in; supplying the already incoming CA reschedules it. Supplying the current signing CA cancels instead."
-                            },
-                            "workloadIdentityProviderArn": {
-                                "type": "string",
-                                "minLength": 20,
-                                "maxLength": 2048,
-                                "description": "ARN of the workload identity provider whose existing signer slot is being rotated."
-                            },
-                            "certificateAuthorityAccountId": {
-                                "type": "string",
-                                "pattern": "^[0-9]{12}$",
-                                "description": "Owning AWS account ID of the new or incoming certificate authority, including when it is in the connected account."
-                            }
-                        },
-                        "required": [
-                            "certificateAuthorityId",
-                            "workloadIdentityProviderArn",
-                            "certificateAuthorityAccountId"
-                        ],
-                        "additionalProperties": false,
-                        "description": "Provider and certificate authority references for requesting or re-timing an outbound signer rotation."
-                    },
-                    "FunctionOutput_aws_iam_rotateworkloadidentityprovideroutboundsigner": {
-                        "type": "object",
-                        "properties": {
-                            "accepted": {
-                                "type": "boolean",
-                                "const": true,
-                                "description": "AWS acknowledged the rotation/timing request; activation and the actual resulting slot state are not confirmed by this response."
-                            }
-                        },
-                        "required": [
-                            "accepted"
-                        ],
-                        "additionalProperties": false,
-                        "description": "Acknowledgment of the request, not confirmation of activation or resulting signer state."
-                    }
-                }
-            },
-            "tags": {
-                "read_only_hint": "false",
-                "destructive_hint": "true",
-                "idempotent_hint": "false",
-                "instructions": "Obtain the provider ARN and CA account/ID from your AWS configuration. The CA must be eligible for IAM Workload Identity in us-east-1, with the slot's existing key algorithm. Specifying the incoming CA re-times its start to now plus the delay; replay can delay it again. Use `cancel-workload-identity-provider-outbound-signer-rotation` with the current signing CA to cancel. AWS may permanently delete old INACTIVE entries even if rotation then fails. Organization-scoped providers require the management account or a delegated administrator; appropriate Private CA access is also required.",
-                "required_scopes": {
-                    "all": [
-                        "iam:UpdateWorkloadIdentityProviderOutboundSigner"
-                    ]
-                }
-            },
-            "filePath": "./aws-iam/tools/rotate-workload-identity-provider-outbound-signer.ts",
-            "version": "c8311ff7d8dc85e2bb62893339fbaa8f057289d477b3c26f46bf6968c61b76cc",
-            "location": {
-                "js": "templates-zero/aws-iam/tools/rotate-workload-identity-provider-outbound-signer/c8311ff7d8dc85e2bb62893339fbaa8f057289d477b3c26f46bf6968c61b76cc.cjs",
-                "ts": "templates-zero/aws-iam/tools/rotate-workload-identity-provider-outbound-signer/c8311ff7d8dc85e2bb62893339fbaa8f057289d477b3c26f46bf6968c61b76cc.ts"
-            }
-        },
-        {
-            "type": "tool",
-            "name": "update-saml-provider",
-            "integrationId": "aws-iam",
-            "description": "Partially update a SAML provider's metadata, assertion-encryption policy, trusted-context mapping, Identity Center association, or remove a private key by its nonsecret key ID.",
-            "trigger": {
-                "kind": "http"
-            },
-            "requires": {
-                "connection": true,
-                "outbound": true,
-                "invoke": false
-            },
-            "capabilities": {
-                "usesRecords": false,
-                "usesCheckpoints": false,
-                "usesMetadata": false,
-                "usesOutbound": true,
-                "usesInvoke": false
-            },
-            "limits": {
-                "concurrency": {
-                    "perConnection": "max"
-                }
-            },
-            "input_schema_ref": "#/definitions/FunctionInput_aws_iam_updatesamlprovider",
-            "output_schema_ref": "#/definitions/FunctionOutput_aws_iam_updatesamlprovider",
-            "model_schema_refs": [],
-            "metadata_schema_ref": null,
-            "checkpoint_schema_ref": null,
-            "json_schema": {
-                "definitions": {
-                    "FunctionInput_aws_iam_updatesamlprovider": {
-                        "type": "object",
-                        "properties": {
-                            "contextProvider": {
-                                "description": "Complete replacement trusted-context configuration; null removes it and its required preceding Identity Center association. Omit to preserve it.",
-                                "not": {
-                                    "type": "object",
-                                    "required": [
-                                        "subjectTypeValue",
-                                        "subjectTypeSourceKey"
-                                    ],
-                                    "properties": {
-                                        "subjectTypeValue": true,
-                                        "subjectTypeSourceKey": true
-                                    }
-                                },
-                                "anyOf": [
-                                    {
-                                        "type": "object",
-                                        "properties": {
-                                            "keyMappings": {
-                                                "description": "Complete list of source-to-target trusted-context mappings; an empty array supplies no mappings in the replacement configuration.",
-                                                "maxItems": 10,
-                                                "type": "array",
-                                                "items": {
-                                                    "type": "object",
-                                                    "properties": {
-                                                        "sourceKey": {
-                                                            "type": "string",
-                                                            "minLength": 1,
-                                                            "maxLength": 128,
-                                                            "pattern": "^[A-Za-z0-9_.:/=+@#-]+(?: [A-Za-z0-9_.:/=+@#-]+)*$",
-                                                            "description": "Assertion attribute to read."
-                                                        },
-                                                        "targetKey": {
-                                                            "description": "Trusted-context key receiving the value; omission preserves AWS's unspecified target-key behavior.",
-                                                            "type": "string",
-                                                            "minLength": 1,
-                                                            "maxLength": 128,
-                                                            "pattern": "^[A-Za-z0-9_.:/=+@#-]+(?: [A-Za-z0-9_.:/=+@#-]+)*$"
-                                                        }
-                                                    },
-                                                    "required": [
-                                                        "sourceKey"
-                                                    ],
-                                                    "additionalProperties": false,
-                                                    "description": "One source-to-target trusted-context mapping."
-                                                }
-                                            },
-                                            "subjectSourceKey": {
-                                                "type": "string",
-                                                "minLength": 1,
-                                                "maxLength": 128,
-                                                "pattern": "^[A-Za-z0-9_.:/=+@#-]+(?: [A-Za-z0-9_.:/=+@#-]+)*$",
-                                                "description": "Assertion attribute supplying the trusted-context subject."
-                                            },
-                                            "subjectTypeValue": {
-                                                "description": "Static subject type, such as user or workload, including an explicitly empty value; mutually exclusive with subjectTypeSourceKey.",
-                                                "type": "string",
-                                                "maxLength": 128
-                                            },
-                                            "subjectTypeSourceKey": {
-                                                "description": "Assertion attribute supplying the subject type instead of a static value.",
-                                                "type": "string",
-                                                "minLength": 1,
-                                                "maxLength": 128,
-                                                "pattern": "^[A-Za-z0-9_.:/=+@#-]+(?: [A-Za-z0-9_.:/=+@#-]+)*$"
-                                            }
-                                        },
-                                        "required": [
-                                            "subjectSourceKey"
-                                        ],
-                                        "additionalProperties": false
-                                    },
-                                    {
-                                        "type": "null"
-                                    }
-                                ]
-                            },
-                            "samlProviderArn": {
-                                "type": "string",
-                                "minLength": 20,
-                                "maxLength": 2048,
-                                "description": "ARN of the existing IAM SAML provider."
-                            },
-                            "metadataDocument": {
-                                "description": "Replacement IdP-generated SAML 2.0 metadata XML; omit to preserve it. Supply public metadata only, never private-key material.",
-                                "type": "string",
-                                "minLength": 1000,
-                                "maxLength": 10000000
-                            },
-                            "removePrivateKeyId": {
-                                "description": "Nonsecret ID of the existing decryption key to remove; omit to retain all keys. The private key itself must never be supplied.",
-                                "type": "string",
-                                "minLength": 22,
-                                "maxLength": 64,
-                                "pattern": "^[A-Z0-9]+$"
-                            },
-                            "assertionEncryptionMode": {
-                                "description": "Replacement assertion encryption policy; omit to preserve it.",
-                                "type": "string",
-                                "enum": [
-                                    "Required",
-                                    "Allowed"
-                                ]
-                            },
-                            "identityCenterInstanceArn": {
-                                "description": "Identity Center instance ARN to associate, null to disassociate, or omit to preserve the association.",
-                                "anyOf": [
-                                    {
-                                        "type": "string",
-                                        "minLength": 1,
-                                        "maxLength": 1224
-                                    },
-                                    {
-                                        "type": "null"
-                                    }
-                                ]
-                            }
-                        },
-                        "required": [
-                            "samlProviderArn"
-                        ],
-                        "additionalProperties": false,
-                        "description": "Partial SAML provider update; supply the provider ARN and at least one requested change.",
-                        "minProperties": 2,
-                        "not": {
-                            "type": "object",
-                            "required": [
-                                "contextProvider",
-                                "identityCenterInstanceArn"
-                            ],
-                            "properties": {
-                                "contextProvider": {
-                                    "type": "null"
-                                },
-                                "identityCenterInstanceArn": {
-                                    "type": "string"
-                                }
-                            }
-                        }
-                    },
-                    "FunctionOutput_aws_iam_updatesamlprovider": {
-                        "type": "object",
-                        "properties": {
-                            "arn": {
-                                "type": "string",
-                                "description": "ARN of the SAML provider acknowledged by AWS after all requested changes succeed."
-                            }
-                        },
-                        "required": [
-                            "arn"
-                        ],
-                        "additionalProperties": false,
-                        "description": "AWS acknowledgment after every requested update phase succeeds."
-                    }
-                }
-            },
-            "tags": {
-                "read_only_hint": "false",
-                "destructive_hint": "true",
-                "idempotent_hint": "false",
-                "instructions": "Provide the provider ARN from your AWS configuration. Omitted fields stay unchanged. A supplied contextProvider replaces that entire mapping; null removes it and first disassociates Identity Center. Null identityCenterInstanceArn removes that association. Changes may require several requests and are not atomic. No private-key upload is accepted. Metadata must be ordinary XML, not pre-encoded text. Removal of a private key may disrupt assertion decryption.",
-                "required_scopes": {
-                    "all": [
-                        "iam:UpdateSAMLProvider"
-                    ]
-                }
-            },
-            "filePath": "./aws-iam/tools/update-saml-provider.ts",
-            "version": "30943ea97b8e077e63e004c25c48f68f9a5d5a4989083bd082f14a11c6c9c32a",
-            "location": {
-                "js": "templates-zero/aws-iam/tools/update-saml-provider/30943ea97b8e077e63e004c25c48f68f9a5d5a4989083bd082f14a11c6c9c32a.cjs",
-                "ts": "templates-zero/aws-iam/tools/update-saml-provider/30943ea97b8e077e63e004c25c48f68f9a5d5a4989083bd082f14a11c6c9c32a.ts"
-            }
-        },
-        {
-            "type": "tool",
-            "name": "update-server-certificate",
-            "integrationId": "aws-iam",
-            "description": "Change the name, path, or both of an existing IAM server certificate without uploading replacement certificate material.",
-            "trigger": {
-                "kind": "http"
-            },
-            "requires": {
-                "connection": true,
-                "outbound": true,
-                "invoke": false
-            },
-            "capabilities": {
-                "usesRecords": false,
-                "usesCheckpoints": false,
-                "usesMetadata": false,
-                "usesOutbound": true,
-                "usesInvoke": false
-            },
-            "limits": {
-                "concurrency": {
-                    "perConnection": "max"
-                }
-            },
-            "input_schema_ref": "#/definitions/FunctionInput_aws_iam_updateservercertificate",
-            "output_schema_ref": "#/definitions/FunctionOutput_aws_iam_updateservercertificate",
-            "model_schema_refs": [],
-            "metadata_schema_ref": null,
-            "checkpoint_schema_ref": null,
-            "json_schema": {
-                "definitions": {
-                    "FunctionInput_aws_iam_updateservercertificate": {
-                        "type": "object",
-                        "properties": {
-                            "newPath": {
-                                "description": "Replacement path, beginning and ending with /; / is the root path. Omit to preserve the current path.",
-                                "type": "string",
-                                "minLength": 1,
-                                "maxLength": 512,
-                                "pattern": "^(?:\\/|\\/[\\u0021-\\u007E]+\\/)$"
-                            },
-                            "serverCertificateName": {
-                                "type": "string",
-                                "minLength": 1,
-                                "maxLength": 128,
-                                "pattern": "^[\\w+=,.@-]+$",
-                                "description": "Current name of the IAM server certificate, without its path."
-                            },
-                            "newServerCertificateName": {
-                                "description": "Replacement certificate name; omit to preserve the current name.",
-                                "type": "string",
-                                "minLength": 1,
-                                "maxLength": 128,
-                                "pattern": "^[\\w+=,.@-]+$"
-                            }
-                        },
-                        "required": [
-                            "serverCertificateName"
-                        ],
-                        "additionalProperties": false,
-                        "minProperties": 2,
-                        "description": "Existing IAM server certificate name and at least one replacement name or path."
-                    },
-                    "FunctionOutput_aws_iam_updateservercertificate": {
-                        "type": "object",
-                        "properties": {
-                            "updated": {
-                                "type": "boolean",
-                                "const": true,
-                                "description": "AWS acknowledged the certificate name/path update, without a readback."
-                            }
-                        },
-                        "required": [
-                            "updated"
-                        ],
-                        "additionalProperties": false,
-                        "description": "Acknowledgment of the certificate metadata update, without rereading the certificate."
-                    }
-                }
-            },
-            "tags": {
-                "read_only_hint": "false",
-                "destructive_hint": "true",
-                "idempotent_hint": "false",
-                "instructions": "Provide the existing certificate name from your AWS configuration. Renaming requires permission on both old and new names and may require updating external references. This does not replace the certificate, chain, or private key. A successful result acknowledges the change without rereading the certificate.",
-                "required_scopes": {
-                    "all": [
-                        "iam:UpdateServerCertificate"
-                    ]
-                }
-            },
-            "filePath": "./aws-iam/tools/update-server-certificate.ts",
-            "version": "e60a070a5424a322c55f4d2a1f2755e4336982cea66d908f1439dc0d05484582",
-            "location": {
-                "js": "templates-zero/aws-iam/tools/update-server-certificate/e60a070a5424a322c55f4d2a1f2755e4336982cea66d908f1439dc0d05484582.cjs",
-                "ts": "templates-zero/aws-iam/tools/update-server-certificate/e60a070a5424a322c55f4d2a1f2755e4336982cea66d908f1439dc0d05484582.ts"
-            }
-        },
-        {
-            "type": "tool",
-            "name": "update-service-specific-credential",
-            "integrationId": "aws-iam",
-            "description": "Assign a documented status to an IAM user's existing service-specific credential without reading or changing its secret.",
-            "trigger": {
-                "kind": "http"
-            },
-            "requires": {
-                "connection": true,
-                "outbound": true,
-                "invoke": false
-            },
-            "capabilities": {
-                "usesRecords": false,
-                "usesCheckpoints": false,
-                "usesMetadata": false,
-                "usesOutbound": true,
-                "usesInvoke": false
-            },
-            "limits": {
-                "concurrency": {
-                    "perConnection": "max"
-                }
-            },
-            "input_schema_ref": "#/definitions/FunctionInput_aws_iam_updateservicespecificcredential",
-            "output_schema_ref": "#/definitions/FunctionOutput_aws_iam_updateservicespecificcredential",
-            "model_schema_refs": [],
-            "metadata_schema_ref": null,
-            "checkpoint_schema_ref": null,
-            "json_schema": {
-                "definitions": {
-                    "FunctionInput_aws_iam_updateservicespecificcredential": {
-                        "type": "object",
-                        "properties": {
-                            "status": {
-                                "type": "string",
-                                "enum": [
-                                    "Active",
-                                    "Inactive",
-                                    "Expired"
-                                ],
-                                "description": "Status to assign. Active allows use, Inactive disables authentication; Expired is accepted in the reference without documented transition details."
-                            },
-                            "userName": {
-                                "type": "string",
-                                "minLength": 1,
-                                "maxLength": 64,
-                                "pattern": "^[\\w+=,.@-]+$",
-                                "description": "Explicit IAM user owning the credential; no implicit connected-user assumption is made."
-                            },
-                            "serviceSpecificCredentialId": {
-                                "type": "string",
-                                "minLength": 20,
-                                "maxLength": 128,
-                                "pattern": "^\\w+$",
-                                "description": "Opaque service-specific credential identifier, not its password or API key."
-                            }
-                        },
-                        "required": [
-                            "status",
-                            "userName",
-                            "serviceSpecificCredentialId"
-                        ],
-                        "additionalProperties": false,
-                        "description": "The owning IAM user, existing service-specific credential, and status to assign."
-                    },
-                    "FunctionOutput_aws_iam_updateservicespecificcredential": {
-                        "type": "object",
-                        "properties": {
-                            "updated": {
-                                "type": "boolean",
-                                "const": true,
-                                "description": "AWS acknowledged the requested status assignment; no secret or reread is returned."
-                            }
-                        },
-                        "required": [
-                            "updated"
-                        ],
-                        "additionalProperties": false,
-                        "description": "Acknowledgment of the requested credential status assignment."
-                    }
-                }
-            },
-            "tags": {
-                "read_only_hint": "false",
-                "destructive_hint": "true",
-                "idempotent_hint": "false",
-                "instructions": "Provide the credential ID and owning IAM user name from your AWS inventory. Inactive credentials cannot authenticate to their service; changing status does not rotate the secret or delete the credential. Expired is also listed as an accepted status by AWS, though its transition behavior is not explained. No secret is needed.",
-                "required_scopes": {
-                    "all": [
-                        "iam:UpdateServiceSpecificCredential"
-                    ]
-                }
-            },
-            "filePath": "./aws-iam/tools/update-service-specific-credential.ts",
-            "version": "8ba0ddc73e06365dee57bac6ff9000d40bff3fcfae1d229632ec493c96664352",
-            "location": {
-                "js": "templates-zero/aws-iam/tools/update-service-specific-credential/8ba0ddc73e06365dee57bac6ff9000d40bff3fcfae1d229632ec493c96664352.cjs",
-                "ts": "templates-zero/aws-iam/tools/update-service-specific-credential/8ba0ddc73e06365dee57bac6ff9000d40bff3fcfae1d229632ec493c96664352.ts"
-            }
-        },
-        {
-            "type": "tool",
-            "name": "update-signing-certificate",
-            "integrationId": "aws-iam",
-            "description": "Change the status of an existing X.509 signing certificate associated with an IAM user or the principal identified by the connection's access key.",
-            "trigger": {
-                "kind": "http"
-            },
-            "requires": {
-                "connection": true,
-                "outbound": true,
-                "invoke": false
-            },
-            "capabilities": {
-                "usesRecords": false,
-                "usesCheckpoints": false,
-                "usesMetadata": false,
-                "usesOutbound": true,
-                "usesInvoke": false
-            },
-            "limits": {
-                "concurrency": {
-                    "perConnection": "max"
-                }
-            },
-            "input_schema_ref": "#/definitions/FunctionInput_aws_iam_updatesigningcertificate",
-            "output_schema_ref": "#/definitions/FunctionOutput_aws_iam_updatesigningcertificate",
-            "model_schema_refs": [],
-            "metadata_schema_ref": null,
-            "checkpoint_schema_ref": null,
-            "json_schema": {
-                "definitions": {
-                    "FunctionInput_aws_iam_updatesigningcertificate": {
-                        "type": "object",
-                        "properties": {
-                            "status": {
-                                "type": "string",
-                                "enum": [
-                                    "Active",
-                                    "Inactive",
-                                    "Expired"
-                                ],
-                                "description": "Status to assign: Active enables eligible API use, Inactive disables it; Expired is listed by AWS without transition details."
-                            },
-                            "userName": {
-                                "description": "Owning IAM user; omit to target the principal identified by the signing access key, potentially the account root user.",
-                                "type": "string",
-                                "minLength": 1,
-                                "maxLength": 128,
-                                "pattern": "^[\\w+=,.@-]+$"
-                            },
-                            "signingCertificateId": {
-                                "type": "string",
-                                "minLength": 24,
-                                "maxLength": 128,
-                                "pattern": "^\\w+$",
-                                "description": "Opaque ID of the signing certificate to modify."
-                            }
-                        },
-                        "required": [
-                            "status",
-                            "signingCertificateId"
-                        ],
-                        "additionalProperties": false,
-                        "description": "Signing certificate, requested status, and optional owning IAM user."
-                    },
-                    "FunctionOutput_aws_iam_updatesigningcertificate": {
-                        "type": "object",
-                        "properties": {
-                            "updated": {
-                                "type": "boolean",
-                                "const": true,
-                                "description": "AWS acknowledged the status update; this is not a certificate readback."
-                            }
-                        },
-                        "required": [
-                            "updated"
-                        ],
-                        "additionalProperties": false,
-                        "description": "Acknowledgment that AWS accepted the signing certificate status update."
-                    }
-                }
-            },
-            "tags": {
-                "read_only_hint": "false",
-                "destructive_hint": "true",
-                "idempotent_hint": "false",
-                "instructions": "Use the certificate ID returned by `upload-signing-certificate` or your AWS inventory. Specify userName to target a user. Omit userName only deliberately: AWS targets the access-key principal, including root credentials when applicable. Inactive disables programmatic use; it does not delete the certificate. Expired is a documented value without explained transition semantics.",
-                "required_scopes": {
-                    "all": [
-                        "iam:UpdateSigningCertificate"
-                    ]
-                }
-            },
-            "filePath": "./aws-iam/tools/update-signing-certificate.ts",
-            "version": "44348554d4ed62da683bca304b647ca9425e8881b77c062d029e4ef4cb2ffc1c",
-            "location": {
-                "js": "templates-zero/aws-iam/tools/update-signing-certificate/44348554d4ed62da683bca304b647ca9425e8881b77c062d029e4ef4cb2ffc1c.cjs",
-                "ts": "templates-zero/aws-iam/tools/update-signing-certificate/44348554d4ed62da683bca304b647ca9425e8881b77c062d029e4ef4cb2ffc1c.ts"
-            }
-        },
-        {
-            "type": "tool",
-            "name": "update-ssh-public-key",
-            "integrationId": "aws-iam",
-            "description": "Change an IAM user's CodeCommit SSH public-key status without replacing or deleting the key.",
-            "trigger": {
-                "kind": "http"
-            },
-            "requires": {
-                "connection": true,
-                "outbound": true,
-                "invoke": false
-            },
-            "capabilities": {
-                "usesRecords": false,
-                "usesCheckpoints": false,
-                "usesMetadata": false,
-                "usesOutbound": true,
-                "usesInvoke": false
-            },
-            "limits": {
-                "concurrency": {
-                    "perConnection": "max"
-                }
-            },
-            "input_schema_ref": "#/definitions/FunctionInput_aws_iam_updatesshpublickey",
-            "output_schema_ref": "#/definitions/FunctionOutput_aws_iam_updatesshpublickey",
-            "model_schema_refs": [],
-            "metadata_schema_ref": null,
-            "checkpoint_schema_ref": null,
-            "json_schema": {
-                "definitions": {
-                    "FunctionInput_aws_iam_updatesshpublickey": {
-                        "type": "object",
-                        "properties": {
-                            "status": {
-                                "type": "string",
-                                "enum": [
-                                    "Active",
-                                    "Inactive",
-                                    "Expired"
-                                ],
-                                "description": "Status assignment: Active permits eligible CodeCommit authentication, Inactive disables it; Expired is accepted in the reference without transition details."
-                            },
-                            "userName": {
-                                "type": "string",
-                                "minLength": 1,
-                                "maxLength": 64,
-                                "pattern": "^[\\w+=,.@-]+$",
-                                "description": "IAM user owning this CodeCommit SSH public key."
-                            },
-                            "sshPublicKeyId": {
-                                "type": "string",
-                                "minLength": 20,
-                                "maxLength": 128,
-                                "pattern": "^\\w+$",
-                                "description": "Opaque IAM SSH public-key identifier, not key content."
-                            }
-                        },
-                        "required": [
-                            "status",
-                            "userName",
-                            "sshPublicKeyId"
-                        ],
-                        "additionalProperties": false,
-                        "description": "Owning IAM user, SSH public-key identifier, and exact status to assign."
-                    },
-                    "FunctionOutput_aws_iam_updatesshpublickey": {
-                        "type": "object",
-                        "properties": {
-                            "updated": {
-                                "type": "boolean",
-                                "const": true,
-                                "description": "AWS acknowledged the SSH public-key status assignment without a readback."
-                            }
-                        },
-                        "required": [
-                            "updated"
-                        ],
-                        "additionalProperties": false,
-                        "description": "Acknowledgment of the SSH public-key status assignment, without reading the key back."
-                    }
-                }
-            },
-            "tags": {
-                "read_only_hint": "false",
-                "destructive_hint": "true",
-                "idempotent_hint": "false",
-                "instructions": "Provide the owning IAM user and SSH public-key ID from your AWS inventory. Inactive prevents that key from authenticating to CodeCommit; this does not revoke unrelated SSH access or delete the key. Expired is also a documented input value, with no explained transition semantics.",
-                "required_scopes": {
-                    "all": [
-                        "iam:UpdateSSHPublicKey"
-                    ]
-                }
-            },
-            "filePath": "./aws-iam/tools/update-ssh-public-key.ts",
-            "version": "7b7901da620809d5f97bddd98db9d617e2257008f6706e095ab58dd7ac00e56c",
-            "location": {
-                "js": "templates-zero/aws-iam/tools/update-ssh-public-key/7b7901da620809d5f97bddd98db9d617e2257008f6706e095ab58dd7ac00e56c.cjs",
-                "ts": "templates-zero/aws-iam/tools/update-ssh-public-key/7b7901da620809d5f97bddd98db9d617e2257008f6706e095ab58dd7ac00e56c.ts"
-            }
-        },
-        {
-            "type": "tool",
-            "name": "update-user",
-            "integrationId": "aws-iam",
-            "description": "Change an existing IAM user's name, path, or both without replacing the user.",
-            "trigger": {
-                "kind": "http"
-            },
-            "requires": {
-                "connection": true,
-                "outbound": true,
-                "invoke": false
-            },
-            "capabilities": {
-                "usesRecords": false,
-                "usesCheckpoints": false,
-                "usesMetadata": false,
-                "usesOutbound": true,
-                "usesInvoke": false
-            },
-            "limits": {
-                "concurrency": {
-                    "perConnection": "max"
-                }
-            },
-            "input_schema_ref": "#/definitions/FunctionInput_aws_iam_updateuser",
-            "output_schema_ref": "#/definitions/FunctionOutput_aws_iam_updateuser",
-            "model_schema_refs": [],
-            "metadata_schema_ref": null,
-            "checkpoint_schema_ref": null,
-            "json_schema": {
-                "definitions": {
-                    "FunctionInput_aws_iam_updateuser": {
-                        "type": "object",
-                        "properties": {
-                            "newPath": {
-                                "description": "Replacement IAM path beginning and ending with /; / selects the root path. Omit to leave the path unchanged.",
-                                "type": "string",
-                                "minLength": 1,
-                                "maxLength": 512,
-                                "pattern": "^(?:\\/|\\/[\\u0021-\\u007E]+\\/)$"
-                            },
-                            "userName": {
-                                "type": "string",
-                                "minLength": 1,
-                                "maxLength": 128,
-                                "pattern": "^[\\w+=,.@-]+$",
-                                "description": "Current IAM user name identifying the existing user."
-                            },
-                            "newUserName": {
-                                "description": "Replacement account-unique user name; omit to leave the name unchanged.",
-                                "type": "string",
-                                "minLength": 1,
-                                "maxLength": 64,
-                                "pattern": "^[\\w+=,.@-]+$"
-                            }
-                        },
-                        "required": [
-                            "userName"
-                        ],
-                        "additionalProperties": false,
-                        "minProperties": 2,
-                        "description": "Identify an existing IAM user and supply a replacement name, path, or both."
-                    },
-                    "FunctionOutput_aws_iam_updateuser": {
-                        "type": "object",
-                        "properties": {
-                            "updated": {
-                                "type": "boolean",
-                                "const": true,
-                                "description": "AWS acknowledged the update; this is not a reread of the user."
-                            }
-                        },
-                        "required": [
-                            "updated"
-                        ],
-                        "additionalProperties": false,
-                        "description": "Acknowledgment of the requested IAM user update, without a fresh user lookup."
-                    }
-                }
-            },
-            "tags": {
-                "read_only_hint": "false",
-                "destructive_hint": "true",
-                "idempotent_hint": "false",
-                "instructions": "Provide the user's current name from your AWS configuration. This changes the existing user's name/path, not its password or permissions. Renaming requires permission on both the old and new resource names. Update applications or policies that refer to the old name or ARN as appropriate. The result acknowledges the requested update rather than returning a fresh user lookup.",
-                "required_scopes": {
-                    "all": [
-                        "iam:UpdateUser"
-                    ]
-                }
-            },
-            "filePath": "./aws-iam/tools/update-user.ts",
-            "version": "6fa80fb7395bb5acd46262976dcedea7839a0d1ed284a00bf9296076760b8e90",
-            "location": {
-                "js": "templates-zero/aws-iam/tools/update-user/6fa80fb7395bb5acd46262976dcedea7839a0d1ed284a00bf9296076760b8e90.cjs",
-                "ts": "templates-zero/aws-iam/tools/update-user/6fa80fb7395bb5acd46262976dcedea7839a0d1ed284a00bf9296076760b8e90.ts"
-            }
-        },
-        {
-            "type": "tool",
-            "name": "upload-signing-certificate",
-            "integrationId": "aws-iam",
-            "description": "Upload an X.509 public signing certificate and associate it with an IAM user or the access-key principal. The newly uploaded certificate defaults to Active.",
-            "trigger": {
-                "kind": "http"
-            },
-            "requires": {
-                "connection": true,
-                "outbound": true,
-                "invoke": false
-            },
-            "capabilities": {
-                "usesRecords": false,
-                "usesCheckpoints": false,
-                "usesMetadata": false,
-                "usesOutbound": true,
-                "usesInvoke": false
-            },
-            "limits": {
-                "concurrency": {
-                    "perConnection": "max"
-                }
-            },
-            "input_schema_ref": "#/definitions/FunctionInput_aws_iam_uploadsigningcertificate",
-            "output_schema_ref": "#/definitions/FunctionOutput_aws_iam_uploadsigningcertificate",
-            "model_schema_refs": [],
-            "metadata_schema_ref": null,
-            "checkpoint_schema_ref": null,
-            "json_schema": {
-                "definitions": {
-                    "FunctionInput_aws_iam_uploadsigningcertificate": {
-                        "type": "object",
-                        "properties": {
-                            "userName": {
-                                "description": "IAM user to associate with the certificate; omit to target the principal identified by the signing access key, potentially root.",
-                                "type": "string",
-                                "minLength": 1,
-                                "maxLength": 128,
-                                "pattern": "^[\\w+=,.@-]+$"
-                            },
-                            "certificateBody": {
-                                "type": "string",
-                                "minLength": 1,
-                                "maxLength": 16384,
-                                "pattern": "^[\\u0009\\u000A\\u000D\\u0020-\\u00FF]+$",
-                                "description": "Exact public X.509 certificate text, normally PEM including BEGIN/END CERTIFICATE lines. Do not supply a private key or base64-encode the whole PEM again."
-                            }
-                        },
-                        "required": [
-                            "certificateBody"
-                        ],
-                        "additionalProperties": false,
-                        "description": "Public signing certificate and optional IAM user association."
-                    },
-                    "FunctionOutput_aws_iam_uploadsigningcertificate": {
-                        "type": "object",
-                        "properties": {
-                            "id": {
-                                "type": "string",
-                                "description": "Opaque signing-certificate ID to use as signingCertificateId in updates."
-                            },
-                            "status": {
-                                "type": "string",
-                                "description": "AWS certificate status, normally Active on upload; other documented states include Inactive and Expired."
-                            },
-                            "userName": {
-                                "type": "string",
-                                "description": "User name associated with the uploaded certificate, as returned by AWS."
-                            },
-                            "uploadedAt": {
-                                "description": "Upload instant normalized to UTC when AWS supplies it.",
-                                "type": "string",
-                                "format": "date-time",
-                                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
-                            },
-                            "certificateBody": {
-                                "type": "string",
-                                "description": "Public certificate text returned by AWS after XML entity decoding; PEM content remains PEM."
-                            }
-                        },
-                        "required": [
-                            "id",
-                            "status",
-                            "userName",
-                            "certificateBody"
-                        ],
-                        "additionalProperties": false,
-                        "description": "The uploaded signing certificate returned by AWS, without its XML envelope."
-                    }
-                }
-            },
-            "tags": {
-                "read_only_hint": "false",
-                "destructive_hint": "false",
-                "idempotent_hint": "false",
-                "instructions": "Supply only the public certificate, never its private key. Provide userName to target a specific user; omit it only to deliberately use AWS's access-key-principal targeting, which can include root. The certificate is Active by default. Use `update-signing-certificate` with the returned id to change its status. A duplicate upload is not a safe retry strategy.",
-                "required_scopes": {
-                    "all": [
-                        "iam:UploadSigningCertificate"
-                    ]
-                }
-            },
-            "filePath": "./aws-iam/tools/upload-signing-certificate.ts",
-            "version": "ee0fc14a2e6c34acdaa7ebd594a92d42e907acedecb4e57c62a38d099bb09188",
-            "location": {
-                "js": "templates-zero/aws-iam/tools/upload-signing-certificate/ee0fc14a2e6c34acdaa7ebd594a92d42e907acedecb4e57c62a38d099bb09188.cjs",
-                "ts": "templates-zero/aws-iam/tools/upload-signing-certificate/ee0fc14a2e6c34acdaa7ebd594a92d42e907acedecb4e57c62a38d099bb09188.ts"
-            }
-        }
-    ],
+    "functions": [],
     "sdkVersion": "0.72.6"
 }

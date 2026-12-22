@@ -2,180 +2,54 @@
 
 | Function name | Description | Type |
 | - | - | - |
-| `sync-activity-logs` | Make workspace admin audit events available as replicated records with actor details and event-specific metadata. | [Sync](/guides/syncs/sync-functions) |
-| `sync-admins` | Make workspace teammate identities, team memberships, assigned roles, and availability available as replicated admin records. | [Sync](/guides/syncs/sync-functions) |
-| `sync-articles` | Replicated article content, translations, placement and publication configuration for the connected workspace. | [Sync](/guides/syncs/sync-functions) |
-| `sync-away-status-reasons` | Replicated away-status reason configuration, including soft-deleted entries and phone-status associations. | [Sync](/guides/syncs/sync-functions) |
-| `sync-calls` | Phone call records with lifecycle state, participant and conversation references, call timing, and media API locators. | [Sync](/guides/syncs/sync-functions) |
-| `sync-collections` | Help Center collection records containing hierarchy, default-language metadata, localized content, and content timestamps. | [Sync](/guides/syncs/sync-functions) |
-| `sync-companies` | Intercom company records with immutable application identifiers, business attributes, plan and tag summaries, notes, and company instants. | [Sync](/guides/syncs/sync-functions) |
-| `sync-contact-activities` | Make workspace contact lifecycle events available as records, including merge targets and recorded failure reasons. | [Sync](/guides/syncs/sync-functions) |
-| `sync-contacts` | Make workspace users and leads available as contact profile records, including custom attributes, consent preferences, ownership, and lifecycle timestamps. | [Sync](/guides/syncs/sync-functions) |
-| `sync-conversation-attributes` | Conversation attribute definitions, including archive state, visibility, type-specific settings and selectable options. | [Sync](/guides/syncs/sync-functions) |
-| `sync-conversations` | Conversation summary records with lifecycle, participants, assignment, initial message content and extensible business metadata. | [Sync](/guides/syncs/sync-functions) |
-| `sync-data-attributes` | Standard and custom contact/company field definitions with field paths, types, writability, choices and archive metadata. | [Sync](/guides/syncs/sync-functions) |
-| `sync-deleted-contacts` | Make inactive contact records available with distinct archived, blocked, merged, pending-deletion, and permanently-deleted statuses. | [Sync](/guides/syncs/sync-functions) |
-| `sync-deleted-conversations` | Deleted-conversation audit records containing conversation identity, deletion instant and reporting-retention status. | [Sync](/guides/syncs/sync-functions) |
-| `sync-folders` | Content-folder metadata records with parent relationships, content counts, and creation and modification instants. | [Sync](/guides/syncs/sync-functions) |
-| `sync-help-centers` | Workspace Help Center records including domain, available locales, default-center status, website state, and metadata. | [Sync](/guides/syncs/sync-functions) |
-| `sync-internal-articles` | Make internal article content, ownership, targeting, tags and AI availability available as replicated records. | [Sync](/guides/syncs/sync-functions) |
-| `sync-macros` | Make saved-reply macros available as records retaining their HTML and plain-text templates and visibility settings. | [Sync](/guides/syncs/sync-functions) |
-| `sync-notes` | Notes attached to one configured contact or company, including stored content and author identity. | [Sync](/guides/syncs/sync-functions) |
-| `sync-roles` | All workspace role definitions, including names and descriptions rather than only assigned roles. | [Sync](/guides/syncs/sync-functions) |
-| `sync-segments` | Contact and company segment metadata with decoded names and explicit collection type, not segment rules or members. | [Sync](/guides/syncs/sync-functions) |
-| `sync-subscription-types` | Make workspace communication subscription definitions available as records with consent modes, channels, and localized details. | [Sync](/guides/syncs/sync-functions) |
-| `sync-tags` | Make workspace tag definitions available as records. | [Sync](/guides/syncs/sync-functions) |
-| `sync-teams` | Make workspace teams, admin memberships, and assignment configuration available as records. | [Sync](/guides/syncs/sync-functions) |
-| `sync-ticket-states` | Make workspace ticket state definitions, labels, archive status, and type references available as records. | [Sync](/guides/syncs/sync-functions) |
-| `sync-ticket-type-attributes` | Make ticket type field definitions available as records, including ownership, input options, requiredness, visibility, and lifecycle. | [Sync](/guides/syncs/sync-functions) |
-| `sync-ticket-types` | Make ticket type metadata, lifecycle, and state and attribute references available as records. | [Sync](/guides/syncs/sync-functions) |
-| `sync-tickets` | Make workspace ticket records available with identity, content, custom attributes, lifecycle state, assignment and affected contact references. This dataset excludes ticket message history and ticket-type configuration. | [Sync](/guides/syncs/sync-functions) |
-| `add-contact-to-company` | Associate an existing contact with an existing company without removing its other company associations. | [Tool](/guides/tools/customize-tools) |
-| `add-contact-to-conversation` | Add a conversation participant by Intercom ID, external ID or email, creating a lead if no contact matches the email. | [Tool](/guides/tools/customize-tools) |
-| `add-conversation-to-tracker-ticket` | Associate a regular conversation or converted customer-ticket conversation with an existing tracker ticket. | [Tool](/guides/tools/customize-tools) |
-| `add-tag-to-article` | Associate an existing workspace tag with an article, optionally attributing the action to a teammate. | [Tool](/guides/tools/customize-tools) |
-| `add-tag-to-company` | Associate a named tag with one company, creating the tag if it is missing. | [Tool](/guides/tools/customize-tools) |
-| `add-tag-to-contact` | Associate an existing tag with a contact. | [Tool](/guides/tools/customize-tools) |
-| `add-tag-to-conversation` | Associate an existing tag with a conversation on behalf of an admin. | [Tool](/guides/tools/customize-tools) |
-| `add-tag-to-internal-article` | Associate an existing workspace tag with an internal article, optionally attributing the application to a teammate. | [Tool](/guides/tools/customize-tools) |
-| `add-tag-to-ticket` | Associate an existing tag with a ticket on behalf of an admin. | [Tool](/guides/tools/customize-tools) |
-| `archive-contact` | Move a contact to its archived lifecycle state rather than deleting it. | [Tool](/guides/tools/customize-tools) |
-| `batch-add-tag-to-companies` | Apply one named tag to up to 100 companies in one native request, creating the tag if missing. | [Tool](/guides/tools/customize-tools) |
-| `batch-add-tag-to-contacts` | Apply one named tag to up to 100 contacts using the native multiple-user tagging operation. | [Tool](/guides/tools/customize-tools) |
-| `batch-create-contacts` | Submit up to 100 strict contact creations to an asynchronous job, with optional company associations and tags. | [Tool](/guides/tools/customize-tools) |
-| `batch-delete-contacts` | Submit permanent deletion of up to 100 contacts as an asynchronous job. | [Tool](/guides/tools/customize-tools) |
-| `batch-get-conversation-calls` | Get calls and available transcripts for up to 20 conversations in one native read. | [Tool](/guides/tools/customize-tools) |
-| `batch-remove-tag-from-companies` | Remove one named tag from up to 100 companies in one native request without deleting resources. | [Tool](/guides/tools/customize-tools) |
-| `batch-update-contacts` | Submit partial profile, tag, and company-association updates for up to 100 contacts as a background job. | [Tool](/guides/tools/customize-tools) |
-| `create-article` | Create a draft or published article with localized HTML or Markdown, placement, Fin targeting and optional publication scheduling. | [Tool](/guides/tools/customize-tools) |
-| `create-collection` | Create a Help Center collection with optional parent, icon, description, and localized content. | [Tool](/guides/tools/customize-tools) |
-| `create-contact` | Create a user or lead with profile attributes and communication preferences. | [Tool](/guides/tools/customize-tools) |
-| `create-conversation` | Create an in-app conversation on behalf of a contact, including an optional historical creation time and image attachments. | [Tool](/guides/tools/customize-tools) |
-| `create-conversation-note` | Add a private teammate note to a conversation, optionally with HTML formatting and attachments. | [Tool](/guides/tools/customize-tools) |
-| `create-folder` | Create a content folder, optionally nested under another folder. | [Tool](/guides/tools/customize-tools) |
-| `create-internal-article` | Create an internal article with HTML or Markdown content, ownership, audience targeting and AI availability. | [Tool](/guides/tools/customize-tools) |
-| `create-note` | Create a note attached to one contact or company, optionally attributed to a specified admin. | [Tool](/guides/tools/customize-tools) |
-| `create-queued-ticket` | Submit one ticket for asynchronous creation and return the job receipt without waiting for completion. | [Tool](/guides/tools/customize-tools) |
-| `create-ticket` | Create a ticket for one contact, optionally assigning it and associating a company or conversation. | [Tool](/guides/tools/customize-tools) |
-| `create-ticket-from-conversation` | Convert an existing conversation into a ticket with a selected ticket type, optional initial state and ticket attributes. | [Tool](/guides/tools/customize-tools) |
-| `create-ticket-note` | Create an internal teammate note on a ticket, optionally cross-posting it to linked conversations on a back-office ticket. | [Tool](/guides/tools/customize-tools) |
-| `create-ticket-type` | Create a ticket type with its default title and description attributes. | [Tool](/guides/tools/customize-tools) |
-| `create-ticket-type-attribute` | Create a field on a ticket type with data type, text/list/file options, visibility, and requiredness. | [Tool](/guides/tools/customize-tools) |
-| `delete-article` | Delete an article, rather than merely unpublishing it. Recovery is not documented. | [Tool](/guides/tools/customize-tools) |
-| `delete-collection` | Delete a Help Center collection by ID. | [Tool](/guides/tools/customize-tools) |
-| `delete-company` | Request Intercom company deletion: the record is retained, while all its contacts are permanently detached in the background without deleting those contacts. | [Tool](/guides/tools/customize-tools) |
-| `delete-contact` | Delete a single contact; use archiving when a restorable lifecycle action is wanted. | [Tool](/guides/tools/customize-tools) |
-| `delete-conversation` | Delete a conversation, either retaining reporting metrics or removing the conversation and all its reporting data. | [Tool](/guides/tools/customize-tools) |
-| `delete-conversation-part-content` | Redact a body-bearing conversation part while retaining its conversation context. | [Tool](/guides/tools/customize-tools) |
-| `delete-conversation-source-content` | Redact the initial contact-created source message of a conversation without deleting the whole thread. | [Tool](/guides/tools/customize-tools) |
-| `delete-folder` | Delete an empty content folder. Folders synchronized from an external source cannot be deleted this way. | [Tool](/guides/tools/customize-tools) |
-| `delete-internal-article` | Delete one internal article rather than archive it. Recovery is not documented. | [Tool](/guides/tools/customize-tools) |
-| `delete-note` | Delete a contact or company note; no restoration mechanism is documented. | [Tool](/guides/tools/customize-tools) |
-| `delete-tag` | Delete a workspace tag definition. Dependent objects can prevent deletion; no restore operation is documented. | [Tool](/guides/tools/customize-tools) |
-| `delete-ticket` | Permanently delete a ticket and its sensitive content from the Inbox. Reporting retains a potentially incomplete ticket record. | [Tool](/guides/tools/customize-tools) |
-| `enable-contact-blocking` | Block one contact and archive that contact's conversations. | [Tool](/guides/tools/customize-tools) |
-| `get-admin` | Get one workspace teammate's identity, role, teams, and availability. | [Tool](/guides/tools/customize-tools) |
-| `get-article` | Get an article's current content, publication configuration, translations, tags and usage statistics. | [Tool](/guides/tools/customize-tools) |
-| `get-article-draft` | Read a published article rendered with its staged draft content, without changing the live article. | [Tool](/guides/tools/customize-tools) |
-| `get-collection` | Retrieve a Help Center collection, its hierarchy, default-language content, localized content, and timestamps. | [Tool](/guides/tools/customize-tools) |
-| `get-company` | Get a company by its Intercom ID, application-defined company ID, or exact name. | [Tool](/guides/tools/customize-tools) |
-| `get-contact` | Retrieve a contact by Intercom ID, or a user by its application-defined external ID. | [Tool](/guides/tools/customize-tools) |
-| `get-contact-batch-job` | Inspect aggregate progress of a native contact create, update, or delete job. | [Tool](/guides/tools/customize-tools) |
-| `get-contact-merge-preview` | Preview merge eligibility, attribute resolution, and relationship reassignments without modifying contacts. | [Tool](/guides/tools/customize-tools) |
-| `get-conversation` | Get conversation details and up to the 500 most recent conversation parts, optionally with translations and QA results. | [Tool](/guides/tools/customize-tools) |
-| `get-current-admin` | Identify the connected admin and their workspace, including email verification and workspace region. | [Tool](/guides/tools/customize-tools) |
-| `get-folder` | Retrieve a content folder's metadata, parent relationship, content count, and timestamps. | [Tool](/guides/tools/customize-tools) |
-| `get-help-center` | Retrieve one Help Center's domain, locales, website state, and workspace metadata. | [Tool](/guides/tools/customize-tools) |
-| `get-internal-article` | Get one internal article's content, ownership, targeting, tags and AI availability. | [Tool](/guides/tools/customize-tools) |
-| `get-macro` | Get one saved-reply macro visible to the authenticated teammate. | [Tool](/guides/tools/customize-tools) |
-| `get-note` | Get a note's content, parent references, creation time, and author identity. | [Tool](/guides/tools/customize-tools) |
-| `get-segment` | Get segment metadata by ID, optionally requesting its provider contact count. | [Tool](/guides/tools/customize-tools) |
-| `get-tag` | Get a workspace tag definition by ID. | [Tool](/guides/tools/customize-tools) |
-| `get-ticket` | Get a ticket's content, state, assignment, contact references, available history and linked objects using its internal identifier. | [Tool](/guides/tools/customize-tools) |
-| `get-ticket-type` | Get one ticket type's metadata and state and attribute references. | [Tool](/guides/tools/customize-tools) |
-| `get-ticket-type-attribute` | Get one field definition from its owning ticket type. | [Tool](/guides/tools/customize-tools) |
-| `list-activity-log-event-types` | List valid audit event type names for admin activity-log searches. | [Tool](/guides/tools/customize-tools) |
-| `list-activity-logs` | List one page of workspace admin audit events in a time interval. | [Tool](/guides/tools/customize-tools) |
-| `list-admins` | List workspace teammate accounts with identity, availability, teams, roles, and avatar information. | [Tool](/guides/tools/customize-tools) |
-| `list-article-versions` | Browse one newest-first page of an article's version metadata, optionally for a locale. | [Tool](/guides/tools/customize-tools) |
-| `list-articles` | Browse one page of workspace articles, most recently updated first. | [Tool](/guides/tools/customize-tools) |
-| `list-away-status-reasons` | List all workspace away-status reasons, including soft-deleted reasons and phone-status associations. | [Tool](/guides/tools/customize-tools) |
-| `list-calls` | Browse one page of phone calls with state, participant references, times, and media API locators. | [Tool](/guides/tools/customize-tools) |
-| `list-collections` | Browse one page of Help Center collections, optionally restricted to one Help Center. | [Tool](/guides/tools/customize-tools) |
-| `list-companies` | Browse one page of companies, optionally filtered by a tag or segment. | [Tool](/guides/tools/customize-tools) |
-| `list-company-contacts` | Browse one page of contacts attached to a company, optionally including recent merge history. | [Tool](/guides/tools/customize-tools) |
-| `list-company-segments` | List the segments actually attached to a company, rather than the always-empty preview in company records. | [Tool](/guides/tools/customize-tools) |
-| `list-contact-activities` | Return one oldest-first page of workspace contact lifecycle activities. | [Tool](/guides/tools/customize-tools) |
-| `list-contact-banners` | Get banners a contact currently matches for immediate display, recording an impression for every returned banner. | [Tool](/guides/tools/customize-tools) |
-| `list-contact-companies` | Return one page of company memberships for a contact, ordered by company last activity. | [Tool](/guides/tools/customize-tools) |
-| `list-contact-granted-companies` | Return one page of application-defined company IDs whose tickets a contact may read in the customer portal. | [Tool](/guides/tools/customize-tools) |
-| `list-contact-merge-history` | Return one page of merge history for a user contact, beyond the ten-entry profile preview. | [Tool](/guides/tools/customize-tools) |
-| `list-contact-segments` | List segments associated with one contact. | [Tool](/guides/tools/customize-tools) |
-| `list-contact-subscription-types` | List communication subscription types for which a contact has explicitly opted in or out, excluding default preferences. | [Tool](/guides/tools/customize-tools) |
-| `list-contact-tags` | List a contact's tags, including application time and applying-admin reference when returned. | [Tool](/guides/tools/customize-tools) |
-| `list-contacts` | Return one page of workspace user and lead profiles, excluding merged source contacts. | [Tool](/guides/tools/customize-tools) |
-| `list-conversation-attributes` | List conversation attribute definitions and their type-specific settings and options. | [Tool](/guides/tools/customize-tools) |
-| `list-conversation-calls` | List a conversation's calls with available transcript turns and transcript status. | [Tool](/guides/tools/customize-tools) |
-| `list-conversation-handling-events` | List the pause and resume events recorded when teammates handle a conversation. | [Tool](/guides/tools/customize-tools) |
-| `list-conversation-hitl-events` | List recorded Fin human-in-the-loop consultation events, including drafts, teammate feedback, revisions and outcomes. | [Tool](/guides/tools/customize-tools) |
-| `list-conversation-team-handling-segments` | List periods of active conversation handling attributed to the team assigned during each period, without teammate identity. | [Tool](/guides/tools/customize-tools) |
-| `list-conversations` | Return one page of conversation summaries with participants, assignment, initial content and optional quality results. | [Tool](/guides/tools/customize-tools) |
-| `list-data-attributes` | List standard and custom contact/company data attribute definitions, optionally including archived definitions. | [Tool](/guides/tools/customize-tools) |
-| `list-deleted-contacts` | Return one page of inactive contact records, preserving archived, blocked, merged, pending-deletion, and permanently-deleted distinctions. | [Tool](/guides/tools/customize-tools) |
-| `list-deleted-conversations` | Return one page of deleted conversation IDs with deletion instants and reporting-retention status. | [Tool](/guides/tools/customize-tools) |
-| `list-fin-voice-calls` | List all matched Fin Voice call references for one conversation. | [Tool](/guides/tools/customize-tools) |
-| `list-folders` | Browse one page of content folders, optionally limited to the direct children of one folder. | [Tool](/guides/tools/customize-tools) |
-| `list-help-centers` | List workspace Help Centers with their domains, locales, website state, and workspace metadata. | [Tool](/guides/tools/customize-tools) |
-| `list-internal-articles` | Browse one page of internal knowledge articles with content, targeting, tags and AI availability. | [Tool](/guides/tools/customize-tools) |
-| `list-macros` | Browse a page of saved-reply macros, optionally limited to those updated after an instant. | [Tool](/guides/tools/customize-tools) |
-| `list-notes` | List one page of contact or company notes with selectable ID ordering. | [Tool](/guides/tools/customize-tools) |
-| `list-roles` | List every workspace role, including unassigned roles and descriptions. | [Tool](/guides/tools/customize-tools) |
-| `list-segments` | List contact or company segment metadata, optionally with provider contact counts. | [Tool](/guides/tools/customize-tools) |
-| `list-side-conversations` | Return one page of a conversation's internal side threads and their message parts. | [Tool](/guides/tools/customize-tools) |
-| `list-subscription-types` | List workspace communication subscription types with consent modes, supported channels, and localized details. | [Tool](/guides/tools/customize-tools) |
-| `list-tags` | List tag definitions in the connected workspace. | [Tool](/guides/tools/customize-tools) |
-| `list-teams` | List teams with admin memberships and assignment configuration. | [Tool](/guides/tools/customize-tools) |
-| `list-ticket-states` | List ticket state definitions with internal and customer-facing labels and associated ticket type IDs. | [Tool](/guides/tools/customize-tools) |
-| `list-ticket-type-attributes` | List field definitions for one ticket type, including options, visibility, requiredness, and archive status. | [Tool](/guides/tools/customize-tools) |
-| `list-ticket-types` | List ticket type definitions with lifecycle, category, and state and attribute references. | [Tool](/guides/tools/customize-tools) |
-| `list-tickets` | Browse one page of workspace tickets without building a search expression. | [Tool](/guides/tools/customize-tools) |
-| `move-collection` | Relocate a collection within its current Help Center while retaining its identity and metadata. | [Tool](/guides/tools/customize-tools) |
-| `move-folder` | Relocate a content folder beneath another folder or to the top level without changing its identity. | [Tool](/guides/tools/customize-tools) |
-| `remove-contact-from-company` | Detach one contact from one company without deleting either resource or removing other company memberships. | [Tool](/guides/tools/customize-tools) |
-| `remove-contact-from-conversation` | Remove a contact's membership in a group conversation on behalf of a teammate, without deleting the contact. | [Tool](/guides/tools/customize-tools) |
-| `remove-conversation-from-tracker-ticket` | Remove a tracker ticket's association with a regular or converted customer-ticket conversation without deleting either resource. | [Tool](/guides/tools/customize-tools) |
-| `remove-tag-from-article` | Remove a tag association without deleting either the article or the workspace tag. | [Tool](/guides/tools/customize-tools) |
-| `remove-tag-from-company` | Remove a named tag association from a company, preserving both resources. | [Tool](/guides/tools/customize-tools) |
-| `remove-tag-from-contact` | Detach a tag from one contact without deleting either resource. | [Tool](/guides/tools/customize-tools) |
-| `remove-tag-from-conversation` | Detach a tag from a conversation on behalf of an admin without deleting the tag or conversation. | [Tool](/guides/tools/customize-tools) |
-| `remove-tag-from-internal-article` | Remove a tag association without deleting the internal article or tag. | [Tool](/guides/tools/customize-tools) |
-| `remove-tag-from-ticket` | Remove a tag association from a ticket on behalf of an admin while preserving the ticket and tag definition. | [Tool](/guides/tools/customize-tools) |
-| `reply-to-conversation` | Add a conversation reply as a teammate or on behalf of a contact, including image/file attachments and Messenger quick-reply options. | [Tool](/guides/tools/customize-tools) |
-| `reply-to-ticket` | Add an admin reply or a reply on behalf of a contact to an existing ticket, with optional quick replies and attachments. | [Tool](/guides/tools/customize-tools) |
-| `restore-contact` | Restore an archived contact to the unarchived state; this is not an undelete operation. | [Tool](/guides/tools/customize-tools) |
-| `search-activity-logs` | Find one page of workspace admin audit events matching event types and a time interval. | [Tool](/guides/tools/customize-tools) |
-| `search-articles` | Find articles by content phrase, publication state and Help Center, returning one page with optional highlighted matches. | [Tool](/guides/tools/customize-tools) |
-| `search-companies` | Find one page of companies using attribute comparisons and nested all/any groups. | [Tool](/guides/tools/customize-tools) |
-| `search-tickets` | Find one page of tickets using typed attribute comparisons combined with AND and OR groups. | [Tool](/guides/tools/customize-tools) |
-| `send-message` | Send a new admin-initiated email or in-app message to existing Intercom contacts. | [Tool](/guides/tools/customize-tools) |
-| `update-article` | Partially edit article content, translations, placement, Fin targeting, availability, publication state or a pending schedule. | [Tool](/guides/tools/customize-tools) |
-| `update-article-draft` | Stage partial text and author changes over published article content without modifying the live article. | [Tool](/guides/tools/customize-tools) |
-| `update-article-publication-from-draft` | Promote staged article text to live content, selecting locales explicitly on multilingual workspaces. | [Tool](/guides/tools/customize-tools) |
-| `update-collection` | Partially modify a collection's content, icon, translations, or parent while preserving omitted values. | [Tool](/guides/tools/customize-tools) |
-| `update-company` | Partially modify an existing company by its Intercom-provisioned ID without creating a new company. | [Tool](/guides/tools/customize-tools) |
-| `update-contact` | Partially modify an existing user's or lead's profile, custom attributes, role, and communication preferences. | [Tool](/guides/tools/customize-tools) |
-| `update-contact-by-merging` | Merge a lead into a user, preserving the user identity and removing the source from active results. | [Tool](/guides/tools/customize-tools) |
-| `update-conversation` | Partially update a conversation's read status, title, company association, writable custom attributes and custom-object relationships. | [Tool](/guides/tools/customize-tools) |
-| `update-conversation-by-merging` | Merge a secondary conversation or ticket into a primary conversation, closing and linking the secondary thread. | [Tool](/guides/tools/customize-tools) |
-| `update-conversation-snooze` | Snooze a conversation until a specified future reopening instant. | [Tool](/guides/tools/customize-tools) |
-| `update-conversation-to-closed` | Close a conversation on behalf of a teammate, optionally leaving a contextual message. | [Tool](/guides/tools/customize-tools) |
-| `update-conversation-to-open` | Return a closed or snoozed conversation to the open state as a teammate. | [Tool](/guides/tools/customize-tools) |
-| `update-folder` | Partially modify a folder's name, description, emoji, or parent. | [Tool](/guides/tools/customize-tools) |
-| `update-internal-article` | Partially modify an internal article's content, ownership, folder, audience targeting or AI availability. | [Tool](/guides/tools/customize-tools) |
-| `update-tag` | Rename an existing tag while preserving its identifier. | [Tool](/guides/tools/customize-tools) |
-| `update-ticket` | Partially update ticket content, custom attributes, lifecycle, visibility, assignment, company association or snooze time. | [Tool](/guides/tools/customize-tools) |
-| `update-ticket-type` | Partially modify ticket type settings, including archive status and internal-use intent. | [Tool](/guides/tools/customize-tools) |
-| `update-ticket-type-assignment` | Change a ticket to another type in the same category and select a state for the new type, optionally overriding transferred attributes. | [Tool](/guides/tools/customize-tools) |
-| `update-ticket-type-attribute` | Partially modify a ticket type field's text, options, requiredness, visibility, or archive status without changing its data type. | [Tool](/guides/tools/customize-tools) |
-| `upsert-company` | Create or partially update a company matched by its immutable application-defined company ID. | [Tool](/guides/tools/customize-tools) |
-| `upsert-tag` | Ensure a workspace tag exists using Intercom's case-insensitive name matching. | [Tool](/guides/tools/customize-tools) |
+| `attach-contact-to-company` | Associate a contact with a company. | [Tool](/guides/tools/customize-tools) |
+| `close-conversation` | Close an open conversation | [Tool](/guides/tools/customize-tools) |
+| `create-article` | Create a Help Center article. | [Tool](/guides/tools/customize-tools) |
+| `create-company` | Create a company in Intercom. | [Tool](/guides/tools/customize-tools) |
+| `create-contact` | Create a contact (user or lead) in Intercom. | [Tool](/guides/tools/customize-tools) |
+| `create-conversation` | Start a new conversation. | [Tool](/guides/tools/customize-tools) |
+| `create-note` | Add an internal note to a contact | [Tool](/guides/tools/customize-tools) |
+| `create-tag` | Create a new tag | [Tool](/guides/tools/customize-tools) |
+| `delete-article` | Delete a Help Center article | [Tool](/guides/tools/customize-tools) |
+| `delete-company` | Delete a company by ID. | [Tool](/guides/tools/customize-tools) |
+| `delete-contact` | Delete a contact by ID | [Tool](/guides/tools/customize-tools) |
+| `detach-contact-from-company` | Remove a contact's association with a company. | [Tool](/guides/tools/customize-tools) |
+| `get-admin` | Retrieve an admin by ID. | [Tool](/guides/tools/customize-tools) |
+| `get-article` | Retrieve a Help Center article by ID. | [Tool](/guides/tools/customize-tools) |
+| `get-company` | Retrieve a company by ID. | [Tool](/guides/tools/customize-tools) |
+| `get-contact` | Retrieve a contact by ID. | [Tool](/guides/tools/customize-tools) |
+| `get-conversation` | Retrieve a conversation by ID. | [Tool](/guides/tools/customize-tools) |
+| `list-admins` | List all admins in the workspace. | [Tool](/guides/tools/customize-tools) |
+| `list-articles` | List Help Center articles with pagination. | [Tool](/guides/tools/customize-tools) |
+| `list-companies` | List companies with cursor-based pagination. | [Tool](/guides/tools/customize-tools) |
+| `list-company-contacts` | List contacts attached to a company. | [Tool](/guides/tools/customize-tools) |
+| `list-contacts` | List contacts with cursor-based pagination. | [Tool](/guides/tools/customize-tools) |
+| `list-conversations` | List conversations with cursor-based pagination. | [Tool](/guides/tools/customize-tools) |
+| `list-help-center-collections` | List top-level Help Center collections. | [Tool](/guides/tools/customize-tools) |
+| `list-notes` | List internal notes for a contact. | [Tool](/guides/tools/customize-tools) |
+| `list-tags` | List all tags in the workspace. | [Tool](/guides/tools/customize-tools) |
+| `merge-contacts` | Merge a lead into a user contact. | [Tool](/guides/tools/customize-tools) |
+| `reopen-conversation` | Reopen a closed conversation. | [Tool](/guides/tools/customize-tools) |
+| `reply-to-conversation` | Add a reply or internal note to a conversation | [Tool](/guides/tools/customize-tools) |
+| `search-contacts` | Search contacts with a structured filter query. | [Tool](/guides/tools/customize-tools) |
+| `search-conversations` | Search conversations with a structured filter query | [Tool](/guides/tools/customize-tools) |
+| `send-message` | Send an outbound message to a contact. | [Tool](/guides/tools/customize-tools) |
+| `snooze-conversation` | Snooze a conversation until a given timestamp. | [Tool](/guides/tools/customize-tools) |
+| `tag-companies` | Apply a tag to one or more companies | [Tool](/guides/tools/customize-tools) |
+| `tag-contacts` | Apply a tag to one or more contacts | [Tool](/guides/tools/customize-tools) |
+| `tag-conversation` | Apply a tag to a conversation. | [Tool](/guides/tools/customize-tools) |
+| `untag-contacts` | Remove a tag from one or more contacts | [Tool](/guides/tools/customize-tools) |
+| `untag-conversation` | Remove a tag from a conversation | [Tool](/guides/tools/customize-tools) |
+| `update-article` | Update a Help Center article | [Tool](/guides/tools/customize-tools) |
+| `update-company` | Update mutable fields on an existing company | [Tool](/guides/tools/customize-tools) |
+| `update-contact` | Update mutable fields on an existing contact. | [Tool](/guides/tools/customize-tools) |
+| `update-conversation` | Update mutable properties on a conversation such as custom attributes or read status | [Tool](/guides/tools/customize-tools) |
+| `admins` | Sync admin users from Intercom | [Sync](/guides/syncs/sync-functions) |
+| `articles` | Sync Help Center articles from Intercom | [Sync](/guides/syncs/sync-functions) |
+| `companies` | Sync company records from Intercom. | [Sync](/guides/syncs/sync-functions) |
+| `contacts` | Sync contacts (users and leads) from Intercom. | [Sync](/guides/syncs/sync-functions) |
+| `conversation-parts` | Sync conversation messages (parts) from Intercom | [Sync](/guides/syncs/sync-functions) |
+| `conversations` | Sync conversations from Intercom | [Sync](/guides/syncs/sync-functions) |
+| `help-center-collections` | Sync Help Center collections and sections from Intercom. | [Sync](/guides/syncs/sync-functions) |
+| `segments` | Sync contact segments from Intercom. | [Sync](/guides/syncs/sync-functions) |
+| `tags` | Sync tags from Intercom | [Sync](/guides/syncs/sync-functions) |

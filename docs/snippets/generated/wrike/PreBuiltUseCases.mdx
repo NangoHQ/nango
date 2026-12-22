@@ -2,161 +2,47 @@
 
 | Function name | Description | Type |
 | - | - | - |
-| `sync-approvals` | Make approvals shared with the connected user available with lifecycle states, task/folder references, review attachments, and approver decisions. | [Sync](/guides/syncs/sync-functions) |
-| `sync-attachments` | Make account task and folder attachment metadata available as records, including storage type, parent references, and version references. File bytes are not part of this dataset. | [Sync](/guides/syncs/sync-functions) |
-| `sync-comments` | A dataset of accessible account comments, preserving HTML, parent references, thread roots, and email context. | [Sync](/guides/syncs/sync-functions) |
-| `sync-contacts` | Accessible account contacts and groups with identity, account profiles, and organizational references. | [Sync](/guides/syncs/sync-functions) |
-| `sync-custom-fields` | Accessible custom-field definitions with ownership, type-specific configuration, sharing, and archive context. | [Sync](/guides/syncs/sync-functions) |
-| `sync-folders` | Make accessible Wrike folders and projects available as records with hierarchy, lifecycle scope, project ownership, and calendar dates. | [Sync](/guides/syncs/sync-functions) |
-| `sync-spaces` | Make accessible spaces, including their visibility, membership, and work schedule, available as replicated records. | [Sync](/guides/syncs/sync-functions) |
-| `sync-tasks` | Make accessible account tasks available with content, status, local schedules, assignments, relationships, and custom fields. | [Sync](/guides/syncs/sync-functions) |
-| `sync-timelogs` | Make account timelogs available as records with work dates, durations, comments, references, and available workflow states. | [Sync](/guides/syncs/sync-functions) |
-| `sync-workflows` | Make account-wide workflows, or workflows belonging to one configured space, available as replicated records including their custom statuses. | [Sync](/guides/syncs/sync-functions) |
-| `add-mirrors-to-custom-field` | Add DataHub mirror fields to an existing LinkToDatabase custom field. | [Tool](/guides/tools/customize-tools) |
-| `batch-get-approvals` | Get up to 100 known approvals in one native multi-ID request. | [Tool](/guides/tools/customize-tools) |
-| `batch-get-attachments` | Get metadata for up to 1000 attachment identifiers in one native request, optionally including earlier versions. | [Tool](/guides/tools/customize-tools) |
-| `batch-get-bookings` | Get up to 1000 bookings by ID in one native read. | [Tool](/guides/tools/customize-tools) |
-| `batch-get-budget-rates` | Get account bill and cost rates for up to 1000 users or placeholders in one native lookup. | [Tool](/guides/tools/customize-tools) |
-| `batch-get-comments` | Retrieve up to 100 comments by known IDs in one native multiple-ID read. | [Tool](/guides/tools/customize-tools) |
-| `batch-get-contact-rate-histories` | Retrieve rate-history aggregates for up to 100 contacts in one native request. | [Tool](/guides/tools/customize-tools) |
-| `batch-get-contacts` | Get up to 100 known contacts in one native read. | [Tool](/guides/tools/customize-tools) |
-| `batch-get-custom-fields` | Get up to 100 custom-field definitions by ID in one native read. | [Tool](/guides/tools/customize-tools) |
-| `batch-get-dependencies` | Get up to 1,000 known task or project dependencies in one request. | [Tool](/guides/tools/customize-tools) |
-| `batch-get-folder-financial-histories` | Get budget, planned-cost, planned-fee, actual-cost, and actual-fee history for a bounded set of folders/projects. | [Tool](/guides/tools/customize-tools) |
-| `batch-get-folders` | Get up to 1000 known folders or projects in one native read. | [Tool](/guides/tools/customize-tools) |
-| `batch-get-job-roles` | Get up to 1,000 known job roles in one native lookup. | [Tool](/guides/tools/customize-tools) |
-| `batch-get-legacy-id-mappings` | Convert up to 1000 API v2 legacy IDs of one entity type to IDs usable with the current Wrike API. | [Tool](/guides/tools/customize-tools) |
-| `batch-get-placeholders` | Get up to 1,000 known resource placeholders in one native request. | [Tool](/guides/tools/customize-tools) |
-| `batch-get-task-financial-histories` | Get planned cost, planned fees, actual cost, and actual fees histories for up to 100 tasks. | [Tool](/guides/tools/customize-tools) |
-| `batch-get-tasks` | Read up to 100 known tasks in one native request, returning task content, assignments, schedules, and custom fields. | [Tool](/guides/tools/customize-tools) |
-| `batch-get-timelogs` | Read up to 100 timelogs by ID in one native request. | [Tool](/guides/tools/customize-tools) |
-| `batch-get-webhooks` | Inspect up to 100 existing webhooks in one native request. | [Tool](/guides/tools/customize-tools) |
-| `batch-remove-project-team-members` | Exclude up to 100 users or placeholders from a project's budget-rate team settings in one native request. | [Tool](/guides/tools/customize-tools) |
-| `batch-update-budget-rates` | Update up to 100 account-level bill/cost rate entries for users and placeholders using native rate batches. | [Tool](/guides/tools/customize-tools) |
-| `batch-update-folders` | Apply the same supported partial project settings, custom-field values, or custom item type conversion to up to 100 folders/projects. | [Tool](/guides/tools/customize-tools) |
-| `batch-update-groups` | Add or remove user members across up to 20 groups with one native batch modification. Requires group-management authority. | [Tool](/guides/tools/customize-tools) |
-| `batch-update-project-budget-rates` | Update up to 100 bill/cost rate entries for users or placeholders in one project, optionally triggering rate calculations. | [Tool](/guides/tools/customize-tools) |
-| `batch-update-tasks` | Apply one shared supported patch to up to 100 tasks using Wrike's native bulk update. | [Tool](/guides/tools/customize-tools) |
-| `cancel-approval` | Cancel an approval workflow without describing it as deletion of its task, folder, or attachments. | [Tool](/guides/tools/customize-tools) |
-| `copy-folder` | Copy a bounded folder/project subtree beneath a chosen parent while controlling copied content, assignments, statuses, and rescheduling. | [Tool](/guides/tools/customize-tools) |
-| `create-approval` | Create an approval on a task or folder/project, optionally assigning approvers and attachments. API-created approvals do not invoke workflow automation. | [Tool](/guides/tools/customize-tools) |
-| `create-booking` | Create a resource booking in a folder or project with a calendar schedule and optional responsible resource and effort. | [Tool](/guides/tools/customize-tools) |
-| `create-comment` | Post a comment on a task or folder/project as the connected user. | [Tool](/guides/tools/customize-tools) |
-| `create-custom-field` | Create an account- or space-level custom-field definition with type-specific settings and access rules. | [Tool](/guides/tools/customize-tools) |
-| `create-equipment` | Create an equipment resource in the connected account. | [Tool](/guides/tools/customize-tools) |
-| `create-folder` | Create a folder or project beneath an existing folder, with optional sharing, custom fields, and project settings. | [Tool](/guides/tools/customize-tools) |
-| `create-job-role` | Create an account job role with an optional short title and avatar color. | [Tool](/guides/tools/customize-tools) |
-| `create-project-dependency` | Create a directed scheduling dependency between two existing projects. | [Tool](/guides/tools/customize-tools) |
-| `create-request-form-prefill-url` | Generate a browser link to a request form with supplied answers prefilled, without submitting the form. | [Tool](/guides/tools/customize-tools) |
-| `create-task` | Create a task in a folder/project or account root, optionally as a subtask with assignments, custom fields, and a schedule. | [Tool](/guides/tools/customize-tools) |
-| `create-task-dependency` | Create a directed scheduling relationship between two tasks. | [Tool](/guides/tools/customize-tools) |
-| `create-timelog` | Record hours on a task for a calendar date, optionally on behalf of another user. | [Tool](/guides/tools/customize-tools) |
-| `create-timelog-lock-period` | Lock timelog dates for a folder/project or space and return the active locks in the requested date window. | [Tool](/guides/tools/customize-tools) |
-| `create-workflow` | Create an account-wide workflow with a name and optional description. | [Tool](/guides/tools/customize-tools) |
-| `create-workflow-custom-status` | Create a custom status in an existing workflow, choosing its lifecycle group, name, and optional display settings. | [Tool](/guides/tools/customize-tools) |
-| `delete-attachment` | Delete a task or folder attachment. Wrike-stored files are removed; documented external attachment types lose their stored link rather than their external content. | [Tool](/guides/tools/customize-tools) |
-| `delete-booking` | Delete one resource booking without deleting its parent folder, user, or placeholder. | [Tool](/guides/tools/customize-tools) |
-| `delete-comment` | Delete a comment by ID. Recovery and effects on replies are not documented. | [Tool](/guides/tools/customize-tools) |
-| `delete-dependency` | Delete a task-to-task or project-to-project dependency without deleting either endpoint. | [Tool](/guides/tools/customize-tools) |
-| `delete-folder` | Move a folder/project and eligible descendants to the Recycle Bin, preserving descendants that also have parents outside the deletion scope. | [Tool](/guides/tools/customize-tools) |
-| `delete-group` | Delete an account group. Requires group-management authority; no restoration operation is promised. | [Tool](/guides/tools/customize-tools) |
-| `delete-invitation` | Delete an account invitation by its identifier. Recovery and effects on resolved invitations are not guaranteed. | [Tool](/guides/tools/customize-tools) |
-| `delete-job-role` | Delete an account job role. The provider may retain a record with its deletion flag; no restore behavior is promised. | [Tool](/guides/tools/customize-tools) |
-| `delete-task` | Delete one task using Wrike's deletion lifecycle, with Recycle Bin recovery available through task restoration. | [Tool](/guides/tools/customize-tools) |
-| `delete-timelog` | Delete an existing time entry. No restore capability is promised. | [Tool](/guides/tools/customize-tools) |
-| `delete-timelog-lock-period` | Unlock timelog dates at a folder/project or space source and return any remaining effective locks in the requested window. | [Tool](/guides/tools/customize-tools) |
-| `delete-webhook` | Remove an existing webhook registration by ID, ending its notification delivery. No restore operation is documented. | [Tool](/guides/tools/customize-tools) |
-| `disable-folder-field-cascading` | Remove active cascading settings for selected fields on one folder or project. | [Tool](/guides/tools/customize-tools) |
-| `disable-task-field-cascading` | Remove active cascading settings for selected fields on one task. | [Tool](/guides/tools/customize-tools) |
-| `disable-webhook` | Suspend an existing webhook so it stops sending notifications, without deleting its registration. | [Tool](/guides/tools/customize-tools) |
-| `download-attachment` | Download the exact bytes of a Wrike-downloadable attachment, up to 1 MiB, as base64. | [Tool](/guides/tools/customize-tools) |
-| `download-attachment-preview` | Download an available attachment preview with a supported dimension preset, bounded to 1 MiB. | [Tool](/guides/tools/customize-tools) |
-| `enable-folder-field-cascading` | Enable and trigger field cascading for selected fields on one folder or project. | [Tool](/guides/tools/customize-tools) |
-| `enable-task-field-cascading` | Enable and trigger field cascading for selected fields on one task. | [Tool](/guides/tools/customize-tools) |
-| `get-account` | Get the connected Wrike account's identity, calendar preferences, application metadata, and available subscription information. | [Tool](/guides/tools/customize-tools) |
-| `get-api-version` | Get the current Wrike API major and minor version numbers. | [Tool](/guides/tools/customize-tools) |
-| `get-approval` | Get an approval by its identifier, including approvers' decisions and associated work item. | [Tool](/guides/tools/customize-tools) |
-| `get-attachment` | Get metadata for one attachment by its identifier. | [Tool](/guides/tools/customize-tools) |
-| `get-attachment-url` | Get an access URL for a Wrike or external attachment, with a video playlist URL when supplied. | [Tool](/guides/tools/customize-tools) |
-| `get-booking` | Get a booking's resource, calendar schedule, and effort allocation by ID. | [Tool](/guides/tools/customize-tools) |
-| `get-budget-rates` | Get account budget bill and cost rates for one user contact or placeholder, including inheritance source and scope. | [Tool](/guides/tools/customize-tools) |
-| `get-comment` | Get one comment by its ID, including email comments. | [Tool](/guides/tools/customize-tools) |
-| `get-contact` | Get a known contact's directory details and optional current rates. | [Tool](/guides/tools/customize-tools) |
-| `get-contact-rate-history` | Get one contact's bill-rate and cost-rate history without inventing a timezone for effective dates. | [Tool](/guides/tools/customize-tools) |
-| `get-custom-field` | Get one custom-field definition, including its type settings, sharing, and optional usage statistics. | [Tool](/guides/tools/customize-tools) |
-| `get-dependency` | Get the endpoints, relation, and lag of one task-to-task or project-to-project dependency. | [Tool](/guides/tools/customize-tools) |
-| `get-folder` | Get details of one folder or project by its folder ID. | [Tool](/guides/tools/customize-tools) |
-| `get-folder-rollup-settings` | Get the rollup field settings for one folder or project without including descendant folders. | [Tool](/guides/tools/customize-tools) |
-| `get-group` | Get a group's membership, hierarchy, avatar, and application metadata. | [Tool](/guides/tools/customize-tools) |
-| `get-group-deletion-eligibility` | Check whether Wrike permits deleting a group without deleting it. Requires the same group-management authority as deletion. | [Tool](/guides/tools/customize-tools) |
-| `get-job-role` | Get one job role by its known identifier. | [Tool](/guides/tools/customize-tools) |
-| `get-placeholder` | Get one resource placeholder by its identifier. | [Tool](/guides/tools/customize-tools) |
-| `get-request-form` | Get a request form's pages, questions, choices, validation hints, and optional account/space usage statistics. | [Tool](/guides/tools/customize-tools) |
-| `get-space` | Get a space's membership, visibility, workflows, and work schedule by ID. | [Tool](/guides/tools/customize-tools) |
-| `get-task` | Get a task's content, lifecycle, schedule, assignments, relationships, custom fields, and effort details. | [Tool](/guides/tools/customize-tools) |
-| `get-task-financial-history` | Get one task's planned and actual cost and fee value histories. | [Tool](/guides/tools/customize-tools) |
-| `get-task-rollup-settings` | Get one task's field rollup configuration, optionally selecting field configurations. | [Tool](/guides/tools/customize-tools) |
-| `get-timelog` | Get one time entry by ID, including available approval, billing, export, lock, and financial information. | [Tool](/guides/tools/customize-tools) |
-| `get-timesheet-submission-rule` | Get timesheet submission settings for one work schedule. | [Tool](/guides/tools/customize-tools) |
-| `get-user` | Get a user's identity, contact details, account profiles, metadata, and group membership details when returned. | [Tool](/guides/tools/customize-tools) |
-| `list-access-roles` | List the access roles available through the connected Wrike account. | [Tool](/guides/tools/customize-tools) |
-| `list-approvals` | List one page of approvals shared with the connected user, or all approvals on a specified task or folder/project. | [Tool](/guides/tools/customize-tools) |
-| `list-attachments` | List attachment metadata for the account, one folder, or one task, optionally including earlier versions and download links. | [Tool](/guides/tools/customize-tools) |
-| `list-bookings` | List resource bookings across the account or within a folder, with date and responsible-resource filters. | [Tool](/guides/tools/customize-tools) |
-| `list-colors` | List Wrike color names and their hexadecimal codes. | [Tool](/guides/tools/customize-tools) |
-| `list-comments` | List comments in the account or on one task or folder, including email comments when requested. | [Tool](/guides/tools/customize-tools) |
-| `list-contacts` | List account contacts and groups, optionally filtered by name, email, status, type, metadata, or custom fields. | [Tool](/guides/tools/customize-tools) |
-| `list-custom-fields` | List custom-field definitions in the account or a space, including type and configuration. | [Tool](/guides/tools/customize-tools) |
-| `list-custom-item-types` | List custom item types belonging to the account or a selected space. | [Tool](/guides/tools/customize-tools) |
-| `list-folder-blueprints` | List the account-level or a selected space's folder blueprint tree, optionally filtered by permalink and account-level title or custom fields. | [Tool](/guides/tools/customize-tools) |
-| `list-folder-rollup-settings` | List one page of rollup configurations for a folder/project and its descendant folders. | [Tool](/guides/tools/customize-tools) |
-| `list-folders` | List one page of accessible folders and projects in the account or within a specified folder or space. | [Tool](/guides/tools/customize-tools) |
-| `list-groups` | List one page of account groups, optionally matching application-isolated metadata. | [Tool](/guides/tools/customize-tools) |
-| `list-invitations` | List invitations for the connected Wrike account, including their resolution state and invited user type. | [Tool](/guides/tools/customize-tools) |
-| `list-job-roles` | List all job roles in the connected account. | [Tool](/guides/tools/customize-tools) |
-| `list-placeholders` | List account resource placeholders and their associated job roles. | [Tool](/guides/tools/customize-tools) |
-| `list-project-budget-rates` | List the returned hourly bill and cost rates for a project's team members. | [Tool](/guides/tools/customize-tools) |
-| `list-project-dependencies` | List project-to-project dependency relationships for a known project. | [Tool](/guides/tools/customize-tools) |
-| `list-request-forms` | List one page of request form summaries from the connected account. | [Tool](/guides/tools/customize-tools) |
-| `list-space-request-forms` | List one page of request form summaries within a specified Wrike space. | [Tool](/guides/tools/customize-tools) |
-| `list-spaces` | List accessible spaces, optionally including archived spaces and filtering by membership, title, or access type. | [Tool](/guides/tools/customize-tools) |
-| `list-task-blueprints` | List account-level task blueprints or task blueprints in one space, optionally matching a permalink or account-level title. | [Tool](/guides/tools/customize-tools) |
-| `list-task-dependencies` | List the dependency relationships connected to a known task. | [Tool](/guides/tools/customize-tools) |
-| `list-tasks` | List one page of tasks in the account, a folder/project, or a space with task filters and ordering. | [Tool](/guides/tools/customize-tools) |
-| `list-timelog-categories` | List the account's timelog categories, including their ordering and hidden state. | [Tool](/guides/tools/customize-tools) |
-| `list-timelog-lock-periods` | List timelog lock periods affecting a folder/project, space, or task for a requested date window. | [Tool](/guides/tools/customize-tools) |
-| `list-timelogs` | List one page of timelogs across the account or for a task, folder, user, or category, with time, billing, export, and approval filters. | [Tool](/guides/tools/customize-tools) |
-| `list-timesheet-submission-rules` | List the account's timesheet submission rules by work schedule. | [Tool](/guides/tools/customize-tools) |
-| `list-timesheets` | List existing timesheets with their rows, time summaries, and approval information, optionally filtered by users, period starts, approval states, and timeframes. | [Tool](/guides/tools/customize-tools) |
-| `list-user-types` | List the account's user types and their descriptions. | [Tool](/guides/tools/customize-tools) |
-| `list-webhooks` | Inspect webhooks created under the API application associated with the connection, including destination URLs and current states. | [Tool](/guides/tools/customize-tools) |
-| `list-workflows` | List account-wide workflows or workflows for a specific space, including custom statuses and optional usage statistics. | [Tool](/guides/tools/customize-tools) |
-| `move-custom-field` | Move a custom-field definition between account and space ownership. | [Tool](/guides/tools/customize-tools) |
-| `remove-mirrors-from-custom-field` | Remove specified mirrors from a LinkToDatabase custom field. | [Tool](/guides/tools/customize-tools) |
-| `remove-project-team-member` | Exclude one user or placeholder from a project's budget-rate team settings without deleting the underlying person or placeholder. | [Tool](/guides/tools/customize-tools) |
-| `restore-folder` | Restore a folder or project from the Recycle Bin without changing its ID. | [Tool](/guides/tools/customize-tools) |
-| `restore-task` | Restore a task from Wrike's Recycle Bin. | [Tool](/guides/tools/customize-tools) |
-| `search-ediscovery-entities` | Search selected Wrike entity kinds for an eDiscovery report, optionally limited by terms and target user. | [Tool](/guides/tools/customize-tools) |
-| `send-invitation` | Ask Wrike to resend an existing account invitation without changing its assigned user type. | [Tool](/guides/tools/customize-tools) |
-| `update-account-metadata` | Set or remove application-owned metadata entries on the connected account. Requires account administrator authority. | [Tool](/guides/tools/customize-tools) |
-| `update-approval` | Partially update an approval's description, due date, approvers, review attachments, or decision settings. | [Tool](/guides/tools/customize-tools) |
-| `update-booking` | Partially update a booking's schedule, responsible resource, or effort. Supplying flexible allocation lists replaces previous allocations. | [Tool](/guides/tools/customize-tools) |
-| `update-budget-rate` | Update one account-level bill or cost rate for a user or placeholder, choosing an explicit value or job-role inheritance. | [Tool](/guides/tools/customize-tools) |
-| `update-comment` | Replace a comment's content within Wrike's five-minute editing window. | [Tool](/guides/tools/customize-tools) |
-| `update-contact` | Partially update the connected user's contact metadata, rates, job role, or custom fields. Account administrators may also target groups where Wrike permits. | [Tool](/guides/tools/customize-tools) |
-| `update-custom-field` | Partially modify an existing custom field's title, description, type, settings, or sharing. | [Tool](/guides/tools/customize-tools) |
-| `update-dependency` | Change the relation, lag, or both on an existing task or project dependency while keeping its endpoints. | [Tool](/guides/tools/customize-tools) |
-| `update-equipment` | Update an existing equipment resource's display name without changing its identity. | [Tool](/guides/tools/customize-tools) |
-| `update-folder` | Partially update a folder or project, including project conversion, hierarchy associations, sharing, metadata, and custom columns. | [Tool](/guides/tools/customize-tools) |
-| `update-folder-rollup-settings` | Change up to 20 field rollup switches on one folder or project. | [Tool](/guides/tools/customize-tools) |
-| `update-group` | Partially modify a group, including adding/removing users or invitations, parent placement, avatar, and application metadata. Requires group-management authority. | [Tool](/guides/tools/customize-tools) |
-| `update-invitation` | Change the account user type assigned to a pending invitation without resending it. | [Tool](/guides/tools/customize-tools) |
-| `update-job-role` | Partially update an existing job role's title, short title, or avatar color. | [Tool](/guides/tools/customize-tools) |
-| `update-project-budget-rate` | Update one bill or cost rate for a user or placeholder within a project, optionally triggering recalculation. | [Tool](/guides/tools/customize-tools) |
-| `update-task` | Partially update task content, status, schedule, assignments, sharing, parent relationships, metadata, and effort allocations. | [Tool](/guides/tools/customize-tools) |
-| `update-task-rollup-settings` | Change up to 20 field rollup switches on one task. | [Tool](/guides/tools/customize-tools) |
-| `update-timelog` | Partially change an existing timelog's hours, tracked date, comment, or category. | [Tool](/guides/tools/customize-tools) |
-| `update-timesheet-approval-status` | Request one of Wrike's supported approval states for a timesheet: NotSubmitted, Pending, Approved, or Rejected. | [Tool](/guides/tools/customize-tools) |
-| `update-workflow` | Partially change a workflow's name, description, or hidden state. | [Tool](/guides/tools/customize-tools) |
-| `update-workflow-custom-status` | Partially change a custom status's name, color, or hidden state within its workflow. | [Tool](/guides/tools/customize-tools) |
-| `upload-attachment` | Create a Wrike-stored file attachment on one task or folder by having Wrike retrieve a source URL. | [Tool](/guides/tools/customize-tools) |
+| `create-folder` | Create a new folder or project under a parent folder or space. | [Tool](/guides/tools/customize-tools) |
+| `create-task-comment` | Post a new comment on a task. | [Tool](/guides/tools/customize-tools) |
+| `create-task-dependency` | Create a predecessor/successor dependency link between two tasks. | [Tool](/guides/tools/customize-tools) |
+| `create-task` | Create a task inside a folder or project, optionally as a subtask of an existing task. | [Tool](/guides/tools/customize-tools) |
+| `create-timelog` | Log a time entry (hours worked) against a task. | [Tool](/guides/tools/customize-tools) |
+| `delete-comment` | Permanently delete a comment. | [Tool](/guides/tools/customize-tools) |
+| `delete-folder-safely` | Safely delete a folder, blocking the cascading delete of its tasks unless explicitly confirmed. | [Tool](/guides/tools/customize-tools) |
+| `delete-folder` | Soft-delete a folder by moving it to the Recycle Bin. | [Tool](/guides/tools/customize-tools) |
+| `delete-task-dependency` | Remove a dependency link between two tasks (does not affect either task itself). | [Tool](/guides/tools/customize-tools) |
+| `delete-task` | Move a task to the Recycle Bin (soft delete). Does not cascade to its subtasks. | [Tool](/guides/tools/customize-tools) |
+| `delete-timelog` | Permanently delete a timelog (time entry). | [Tool](/guides/tools/customize-tools) |
+| `find-or-create-folder-and-create-task` | Composite: create a task inside a folder/project named by title under a parent, creating that folder first if it does not exist. | [Tool](/guides/tools/customize-tools) |
+| `get-attachment` | Retrieve a single attachment's metadata by ID (not its binary content). | [Tool](/guides/tools/customize-tools) |
+| `get-contact` | Retrieve a single contact (user, group, or bot) by ID. | [Tool](/guides/tools/customize-tools) |
+| `get-current-user` | Get the contact record of the user/connection currently authenticated, including their account ID, admin/owner flags, and timezone. | [Tool](/guides/tools/customize-tools) |
+| `get-custom-field` | Retrieve a single custom field definition by ID, including its configured dropdown options, currency, and numeric settings. | [Tool](/guides/tools/customize-tools) |
+| `get-folder` | Retrieve a single folder (or Project, if it has a project sub-object) by ID. | [Tool](/guides/tools/customize-tools) |
+| `get-task-full-context` | COMPOSITE: get a single task full picture in one call - its own fields, every comment on it, every logged timelog entry, and its parent folder/project metadata - merged into one response. | [Tool](/guides/tools/customize-tools) |
+| `get-task` | Retrieve a single Wrike task by ID, including its status, dates, assignees, hierarchy IDs and custom field values. | [Tool](/guides/tools/customize-tools) |
+| `list-attachments` | List attachment metadata (filename, size, content type, dimensions) across the account. Does not download file contents - metadata only, per this registry's convention of excluding binary upload/download actions. | [Tool](/guides/tools/customize-tools) |
+| `list-contacts` | List all contacts (users, groups, and bot/robot accounts) visible to this account. | [Tool](/guides/tools/customize-tools) |
+| `list-custom-fields` | List custom field definitions configured on this account (account- or space-specific, not a global Wrike concept). | [Tool](/guides/tools/customize-tools) |
+| `list-folder-subtree` | List a folder plus every folder/project nested beneath it. | [Tool](/guides/tools/customize-tools) |
+| `list-folder-tasks` | List only the tasks that live directly inside a specific folder or project. | [Tool](/guides/tools/customize-tools) |
+| `list-folders` | List folders in the account, including Projects (Projects are Folders with a `project` sub-object attached, not a separate resource). | [Tool](/guides/tools/customize-tools) |
+| `list-spaces` | List the account Spaces (top-level containers for folders and projects, each with its own default workflows and access type). | [Tool](/guides/tools/customize-tools) |
+| `list-task-attachments` | List attachment metadata for files attached to a specific task. | [Tool](/guides/tools/customize-tools) |
+| `list-task-comments` | List comments posted on a task. | [Tool](/guides/tools/customize-tools) |
+| `list-task-dependencies` | List the dependency relationships (predecessor/successor links) involving a task. | [Tool](/guides/tools/customize-tools) |
+| `list-task-timelogs` | List time-tracking entries logged against a specific task. | [Tool](/guides/tools/customize-tools) |
+| `list-tasks` | List tasks across the whole account, optionally filtered by an updated/created date range. | [Tool](/guides/tools/customize-tools) |
+| `list-timelogs` | List time-tracking entries across the whole account. | [Tool](/guides/tools/customize-tools) |
+| `list-workflows` | List the account's workflow(s) and each one's custom statuses (read-only). | [Tool](/guides/tools/customize-tools) |
+| `restore-folder` | Restore a previously soft-deleted folder, together with the child folders and tasks cascade-deleted with it, back to its original location. | [Tool](/guides/tools/customize-tools) |
+| `set-task-custom-field` | Set (or clear) a custom field's value on a specific task. | [Tool](/guides/tools/customize-tools) |
+| `update-comment` | Update the text of an existing comment. | [Tool](/guides/tools/customize-tools) |
+| `update-folder` | Update a folder or project (title, description, dates, custom status, owners). Partial merge: only the provided fields change. | [Tool](/guides/tools/customize-tools) |
+| `update-task` | Update a task's fields (status, dates, title, description, assignees, importance) with a partial merge. | [Tool](/guides/tools/customize-tools) |
+| `update-timelog` | Edit an existing time entry's hours, date, or comment. | [Tool](/guides/tools/customize-tools) |
+| `comments` | Sync every comment across the account. | [Sync](/guides/syncs/sync-functions) |
+| `contacts` | Sync every contact (user, group, bot) visible to the account. | [Sync](/guides/syncs/sync-functions) |
+| `folders` | Sync every active folder and project (a Project is a Folder with a project sub-object) in the Wrike account, and remove folders moved to the Recycle Bin. | [Sync](/guides/syncs/sync-functions) |
+| `tasks` | Sync every active (non-trashed) task in the account, including subtask/supertask/dependency relationships and custom field values, and remove tasks moved to the Recycle Bin. | [Sync](/guides/syncs/sync-functions) |
+| `timelogs` | Sync time-tracking entries across the account. | [Sync](/guides/syncs/sync-functions) |

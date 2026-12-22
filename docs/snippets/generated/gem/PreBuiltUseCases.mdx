@@ -1,52 +1,50 @@
+### Applications
+
+| Function name | Description | Type |
+| - | - | - |
+| `applications` | Get a list of all applications from Gem ATS | [Sync](/guides/syncs/sync-functions) |
+
+### Candidates
+
+| Function name | Description | Type |
+| - | - | - |
+| `candidates` | Get all candidates from Gem ATS | [Sync](/guides/syncs/sync-functions) |
+
+### Job Posts
+
+| Function name | Description | Type |
+| - | - | - |
+| `job-posts` | Get a list of all job posts from Gem ATS | [Sync](/guides/syncs/sync-functions) |
+
+### Job Stages
+
+| Function name | Description | Type |
+| - | - | - |
+| `job-stages` | Get a list of all job stages from Gem ATS | [Sync](/guides/syncs/sync-functions) |
+
+### Jobs
+
+| Function name | Description | Type |
+| - | - | - |
+| `jobs` | Get a list of all jobs from Gem ATS | [Sync](/guides/syncs/sync-functions) |
+
+### Locations
+
+| Function name | Description | Type |
+| - | - | - |
+| `locations` | Get a list of all locations from Gem ATS | [Sync](/guides/syncs/sync-functions) |
+
+### Users
+
+| Function name | Description | Type |
+| - | - | - |
+| `users` | Get a list of all users from Gem | [Sync](/guides/syncs/sync-functions) |
+
 ### Others
 
 | Function name | Description | Type |
 | - | - | - |
-| `sync-candidate-resumes` | Uploaded-resume metadata with candidate and uploader references and provider download links; excludes file bytes. | [Sync](/guides/syncs/sync-functions) |
-| `sync-candidates` | Candidate records with contact details, recruiting context, project references, history, and visible custom-field values. | [Sync](/guides/syncs/sync-functions) |
-| `sync-custom-fields` | Candidate custom-field definitions with applicability, value type, hidden state, and select options. | [Sync](/guides/syncs/sync-functions) |
-| `sync-notes` | Candidate notes visible to the connection, including text, author, candidate reference, creation instant, and privacy flag. | [Sync](/guides/syncs/sync-functions) |
-| `sync-project-candidate-memberships` | Make current project-candidate membership records available with their addition instants. | [Sync](/guides/syncs/sync-functions) |
-| `sync-project-field-values` | Make per-project text and selected-option association records available separately from reusable field and option definitions. | [Sync](/guides/syncs/sync-functions) |
-| `sync-project-fields` | Make reusable team project-field definitions available with names, types, creator, required and hidden states, and returned option definitions. | [Sync](/guides/syncs/sync-functions) |
-| `sync-projects` | Make team project records available with ownership, privacy, archive state, creation time, field values and metadata. | [Sync](/guides/syncs/sync-functions) |
-| `sync-sequences` | Make sequence summary records available with identity, name, ownership and creation instant. | [Sync](/guides/syncs/sync-functions) |
-| `sync-users` | Make team user directory records available with user identity, display name and email address. | [Sync](/guides/syncs/sync-functions) |
-| `add-candidate-to-project` | Add one existing candidate's membership to an existing project. | [Tool](/guides/tools/customize-tools) |
-| `add-project-field-value` | Assign ordinary text or selected reusable options to one project's field using Gem's add operation. | [Tool](/guides/tools/customize-tools) |
-| `archive-project` | Set a project's archived state without deleting its identity or content. | [Tool](/guides/tools/customize-tools) |
-| `create-candidate` | Create a candidate with contact details, recruiting context, project memberships, history, and custom-field values. | [Tool](/guides/tools/customize-tools) |
-| `create-candidate-event` | Record a manual candidate touchpoint. An InMail touchpoint can mark a pending sequence InMail stage as sent. | [Tool](/guides/tools/customize-tools) |
-| `create-note` | Create a candidate note with explicit author attribution and a private or non-private visibility choice. | [Tool](/guides/tools/customize-tools) |
-| `create-project` | Create a project with a designated team owner, name, description and privacy setting. | [Tool](/guides/tools/customize-tools) |
-| `delete-candidate` | Delete a candidate on behalf of a Gem user, optionally preventing their contact information from being added back. | [Tool](/guides/tools/customize-tools) |
-| `delete-candidate-event` | Delete a candidate's manual-touchpoint event. Sequence and sequence-reply events cannot be deleted through this operation. | [Tool](/guides/tools/customize-tools) |
-| `delete-note` | Delete a candidate note by ID. Recovery is not documented. | [Tool](/guides/tools/customize-tools) |
-| `get-candidate` | Get a candidate's contact details, recruiting context, history, and visible custom-field values. | [Tool](/guides/tools/customize-tools) |
-| `get-candidate-event` | Get a known candidate activity event by candidate and event IDs. | [Tool](/guides/tools/customize-tools) |
-| `get-custom-field` | Get a candidate custom-field definition, applicability, visibility, and select options. | [Tool](/guides/tools/customize-tools) |
-| `get-custom-field-option` | Get one option of a single-select or multi-select custom field. | [Tool](/guides/tools/customize-tools) |
-| `get-note` | Get a candidate note's text, author, candidate reference, and privacy flag by note ID. | [Tool](/guides/tools/customize-tools) |
-| `get-project` | Get a project by its ID, including returned custom values, privacy, ownership and archive state. | [Tool](/guides/tools/customize-tools) |
-| `get-project-field` | Get a reusable project-field definition, its type and any returned option definitions. | [Tool](/guides/tools/customize-tools) |
-| `get-project-field-option` | Get a reusable project-field option by its containing field and option IDs. | [Tool](/guides/tools/customize-tools) |
-| `get-sequence` | Get a sequence summary by ID, including its name, owner and creation instant. | [Tool](/guides/tools/customize-tools) |
-| `list-candidate-notes` | List one page of a candidate's notes, optionally filtered by creation time. | [Tool](/guides/tools/customize-tools) |
-| `list-candidate-resumes` | List one page of a candidate's uploaded resume metadata and provider download links. | [Tool](/guides/tools/customize-tools) |
-| `list-candidates` | List one page of candidate summaries with optional contact, creator, ID, and time filters. | [Tool](/guides/tools/customize-tools) |
-| `list-custom-field-options` | List one page of a select custom field's options, optionally filtered by label or hidden state. | [Tool](/guides/tools/customize-tools) |
-| `list-custom-fields` | List one page of candidate custom-field definitions with optional applicability, name, visibility, and creation filters. | [Tool](/guides/tools/customize-tools) |
-| `list-project-candidate-membership-log` | List one page of membership changes for a project, a candidate, or their intersection. | [Tool](/guides/tools/customize-tools) |
-| `list-project-candidates` | List one page of candidate memberships in a project, with membership addition times. | [Tool](/guides/tools/customize-tools) |
-| `list-project-field-options` | List one page of reusable options in a single-select or multi-select project field. | [Tool](/guides/tools/customize-tools) |
-| `list-project-field-values` | List the field-value association rows for one project, including text values and selected option references. | [Tool](/guides/tools/customize-tools) |
-| `list-project-fields` | List one page of reusable team project-field definitions, optionally filtered by type, name, visibility, required state and creation time. | [Tool](/guides/tools/customize-tools) |
-| `list-projects` | List one page of team projects with optional ownership, access, archive-state, and creation-time filters. | [Tool](/guides/tools/customize-tools) |
-| `list-sequences` | List one page of sequence summaries, optionally restricted by owner and creation time. | [Tool](/guides/tools/customize-tools) |
-| `list-users` | List one page of team users, optionally filtered by email, for resolving ownership and write attribution. | [Tool](/guides/tools/customize-tools) |
-| `remove-candidate-from-project` | Remove one candidate's project membership without deleting the candidate or project. | [Tool](/guides/tools/customize-tools) |
-| `remove-project-field-value` | Clear a project's text or single-select assignment, or remove specified options from a multi-select assignment. | [Tool](/guides/tools/customize-tools) |
-| `restore-project` | Return an archived project to its non-archived state while retaining its identity. | [Tool](/guides/tools/customize-tools) |
-| `update-candidate` | Partially update candidate contact and summary details, replace profiles, and change selected custom-field values. | [Tool](/guides/tools/customize-tools) |
-| `update-project` | Partially change a project's name, ownership, description or privacy while leaving omitted properties unchanged. | [Tool](/guides/tools/customize-tools) |
-| `upload-candidate-resume` | Upload an original PDF, DOC, or DOCX resume for a candidate with explicit uploading-user attribution. | [Tool](/guides/tools/customize-tools) |
+| `create-candidate` | Create a new candidate in Gem | [Tool](/guides/tools/customize-tools) |
+| `create-note` | Create a note for a candidate | [Tool](/guides/tools/customize-tools) |
+| `update-application` | Update an application's source | [Tool](/guides/tools/customize-tools) |
+| `upload-resume` | Upload a resume for a candidate. Allowed formats are .pdf, .doc, or .docx. The file size must not exceed 2MB. | [Tool](/guides/tools/customize-tools) |

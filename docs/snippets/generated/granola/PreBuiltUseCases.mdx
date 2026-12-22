@@ -2,36 +2,9 @@
 
 | Function name | Description | Type |
 | - | - | - |
-| `sync-audit-events` | Make workspace audit events available as replicated records, retaining action-specific data, actor attribution, and separate occurrence and collection instants. Requires an Audit API key. | [Sync](/guides/syncs/sync-functions) |
-| `sync-folders` | Make accessible folder identities, names and parent/space relationships available as replicated records. | [Sync](/guides/syncs/sync-functions) |
-| `sync-legal-hold-custodians` | Make workspace legal-hold custodian associations available as replicated records, including parent hold identifiers and removal history. Requires authorized legal-hold administrative access. | [Sync](/guides/syncs/sync-functions) |
-| `sync-legal-holds` | Make workspace legal holds available as replicated records, including active and terminally released holds and their preservation coverage. Requires authorized legal-hold administrative access. | [Sync](/guides/syncs/sync-functions) |
-| `sync-note-transcripts` | Make accessible note transcripts available as note-keyed records of ordered text items, speaker information and timing. | [Sync](/guides/syncs/sync-functions) |
-| `sync-notes` | Make accessible summarized notes available as replicated records with owner, lifecycle timestamps, summary content and private notes when authorized. | [Sync](/guides/syncs/sync-functions) |
-| `sync-spaces` | Make accessible spaces available as replicated records. | [Sync](/guides/syncs/sync-functions) |
-| `add-legal-hold-custodian` | Name one workspace member on a legal hold using their email or Granola user identifier. | [Tool](/guides/tools/customize-tools) |
-| `batch-add-legal-hold-custodians` | Name 1–100 workspace members on one legal hold using the native multiple-user operation, returning its full resolved set. | [Tool](/guides/tools/customize-tools) |
-| `create-legal-hold` | Create a named workspace legal hold preserving covered users' notes, transcripts and attachments, with explicit workspace coverage and optional named custodians. | [Tool](/guides/tools/customize-tools) |
-| `delete-note` | Move a note to the trash by default, or permanently delete it with its transcript and attachments. | [Tool](/guides/tools/customize-tools) |
-| `delete-transcript` | Permanently delete a note's transcript while retaining the note and summary. | [Tool](/guides/tools/customize-tools) |
-| `delete-webhook-endpoint` | Delete an existing webhook endpoint to stop deliveries and remove its registration. No restoration operation is available. | [Tool](/guides/tools/customize-tools) |
-| `disable-webhook-endpoint` | Pause deliveries from an existing webhook endpoint while retaining its configuration and signing secret. Events during the pause are not delivered later. | [Tool](/guides/tools/customize-tools) |
-| `get-legal-hold` | Get one workspace legal hold's coverage, named-custodian count and release state. | [Tool](/guides/tools/customize-tools) |
-| `get-note` | Get one accessible note's summary, private notes when authorized, meeting details, attachment links and memberships. | [Tool](/guides/tools/customize-tools) |
-| `get-transcript-import` | Get the current processing status or permanent failure reason of one transcript import. | [Tool](/guides/tools/customize-tools) |
-| `get-workspace-analytics` | Get a rolling workspace usage snapshot for current members, including totals and distinct active users for each activity. | [Tool](/guides/tools/customize-tools) |
-| `import-transcript` | Start creating a private meeting note and background summary from an existing speaker-timed or subtitle transcript. Return the current import status without waiting for completion. | [Tool](/guides/tools/customize-tools) |
-| `list-audit-events` | List one page of workspace audit events with action-specific data and actor attribution, newest first by collection time. | [Tool](/guides/tools/customize-tools) |
-| `list-folders` | List one page of accessible folders, ordered by name, with parent and space relationships. | [Tool](/guides/tools/customize-tools) |
-| `list-legal-hold-custodians` | List one page of a hold's individually named users, including historical removals, oldest first. | [Tool](/guides/tools/customize-tools) |
-| `list-legal-holds` | List one page of workspace legal holds, active and released, newest first. | [Tool](/guides/tools/customize-tools) |
-| `list-note-transcript-items` | Read one page of a note's transcript, optionally starting at an excerpt time, with speaker attribution and item timing. | [Tool](/guides/tools/customize-tools) |
-| `list-notes` | List one page of accessible note metadata, newest first by creation time, optionally filtered by time, folder or space. Only notes with generated summaries are returned. | [Tool](/guides/tools/customize-tools) |
-| `list-spaces` | List one page of accessible spaces, ordered by name. | [Tool](/guides/tools/customize-tools) |
-| `list-webhook-endpoints` | Inspect existing manageable webhook endpoints and their delivery state, filters, creator and URL redaction. This does not register notifications. | [Tool](/guides/tools/customize-tools) |
-| `list-workspace-user-analytics` | List one page of current workspace members and their activity counts in a rolling usage snapshot. | [Tool](/guides/tools/customize-tools) |
-| `release-legal-hold` | Terminally release a legal hold while retaining its historical record. | [Tool](/guides/tools/customize-tools) |
-| `remove-legal-hold-custodian` | Remove one individually named custodian from a legal hold while retaining its historical association record. | [Tool](/guides/tools/customize-tools) |
-| `search-notes` | Find accessible notes by title/summary keywords or meeting participant, folder, space and time criteria, one result page at a time. | [Tool](/guides/tools/customize-tools) |
-| `search-transcripts` | Find where keywords were spoken in accessible meeting transcripts, returning one page of matching notes and short passages. | [Tool](/guides/tools/customize-tools) |
-| `update-legal-hold` | Partially update an active hold's matter name, description or workspace-wide coverage without changing named custodians. | [Tool](/guides/tools/customize-tools) |
+| `get-note` | Retrieve a single meeting note, optionally with its transcript inlined. | [Tool](/guides/tools/customize-tools) |
+| `get-transcript` | Retrieve a meeting transcript in pages - use when get-note's inline transcript is too large, or to page through a transcript directly. | [Tool](/guides/tools/customize-tools) |
+| `list-folders` | List folders, including their parent/child hierarchy. | [Tool](/guides/tools/customize-tools) |
+| `list-notes` | List meeting notes visible to the API key, with date and folder filtering. | [Tool](/guides/tools/customize-tools) |
+| `folders` | Sync folders (id, name, parent hierarchy) | [Sync](/guides/syncs/sync-functions) |
+| `notes` | Sync meeting notes (metadata, summary, attendees, folder/space membership - not the transcript) | [Sync](/guides/syncs/sync-functions) |
