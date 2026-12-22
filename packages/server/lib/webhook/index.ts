@@ -50,7 +50,7 @@ export { default as gongWebhookRouting } from './gong-webhook-routing.js';
 export { default as granolaWebhookRouting } from './granola-webhook-routing.js';
 export { default as zoomWebhookRouting } from './zoom-webhook-routing.js';
 export { default as zoomCcWebhookRouting } from './zoom-cc-webhook-routing.js';
-export { default as haloPsaWebhookRouting } from './halo-psa-webhook-routing.js';
+export { default as haloPsaWebhookRouting, default as serviceNowWebhookRouting } from './basic-auth-connection-routing.js';
 export { default as acumaticaWebhookRouting } from './acumatica-webhook-routing.js';
 export { default as intercomWebhookRouting } from './intercom-webhook-routing.js';
 export { default as woocommerceWebhookRouting } from './woocommerce-webhook-routing.js';
