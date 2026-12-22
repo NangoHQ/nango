@@ -1,52 +1,131 @@
-### General Ledger
-
-| Function name | Description | Type |
-| - | - | - |
-| `general-ledger` | Sync Xero general ledger journals, each containing journal lines with account and tax details. | [Sync](/guides/syncs/sync-functions) |
-
 ### Others
 
 | Function name | Description | Type |
 | - | - | - |
-| `create-account` | Create an account in the Xero chart of accounts. | [Tool](/guides/tools/customize-tools) |
-| `create-bank-transaction` | Create a spend or receive money bank transaction | [Tool](/guides/tools/customize-tools) |
-| `create-contact` | Create a contact in Xero. | [Tool](/guides/tools/customize-tools) |
-| `create-credit-note` | Create a credit note for a contact | [Tool](/guides/tools/customize-tools) |
-| `create-invoice` | Create a sales or purchase invoice. | [Tool](/guides/tools/customize-tools) |
-| `create-item` | Create an inventory or catalog item. | [Tool](/guides/tools/customize-tools) |
-| `create-payment` | Create a payment against an invoice or credit note. | [Tool](/guides/tools/customize-tools) |
-| `create-purchase-order` | Create a purchase order for a contact. | [Tool](/guides/tools/customize-tools) |
-| `get-account` | Retrieve an account by AccountID. | [Tool](/guides/tools/customize-tools) |
-| `get-bank-transaction` | Retrieve a bank transaction by BankTransactionID. | [Tool](/guides/tools/customize-tools) |
-| `get-contact` | Retrieve a contact by ContactID | [Tool](/guides/tools/customize-tools) |
-| `get-credit-note` | Retrieve a credit note by CreditNoteID. | [Tool](/guides/tools/customize-tools) |
-| `get-invoice` | Retrieve an invoice by InvoiceID. | [Tool](/guides/tools/customize-tools) |
-| `get-item` | Retrieve an item by ItemID. | [Tool](/guides/tools/customize-tools) |
-| `get-payment` | Retrieve a payment by PaymentID. | [Tool](/guides/tools/customize-tools) |
-| `get-purchase-order` | Retrieve a purchase order by PurchaseOrderID. | [Tool](/guides/tools/customize-tools) |
-| `get-tenants` | Fetches all the tenants the connection has access to. This can be used to set the metadata to the selected tenant. | [Tool](/guides/tools/customize-tools) |
-| `list-accounts` | List accounts in the Xero chart of accounts. | [Tool](/guides/tools/customize-tools) |
-| `list-bank-transactions` | List bank transactions with filters and pagination. | [Tool](/guides/tools/customize-tools) |
-| `list-contacts` | List contacts with filters and pagination. | [Tool](/guides/tools/customize-tools) |
-| `list-credit-notes` | List credit notes with filters and pagination. | [Tool](/guides/tools/customize-tools) |
-| `list-invoices` | List invoices with filters and pagination. | [Tool](/guides/tools/customize-tools) |
-| `list-items` | List items with optional filtering. | [Tool](/guides/tools/customize-tools) |
-| `list-payments` | List payments with filters and pagination | [Tool](/guides/tools/customize-tools) |
-| `list-purchase-orders` | List purchase orders with filters and pagination | [Tool](/guides/tools/customize-tools) |
-| `list-tenants` | List Xero tenants connected to the current OAuth token. | [Tool](/guides/tools/customize-tools) |
-| `update-account` | Update an existing account. | [Tool](/guides/tools/customize-tools) |
-| `update-bank-transaction` | Update an existing bank transaction. | [Tool](/guides/tools/customize-tools) |
-| `update-contact` | Update an existing contact. | [Tool](/guides/tools/customize-tools) |
-| `update-credit-note` | Update an existing credit note. | [Tool](/guides/tools/customize-tools) |
-| `update-invoice` | Update an existing invoice. | [Tool](/guides/tools/customize-tools) |
-| `update-item` | Update an existing item. | [Tool](/guides/tools/customize-tools) |
-| `update-purchase-order` | Update an existing purchase order. | [Tool](/guides/tools/customize-tools) |
-| `accounts` | Sync accounts from the Xero chart of accounts. | [Sync](/guides/syncs/sync-functions) |
-| `bank-transactions` | Sync bank transactions from Xero. | [Sync](/guides/syncs/sync-functions) |
-| `contacts` | Sync contacts from Xero. | [Sync](/guides/syncs/sync-functions) |
-| `credit-notes` | Sync credit notes from Xero. | [Sync](/guides/syncs/sync-functions) |
-| `invoices` | Sync invoices from Xero. | [Sync](/guides/syncs/sync-functions) |
-| `items` | Sync inventory and catalog items from Xero. | [Sync](/guides/syncs/sync-functions) |
-| `organisations` | Sync Xero organisation records for connected tenants. | [Sync](/guides/syncs/sync-functions) |
-| `payments` | Sync payments from Xero. | [Sync](/guides/syncs/sync-functions) |
-| `purchase-orders` | Sync purchase orders from Xero. | [Sync](/guides/syncs/sync-functions) |
+| `sync-accounts` | A replicated chart of accounts for one authorised Xero organisation. | [Sync](/guides/syncs/sync-functions) |
+| `sync-bank-transactions` | Replicated spend and receive money transactions for one organisation, including accounting lines and lifecycle state. | [Sync](/guides/syncs/sync-functions) |
+| `sync-batch-payments` | Replicated grouped invoice and bill payments for one organisation. | [Sync](/guides/syncs/sync-functions) |
+| `sync-contacts` | Replicated contact identities, lifecycle states, and basic invoicing defaults for one organisation. | [Sync](/guides/syncs/sync-functions) |
+| `sync-credit-notes` | Replicated sales and supplier credit notes with lifecycle state, totals, remaining credit, and accounting lines for one organisation. | [Sync](/guides/syncs/sync-functions) |
+| `sync-file-associations` | Make file-to-accounting-object relationships for one organisation available as a replicated dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-files` | Make file-library metadata for one organisation available as records, without downloading file contents. | [Sync](/guides/syncs/sync-functions) |
+| `sync-fixed-assets` | Make core fixed-asset records for one organisation available as a replicated dataset, including lifecycle, acquisition, disposal, and book-value information. Requires assets.read or assets. | [Sync](/guides/syncs/sync-functions) |
+| `sync-folders` | Make file-library folders and inbox metadata for one organisation available as a dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-invoices` | Replicated invoices and bills with document identity, contact references, balances and accounting lines. | [Sync](/guides/syncs/sync-functions) |
+| `sync-items` | Replicated item catalog with inventory quantities and purchase/sales default prices. | [Sync](/guides/syncs/sync-functions) |
+| `sync-journals` | Replicated generated ledger journals for selected tenant and accounting basis. | [Sync](/guides/syncs/sync-functions) |
+| `sync-manual-journals` | Replicated manual journals with descriptions, posting states and signed accounting lines. | [Sync](/guides/syncs/sync-functions) |
+| `sync-organisation-connections` | Make metadata about the user's existing organisation and practice connections available as a dataset, with tenant identifiers and authorisation-event references but no credentials. | [Sync](/guides/syncs/sync-functions) |
+| `sync-organisations` | Replicated organisation identity and accounting settings for selected tenant. | [Sync](/guides/syncs/sync-functions) |
+| `sync-payments` | Replicated payment records with document/account references, monetary values and reconciliation state. | [Sync](/guides/syncs/sync-functions) |
+| `sync-project-time-entries` | Make project time entries for one organisation available as records with project, task, and user references, logged-on and creation instants, duration, and invoicing state. | [Sync](/guides/syncs/sync-functions) |
+| `sync-projects` | Make projects for one organisation available as records, including contact references, lifecycle status, deadline, minutes, and financial summaries. | [Sync](/guides/syncs/sync-functions) |
+| `sync-purchase-orders` | Make one organisation's purchase order headers and financial lines available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-quotes` | Make one organisation's sales quote content, dates, states, customer references, and financial lines available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-tax-rates` | Make one organisation's tax rate definitions, components, reporting classifications, and applicability available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-tracking-categories` | Make one organisation's categories and nested tracking options, including archived values, available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `add-file-association` | Link an existing file to an accounting object without copying or moving the file. | [Tool](/guides/tools/customize-tools) |
+| `archive-account` | Archive an active chart account without deleting its identity or historical transactions. | [Tool](/guides/tools/customize-tools) |
+| `archive-contact` | Archive a contact while retaining its identity and historical accounting relationships. | [Tool](/guides/tools/customize-tools) |
+| `batch-create-bank-transactions` | Record up to 20 spend or receive money transactions in one native batch. | [Tool](/guides/tools/customize-tools) |
+| `batch-create-contacts` | Create up to 20 new contacts in one native batch. | [Tool](/guides/tools/customize-tools) |
+| `batch-create-credit-notes` | Create up to 20 draft credit notes in one native batch. | [Tool](/guides/tools/customize-tools) |
+| `batch-create-invoices` | Create up to 20 invoices or bills in one native request with mixed validation outcomes. | [Tool](/guides/tools/customize-tools) |
+| `batch-create-items` | Create up to 20 catalog items in one native request. | [Tool](/guides/tools/customize-tools) |
+| `batch-create-manual-journals` | Create up to 20 manual journals in one native request. | [Tool](/guides/tools/customize-tools) |
+| `batch-create-purchase-orders` | Create up to 20 draft purchase orders in one native request, retaining reported mixed outcomes. | [Tool](/guides/tools/customize-tools) |
+| `batch-create-quotes` | Create up to 20 draft quotes in one native request and retain reported mixed outcomes. | [Tool](/guides/tools/customize-tools) |
+| `batch-get-contacts` | Get up to 50 known contacts in one native request. | [Tool](/guides/tools/customize-tools) |
+| `create-account` | Create a non-bank chart-of-accounts entry. | [Tool](/guides/tools/customize-tools) |
+| `create-bank-transaction` | Record one spend or receive money transaction, including prepayments and overpayments. | [Tool](/guides/tools/customize-tools) |
+| `create-contact` | Create a customer or supplier contact identity and basic invoicing defaults. | [Tool](/guides/tools/customize-tools) |
+| `create-credit-note` | Create a draft sales or supplier credit note from typed accounting lines. | [Tool](/guides/tools/customize-tools) |
+| `create-invoice` | Create a sales invoice or purchase bill with structured accounting lines. | [Tool](/guides/tools/customize-tools) |
+| `create-item` | Create a catalog item with optional sales/purchase defaults and tracked-inventory accounts. | [Tool](/guides/tools/customize-tools) |
+| `create-manual-journal` | Create a draft or posted manual journal from signed debit/credit lines. | [Tool](/guides/tools/customize-tools) |
+| `create-overpayment-allocation` | Apply existing overpayment credit to an invoice or bill. | [Tool](/guides/tools/customize-tools) |
+| `create-payment` | Record one invoice/bill or credit-note payment using an existing account. | [Tool](/guides/tools/customize-tools) |
+| `create-purchase-order` | Create a draft purchase order for an existing supplier contact. | [Tool](/guides/tools/customize-tools) |
+| `create-quote` | Create one draft sales quote with typed lines, terms, and prices. | [Tool](/guides/tools/customize-tools) |
+| `delete-credit-note` | Request deletion of an eligible unapproved credit note through its lifecycle status. | [Tool](/guides/tools/customize-tools) |
+| `delete-item` | Delete a catalog item when Xero permits; recoverability is unspecified. | [Tool](/guides/tools/customize-tools) |
+| `delete-purchase-order` | Request the DELETED lifecycle state for a purchase order, without promising permanent erasure. | [Tool](/guides/tools/customize-tools) |
+| `delete-quote` | Move a quote to the DELETED lifecycle state, without promising permanent erasure. | [Tool](/guides/tools/customize-tools) |
+| `download-account-attachment` | Download the exact bytes of an account attachment up to 1 MiB. | [Tool](/guides/tools/customize-tools) |
+| `download-bank-transaction-attachment` | Download an original bank transaction attachment of at most 1 MiB. | [Tool](/guides/tools/customize-tools) |
+| `download-contact-attachment` | Download an original contact attachment of at most 1 MiB. | [Tool](/guides/tools/customize-tools) |
+| `download-credit-note-attachment` | Download up to 1 MiB of exact file bytes from a credit note. | [Tool](/guides/tools/customize-tools) |
+| `download-invoice-attachment` | Download an invoice/bill file up to 1 MiB as exact base64 bytes. | [Tool](/guides/tools/customize-tools) |
+| `download-quote-attachment` | Download exact quote attachment bytes up to 1 MiB as base64. | [Tool](/guides/tools/customize-tools) |
+| `download-repeating-invoice-attachment` | Download exact template attachment bytes up to 1 MiB as base64. | [Tool](/guides/tools/customize-tools) |
+| `get-account` | Get one account's classification, tax settings, and payment-related settings. | [Tool](/guides/tools/customize-tools) |
+| `get-accounting-report` | Get an aged payables, aged receivables, balance sheet, bank summary, profit and loss, or trial balance report with its supported options. | [Tool](/guides/tools/customize-tools) |
+| `get-bank-transaction` | Get one spend or receive money transaction and its accounting lines. | [Tool](/guides/tools/customize-tools) |
+| `get-batch-payment` | Get one grouped payment and the constituent invoice payment references. | [Tool](/guides/tools/customize-tools) |
+| `get-budget` | Get an identified budget, including account lines, monthly balances, and tracking context. | [Tool](/guides/tools/customize-tools) |
+| `get-contact` | Get one identified contact, including basic contact and invoicing defaults. | [Tool](/guides/tools/customize-tools) |
+| `get-credit-note` | Get one credit note's accounting lines, lifecycle state, and available credit. | [Tool](/guides/tools/customize-tools) |
+| `get-fixed-asset` | Retrieve a fixed asset by ID, including its depreciation settings and financial calculations when available. | [Tool](/guides/tools/customize-tools) |
+| `get-invoice` | Read one invoice or purchase bill, including accounting lines and balances. | [Tool](/guides/tools/customize-tools) |
+| `get-item` | Read an item's identity, sales/purchase defaults and inventory balances. | [Tool](/guides/tools/customize-tools) |
+| `get-manual-journal` | Read one manual journal with signed accounting lines. | [Tool](/guides/tools/customize-tools) |
+| `get-online-invoice` | Get the provider's customer-facing invoice browser link. | [Tool](/guides/tools/customize-tools) |
+| `get-organisation` | Read organisation identity, currency, plan and accounting settings. | [Tool](/guides/tools/customize-tools) |
+| `get-payment` | Get a payment's amounts, accounting references, date, status, and reconciliation state. | [Tool](/guides/tools/customize-tools) |
+| `get-project` | Retrieve a known project's status, contact, deadline, logged minutes, and financial summaries. | [Tool](/guides/tools/customize-tools) |
+| `get-purchase-order` | Get purchase order financial lines, supplier reference, lifecycle state, and delivery details. | [Tool](/guides/tools/customize-tools) |
+| `get-repeating-invoice` | Get a repeating invoice template's financial content, schedule, and sending settings. | [Tool](/guides/tools/customize-tools) |
+| `get-tax-rate` | Resolve a known tax type code to its rate definition and applicability. | [Tool](/guides/tools/customize-tools) |
+| `get-tracking-category` | Resolve a known category and its options, including archived values. | [Tool](/guides/tools/customize-tools) |
+| `list-accounts` | List an organisation's chart of accounts. | [Tool](/guides/tools/customize-tools) |
+| `list-bank-transaction-history` | List the audit history reported for one bank transaction. | [Tool](/guides/tools/customize-tools) |
+| `list-bank-transactions` | List one page of spend and receive money transactions with line details. | [Tool](/guides/tools/customize-tools) |
+| `list-batch-payments` | List an organisation's grouped invoice payment transactions. | [Tool](/guides/tools/customize-tools) |
+| `list-contact-attachments` | List file metadata for one contact without downloading file content. | [Tool](/guides/tools/customize-tools) |
+| `list-contacts` | List one page of contacts, optionally matching text and including archived contacts. | [Tool](/guides/tools/customize-tools) |
+| `list-credit-notes` | List one page of credit notes with accounting lines and remaining credit. | [Tool](/guides/tools/customize-tools) |
+| `list-file-associations` | List the accounting objects linked to one file in an organisation. | [Tool](/guides/tools/customize-tools) |
+| `list-files` | List one page of file-library metadata, including folders, creators, sizes, and timestamps, without downloading content. | [Tool](/guides/tools/customize-tools) |
+| `list-fixed-assets` | List one page of fixed assets in a selected lifecycle status, optionally matching text. | [Tool](/guides/tools/customize-tools) |
+| `list-folders` | List folders in an organisation's file library, including the inbox and its inbound email address when available. | [Tool](/guides/tools/customize-tools) |
+| `list-invoice-attachments` | List file metadata for an invoice or bill. | [Tool](/guides/tools/customize-tools) |
+| `list-invoice-history` | Read audit history of an invoice or bill. | [Tool](/guides/tools/customize-tools) |
+| `list-invoices` | List one page of sales invoices and purchase bills, optionally matching text or lifecycle state. | [Tool](/guides/tools/customize-tools) |
+| `list-items` | List the tenant item catalog and inventory balances. | [Tool](/guides/tools/customize-tools) |
+| `list-journals` | Read a provider page of generated ledger journals on an accrual or cash basis. | [Tool](/guides/tools/customize-tools) |
+| `list-manual-journal-history` | Read audit history for a manual journal. | [Tool](/guides/tools/customize-tools) |
+| `list-manual-journals` | List a page of manual-journal records. | [Tool](/guides/tools/customize-tools) |
+| `list-organisation-connections` | List organisation and practice connections authorised by the connected user so callers can select a tenant for business-resource tools. | [Tool](/guides/tools/customize-tools) |
+| `list-payment-history` | Read the available audit history for one payment. | [Tool](/guides/tools/customize-tools) |
+| `list-payments` | List a page of recorded payments, optionally for an invoice or credit note. | [Tool](/guides/tools/customize-tools) |
+| `list-project-time-entries` | List one page of time entries for a project, optionally filtered by worker, task, invoice, contact, state, chargeability, and logged-on time range. | [Tool](/guides/tools/customize-tools) |
+| `list-projects` | List one page of projects, optionally restricted to a contact, lifecycle status, or specified project IDs. | [Tool](/guides/tools/customize-tools) |
+| `list-purchase-orders` | Browse one filtered page of purchase order headers. | [Tool](/guides/tools/customize-tools) |
+| `list-quote-attachments` | List metadata for files attached to a quote. | [Tool](/guides/tools/customize-tools) |
+| `list-quotes` | Browse one quote page with contact, number, lifecycle, issue-date, and expiry-date filters. | [Tool](/guides/tools/customize-tools) |
+| `list-repeating-invoice-attachments` | List attachment metadata on a repeating invoice template. | [Tool](/guides/tools/customize-tools) |
+| `list-tax-rates` | List tax definitions, components, reporting classifications, and account applicability. | [Tool](/guides/tools/customize-tools) |
+| `list-tracking-categories` | List tracking categories with nested options and lifecycle states. | [Tool](/guides/tools/customize-tools) |
+| `restore-contact` | Request reactivation of an archived contact without creating a new contact identity. | [Tool](/guides/tools/customize-tools) |
+| `update-account` | Partially update a chart account's editable settings without changing its lifecycle. | [Tool](/guides/tools/customize-tools) |
+| `update-bank-transaction` | Partially modify a spend or receive transaction's date, reference, or complete set of accounting lines. | [Tool](/guides/tools/customize-tools) |
+| `update-contact` | Partially update a contact's basic details and invoicing defaults. | [Tool](/guides/tools/customize-tools) |
+| `update-contact-attachment` | Replace the content of a contact attachment identified by filename, using a file of at most 1 MiB. | [Tool](/guides/tools/customize-tools) |
+| `update-credit-note` | Partially modify a credit note's issue details or replace its complete line set. | [Tool](/guides/tools/customize-tools) |
+| `update-credit-note-status-to-authorised` | Authorise an eligible credit note for accounting use without allocating or sending it. | [Tool](/guides/tools/customize-tools) |
+| `update-credit-note-status-to-submitted` | Move an eligible draft credit note to submitted status for approval. | [Tool](/guides/tools/customize-tools) |
+| `update-credit-note-status-to-voided` | Request voiding of an eligible authorised credit note while retaining its accounting identity. | [Tool](/guides/tools/customize-tools) |
+| `update-invoice` | Modify invoice/bill details, replace lines or request submission, authorisation, deletion or voiding. | [Tool](/guides/tools/customize-tools) |
+| `update-manual-journal` | Modify manual-journal details/lines or request posting, deletion, voiding or archiving. | [Tool](/guides/tools/customize-tools) |
+| `update-purchase-order` | Partially change order details and optionally replace its complete line collection. | [Tool](/guides/tools/customize-tools) |
+| `update-purchase-order-status-to-authorised` | Request authorisation of an existing purchase order without sending it or creating a bill. | [Tool](/guides/tools/customize-tools) |
+| `update-quote` | Partially change quote content, dates, prices, and workflow markers, optionally replacing all lines. | [Tool](/guides/tools/customize-tools) |
+| `update-quote-status-to-accepted` | Record a quote as ACCEPTED without creating an invoice or sending a message. | [Tool](/guides/tools/customize-tools) |
+| `update-quote-status-to-declined` | Record a quote as DECLINED without deleting its content or emailing the customer. | [Tool](/guides/tools/customize-tools) |
+| `upload-account-attachment` | Upload a file of at most 1 MiB to an account. | [Tool](/guides/tools/customize-tools) |
+| `upload-bank-transaction-attachment` | Upload an original file of at most 1 MiB to a bank transaction. | [Tool](/guides/tools/customize-tools) |
+| `upload-credit-note-attachment` | Attach exact file bytes to a credit note with optional online visibility. | [Tool](/guides/tools/customize-tools) |
+| `upload-invoice-attachment` | Attach a file to an invoice/bill with optional customer online visibility. | [Tool](/guides/tools/customize-tools) |
+| `upload-purchase-order-attachment` | Upload exact file bytes to an existing purchase order and return attachment metadata. | [Tool](/guides/tools/customize-tools) |
+| `upload-quote-attachment` | Upload exact file bytes to a quote and return stored metadata. | [Tool](/guides/tools/customize-tools) |
+| `upload-repeating-invoice-attachment` | Upload exact original file bytes to a repeating invoice template. | [Tool](/guides/tools/customize-tools) |

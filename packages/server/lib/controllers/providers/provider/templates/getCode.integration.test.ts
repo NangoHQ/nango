@@ -1,11 +1,23 @@
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 
-import { listCatalogEntries, remoteFileService, seeders } from '@nangohq/shared';
+import { catalogStore, listCatalogEntries, remoteFileService, seeders } from '@nangohq/shared';
 
 import { isError, isSuccess, runServer, shouldBeProtected } from '../../../../utils/tests.js';
 
 const route = '/providers/:provider/templates/:name/code';
 let api: Awaited<ReturnType<typeof runServer>>;
+
+/** No published provider has a sync and an action sharing a name, so give anthropic an action named after its `models` sync. */
+function addActionNamedLikeSync() {
+    const anthropic = catalogStore.getEntry('anthropic');
+    const action = anthropic?.actions[0];
+    if (!anthropic || !action) {
+        throw new Error('Expected anthropic catalog actions');
+    }
+    const withSharedName = { ...anthropic, actions: [...anthropic.actions, { ...action, name: 'models' }] };
+    const getEntry = catalogStore.getEntry.bind(catalogStore);
+    vi.spyOn(catalogStore, 'getEntry').mockImplementation((provider) => (provider === 'anthropic' ? withSharedName : getEntry(provider)));
+}
 
 describe(`GET ${route}`, () => {
     beforeAll(async () => {
@@ -28,12 +40,12 @@ describe(`GET ${route}`, () => {
         const { apiKey } = await seeders.seedAccountEnvAndUser();
         const getFileSpy = vi.spyOn(remoteFileService, 'getFile').mockResolvedValue('sync source');
 
-        const res = await api.fetch(route, { method: 'GET', token: apiKey.secret, params: { provider: 'github', name: 'issues' }, query: {} });
+        const res = await api.fetch(route, { method: 'GET', token: apiKey.secret, params: { provider: 'github', name: 'sync-issues' }, query: {} });
 
         expect(res.res.status).toBe(200);
         isSuccess(res.json);
         expect(res.json).toStrictEqual({ type: 'sync', code: 'sync source' });
-        expect(getFileSpy).toHaveBeenCalledWith('templates-zero/github/syncs/issues.ts');
+        expect(getFileSpy).toHaveBeenCalledWith(expect.stringMatching(/^templates-zero\/github\/syncs\/sync-issues\/[0-9a-f]{64}\.ts$/));
     });
 
     it.skip.each([undefined, 'tool'] as const)('returns catalog tool source: %s', async (type) => {
@@ -61,16 +73,17 @@ describe(`GET ${route}`, () => {
         const { apiKey } = await seeders.seedAccountEnvAndUser();
         const getFileSpy = vi.spyOn(remoteFileService, 'getFile').mockResolvedValue('sync source');
 
-        const res = await api.fetch(route, { method: 'GET', token: apiKey.secret, params: { provider: 'airtable-pat', name: 'bases' }, query: {} });
+        const res = await api.fetch(route, { method: 'GET', token: apiKey.secret, params: { provider: 'airtable-pat', name: 'sync-bases' }, query: {} });
 
         expect(res.res.status).toBe(200);
-        expect(getFileSpy).toHaveBeenCalledWith('templates-zero/airtable/syncs/bases.ts');
+        expect(getFileSpy).toHaveBeenCalledWith(expect.stringMatching(/^templates-zero\/airtable\/syncs\/sync-bases\/[0-9a-f]{64}\.ts$/));
     });
 
     it('should reject a name shared by several types', async () => {
         const { apiKey } = await seeders.seedAccountEnvAndUser();
+        addActionNamedLikeSync();
 
-        const res = await api.fetch(route, { method: 'GET', token: apiKey.secret, params: { provider: 'google-calendar', name: 'settings' }, query: {} });
+        const res = await api.fetch(route, { method: 'GET', token: apiKey.secret, params: { provider: 'anthropic', name: 'models' }, query: {} });
 
         expect(res.res.status).toBe(409);
         isError(res.json);
@@ -78,8 +91,8 @@ describe(`GET ${route}`, () => {
             code: 'ambiguous_function',
             payload: {
                 matches: [
-                    { type: 'sync', name: 'settings' },
-                    { type: 'action', name: 'settings' }
+                    { type: 'sync', name: 'models' },
+                    { type: 'action', name: 'models' }
                 ]
             }
         });
@@ -87,18 +100,19 @@ describe(`GET ${route}`, () => {
 
     it('should use the type to disambiguate', async () => {
         const { apiKey } = await seeders.seedAccountEnvAndUser();
+        addActionNamedLikeSync();
         const getFileSpy = vi.spyOn(remoteFileService, 'getFile').mockResolvedValue('action source');
 
         const res = await api.fetch(route, {
             method: 'GET',
             token: apiKey.secret,
-            params: { provider: 'google-calendar', name: 'settings' },
+            params: { provider: 'anthropic', name: 'models' },
             query: { type: 'action' }
         });
 
         expect(res.res.status).toBe(200);
         expect(res.json).toStrictEqual({ type: 'action', code: 'action source' });
-        expect(getFileSpy).toHaveBeenCalledWith('templates-zero/google-calendar/actions/settings.ts');
+        expect(getFileSpy).toHaveBeenCalledWith('templates-zero/anthropic/actions/models.ts');
     });
 
     it('should return unknown_function for a function missing from the catalog', async () => {
@@ -117,7 +131,7 @@ describe(`GET ${route}`, () => {
         const { apiKey } = await seeders.seedAccountEnvAndUser();
         vi.spyOn(remoteFileService, 'getFile').mockRejectedValue(new Error('NoSuchKey'));
 
-        const res = await api.fetch(route, { method: 'GET', token: apiKey.secret, params: { provider: 'github', name: 'issues' }, query: {} });
+        const res = await api.fetch(route, { method: 'GET', token: apiKey.secret, params: { provider: 'github', name: 'sync-issues' }, query: {} });
 
         expect(res.res.status).toBe(500);
         isError(res.json);

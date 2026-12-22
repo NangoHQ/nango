@@ -19,17 +19,19 @@ export const SetupSection: React.FC<{ features: MetricsFeature[] }> = ({ feature
                     <div key={feature.key} className="flex flex-col items-start gap-1.5 rounded-ds-sm border border-dashed border-border-strong p-4">
                         <h3 className="type-text-medium-sm text-text-strong">{feature.title}</h3>
                         <p className="type-text-regular-sm text-text-secondary">{feature.setup.description}</p>
-                        <LinkButton asChild size="sm">
-                            {feature.setup.external ? (
-                                <Link to={feature.setup.href} target="_blank" rel="noreferrer">
-                                    {feature.setup.label} <ArrowUpRight />
-                                </Link>
-                            ) : (
-                                <Link to={feature.setup.href}>
-                                    {feature.setup.label} <ArrowRight />
-                                </Link>
-                            )}
-                        </LinkButton>
+                        <div className="mt-auto">
+                            <LinkButton asChild size="sm">
+                                {feature.setup.external ? (
+                                    <Link to={feature.setup.href} target="_blank" rel="noreferrer">
+                                        {feature.setup.label} <ArrowUpRight />
+                                    </Link>
+                                ) : (
+                                    <Link to={feature.setup.href}>
+                                        {feature.setup.label} <ArrowRight />
+                                    </Link>
+                                )}
+                            </LinkButton>
+                        </div>
                     </div>
                 ))}
             </div>

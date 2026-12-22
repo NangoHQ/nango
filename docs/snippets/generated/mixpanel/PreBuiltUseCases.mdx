@@ -2,42 +2,60 @@
 
 | Function name | Description | Type |
 | - | - | - |
-| `add-service-accounts-to-projects` | Assign service accounts to projects. | [Tool](/guides/tools/customize-tools) |
-| `append-profile-list-property` | Append values to a user profile list property. | [Tool](/guides/tools/customize-tools) |
-| `batch-update-group-profiles` | Batch update group profiles | [Tool](/guides/tools/customize-tools) |
-| `batch-update-profiles` | Batch update user profiles. | [Tool](/guides/tools/customize-tools) |
-| `create-alias` | Create an alias. | [Tool](/guides/tools/customize-tools) |
-| `create-annotation` | Create a project annotation | [Tool](/guides/tools/customize-tools) |
-| `create-identity` | Create an identity mapping. | [Tool](/guides/tools/customize-tools) |
-| `delete-all-schemas` | Delete all Lexicon schemas in a project | [Tool](/guides/tools/customize-tools) |
-| `delete-annotation` | Delete a project annotation. | [Tool](/guides/tools/customize-tools) |
-| `delete-group-property` | Delete group profile properties | [Tool](/guides/tools/customize-tools) |
-| `delete-group` | Delete a group profile. | [Tool](/guides/tools/customize-tools) |
-| `delete-profile-property` | Delete user profile properties. | [Tool](/guides/tools/customize-tools) |
-| `delete-profile` | Delete a profile | [Tool](/guides/tools/customize-tools) |
-| `delete-schema` | Delete one Lexicon schema by entity and name. | [Tool](/guides/tools/customize-tools) |
-| `delete-schemas-for-entity` | Delete all Lexicon schemas for an entity type | [Tool](/guides/tools/customize-tools) |
-| `import-events` | Import historical events | [Tool](/guides/tools/customize-tools) |
-| `increment-profile-property` | Increment numeric user profile properties | [Tool](/guides/tools/customize-tools) |
-| `list-annotation-tags` | List annotation tags. | [Tool](/guides/tools/customize-tools) |
-| `list-lookup-tables` | List lookup tables. | [Tool](/guides/tools/customize-tools) |
-| `list-schemas-for-entity` | List Lexicon schemas for an entity type. | [Tool](/guides/tools/customize-tools) |
-| `list-warehouse-imports` | List warehouse imports. | [Tool](/guides/tools/customize-tools) |
-| `patch-annotation` | Patch a project annotation. | [Tool](/guides/tools/customize-tools) |
-| `query-profile-activity` | Query a profile event activity stream. | [Tool](/guides/tools/customize-tools) |
-| `query-profiles` | Query user profiles with Engage. | [Tool](/guides/tools/customize-tools) |
-| `remove-group-list-property` | Remove values from a group profile list property. | [Tool](/guides/tools/customize-tools) |
-| `remove-profile-list-property` | Remove values from a user profile list property | [Tool](/guides/tools/customize-tools) |
-| `set-group-property-once` | Set group profile properties only if absent. | [Tool](/guides/tools/customize-tools) |
-| `set-group-property` | Set or update group profile properties. | [Tool](/guides/tools/customize-tools) |
-| `set-profile-property-once` | Set user profile properties only if absent. | [Tool](/guides/tools/customize-tools) |
-| `set-profile` | Create or update an Engage profile. | [Tool](/guides/tools/customize-tools) |
-| `track-event` | Track an event. | [Tool](/guides/tools/customize-tools) |
-| `union-group-list-property` | Union values into a group profile list property. | [Tool](/guides/tools/customize-tools) |
-| `union-profile-list-property` | Union values into a user profile list property. | [Tool](/guides/tools/customize-tools) |
-| `update-profile-property` | Set or update user profile properties | [Tool](/guides/tools/customize-tools) |
-| `annotations` | Sync annotations. | [Sync](/guides/syncs/sync-functions) |
-| `events` | Sync events. | [Sync](/guides/syncs/sync-functions) |
-| `lexicon-schemas` | Sync Mixpanel Lexicon schemas | [Sync](/guides/syncs/sync-functions) |
-| `lookup-tables` | Sync Mixpanel lookup tables | [Sync](/guides/syncs/sync-functions) |
-| `project-service-accounts` | Sync project service account memberships | [Sync](/guides/syncs/sync-functions) |
+| `sync-annotations` | Project annotations with displayed text, unspecified-zone local time, creator and annotation tags. | [Sync](/guides/syncs/sync-functions) |
+| `sync-cohorts` | Make the saved-cohort metadata of one selected project and optional workspace available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-events` | Stored event records with exact names, occurrence timestamps, and arbitrary event properties for a selected project. | [Sync](/guides/syncs/sync-functions) |
+| `sync-experiments` | Workspace experiment records with configuration, lifecycle, and cached analysis results. | [Sync](/guides/syncs/sync-functions) |
+| `sync-feature-flags` | Workspace feature flag records with lifecycle, evaluation context, variant allocations and targeting configuration. | [Sync](/guides/syncs/sync-functions) |
+| `sync-lookup-tables` | Make lookup table IDs and names for one configured project available as metadata records, without table rows. | [Sync](/guides/syncs/sync-functions) |
+| `sync-project-data-definitions` | Project data definitions with names, descriptions, governance state and structured analytical query documents. | [Sync](/guides/syncs/sync-functions) |
+| `sync-saved-funnels` | Saved funnel names and source identifiers for a selected project and optional workspace. | [Sync](/guides/syncs/sync-functions) |
+| `sync-schemas` | Project Lexicon schema documents identified by entity type and raw entity name. | [Sync](/guides/syncs/sync-functions) |
+| `archive-experiment` | Archive an experiment while retaining its identity; the archive action has a corresponding restoration operation. | [Tool](/guides/tools/customize-tools) |
+| `archive-feature-flag` | Move a feature flag to archived state while retaining its identity and configuration. | [Tool](/guides/tools/customize-tools) |
+| `create-annotation` | Create a project annotation at a local date and time, optionally attaching existing annotation tags. Requires at least Analyst. | [Tool](/guides/tools/customize-tools) |
+| `create-experiment` | Create an experiment in a workspace with its hypothesis, settings, variants, and metrics. | [Tool](/guides/tools/customize-tools) |
+| `create-feature-flag` | Create a feature flag with variants, rollout groups, evaluation context, and serving method. | [Tool](/guides/tools/customize-tools) |
+| `create-identity` | Submit an identify event linking an anonymous ID to an identified ID in a project. | [Tool](/guides/tools/customize-tools) |
+| `delete-annotation` | Delete an annotation from a project. Requires at least Analyst; no restore operation is documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-feature-flag` | Delete a feature flag through its dedicated deletion action. Recovery and permanent erasure are not established. | [Tool](/guides/tools/customize-tools) |
+| `disable-feature-flag` | Disable a non-archived feature flag while preserving its configured rules and assignment salt. | [Tool](/guides/tools/customize-tools) |
+| `enable-experiment` | Launch a configured experiment in its workspace. | [Tool](/guides/tools/customize-tools) |
+| `enable-feature-flag` | Enable a non-archived feature flag while preserving its configuration and assignments. | [Tool](/guides/tools/customize-tools) |
+| `get-annotation` | Get one project annotation, including its text, local time, creator and tags. | [Tool](/guides/tools/customize-tools) |
+| `get-event-counts` | Get total, unique, or average event measurements over calendar or relative time buckets. | [Tool](/guides/tools/customize-tools) |
+| `get-event-property-values` | Measure one event over time, broken down by values of one property. | [Tool](/guides/tools/customize-tools) |
+| `get-experiment` | Read an experiment's configuration, lifecycle, timing, results, and access capabilities. | [Tool](/guides/tools/customize-tools) |
+| `get-feature-flag` | Read a feature flag's state, evaluation configuration, allocation rules, and authorship. | [Tool](/guides/tools/customize-tools) |
+| `get-feature-flag-evaluations` | Evaluate enabled feature flags for a user and return the selected variants for flags that user is eligible for. | [Tool](/guides/tools/customize-tools) |
+| `get-frequency-report` | Calculate action-frequency distributions over an inclusive date range at hourly or daily granularity. | [Tool](/guides/tools/customize-tools) |
+| `get-insights-report` | Get computed data from a saved Insights report in a project. | [Tool](/guides/tools/customize-tools) |
+| `get-jql-query-results` | Run a bounded custom JQL analysis and return its structured result rows. | [Tool](/guides/tools/customize-tools) |
+| `get-project-data-definition` | Get a known project data definition with its governance metadata and type-specific query body. | [Tool](/guides/tools/customize-tools) |
+| `get-retention-report` | Calculate first-time or recurring retention over an inclusive calendar-date range, optionally segmented by a property expression. | [Tool](/guides/tools/customize-tools) |
+| `get-saved-funnel-results` | Run a saved funnel for an inclusive date range, with optional conversion-window, bucketing, segmentation, and filtering overrides. | [Tool](/guides/tools/customize-tools) |
+| `get-schema` | Get the Lexicon schema for one known entity type and raw entity name. | [Tool](/guides/tools/customize-tools) |
+| `get-segmentation-report` | Analyze one event over an inclusive date range, with property filters, categorical or numeric segmentation, or numeric expression sums and averages. | [Tool](/guides/tools/customize-tools) |
+| `list-annotations` | List project annotations, optionally within an inclusive calendar-date range. | [Tool](/guides/tools/customize-tools) |
+| `list-cohorts` | List saved cohorts in a project, including their names, sizes, descriptions, and visibility. | [Tool](/guides/tools/customize-tools) |
+| `list-events` | Read a bounded selection of stored events with typed event timestamps and their properties. | [Tool](/guides/tools/customize-tools) |
+| `list-experiments` | List workspace experiments with configuration and lifecycle summaries. | [Tool](/guides/tools/customize-tools) |
+| `list-feature-flags` | List workspace feature flags, optionally including archived flags. | [Tool](/guides/tools/customize-tools) |
+| `list-lookup-tables` | List the IDs and names of lookup tables defined in a project. | [Tool](/guides/tools/customize-tools) |
+| `list-profile-events` | Return the activity feed for specified users over an inclusive calendar-date range. | [Tool](/guides/tools/customize-tools) |
+| `list-project-data-definitions` | Browse a filtered page of a project's data definitions and governance metadata. | [Tool](/guides/tools/customize-tools) |
+| `list-saved-funnels` | List saved funnel names and identifiers in a project or workspace. | [Tool](/guides/tools/customize-tools) |
+| `list-schemas` | List project Lexicon schemas, optionally restricted to an entity type and entity name. | [Tool](/guides/tools/customize-tools) |
+| `list-todays-top-events` | List today's top event measurements and the provider's normalized percent change from yesterday. | [Tool](/guides/tools/customize-tools) |
+| `list-top-event-names` | List the most common event names over the last 31 days. | [Tool](/guides/tools/customize-tools) |
+| `list-top-event-properties` | List common properties on an event and the number of events carrying each property. | [Tool](/guides/tools/customize-tools) |
+| `list-top-event-property-values` | List common values of a named property on one event. | [Tool](/guides/tools/customize-tools) |
+| `update-annotation` | Update an annotation's description and optionally add existing annotation tags. Requires at least the Analyst role. | [Tool](/guides/tools/customize-tools) |
+| `update-experiment` | Partially modify an experiment's metadata, configuration, visibility, timing or cached results. | [Tool](/guides/tools/customize-tools) |
+| `update-experiment-conclusion` | Force an experiment to conclude, optionally specifying its end instant. | [Tool](/guides/tools/customize-tools) |
+| `update-experiment-decision` | Record whether an experiment succeeded, with optional variant choice and decision message. | [Tool](/guides/tools/customize-tools) |
+| `update-feature-flag` | Partially modify flag metadata, context, serving method, experiment association or complete variant and rollout configuration while preserving unspecified fields. | [Tool](/guides/tools/customize-tools) |
+| `update-identity-merges` | Submit a merge event associating two distinct IDs in one project. | [Tool](/guides/tools/customize-tools) |
+| `update-lookup-table` | Replace an existing lookup table's contents with structured tabular data while retaining its table ID. | [Tool](/guides/tools/customize-tools) |
+| `update-project-data-definition` | Partially modify definition metadata, governance flags, tags or owners, or replace the type-specific query body. | [Tool](/guides/tools/customize-tools) |
+| `upsert-group-profile` | Create a group profile if absent, or update the supplied properties of the matching group profile. | [Tool](/guides/tools/customize-tools) |

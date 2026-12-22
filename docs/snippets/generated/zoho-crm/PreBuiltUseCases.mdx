@@ -2,63 +2,58 @@
 
 | Function name | Description | Type |
 | - | - | - |
-| `convert-lead` | Convert a lead into account, contact, and deal records | [Tool](/guides/tools/customize-tools) |
-| `create-account` | Create an account in Zoho CRM | [Tool](/guides/tools/customize-tools) |
-| `create-call` | Create a call in Zoho CRM | [Tool](/guides/tools/customize-tools) |
-| `create-contact` | Create a contact in Zoho CRM | [Tool](/guides/tools/customize-tools) |
-| `create-deal` | Create a deal in Zoho CRM | [Tool](/guides/tools/customize-tools) |
-| `create-event` | Create an event in Zoho CRM. | [Tool](/guides/tools/customize-tools) |
-| `create-lead` | Create a lead in Zoho CRM | [Tool](/guides/tools/customize-tools) |
-| `create-note` | Create a note in Zoho CRM | [Tool](/guides/tools/customize-tools) |
-| `create-product` | Create a product in Zoho CRM. | [Tool](/guides/tools/customize-tools) |
-| `create-task` | Create a task in Zoho CRM. | [Tool](/guides/tools/customize-tools) |
-| `delete-account` | Delete or archive an account in Zoho CRM. | [Tool](/guides/tools/customize-tools) |
-| `delete-call` | Delete or archive a call in Zoho CRM. | [Tool](/guides/tools/customize-tools) |
-| `delete-contact` | Delete or archive a contact in Zoho CRM | [Tool](/guides/tools/customize-tools) |
-| `delete-deal` | Delete or archive a deal in Zoho CRM | [Tool](/guides/tools/customize-tools) |
-| `delete-event` | Delete or archive an event in Zoho CRM | [Tool](/guides/tools/customize-tools) |
-| `delete-lead` | Delete or archive a lead in Zoho CRM | [Tool](/guides/tools/customize-tools) |
-| `delete-note` | Delete or archive a note in Zoho CRM | [Tool](/guides/tools/customize-tools) |
-| `delete-product` | Delete or archive a product in Zoho CRM. | [Tool](/guides/tools/customize-tools) |
-| `delete-task` | Delete or archive a task in Zoho CRM | [Tool](/guides/tools/customize-tools) |
-| `get-account` | Retrieve a single account from Zoho CRM | [Tool](/guides/tools/customize-tools) |
-| `get-call` | Retrieve a single call from Zoho CRM | [Tool](/guides/tools/customize-tools) |
-| `get-contact` | Retrieve a single contact from Zoho CRM. | [Tool](/guides/tools/customize-tools) |
-| `get-deal` | Retrieve a single deal from Zoho CRM | [Tool](/guides/tools/customize-tools) |
-| `get-event` | Retrieve a single event from Zoho CRM. | [Tool](/guides/tools/customize-tools) |
-| `get-lead` | Retrieve a single lead from Zoho CRM by its record ID. | [Tool](/guides/tools/customize-tools) |
-| `get-note` | Retrieve a single note from Zoho CRM. | [Tool](/guides/tools/customize-tools) |
-| `get-product` | Retrieve a single product from Zoho CRM | [Tool](/guides/tools/customize-tools) |
-| `get-task` | Retrieve a single task from Zoho CRM | [Tool](/guides/tools/customize-tools) |
-| `get-user` | Retrieve a single user from Zoho CRM. | [Tool](/guides/tools/customize-tools) |
-| `list-accounts` | List accounts from Zoho CRM. | [Tool](/guides/tools/customize-tools) |
-| `list-calls` | List calls from Zoho CRM. | [Tool](/guides/tools/customize-tools) |
-| `list-contacts` | List contacts from Zoho CRM with optional filtering and pagination. | [Tool](/guides/tools/customize-tools) |
-| `list-deals` | List deals from Zoho CRM | [Tool](/guides/tools/customize-tools) |
-| `list-events` | List events from Zoho CRM. | [Tool](/guides/tools/customize-tools) |
-| `list-leads` | List leads from Zoho CRM | [Tool](/guides/tools/customize-tools) |
-| `list-notes` | List notes from Zoho CRM | [Tool](/guides/tools/customize-tools) |
-| `list-products` | List products from Zoho CRM | [Tool](/guides/tools/customize-tools) |
-| `list-tasks` | List tasks from Zoho CRM | [Tool](/guides/tools/customize-tools) |
-| `list-users` | List users from Zoho CRM. | [Tool](/guides/tools/customize-tools) |
-| `search-records` | Search records in a Zoho CRM module using criteria, email, phone, or word filters. | [Tool](/guides/tools/customize-tools) |
-| `update-account` | Update an account in Zoho CRM | [Tool](/guides/tools/customize-tools) |
-| `update-call` | Update a call in Zoho CRM | [Tool](/guides/tools/customize-tools) |
-| `update-contact` | Update a contact in Zoho CRM | [Tool](/guides/tools/customize-tools) |
-| `update-deal` | Update a deal in Zoho CRM | [Tool](/guides/tools/customize-tools) |
-| `update-event` | Update an event in Zoho CRM | [Tool](/guides/tools/customize-tools) |
-| `update-lead` | Update a lead in Zoho CRM | [Tool](/guides/tools/customize-tools) |
-| `update-note` | Update a note in Zoho CRM | [Tool](/guides/tools/customize-tools) |
-| `update-product` | Update a product in Zoho CRM | [Tool](/guides/tools/customize-tools) |
-| `update-task` | Update a task in Zoho CRM. | [Tool](/guides/tools/customize-tools) |
-| `upsert-records` | Upsert records in a Zoho CRM module. Inserts new records or updates existing ones based on duplicate check fields. | [Tool](/guides/tools/customize-tools) |
-| `accounts` | Sync accounts from Zoho CRM | [Sync](/guides/syncs/sync-functions) |
-| `calls` | Sync calls from Zoho CRM | [Sync](/guides/syncs/sync-functions) |
-| `contacts` | Sync contacts from Zoho CRM | [Sync](/guides/syncs/sync-functions) |
-| `deals` | Sync deals from Zoho CRM | [Sync](/guides/syncs/sync-functions) |
-| `events` | Sync events from Zoho CRM | [Sync](/guides/syncs/sync-functions) |
-| `leads` | Sync leads from Zoho CRM | [Sync](/guides/syncs/sync-functions) |
-| `notes` | Sync notes from Zoho CRM | [Sync](/guides/syncs/sync-functions) |
-| `products` | Sync products from Zoho CRM. | [Sync](/guides/syncs/sync-functions) |
-| `tasks` | Sync tasks from Zoho CRM | [Sync](/guides/syncs/sync-functions) |
-| `users` | Sync users from Zoho CRM | [Sync](/guides/syncs/sync-functions) |
+| `sync-accounts` | Replicate CRM account identities, names, telephone numbers, and industries. | [Sync](/guides/syncs/sync-functions) |
+| `sync-calls` | Replicate CRM call identities, subjects, types, start instants, and statuses. | [Sync](/guides/syncs/sync-functions) |
+| `sync-cases` | Replicate CRM case identities, subjects, statuses, priorities, and descriptions. | [Sync](/guides/syncs/sync-functions) |
+| `sync-contacts` | Replicate CRM contact identities, names, primary contact details, and account references. | [Sync](/guides/syncs/sync-functions) |
+| `sync-deals` | Replicate CRM deal identities, names, stages, amounts, closing dates, and account references. | [Sync](/guides/syncs/sync-functions) |
+| `sync-events` | Replicate CRM event identities, titles, start and end instants, and venues. | [Sync](/guides/syncs/sync-functions) |
+| `sync-leads` | Replicate CRM lead identities, family names, primary emails, and creation instants. | [Sync](/guides/syncs/sync-functions) |
+| `sync-products` | Make CRM product summaries available as a dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-tasks` | Make CRM task summaries available as a dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-users` | Make CRM organization users available as a directory dataset for assignment and administration. | [Sync](/guides/syncs/sync-functions) |
+| `create-account` | Create one CRM account. | [Tool](/guides/tools/customize-tools) |
+| `create-call` | Create a scheduled outbound CRM call record; this does not place a telephone call. | [Tool](/guides/tools/customize-tools) |
+| `create-campaign` | Create one CRM campaign record; this does not send a marketing campaign. | [Tool](/guides/tools/customize-tools) |
+| `create-case` | Create one CRM case with optional account, contact, deal, and product associations. | [Tool](/guides/tools/customize-tools) |
+| `create-contact` | Create one CRM contact with optional account association and communication preferences. | [Tool](/guides/tools/customize-tools) |
+| `create-deal` | Create one CRM deal with stage, closing date, and optional relationships. | [Tool](/guides/tools/customize-tools) |
+| `create-event` | Create one CRM calendar event, optionally inviting participants through provider notifications. | [Tool](/guides/tools/customize-tools) |
+| `create-invoice` | Create a CRM invoice record with product line items; does not charge a customer or send the invoice. | [Tool](/guides/tools/customize-tools) |
+| `create-lead` | Create one CRM lead, optionally using assignment, automation, wizard, and already-uploaded-file references. | [Tool](/guides/tools/customize-tools) |
+| `create-note` | Create a text note attached to an existing CRM record. | [Tool](/guides/tools/customize-tools) |
+| `create-product` | Create a CRM product with its name and optional pricing and catalog details. | [Tool](/guides/tools/customize-tools) |
+| `create-quote` | Create a CRM quote with product lines, account association and optional commercial text. | [Tool](/guides/tools/customize-tools) |
+| `create-sales-order` | Create a CRM sales order with product lines and account association. | [Tool](/guides/tools/customize-tools) |
+| `create-task` | Create a CRM task with optional assignment, due date and related-record context. | [Tool](/guides/tools/customize-tools) |
+| `get-account` | Look up one account by CRM ID. | [Tool](/guides/tools/customize-tools) |
+| `get-call` | Look up one CRM call by ID. | [Tool](/guides/tools/customize-tools) |
+| `get-campaign` | Look up one CRM campaign by ID. | [Tool](/guides/tools/customize-tools) |
+| `get-case` | Look up one CRM case by ID. | [Tool](/guides/tools/customize-tools) |
+| `get-contact` | Look up one CRM contact by ID. | [Tool](/guides/tools/customize-tools) |
+| `get-deal` | Look up one CRM deal by ID. | [Tool](/guides/tools/customize-tools) |
+| `get-event` | Look up one CRM event by ID. | [Tool](/guides/tools/customize-tools) |
+| `get-invoice` | Look up one CRM invoice summary by ID. | [Tool](/guides/tools/customize-tools) |
+| `get-lead` | Look up one CRM lead by ID. | [Tool](/guides/tools/customize-tools) |
+| `get-note` | Get a CRM note by its identifier. | [Tool](/guides/tools/customize-tools) |
+| `list-accounts` | Browse one page of CRM accounts. | [Tool](/guides/tools/customize-tools) |
+| `list-calls` | Browse one page of CRM call records. | [Tool](/guides/tools/customize-tools) |
+| `list-campaigns` | Browse one page of CRM campaigns. | [Tool](/guides/tools/customize-tools) |
+| `list-cases` | Browse one page of CRM cases. | [Tool](/guides/tools/customize-tools) |
+| `list-contacts` | Browse one page of CRM contacts. | [Tool](/guides/tools/customize-tools) |
+| `list-deals` | Browse one page of CRM deals. | [Tool](/guides/tools/customize-tools) |
+| `list-events` | Browse one page of CRM calendar events. | [Tool](/guides/tools/customize-tools) |
+| `list-invoices` | Browse one page of CRM invoice records. | [Tool](/guides/tools/customize-tools) |
+| `list-leads` | Browse one page of CRM leads. | [Tool](/guides/tools/customize-tools) |
+| `list-products` | List one page of CRM product summaries. | [Tool](/guides/tools/customize-tools) |
+| `list-quotes` | List one page of CRM quote summaries. | [Tool](/guides/tools/customize-tools) |
+| `list-sales-orders` | List one page of CRM sales-order summaries. | [Tool](/guides/tools/customize-tools) |
+| `list-tasks` | List one page of CRM task summaries. | [Tool](/guides/tools/customize-tools) |
+| `list-users` | List one page of CRM organization users, optionally selecting a provider user category. | [Tool](/guides/tools/customize-tools) |
+| `search-leads` | Find one page of leads matching structured field criteria. | [Tool](/guides/tools/customize-tools) |
+| `search-records` | Run one read-only COQL SELECT page, preserving selected columns, joins, aliases, and aggregate values. | [Tool](/guides/tools/customize-tools) |
+| `update-note` | Partially modify a note's title or content. | [Tool](/guides/tools/customize-tools) |
+| `upsert-account` | Create an account or modify the account matching its name. | [Tool](/guides/tools/customize-tools) |
+| `upsert-contact` | Create or partially modify a contact matching its primary email. | [Tool](/guides/tools/customize-tools) |
+| `upsert-deal` | Create or partially modify a deal matched by its name. | [Tool](/guides/tools/customize-tools) |
+| `upsert-lead` | Create or update a lead using its email as the requested duplicate match key. | [Tool](/guides/tools/customize-tools) |

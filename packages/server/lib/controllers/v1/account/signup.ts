@@ -7,16 +7,18 @@ import { acceptInvitation, accountService, getInvitation, pbkdf2, userService, v
 import { flagHasUsage, PBKDF2_ITERATIONS, requireEmptyQuery, zodErrorToHTTP } from '@nangohq/utils';
 
 import { envs } from '../../../env.js';
+import { requireUserRole } from '../../../formatters/user.js';
 import { sendVerificationEmail } from '../../../helpers/email.js';
 import { identifyAccountMembership } from '../../../services/accountAnalytics.service.js';
 import { asyncWrapper } from '../../../utils/asyncWrapper.js';
 import { linkNewTeamToBilling } from '../../../utils/billing.js';
 import { isDisposableEmail } from '../../../utils/disposableEmail.js';
+import { environmentRolesDisabledError, invitedRoleAllowed } from '../../../utils/rbac.js';
 import { signupAcquisitionSchema } from '../../../utils/signupAcquisition.js';
 import { signupAdvertisingFromRequest } from '../../../utils/signupAdvertising.js';
 import { isSignupDomainAllowed } from '../../../utils/signupDomain.js';
 
-import type { DBTeam, PostSignup, Role } from '@nangohq/types';
+import type { DBTeam, PostSignup, UserRole } from '@nangohq/types';
 
 export const signupDomainNotAllowedMessage = 'Signup is not open to this email domain. Ask a team administrator to invite you.';
 
@@ -89,7 +91,7 @@ export const signup = asyncWrapper<PostSignup>(async (req, res) => {
     }
 
     let account: DBTeam | null;
-    let invitationRole: Role = envs.DEFAULT_USER_ROLE;
+    let invitationRole: UserRole = envs.DEFAULT_USER_ROLE;
     if (token) {
         // Invitation signup
         const invitation = validateInvitation(await getInvitation(token), email);
@@ -104,7 +106,11 @@ export const signup = asyncWrapper<PostSignup>(async (req, res) => {
             return;
         }
 
-        invitationRole = invitation.value.role;
+        invitationRole = requireUserRole(invitation.value);
+        if (!(await invitedRoleAllowed(invitationRole, account))) {
+            res.status(403).send({ error: environmentRolesDisabledError });
+            return;
+        }
         await acceptInvitation(token);
     } else {
         if (!envs.AUTH_ALLOW_SIGNUP) {

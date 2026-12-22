@@ -2,31 +2,40 @@
 
 | Function name | Description | Type |
 | - | - | - |
-| `add-custom-category-urls` | Add URLs to a custom category; rejects the entire request if any URL is invalid. | [Tool](/guides/tools/customize-tools) |
-| `create-custom-category` | Create a custom category. | [Tool](/guides/tools/customize-tools) |
-| `create-policy` | Create a custom policy. | [Tool](/guides/tools/customize-tools) |
-| `delete-custom-category-url` | Delete one specific URL from a custom category | [Tool](/guides/tools/customize-tools) |
-| `delete-custom-category-urls` | Remove all URLs from a custom category. | [Tool](/guides/tools/customize-tools) |
-| `delete-custom-category` | Delete a custom category and its associated data. | [Tool](/guides/tools/customize-tools) |
-| `delete-policy-application-bypasses` | Delete custom application bypasses by name and platform. | [Tool](/guides/tools/customize-tools) |
-| `delete-policy-url-bypasses` | Remove custom URL bypass entries from a policy by name. | [Tool](/guides/tools/customize-tools) |
-| `delete-policy` | Delete a custom policy. | [Tool](/guides/tools/customize-tools) |
-| `get-policy-application-bypasses` | Fetch a policy's application bypass entries, split by platform (mac/windows). | [Tool](/guides/tools/customize-tools) |
-| `get-policy-assignments` | Fetch the users and groups a policy is assigned to. | [Tool](/guides/tools/customize-tools) |
-| `get-policy-content` | Retrieve a policy's category and custom-category restrictions, with inheritance state. | [Tool](/guides/tools/customize-tools) |
-| `get-policy-ssl-inspection` | Get a policy's SSL inspection state and inheritance flag. | [Tool](/guides/tools/customize-tools) |
-| `get-policy-url-bypasses` | Retrieve a policy's URL bypass entries (custom and default, with toggle state). | [Tool](/guides/tools/customize-tools) |
-| `list-custom-categories` | List all custom categories. | [Tool](/guides/tools/customize-tools) |
-| `list-custom-category-urls` | List all URLs in a custom category. | [Tool](/guides/tools/customize-tools) |
-| `list-endpoints` | List and search endpoints (managed devices) with filtering. | [Tool](/guides/tools/customize-tools) |
-| `list-policies` | List all policies, paginated by name. | [Tool](/guides/tools/customize-tools) |
-| `replace-custom-category-urls` | Replace all URLs in a custom category | [Tool](/guides/tools/customize-tools) |
-| `update-policy-application-bypasses` | Upsert custom application bypasses, or toggle defaults, per platform. | [Tool](/guides/tools/customize-tools) |
-| `update-policy-assignments` | Update the users and groups a policy is assigned to (replaces lists; omit a list to preserve it). | [Tool](/guides/tools/customize-tools) |
-| `update-policy-exceptions` | Add user/group-level restriction overrides per category; replaces all existing exceptions for the categories/customCategories supplied. | [Tool](/guides/tools/customize-tools) |
-| `update-policy-restrictions` | Update a policy's category restrictions (ALLOW/BLOCK/WARNING), or reset to base inheritance. | [Tool](/guides/tools/customize-tools) |
-| `update-policy-ssl-inspection` | Set a custom SSL inspection state, or reset to inherit from the base policy (mutually exclusive). | [Tool](/guides/tools/customize-tools) |
-| `update-policy-url-bypasses` | Update custom URL bypasses and toggle default URL bypass entries for a policy, or reset to base policy inheritance. | [Tool](/guides/tools/customize-tools) |
-| `custom-categories` | Sync custom categories and their URLs | [Sync](/guides/syncs/sync-functions) |
-| `endpoints` | Sync endpoints (managed devices) | [Sync](/guides/syncs/sync-functions) |
-| `policies` | Sync policies. | [Sync](/guides/syncs/sync-functions) |
+| `sync-custom-categories` | Make custom categories and their complete URL membership available as category records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-endpoints` | Make endpoint inventory, active-user identities, operational status, location, and configuration state available as endpoint records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-policies` | Make policy summaries available as records, including effective inspection and anonymization states, modification time, and assignment conflict counts. | [Sync](/guides/syncs/sync-functions) |
+| `sync-url-bypass-configurations` | Make each policy's effective URL bypass configuration available as one record, including Base Policy inheritance, custom entries with available audit information, and provider-default toggle states. | [Sync](/guides/syncs/sync-functions) |
+| `add-url-to-custom-category` | Add one URL membership entry without replacing the category's other entries. | [Tool](/guides/tools/customize-tools) |
+| `batch-add-urls-to-custom-category` | Add up to 100 URL membership entries to one custom category in one native request. | [Tool](/guides/tools/customize-tools) |
+| `batch-delete-application-bypass-entries` | Delete up to 100 named custom application bypass entries from one non-inheriting policy in one native request. | [Tool](/guides/tools/customize-tools) |
+| `batch-delete-url-bypass-entries` | Delete up to 100 named custom URL bypass rules from one non-inheriting policy in one native request. | [Tool](/guides/tools/customize-tools) |
+| `batch-upsert-application-bypass-entries` | Create or overwrite up to 100 custom application bypass entries in one policy using one native request. | [Tool](/guides/tools/customize-tools) |
+| `batch-upsert-url-bypass-entries` | Create or overwrite up to 100 custom URL bypass entries in one policy using the native array operation. On an inheriting policy this detaches URL bypass without copying Base entries. | [Tool](/guides/tools/customize-tools) |
+| `create-custom-category` | Create a new named custom category. | [Tool](/guides/tools/customize-tools) |
+| `create-policy` | Create a new policy with a tenant-unique name. | [Tool](/guides/tools/customize-tools) |
+| `delete-application-bypass-entry` | Delete one custom application bypass entry from a non-inheriting policy without deleting the application itself. | [Tool](/guides/tools/customize-tools) |
+| `delete-custom-category` | Delete a custom category and all its associated data. | [Tool](/guides/tools/customize-tools) |
+| `delete-policy` | Delete a custom policy and unassign all its users and groups. The Base Policy cannot be deleted. | [Tool](/guides/tools/customize-tools) |
+| `delete-url-bypass-entry` | Delete one custom URL bypass rule from a non-inheriting policy. This removes the bypass rule, not the URL's content or a provider-default entry. | [Tool](/guides/tools/customize-tools) |
+| `get-application-bypass` | Get effective custom and default application bypass entries by platform, with policy inheritance status. | [Tool](/guides/tools/customize-tools) |
+| `get-policy-assignments` | Get users and groups assigned to a policy. | [Tool](/guides/tools/customize-tools) |
+| `get-policy-content` | Get category and custom-category restrictions, exceptions, and separate inheritance flags for a policy. | [Tool](/guides/tools/customize-tools) |
+| `get-ssl-inspection` | Get a policy's effective SSL inspection state and Base Policy inheritance status. | [Tool](/guides/tools/customize-tools) |
+| `get-url-bypass` | Get a policy's effective custom and provider-default URL bypass entries, including inheritance and available audit information. | [Tool](/guides/tools/customize-tools) |
+| `list-custom-categories` | List one page of custom category names. | [Tool](/guides/tools/customize-tools) |
+| `list-custom-category-urls` | List all URL membership entries in one existing custom category. | [Tool](/guides/tools/customize-tools) |
+| `list-endpoints` | List one page of endpoints, optionally matching one identity query or operational filter, ordered by last-seen time. | [Tool](/guides/tools/customize-tools) |
+| `list-policies` | List one page of policy summaries ordered by policy name. | [Tool](/guides/tools/customize-tools) |
+| `list-url-bypass-entries` | List a policy's effective custom and provider-default URL bypass entries as one directly usable collection, optionally restricted to one entry kind. | [Tool](/guides/tools/customize-tools) |
+| `remove-all-urls-from-custom-category` | Clear all URL memberships without deleting the custom category. | [Tool](/guides/tools/customize-tools) |
+| `remove-url-from-custom-category` | Remove one URL membership entry while retaining the category and its other entries. | [Tool](/guides/tools/customize-tools) |
+| `update-application-bypass` | Reset application bypass to Base Policy inheritance or update the toggle states of provider-default applications. | [Tool](/guides/tools/customize-tools) |
+| `update-custom-category-urls` | Replace the entire URL membership of a custom category with the supplied list. | [Tool](/guides/tools/customize-tools) |
+| `update-policy-assignments` | Replace supplied user and/or group assignment lists for a policy while preserving omitted lists. | [Tool](/guides/tools/customize-tools) |
+| `update-policy-content-exceptions` | Replace complete user/group exception sets on selected categories, preserving unsubmitted categories. | [Tool](/guides/tools/customize-tools) |
+| `update-policy-content-restrictions` | Update selected category restrictions or reset either category family to Base Policy inheritance. | [Tool](/guides/tools/customize-tools) |
+| `update-ssl-inspection` | Set an explicit policy SSL inspection state or reset it to Base Policy inheritance. | [Tool](/guides/tools/customize-tools) |
+| `update-url-bypass` | Update selected provider-default URL bypass states, optionally together with custom entries, or reset all URL bypass configuration to Base Policy inheritance. Resetting or detaching inheritance can remove effective local or inherited configuration. | [Tool](/guides/tools/customize-tools) |
+| `upsert-application-bypass-entry` | Create or overwrite a custom application bypass entry matched by policy, platform, and exact name. | [Tool](/guides/tools/customize-tools) |
+| `upsert-url-bypass-entry` | Create or overwrite one custom URL bypass entry, matched by its exact name within a policy. Writing to an inheriting policy detaches its URL bypass configuration without copying Base entries. | [Tool](/guides/tools/customize-tools) |

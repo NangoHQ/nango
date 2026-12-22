@@ -2,62 +2,54 @@
 
 | Function name | Description | Type |
 | - | - | - |
-| `batch-delete-messages` | Permanently delete multiple Gmail messages by ID | [Tool](/guides/tools/customize-tools) |
-| `batch-modify-messages` | Add and remove labels on multiple Gmail messages at once. | [Tool](/guides/tools/customize-tools) |
-| `create-draft` | Create a Gmail draft message from RFC 2822 MIME content. | [Tool](/guides/tools/customize-tools) |
-| `create-filter` | Create a mailbox filter with match criteria and label actions. | [Tool](/guides/tools/customize-tools) |
-| `create-label` | Create a new user label with visibility settings. | [Tool](/guides/tools/customize-tools) |
-| `create-send-as-alias` | Create a custom send-as alias for the mailbox | [Tool](/guides/tools/customize-tools) |
-| `delete-draft` | Delete an existing draft by draft ID | [Tool](/guides/tools/customize-tools) |
-| `delete-filter` | Delete a mailbox filter by filter ID | [Tool](/guides/tools/customize-tools) |
-| `delete-forwarding-address` | Delete a forwarding address from Gmail settings. | [Tool](/guides/tools/customize-tools) |
-| `delete-label` | Delete a user-created label | [Tool](/guides/tools/customize-tools) |
-| `delete-message` | Permanently delete a Gmail message by ID. | [Tool](/guides/tools/customize-tools) |
-| `delete-send-as-alias` | Delete a custom send-as alias from the mailbox. | [Tool](/guides/tools/customize-tools) |
-| `delete-thread` | Permanently delete a Gmail thread and its messages. | [Tool](/guides/tools/customize-tools) |
-| `get-attachment` | Retrieve a specific message attachment payload by attachment ID. | [Tool](/guides/tools/customize-tools) |
-| `get-auto-forwarding-settings` | Retrieve the mailbox auto-forwarding configuration. | [Tool](/guides/tools/customize-tools) |
-| `get-draft` | Retrieve a draft and its embedded message payload. | [Tool](/guides/tools/customize-tools) |
-| `get-filter` | Retrieve a mailbox filter by filter ID. | [Tool](/guides/tools/customize-tools) |
-| `get-forwarding-address` | Retrieve a forwarding address configured for the mailbox. | [Tool](/guides/tools/customize-tools) |
-| `get-imap-settings` | Retrieve IMAP settings for the mailbox | [Tool](/guides/tools/customize-tools) |
-| `get-label` | Retrieve a single Gmail label by label ID. | [Tool](/guides/tools/customize-tools) |
-| `get-language-settings` | Retrieve Gmail language settings for the mailbox. | [Tool](/guides/tools/customize-tools) |
-| `get-message` | Retrieve a specific Gmail message with optional format selection. | [Tool](/guides/tools/customize-tools) |
-| `get-pop-settings` | Retrieve POP settings for the mailbox. | [Tool](/guides/tools/customize-tools) |
-| `get-send-as-alias` | Retrieve a configured send-as alias | [Tool](/guides/tools/customize-tools) |
-| `get-thread` | Retrieve a Gmail thread and its messages. | [Tool](/guides/tools/customize-tools) |
-| `get-vacation-settings` | Retrieve the mailbox vacation responder settings. | [Tool](/guides/tools/customize-tools) |
-| `list-drafts` | List drafts in the mailbox with pagination support. | [Tool](/guides/tools/customize-tools) |
-| `list-filters` | List mailbox filters configured for the authenticated user | [Tool](/guides/tools/customize-tools) |
-| `list-forwarding-addresses` | List forwarding addresses configured for the mailbox. | [Tool](/guides/tools/customize-tools) |
-| `list-labels` | List built-in and user-created mailbox labels. | [Tool](/guides/tools/customize-tools) |
-| `list-messages` | List messages matching Gmail query and label filters. | [Tool](/guides/tools/customize-tools) |
-| `list-send-as-aliases` | List send-as aliases available for the mailbox. | [Tool](/guides/tools/customize-tools) |
-| `list-threads` | List conversation threads matching Gmail query and label filters. | [Tool](/guides/tools/customize-tools) |
-| `list-watch-history` | List mailbox history records after a given history ID | [Tool](/guides/tools/customize-tools) |
-| `modify-message` | Add and remove labels on a Gmail message | [Tool](/guides/tools/customize-tools) |
-| `modify-thread` | Add and remove labels across a Gmail thread. | [Tool](/guides/tools/customize-tools) |
-| `send-draft` | Send an existing draft message | [Tool](/guides/tools/customize-tools) |
-| `send-message` | Send an email message through Gmail using raw MIME content. | [Tool](/guides/tools/customize-tools) |
-| `stop-watch` | Stop Gmail push notification watch state for the mailbox. | [Tool](/guides/tools/customize-tools) |
-| `trash-message` | Move a Gmail message to trash | [Tool](/guides/tools/customize-tools) |
-| `trash-thread` | Move a Gmail thread to trash. | [Tool](/guides/tools/customize-tools) |
-| `untrash-message` | Restore a trashed Gmail message to the mailbox. | [Tool](/guides/tools/customize-tools) |
-| `untrash-thread` | Restore a trashed Gmail thread to the mailbox. | [Tool](/guides/tools/customize-tools) |
-| `update-auto-forwarding-settings` | Update Gmail auto-forwarding behavior and disposition | [Tool](/guides/tools/customize-tools) |
-| `update-draft` | Replace an existing draft with new MIME content. | [Tool](/guides/tools/customize-tools) |
-| `update-imap-settings` | Update IMAP enablement and visibility settings. | [Tool](/guides/tools/customize-tools) |
-| `update-label` | Update a user-created label's name or visibility settings. | [Tool](/guides/tools/customize-tools) |
-| `update-language-settings` | Update the mailbox display language | [Tool](/guides/tools/customize-tools) |
-| `update-pop-settings` | Update POP access settings for the mailbox | [Tool](/guides/tools/customize-tools) |
-| `update-send-as-alias` | Update send-as alias settings such as display name or reply-to. | [Tool](/guides/tools/customize-tools) |
-| `update-send-as-smtp-msa` | Update the SMTP MSA settings for a send-as alias. | [Tool](/guides/tools/customize-tools) |
-| `update-vacation-settings` | Update the mailbox vacation responder configuration. | [Tool](/guides/tools/customize-tools) |
-| `verify-send-as-alias` | Trigger verification for a custom send-as alias | [Tool](/guides/tools/customize-tools) |
-| `watch-mailbox` | Start Gmail push notifications for mailbox changes. | [Tool](/guides/tools/customize-tools) |
-| `filters` | Sync Gmail mailbox filters and their criteria or actions. | [Sync](/guides/syncs/sync-functions) |
-| `labels` | Sync built-in and user-created Gmail labels. | [Sync](/guides/syncs/sync-functions) |
-| `messages` | Sync Gmail messages with an initial backfill followed by history-based incremental updates. | [Sync](/guides/syncs/sync-functions) |
-| `send-as-aliases` | Sync configured Gmail send-as aliases and alias settings | [Sync](/guides/syncs/sync-functions) |
-| `threads` | Sync Gmail conversation threads with full message hydration | [Sync](/guides/syncs/sync-functions) |
+| `sync-drafts` | A dataset of the connected mailbox's drafts, including current message references, subjects, recipient headers, and decoded body alternatives. | [Sync](/guides/syncs/sync-functions) |
+| `sync-filters` | Make the connected mailbox's message filters, matching criteria, and actions available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-forwarding-addresses` | Make the connected mailbox's forwarding destinations and verification states available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-labels` | A dataset of mailbox labels with their owner type and visibility settings. | [Sync](/guides/syncs/sync-functions) |
+| `sync-send-as-aliases` | Make the connected mailbox's primary and custom send-as identities available as records, including verification, signatures, and nonsecret relay metadata. | [Sync](/guides/syncs/sync-functions) |
+| `archive-message` | Archive one message by removing Inbox membership while leaving its content and other labels intact. | [Tool](/guides/tools/customize-tools) |
+| `archive-thread` | Archive a thread by removing Inbox membership from all of its current messages without trashing them. | [Tool](/guides/tools/customize-tools) |
+| `batch-delete-messages-permanently` | Submit up to 1,000 message IDs for irreversible deletion with one native batch request. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-message-labels` | Apply the same mailbox-label and Workspace classification changes to up to 1,000 messages using a native batch request. | [Tool](/guides/tools/customize-tools) |
+| `create-draft` | Create an unsent email draft from recipients, ordinary text or HTML, and optional attachments. | [Tool](/guides/tools/customize-tools) |
+| `create-label` | Create a user label with optional Gmail visibility and color settings. | [Tool](/guides/tools/customize-tools) |
+| `delete-draft` | Immediately and permanently delete a draft rather than moving it to Trash. | [Tool](/guides/tools/customize-tools) |
+| `delete-label` | Permanently delete a user label and remove its associations from every message and thread without deleting those emails. | [Tool](/guides/tools/customize-tools) |
+| `delete-message-permanently` | Immediately and irreversibly delete one message, bypassing Trash. | [Tool](/guides/tools/customize-tools) |
+| `delete-thread-permanently` | Immediately and permanently delete a thread and every message in it. This cannot be undone. | [Tool](/guides/tools/customize-tools) |
+| `download-message-attachment` | Download up to 1 MiB of decoded bytes for an external MIME attachment or body part, returned as standard base64. | [Tool](/guides/tools/customize-tools) |
+| `forward-message` | Forward an existing email to new recipients as an intact attached .eml, with an optional introductory message. | [Tool](/guides/tools/customize-tools) |
+| `get-auto-forwarding-settings` | Read whether the connected mailbox automatically forwards incoming mail, its destination, and the disposition of forwarded messages. | [Tool](/guides/tools/customize-tools) |
+| `get-draft` | Get a draft's headers, decoded text and HTML alternatives, and attachment references. | [Tool](/guides/tools/customize-tools) |
+| `get-filter` | Read a known message filter's matching criteria and actions. | [Tool](/guides/tools/customize-tools) |
+| `get-imap-settings` | Get the connected mailbox's IMAP access and expunge settings. | [Tool](/guides/tools/customize-tools) |
+| `get-label` | Get one label's name, visibility, colors, and message/thread counters. | [Tool](/guides/tools/customize-tools) |
+| `get-language-settings` | Get the Gmail display language saved for the connected mailbox. | [Tool](/guides/tools/customize-tools) |
+| `get-message` | Get a message's identifiers, labels, headers, decoded body alternatives, and attachment references; optionally read only metadata. | [Tool](/guides/tools/customize-tools) |
+| `get-pop-settings` | Get which messages are accessible through POP and what happens after they are fetched. | [Tool](/guides/tools/customize-tools) |
+| `get-profile` | Get the connected user's Gmail address, mailbox counts, and current history identifier. | [Tool](/guides/tools/customize-tools) |
+| `get-send-as-alias` | Get settings for a known primary or custom sending address. | [Tool](/guides/tools/customize-tools) |
+| `get-thread` | Get one mailbox thread and its messages, with decoded textual MIME content or a lighter metadata/minimal view. | [Tool](/guides/tools/customize-tools) |
+| `get-vacation-settings` | Get the connected mailbox's vacation responder content, audience restrictions, and active time window. | [Tool](/guides/tools/customize-tools) |
+| `import-message` | Import an original email into the connected mailbox, choosing standard delivery scanning or direct insertion. This does not send the message. | [Tool](/guides/tools/customize-tools) |
+| `list-drafts` | List one page of draft identifiers, optionally matching a Gmail search expression. | [Tool](/guides/tools/customize-tools) |
+| `list-filters` | List the connected mailbox's message filters with their criteria and actions. | [Tool](/guides/tools/customize-tools) |
+| `list-forwarding-addresses` | List the connected mailbox's forwarding destinations and verification states. | [Tool](/guides/tools/customize-tools) |
+| `list-labels` | List all system and user label references and their visibility settings in the connected mailbox. | [Tool](/guides/tools/customize-tools) |
+| `list-mailbox-history` | List one chronological page of message and label changes after a known mailbox history ID. | [Tool](/guides/tools/customize-tools) |
+| `list-messages` | List one page of message references, optionally matching Gmail search syntax and all selected labels. | [Tool](/guides/tools/customize-tools) |
+| `list-send-as-aliases` | List the primary sending address and custom send-as aliases for the connected mailbox. | [Tool](/guides/tools/customize-tools) |
+| `list-threads` | List one page of mailbox thread summaries, optionally matching Gmail query syntax and all specified labels. | [Tool](/guides/tools/customize-tools) |
+| `move-message-to-trash` | Move one message to Trash without immediately permanently deleting it. | [Tool](/guides/tools/customize-tools) |
+| `move-thread-to-trash` | Move a Gmail thread and all its messages to Trash rather than permanently deleting them. | [Tool](/guides/tools/customize-tools) |
+| `reply-to-message` | Reply to an existing message with correct thread, subject, and RFC reply headers, either to its reply address or to all visible recipients. | [Tool](/guides/tools/customize-tools) |
+| `restore-message-from-trash` | Remove a still-existing message from Trash without recreating permanently deleted email. | [Tool](/guides/tools/customize-tools) |
+| `restore-thread` | Remove a still-available Gmail thread and all its messages from Trash. This does not recover permanently deleted mail or promise Inbox placement. | [Tool](/guides/tools/customize-tools) |
+| `send-draft` | Send the currently saved content of an existing draft to its To, Cc, and Bcc recipients. | [Tool](/guides/tools/customize-tools) |
+| `send-message` | Compose and send a new email from ordinary recipients, subject, text or HTML, and optional attachments. | [Tool](/guides/tools/customize-tools) |
+| `update-draft` | Replace a draft's entire email content, including recipients, body alternatives, and attachments. | [Tool](/guides/tools/customize-tools) |
+| `update-label` | Partially update a user label's display name, visibility, or color pair without changing message content. | [Tool](/guides/tools/customize-tools) |
+| `update-message-labels` | Add or remove mailbox labels and add, update, or remove Workspace classification label values on one message. | [Tool](/guides/tools/customize-tools) |
+| `update-thread-labels` | Add and remove Gmail labels on all messages currently in a thread without replacing their other labels. | [Tool](/guides/tools/customize-tools) |
+| `update-thread-to-read` | Mark every current message in a Gmail thread as read by removing its unread label. | [Tool](/guides/tools/customize-tools) |
+| `update-thread-to-unread` | Mark every current message in a Gmail thread as unread by adding its unread label. | [Tool](/guides/tools/customize-tools) |

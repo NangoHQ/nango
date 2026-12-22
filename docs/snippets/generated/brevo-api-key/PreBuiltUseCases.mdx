@@ -2,68 +2,177 @@
 
 | Function name | Description | Type |
 | - | - | - |
-| `add-contacts-to-list` | Bulk-add one or more existing contacts, identified by email, to a Brevo contact list. | [Tool](/guides/tools/customize-tools) |
-| `create-company` | Create a new company (CRM object). | [Tool](/guides/tools/customize-tools) |
-| `create-contact-attribute` | Define a new custom contact attribute (field) on the account contact schema. | [Tool](/guides/tools/customize-tools) |
-| `create-contact-folder` | Create a new contact folder to organize contact lists | [Tool](/guides/tools/customize-tools) |
-| `create-contact-list` | Create a new contact list inside a folder. | [Tool](/guides/tools/customize-tools) |
-| `create-contact` | Create a new contact | [Tool](/guides/tools/customize-tools) |
-| `create-deal` | Create a new deal. | [Tool](/guides/tools/customize-tools) |
-| `create-email-campaign` | Create a draft email (classic) campaign | [Tool](/guides/tools/customize-tools) |
-| `create-email-template` | Create a new transactional email template | [Tool](/guides/tools/customize-tools) |
-| `create-sms-campaign` | Create a draft SMS campaign. | [Tool](/guides/tools/customize-tools) |
-| `delete-company` | Delete a company. | [Tool](/guides/tools/customize-tools) |
-| `delete-contact-attribute` | Permanently delete a custom contact attribute from the account schema by category and name. | [Tool](/guides/tools/customize-tools) |
-| `delete-contact-folder` | Delete a contact folder and all contact lists it contains. | [Tool](/guides/tools/customize-tools) |
-| `delete-contact-list` | Delete a contact list. | [Tool](/guides/tools/customize-tools) |
-| `delete-contact` | Delete a contact | [Tool](/guides/tools/customize-tools) |
-| `delete-deal` | Delete a deal | [Tool](/guides/tools/customize-tools) |
-| `delete-email-campaign` | Delete an email campaign. | [Tool](/guides/tools/customize-tools) |
-| `delete-email-template` | Permanently delete an inactive transactional email template by its numeric ID. | [Tool](/guides/tools/customize-tools) |
-| `delete-sms-campaign` | Delete an SMS campaign. | [Tool](/guides/tools/customize-tools) |
-| `get-company` | Retrieve a single company by ID. | [Tool](/guides/tools/customize-tools) |
-| `get-contact-folder` | Retrieve a single contact folder's details by ID. | [Tool](/guides/tools/customize-tools) |
-| `get-contact-full-profile` | Get a 360-degree view of a contact: the contact record, its linked CRM companies and its linked CRM deals in one call. | [Tool](/guides/tools/customize-tools) |
-| `get-contact-list` | Retrieve the details of a single Brevo contact list by its ID | [Tool](/guides/tools/customize-tools) |
-| `get-contact` | Retrieve a single contact by email or numeric ID. | [Tool](/guides/tools/customize-tools) |
-| `get-deal` | Retrieve a single deal by ID | [Tool](/guides/tools/customize-tools) |
-| `get-email-campaign` | Retrieve a single email campaign's full detail, including delivery statistics | [Tool](/guides/tools/customize-tools) |
-| `get-email-template` | Retrieve a single transactional email template's detail. | [Tool](/guides/tools/customize-tools) |
-| `get-sms-campaign` | Retrieve a single SMS campaign by ID, including its content, recipients, status, and delivery statistics. | [Tool](/guides/tools/customize-tools) |
-| `get-transactional-email-events` | Retrieve the transactional email event log (requests, delivered, opens, clicks, bounces, etc.) for the account. | [Tool](/guides/tools/customize-tools) |
-| `link-unlink-company-contacts` | Link or unlink contacts and/or deals to a company in a single request. | [Tool](/guides/tools/customize-tools) |
-| `link-unlink-deal-relations` | Link or unlink contacts and/or companies to a deal. | [Tool](/guides/tools/customize-tools) |
-| `list-companies` | List companies (Brevo CRM company objects) with pagination, sorting, and optional filters. | [Tool](/guides/tools/customize-tools) |
-| `list-company-attributes` | List the schema of attributes available on company (CRM) objects. | [Tool](/guides/tools/customize-tools) |
-| `list-contact-attributes` | List the account's contact attribute schema (built-in and custom fields such as FIRSTNAME/LASTNAME). | [Tool](/guides/tools/customize-tools) |
-| `list-contact-folders` | List the account's contact folders (the organizational containers for lists) | [Tool](/guides/tools/customize-tools) |
-| `list-contact-lists` | List the contact lists in the Brevo account | [Tool](/guides/tools/customize-tools) |
-| `list-contacts-in-list` | List the contacts that belong to a specific contact list | [Tool](/guides/tools/customize-tools) |
-| `list-contacts` | List contacts in the account. | [Tool](/guides/tools/customize-tools) |
-| `list-deal-pipelines` | List the account's CRM deal pipelines and their stages. | [Tool](/guides/tools/customize-tools) |
-| `list-deals` | List deals (Brevo's lightweight CRM deal/opportunity objects). | [Tool](/guides/tools/customize-tools) |
-| `list-email-campaigns` | List email (classic) campaigns in the account. | [Tool](/guides/tools/customize-tools) |
-| `list-email-templates` | List the account's transactional email templates. | [Tool](/guides/tools/customize-tools) |
-| `list-senders` | List the account's verified sender email addresses. | [Tool](/guides/tools/customize-tools) |
-| `list-sms-campaigns` | List SMS campaigns in the account, with optional status filtering, sorting and pagination. | [Tool](/guides/tools/customize-tools) |
-| `remove-contacts-from-list` | Remove one or more contacts, identified by email, from a Brevo contact list. | [Tool](/guides/tools/customize-tools) |
-| `schedule-email-campaign` | Schedule a draft email campaign to send at a future date/time. | [Tool](/guides/tools/customize-tools) |
-| `send-email-campaign-now` | Send an existing draft email campaign immediately. | [Tool](/guides/tools/customize-tools) |
-| `send-immediate-campaign` | Create a classic email campaign and send it immediately to the given contact lists in one call. | [Tool](/guides/tools/customize-tools) |
-| `send-transactional-email` | Send a one-off transactional email, either with inline HTML or by rendering a saved template with params. | [Tool](/guides/tools/customize-tools) |
-| `subscribe-contact-to-list` | Subscribe an email address to a Brevo contact list, creating the contact if it is new or merging onto the existing contact if it already exists. | [Tool](/guides/tools/customize-tools) |
-| `unsubscribe-contact-from-list` | Unsubscribe a contact from a list: removes a single contact, identified by email, from a single list while leaving all other list memberships untouched | [Tool](/guides/tools/customize-tools) |
-| `update-company` | Update a company's attributes. | [Tool](/guides/tools/customize-tools) |
-| `update-contact-folder` | Rename a contact folder. | [Tool](/guides/tools/customize-tools) |
-| `update-contact-list` | Rename a contact list or move it to a different folder. | [Tool](/guides/tools/customize-tools) |
-| `update-contact` | Update a contact's attributes, list memberships, or blacklist status (partial merge). | [Tool](/guides/tools/customize-tools) |
-| `update-deal` | Update a deal's attributes (name, amount, custom fields). | [Tool](/guides/tools/customize-tools) |
-| `update-email-campaign` | Update a draft or not-yet-sent email campaign. | [Tool](/guides/tools/customize-tools) |
-| `update-email-template` | Update a transactional email template in Brevo | [Tool](/guides/tools/customize-tools) |
-| `update-sms-campaign` | Update a draft SMS campaign's fields. | [Tool](/guides/tools/customize-tools) |
-| `companies` | Sync Brevo CRM companies, incrementally via the modifiedSince filter with a periodic full refresh to detect deletions. | [Sync](/guides/syncs/sync-functions) |
-| `contact-lists` | Fetches all Brevo contact lists (metadata only, not list membership) via full refresh. | [Sync](/guides/syncs/sync-functions) |
-| `contacts` | Sync Brevo contacts, incrementally via the modifiedSince filter with a periodic full refresh to detect deletions. | [Sync](/guides/syncs/sync-functions) |
-| `deals` | Sync Brevo CRM deals, incrementally via the modifiedSince filter with a periodic full refresh to detect deletions. | [Sync](/guides/syncs/sync-functions) |
-| `email-campaigns` | Full refresh sync of email (classic) campaigns, including their status and delivery statistics. | [Sync](/guides/syncs/sync-functions) |
-| `email-templates` | Sync transactional email templates from Brevo (full refresh with delete detection) | [Sync](/guides/syncs/sync-functions) |
+| `sync-companies` | Make company attributes and linked contact and deal identifiers available as replicated company records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-contact-lists` | Make contact list identities, names, parent folders, and reported unique subscriber counts available. | [Sync](/guides/syncs/sync-functions) |
+| `sync-contacts` | Make contact profiles available with custom attributes, list memberships, campaign blocklisting, and consent-group statuses. | [Sync](/guides/syncs/sync-functions) |
+| `sync-deals` | Make CRM deals available as records with account-defined attributes and linked contact and company identifiers. | [Sync](/guides/syncs/sync-functions) |
+| `sync-email-campaigns` | Make email campaign identity, lifecycle, subjects, HTML, audience references, tracking values, and creation/modification times available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-events` | Make custom-event histories available as records grouped by contact, preserving repeated occurrences and event-time properties. Built-in messaging events are not included. | [Sync](/guides/syncs/sync-functions) |
+| `sync-notes` | Make CRM note content, author details, entity links and timestamps available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-sms-campaigns` | Make SMS campaign content, lifecycle state, audience references, branding, and activity counters available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-tasks` | Make CRM task names, due instants, completion, notes, assignment, and linked resources available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-transactional-email-events` | Provider-available transactional activity event records with recipient, message and event-specific context. | [Sync](/guides/syncs/sync-functions) |
+| `add-blocked-domain` | Add a domain to the transactional blocklist to prevent messages being sent to it. | [Tool](/guides/tools/customize-tools) |
+| `add-contact-to-company` | Associate one existing contact with a company without replacing its other links. | [Tool](/guides/tools/customize-tools) |
+| `add-deal-to-company` | Associate one existing deal with a company without replacing its other associations. | [Tool](/guides/tools/customize-tools) |
+| `batch-add-companies-to-deal` | Link selected companies to one deal without replacing its existing associations. | [Tool](/guides/tools/customize-tools) |
+| `batch-add-contacts-to-company` | Associate up to 100 existing contacts with one company in a native multiple-contact request. | [Tool](/guides/tools/customize-tools) |
+| `batch-add-contacts-to-contact-list` | Add up to 100 existing contacts to one list in a native request. | [Tool](/guides/tools/customize-tools) |
+| `batch-add-contacts-to-deal` | Link selected contacts to one deal without replacing its other associations. | [Tool](/guides/tools/customize-tools) |
+| `batch-add-deals-to-company` | Associate up to 100 existing deals with one company using a native multiple-deal request. | [Tool](/guides/tools/customize-tools) |
+| `batch-create-categories` | Create up to 100 ecommerce categories in one native batch without updating existing IDs. | [Tool](/guides/tools/customize-tools) |
+| `batch-create-events` | Queue up to 100 custom contact-interaction events in a single native batch request and return the aggregate acceptance result. | [Tool](/guides/tools/customize-tools) |
+| `batch-create-products` | Create up to 100 products in one native creation batch. | [Tool](/guides/tools/customize-tools) |
+| `batch-remove-companies-from-deal` | Unlink selected companies from a deal without deleting companies or replacing other associations. | [Tool](/guides/tools/customize-tools) |
+| `batch-remove-contacts-from-company` | Remove up to 100 contact associations from one company without deleting the contacts. | [Tool](/guides/tools/customize-tools) |
+| `batch-remove-contacts-from-contact-list` | Remove up to 100 selected contacts from one list without deleting their contact records. | [Tool](/guides/tools/customize-tools) |
+| `batch-remove-contacts-from-deal` | Unlink selected contacts from one deal without deleting contacts or replacing other links. | [Tool](/guides/tools/customize-tools) |
+| `batch-remove-deals-from-company` | Remove up to 100 deal-company associations without deleting the deals or company. | [Tool](/guides/tools/customize-tools) |
+| `batch-send-transactional-emails` | Submit up to 100 personalized transactional email versions in one native batch, immediately or on a shared schedule. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-company-associations` | Add and remove contact and deal associations for one company in a single native request, with at most 100 association changes. | [Tool](/guides/tools/customize-tools) |
+| `batch-upsert-categories` | Create or partially update up to 100 categories matched by exact shop ID, returning aggregate counts. | [Tool](/guides/tools/customize-tools) |
+| `batch-upsert-products` | Create or partially update up to 1000 products by exact shop ID in one native batch; more than 100 requires an increased account limit. | [Tool](/guides/tools/customize-tools) |
+| `cancel-scheduled-email` | Cancel one pending transactional email by message ID. | [Tool](/guides/tools/customize-tools) |
+| `cancel-scheduled-email-batch` | Cancel pending transactional emails associated with one scheduled batch UUID. | [Tool](/guides/tools/customize-tools) |
+| `copy-email-campaign` | Request provider-native replication of an email campaign while leaving the source in place. | [Tool](/guides/tools/customize-tools) |
+| `copy-email-template` | Request the provider's template-only replication action for an existing email template. | [Tool](/guides/tools/customize-tools) |
+| `copy-sms-campaign` | Request a replica of an SMS campaign, including the specialized replication action for template-type campaigns. | [Tool](/guides/tools/customize-tools) |
+| `create-company` | Create a CRM company with attributes and optional contact and deal associations. | [Tool](/guides/tools/customize-tools) |
+| `create-company-attribute` | Create a custom company attribute definition, including options for select and multi-choice types. | [Tool](/guides/tools/customize-tools) |
+| `create-contact` | Create a new contact with email, external ID, or SMS identity, optional attributes, memberships, and campaign blocking. | [Tool](/guides/tools/customize-tools) |
+| `create-contact-attribute` | Create a normal, transactional, category, calculated, or global contact attribute definition. | [Tool](/guides/tools/customize-tools) |
+| `create-contact-folder` | Create a folder to organize contact lists. | [Tool](/guides/tools/customize-tools) |
+| `create-contact-list` | Create an empty contact list inside an existing folder. | [Tool](/guides/tools/customize-tools) |
+| `create-deal` | Create a named deal with optional attributes, owner, pipeline stage and contact or company links. | [Tool](/guides/tools/customize-tools) |
+| `create-deal-attribute` | Create a custom deal attribute definition, with options for select and multi-choice types. | [Tool](/guides/tools/customize-tools) |
+| `create-email-campaign` | Create an email campaign from HTML, a remote HTML document, or an active template, with optional audience, schedule, A/B testing, tracking, and advanced sending settings. | [Tool](/guides/tools/customize-tools) |
+| `create-email-template` | Create a transactional template from inline HTML or hosted HTML, with sender and personalization settings. | [Tool](/guides/tools/customize-tools) |
+| `create-event` | Track a contact interaction as a custom event, optionally updating contact attributes and associating an existing object record. | [Tool](/guides/tools/customize-tools) |
+| `create-note` | Create a CRM note and optionally link it to contacts, companies and deals. | [Tool](/guides/tools/customize-tools) |
+| `create-order-status-event` | Record a shop order's transactional status event with its order details and actual event times. | [Tool](/guides/tools/customize-tools) |
+| `create-product` | Create an ecommerce product by shop ID without overwriting an existing product. | [Tool](/guides/tools/customize-tools) |
+| `create-sms-campaign` | Create an SMS campaign with content, audience lists, and an optional sending schedule. | [Tool](/guides/tools/customize-tools) |
+| `create-task` | Create a CRM task with a due instant, type, optional assignee, associations, duration, and reminder. | [Tool](/guides/tools/customize-tools) |
+| `delete-company` | Permanently delete a company. The key's user must own the company or have manage permission on companies. | [Tool](/guides/tools/customize-tools) |
+| `delete-contact` | Delete a contact record rather than only removing a list membership. | [Tool](/guides/tools/customize-tools) |
+| `delete-contact-attribute` | Permanently delete an account contact attribute definition by category and name. | [Tool](/guides/tools/customize-tools) |
+| `delete-contact-attribute-option` | Delete one existing option from a multiple-choice contact attribute without deleting the whole definition. | [Tool](/guides/tools/customize-tools) |
+| `delete-contact-folder` | Permanently delete a contact folder and every contact list inside it. | [Tool](/guides/tools/customize-tools) |
+| `delete-contact-list` | Permanently delete a contact list and its memberships without deleting the contacts themselves. | [Tool](/guides/tools/customize-tools) |
+| `delete-deal-permanently` | Permanently delete one CRM deal. The requesting account must own the deal or have manage permission on deals. | [Tool](/guides/tools/customize-tools) |
+| `delete-email-campaign` | Delete an unscheduled email campaign, including related builder and schedule data. Recovery is not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-email-template` | Permanently delete an inactive transactional template and its associated newsletter template data. | [Tool](/guides/tools/customize-tools) |
+| `delete-hardbounces` | Delete transactional hardbounce records, optionally restricted to one address and date bounds. | [Tool](/guides/tools/customize-tools) |
+| `delete-note` | Permanently delete one CRM note and unlink it from associated entities. | [Tool](/guides/tools/customize-tools) |
+| `delete-sms-campaign` | Delete an SMS campaign that has not been scheduled or sent. Recovery is not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-task` | Permanently delete a CRM task and cancel its associated reminders. Requires the task assignee or task-manage permission. | [Tool](/guides/tools/customize-tools) |
+| `delete-transactional-logs` | Delete transactional logs for one message or recipient address, including associated stored email preview content. | [Tool](/guides/tools/customize-tools) |
+| `delete-webhook` | Permanently delete an existing webhook configuration and stop its event notifications. | [Tool](/guides/tools/customize-tools) |
+| `export-contacts` | Request a background CSV export of selected contacts or campaign audiences, returning its process ID or an explicit no-match result. | [Tool](/guides/tools/customize-tools) |
+| `export-email-campaign-recipients` | Start an asynchronous export of a sent campaign's recipients and return its process ID without waiting for export completion. | [Tool](/guides/tools/customize-tools) |
+| `get-account` | Get account identity, address, plans and credits, SMTP relay configuration, and Marketing Automation status. | [Tool](/guides/tools/customize-tools) |
+| `get-attribution-metrics` | Get detailed ecommerce attribution metrics for one campaign or workflow, including new-customer count. | [Tool](/guides/tools/customize-tools) |
+| `get-category` | Get an ecommerce category by its shop identifier, including its shop deletion status. | [Tool](/guides/tools/customize-tools) |
+| `get-company` | Get one company's attributes and linked contact and deal identifiers. | [Tool](/guides/tools/customize-tools) |
+| `get-contact` | Get a contact profile by Brevo ID, email, external ID, or a supported phone identifier. | [Tool](/guides/tools/customize-tools) |
+| `get-contact-campaign-statistics` | Get one contact's email campaign activity and transactional order attributes for a date range of at most 90 days. | [Tool](/guides/tools/customize-tools) |
+| `get-contact-folder` | Get a contact-list folder's identity and display name. | [Tool](/guides/tools/customize-tools) |
+| `get-contact-list` | Get a contact list's identity, parent, creation instant, subscriber counts, and reported campaign statistics. | [Tool](/guides/tools/customize-tools) |
+| `get-crm-file` | Get a CRM file's metadata and linked entity identifiers without downloading its content. | [Tool](/guides/tools/customize-tools) |
+| `get-deal` | Get a CRM deal and its attributes and linked contacts and companies. | [Tool](/guides/tools/customize-tools) |
+| `get-ecommerce-display-currency` | Get the currency used to display ecommerce dashboard and report monetary values. | [Tool](/guides/tools/customize-tools) |
+| `get-email-campaign` | Get an email campaign's content, audience, sending configuration, tracking values, and a selected report breakdown. | [Tool](/guides/tools/customize-tools) |
+| `get-email-campaign-shared-url` | Get a URL for sharing and importing a campaign's template content into another Brevo account. | [Tool](/guides/tools/customize-tools) |
+| `get-email-template` | Get a transactional template by numeric or custom identifier, including available double-opt-in classification. | [Tool](/guides/tools/customize-tools) |
+| `get-email-template-preview` | Render a transactional template with contact attributes or supplied substitution values without sending mail. | [Tool](/guides/tools/customize-tools) |
+| `get-email-template-shared-url` | Get a sharing/import URL for a transactional email template to use in another Brevo account. | [Tool](/guides/tools/customize-tools) |
+| `get-note` | Get a CRM note's content, author details, entity links and timestamps. | [Tool](/guides/tools/customize-tools) |
+| `get-pipeline` | Get one deal pipeline and its stages by ID. | [Tool](/guides/tools/customize-tools) |
+| `get-process` | Get current status and available export or import-report links for a background process. | [Tool](/guides/tools/customize-tools) |
+| `get-product` | Get an ecommerce product's catalog data, prices, inventory, metadata and hosted images. | [Tool](/guides/tools/customize-tools) |
+| `get-scheduled-email` | Get the processing status of one scheduled transactional email within the available 30-day history. | [Tool](/guides/tools/customize-tools) |
+| `get-sender-domain` | Get a sender domain's verification and authentication states and exact DNS setup records. | [Tool](/guides/tools/customize-tools) |
+| `get-sms-activity-report` | Get SMS activity counts for a date range, a number of past days, or all available history, optionally filtered by tag. | [Tool](/guides/tools/customize-tools) |
+| `get-sms-campaign` | Get an SMS campaign's content, lifecycle, audience lists with names, tags, and statistics. | [Tool](/guides/tools/customize-tools) |
+| `get-task` | Get a CRM task's due instant, completion state, assignee, notes, linked resources, and available duration or reminder details. | [Tool](/guides/tools/customize-tools) |
+| `get-transactional-email` | Get a recipient-specific sent email's stored personalized content and event history. | [Tool](/guides/tools/customize-tools) |
+| `get-transactional-email-report` | Get transactional email activity counters aggregated over up to 90 days, optionally filtered by tag. | [Tool](/guides/tools/customize-tools) |
+| `get-webhook` | Inspect one existing webhook's destination, subscribed events, batching, security presence, and timestamps. | [Tool](/guides/tools/customize-tools) |
+| `import-companies` | Submit a company CSV import with explicit creation, update, association and empty-value policies, returning the import process identifier without waiting for completion. | [Tool](/guides/tools/customize-tools) |
+| `import-contacts` | Submit a background contact import from structured records, semicolon-delimited CSV text, or a remote file URL. | [Tool](/guides/tools/customize-tools) |
+| `import-deals` | Submit a CSV dataset for deal creation or updates, returning the import process ID rather than completed row results. | [Tool](/guides/tools/customize-tools) |
+| `list-associated-records` | Return one fixed-size page of records associated with a contact or custom object record. Requires Enterprise custom objects. | [Tool](/guides/tools/customize-tools) |
+| `list-attributed-product-sales` | List products whose sales are attributed to one campaign or workflow source. | [Tool](/guides/tools/customize-tools) |
+| `list-attribution-metrics` | Get per-source ecommerce attribution metrics and provider aggregate totals for campaigns and workflows. | [Tool](/guides/tools/customize-tools) |
+| `list-blocked-domains` | List all domains currently blocked from transactional sending. | [Tool](/guides/tools/customize-tools) |
+| `list-blocked-transactional-contacts` | List a page of transactional contact suppressions, including sender context and the reason for blocking or unsubscribing. | [Tool](/guides/tools/customize-tools) |
+| `list-companies` | List one page of companies, optionally filtered by attributes, associations, or creation and modification times. | [Tool](/guides/tools/customize-tools) |
+| `list-company-attributes` | List all system and custom company attribute definitions, including internal keys, required/read-only flags and selectable options. | [Tool](/guides/tools/customize-tools) |
+| `list-contact-attributes` | List all account contact attribute definitions, including formulas, category values, and multiple-choice options. | [Tool](/guides/tools/customize-tools) |
+| `list-contact-folders` | List one page of folders that organize contact lists. | [Tool](/guides/tools/customize-tools) |
+| `list-contact-lists` | List one page of contact lists across the account or within a selected folder. | [Tool](/guides/tools/customize-tools) |
+| `list-contact-segments` | Return one page of contact segment definitions, with names, categories and update instants. | [Tool](/guides/tools/customize-tools) |
+| `list-contacts` | List one page of contact profiles, optionally filtered by identity, membership, creation or modification time, and attribute equality. | [Tool](/guides/tools/customize-tools) |
+| `list-contacts-in-contact-list` | Return one page of contacts belonging to a list, optionally restricted by last modification time. | [Tool](/guides/tools/customize-tools) |
+| `list-crm-files` | List one page of CRM file metadata, optionally filtered by linked entities and creation-date range. | [Tool](/guides/tools/customize-tools) |
+| `list-daily-sms-reports` | Get a bounded day-by-day breakdown of SMS activity, optionally filtered by tag. | [Tool](/guides/tools/customize-tools) |
+| `list-daily-transactional-email-reports` | List a page of transactional activity counters grouped by reporting calendar date. | [Tool](/guides/tools/customize-tools) |
+| `list-deals` | Browse one page of deals with optional attribute, association and creation or modification-time filters. | [Tool](/guides/tools/customize-tools) |
+| `list-dedicated-ips` | List the account's dedicated IP inventory, associated domains and active status. | [Tool](/guides/tools/customize-tools) |
+| `list-email-campaigns` | Browse one page of email campaign summaries, optionally filtered by type, lifecycle, sent time, or attachment presence. | [Tool](/guides/tools/customize-tools) |
+| `list-email-templates` | List a page of transactional and automation templates with content, sender and lifecycle details. | [Tool](/guides/tools/customize-tools) |
+| `list-events` | List one page of custom contact events, optionally filtered by contact IDs, event names, object types, and occurrence range. | [Tool](/guides/tools/customize-tools) |
+| `list-inbound-emails` | List one page of received inbound email summaries, optionally filtered by sender and receipt-time range. Results contain identifiers and addresses, not message bodies. | [Tool](/guides/tools/customize-tools) |
+| `list-loyalty-programs` | List one page of loyalty programs with configuration and lifecycle metadata. | [Tool](/guides/tools/customize-tools) |
+| `list-notes` | List one page of CRM notes, optionally filtered by linked entities and a date range. | [Tool](/guides/tools/customize-tools) |
+| `list-orders` | Browse one page of ecommerce orders, optionally filtered by creation and modification instants. | [Tool](/guides/tools/customize-tools) |
+| `list-pipelines` | List deal pipelines and their stages. Brevo creates and returns a default pipeline if none exist. | [Tool](/guides/tools/customize-tools) |
+| `list-processes` | List one page of background processes with statuses, result URLs and import diagnostic links. | [Tool](/guides/tools/customize-tools) |
+| `list-sender-domains` | Browse one provider page of sender domains, including ownership, creation time, verification and authentication states. | [Tool](/guides/tools/customize-tools) |
+| `list-sender-ips` | List dedicated IP assignments, IP identifiers and sending weights for one sender. | [Tool](/guides/tools/customize-tools) |
+| `list-senders` | List email sender identities with activation status and dedicated IP assignments, optionally filtered by domain or IP. | [Tool](/guides/tools/customize-tools) |
+| `list-sms-campaigns` | Browse one page of SMS campaigns with content, audience references, lifecycle state, and activity counters. | [Tool](/guides/tools/customize-tools) |
+| `list-sms-events` | Browse one page of individual SMS activity, including delivery, bounce, and reply details. | [Tool](/guides/tools/customize-tools) |
+| `list-task-types` | List CRM task types and their identifiers. Brevo initializes its default task types if none exist. | [Tool](/guides/tools/customize-tools) |
+| `list-tasks` | Browse one page of CRM tasks, optionally filtering by type, completion, date, assignee, or linked resources. | [Tool](/guides/tools/customize-tools) |
+| `list-transactional-email-events` | List a page of unaggregated transactional email activity filtered by time, recipient, message, template, event type or tags. | [Tool](/guides/tools/customize-tools) |
+| `list-transactional-emails` | List a page of recipient-specific sent transactional emails matching a recipient, message ID or template. | [Tool](/guides/tools/customize-tools) |
+| `list-webhooks` | Inspect existing webhook configurations by type without creating or renewing notification subscriptions. | [Tool](/guides/tools/customize-tools) |
+| `list-whatsapp-events` | Browse one page of WhatsApp activity, including delivery, read, error, and reply details. | [Tool](/guides/tools/customize-tools) |
+| `move-contact-list` | Move an existing contact list to another folder while retaining its identity. | [Tool](/guides/tools/customize-tools) |
+| `remove-all-contacts-from-contact-list` | Submit removal of every contact membership in a list while retaining the contact records. | [Tool](/guides/tools/customize-tools) |
+| `remove-blocked-domain` | Remove an existing domain from the transactional blocklist. | [Tool](/guides/tools/customize-tools) |
+| `remove-contact-from-company` | Remove one contact association from a company without deleting either record. | [Tool](/guides/tools/customize-tools) |
+| `remove-contact-from-contact-list` | Remove one contact's membership in a list without deleting the contact. | [Tool](/guides/tools/customize-tools) |
+| `remove-deal-from-company` | Remove a deal's company association without deleting either record. | [Tool](/guides/tools/customize-tools) |
+| `remove-transactional-contact-block` | Remove an email address from the transactional blocklist, unblocking or resubscribing it. | [Tool](/guides/tools/customize-tools) |
+| `send-email-campaign` | Request immediate sending of an existing email campaign to its configured audience. | [Tool](/guides/tools/customize-tools) |
+| `send-email-campaign-report` | Email a campaign's PDF report to selected addresses with a custom message and report language. | [Tool](/guides/tools/customize-tools) |
+| `send-email-campaign-test` | Send a test version of an email campaign to selected addresses or to the account's entire test list. | [Tool](/guides/tools/customize-tools) |
+| `send-email-template-test` | Send a real test of a transactional template to selected addresses or the account's entire test list. | [Tool](/guides/tools/customize-tools) |
+| `send-sms-campaign` | Request immediate sending of an existing SMS campaign to its configured audience. | [Tool](/guides/tools/customize-tools) |
+| `send-sms-message` | Submit an SMS to one mobile number using ordinary text or an existing SMS template. | [Tool](/guides/tools/customize-tools) |
+| `send-transactional-email` | Send or schedule one transactional email using inline HTML or a saved template, with recipient roles, personalization and attachments. | [Tool](/guides/tools/customize-tools) |
+| `send-whatsapp-message` | Submit a WhatsApp message to one contact using a template or ordinary text from an activated sender. | [Tool](/guides/tools/customize-tools) |
+| `update-category` | Partially modify an existing ecommerce category, including its shop deletion metadata. | [Tool](/guides/tools/customize-tools) |
+| `update-company` | Partially update a company's name or attributes and optionally replace its complete contact or deal association lists. | [Tool](/guides/tools/customize-tools) |
+| `update-contact` | Partially update a contact's attributes, identifiers, memberships, campaign blocking, and transactional sender restrictions, with optional identity merging. | [Tool](/guides/tools/customize-tools) |
+| `update-contact-attribute` | Update a category enumeration or computed formula, or add options to a normal multiple-choice contact attribute. | [Tool](/guides/tools/customize-tools) |
+| `update-contact-folder` | Update the display name of an existing contact-list folder. | [Tool](/guides/tools/customize-tools) |
+| `update-contact-list` | Update a contact list's display name without moving it or changing its members. | [Tool](/guides/tools/customize-tools) |
+| `update-deal` | Partially update a deal's name or attributes, move it to a pipeline stage, or explicitly replace its association lists. | [Tool](/guides/tools/customize-tools) |
+| `update-ecommerce-display-currency` | Replace the account's ecommerce dashboard and reporting display currency. | [Tool](/guides/tools/customize-tools) |
+| `update-email-campaign` | Partially modify a draft or scheduled email campaign's content, audience, schedule, personalization, or advanced sending configuration. | [Tool](/guides/tools/customize-tools) |
+| `update-email-campaign-status` | Request the draft, queued, or sent status using Brevo's explicit campaign lifecycle operation. | [Tool](/guides/tools/customize-tools) |
+| `update-email-campaign-suspension` | Request suspension of an email campaign through its explicit lifecycle operation. | [Tool](/guides/tools/customize-tools) |
+| `update-email-template` | Partially update a transactional template's content, sender, personalization or active state while leaving omitted fields unchanged. | [Tool](/guides/tools/customize-tools) |
+| `update-note` | Partially modify note content or replace selected linked-entity lists while preserving omitted fields. | [Tool](/guides/tools/customize-tools) |
+| `update-product` | Partially modify an existing product without intentionally creating a missing product. | [Tool](/guides/tools/customize-tools) |
+| `update-sms-campaign` | Partially modify an SMS campaign's content, audience, branding, encoding choice, or schedule. | [Tool](/guides/tools/customize-tools) |
+| `update-sms-campaign-suspension` | Request suspension of an SMS campaign's sending lifecycle. | [Tool](/guides/tools/customize-tools) |
+| `update-task` | Partially modify a CRM task, including completion, due instant, assignment, associations, duration, and reminder settings. | [Tool](/guides/tools/customize-tools) |
+| `upload-crm-file` | Upload a file to CRM storage, optionally linking it to a contact, company, or deal. | [Tool](/guides/tools/customize-tools) |
+| `upload-gallery-image` | Upload a remotely accessible image into the account's image gallery and return its hosted URL when supplied. | [Tool](/guides/tools/customize-tools) |
+| `upsert-category` | Create or partially update an ecommerce category matched by its exact shop ID in this account. | [Tool](/guides/tools/customize-tools) |
+| `upsert-contact` | Create a contact or update the contact matching the supplied identifiers, optionally merging conflicting identities. | [Tool](/guides/tools/customize-tools) |
+| `upsert-product` | Create or partially update a product matched by exact shop ID in this account. | [Tool](/guides/tools/customize-tools) |

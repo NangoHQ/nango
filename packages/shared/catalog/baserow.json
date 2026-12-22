@@ -1,1222 +1,97 @@
 {
     "providerConfigKey": "baserow",
-    "actions": [
-        {
-            "type": "action",
-            "description": "Create up to 200 rows in a single request.",
-            "endpoint": null,
-            "input": "ActionInput_baserow_batchcreaterows",
-            "name": "batch-create-rows",
-            "output": [
-                "ActionOutput_baserow_batchcreaterows"
-            ],
-            "scopes": [
-                "table:write"
-            ],
-            "usedModels": [
-                "ActionInput_baserow_batchcreaterows",
-                "ActionOutput_baserow_batchcreaterows"
-            ],
-            "version": "1.0.0",
-            "json_schema": {
-                "definitions": {
-                    "ActionInput_baserow_batchcreaterows": {
-                        "type": "object",
-                        "properties": {
-                            "tableId": {
-                                "type": "integer",
-                                "exclusiveMinimum": 0,
-                                "maximum": 9007199254740991,
-                                "description": "Table ID. Example: 1080602"
-                            },
-                            "items": {
-                                "minItems": 1,
-                                "maxItems": 200,
-                                "type": "array",
-                                "items": {
-                                    "type": "object",
-                                    "propertyNames": {
-                                        "type": "string"
-                                    },
-                                    "additionalProperties": {}
-                                },
-                                "description": "Row field objects to create. Each object uses field_<id> keys (or display names when userFieldNames is true). Minimum 1, maximum 200."
-                            },
-                            "userFieldNames": {
-                                "description": "If true, use user-specified field names instead of field_<id> keys in request and response.",
-                                "type": "boolean"
-                            },
-                            "before": {
-                                "description": "If provided, inserts all new rows immediately before the row with this id.",
-                                "type": "integer",
-                                "exclusiveMinimum": 0,
-                                "maximum": 9007199254740991
-                            }
-                        },
-                        "required": [
-                            "tableId",
-                            "items"
-                        ],
-                        "additionalProperties": false
-                    },
-                    "ActionOutput_baserow_batchcreaterows": {
-                        "type": "object",
-                        "properties": {
-                            "items": {
-                                "type": "array",
-                                "items": {
-                                    "type": "object",
-                                    "properties": {
-                                        "id": {
-                                            "type": "number"
-                                        },
-                                        "order": {
-                                            "type": "string"
-                                        }
-                                    },
-                                    "required": [
-                                        "id"
-                                    ],
-                                    "additionalProperties": {}
-                                }
-                            }
-                        },
-                        "required": [
-                            "items"
-                        ],
-                        "additionalProperties": false
-                    }
-                }
-            },
-            "features": []
-        },
-        {
-            "type": "action",
-            "description": "Delete up to 200 rows in a single request.",
-            "endpoint": null,
-            "input": "ActionInput_baserow_batchdeleterows",
-            "name": "batch-delete-rows",
-            "output": [
-                "ActionOutput_baserow_batchdeleterows"
-            ],
-            "scopes": [],
-            "usedModels": [
-                "ActionInput_baserow_batchdeleterows",
-                "ActionOutput_baserow_batchdeleterows"
-            ],
-            "version": "1.0.0",
-            "json_schema": {
-                "definitions": {
-                    "ActionInput_baserow_batchdeleterows": {
-                        "type": "object",
-                        "properties": {
-                            "tableId": {
-                                "type": "integer",
-                                "exclusiveMinimum": 0,
-                                "maximum": 9007199254740991,
-                                "description": "Table ID. Example: 1080602"
-                            },
-                            "items": {
-                                "minItems": 1,
-                                "maxItems": 200,
-                                "type": "array",
-                                "items": {
-                                    "type": "integer",
-                                    "exclusiveMinimum": 0,
-                                    "maximum": 9007199254740991
-                                },
-                                "description": "Array of 1 to 200 row IDs to delete. Example: [15, 16]"
-                            }
-                        },
-                        "required": [
-                            "tableId",
-                            "items"
-                        ],
-                        "additionalProperties": false
-                    },
-                    "ActionOutput_baserow_batchdeleterows": {
-                        "type": "object",
-                        "properties": {
-                            "success": {
-                                "type": "boolean"
-                            },
-                            "deletedCount": {
-                                "type": "integer",
-                                "minimum": -9007199254740991,
-                                "maximum": 9007199254740991
-                            }
-                        },
-                        "required": [
-                            "success",
-                            "deletedCount"
-                        ],
-                        "additionalProperties": false
-                    }
-                }
-            },
-            "features": []
-        },
-        {
-            "type": "action",
-            "description": "Update up to 200 rows in a single request.",
-            "endpoint": null,
-            "input": "ActionInput_baserow_batchupdaterows",
-            "name": "batch-update-rows",
-            "output": [
-                "ActionOutput_baserow_batchupdaterows"
-            ],
-            "scopes": [],
-            "usedModels": [
-                "ActionInput_baserow_batchupdaterows",
-                "ActionOutput_baserow_batchupdaterows"
-            ],
-            "version": "1.0.0",
-            "json_schema": {
-                "definitions": {
-                    "ActionInput_baserow_batchupdaterows": {
-                        "type": "object",
-                        "properties": {
-                            "tableId": {
-                                "type": "integer",
-                                "exclusiveMinimum": 0,
-                                "maximum": 9007199254740991,
-                                "description": "The table ID. Example: 1080602"
-                            },
-                            "items": {
-                                "minItems": 1,
-                                "maxItems": 200,
-                                "type": "array",
-                                "items": {
-                                    "type": "object",
-                                    "properties": {
-                                        "id": {
-                                            "type": "integer",
-                                            "exclusiveMinimum": 0,
-                                            "maximum": 9007199254740991,
-                                            "description": "Row ID to update. Example: 17"
-                                        }
-                                    },
-                                    "required": [
-                                        "id"
-                                    ],
-                                    "additionalProperties": {},
-                                    "description": "Row update payload. Must include id plus only the fields being changed."
-                                },
-                                "description": "Rows to update. 1 to 200 items."
-                            },
-                            "userFieldNames": {
-                                "description": "If true, use field display names instead of field_<id> keys in the request and response.",
-                                "type": "boolean"
-                            }
-                        },
-                        "required": [
-                            "tableId",
-                            "items"
-                        ],
-                        "additionalProperties": false
-                    },
-                    "ActionOutput_baserow_batchupdaterows": {
-                        "type": "object",
-                        "properties": {
-                            "items": {
-                                "type": "array",
-                                "items": {
-                                    "type": "object",
-                                    "properties": {
-                                        "id": {
-                                            "type": "number"
-                                        },
-                                        "order": {
-                                            "type": "string"
-                                        }
-                                    },
-                                    "required": [
-                                        "id"
-                                    ],
-                                    "additionalProperties": {}
-                                },
-                                "description": "Updated rows."
-                            }
-                        },
-                        "required": [
-                            "items"
-                        ],
-                        "additionalProperties": false
-                    }
-                }
-            },
-            "features": []
-        },
-        {
-            "type": "action",
-            "description": "Verify that the configured database token is valid.",
-            "endpoint": null,
-            "input": "ActionInput_baserow_checktoken",
-            "name": "check-token",
-            "output": [
-                "ActionOutput_baserow_checktoken"
-            ],
-            "scopes": [],
-            "usedModels": [
-                "ActionInput_baserow_checktoken",
-                "ActionOutput_baserow_checktoken"
-            ],
-            "version": "1.0.0",
-            "json_schema": {
-                "definitions": {
-                    "ActionInput_baserow_checktoken": {
-                        "type": "object",
-                        "properties": {},
-                        "additionalProperties": false
-                    },
-                    "ActionOutput_baserow_checktoken": {
-                        "type": "object",
-                        "properties": {
-                            "token": {
-                                "type": "string"
-                            }
-                        },
-                        "required": [
-                            "token"
-                        ],
-                        "additionalProperties": false
-                    }
-                }
-            },
-            "features": []
-        },
-        {
-            "type": "action",
-            "description": "Create a row in a table.",
-            "endpoint": null,
-            "input": "ActionInput_baserow_createrow",
-            "name": "create-row",
-            "output": [
-                "ActionOutput_baserow_createrow"
-            ],
-            "scopes": [],
-            "usedModels": [
-                "ActionInput_baserow_createrow",
-                "ActionOutput_baserow_createrow"
-            ],
-            "version": "1.0.0",
-            "json_schema": {
-                "definitions": {
-                    "ActionInput_baserow_createrow": {
-                        "type": "object",
-                        "properties": {
-                            "tableId": {
-                                "type": "integer",
-                                "exclusiveMinimum": 0,
-                                "maximum": 9007199254740991,
-                                "description": "The ID of the table to create the row in. Example: 1080602"
-                            },
-                            "fields": {
-                                "type": "object",
-                                "propertyNames": {
-                                    "type": "string"
-                                },
-                                "additionalProperties": {},
-                                "description": "Field values to set. Keys are field_<id> by default, or display names when userFieldNames is true."
-                            },
-                            "userFieldNames": {
-                                "description": "If true, use field display names as keys in fields and response.",
-                                "type": "boolean"
-                            },
-                            "before": {
-                                "description": "Row ID to insert the new row immediately before. Omit to append at the end.",
-                                "type": "integer",
-                                "exclusiveMinimum": 0,
-                                "maximum": 9007199254740991
-                            }
-                        },
-                        "required": [
-                            "tableId",
-                            "fields"
-                        ],
-                        "additionalProperties": false
-                    },
-                    "ActionOutput_baserow_createrow": {
-                        "type": "object",
-                        "properties": {
-                            "id": {
-                                "type": "number"
-                            },
-                            "order": {
-                                "type": "string"
-                            }
-                        },
-                        "required": [
-                            "id"
-                        ],
-                        "additionalProperties": {}
-                    }
-                }
-            },
-            "features": []
-        },
-        {
-            "type": "action",
-            "description": "Delete a row.",
-            "endpoint": null,
-            "input": "ActionInput_baserow_deleterow",
-            "name": "delete-row",
-            "output": [
-                "ActionOutput_baserow_deleterow"
-            ],
-            "scopes": [],
-            "usedModels": [
-                "ActionInput_baserow_deleterow",
-                "ActionOutput_baserow_deleterow"
-            ],
-            "version": "1.0.0",
-            "json_schema": {
-                "definitions": {
-                    "ActionInput_baserow_deleterow": {
-                        "type": "object",
-                        "properties": {
-                            "tableId": {
-                                "type": "integer",
-                                "exclusiveMinimum": 0,
-                                "maximum": 9007199254740991,
-                                "description": "Table ID. Example: 1080602"
-                            },
-                            "rowId": {
-                                "type": "integer",
-                                "exclusiveMinimum": 0,
-                                "maximum": 9007199254740991,
-                                "description": "Row ID. Example: 7"
-                            }
-                        },
-                        "required": [
-                            "tableId",
-                            "rowId"
-                        ],
-                        "additionalProperties": false
-                    },
-                    "ActionOutput_baserow_deleterow": {
-                        "type": "object",
-                        "properties": {
-                            "success": {
-                                "type": "boolean",
-                                "const": true
-                            }
-                        },
-                        "required": [
-                            "success"
-                        ],
-                        "additionalProperties": false
-                    }
-                }
-            },
-            "features": []
-        },
-        {
-            "type": "action",
-            "description": "Get a single row by id.",
-            "endpoint": null,
-            "input": "ActionInput_baserow_getrow",
-            "name": "get-row",
-            "output": [
-                "ActionOutput_baserow_getrow"
-            ],
-            "scopes": [],
-            "usedModels": [
-                "ActionInput_baserow_getrow",
-                "ActionOutput_baserow_getrow"
-            ],
-            "version": "1.0.0",
-            "json_schema": {
-                "definitions": {
-                    "ActionInput_baserow_getrow": {
-                        "type": "object",
-                        "properties": {
-                            "tableId": {
-                                "type": "integer",
-                                "exclusiveMinimum": 0,
-                                "maximum": 9007199254740991,
-                                "description": "Table ID. Example: 1080602"
-                            },
-                            "rowId": {
-                                "type": "integer",
-                                "exclusiveMinimum": 0,
-                                "maximum": 9007199254740991,
-                                "description": "Row ID. Example: 1"
-                            },
-                            "userFieldNames": {
-                                "description": "Return field names instead of field IDs.",
-                                "type": "boolean"
-                            }
-                        },
-                        "required": [
-                            "tableId",
-                            "rowId"
-                        ],
-                        "additionalProperties": false
-                    },
-                    "ActionOutput_baserow_getrow": {
-                        "type": "object",
-                        "properties": {
-                            "id": {
-                                "type": "number"
-                            },
-                            "order": {
-                                "type": "string"
-                            }
-                        },
-                        "required": [
-                            "id"
-                        ],
-                        "additionalProperties": {}
-                    }
-                }
-            },
-            "features": []
-        },
-        {
-            "type": "action",
-            "description": "List the fields (columns) of a table.",
-            "endpoint": null,
-            "input": "ActionInput_baserow_listfields",
-            "name": "list-fields",
-            "output": [
-                "ActionOutput_baserow_listfields"
-            ],
-            "scopes": [],
-            "usedModels": [
-                "ActionInput_baserow_listfields",
-                "ActionOutput_baserow_listfields"
-            ],
-            "version": "1.0.0",
-            "json_schema": {
-                "definitions": {
-                    "ActionInput_baserow_listfields": {
-                        "type": "object",
-                        "properties": {
-                            "tableId": {
-                                "type": "integer",
-                                "exclusiveMinimum": 0,
-                                "maximum": 9007199254740991,
-                                "description": "The ID of the table to list fields for. Example: 1080602"
-                            }
-                        },
-                        "required": [
-                            "tableId"
-                        ],
-                        "additionalProperties": false
-                    },
-                    "ActionOutput_baserow_listfields": {
-                        "type": "object",
-                        "properties": {
-                            "fields": {
-                                "type": "array",
-                                "items": {
-                                    "type": "object",
-                                    "properties": {
-                                        "id": {
-                                            "type": "number"
-                                        },
-                                        "table_id": {
-                                            "type": "number"
-                                        },
-                                        "name": {
-                                            "type": "string"
-                                        },
-                                        "order": {
-                                            "type": "number"
-                                        },
-                                        "type": {
-                                            "type": "string"
-                                        },
-                                        "primary": {
-                                            "type": "boolean"
-                                        },
-                                        "read_only": {
-                                            "type": "boolean"
-                                        },
-                                        "description": {
-                                            "type": [
-                                                "string",
-                                                "null"
-                                            ]
-                                        },
-                                        "select_options": {
-                                            "type": "array",
-                                            "items": {
-                                                "type": "object",
-                                                "properties": {
-                                                    "id": {
-                                                        "type": "number"
-                                                    },
-                                                    "value": {
-                                                        "type": "string"
-                                                    },
-                                                    "color": {
-                                                        "type": "string"
-                                                    }
-                                                },
-                                                "required": [
-                                                    "id",
-                                                    "value"
-                                                ],
-                                                "additionalProperties": false
-                                            }
-                                        },
-                                        "link_row_table_id": {
-                                            "type": [
-                                                "number",
-                                                "null"
-                                            ]
-                                        },
-                                        "link_row_related_field_id": {
-                                            "type": [
-                                                "number",
-                                                "null"
-                                            ]
-                                        },
-                                        "date_format": {
-                                            "type": [
-                                                "string",
-                                                "null"
-                                            ]
-                                        },
-                                        "date_include_time": {
-                                            "type": [
-                                                "boolean",
-                                                "null"
-                                            ]
-                                        },
-                                        "number_decimal_places": {
-                                            "type": [
-                                                "number",
-                                                "null"
-                                            ]
-                                        },
-                                        "number_negative": {
-                                            "type": [
-                                                "boolean",
-                                                "null"
-                                            ]
-                                        },
-                                        "text_alignment": {
-                                            "type": [
-                                                "string",
-                                                "null"
-                                            ]
-                                        }
-                                    },
-                                    "required": [
-                                        "id",
-                                        "table_id",
-                                        "name",
-                                        "order",
-                                        "type",
-                                        "primary"
-                                    ],
-                                    "additionalProperties": {}
-                                },
-                                "description": "The list of fields in the table."
-                            }
-                        },
-                        "required": [
-                            "fields"
-                        ],
-                        "additionalProperties": false
-                    }
-                }
-            },
-            "features": []
-        },
-        {
-            "type": "action",
-            "description": "Look up display names (primary field values) for specific rows across one or more tables.",
-            "endpoint": null,
-            "input": "ActionInput_baserow_listrownames",
-            "name": "list-row-names",
-            "output": [
-                "ActionOutput_baserow_listrownames"
-            ],
-            "scopes": [],
-            "usedModels": [
-                "ActionInput_baserow_listrownames",
-                "ActionOutput_baserow_listrownames"
-            ],
-            "version": "1.0.0",
-            "json_schema": {
-                "definitions": {
-                    "ActionInput_baserow_listrownames": {
-                        "type": "object",
-                        "properties": {
-                            "tables": {
-                                "type": "object",
-                                "propertyNames": {
-                                    "type": "string",
-                                    "pattern": "^[1-9]\\d*$"
-                                },
-                                "additionalProperties": {
-                                    "minItems": 1,
-                                    "type": "array",
-                                    "items": {
-                                        "type": "integer",
-                                        "exclusiveMinimum": 0,
-                                        "maximum": 9007199254740991
-                                    }
-                                },
-                                "description": "Map of table IDs to arrays of row IDs to look up. Example: {\"1080602\": [1, 2]}"
-                            }
-                        },
-                        "required": [
-                            "tables"
-                        ],
-                        "additionalProperties": false
-                    },
-                    "ActionOutput_baserow_listrownames": {
-                        "type": "object",
-                        "properties": {
-                            "names": {
-                                "type": "object",
-                                "propertyNames": {
-                                    "type": "string"
-                                },
-                                "additionalProperties": {
-                                    "type": "object",
-                                    "propertyNames": {
-                                        "type": "string"
-                                    },
-                                    "additionalProperties": {
-                                        "type": "string"
-                                    }
-                                },
-                                "description": "Map of table IDs to maps of row IDs to primary field values. Example: {\"1080602\": {\"1\": \"Design UI\"}}"
-                            }
-                        },
-                        "required": [
-                            "names"
-                        ],
-                        "additionalProperties": false
-                    }
-                }
-            },
-            "features": []
-        },
-        {
-            "type": "action",
-            "description": "List rows in a table with optional filtering, search, sorting, and pagination",
-            "endpoint": null,
-            "input": "ActionInput_baserow_listrows",
-            "name": "list-rows",
-            "output": [
-                "ActionOutput_baserow_listrows"
-            ],
-            "scopes": [],
-            "usedModels": [
-                "ActionInput_baserow_listrows",
-                "ActionOutput_baserow_listrows"
-            ],
-            "version": "1.0.0",
-            "json_schema": {
-                "definitions": {
-                    "ActionInput_baserow_listrows": {
-                        "type": "object",
-                        "properties": {
-                            "tableId": {
-                                "type": "integer",
-                                "exclusiveMinimum": 0,
-                                "maximum": 9007199254740991,
-                                "description": "Table ID. Example: 1080602"
-                            },
-                            "page": {
-                                "description": "Page number. Default: 1",
-                                "type": "number"
-                            },
-                            "size": {
-                                "description": "Page size. Default: 100, max: 200",
-                                "type": "number"
-                            },
-                            "search": {
-                                "description": "Search query string",
-                                "type": "string"
-                            },
-                            "orderBy": {
-                                "description": "Comma-separated field ids or display names. Example: field_9571320 or -field_9571320 for descending",
-                                "type": "string"
-                            },
-                            "filter": {
-                                "description": "Filter params. Keys like filter__field_<id>__<type>, values are filter values",
-                                "type": "object",
-                                "propertyNames": {
-                                    "type": "string"
-                                },
-                                "additionalProperties": {
-                                    "type": [
-                                        "string",
-                                        "number"
-                                    ]
-                                }
-                            },
-                            "filterType": {
-                                "description": "Filter logic when multiple filter params are provided",
-                                "type": "string",
-                                "enum": [
-                                    "AND",
-                                    "OR"
-                                ]
-                            },
-                            "filters": {
-                                "description": "JSON-serialized filter tree. If present, all filter__ params are ignored",
-                                "type": "string"
-                            },
-                            "viewId": {
-                                "description": "View ID to inherit stored filters and sorts",
-                                "type": "integer",
-                                "exclusiveMinimum": 0,
-                                "maximum": 9007199254740991
-                            },
-                            "include": {
-                                "description": "Comma-separated field names or field_<id> to include",
-                                "type": "string"
-                            },
-                            "exclude": {
-                                "description": "Comma-separated field names or field_<id> to exclude",
-                                "type": "string"
-                            },
-                            "userFieldNames": {
-                                "description": "When true, response keys and order_by/include/exclude use display names instead of field_<id>",
-                                "type": "boolean"
-                            }
-                        },
-                        "required": [
-                            "tableId"
-                        ],
-                        "additionalProperties": false
-                    },
-                    "ActionOutput_baserow_listrows": {
-                        "type": "object",
-                        "properties": {
-                            "count": {
-                                "type": "number"
-                            },
-                            "next": {
-                                "type": [
-                                    "string",
-                                    "null"
-                                ]
-                            },
-                            "previous": {
-                                "type": [
-                                    "string",
-                                    "null"
-                                ]
-                            },
-                            "results": {
-                                "type": "array",
-                                "items": {
-                                    "type": "object",
-                                    "properties": {
-                                        "id": {
-                                            "type": "number"
-                                        },
-                                        "order": {
-                                            "type": "string"
-                                        }
-                                    },
-                                    "required": [
-                                        "id",
-                                        "order"
-                                    ],
-                                    "additionalProperties": {}
-                                }
-                            }
-                        },
-                        "required": [
-                            "count",
-                            "results"
-                        ],
-                        "additionalProperties": false
-                    }
-                }
-            },
-            "features": []
-        },
-        {
-            "type": "action",
-            "description": "List all tables the database token can access.",
-            "endpoint": null,
-            "input": "ActionInput_baserow_listtables",
-            "name": "list-tables",
-            "output": [
-                "ActionOutput_baserow_listtables"
-            ],
-            "scopes": [],
-            "usedModels": [
-                "ActionInput_baserow_listtables",
-                "ActionOutput_baserow_listtables"
-            ],
-            "version": "1.0.0",
-            "json_schema": {
-                "definitions": {
-                    "ActionInput_baserow_listtables": {
-                        "type": "object",
-                        "properties": {},
-                        "additionalProperties": false
-                    },
-                    "ActionOutput_baserow_listtables": {
-                        "type": "object",
-                        "properties": {
-                            "tables": {
-                                "type": "array",
-                                "items": {
-                                    "type": "object",
-                                    "properties": {
-                                        "id": {
-                                            "type": "number"
-                                        },
-                                        "name": {
-                                            "type": "string"
-                                        },
-                                        "order": {
-                                            "type": "number"
-                                        },
-                                        "database_id": {
-                                            "type": "number"
-                                        }
-                                    },
-                                    "required": [
-                                        "id",
-                                        "name",
-                                        "order",
-                                        "database_id"
-                                    ],
-                                    "additionalProperties": false
-                                }
-                            }
-                        },
-                        "required": [
-                            "tables"
-                        ],
-                        "additionalProperties": false
-                    }
-                }
-            },
-            "features": []
-        },
-        {
-            "type": "action",
-            "description": "Move a row to a new position (reorder within the table).",
-            "endpoint": null,
-            "input": "ActionInput_baserow_moverow",
-            "name": "move-row",
-            "output": [
-                "ActionOutput_baserow_moverow"
-            ],
-            "scopes": [],
-            "usedModels": [
-                "ActionInput_baserow_moverow",
-                "ActionOutput_baserow_moverow"
-            ],
-            "version": "1.0.0",
-            "json_schema": {
-                "definitions": {
-                    "ActionInput_baserow_moverow": {
-                        "type": "object",
-                        "properties": {
-                            "tableId": {
-                                "type": "integer",
-                                "exclusiveMinimum": 0,
-                                "maximum": 9007199254740991,
-                                "description": "Table ID. Example: 1080602"
-                            },
-                            "rowId": {
-                                "type": "integer",
-                                "exclusiveMinimum": 0,
-                                "maximum": 9007199254740991,
-                                "description": "Row ID to move. Example: 12"
-                            },
-                            "beforeId": {
-                                "description": "Row ID to move immediately before. Omit to move to the end of the table.",
-                                "type": "integer",
-                                "exclusiveMinimum": 0,
-                                "maximum": 9007199254740991
-                            }
-                        },
-                        "required": [
-                            "tableId",
-                            "rowId"
-                        ],
-                        "additionalProperties": false
-                    },
-                    "ActionOutput_baserow_moverow": {
-                        "type": "object",
-                        "properties": {
-                            "id": {
-                                "type": "number"
-                            },
-                            "order": {
-                                "type": "string"
-                            }
-                        },
-                        "required": [
-                            "id",
-                            "order"
-                        ],
-                        "additionalProperties": {}
-                    }
-                }
-            },
-            "features": []
-        },
-        {
-            "type": "action",
-            "description": "Update a row.",
-            "endpoint": null,
-            "input": "ActionInput_baserow_updaterow",
-            "name": "update-row",
-            "output": [
-                "ActionOutput_baserow_updaterow"
-            ],
-            "scopes": [
-                "database:row:update"
-            ],
-            "usedModels": [
-                "ActionInput_baserow_updaterow",
-                "ActionOutput_baserow_updaterow"
-            ],
-            "version": "1.0.0",
-            "json_schema": {
-                "definitions": {
-                    "ActionInput_baserow_updaterow": {
-                        "type": "object",
-                        "properties": {
-                            "tableId": {
-                                "type": "integer",
-                                "exclusiveMinimum": 0,
-                                "maximum": 9007199254740991,
-                                "description": "Table ID. Example: 1080602"
-                            },
-                            "rowId": {
-                                "type": "integer",
-                                "exclusiveMinimum": 0,
-                                "maximum": 9007199254740991,
-                                "description": "Row ID. Example: 9"
-                            },
-                            "fields": {
-                                "type": "object",
-                                "propertyNames": {
-                                    "type": "string"
-                                },
-                                "additionalProperties": {},
-                                "description": "Partial row fields to update. Keys are field_<id> or display names when user_field_names is true."
-                            },
-                            "userFieldNames": {
-                                "description": "If true, use display names as field keys instead of field_<id>.",
-                                "type": "boolean"
-                            }
-                        },
-                        "required": [
-                            "tableId",
-                            "rowId",
-                            "fields"
-                        ],
-                        "additionalProperties": false
-                    },
-                    "ActionOutput_baserow_updaterow": {
-                        "type": "object",
-                        "properties": {
-                            "id": {
-                                "type": "number"
-                            },
-                            "order": {
-                                "type": "string"
-                            }
-                        },
-                        "required": [
-                            "id"
-                        ],
-                        "additionalProperties": {}
-                    }
-                }
-            },
-            "features": []
-        },
-        {
-            "type": "action",
-            "description": "Verify a password value against a Password-type field on a row.",
-            "endpoint": null,
-            "input": "ActionInput_baserow_verifypasswordfield",
-            "name": "verify-password-field",
-            "output": [
-                "ActionOutput_baserow_verifypasswordfield"
-            ],
-            "scopes": [],
-            "usedModels": [
-                "ActionInput_baserow_verifypasswordfield",
-                "ActionOutput_baserow_verifypasswordfield"
-            ],
-            "version": "1.0.0",
-            "json_schema": {
-                "definitions": {
-                    "ActionInput_baserow_verifypasswordfield": {
-                        "type": "object",
-                        "properties": {
-                            "field_id": {
-                                "type": "integer",
-                                "exclusiveMinimum": 0,
-                                "maximum": 9007199254740991,
-                                "description": "The ID of the password field to verify against. Example: 9574050"
-                            },
-                            "row_id": {
-                                "type": "integer",
-                                "exclusiveMinimum": 0,
-                                "maximum": 9007199254740991,
-                                "description": "The ID of the row containing the password. Example: 1"
-                            },
-                            "password": {
-                                "type": "string",
-                                "description": "The plaintext password to verify. Example: \"NangoTest123!\""
-                            }
-                        },
-                        "required": [
-                            "field_id",
-                            "row_id",
-                            "password"
-                        ],
-                        "additionalProperties": false
-                    },
-                    "ActionOutput_baserow_verifypasswordfield": {
-                        "type": "object",
-                        "properties": {
-                            "is_correct": {
-                                "type": "boolean"
-                            }
-                        },
-                        "required": [
-                            "is_correct"
-                        ],
-                        "additionalProperties": false
-                    }
-                }
-            },
-            "features": []
-        }
-    ],
+    "actions": [],
     "syncs": [
         {
             "type": "sync",
-            "description": "Sync field (column) definitions for a configured table",
+            "description": "Make selected workspaces' application inventories available as records.",
             "auto_start": false,
             "endpoints": [],
-            "input": "SyncMetadata_baserow_fields",
-            "name": "fields",
+            "input": "SyncMetadata_baserow_syncapplications",
+            "name": "sync-applications",
             "output": [
-                "Field"
+                "Applications"
             ],
             "runs": "every hour",
             "scopes": [],
             "sync_type": "full",
             "track_deletes": false,
             "usedModels": [
-                "Field",
-                "SyncMetadata_baserow_fields"
+                "Applications",
+                "SyncMetadata_baserow_syncapplications"
             ],
             "version": "1.0.0",
             "webhookSubscriptions": [],
             "json_schema": {
                 "definitions": {
-                    "Field": {
+                    "Applications": {
                         "type": "object",
                         "properties": {
                             "id": {
-                                "type": "string"
-                            }
-                        },
-                        "required": [
-                            "id"
-                        ],
-                        "additionalProperties": {}
-                    },
-                    "SyncMetadata_baserow_fields": {
-                        "type": "object",
-                        "properties": {
-                            "tableId": {
-                                "type": "integer",
-                                "exclusiveMinimum": 0,
-                                "maximum": 9007199254740991
-                            }
-                        },
-                        "required": [
-                            "tableId"
-                        ],
-                        "additionalProperties": false
-                    }
-                }
-            },
-            "features": [],
-            "location": {
-                "js": "templates-zero/baserow/syncs/fields/090fa7c6ea67d61ed05f3899e5710617de6365914924535d86945421b53d6d32.cjs",
-                "ts": "templates-zero/baserow/syncs/fields/090fa7c6ea67d61ed05f3899e5710617de6365914924535d86945421b53d6d32.ts"
-            }
-        },
-        {
-            "type": "sync",
-            "description": "Sync rows for a configured table",
-            "auto_start": false,
-            "endpoints": [],
-            "input": "SyncMetadata_baserow_rows",
-            "name": "rows",
-            "output": [
-                "Row"
-            ],
-            "runs": "every hour",
-            "scopes": [],
-            "sync_type": "full",
-            "track_deletes": false,
-            "usedModels": [
-                "Row",
-                "SyncMetadata_baserow_rows"
-            ],
-            "version": "1.0.0",
-            "webhookSubscriptions": [],
-            "json_schema": {
-                "definitions": {
-                    "Row": {
-                        "type": "object",
-                        "properties": {
-                            "id": {
-                                "type": "string"
+                                "type": "string",
+                                "minLength": 1,
+                                "description": "Stable application identifier."
                             },
-                            "tableId": {
+                            "workspaceId": {
+                                "type": "string",
+                                "description": "Containing workspace identifier."
+                            },
+                            "name": {
+                                "type": "string",
+                                "description": "Application display name."
+                            },
+                            "type": {
+                                "type": "string",
+                                "description": "Provider application type."
+                            },
+                            "order": {
                                 "type": "integer",
                                 "minimum": -9007199254740991,
-                                "maximum": 9007199254740991
+                                "maximum": 9007199254740991,
+                                "description": "Application ordering value."
                             },
-                            "data": {
-                                "type": "object",
-                                "propertyNames": {
-                                    "type": "string"
-                                },
-                                "additionalProperties": {}
+                            "createdAt": {
+                                "type": "string",
+                                "format": "date-time",
+                                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
+                                "description": "Creation instant in UTC."
+                            },
+                            "description": {
+                                "description": "Application description when available.",
+                                "type": "string"
                             }
                         },
                         "required": [
                             "id",
-                            "tableId",
-                            "data"
+                            "workspaceId",
+                            "name",
+                            "type",
+                            "order",
+                            "createdAt"
                         ],
-                        "additionalProperties": false
+                        "additionalProperties": false,
+                        "description": "An application in a selected workspace."
                     },
-                    "SyncMetadata_baserow_rows": {
+                    "SyncMetadata_baserow_syncapplications": {
                         "type": "object",
                         "properties": {
-                            "tableId": {
-                                "type": "integer",
-                                "exclusiveMinimum": 0,
-                                "maximum": 9007199254740991
+                            "workspaceIds": {
+                                "minItems": 1,
+                                "type": "array",
+                                "items": {
+                                    "type": "string",
+                                    "pattern": "^[0-9]+$",
+                                    "description": "Workspace identifier expressed in decimal digits."
+                                },
+                                "uniqueItems": true,
+                                "description": "Workspace identifiers defining the dataset scope."
                             }
                         },
                         "required": [
-                            "tableId"
+                            "workspaceIds"
                         ],
-                        "additionalProperties": false
+                        "additionalProperties": false,
+                        "description": "Workspace selection for the application inventory."
                     }
                 }
             },
@@ -1224,64 +99,316 @@
                 "checkpoints"
             ],
             "location": {
-                "js": "templates-zero/baserow/syncs/rows/36be8b6872f672ec8180b7bb7a5ad0584945ea3da14153c24fd64b9a24c2d82a.cjs",
-                "ts": "templates-zero/baserow/syncs/rows/36be8b6872f672ec8180b7bb7a5ad0584945ea3da14153c24fd64b9a24c2d82a.ts"
+                "js": "templates-zero/baserow/syncs/sync-applications/7aaaae9a505dfb199b88b99980b2f12bee5562c6c84b4697828f453aa88d3fd7.cjs",
+                "ts": "templates-zero/baserow/syncs/sync-applications/7aaaae9a505dfb199b88b99980b2f12bee5562c6c84b4697828f453aa88d3fd7.ts"
             }
         },
         {
             "type": "sync",
-            "description": "Sync all tables visible to the database token.",
+            "description": "Make accessible template catalog entries available as stable template records with visible revision and preview references.",
             "auto_start": true,
             "endpoints": [],
             "input": null,
-            "name": "tables",
+            "name": "sync-templates",
             "output": [
-                "Table"
+                "Templates"
             ],
             "runs": "every hour",
             "scopes": [],
             "sync_type": "full",
             "track_deletes": false,
             "usedModels": [
-                "Table"
+                "Templates"
             ],
             "version": "1.0.0",
             "webhookSubscriptions": [],
             "json_schema": {
                 "definitions": {
-                    "Table": {
+                    "Templates": {
                         "type": "object",
                         "properties": {
                             "id": {
-                                "type": "string"
+                                "type": "string",
+                                "minLength": 1,
+                                "description": "Stable template root identifier, not revision identity."
+                            },
+                            "icon": {
+                                "type": "string",
+                                "description": "Display icon class name."
                             },
                             "name": {
+                                "type": "string",
+                                "description": "Template display name."
+                            },
+                            "slug": {
+                                "type": "string",
+                                "description": "Permanent template address component."
+                            },
+                            "type": {
+                                "type": "string",
+                                "description": "Template type, normally official or user."
+                            },
+                            "state": {
+                                "description": "Moderation state if disclosed, otherwise null.",
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            },
+                            "listed": {
+                                "description": "Whether a revision is publicly listed, null for official templates.",
+                                "type": [
+                                    "boolean",
+                                    "null"
+                                ]
+                            },
+                            "keywords": {
+                                "type": "string",
+                                "description": "Discovery keyword text."
+                            },
+                            "createdAt": {
+                                "type": "string",
+                                "format": "date-time",
+                                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
+                                "description": "Creation instant in UTC."
+                            },
+                            "updatedAt": {
+                                "type": "string",
+                                "format": "date-time",
+                                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
+                                "description": "Displayed content's last-change instant in UTC."
+                            },
+                            "authorName": {
+                                "description": "Author first name, null for official templates or deleted authors.",
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            },
+                            "categories": {
+                                "type": "array",
+                                "items": {
+                                    "type": "object",
+                                    "properties": {
+                                        "id": {
+                                            "type": "string",
+                                            "description": "Category identifier."
+                                        },
+                                        "name": {
+                                            "type": "string",
+                                            "description": "Category display name."
+                                        },
+                                        "userSelectable": {
+                                            "type": "boolean",
+                                            "description": "Whether user-template authors may select this category."
+                                        }
+                                    },
+                                    "required": [
+                                        "id",
+                                        "name",
+                                        "userSelectable"
+                                    ],
+                                    "additionalProperties": false,
+                                    "description": "A category membership of the template."
+                                },
+                                "description": "Category memberships."
+                            },
+                            "revisionId": {
+                                "type": "string",
+                                "description": "Visible revision identifier."
+                            },
+                            "description": {
+                                "description": "Displayed revision description.",
                                 "type": "string"
                             },
-                            "order": {
-                                "type": "number"
+                            "workspaceId": {
+                                "description": "Preview workspace identifier, null if unavailable.",
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
                             },
-                            "database_id": {
-                                "type": "number"
+                            "defaultSelection": {
+                                "type": "string",
+                                "description": "Opaque provider default-selection marker."
                             },
-                            "created_on": {
-                                "type": "string"
-                            },
-                            "last_modified": {
-                                "type": "string"
+                            "openApplicationId": {
+                                "description": "Preferred preview application, null for provider choice.",
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
                             }
                         },
                         "required": [
-                            "id"
+                            "id",
+                            "icon",
+                            "name",
+                            "slug",
+                            "type",
+                            "state",
+                            "listed",
+                            "keywords",
+                            "createdAt",
+                            "updatedAt",
+                            "authorName",
+                            "categories",
+                            "revisionId",
+                            "workspaceId",
+                            "defaultSelection"
                         ],
-                        "additionalProperties": false
+                        "additionalProperties": false,
+                        "description": "A stable template root with its visible revision and preview references."
                     }
                 }
             },
-            "features": [],
+            "features": [
+                "checkpoints"
+            ],
             "location": {
-                "js": "templates-zero/baserow/syncs/tables/3b66f583df77075de5098826a9198d8e6b988a3d3649230e21adc9fae3ff552a.cjs",
-                "ts": "templates-zero/baserow/syncs/tables/3b66f583df77075de5098826a9198d8e6b988a3d3649230e21adc9fae3ff552a.ts"
+                "js": "templates-zero/baserow/syncs/sync-templates/fa14a2f80ad8120a2e13afe5006215d8f88dc0336dee13bcb4e79317aefc83e6.cjs",
+                "ts": "templates-zero/baserow/syncs/sync-templates/fa14a2f80ad8120a2e13afe5006215d8f88dc0336dee13bcb4e79317aefc83e6.ts"
+            }
+        },
+        {
+            "type": "sync",
+            "description": "Make selected applications' user-source inventories and user-count observations available as records.",
+            "auto_start": false,
+            "endpoints": [],
+            "input": "SyncMetadata_baserow_syncusersources",
+            "name": "sync-user-sources",
+            "output": [
+                "UserSources"
+            ],
+            "runs": "every hour",
+            "scopes": [],
+            "sync_type": "full",
+            "track_deletes": false,
+            "usedModels": [
+                "UserSources",
+                "SyncMetadata_baserow_syncusersources"
+            ],
+            "version": "1.0.0",
+            "webhookSubscriptions": [],
+            "json_schema": {
+                "definitions": {
+                    "UserSources": {
+                        "type": "object",
+                        "properties": {
+                            "id": {
+                                "type": "string",
+                                "minLength": 1,
+                                "description": "Stable user-source record identifier."
+                            },
+                            "uid": {
+                                "type": "string",
+                                "description": "Separate provider unique source UID."
+                            },
+                            "applicationId": {
+                                "type": "string",
+                                "description": "Containing application identifier."
+                            },
+                            "integrationId": {
+                                "description": "Service integration identifier, null if unset.",
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            },
+                            "name": {
+                                "type": "string",
+                                "description": "Source display name."
+                            },
+                            "type": {
+                                "type": "string",
+                                "description": "Source implementation type."
+                            },
+                            "order": {
+                                "type": "string",
+                                "description": "Exact decimal ordering value, lowest first."
+                            },
+                            "tableId": {
+                                "description": "Source table identifier, null if unset and omitted if unavailable.",
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            },
+                            "userCount": {
+                                "type": "string",
+                                "description": "Exact decimal provider-reported user count."
+                            },
+                            "nameFieldId": {
+                                "description": "User-name field reference, null if unset.",
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            },
+                            "roleFieldId": {
+                                "description": "User-role field reference, null if unset.",
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            },
+                            "emailFieldId": {
+                                "description": "Account email field reference, null if unset.",
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            },
+                            "userCountUpdatedAt": {
+                                "type": "string",
+                                "format": "date-time",
+                                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
+                                "description": "UTC instant when the last count was taken, not a source modification time."
+                            }
+                        },
+                        "required": [
+                            "id",
+                            "uid",
+                            "applicationId",
+                            "integrationId",
+                            "name",
+                            "type",
+                            "order",
+                            "userCount",
+                            "userCountUpdatedAt"
+                        ],
+                        "additionalProperties": false,
+                        "description": "User-source configuration and provider-reported user-count observation, without authentication secrets."
+                    },
+                    "SyncMetadata_baserow_syncusersources": {
+                        "type": "object",
+                        "properties": {
+                            "applicationIds": {
+                                "minItems": 1,
+                                "type": "array",
+                                "items": {
+                                    "type": "string",
+                                    "pattern": "^[0-9]+$",
+                                    "description": "Application identifier in exact decimal notation."
+                                },
+                                "uniqueItems": true,
+                                "description": "Application identifiers defining this dataset's scope."
+                            }
+                        },
+                        "required": [
+                            "applicationIds"
+                        ],
+                        "additionalProperties": false,
+                        "description": "Applications whose user-source inventories are synchronized."
+                    }
+                }
+            },
+            "features": [
+                "checkpoints"
+            ],
+            "location": {
+                "js": "templates-zero/baserow/syncs/sync-user-sources/ef8f7b6f85cdfc3c268d51350dcc24e277df197ea4c91a86caf5162ee8c21f27.cjs",
+                "ts": "templates-zero/baserow/syncs/sync-user-sources/ef8f7b6f85cdfc3c268d51350dcc24e277df197ea4c91a86caf5162ee8c21f27.ts"
             }
         }
     ],
@@ -1290,6 +417,2087 @@
         "pre-connection-deletion": [],
         "validate-connection": []
     },
-    "functions": [],
+    "functions": [
+        {
+            "type": "tool",
+            "name": "batch-get-record-names",
+            "integrationId": "baserow",
+            "description": "Resolve display names for up to 100 records in one Builder data source.",
+            "trigger": {
+                "kind": "http"
+            },
+            "requires": {
+                "connection": true,
+                "outbound": true,
+                "invoke": false
+            },
+            "capabilities": {
+                "usesRecords": false,
+                "usesCheckpoints": false,
+                "usesMetadata": false,
+                "usesOutbound": true,
+                "usesInvoke": false
+            },
+            "limits": {
+                "concurrency": {
+                    "perConnection": "max"
+                }
+            },
+            "input_schema_ref": "#/definitions/FunctionInput_baserow_batchgetrecordnames",
+            "output_schema_ref": "#/definitions/FunctionOutput_baserow_batchgetrecordnames",
+            "model_schema_refs": [],
+            "metadata_schema_ref": null,
+            "checkpoint_schema_ref": null,
+            "json_schema": {
+                "definitions": {
+                    "FunctionInput_baserow_batchgetrecordnames": {
+                        "type": "object",
+                        "properties": {
+                            "recordIds": {
+                                "minItems": 1,
+                                "maxItems": 100,
+                                "type": "array",
+                                "items": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 128,
+                                    "pattern": "^[^,]+$",
+                                    "description": "Record identifier without commas."
+                                },
+                                "uniqueItems": true,
+                                "description": "Distinct record IDs in desired result order, at most 100."
+                            },
+                            "dataSourceId": {
+                                "type": "string",
+                                "pattern": "^[0-9]+$",
+                                "description": "Data source shared by all requested records."
+                            }
+                        },
+                        "required": [
+                            "recordIds",
+                            "dataSourceId"
+                        ],
+                        "additionalProperties": false,
+                        "description": "Records whose display names should be resolved within one Builder data source."
+                    },
+                    "FunctionOutput_baserow_batchgetrecordnames": {
+                        "type": "object",
+                        "properties": {
+                            "items": {
+                                "type": "array",
+                                "items": {
+                                    "type": "object",
+                                    "properties": {
+                                        "name": {
+                                            "description": "Display name when returned; omitted when found is false.",
+                                            "type": "string"
+                                        },
+                                        "found": {
+                                            "type": "boolean",
+                                            "description": "Whether the provider dictionary contained this identifier."
+                                        },
+                                        "recordId": {
+                                            "type": "string",
+                                            "description": "Requested record identifier."
+                                        }
+                                    },
+                                    "required": [
+                                        "found",
+                                        "recordId"
+                                    ],
+                                    "additionalProperties": false,
+                                    "description": "Name lookup outcome for one requested record."
+                                },
+                                "description": "One name-lookup outcome per requested ID in input order."
+                            }
+                        },
+                        "required": [
+                            "items"
+                        ],
+                        "additionalProperties": false,
+                        "description": "Ordered display-name lookup outcomes for the requested records."
+                    }
+                }
+            },
+            "tags": {
+                "read_only_hint": "true",
+                "destructive_hint": "false",
+                "idempotent_hint": "true",
+                "instructions": "Use for multiple known record IDs in one source, maximum 100 per call. Use `get-record-name` for one. Results follow input order; missing names do not distinguish hidden from nonexistent records."
+            },
+            "filePath": "./baserow/tools/batch-get-record-names.ts",
+            "version": "35189fc8ce881f9559e95b015fa6eabb26a8530147561bedd69782fb38929c42",
+            "location": {
+                "js": "templates-zero/baserow/tools/batch-get-record-names/35189fc8ce881f9559e95b015fa6eabb26a8530147561bedd69782fb38929c42.cjs",
+                "ts": "templates-zero/baserow/tools/batch-get-record-names/35189fc8ce881f9559e95b015fa6eabb26a8530147561bedd69782fb38929c42.ts"
+            }
+        },
+        {
+            "type": "tool",
+            "name": "create-user",
+            "integrationId": "baserow",
+            "description": "Create an account with an internally generated password and request a recovery email so the user can choose their password.",
+            "trigger": {
+                "kind": "http"
+            },
+            "requires": {
+                "connection": true,
+                "outbound": true,
+                "invoke": false
+            },
+            "capabilities": {
+                "usesRecords": false,
+                "usesCheckpoints": false,
+                "usesMetadata": false,
+                "usesOutbound": true,
+                "usesInvoke": false
+            },
+            "limits": {
+                "concurrency": {
+                    "perConnection": "max"
+                }
+            },
+            "input_schema_ref": "#/definitions/FunctionInput_baserow_createuser",
+            "output_schema_ref": "#/definitions/FunctionOutput_baserow_createuser",
+            "model_schema_refs": [],
+            "metadata_schema_ref": null,
+            "checkpoint_schema_ref": null,
+            "json_schema": {
+                "definitions": {
+                    "FunctionInput_baserow_createuser": {
+                        "type": "object",
+                        "properties": {
+                            "name": {
+                                "type": "string",
+                                "minLength": 2,
+                                "maxLength": 60,
+                                "description": "New user's display name."
+                            },
+                            "email": {
+                                "type": "string",
+                                "format": "email",
+                                "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$",
+                                "description": "Account email, also used as username and recovery recipient."
+                            },
+                            "language": {
+                                "description": "User-selected ISO 639 language code with optional variant; default en.",
+                                "type": "string",
+                                "minLength": 2,
+                                "maxLength": 10
+                            },
+                            "templateId": {
+                                "description": "Optional onboarding template identifier from list-templates.",
+                                "type": "string",
+                                "pattern": "^[0-9]+$"
+                            },
+                            "resetPageUrl": {
+                                "type": "string",
+                                "pattern": "^https?:\\/\\/",
+                                "format": "uri",
+                                "description": "Trusted non-secret frontend password-reset page URL; provider appends /token. Not an existing secret reset link."
+                            }
+                        },
+                        "required": [
+                            "name",
+                            "email",
+                            "resetPageUrl"
+                        ],
+                        "additionalProperties": false,
+                        "description": "Account details and trusted frontend reset page for authorized onboarding."
+                    },
+                    "FunctionOutput_baserow_createuser": {
+                        "type": "object",
+                        "properties": {
+                            "name": {
+                                "type": "string",
+                                "description": "Created account name, from returned user details or accepted input after recognized success."
+                            },
+                            "email": {
+                                "type": "string",
+                                "format": "email",
+                                "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$",
+                                "description": "Created account email, from returned user details or accepted input after recognized success."
+                            },
+                            "resetEmailError": {
+                                "description": "Sanitized explanation of follow-up failure, omitted when accepted.",
+                                "type": "string"
+                            },
+                            "resetEmailStatus": {
+                                "type": "string",
+                                "enum": [
+                                    "accepted",
+                                    "failed"
+                                ],
+                                "description": "Whether the follow-up recovery-email request was accepted; not proof of delivery."
+                            }
+                        },
+                        "required": [
+                            "name",
+                            "email",
+                            "resetEmailStatus"
+                        ],
+                        "additionalProperties": false,
+                        "description": "Created account identity and the outcome of the single recovery-email request."
+                    }
+                }
+            },
+            "tags": {
+                "read_only_hint": "false",
+                "destructive_hint": "true",
+                "idempotent_hint": "false",
+                "instructions": "Use only for authorized onboarding. No password or invitation secret is accepted or returned. Supply a trusted frontend reset page; the provider appends its token. Creation can also create an initial workspace and install a template. If recovery email fails after creation, use `send-password-reset-email`, not another creation attempt. CAPTCHA-protected signup must be completed in the provider frontend."
+            },
+            "filePath": "./baserow/tools/create-user.ts",
+            "version": "7ebb5d48ee1654a13581fa8253ae36caa24e0236affaac7fbf641ce9bbd35f5f",
+            "location": {
+                "js": "templates-zero/baserow/tools/create-user/7ebb5d48ee1654a13581fa8253ae36caa24e0236affaac7fbf641ce9bbd35f5f.cjs",
+                "ts": "templates-zero/baserow/tools/create-user/7ebb5d48ee1654a13581fa8253ae36caa24e0236affaac7fbf641ce9bbd35f5f.ts"
+            }
+        },
+        {
+            "type": "tool",
+            "name": "dispatch-data-source",
+            "integrationId": "baserow",
+            "description": "Execute a configured Builder data source's editor or published service and return its result.",
+            "trigger": {
+                "kind": "http"
+            },
+            "requires": {
+                "connection": true,
+                "outbound": true,
+                "invoke": false
+            },
+            "capabilities": {
+                "usesRecords": false,
+                "usesCheckpoints": false,
+                "usesMetadata": false,
+                "usesOutbound": true,
+                "usesInvoke": false
+            },
+            "limits": {
+                "concurrency": {
+                    "perConnection": "max"
+                }
+            },
+            "input_schema_ref": "#/definitions/FunctionInput_baserow_dispatchdatasource",
+            "output_schema_ref": "#/definitions/FunctionOutput_baserow_dispatchdatasource",
+            "model_schema_refs": [],
+            "metadata_schema_ref": null,
+            "checkpoint_schema_ref": null,
+            "json_schema": {
+                "definitions": {
+                    "FunctionInput_baserow_dispatchdatasource": {
+                        "type": "object",
+                        "properties": {
+                            "userId": {
+                                "description": "Formula-context user identifier, not an authentication credential; null means no context user.",
+                                "anyOf": [
+                                    {
+                                        "type": "string",
+                                        "pattern": "^[0-9]+$"
+                                    },
+                                    {
+                                        "type": "null"
+                                    }
+                                ]
+                            },
+                            "version": {
+                                "type": "string",
+                                "enum": [
+                                    "editor",
+                                    "published"
+                                ],
+                                "description": "Configuration version to execute."
+                            },
+                            "formData": {
+                                "description": "Non-secret form values keyed by configured business field names.",
+                                "anyOf": [
+                                    {
+                                        "type": "object",
+                                        "propertyNames": {
+                                            "type": "string"
+                                        },
+                                        "additionalProperties": {}
+                                    },
+                                    {
+                                        "type": "null"
+                                    }
+                                ]
+                            },
+                            "timezone": {
+                                "description": "IANA timezone for user-context formulas, retaining named-zone meaning.",
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            },
+                            "elementId": {
+                                "description": "Collection-element identifier for element-level filtering, sorting or search; null means none.",
+                                "anyOf": [
+                                    {
+                                        "type": "string",
+                                        "pattern": "^[0-9]+$"
+                                    },
+                                    {
+                                        "type": "null"
+                                    }
+                                ]
+                            },
+                            "dataSourceId": {
+                                "type": "string",
+                                "pattern": "^[0-9]+$",
+                                "description": "Configured Builder data-source identifier."
+                            },
+                            "currentRecord": {
+                                "description": "Current non-secret business record values referenced by formulas.",
+                                "anyOf": [
+                                    {
+                                        "type": "object",
+                                        "propertyNames": {
+                                            "type": "string"
+                                        },
+                                        "additionalProperties": {}
+                                    },
+                                    {
+                                        "type": "null"
+                                    }
+                                ]
+                            },
+                            "pageParameters": {
+                                "description": "Non-secret values keyed by configured page parameter names.",
+                                "anyOf": [
+                                    {
+                                        "type": "object",
+                                        "propertyNames": {
+                                            "type": "string"
+                                        },
+                                        "additionalProperties": {}
+                                    },
+                                    {
+                                        "type": "null"
+                                    }
+                                ]
+                            },
+                            "previousAction": {
+                                "description": "Non-secret prior action result values referenced by formulas.",
+                                "anyOf": [
+                                    {
+                                        "type": "object",
+                                        "propertyNames": {
+                                            "type": "string"
+                                        },
+                                        "additionalProperties": {}
+                                    },
+                                    {
+                                        "type": "null"
+                                    }
+                                ]
+                            },
+                            "dataSourceContext": {
+                                "description": "Non-secret context values expected by the configured service.",
+                                "anyOf": [
+                                    {
+                                        "type": "object",
+                                        "propertyNames": {
+                                            "type": "string"
+                                        },
+                                        "additionalProperties": {}
+                                    },
+                                    {
+                                        "type": "null"
+                                    }
+                                ]
+                            }
+                        },
+                        "required": [
+                            "version",
+                            "dataSourceId"
+                        ],
+                        "additionalProperties": false,
+                        "description": "Select a configured Builder data source and configuration version, with optional non-secret formula context."
+                    },
+                    "FunctionOutput_baserow_dispatchdatasource": {
+                        "type": "object",
+                        "properties": {
+                            "result": {
+                                "description": "Decoded JSON service result; its shape depends on the configured data source."
+                            }
+                        },
+                        "required": [
+                            "result"
+                        ],
+                        "additionalProperties": false,
+                        "description": "The selected data source service response, decoded without changing its shape."
+                    }
+                }
+            },
+            "tags": {
+                "read_only_hint": "false",
+                "destructive_hint": "true",
+                "idempotent_hint": "false",
+                "instructions": "Provide a known data-source ID and choose editor or published explicitly. Supply only non-secret business context required by its formulas. Execution effects and safe replay are not guaranteed; do not blindly repeat a call. Use `batch-get-record-names` when you only need record labels. Context user IDs do not grant authorization."
+            },
+            "filePath": "./baserow/tools/dispatch-data-source.ts",
+            "version": "7ac26dc808570ed97cac4042c1591cd7ed4f04ca657c8bcbffb3e0e5d96fe7de",
+            "location": {
+                "js": "templates-zero/baserow/tools/dispatch-data-source/7ac26dc808570ed97cac4042c1591cd7ed4f04ca657c8bcbffb3e0e5d96fe7de.cjs",
+                "ts": "templates-zero/baserow/tools/dispatch-data-source/7ac26dc808570ed97cac4042c1591cd7ed4f04ca657c8bcbffb3e0e5d96fe7de.ts"
+            }
+        },
+        {
+            "type": "tool",
+            "name": "get-form",
+            "integrationId": "baserow",
+            "description": "Get a shared form's fields, labels, conditional visibility and display metadata without submitting answers.",
+            "trigger": {
+                "kind": "http"
+            },
+            "requires": {
+                "connection": true,
+                "outbound": true,
+                "invoke": false
+            },
+            "capabilities": {
+                "usesRecords": false,
+                "usesCheckpoints": false,
+                "usesMetadata": false,
+                "usesOutbound": true,
+                "usesInvoke": false
+            },
+            "limits": {
+                "concurrency": {
+                    "perConnection": "max"
+                }
+            },
+            "input_schema_ref": "#/definitions/FunctionInput_baserow_getform",
+            "output_schema_ref": "#/definitions/FunctionOutput_baserow_getform",
+            "model_schema_refs": [],
+            "metadata_schema_ref": null,
+            "checkpoint_schema_ref": null,
+            "json_schema": {
+                "definitions": {
+                    "FunctionInput_baserow_getform": {
+                        "type": "object",
+                        "properties": {
+                            "formSlug": {
+                                "type": "string",
+                                "minLength": 1,
+                                "description": "Opaque shared-form slug, not the full URL."
+                            }
+                        },
+                        "required": [
+                            "formSlug"
+                        ],
+                        "additionalProperties": false,
+                        "description": "Shared form to read."
+                    },
+                    "FunctionOutput_baserow_getform": {
+                        "type": "object",
+                        "properties": {
+                            "mode": {
+                                "description": "Presentation mode, such as form or survey.",
+                                "type": "string"
+                            },
+                            "title": {
+                                "description": "Introductory form title.",
+                                "type": "string"
+                            },
+                            "fields": {
+                                "type": "array",
+                                "items": {
+                                    "type": "object",
+                                    "properties": {
+                                        "type": {
+                                            "type": "string",
+                                            "description": "Underlying field type."
+                                        },
+                                        "label": {
+                                            "type": "string",
+                                            "description": "Displayed form label."
+                                        },
+                                        "order": {
+                                            "description": "Form ordering value, lowest first.",
+                                            "type": "integer",
+                                            "minimum": -9007199254740991,
+                                            "maximum": 9007199254740991
+                                        },
+                                        "groups": {
+                                            "description": "Additional groups supplied under groups, retained separately.",
+                                            "type": "array",
+                                            "items": {
+                                                "type": "object",
+                                                "properties": {
+                                                    "id": {
+                                                        "type": "string",
+                                                        "description": "Group identifier."
+                                                    },
+                                                    "filterType": {
+                                                        "description": "Group combination operator, normally AND or OR.",
+                                                        "type": "string"
+                                                    },
+                                                    "parentGroupId": {
+                                                        "description": "Parent group identifier, null for a root.",
+                                                        "type": [
+                                                            "string",
+                                                            "null"
+                                                        ]
+                                                    }
+                                                },
+                                                "required": [
+                                                    "id"
+                                                ],
+                                                "additionalProperties": false,
+                                                "description": "Visibility condition group."
+                                            }
+                                        },
+                                        "fieldId": {
+                                            "type": "string",
+                                            "description": "Underlying table field identifier."
+                                        },
+                                        "required": {
+                                            "description": "Whether visitors must fill in this field when applicable.",
+                                            "type": "boolean"
+                                        },
+                                        "component": {
+                                            "description": "Configured frontend input component.",
+                                            "type": "string"
+                                        },
+                                        "fieldName": {
+                                            "type": "string",
+                                            "description": "Underlying table field name."
+                                        },
+                                        "conditions": {
+                                            "description": "Visibility comparisons.",
+                                            "type": "array",
+                                            "items": {
+                                                "type": "object",
+                                                "properties": {
+                                                    "id": {
+                                                        "type": "string",
+                                                        "description": "Condition identifier."
+                                                    },
+                                                    "type": {
+                                                        "type": "string",
+                                                        "description": "Provider comparison operator."
+                                                    },
+                                                    "value": {
+                                                        "description": "Operator-specific comparison value.",
+                                                        "type": "string"
+                                                    },
+                                                    "fieldId": {
+                                                        "type": "string",
+                                                        "description": "Compared field identifier."
+                                                    },
+                                                    "groupId": {
+                                                        "description": "Containing group identifier, null for no group.",
+                                                        "type": [
+                                                            "string",
+                                                            "null"
+                                                        ]
+                                                    }
+                                                },
+                                                "required": [
+                                                    "id",
+                                                    "type",
+                                                    "fieldId"
+                                                ],
+                                                "additionalProperties": false,
+                                                "description": "Visibility comparison."
+                                            }
+                                        },
+                                        "description": {
+                                            "description": "Field help text.",
+                                            "type": "string"
+                                        },
+                                        "fieldOptions": {
+                                            "description": "Type-specific field configuration beyond id/name/type, retaining provider option keys.",
+                                            "type": "object",
+                                            "propertyNames": {
+                                                "type": "string"
+                                            },
+                                            "additionalProperties": {}
+                                        },
+                                        "conditionType": {
+                                            "description": "Top-level condition combination operator, normally AND or OR.",
+                                            "type": "string"
+                                        },
+                                        "conditionGroups": {
+                                            "description": "Definitions supplied under condition_groups.",
+                                            "type": "array",
+                                            "items": {
+                                                "type": "object",
+                                                "properties": {
+                                                    "id": {
+                                                        "type": "string",
+                                                        "description": "Group identifier."
+                                                    },
+                                                    "filterType": {
+                                                        "description": "Group combination operator, normally AND or OR.",
+                                                        "type": "string"
+                                                    },
+                                                    "parentGroupId": {
+                                                        "description": "Parent group identifier, null for a root.",
+                                                        "type": [
+                                                            "string",
+                                                            "null"
+                                                        ]
+                                                    }
+                                                },
+                                                "required": [
+                                                    "id"
+                                                ],
+                                                "additionalProperties": false,
+                                                "description": "Visibility condition group."
+                                            }
+                                        },
+                                        "showWhenMatchingConditions": {
+                                            "description": "Whether matching rules show rather than hide this field.",
+                                            "type": "boolean"
+                                        }
+                                    },
+                                    "required": [
+                                        "type",
+                                        "label",
+                                        "fieldId",
+                                        "fieldName"
+                                    ],
+                                    "additionalProperties": false,
+                                    "description": "Form input and visibility configuration."
+                                },
+                                "description": "Fields with their input and visibility configuration."
+                            },
+                            "logoUrl": {
+                                "description": "Logo URL or null when explicitly unset; omitted if unavailable.",
+                                "anyOf": [
+                                    {
+                                        "type": "string",
+                                        "format": "uri"
+                                    },
+                                    {
+                                        "type": "null"
+                                    }
+                                ]
+                            },
+                            "coverUrl": {
+                                "description": "Cover URL or null when explicitly unset; omitted if unavailable.",
+                                "anyOf": [
+                                    {
+                                        "type": "string",
+                                        "format": "uri"
+                                    },
+                                    {
+                                        "type": "null"
+                                    }
+                                ]
+                            },
+                            "showLogo": {
+                                "description": "Whether the form displays its logo.",
+                                "type": "boolean"
+                            },
+                            "submitText": {
+                                "description": "Submit button label.",
+                                "type": "string"
+                            },
+                            "description": {
+                                "description": "Introductory description.",
+                                "type": "string"
+                            },
+                            "allowPublicExport": {
+                                "description": "Whether export of the public view is allowed.",
+                                "type": "boolean"
+                            }
+                        },
+                        "required": [
+                            "fields"
+                        ],
+                        "additionalProperties": false,
+                        "description": "Shared form fields, visibility rules and display metadata."
+                    }
+                }
+            },
+            "tags": {
+                "read_only_hint": "true",
+                "destructive_hint": "false",
+                "idempotent_hint": "true",
+                "instructions": "Provide the slug from a known form link. The form must be public or accessible to the connection. This reads metadata only; it does not submit a form or create rows."
+            },
+            "filePath": "./baserow/tools/get-form.ts",
+            "version": "e9992ecd2f657532f2fd5e4a12833c1132643cf867bf0da3cb3158240adc63f4",
+            "location": {
+                "js": "templates-zero/baserow/tools/get-form/e9992ecd2f657532f2fd5e4a12833c1132643cf867bf0da3cb3158240adc63f4.cjs",
+                "ts": "templates-zero/baserow/tools/get-form/e9992ecd2f657532f2fd5e4a12833c1132643cf867bf0da3cb3158240adc63f4.ts"
+            }
+        },
+        {
+            "type": "tool",
+            "name": "get-login-options",
+            "integrationId": "baserow",
+            "description": "Inspect configured authentication providers' available login options without initiating authentication.",
+            "trigger": {
+                "kind": "http"
+            },
+            "requires": {
+                "connection": true,
+                "outbound": true,
+                "invoke": false
+            },
+            "capabilities": {
+                "usesRecords": false,
+                "usesCheckpoints": false,
+                "usesMetadata": false,
+                "usesOutbound": true,
+                "usesInvoke": false
+            },
+            "limits": {
+                "concurrency": {
+                    "perConnection": "max"
+                }
+            },
+            "input_schema_ref": "#/definitions/FunctionInput_baserow_getloginoptions",
+            "output_schema_ref": "#/definitions/FunctionOutput_baserow_getloginoptions",
+            "model_schema_refs": [],
+            "metadata_schema_ref": null,
+            "checkpoint_schema_ref": null,
+            "json_schema": {
+                "definitions": {
+                    "FunctionInput_baserow_getloginoptions": {
+                        "type": "object",
+                        "properties": {},
+                        "additionalProperties": false,
+                        "description": "No input is required to inspect instance login options."
+                    },
+                    "FunctionOutput_baserow_getloginoptions": {
+                        "type": "object",
+                        "propertyNames": {
+                            "type": "string"
+                        },
+                        "additionalProperties": {},
+                        "description": "Provider-defined login-option dictionary; keys and structured JSON values retain their provider meaning."
+                    }
+                }
+            },
+            "tags": {
+                "read_only_hint": "true",
+                "destructive_hint": "false",
+                "idempotent_hint": "true",
+                "instructions": "Use for instance login-capability inspection, not login or token issuance. Use `get-settings` for signup and recovery policy. This does not open a browser or follow login links."
+            },
+            "filePath": "./baserow/tools/get-login-options.ts",
+            "version": "524aa528ee3cf1f145f77e00d70922dc07597aace9c64563b9a27abf60a05173",
+            "location": {
+                "js": "templates-zero/baserow/tools/get-login-options/524aa528ee3cf1f145f77e00d70922dc07597aace9c64563b9a27abf60a05173.cjs",
+                "ts": "templates-zero/baserow/tools/get-login-options/524aa528ee3cf1f145f77e00d70922dc07597aace9c64563b9a27abf60a05173.ts"
+            }
+        },
+        {
+            "type": "tool",
+            "name": "get-published-builder",
+            "integrationId": "baserow",
+            "description": "Get a published Builder's page routes, access metadata and presentation configuration by domain name.",
+            "trigger": {
+                "kind": "http"
+            },
+            "requires": {
+                "connection": true,
+                "outbound": true,
+                "invoke": false
+            },
+            "capabilities": {
+                "usesRecords": false,
+                "usesCheckpoints": false,
+                "usesMetadata": false,
+                "usesOutbound": true,
+                "usesInvoke": false
+            },
+            "limits": {
+                "concurrency": {
+                    "perConnection": "max"
+                }
+            },
+            "input_schema_ref": "#/definitions/FunctionInput_baserow_getpublishedbuilder",
+            "output_schema_ref": "#/definitions/FunctionOutput_baserow_getpublishedbuilder",
+            "model_schema_refs": [],
+            "metadata_schema_ref": null,
+            "checkpoint_schema_ref": null,
+            "json_schema": {
+                "definitions": {
+                    "FunctionInput_baserow_getpublishedbuilder": {
+                        "type": "object",
+                        "properties": {
+                            "domainName": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 253,
+                                "pattern": "^[^/\\s:]+$",
+                                "description": "Published domain name without scheme, port or path."
+                            }
+                        },
+                        "required": [
+                            "domainName"
+                        ],
+                        "additionalProperties": false,
+                        "description": "Published Builder domain lookup."
+                    },
+                    "FunctionOutput_baserow_getpublishedbuilder": {
+                        "type": "object",
+                        "properties": {
+                            "id": {
+                                "type": "string",
+                                "description": "Published Builder identifier."
+                            },
+                            "name": {
+                                "type": "string",
+                                "description": "Builder display name."
+                            },
+                            "pages": {
+                                "type": "array",
+                                "items": {
+                                    "type": "object",
+                                    "properties": {
+                                        "id": {
+                                            "type": "string",
+                                            "description": "Page identifier."
+                                        },
+                                        "name": {
+                                            "type": "string",
+                                            "description": "Page display name."
+                                        },
+                                        "path": {
+                                            "type": "string",
+                                            "description": "Page route with configured placeholders."
+                                        },
+                                        "graph": {
+                                            "description": "Decoded page graph or opaque text if not valid JSON."
+                                        },
+                                        "roles": {
+                                            "description": "Provider role identifiers or descriptors used by roleType."
+                                        },
+                                        "shared": {
+                                            "description": "Whether the page is shared.",
+                                            "type": "boolean"
+                                        },
+                                        "roleType": {
+                                            "description": "Role matching policy.",
+                                            "type": "string"
+                                        },
+                                        "visibility": {
+                                            "description": "Provider visibility policy, such as all or logged-in.",
+                                            "type": "string"
+                                        },
+                                        "pathParameters": {
+                                            "description": "Declared route parameters.",
+                                            "type": "array",
+                                            "items": {
+                                                "type": "object",
+                                                "properties": {
+                                                    "name": {
+                                                        "type": "string",
+                                                        "description": "Configured parameter name."
+                                                    },
+                                                    "type": {
+                                                        "type": "string",
+                                                        "description": "Parameter value type, such as text or numeric."
+                                                    }
+                                                },
+                                                "required": [
+                                                    "name",
+                                                    "type"
+                                                ],
+                                                "additionalProperties": false,
+                                                "description": "Declared page parameter."
+                                            }
+                                        },
+                                        "queryParameters": {
+                                            "description": "Declared query parameters.",
+                                            "type": "array",
+                                            "items": {
+                                                "type": "object",
+                                                "properties": {
+                                                    "name": {
+                                                        "type": "string",
+                                                        "description": "Configured parameter name."
+                                                    },
+                                                    "type": {
+                                                        "type": "string",
+                                                        "description": "Parameter value type, such as text or numeric."
+                                                    }
+                                                },
+                                                "required": [
+                                                    "name",
+                                                    "type"
+                                                ],
+                                                "additionalProperties": false,
+                                                "description": "Declared page parameter."
+                                            }
+                                        }
+                                    },
+                                    "required": [
+                                        "id",
+                                        "name",
+                                        "path",
+                                        "graph"
+                                    ],
+                                    "additionalProperties": false,
+                                    "description": "Public page routing and access configuration."
+                                },
+                                "description": "Publicly serialized page configurations."
+                            },
+                            "theme": {
+                                "type": "object",
+                                "propertyNames": {
+                                    "type": "string"
+                                },
+                                "additionalProperties": {},
+                                "description": "Theme setting map using provider configuration keys and their CSS or structured values."
+                            },
+                            "createdAt": {
+                                "type": "string",
+                                "format": "date-time",
+                                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
+                                "description": "Creation instant in UTC."
+                            },
+                            "customCode": {
+                                "type": "object",
+                                "properties": {
+                                    "css": {
+                                        "description": "Custom CSS source text.",
+                                        "type": "string"
+                                    },
+                                    "javascript": {
+                                        "description": "Custom JavaScript source text.",
+                                        "type": "string"
+                                    }
+                                },
+                                "additionalProperties": false,
+                                "description": "Custom code as inert source text, never executed."
+                            },
+                            "breakpoints": {
+                                "description": "Named responsive maximum widths in pixels.",
+                                "type": "object",
+                                "propertyNames": {
+                                    "type": "string"
+                                },
+                                "additionalProperties": {
+                                    "type": "integer",
+                                    "minimum": 320,
+                                    "maximum": 1920
+                                }
+                            },
+                            "loginPageId": {
+                                "description": "Login page identifier, or null if unset.",
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            }
+                        },
+                        "required": [
+                            "id",
+                            "name",
+                            "pages",
+                            "theme",
+                            "createdAt",
+                            "customCode"
+                        ],
+                        "additionalProperties": false,
+                        "description": "Published Builder page routes, access metadata and presentation configuration."
+                    }
+                }
+            },
+            "tags": {
+                "read_only_hint": "true",
+                "destructive_hint": "false",
+                "idempotent_hint": "true",
+                "instructions": "Provide a published domain without scheme or path. This reads configuration, not a rendered website or browser session. Use `dispatch-data-source` with version published to execute a known published data source."
+            },
+            "filePath": "./baserow/tools/get-published-builder.ts",
+            "version": "177f7185cb6dc0e43639e80012e82949650920e464198404df7b631d1a510f4e",
+            "location": {
+                "js": "templates-zero/baserow/tools/get-published-builder/177f7185cb6dc0e43639e80012e82949650920e464198404df7b631d1a510f4e.cjs",
+                "ts": "templates-zero/baserow/tools/get-published-builder/177f7185cb6dc0e43639e80012e82949650920e464198404df7b631d1a510f4e.ts"
+            }
+        },
+        {
+            "type": "tool",
+            "name": "get-record-name",
+            "integrationId": "baserow",
+            "description": "Resolve one record's display name through a Builder data source.",
+            "trigger": {
+                "kind": "http"
+            },
+            "requires": {
+                "connection": true,
+                "outbound": true,
+                "invoke": false
+            },
+            "capabilities": {
+                "usesRecords": false,
+                "usesCheckpoints": false,
+                "usesMetadata": false,
+                "usesOutbound": true,
+                "usesInvoke": false
+            },
+            "limits": {
+                "concurrency": {
+                    "perConnection": "max"
+                }
+            },
+            "input_schema_ref": "#/definitions/FunctionInput_baserow_getrecordname",
+            "output_schema_ref": "#/definitions/FunctionOutput_baserow_getrecordname",
+            "model_schema_refs": [],
+            "metadata_schema_ref": null,
+            "checkpoint_schema_ref": null,
+            "json_schema": {
+                "definitions": {
+                    "FunctionInput_baserow_getrecordname": {
+                        "type": "object",
+                        "properties": {
+                            "recordId": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 128,
+                                "pattern": "^[^,]+$",
+                                "description": "Opaque record identifier; commas are excluded because of upstream list syntax."
+                            },
+                            "dataSourceId": {
+                                "type": "string",
+                                "pattern": "^[0-9]+$",
+                                "description": "Data source defining the record scope."
+                            }
+                        },
+                        "required": [
+                            "recordId",
+                            "dataSourceId"
+                        ],
+                        "additionalProperties": false,
+                        "description": "A Builder data source and the exact record identifier to resolve."
+                    },
+                    "FunctionOutput_baserow_getrecordname": {
+                        "type": "object",
+                        "properties": {
+                            "name": {
+                                "description": "Returned display name, including an actual empty name; omitted when not found.",
+                                "type": "string"
+                            },
+                            "found": {
+                                "type": "boolean",
+                                "description": "Whether the provider returned a name for this identifier."
+                            },
+                            "recordId": {
+                                "type": "string",
+                                "description": "Requested record identifier."
+                            }
+                        },
+                        "required": [
+                            "found",
+                            "recordId"
+                        ],
+                        "additionalProperties": false,
+                        "description": "The requested record identifier and whether its display name was returned."
+                    }
+                }
+            },
+            "tags": {
+                "read_only_hint": "true",
+                "destructive_hint": "false",
+                "idempotent_hint": "true",
+                "instructions": "Provide known data-source and record IDs. Use `batch-get-record-names` for multiple records, up to 100. found:false means no name was returned, not proof that the record was deleted."
+            },
+            "filePath": "./baserow/tools/get-record-name.ts",
+            "version": "5e79a6e2365786a9d3f4aef59e96bac160342ba353940dbcbd46b46923ce31fc",
+            "location": {
+                "js": "templates-zero/baserow/tools/get-record-name/5e79a6e2365786a9d3f4aef59e96bac160342ba353940dbcbd46b46923ce31fc.cjs",
+                "ts": "templates-zero/baserow/tools/get-record-name/5e79a6e2365786a9d3f4aef59e96bac160342ba353940dbcbd46b46923ce31fc.ts"
+            }
+        },
+        {
+            "type": "tool",
+            "name": "get-settings",
+            "integrationId": "baserow",
+            "description": "Read instance-wide account, workspace, verification and branding policy.",
+            "trigger": {
+                "kind": "http"
+            },
+            "requires": {
+                "connection": true,
+                "outbound": true,
+                "invoke": false
+            },
+            "capabilities": {
+                "usesRecords": false,
+                "usesCheckpoints": false,
+                "usesMetadata": false,
+                "usesOutbound": true,
+                "usesInvoke": false
+            },
+            "limits": {
+                "concurrency": {
+                    "perConnection": "max"
+                }
+            },
+            "input_schema_ref": "#/definitions/FunctionInput_baserow_getsettings",
+            "output_schema_ref": "#/definitions/FunctionOutput_baserow_getsettings",
+            "model_schema_refs": [],
+            "metadata_schema_ref": null,
+            "checkpoint_schema_ref": null,
+            "json_schema": {
+                "definitions": {
+                    "FunctionInput_baserow_getsettings": {
+                        "type": "object",
+                        "properties": {},
+                        "additionalProperties": false,
+                        "description": "Read settings for the connected instance without parameters."
+                    },
+                    "FunctionOutput_baserow_getsettings": {
+                        "type": "object",
+                        "properties": {
+                            "allowNewSignups": {
+                                "description": "Whether new users may sign up.",
+                                "type": "boolean"
+                            },
+                            "showHelpRequest": {
+                                "description": "Whether the help-request dashboard message is displayed.",
+                                "type": "boolean"
+                            },
+                            "coBrandingLogoUrl": {
+                                "description": "Co-branding logo URL, null when unset and omitted when unavailable.",
+                                "anyOf": [
+                                    {
+                                        "type": "string",
+                                        "format": "uri"
+                                    },
+                                    {
+                                        "type": "null"
+                                    }
+                                ]
+                            },
+                            "emailVerification": {
+                                "description": "Verification policy: no_verification, recommended or enforced; null if explicitly unset.",
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            },
+                            "allowResetPassword": {
+                                "description": "Whether users may request recovery links.",
+                                "type": "boolean"
+                            },
+                            "allowReportingAbuse": {
+                                "description": "Whether anonymous visitors may report public resources for abuse.",
+                                "type": "boolean"
+                            },
+                            "inboundEmailEnabled": {
+                                "type": "boolean",
+                                "description": "Whether the instance receives automation-trigger inbound email."
+                            },
+                            "showAdminSignupPage": {
+                                "description": "Whether initial administrator signup is shown because there are no admins.",
+                                "type": "boolean"
+                            },
+                            "trackWorkspaceUsage": {
+                                "description": "Whether daily workspace usage calculation is enabled.",
+                                "type": "boolean"
+                            },
+                            "verifyImportSignature": {
+                                "description": "Whether imported file signatures should be verified.",
+                                "type": "boolean"
+                            },
+                            "accountDeletionGraceDays": {
+                                "description": "Days after last login before an account pending deletion is deleted.",
+                                "type": "integer",
+                                "minimum": -9007199254740991,
+                                "maximum": 9007199254740991
+                            },
+                            "allowGlobalWorkspaceCreation": {
+                                "description": "Whether all users rather than staff only may create workspaces.",
+                                "type": "boolean"
+                            },
+                            "allowSignupsViaWorkspaceInvitations": {
+                                "description": "Whether invited users may sign up despite ordinary signup restrictions.",
+                                "type": "boolean"
+                            }
+                        },
+                        "required": [
+                            "inboundEmailEnabled"
+                        ],
+                        "additionalProperties": false,
+                        "description": "Available instance-wide account, workspace, verification and branding policy."
+                    }
+                }
+            },
+            "tags": {
+                "read_only_hint": "true",
+                "destructive_hint": "false",
+                "idempotent_hint": "true",
+                "instructions": "Use before onboarding or recovery to inspect instance policy. This changes nothing. Use `get-login-options` for provider login capabilities and `send-password-reset-email` for recovery."
+            },
+            "filePath": "./baserow/tools/get-settings.ts",
+            "version": "3fd745781514c1ea9019843c9d65d59573ae6c91ad65fb40d66fcd1d08f56078",
+            "location": {
+                "js": "templates-zero/baserow/tools/get-settings/3fd745781514c1ea9019843c9d65d59573ae6c91ad65fb40d66fcd1d08f56078.cjs",
+                "ts": "templates-zero/baserow/tools/get-settings/3fd745781514c1ea9019843c9d65d59573ae6c91ad65fb40d66fcd1d08f56078.ts"
+            }
+        },
+        {
+            "type": "tool",
+            "name": "list-applications",
+            "integrationId": "baserow",
+            "description": "List a workspace's application inventory.",
+            "trigger": {
+                "kind": "http"
+            },
+            "requires": {
+                "connection": true,
+                "outbound": true,
+                "invoke": false
+            },
+            "capabilities": {
+                "usesRecords": false,
+                "usesCheckpoints": false,
+                "usesMetadata": false,
+                "usesOutbound": true,
+                "usesInvoke": false
+            },
+            "limits": {
+                "concurrency": {
+                    "perConnection": "max"
+                }
+            },
+            "input_schema_ref": "#/definitions/FunctionInput_baserow_listapplications",
+            "output_schema_ref": "#/definitions/FunctionOutput_baserow_listapplications",
+            "model_schema_refs": [],
+            "metadata_schema_ref": null,
+            "checkpoint_schema_ref": null,
+            "json_schema": {
+                "definitions": {
+                    "FunctionInput_baserow_listapplications": {
+                        "type": "object",
+                        "properties": {
+                            "workspaceId": {
+                                "type": "string",
+                                "pattern": "^[0-9]+$",
+                                "description": "Identifier of the workspace whose applications to list."
+                            }
+                        },
+                        "required": [
+                            "workspaceId"
+                        ],
+                        "additionalProperties": false,
+                        "description": "Workspace whose application inventory to retrieve."
+                    },
+                    "FunctionOutput_baserow_listapplications": {
+                        "type": "object",
+                        "properties": {
+                            "items": {
+                                "type": "array",
+                                "items": {
+                                    "type": "object",
+                                    "properties": {
+                                        "id": {
+                                            "type": "string",
+                                            "minLength": 1,
+                                            "description": "Application identifier."
+                                        },
+                                        "workspaceId": {
+                                            "type": "string",
+                                            "description": "Containing workspace identifier."
+                                        },
+                                        "name": {
+                                            "type": "string",
+                                            "description": "Application display name."
+                                        },
+                                        "type": {
+                                            "type": "string",
+                                            "description": "Provider application type, such as database or builder."
+                                        },
+                                        "order": {
+                                            "type": "integer",
+                                            "minimum": -9007199254740991,
+                                            "maximum": 9007199254740991,
+                                            "description": "Application ordering value."
+                                        },
+                                        "createdAt": {
+                                            "type": "string",
+                                            "format": "date-time",
+                                            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
+                                            "description": "Creation instant in UTC."
+                                        },
+                                        "description": {
+                                            "description": "Application description when returned.",
+                                            "type": "string"
+                                        },
+                                        "lastViewedAt": {
+                                            "description": "Last opening instant in UTC; null means never and omission means unavailable.",
+                                            "anyOf": [
+                                                {
+                                                    "type": "string",
+                                                    "format": "date-time",
+                                                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                                },
+                                                {
+                                                    "type": "null"
+                                                }
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "id",
+                                        "workspaceId",
+                                        "name",
+                                        "type",
+                                        "order",
+                                        "createdAt"
+                                    ],
+                                    "additionalProperties": false,
+                                    "description": "Application identity and inventory metadata."
+                                },
+                                "description": "Application inventory in provider order."
+                            }
+                        },
+                        "required": [
+                            "items"
+                        ],
+                        "additionalProperties": false,
+                        "description": "Complete workspace application inventory without application configuration."
+                    }
+                }
+            },
+            "tags": {
+                "read_only_hint": "true",
+                "destructive_hint": "false",
+                "idempotent_hint": "true",
+                "instructions": "Provide a known workspace ID; template preview workspace IDs are available from `list-templates`. Use returned database application IDs with `list-tables`, or application IDs with `list-user-sources`. Returns one unpaginated collection without a cursor."
+            },
+            "filePath": "./baserow/tools/list-applications.ts",
+            "version": "e3068321d614cb9f90c5fa5c6c74b508277be0f7abd2030bb37100b2013b0b10",
+            "location": {
+                "js": "templates-zero/baserow/tools/list-applications/e3068321d614cb9f90c5fa5c6c74b508277be0f7abd2030bb37100b2013b0b10.cjs",
+                "ts": "templates-zero/baserow/tools/list-applications/e3068321d614cb9f90c5fa5c6c74b508277be0f7abd2030bb37100b2013b0b10.ts"
+            }
+        },
+        {
+            "type": "tool",
+            "name": "list-template-categories",
+            "integrationId": "baserow",
+            "description": "List categories containing public user templates, excluding official-only categories.",
+            "trigger": {
+                "kind": "http"
+            },
+            "requires": {
+                "connection": true,
+                "outbound": true,
+                "invoke": false
+            },
+            "capabilities": {
+                "usesRecords": false,
+                "usesCheckpoints": false,
+                "usesMetadata": false,
+                "usesOutbound": true,
+                "usesInvoke": false
+            },
+            "limits": {
+                "concurrency": {
+                    "perConnection": "max"
+                }
+            },
+            "input_schema_ref": "#/definitions/FunctionInput_baserow_listtemplatecategories",
+            "output_schema_ref": "#/definitions/FunctionOutput_baserow_listtemplatecategories",
+            "model_schema_refs": [],
+            "metadata_schema_ref": null,
+            "checkpoint_schema_ref": null,
+            "json_schema": {
+                "definitions": {
+                    "FunctionInput_baserow_listtemplatecategories": {
+                        "type": "object",
+                        "properties": {},
+                        "additionalProperties": false,
+                        "description": "No input parameters are required."
+                    },
+                    "FunctionOutput_baserow_listtemplatecategories": {
+                        "type": "object",
+                        "properties": {
+                            "items": {
+                                "type": "array",
+                                "items": {
+                                    "type": "object",
+                                    "properties": {
+                                        "id": {
+                                            "type": "string",
+                                            "description": "Category identifier for filtering templates."
+                                        },
+                                        "name": {
+                                            "type": "string",
+                                            "description": "Category display name."
+                                        },
+                                        "userSelectable": {
+                                            "type": "boolean",
+                                            "description": "Whether authors may select this category for user templates."
+                                        }
+                                    },
+                                    "required": [
+                                        "id",
+                                        "name",
+                                        "userSelectable"
+                                    ],
+                                    "additionalProperties": false,
+                                    "description": "A category containing public user templates."
+                                },
+                                "description": "Categories with at least one public user template."
+                            }
+                        },
+                        "required": [
+                            "items"
+                        ],
+                        "additionalProperties": false,
+                        "description": "The current public user-template categories, in provider order."
+                    }
+                }
+            },
+            "tags": {
+                "read_only_hint": "true",
+                "destructive_hint": "false",
+                "idempotent_hint": "true",
+                "instructions": "Use for a public user-template category picker, not a complete official-category inventory. Pass an ID to `list-templates` as categoryId. Returns an unpaginated collection without a cursor."
+            },
+            "filePath": "./baserow/tools/list-template-categories.ts",
+            "version": "f70a7b4211bb44c4a560850b458ec111e7e7ec66f216011af94875671b7eab16",
+            "location": {
+                "js": "templates-zero/baserow/tools/list-template-categories/f70a7b4211bb44c4a560850b458ec111e7e7ec66f216011af94875671b7eab16.cjs",
+                "ts": "templates-zero/baserow/tools/list-template-categories/f70a7b4211bb44c4a560850b458ec111e7e7ec66f216011af94875671b7eab16.ts"
+            }
+        },
+        {
+            "type": "tool",
+            "name": "list-templates",
+            "integrationId": "baserow",
+            "description": "Browse one page of official and accessible user templates with discovery filters.",
+            "trigger": {
+                "kind": "http"
+            },
+            "requires": {
+                "connection": true,
+                "outbound": true,
+                "invoke": false
+            },
+            "capabilities": {
+                "usesRecords": false,
+                "usesCheckpoints": false,
+                "usesMetadata": false,
+                "usesOutbound": true,
+                "usesInvoke": false
+            },
+            "limits": {
+                "concurrency": {
+                    "perConnection": "max"
+                }
+            },
+            "input_schema_ref": "#/definitions/FunctionInput_baserow_listtemplates",
+            "output_schema_ref": "#/definitions/FunctionOutput_baserow_listtemplates",
+            "model_schema_refs": [],
+            "metadata_schema_ref": null,
+            "checkpoint_schema_ref": null,
+            "json_schema": {
+                "definitions": {
+                    "FunctionInput_baserow_listtemplates": {
+                        "type": "object",
+                        "properties": {
+                            "type": {
+                                "description": "Restrict template type; omit for both accessible types.",
+                                "type": "string",
+                                "enum": [
+                                    "official",
+                                    "user"
+                                ]
+                            },
+                            "limit": {
+                                "default": 50,
+                                "description": "Maximum templates requested in one page; default 50.",
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 100
+                            },
+                            "cursor": {
+                                "description": "Opaque continuation from the previous page with the same filters and limit.",
+                                "type": "string",
+                                "minLength": 1
+                            },
+                            "listed": {
+                                "description": "True restricts to templates everybody can open and their public revisions; false or omission does not enable the restriction.",
+                                "type": "boolean"
+                            },
+                            "search": {
+                                "description": "Substring of name or description, and listed-template author name; omit for no text filter.",
+                                "type": "string"
+                            },
+                            "categoryId": {
+                                "description": "Restrict to this category identifier.",
+                                "type": "string",
+                                "pattern": "^[0-9]+$"
+                            }
+                        },
+                        "additionalProperties": false,
+                        "description": "Discovery filters and continuation for one page of accessible templates."
+                    },
+                    "FunctionOutput_baserow_listtemplates": {
+                        "type": "object",
+                        "properties": {
+                            "items": {
+                                "type": "array",
+                                "items": {
+                                    "type": "object",
+                                    "properties": {
+                                        "id": {
+                                            "type": "string",
+                                            "minLength": 1,
+                                            "description": "Stable template root identifier."
+                                        },
+                                        "revisionId": {
+                                            "type": "string",
+                                            "description": "Returned revision identifier."
+                                        },
+                                        "type": {
+                                            "type": "string",
+                                            "description": "Template type, normally official or user."
+                                        },
+                                        "name": {
+                                            "type": "string",
+                                            "description": "Template display name."
+                                        },
+                                        "slug": {
+                                            "type": "string",
+                                            "description": "Permanent template address component."
+                                        },
+                                        "icon": {
+                                            "type": "string",
+                                            "description": "Display icon class name."
+                                        },
+                                        "keywords": {
+                                            "type": "string",
+                                            "description": "Discovery keyword text."
+                                        },
+                                        "workspaceId": {
+                                            "description": "Preview workspace identifier, null if unavailable.",
+                                            "type": [
+                                                "string",
+                                                "null"
+                                            ]
+                                        },
+                                        "defaultSelection": {
+                                            "type": "string",
+                                            "description": "Opaque provider default-selection marker, not coerced to boolean."
+                                        },
+                                        "authorName": {
+                                            "description": "Author's first name, null for official templates or deleted authors.",
+                                            "type": [
+                                                "string",
+                                                "null"
+                                            ]
+                                        },
+                                        "isOwn": {
+                                            "type": "boolean",
+                                            "description": "Whether the provider reports credential ownership."
+                                        },
+                                        "createdAt": {
+                                            "type": "string",
+                                            "format": "date-time",
+                                            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
+                                            "description": "Creation instant in UTC."
+                                        },
+                                        "updatedAt": {
+                                            "type": "string",
+                                            "format": "date-time",
+                                            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
+                                            "description": "Displayed content's last-change instant in UTC."
+                                        },
+                                        "categories": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "object",
+                                                "properties": {
+                                                    "id": {
+                                                        "type": "string",
+                                                        "description": "Category identifier."
+                                                    },
+                                                    "name": {
+                                                        "type": "string",
+                                                        "description": "Category display name."
+                                                    },
+                                                    "userSelectable": {
+                                                        "type": "boolean",
+                                                        "description": "Whether user-template authors may choose this category."
+                                                    }
+                                                },
+                                                "required": [
+                                                    "id",
+                                                    "name",
+                                                    "userSelectable"
+                                                ],
+                                                "additionalProperties": false,
+                                                "description": "A category assigned to a template."
+                                            },
+                                            "description": "Assigned template categories."
+                                        },
+                                        "state": {
+                                            "description": "Owner-visible moderation state, null if undisclosed.",
+                                            "type": [
+                                                "string",
+                                                "null"
+                                            ]
+                                        },
+                                        "listed": {
+                                            "description": "Whether a revision is publicly listed, null for official templates.",
+                                            "type": [
+                                                "boolean",
+                                                "null"
+                                            ]
+                                        },
+                                        "reason": {
+                                            "description": "Moderation reason if disclosed; null or omission means unavailable.",
+                                            "type": [
+                                                "string",
+                                                "null"
+                                            ]
+                                        },
+                                        "description": {
+                                            "description": "Displayed revision's description.",
+                                            "type": "string"
+                                        },
+                                        "installCount": {
+                                            "description": "Exact decimal installation count if disclosed, otherwise null.",
+                                            "type": [
+                                                "string",
+                                                "null"
+                                            ]
+                                        },
+                                        "canMakePublic": {
+                                            "description": "Owner-visible publication eligibility, null if undisclosed.",
+                                            "type": [
+                                                "boolean",
+                                                "null"
+                                            ]
+                                        },
+                                        "openApplicationId": {
+                                            "description": "Preferred preview application, null for provider's first-application choice.",
+                                            "type": [
+                                                "string",
+                                                "null"
+                                            ]
+                                        },
+                                        "sourceWorkspaceId": {
+                                            "description": "Owner-visible source workspace, null if undisclosed.",
+                                            "type": [
+                                                "string",
+                                                "null"
+                                            ]
+                                        },
+                                        "updateNeedsReview": {
+                                            "description": "Whether an update needs review, null if undisclosed.",
+                                            "type": [
+                                                "boolean",
+                                                "null"
+                                            ]
+                                        },
+                                        "sourceApplicationIds": {
+                                            "description": "Owner-visible source application identifiers, null if undisclosed.",
+                                            "anyOf": [
+                                                {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "string",
+                                                        "description": "Source application identifier."
+                                                    }
+                                                },
+                                                {
+                                                    "type": "null"
+                                                }
+                                            ]
+                                        },
+                                        "makePublicNeedsReview": {
+                                            "description": "Whether publication needs review, null if undisclosed.",
+                                            "type": [
+                                                "boolean",
+                                                "null"
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "id",
+                                        "revisionId",
+                                        "type",
+                                        "name",
+                                        "slug",
+                                        "icon",
+                                        "keywords",
+                                        "workspaceId",
+                                        "defaultSelection",
+                                        "authorName",
+                                        "isOwn",
+                                        "createdAt",
+                                        "updatedAt",
+                                        "categories",
+                                        "state",
+                                        "listed"
+                                    ],
+                                    "additionalProperties": false,
+                                    "description": "An accessible template revision, excluding private-link secrets."
+                                },
+                                "description": "One page of visible template revisions in provider order."
+                            },
+                            "total": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 9007199254740991,
+                                "description": "Provider's total matching template count at response time."
+                            },
+                            "nextCursor": {
+                                "description": "Opaque next-page continuation; omitted when the provider has no next link.",
+                                "type": "string"
+                            }
+                        },
+                        "required": [
+                            "items",
+                            "total"
+                        ],
+                        "additionalProperties": false,
+                        "description": "One page of accessible templates and its continuation."
+                    }
+                }
+            },
+            "tags": {
+                "read_only_hint": "true",
+                "destructive_hint": "false",
+                "idempotent_hint": "true",
+                "instructions": "Use for template discovery and preview workspace IDs. Use `list-template-categories` for public user-template categories. Pass nextCursor back as cursor with unchanged filters and limit. limit is 1–100, default 50. Preview workspace IDs work with `list-applications`. Ownership-specific filtering requires a user-authenticated connection, not assumed for this API key."
+            },
+            "filePath": "./baserow/tools/list-templates.ts",
+            "version": "48d2ad794b2fe9e386af0ffb349e17851b39656fe33863ed3d59c8e2f0177256",
+            "location": {
+                "js": "templates-zero/baserow/tools/list-templates/48d2ad794b2fe9e386af0ffb349e17851b39656fe33863ed3d59c8e2f0177256.cjs",
+                "ts": "templates-zero/baserow/tools/list-templates/48d2ad794b2fe9e386af0ffb349e17851b39656fe33863ed3d59c8e2f0177256.ts"
+            }
+        },
+        {
+            "type": "tool",
+            "name": "list-user-sources",
+            "integrationId": "baserow",
+            "description": "List an application's user-source configurations, user-count observations and non-secret authentication-provider summaries.",
+            "trigger": {
+                "kind": "http"
+            },
+            "requires": {
+                "connection": true,
+                "outbound": true,
+                "invoke": false
+            },
+            "capabilities": {
+                "usesRecords": false,
+                "usesCheckpoints": false,
+                "usesMetadata": false,
+                "usesOutbound": true,
+                "usesInvoke": false
+            },
+            "limits": {
+                "concurrency": {
+                    "perConnection": "max"
+                }
+            },
+            "input_schema_ref": "#/definitions/FunctionInput_baserow_listusersources",
+            "output_schema_ref": "#/definitions/FunctionOutput_baserow_listusersources",
+            "model_schema_refs": [],
+            "metadata_schema_ref": null,
+            "checkpoint_schema_ref": null,
+            "json_schema": {
+                "definitions": {
+                    "FunctionInput_baserow_listusersources": {
+                        "type": "object",
+                        "properties": {
+                            "applicationId": {
+                                "type": "string",
+                                "pattern": "^[0-9]+$",
+                                "description": "Application whose user sources to list."
+                            }
+                        },
+                        "required": [
+                            "applicationId"
+                        ],
+                        "additionalProperties": false,
+                        "description": "Application user-source configuration request."
+                    },
+                    "FunctionOutput_baserow_listusersources": {
+                        "type": "object",
+                        "properties": {
+                            "items": {
+                                "type": "array",
+                                "items": {
+                                    "type": "object",
+                                    "properties": {
+                                        "id": {
+                                            "type": "string",
+                                            "minLength": 1,
+                                            "description": "User-source record identifier."
+                                        },
+                                        "uid": {
+                                            "type": "string",
+                                            "description": "Separate provider unique source UID."
+                                        },
+                                        "name": {
+                                            "type": "string",
+                                            "description": "Source display name."
+                                        },
+                                        "type": {
+                                            "type": "string",
+                                            "description": "Source implementation type."
+                                        },
+                                        "order": {
+                                            "type": "string",
+                                            "description": "Exact decimal ordering value, lowest first."
+                                        },
+                                        "tableId": {
+                                            "description": "Source table identifier, null if unset.",
+                                            "type": [
+                                                "string",
+                                                "null"
+                                            ]
+                                        },
+                                        "userCount": {
+                                            "type": "string",
+                                            "description": "Exact decimal total user count."
+                                        },
+                                        "nameFieldId": {
+                                            "description": "User-name field reference, null if unset.",
+                                            "type": [
+                                                "string",
+                                                "null"
+                                            ]
+                                        },
+                                        "roleFieldId": {
+                                            "description": "User-role field reference, null if unset.",
+                                            "type": [
+                                                "string",
+                                                "null"
+                                            ]
+                                        },
+                                        "emailFieldId": {
+                                            "description": "Account email field reference, null if unset.",
+                                            "type": [
+                                                "string",
+                                                "null"
+                                            ]
+                                        },
+                                        "applicationId": {
+                                            "type": "string",
+                                            "description": "Containing application identifier."
+                                        },
+                                        "authProviders": {
+                                            "description": "Non-secret authentication-provider configuration summaries.",
+                                            "type": "array",
+                                            "items": {
+                                                "type": "object",
+                                                "properties": {
+                                                    "id": {
+                                                        "type": "string",
+                                                        "description": "Authentication-provider configuration identifier."
+                                                    },
+                                                    "name": {
+                                                        "description": "Provider display name when returned.",
+                                                        "type": "string"
+                                                    },
+                                                    "type": {
+                                                        "type": "string",
+                                                        "description": "Authentication-provider type."
+                                                    },
+                                                    "domain": {
+                                                        "description": "Registered email domain, null if unset.",
+                                                        "type": [
+                                                            "string",
+                                                            "null"
+                                                        ]
+                                                    },
+                                                    "baseUrl": {
+                                                        "description": "Configured provider URL, not fetched by this tool.",
+                                                        "type": "string"
+                                                    },
+                                                    "clientId": {
+                                                        "description": "Public application identifier, not its secret.",
+                                                        "type": "string"
+                                                    },
+                                                    "isVerified": {
+                                                        "description": "Whether a successful SAML sign-in was reported.",
+                                                        "type": "boolean"
+                                                    },
+                                                    "useIdToken": {
+                                                        "description": "Whether the configuration uses ID tokens; contains no token value.",
+                                                        "type": "boolean"
+                                                    },
+                                                    "metadataXml": {
+                                                        "description": "Identity-provider SAML metadata as ordinary XML text.",
+                                                        "type": "string"
+                                                    },
+                                                    "passwordFieldId": {
+                                                        "description": "Password field reference, not a password value.",
+                                                        "type": [
+                                                            "string",
+                                                            "null"
+                                                        ]
+                                                    },
+                                                    "emailAttributeKey": {
+                                                        "description": "Response attribute or claim used for email.",
+                                                        "type": "string"
+                                                    },
+                                                    "lastNameAttributeKey": {
+                                                        "description": "Response attribute or claim used for last name.",
+                                                        "type": "string"
+                                                    },
+                                                    "firstNameAttributeKey": {
+                                                        "description": "Response attribute or claim used for first name.",
+                                                        "type": "string"
+                                                    }
+                                                },
+                                                "required": [
+                                                    "id",
+                                                    "type"
+                                                ],
+                                                "additionalProperties": false,
+                                                "description": "Non-secret authentication-provider configuration."
+                                            }
+                                        },
+                                        "integrationId": {
+                                            "description": "Service integration identifier, null if unset.",
+                                            "type": [
+                                                "string",
+                                                "null"
+                                            ]
+                                        },
+                                        "userCountUpdatedAt": {
+                                            "type": "string",
+                                            "format": "date-time",
+                                            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
+                                            "description": "UTC instant of the last count, not source modification time."
+                                        }
+                                    },
+                                    "required": [
+                                        "id",
+                                        "uid",
+                                        "name",
+                                        "type",
+                                        "order",
+                                        "userCount",
+                                        "applicationId",
+                                        "integrationId",
+                                        "userCountUpdatedAt"
+                                    ],
+                                    "additionalProperties": false,
+                                    "description": "User-source configuration and last user-count observation."
+                                },
+                                "description": "User-source configurations in provider order."
+                            }
+                        },
+                        "required": [
+                            "items"
+                        ],
+                        "additionalProperties": false,
+                        "description": "Unpaginated application user-source configurations."
+                    }
+                }
+            },
+            "tags": {
+                "read_only_hint": "true",
+                "destructive_hint": "false",
+                "idempotent_hint": "true",
+                "instructions": "Get an application ID from `list-applications` or provide a known one. This lists configurations, not individual users or passwords. Template application sources can be public. Returns one unpaginated collection without a cursor."
+            },
+            "filePath": "./baserow/tools/list-user-sources.ts",
+            "version": "ff9578c9afc1b5f0e77e94df812cb7d180b82f00e1b4caa7355f22772a1cf320",
+            "location": {
+                "js": "templates-zero/baserow/tools/list-user-sources/ff9578c9afc1b5f0e77e94df812cb7d180b82f00e1b4caa7355f22772a1cf320.cjs",
+                "ts": "templates-zero/baserow/tools/list-user-sources/ff9578c9afc1b5f0e77e94df812cb7d180b82f00e1b4caa7355f22772a1cf320.ts"
+            }
+        },
+        {
+            "type": "tool",
+            "name": "send-password-reset-email",
+            "integrationId": "baserow",
+            "description": "Request account recovery email without revealing whether an email address has an account.",
+            "trigger": {
+                "kind": "http"
+            },
+            "requires": {
+                "connection": true,
+                "outbound": true,
+                "invoke": false
+            },
+            "capabilities": {
+                "usesRecords": false,
+                "usesCheckpoints": false,
+                "usesMetadata": false,
+                "usesOutbound": true,
+                "usesInvoke": false
+            },
+            "limits": {
+                "concurrency": {
+                    "perConnection": "max"
+                }
+            },
+            "input_schema_ref": "#/definitions/FunctionInput_baserow_sendpasswordresetemail",
+            "output_schema_ref": "#/definitions/FunctionOutput_baserow_sendpasswordresetemail",
+            "model_schema_refs": [],
+            "metadata_schema_ref": null,
+            "checkpoint_schema_ref": null,
+            "json_schema": {
+                "definitions": {
+                    "FunctionInput_baserow_sendpasswordresetemail": {
+                        "type": "object",
+                        "properties": {
+                            "email": {
+                                "type": "string",
+                                "format": "email",
+                                "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$",
+                                "description": "Account email requesting recovery."
+                            },
+                            "resetPageUrl": {
+                                "type": "string",
+                                "pattern": "^https?:\\/\\/",
+                                "format": "uri",
+                                "description": "Trusted non-secret frontend reset page URL; the provider appends /token. Do not include an existing secret token."
+                            }
+                        },
+                        "required": [
+                            "email",
+                            "resetPageUrl"
+                        ],
+                        "additionalProperties": false,
+                        "description": "Account recovery email request and trusted frontend reset destination."
+                    },
+                    "FunctionOutput_baserow_sendpasswordresetemail": {
+                        "type": "object",
+                        "properties": {
+                            "accepted": {
+                                "type": "boolean",
+                                "const": true,
+                                "description": "Provider accepted the request, not proof of account existence or email delivery."
+                            }
+                        },
+                        "required": [
+                            "accepted"
+                        ],
+                        "additionalProperties": false,
+                        "description": "Acknowledgment of the recovery email request without account-existence information."
+                    }
+                }
+            },
+            "tags": {
+                "read_only_hint": "false",
+                "destructive_hint": "false",
+                "idempotent_hint": "false",
+                "instructions": "Use for authorized recovery or after `create-user` reports a failed recovery-email step. Supply a trusted frontend reset page, not the API URL or an existing secret reset link. The provider appends its token; the link lasts two hours. Acceptance proves neither account existence nor delivery. Repeating can send another email."
+            },
+            "filePath": "./baserow/tools/send-password-reset-email.ts",
+            "version": "bda40785be90235891e5037061b64c655581be9c426081d13a29301a016093c7",
+            "location": {
+                "js": "templates-zero/baserow/tools/send-password-reset-email/bda40785be90235891e5037061b64c655581be9c426081d13a29301a016093c7.cjs",
+                "ts": "templates-zero/baserow/tools/send-password-reset-email/bda40785be90235891e5037061b64c655581be9c426081d13a29301a016093c7.ts"
+            }
+        }
+    ],
     "sdkVersion": "0.72.6"
 }

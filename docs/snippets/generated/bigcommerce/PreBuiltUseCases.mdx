@@ -2,60 +2,63 @@
 
 | Function name | Description | Type |
 | - | - | - |
-| `create-brand` | Create a brand. | [Tool](/guides/tools/customize-tools) |
-| `create-category` | Create a category. | [Tool](/guides/tools/customize-tools) |
-| `create-coupon` | Create a coupon. | [Tool](/guides/tools/customize-tools) |
-| `create-customer` | Create customers. | [Tool](/guides/tools/customize-tools) |
-| `create-order` | Create an order. | [Tool](/guides/tools/customize-tools) |
-| `create-price-list` | Create a price list. | [Tool](/guides/tools/customize-tools) |
-| `create-product-variant` | Create a variant for a product. | [Tool](/guides/tools/customize-tools) |
-| `create-product` | Create a product. | [Tool](/guides/tools/customize-tools) |
-| `create-subscriber` | Create an email subscriber. | [Tool](/guides/tools/customize-tools) |
-| `create-wishlist` | Create a wishlist | [Tool](/guides/tools/customize-tools) |
-| `delete-brand` | Delete a brand. | [Tool](/guides/tools/customize-tools) |
-| `delete-category` | Delete a category. | [Tool](/guides/tools/customize-tools) |
-| `delete-coupon` | Delete a coupon. | [Tool](/guides/tools/customize-tools) |
-| `delete-customer` | Delete a customer. | [Tool](/guides/tools/customize-tools) |
-| `delete-product-variant` | Delete a product variant. | [Tool](/guides/tools/customize-tools) |
-| `delete-product` | Delete a product | [Tool](/guides/tools/customize-tools) |
-| `delete-subscriber` | Delete an email subscriber. | [Tool](/guides/tools/customize-tools) |
-| `get-brand` | Retrieve a brand. | [Tool](/guides/tools/customize-tools) |
-| `get-category` | Retrieve a category. | [Tool](/guides/tools/customize-tools) |
-| `get-coupon` | Retrieve a coupon. | [Tool](/guides/tools/customize-tools) |
-| `get-order-products` | List line items for an order. | [Tool](/guides/tools/customize-tools) |
-| `get-order-shipping-addresses` | List shipping addresses for an order. | [Tool](/guides/tools/customize-tools) |
-| `get-order` | Retrieve an order. | [Tool](/guides/tools/customize-tools) |
-| `get-product` | Retrieve a product. | [Tool](/guides/tools/customize-tools) |
-| `list-brands` | List brands | [Tool](/guides/tools/customize-tools) |
-| `list-categories` | List categories. | [Tool](/guides/tools/customize-tools) |
-| `list-channel-listings` | List product listings for a channel. | [Tool](/guides/tools/customize-tools) |
-| `list-channels` | List all channels including the default storefront | [Tool](/guides/tools/customize-tools) |
-| `list-coupons` | List coupons. | [Tool](/guides/tools/customize-tools) |
-| `list-customer-addresses` | List addresses for a customer. | [Tool](/guides/tools/customize-tools) |
-| `list-customers` | List customers. | [Tool](/guides/tools/customize-tools) |
-| `list-order-statuses` | List all available order statuses. | [Tool](/guides/tools/customize-tools) |
-| `list-orders` | List orders. | [Tool](/guides/tools/customize-tools) |
-| `list-price-lists` | List price lists. | [Tool](/guides/tools/customize-tools) |
-| `list-product-variants` | List variants for a product. | [Tool](/guides/tools/customize-tools) |
-| `list-products` | List catalog products. | [Tool](/guides/tools/customize-tools) |
-| `list-subscribers` | List email newsletter subscribers. | [Tool](/guides/tools/customize-tools) |
-| `list-wishlists` | List wishlists. | [Tool](/guides/tools/customize-tools) |
-| `update-brand` | Update a brand. | [Tool](/guides/tools/customize-tools) |
-| `update-category` | Update a category. | [Tool](/guides/tools/customize-tools) |
-| `update-coupon` | Update a coupon. | [Tool](/guides/tools/customize-tools) |
-| `update-customer` | Update a customer. | [Tool](/guides/tools/customize-tools) |
-| `update-order` | Update an order. | [Tool](/guides/tools/customize-tools) |
-| `update-product-variant` | Update a product variant. | [Tool](/guides/tools/customize-tools) |
-| `update-product` | Update a product. | [Tool](/guides/tools/customize-tools) |
-| `update-subscriber` | Update an email subscriber. | [Tool](/guides/tools/customize-tools) |
-| `brands` | Sync brands. | [Sync](/guides/syncs/sync-functions) |
-| `categories` | Sync categories. | [Sync](/guides/syncs/sync-functions) |
-| `channel-listings` | Sync product listings for each channel. | [Sync](/guides/syncs/sync-functions) |
-| `channels` | Sync channels | [Sync](/guides/syncs/sync-functions) |
-| `coupons` | Sync coupons. | [Sync](/guides/syncs/sync-functions) |
-| `customers` | Sync customers. | [Sync](/guides/syncs/sync-functions) |
-| `orders` | Sync orders. | [Sync](/guides/syncs/sync-functions) |
-| `products` | Sync products. | [Sync](/guides/syncs/sync-functions) |
-| `subscribers` | Sync email newsletter subscribers. | [Sync](/guides/syncs/sync-functions) |
-| `variants` | Sync product variants across all products | [Sync](/guides/syncs/sync-functions) |
-| `wishlists` | Sync wishlists. | [Sync](/guides/syncs/sync-functions) |
+| `sync-brands` | Catalog brands with storefront URLs, image URLs, and SEO settings. | [Sync](/guides/syncs/sync-functions) |
+| `sync-categories` | Flat category records retaining category-tree and parent references, storefront content, visibility, and SEO settings. | [Sync](/guides/syncs/sync-functions) |
+| `sync-customers` | Make core customer identity, contact information, access settings, preferences, and lifecycle timestamps available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-inventory-items` | Make inventory quantities and settings available as one replicated record per variant and location. | [Sync](/guides/syncs/sync-functions) |
+| `sync-order-products` | Make order-specific product lines available as replicated records for selected orders, including fulfillment quantities, exact paid totals, options, and discounts. | [Sync](/guides/syncs/sync-functions) |
+| `sync-order-shipments` | A replicated collection of order shipments, tracking metadata and shipped product quantities. | [Sync](/guides/syncs/sync-functions) |
+| `sync-orders` | A replicated collection of order identity, lifecycle, payment state, transactional totals and business timestamps. | [Sync](/guides/syncs/sync-functions) |
+| `sync-product-variants` | A replicated collection of product SKU variants, defining selections, nullable overrides, default-location stock and purchasability. | [Sync](/guides/syncs/sync-functions) |
+| `sync-products` | A replicated collection of catalog products with descriptions, pricing, category membership, visibility, stock tracking and product-record timestamps. | [Sync](/guides/syncs/sync-functions) |
+| `sync-refunds` | A replicated collection of refund totals, components and provider-reported payment outcomes, including offline and declined states. | [Sync](/guides/syncs/sync-functions) |
+| `archive-order` | Archive an order without permanently deleting its identity or contents. | [Tool](/guides/tools/customize-tools) |
+| `create-category` | Create one category in a tree, retaining aggregate partial-success information when its custom URL cannot be created. | [Tool](/guides/tools/customize-tools) |
+| `create-coupon-code` | Create a redeemable code for an existing promotion, with optional total and per-customer usage caps. | [Tool](/guides/tools/customize-tools) |
+| `create-customer` | Create one customer with contact details, channel access, email preferences, and an optional welcome email, without supplying a password. | [Tool](/guides/tools/customize-tools) |
+| `create-customer-address` | Create a postal address for an existing customer, including custom form values. An identical existing address is not changed. | [Tool](/guides/tools/customize-tools) |
+| `create-gift-certificate` | Create a gift certificate with a provider-generated redemption code, without emailing the recipient. | [Tool](/guides/tools/customize-tools) |
+| `create-order` | Create an order containing catalog or custom products, with shipping or a single pickup fulfillment method. | [Tool](/guides/tools/customize-tools) |
+| `create-order-shipment` | Record shipped order-product quantities and tracking metadata for an order shipping address. | [Tool](/guides/tools/customize-tools) |
+| `create-product` | Create a physical or digital catalog product with pricing, categories, visibility and inventory settings. | [Tool](/guides/tools/customize-tools) |
+| `create-product-image` | Create one product image from a publicly reachable image URL, with description and presentation settings. | [Tool](/guides/tools/customize-tools) |
+| `create-product-variant` | Create one SKU variant using an existing product's option-value combination, with optional price, weight, stock and purchasability overrides. | [Tool](/guides/tools/customize-tools) |
+| `create-promotion` | Create an automatic or coupon promotion with ordered typed discount rules, targeting, dates and stacking controls. | [Tool](/guides/tools/customize-tools) |
+| `create-refund` | Create an itemized or order-level refund with explicit payment allocations, or a tax-overcharge correction, optionally using merchant-calculated totals. | [Tool](/guides/tools/customize-tools) |
+| `create-refund-quote` | Calculate refundable totals, tax and alternative payment allocations without issuing a refund. | [Tool](/guides/tools/customize-tools) |
+| `delete-customer` | Delete one customer account from the connected store; no restore capability is established. | [Tool](/guides/tools/customize-tools) |
+| `delete-product` | Delete a catalog product rather than merely hiding it from shoppers. | [Tool](/guides/tools/customize-tools) |
+| `get-category` | Get one category by ID, including hierarchy, storefront content, and SEO settings. | [Tool](/guides/tools/customize-tools) |
+| `get-customer` | Look up one customer's contact details and account access settings by store customer ID. | [Tool](/guides/tools/customize-tools) |
+| `get-order` | Get an order's financial and lifecycle summary together with fulfillment line items. | [Tool](/guides/tools/customize-tools) |
+| `get-product` | Get catalog details for one known product, including pricing, description, categories, stock tracking and product timestamps. | [Tool](/guides/tools/customize-tools) |
+| `get-product-variant` | Get a SKU variant's selections, price and weight overrides, stock and purchase restrictions. | [Tool](/guides/tools/customize-tools) |
+| `get-promotion` | Get a promotion's lifecycle, targeting, dates, stacking, featured settings and typed rule effects. | [Tool](/guides/tools/customize-tools) |
+| `list-brands` | Return one page of catalog brands with optional identity, name, and page-title filters. | [Tool](/guides/tools/customize-tools) |
+| `list-categories` | Return one page of categories with hierarchy, storefront content, visibility, and SEO settings. | [Tool](/guides/tools/customize-tools) |
+| `list-coupon-codes` | Return one page of coupon codes for a promotion, including usage and inherited or custom validity windows. | [Tool](/guides/tools/customize-tools) |
+| `list-customer-addresses` | Return one page of saved customer addresses with recipient, postal, and custom-form information. | [Tool](/guides/tools/customize-tools) |
+| `list-customer-groups` | Return one page of customer groups with roles, category access, pricing policies, and creation/modification instants. | [Tool](/guides/tools/customize-tools) |
+| `list-customers` | Browse one page of customers, optionally matching customer IDs, email addresses, or names. | [Tool](/guides/tools/customize-tools) |
+| `list-gift-certificates` | Browse one page of gift certificates by associated order or participant email. | [Tool](/guides/tools/customize-tools) |
+| `list-inventory-items` | Browse one page of inventory identities and their quantities/settings across locations or at one location. | [Tool](/guides/tools/customize-tools) |
+| `list-locations` | Browse one page of physical or virtual inventory locations and their operational settings. | [Tool](/guides/tools/customize-tools) |
+| `list-order-products` | Browse one page of order product lines with fulfillment quantities, options, taxes, discounts, and exact shopper-paid totals. | [Tool](/guides/tools/customize-tools) |
+| `list-order-refunds` | List refunds and reported payment outcomes for one order in ascending refund ID order. | [Tool](/guides/tools/customize-tools) |
+| `list-order-shipments` | Return one page of shipment tracking and shipped product quantities for an order. | [Tool](/guides/tools/customize-tools) |
+| `list-order-shipping-addresses` | Return one page of an order's shipping destinations and address IDs for shipment creation. | [Tool](/guides/tools/customize-tools) |
+| `list-order-statuses` | List all order status IDs with merchant labels and system descriptions. | [Tool](/guides/tools/customize-tools) |
+| `list-order-transactions` | Read an order's payment transaction events, exact decimal amounts, gateway references and available non-secret payment diagnostics. | [Tool](/guides/tools/customize-tools) |
+| `list-orders` | Return one page of orders filtered by customer, status, channel, external reference or creation and modification instants. | [Tool](/guides/tools/customize-tools) |
+| `list-product-images` | Browse one page of a product's images, including rendition URLs and thumbnail/display settings. | [Tool](/guides/tools/customize-tools) |
+| `list-product-variants` | Browse one page of a product's SKU variants, option selections, overrides, stock and purchase restrictions. | [Tool](/guides/tools/customize-tools) |
+| `list-products` | Browse one page of catalog products, optionally filtering by keyword, main SKU, category membership, visibility or availability. | [Tool](/guides/tools/customize-tools) |
+| `list-promotions` | Browse one page of promotions by name/code, lifecycle state, redemption mode, target channels or featured status. | [Tool](/guides/tools/customize-tools) |
+| `update-category` | Partially modify a category's hierarchy, storefront content, visibility, or SEO settings and return provider outcome counts. | [Tool](/guides/tools/customize-tools) |
+| `update-customer` | Partially modify one customer's core contact information, account access, preferences, or forced-password-reset setting. | [Tool](/guides/tools/customize-tools) |
+| `update-inventory-level` | Replace one item's inventory at a location with a known absolute unit count and return an asynchronous transaction receipt. | [Tool](/guides/tools/customize-tools) |
+| `update-inventory-level-by-delta` | Add or subtract units from one inventory item at a location and return an asynchronous transaction receipt. | [Tool](/guides/tools/customize-tools) |
+| `update-order` | Partially modify order details, existing order product quantities or prices, shipping destinations, and pickup instructions; optionally replace all order fees. | [Tool](/guides/tools/customize-tools) |
+| `update-product` | Partially modify product catalog details, pricing, category assignment, visibility, availability and inventory settings. | [Tool](/guides/tools/customize-tools) |
+| `update-product-variant` | Partially modify a variant SKU, inherited overrides, default-location stock and purchase restrictions without changing its defining option combination. | [Tool](/guides/tools/customize-tools) |
+| `update-promotion` | Partially modify a promotion's names, date window, channels, usage cap, stacking and featured callout without replacing its rules. | [Tool](/guides/tools/customize-tools) |

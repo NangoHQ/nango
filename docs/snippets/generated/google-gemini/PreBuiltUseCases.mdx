@@ -2,15 +2,52 @@
 
 | Function name | Description | Type |
 | - | - | - |
-| `batch-embed-contents` | Generate embeddings for multiple text contents in a single request. | [Tool](/guides/tools/customize-tools) |
-| `count-tokens` | Count tokens for a given request without generating a response. | [Tool](/guides/tools/customize-tools) |
-| `delete-file` | Delete an uploaded file from the Gemini Files API. | [Tool](/guides/tools/customize-tools) |
-| `embed-content` | Generate a single embedding vector for text content. | [Tool](/guides/tools/customize-tools) |
-| `generate-content` | Generate content using a Gemini model with optional system instructions, tools, and generation config. | [Tool](/guides/tools/customize-tools) |
-| `get-file` | Retrieve metadata for a specific uploaded file. | [Tool](/guides/tools/customize-tools) |
-| `get-model` | Retrieve a specific Gemini model by name. | [Tool](/guides/tools/customize-tools) |
-| `list-cached-contents` | List cached content entries (context cache) with pagination. | [Tool](/guides/tools/customize-tools) |
-| `list-files` | List files uploaded to the Gemini Files API. | [Tool](/guides/tools/customize-tools) |
-| `list-models` | List available Gemini models with pagination. | [Tool](/guides/tools/customize-tools) |
-| `cached-contents` | Sync cached content entries (context cache) | [Sync](/guides/syncs/sync-functions) |
-| `models` | Sync available Gemini models | [Sync](/guides/syncs/sync-functions) |
+| `sync-batch-operations` | Replicated batch-operation records containing completion state, service-specific progress metadata, successful results, and background failures. | [Sync](/guides/syncs/sync-functions) |
+| `sync-file-search-documents` | Replicated indexed-document metadata across accessible owned file-search stores, including parent store names, processing states, sizes and typed custom metadata. | [Sync](/guides/syncs/sync-functions) |
+| `sync-file-search-stores` | Replicated file-search store metadata, embedding-model references, ingested sizes and document-state counts. | [Sync](/guides/syncs/sync-functions) |
+| `sync-files` | Replicated project-owned File API metadata including processing states, usable URIs, expiration, size and processing errors; file bytes are excluded. | [Sync](/guides/syncs/sync-functions) |
+| `sync-model-operations` | Make operation records belonging to one configured model available with completion, progress, results and errors. | [Sync](/guides/syncs/sync-functions) |
+| `sync-models` | Make model identifiers, versions, capabilities, token limits, and sampling defaults available as a replicated catalog. | [Sync](/guides/syncs/sync-functions) |
+| `sync-operations` | Make service-level long-running operation identities, completion flags, structured progress, results and errors available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-tuned-model-operations` | Make operations belonging to one configured tuned model available as records with completion state, service-specific progress, and available terminal results or errors. | [Sync](/guides/syncs/sync-functions) |
+| `sync-webhooks` | Make existing project webhook configurations available as non-secret records, including destinations, event selections, lifecycle states, and available timestamps. | [Sync](/guides/syncs/sync-functions) |
+| `batch-create-embeddings` | Compute embeddings for up to 100 texts in one native batch, preserving request order. | [Tool](/guides/tools/customize-tools) |
+| `cancel-batch-operation` | Request best-effort asynchronous cancellation of a batch without deleting its operation record. | [Tool](/guides/tools/customize-tools) |
+| `cancel-interaction` | Cancel a still-running background interaction and return the lifecycle state reported by Gemini. | [Tool](/guides/tools/customize-tools) |
+| `cancel-tuned-model-operation` | Request best-effort asynchronous cancellation of a tuned-model operation, without deleting it or promising rollback. | [Tool](/guides/tools/customize-tools) |
+| `create-content` | Generate text, structured JSON, or URI-delivered image/audio content from conversation text and referenced media, optionally grounded in search or file-search stores. | [Tool](/guides/tools/customize-tools) |
+| `create-content-with-tuned-model` | Generate one response to a prompt or conversation with a tuned model, with optional referenced media, structured output, client functions, grounding, and code execution. | [Tool](/guides/tools/customize-tools) |
+| `create-dynamic-content` | Generate a bounded text or parsed JSON response through a dynamic route from conversation text and file references, with optional retrieval grounding. | [Tool](/guides/tools/customize-tools) |
+| `create-embedding` | Generate a text embedding with task-specific configuration and optional reduced dimensions. | [Tool](/guides/tools/customize-tools) |
+| `create-embedding-batch` | Enqueue up to 100 texts for deferred embedding and return the initial long-running operation rather than waiting for vectors. | [Tool](/guides/tools/customize-tools) |
+| `create-file-search-store` | Create an empty file-search store with an optional display name and embedding model. | [Tool](/guides/tools/customize-tools) |
+| `create-generation-batch` | Enqueue up to 100 independent text-generation prompts and return the initial long-running operation. | [Tool](/guides/tools/customize-tools) |
+| `create-interaction` | Start a stored background interaction with a model or agent, optionally continuing a previous interaction. | [Tool](/guides/tools/customize-tools) |
+| `create-tuned-model-embedding-batch` | Submit up to 100 texts, or an existing embedding input file, for asynchronous embedding with an embedding-capable tuned model. | [Tool](/guides/tools/customize-tools) |
+| `create-tuned-model-generation-batch` | Submit up to 100 inline generation requests, or an existing provider input file, for asynchronous tuned-model processing. Return the initial operation rather than waiting for answers. | [Tool](/guides/tools/customize-tools) |
+| `delete-batch-operation` | Delete the operation record for a batch whose result is no longer needed; this does not cancel processing. | [Tool](/guides/tools/customize-tools) |
+| `delete-file` | Delete a File API resource so it is unavailable for subsequent File API use; recovery and source-storage deletion are not promised. | [Tool](/guides/tools/customize-tools) |
+| `delete-file-search-document` | Delete an indexed file-search document, optionally deleting its chunks and related objects; otherwise it must contain no chunks. | [Tool](/guides/tools/customize-tools) |
+| `delete-file-search-store` | Delete a file-search store, optionally deleting its documents and related objects; otherwise the store must be empty. | [Tool](/guides/tools/customize-tools) |
+| `delete-interaction` | Delete a stored interaction record by identifier. No restore operation is exposed. | [Tool](/guides/tools/customize-tools) |
+| `delete-operation` | Delete a service-level long-running operation record to discard interest in its result without cancelling the underlying work. | [Tool](/guides/tools/customize-tools) |
+| `download-file-search-media` | Download exact bytes of a media blob referenced by a file-search result, up to 1 MiB. | [Tool](/guides/tools/customize-tools) |
+| `get-file` | Get a File API file's metadata, processing state, usable URI and expiration information without downloading bytes. | [Tool](/guides/tools/customize-tools) |
+| `get-file-search-document` | Get a file-search document's label, processing state, size and typed custom metadata without returning its content or chunks. | [Tool](/guides/tools/customize-tools) |
+| `get-file-search-store` | Get a file-search store's label, embedding model, ingested size and document-state counts. | [Tool](/guides/tools/customize-tools) |
+| `get-interaction` | Get current state, available output text, ordered steps, usage, and diagnostics for a stored interaction without waiting for completion. | [Tool](/guides/tools/customize-tools) |
+| `get-model` | Get one model's capabilities, version, token limits, and sampling defaults. | [Tool](/guides/tools/customize-tools) |
+| `get-model-operation` | Get current state and any available result or error of a long-running operation under a model. | [Tool](/guides/tools/customize-tools) |
+| `get-operation` | Get the current status, successful result, or background failure of a batch, corpus, file-search import/upload, or generated-file operation. | [Tool](/guides/tools/customize-tools) |
+| `get-token-count` | Count model-specific tokens for conversation text and referenced media, optionally including system instructions. | [Tool](/guides/tools/customize-tools) |
+| `get-tuned-model-operation` | Read the current completion state, service-specific progress, and available terminal result or error of one tuned-model operation. | [Tool](/guides/tools/customize-tools) |
+| `import-file-to-file-search-store` | Start importing an existing File API file into a file-search store, with optional typed metadata and whitespace chunking choices. | [Tool](/guides/tools/customize-tools) |
+| `list-batch-operations` | List one page of batch operations, optionally matching the service's standard operation filter. | [Tool](/guides/tools/customize-tools) |
+| `list-file-search-documents` | List one page of indexed document metadata in a file-search store, in ascending creation order. | [Tool](/guides/tools/customize-tools) |
+| `list-file-search-stores` | List one page of owned file-search stores in ascending creation order. | [Tool](/guides/tools/customize-tools) |
+| `list-files` | List one page of File API metadata owned by the requesting project. | [Tool](/guides/tools/customize-tools) |
+| `list-models` | List one page of models available through the Gemini API, including capabilities, token limits, and sampling defaults. | [Tool](/guides/tools/customize-tools) |
+| `list-operations` | List one page of service-level or model-scoped long-running operations, optionally filtered. | [Tool](/guides/tools/customize-tools) |
+| `list-tuned-model-operations` | List one page of operations under a tuned model, optionally restricted by a provider operation filter. | [Tool](/guides/tools/customize-tools) |
+| `upload-file` | Upload ordinary text or exact binary content as a reusable File and return its initial identity and processing metadata. | [Tool](/guides/tools/customize-tools) |
+| `upload-file-search-document` | Upload content into a file-search store for preprocessing and chunking, returning the ingestion operation rather than waiting for search readiness. | [Tool](/guides/tools/customize-tools) |

@@ -125,9 +125,9 @@ describe('expectsStructuredInput', () => {
         expect(expectsStructuredInput(deployed({ definitions: {} }))).toBe(false);
     });
 
-    it('is true for the Calendar create-event catalog action', () => {
-        const tool = getCatalogTool('google-calendar', 'create-event');
-        if (!tool) throw new Error('Missing Calendar catalog action');
+    it('is true for the Anthropic create-message catalog action', () => {
+        const tool = getCatalogTool('anthropic', 'create-message');
+        if (!tool) throw new Error('Missing Anthropic catalog action');
         expect(expectsStructuredInput({ kind: 'catalog', tool })).toBe(true);
     });
 

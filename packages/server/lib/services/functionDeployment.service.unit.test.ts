@@ -435,6 +435,22 @@ describe('functionDeploymentService', () => {
         }
     });
 
+    it("passes on why a template's files couldn't be copied", async () => {
+        const cause = new Error("Couldn't copy templates-zero/airtable/syncs/tables/abc.cjs from the templates bucket.");
+        vi.spyOn(integrationTemplateService, 'deployIntegrationTemplate').mockResolvedValue({ ok: false, reason: 'template_files_unavailable', cause });
+
+        const result = await deployTemplate({
+            account,
+            environment,
+            body: { type: 'template', integration_id: 'airtable', template: 'tables' }
+        });
+
+        expect(result.isErr()).toBe(true);
+        if (result.isErr()) {
+            expect(result.error).toMatchObject({ code: 'template_files_unavailable', message: cause.message });
+        }
+    });
+
     it.skip.each([
         { enabled: true, function_type: undefined },
         { enabled: false, function_type: undefined },

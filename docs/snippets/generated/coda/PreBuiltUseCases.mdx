@@ -2,41 +2,54 @@
 
 | Function name | Description | Type |
 | - | - | - |
-| `add-permission` | Share a doc with a user or make it public. | [Tool](/guides/tools/customize-tools) |
-| `create-doc` | Create a new doc, optionally copying from a source doc. | [Tool](/guides/tools/customize-tools) |
-| `create-page` | Create a new page in a doc. | [Tool](/guides/tools/customize-tools) |
-| `delete-doc` | Permanently delete a doc. | [Tool](/guides/tools/customize-tools) |
-| `delete-page` | Delete a page from a doc. | [Tool](/guides/tools/customize-tools) |
-| `delete-row` | Delete a single row from a Coda table. | [Tool](/guides/tools/customize-tools) |
-| `delete-rows` | Delete multiple rows in a single request. | [Tool](/guides/tools/customize-tools) |
-| `get-column` | Retrieve a single column by ID or name. | [Tool](/guides/tools/customize-tools) |
-| `get-control` | Retrieve a single control by ID or name. | [Tool](/guides/tools/customize-tools) |
-| `get-doc` | Retrieve a single doc by ID. | [Tool](/guides/tools/customize-tools) |
-| `get-formula` | Retrieve a single named formula by ID or name. | [Tool](/guides/tools/customize-tools) |
-| `get-mutation-status` | Poll the status of an async mutation (page create/update/delete, row upsert, etc.). | [Tool](/guides/tools/customize-tools) |
-| `get-page` | Retrieve a single page by ID or name. | [Tool](/guides/tools/customize-tools) |
-| `get-row` | Retrieve a single row by ID or name. | [Tool](/guides/tools/customize-tools) |
-| `get-sharing-metadata` | Retrieve sharing capabilities for a doc. | [Tool](/guides/tools/customize-tools) |
-| `get-table` | Retrieve a single table or view by ID or name. | [Tool](/guides/tools/customize-tools) |
-| `get-user` | Retrieve the authenticated user's profile and workspace info. | [Tool](/guides/tools/customize-tools) |
-| `list-categories` | List Coda template categories. | [Tool](/guides/tools/customize-tools) |
-| `list-columns` | List columns in a table. | [Tool](/guides/tools/customize-tools) |
-| `list-controls` | List interactive controls (buttons, checkboxes, sliders) in a doc. | [Tool](/guides/tools/customize-tools) |
-| `list-doc-analytics` | Retrieve analytics events for docs. | [Tool](/guides/tools/customize-tools) |
-| `list-docs` | List docs accessible to the authenticated user. | [Tool](/guides/tools/customize-tools) |
-| `list-formulas` | List named formulas in a doc. | [Tool](/guides/tools/customize-tools) |
-| `list-pages` | List all pages in a doc. | [Tool](/guides/tools/customize-tools) |
-| `list-permissions` | List sharing permissions on a doc. | [Tool](/guides/tools/customize-tools) |
-| `list-rows` | List rows in a table with optional filtering and pagination. | [Tool](/guides/tools/customize-tools) |
-| `list-tables` | List tables and views in a doc. | [Tool](/guides/tools/customize-tools) |
-| `update-page` | Update a page's name, subtitle, or icon | [Tool](/guides/tools/customize-tools) |
-| `update-row` | Update cells in a specific row. | [Tool](/guides/tools/customize-tools) |
-| `upsert-rows` | Insert or update rows in a table. | [Tool](/guides/tools/customize-tools) |
-| `columns` | Sync columns for a configured doc and table. | [Sync](/guides/syncs/sync-functions) |
-| `controls` | Sync interactive controls (buttons, checkboxes, sliders) for a configured doc. | [Sync](/guides/syncs/sync-functions) |
-| `docs` | Sync all docs accessible to the authenticated user | [Sync](/guides/syncs/sync-functions) |
-| `formulas` | Sync named formulas for a configured doc | [Sync](/guides/syncs/sync-functions) |
-| `pages` | Sync pages for a configured doc | [Sync](/guides/syncs/sync-functions) |
-| `permissions` | Sync sharing permissions for a configured doc | [Sync](/guides/syncs/sync-functions) |
-| `rows` | Sync rows for a configured doc and table. | [Sync](/guides/syncs/sync-functions) |
-| `tables` | Sync tables and views for a configured doc | [Sync](/guides/syncs/sync-functions) |
+| `sync-columns` | Make available column metadata across tables, views, and databases in accessible docs opened by the connected user. | [Sync](/guides/syncs/sync-functions) |
+| `sync-controls` | Make available controls and their evaluated values across accessible docs opened by the connected user. | [Sync](/guides/syncs/sync-functions) |
+| `sync-doc-permissions` | Make permission grants on available docs accessible as records. Available docs are accessible to the connected user and have been opened by that user at least once. | [Sync](/guides/syncs/sync-functions) |
+| `sync-docs` | Make available metadata for accessible docs the connected user has opened, including ownership, location, publishing status, and API-size status. | [Sync](/guides/syncs/sync-functions) |
+| `sync-folders` | Make metadata for folders accessible to the connection available as a replicated collection, including their workspaces, editability, and icons. | [Sync](/guides/syncs/sync-functions) |
+| `sync-formulas` | Make named formula metadata and calculated values available across docs accessible to the connection and opened by its user at least once. | [Sync](/guides/syncs/sync-functions) |
+| `sync-page-content` | Make available plain-text canvas elements across pages in discoverable documents, retaining document, page and element identity, style and indentation. Documents must have been opened by the connection owner at least once to be discoverable. | [Sync](/guides/syncs/sync-functions) |
+| `sync-pages` | Make available page metadata across documents discoverable to the connection. Document discovery includes only accessible documents opened by the connection owner at least once. | [Sync](/guides/syncs/sync-functions) |
+| `sync-rows` | Make rows across tables and views in available docs accessible with table-context identities and decoded rich cells. Available docs are accessible to the connected user and have been opened by them at least once. | [Sync](/guides/syncs/sync-functions) |
+| `sync-tables` | Make table, view, and database metadata across available docs accessible as records. Available docs are accessible to the connected user and have been opened by them at least once. | [Sync](/guides/syncs/sync-functions) |
+| `add-doc-permission` | Grant doc access to an email address, group, domain, workspace, or anyone. | [Tool](/guides/tools/customize-tools) |
+| `copy-doc` | Create another doc from an existing doc without modifying the original. Requires Doc Maker authority or auto-promotion in the destination workspace. | [Tool](/guides/tools/customize-tools) |
+| `create-doc` | Create a doc, optionally with an initial canvas, embedded, or synced page. Requires Doc Maker authority or auto-promotion in the destination workspace. | [Tool](/guides/tools/customize-tools) |
+| `create-folder` | Create a folder in a workspace with a name and optional description. | [Tool](/guides/tools/customize-tools) |
+| `create-page` | Create a page or subpage containing canvas text, an external embed, or a Coda sync page. Requires Doc Maker status. | [Tool](/guides/tools/customize-tools) |
+| `create-row` | Submit creation of one row in a base table using ordinary typed cell values. | [Tool](/guides/tools/customize-tools) |
+| `delete-doc` | Delete an existing doc. The reference does not establish whether deletion is recoverable. | [Tool](/guides/tools/customize-tools) |
+| `delete-doc-permission` | Revoke one existing doc permission without deleting the doc or its contents. | [Tool](/guides/tools/customize-tools) |
+| `delete-page` | Request deletion of a page itself, rather than only clearing its content. No recovery or subpage-preservation guarantee is offered. | [Tool](/guides/tools/customize-tools) |
+| `delete-row` | Submit deletion of one row from a table or view, not merely hide it. | [Tool](/guides/tools/customize-tools) |
+| `export-page-content` | Start an asynchronous HTML or Markdown page export and return the export request immediately. | [Tool](/guides/tools/customize-tools) |
+| `get-browser-link-resource` | Resolve a Coda browser URL to a resource ID, type, and API URL, optionally falling back to an available ancestor of a deleted object. | [Tool](/guides/tools/customize-tools) |
+| `get-column` | Get a column's type, formulas, display status, select options, and parent table identity. | [Tool](/guides/tools/customize-tools) |
+| `get-comment` | Read a live comment's highlight, first message, surrounding context, participants, and ordered replies as plain text or Markdown. | [Tool](/guides/tools/customize-tools) |
+| `get-control` | Get a control's type, evaluated primitive or array value, and parent page reference. | [Tool](/guides/tools/customize-tools) |
+| `get-current-user` | Get the connected user's identity, token restriction status, and workspace. | [Tool](/guides/tools/customize-tools) |
+| `get-doc` | Get a doc's identity, ownership, location, publishing details, and API-size status. | [Tool](/guides/tools/customize-tools) |
+| `get-folder` | Get metadata for an accessible folder by its ID. | [Tool](/guides/tools/customize-tools) |
+| `get-formula` | Get a named formula's metadata and calculated value within a doc, using its ID or name. | [Tool](/guides/tools/customize-tools) |
+| `get-mutation-status` | Check whether an asynchronous document mutation has completed and read any completion warning. | [Tool](/guides/tools/customize-tools) |
+| `get-page` | Get metadata, hierarchy, visibility and authorship for one page. | [Tool](/guides/tools/customize-tools) |
+| `get-page-content-export` | Check an existing page export and obtain a temporary download link when it is ready. | [Tool](/guides/tools/customize-tools) |
+| `get-row` | Get one row with decoded text, typed rich cell values, and table context. | [Tool](/guides/tools/customize-tools) |
+| `get-table` | Get a table or view's layout, row count, sorts, filter properties, and parent relationships. | [Tool](/guides/tools/customize-tools) |
+| `list-columns` | List one page of a table or view's column identities, formulas, and formatting. | [Tool](/guides/tools/customize-tools) |
+| `list-comments` | List one live page of page-comment and row-comment references, optionally filtered by location and state. Canvas-cell comments and suggested edits are excluded. | [Tool](/guides/tools/customize-tools) |
+| `list-controls` | List one page of control references in a doc. | [Tool](/guides/tools/customize-tools) |
+| `list-doc-permissions` | List one page of permission grants on a doc. | [Tool](/guides/tools/customize-tools) |
+| `list-docs` | List one page of accessible docs the connected user has opened, with ownership, publishing, location, access, and name filters. | [Tool](/guides/tools/customize-tools) |
+| `list-folders` | List one page of accessible folders, optionally restricted to a workspace or starred state. | [Tool](/guides/tools/customize-tools) |
+| `list-formulas` | List one page of named formula references in a doc, optionally sorted by name. | [Tool](/guides/tools/customize-tools) |
+| `list-page-content` | List one page of canvas elements as plain text with element identity, style and indentation. | [Tool](/guides/tools/customize-tools) |
+| `list-pages` | List one page of document page metadata, hierarchy, visibility and authorship. | [Tool](/guides/tools/customize-tools) |
+| `list-rows` | List one page of table rows with decoded text and typed rich cell values, optionally matching one column value. | [Tool](/guides/tools/customize-tools) |
+| `list-tables` | List one page of tables, views, and databases in a doc. | [Tool](/guides/tools/customize-tools) |
+| `send-automation-webhook` | Invoke an existing webhook-triggered automation rule with structured JSON data. Its actions may change doc data or external systems. | [Tool](/guides/tools/customize-tools) |
+| `send-row-button-action` | Submit a push of a button cell on a row, potentially changing the doc or invoking external Pack actions. | [Tool](/guides/tools/customize-tools) |
+| `update-doc` | Partially update a doc's title and/or icon. Updating the title requires Doc Maker authority. | [Tool](/guides/tools/customize-tools) |
+| `update-page` | Partially update page properties and append, prepend or replace canvas content, optionally relative to an element. | [Tool](/guides/tools/customize-tools) |
+| `update-row` | Submit a partial cell update to one known row without replacing its identity. | [Tool](/guides/tools/customize-tools) |
+| `upsert-row` | Submit one row for insertion when no keys match, or update every row matching its key columns in one base table. | [Tool](/guides/tools/customize-tools) |

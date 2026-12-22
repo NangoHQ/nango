@@ -1,3 +1,187 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-availabilities` | Make employee availability schedules, review context and prior approved schedules available as a replicated dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-availability-reasons` | Make company availability reasons and comment requirements available as a replicated reference dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-companies` | Make accessible company records available as a replicated dataset, excluding credentials and internal metadata. | [Sync](/guides/syncs/sync-functions) |
+| `sync-daily-sales-and-labor` | Daily sales, labor, items and productivity for a configured location, department grouping and calendar-date range. | [Sync](/guides/syncs/sync-functions) |
+| `sync-departments` | Make company departments available as a replicated dataset with location and default-selection information. | [Sync](/guides/syncs/sync-functions) |
+| `sync-employment-records` | Make company employment records available as a dataset, including hire and termination dates, classification, and business entity references. | [Sync](/guides/syncs/sync-functions) |
+| `sync-external-user-mappings` | Make external user mappings available as a company dataset with identity links, application attribution and activity status. | [Sync](/guides/syncs/sync-functions) |
+| `sync-locations` | Sync locations. Replicated location directory for one company, including geography, timezone, lifecycle flag, and business settings. | [Sync](/guides/syncs/sync-functions) |
+| `sync-log-book-categories` | Replicated log book category definitions for one company. | [Sync](/guides/syncs/sync-functions) |
+| `sync-log-book-comments` | Replicated company log book comments with parent post and author references. | [Sync](/guides/syncs/sync-functions) |
+| `sync-log-book-posts` | Replicated log book posts for a company, including content, authorship, calendar date, and attachment links. | [Sync](/guides/syncs/sync-functions) |
+| `sync-payroll-periods` | Make company payroll period dates, closing indicators, audit timestamps, and per-location export states available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-receipts` | Replicated POS receipts for one company location, with exact financial amounts, source identity, timestamps, line items, and tip details. | [Sync](/guides/syncs/sync-functions) |
+| `sync-receipts-summaries` | Replicated daily receipt counts and financial totals by lifecycle state for one company location. | [Sync](/guides/syncs/sync-functions) |
+| `sync-roles` | Company role definitions and their contained stations. | [Sync](/guides/syncs/sync-functions) |
+| `sync-schedule-events` | Company schedule events in a configured calendar-date range, preserving local timing and recurrence. | [Sync](/guides/syncs/sync-functions) |
+| `sync-shift-feedback` | Make shift feedback in a configured company and inclusive calendar-date range available as records, including shift context, ratings and comments. | [Sync](/guides/syncs/sync-functions) |
+| `sync-shifts` | Company shift records with timing, assignment, lifecycle, attendance, stations, wages and scheduled breaks. | [Sync](/guides/syncs/sync-functions) |
+| `sync-task-list-templates` | Make company task-list templates, assignments, and task definitions available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-task-lists` | Make task-list instances and their nested task completion records available for a company. | [Sync](/guides/syncs/sync-functions) |
+| `sync-time-off` | Make company time-off records, status, partial-day details, and hourly allocations available as a dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-time-punches` | Make a company's time-punch records available with employee/work context, approval and lifecycle flags, saved clock times, declared tips, and breaks. | [Sync](/guides/syncs/sync-functions) |
+| `sync-tip-pool-manual-entries` | Make the manual tip entries of every tip pool in the company available with calendar dates, daypart context, native amounts, and provider identifiers. | [Sync](/guides/syncs/sync-functions) |
+| `sync-tip-pool-settings` | Make a company's tip-pool configuration available as one identified company record, retaining nullable pool identities and nested rule data. | [Sync](/guides/syncs/sync-functions) |
+| `sync-user-assignments` | Make every employee's location, department, and role assignment overview available, one identified record per employee of the company. | [Sync](/guides/syncs/sync-functions) |
+| `sync-user-authorized-locations` | User-to-authorized-location relationships within a company, suitable for access auditing and location lookup. | [Sync](/guides/syncs/sync-functions) |
+| `sync-user-contacts` | A company's contact-directory records, with user identity, names, contact details and display-picture file names. | [Sync](/guides/syncs/sync-functions) |
+| `sync-user-wages` | Make every employee's current and upcoming wage records available with effective dates, role context, weekday applicability, and salary allocations. | [Sync](/guides/syncs/sync-functions) |
+| `sync-users` | Company personnel profiles with contact, payroll-reference, scheduling, permission and invitation-state fields. | [Sync](/guides/syncs/sync-functions) |
+| `sync-webhooks` | An audit dataset of existing company webhook registrations, destinations, events and modification times. | [Sync](/guides/syncs/sync-functions) |
+| `add-user-to-department` | Assign an existing employee to a department, optionally controlling schedule visibility. | [Tool](/guides/tools/customize-tools) |
+| `add-user-to-location` | Assign an existing employee to an existing location. | [Tool](/guides/tools/customize-tools) |
+| `add-user-to-role` | Assign an employee to an existing role, optionally making it the primary role in its department. | [Tool](/guides/tools/customize-tools) |
+| `batch-add-users-to-roles` | Assign up to 50 employee-role memberships in one native batch and return the actual assignments and exceptions. | [Tool](/guides/tools/customize-tools) |
+| `batch-create-external-user-mappings` | Match existing users and create up to 100 external user mappings from user IDs or identity details. | [Tool](/guides/tools/customize-tools) |
+| `batch-create-sales-forecast-override-intervals` | Override 1–100 sales forecast intervals at one location using the native in-development batch operation. | [Tool](/guides/tools/customize-tools) |
+| `batch-create-task-tags` | Create up to 50 user/task tag associations in one native request. | [Tool](/guides/tools/customize-tools) |
+| `batch-create-users` | Create up to 50 company users in one native batch, with optional invitations and initial assignments and wages. | [Tool](/guides/tools/customize-tools) |
+| `batch-delete-task-tags` | Delete up to 50 task-tag associations by UUID in one native request. | [Tool](/guides/tools/customize-tools) |
+| `batch-get-time-off-hours` | Get provider-calculated time-off hour totals by employee and category for up to 50 employees over one calendar-date range. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-sales-forecasts` | Replace up to 100 daily location or department sales projections using the native forecast override batch. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-tip-pool-manual-entries` | Save complete business values for up to 50 known manual entries in one tip pool. | [Tool](/guides/tools/customize-tools) |
+| `batch-upsert-employment-records` | Create or update up to 100 users' employment records in a company through the native batch operation. | [Tool](/guides/tools/customize-tools) |
+| `create-availability` | Create a weekly or repeating employee availability with a complete seven-day schedule. | [Tool](/guides/tools/customize-tools) |
+| `create-availability-reason` | Create a company availability reason and optionally require comments when employees use it. | [Tool](/guides/tools/customize-tools) |
+| `create-department` | Create a department in a company location and choose whether it becomes that location's default. | [Tool](/guides/tools/customize-tools) |
+| `create-employment-record` | Create a payroll employment record for a user, with optional hire and termination dates and classification. | [Tool](/guides/tools/customize-tools) |
+| `create-external-user-mapping` | Associate an existing 7shifts user with an external-system user ID, optionally for a location. | [Tool](/guides/tools/customize-tools) |
+| `create-location` | Create a company location, optionally copying an existing location's departments and roles. The company's default payment information is used. | [Tool](/guides/tools/customize-tools) |
+| `create-log-book-category` | Create a log book category with optional input type, layout, and notification settings. | [Tool](/guides/tools/customize-tools) |
+| `create-log-book-comment` | Create a comment in the context of an existing log book post. | [Tool](/guides/tools/customize-tools) |
+| `create-log-book-post` | Create a dated log book post in a location and category, optionally attaching files. | [Tool](/guides/tools/customize-tools) |
+| `create-receipt` | Create a POS sales receipt with optional line items, tips, discounts, and dining metadata. | [Tool](/guides/tools/customize-tools) |
+| `create-role` | Create a location role with optional stations and payroll settings. | [Tool](/guides/tools/customize-tools) |
+| `create-sales-forecast-override-interval` | Override projected sales for one 15-minute or one-hour location interval. | [Tool](/guides/tools/customize-tools) |
+| `create-schedule-event` | Create a general event at one or more locations, optionally recurring. | [Tool](/guides/tools/customize-tools) |
+| `create-shift` | Create an assigned or open shift, optionally with breaks, attendance state, and job-network listing. | [Tool](/guides/tools/customize-tools) |
+| `create-task-list-template` | Create a reusable scheduled task-list template with assignments and optional task definitions. | [Tool](/guides/tools/customize-tools) |
+| `create-task-tag` | Create one user/task tag association without changing task completion. | [Tool](/guides/tools/customize-tools) |
+| `create-time-off` | Create a full-day or partial-day time-off record for an explicit employee, category, and provider status. | [Tool](/guides/tools/customize-tools) |
+| `create-time-punch` | Record an employee clock-in, optionally including clock-out, declared tips, notes, and breaks. | [Tool](/guides/tools/customize-tools) |
+| `create-user` | Create a company user with location, department and optional role/wage assignments. Optionally send the initial invitation. | [Tool](/guides/tools/customize-tools) |
+| `create-user-wage` | Create an employee's effective-dated hourly, weekly-salary, or annual-salary wage, including applicable weekdays and salary allocations. | [Tool](/guides/tools/customize-tools) |
+| `delete-availability` | Delete one employee availability record. | [Tool](/guides/tools/customize-tools) |
+| `delete-availability-reason` | Delete a company's availability-reason choice. | [Tool](/guides/tools/customize-tools) |
+| `delete-department` | Delete a company department, optionally transferring its roles and shifts to another department. | [Tool](/guides/tools/customize-tools) |
+| `delete-employment-record` | Delete an outdated or incorrect employment record without deleting or deactivating its user. | [Tool](/guides/tools/customize-tools) |
+| `delete-external-user-mapping` | Delete an external user mapping by 7shifts user ID, external user ID or email, without deleting the user. | [Tool](/guides/tools/customize-tools) |
+| `delete-location` | Delete a company location. Recovery and effects on related records are not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-log-book-category` | Delete a company's log book category. Restoration and effects on existing posts are unspecified. | [Tool](/guides/tools/customize-tools) |
+| `delete-log-book-comment` | Delete one log book comment without issuing a deletion of its parent post. | [Tool](/guides/tools/customize-tools) |
+| `delete-log-book-post` | Delete a log book post. Effects on its comments and attachments, and recovery, are not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-receipt` | Logically delete a receipt by marking it deleted and setting net and gross totals to zero. This does not physically erase it. | [Tool](/guides/tools/customize-tools) |
+| `delete-role` | Delete a role; recovery and effects on historical assignments are not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-sales-forecast-override-interval` | Remove a manual sales projection interval override so calculated forecast behavior can resume. | [Tool](/guides/tools/customize-tools) |
+| `delete-sales-forecast-overrides` | Remove a location's sales forecast override data for one date or a bounded date range. | [Tool](/guides/tools/customize-tools) |
+| `delete-schedule-event` | Delete an event with optional recurring scope and local occurrence boundary. | [Tool](/guides/tools/customize-tools) |
+| `delete-shift` | Delete a shift; permanence and undo behavior are not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-task-list-template` | Delete a reusable task-list template by UUID. Recovery and effects on previously generated task lists are not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-task-tag` | Delete one user/task tag association by UUID without deleting its task or user. | [Tool](/guides/tools/customize-tools) |
+| `delete-time-off` | Delete one time-off record. The API does not document recovery or permanent physical erasure. | [Tool](/guides/tools/customize-tools) |
+| `delete-time-punch` | Delete one employee time punch from active timekeeping records. | [Tool](/guides/tools/customize-tools) |
+| `delete-webhook` | Delete an existing company webhook registration to stop its future notifications. | [Tool](/guides/tools/customize-tools) |
+| `disable-user` | Deactivate a company user with a company-defined reason, retaining identity, history and wages while blocking sign-in. | [Tool](/guides/tools/customize-tools) |
+| `enable-user` | Reactivate an inactive personnel profile so it can be scheduled again. The employee must accept a fresh invitation before sign-in is restored. | [Tool](/guides/tools/customize-tools) |
+| `get-availability` | Retrieve one employee availability, its review context and any previous approved schedule. | [Tool](/guides/tools/customize-tools) |
+| `get-company` | Retrieve company details by company ID without returning company credentials. | [Tool](/guides/tools/customize-tools) |
+| `get-daily-stats` | Retrieve one location/date's operational summary and interval sales/labor metrics. | [Tool](/guides/tools/customize-tools) |
+| `get-day-part-settings` | Retrieve configured day parts and their weekly local-time segments for a company or location. | [Tool](/guides/tools/customize-tools) |
+| `get-department` | Retrieve a company department by ID. | [Tool](/guides/tools/customize-tools) |
+| `get-engagement-overview` | Get a location's comparative engagement statistics, employee highlights, engagement rankings and shift-feedback summary. | [Tool](/guides/tools/customize-tools) |
+| `get-external-user-mapping` | Get a user mapping by 7shifts user ID or external-system user ID, optionally within a location. | [Tool](/guides/tools/customize-tools) |
+| `get-hours-and-wages-report` | Retrieve a bounded hours-and-wages report with employee, role, week, shift, overtime, compliance and optional tip breakdowns. | [Tool](/guides/tools/customize-tools) |
+| `get-identity` | Retrieve the identity represented by the connection and its associated company user memberships. | [Tool](/guides/tools/customize-tools) |
+| `get-labor-settings` | Retrieve company overtime, break, wage and labor-cost calculation settings. | [Tool](/guides/tools/customize-tools) |
+| `get-location` | Retrieve a location's identity, address, operating hours, and administrative settings. | [Tool](/guides/tools/customize-tools) |
+| `get-log-book-comment` | Retrieve one known log book comment. | [Tool](/guides/tools/customize-tools) |
+| `get-log-book-post` | Retrieve a known log book post with its author, posted date, attachment links, and comment count. | [Tool](/guides/tools/customize-tools) |
+| `get-payroll-period` | Get a payroll period's dates, finalization indicator, and per-location closed and export state. | [Tool](/guides/tools/customize-tools) |
+| `get-receipt` | Retrieve a receipt by its 7shifts UUID, including exact cent totals, line items, and tip details. | [Tool](/guides/tools/customize-tools) |
+| `get-receipts-summary` | Retrieve daily receipt counts and financial totals by lifecycle state for one location. | [Tool](/guides/tools/customize-tools) |
+| `get-role` | Get a role and its stations by ID. | [Tool](/guides/tools/customize-tools) |
+| `get-schedule-event` | Get an event with local timing, recurrence, and per-location resolutions. | [Tool](/guides/tools/customize-tools) |
+| `get-shift` | Retrieve a shift, optionally including a deleted shift. | [Tool](/guides/tools/customize-tools) |
+| `get-task-list` | Get one task-list instance with tasks, completion evidence, recurrence, and assignments. | [Tool](/guides/tools/customize-tools) |
+| `get-task-list-daily-summary` | Get completion percentages and individual task-list progress for a location on a calendar date. | [Tool](/guides/tools/customize-tools) |
+| `get-task-list-template` | Get a reusable task-list template, its assignments, schedule, and task definitions by UUID. | [Tool](/guides/tools/customize-tools) |
+| `get-task-management-settings` | Get a company's task-management availability, setup indicators, login behavior, reminders, and overdue alerts. | [Tool](/guides/tools/customize-tools) |
+| `get-time-off` | Get one time-off record, including employee, dates, partial-day times, status, and hour allocation. | [Tool](/guides/tools/customize-tools) |
+| `get-time-off-hours` | Get provider-calculated time-off hour totals by category for one employee over a calendar-date range. | [Tool](/guides/tools/customize-tools) |
+| `get-time-off-settings` | Get company time-off comment/notice policy and category availability and hour requirements. | [Tool](/guides/tools/customize-tools) |
+| `get-time-punch` | Retrieve one punch, including its work context, approval status, recorded times, and breaks. | [Tool](/guides/tools/customize-tools) |
+| `get-tip-pool-detailed-report` | Retrieve daily, per-pool tip contributions and employee distributions for one location and date range. | [Tool](/guides/tools/customize-tools) |
+| `get-tip-pool-summary-report` | Retrieve per-pool employee tip totals and unassigned amounts for one location and date range. | [Tool](/guides/tools/customize-tools) |
+| `get-user` | Get one company personnel profile by canonical user ID or punch ID, optionally including inactive users. | [Tool](/guides/tools/customize-tools) |
+| `get-user-assignments` | Retrieve an employee's location, department, and role memberships together. | [Tool](/guides/tools/customize-tools) |
+| `get-user-contact` | Get one user's contact-directory record by user ID or punch ID. | [Tool](/guides/tools/customize-tools) |
+| `list-availabilities` | List one page of employee availability schedules with optional company, user, location, status and week filters. | [Tool](/guides/tools/customize-tools) |
+| `list-availability-reasons` | List one page of a company's availability reasons and comment requirements. | [Tool](/guides/tools/customize-tools) |
+| `list-companies` | List company records accessible to the connection, optionally modified since a calendar date. | [Tool](/guides/tools/customize-tools) |
+| `list-daily-sales-and-labor` | Retrieve daily actual/projected sales, labor, items, and productivity rows for a location and date range. | [Tool](/guides/tools/customize-tools) |
+| `list-departments` | List one page of company departments, optionally filtered by location or modification date. | [Tool](/guides/tools/customize-tools) |
+| `list-employment-records` | List employment records in a company, optionally restricted to users or a business entity. | [Tool](/guides/tools/customize-tools) |
+| `list-external-user-mappings` | List one page of mappings between 7shifts users and external-system user IDs, optionally filtered by location, user or modification date. | [Tool](/guides/tools/customize-tools) |
+| `list-inactive-reasons` | List the company's available employee inactive-reason values. | [Tool](/guides/tools/customize-tools) |
+| `list-locations` | List one page of a company's locations, optionally selecting deleted or recently modified locations. | [Tool](/guides/tools/customize-tools) |
+| `list-log-book-categories` | List the company's log book categories and their layout and input settings. | [Tool](/guides/tools/customize-tools) |
+| `list-log-book-comments` | List comments associated with selected log book posts in one provider response. | [Tool](/guides/tools/customize-tools) |
+| `list-log-book-posts` | List one page of log book posts filtered by location, category, author, posted dates, or message content. | [Tool](/guides/tools/customize-tools) |
+| `list-payroll-periods` | List one page of company payroll periods with per-location states and optional visible-punch approval indicators. | [Tool](/guides/tools/customize-tools) |
+| `list-receipts` | List one page of POS receipts for a location, with optional lifecycle, author, receipt-time, and modification-time filters. | [Tool](/guides/tools/customize-tools) |
+| `list-roles` | List a page of company roles and their stations. | [Tool](/guides/tools/customize-tools) |
+| `list-schedule-events` | List schedule events in a date range, including general events, birthdays, and work anniversaries. | [Tool](/guides/tools/customize-tools) |
+| `list-scheduled-shifts` | Check an employee's currently applicable scheduled shifts at a location for schedule enforcement. | [Tool](/guides/tools/customize-tools) |
+| `list-shift-feedback` | List one page of shift feedback over an inclusive date range, optionally restricted to a location or user. | [Tool](/guides/tools/customize-tools) |
+| `list-shifts` | List one page of shifts by organization, employee, timing, publication, deletion, and open state. | [Tool](/guides/tools/customize-tools) |
+| `list-task-list-templates` | List one page of reusable task-list templates, optionally restricted by location, department, or role. | [Tool](/guides/tools/customize-tools) |
+| `list-task-lists` | List task-list instances with tasks, completion evidence, assignments, and recurrence, optionally filtered by user, location, template, or active date. | [Tool](/guides/tools/customize-tools) |
+| `list-time-off` | List one page of company time-off records with optional employee, location, status, category, end-date, and ordering filters. | [Tool](/guides/tools/customize-tools) |
+| `list-time-punches` | Browse one page of employee time punches with organizational, time, approval, and exception filters. | [Tool](/guides/tools/customize-tools) |
+| `list-tip-pool-manual-entries` | Read manually entered tip amounts for a selected pool and calendar-date range. | [Tool](/guides/tools/customize-tools) |
+| `list-tip-pool-settings` | Inspect a company's tip pools, contribution and distribution rules, stakeholders, filters, and cadence. | [Tool](/guides/tools/customize-tools) |
+| `list-user-authorized-locations` | List the locations a known user is authorized to access in a company. | [Tool](/guides/tools/customize-tools) |
+| `list-user-contacts` | Browse one page of a company's user contact directory, optionally matching a name or excluding hidden administrators. | [Tool](/guides/tools/customize-tools) |
+| `list-user-department-assignments` | List the departments assigned to one employee and their schedule visibility. | [Tool](/guides/tools/customize-tools) |
+| `list-user-location-assignments` | List the locations assigned to one employee. | [Tool](/guides/tools/customize-tools) |
+| `list-user-role-assignments` | List one employee's role memberships, primary flags, skill levels, and ordering values. | [Tool](/guides/tools/customize-tools) |
+| `list-user-wages` | List one employee's current and upcoming wage records without discarding role-specific or older returned rows. | [Tool](/guides/tools/customize-tools) |
+| `list-users` | Browse one page of company personnel profiles, with optional status, name, assignment or modification-date filtering. | [Tool](/guides/tools/customize-tools) |
+| `list-webhooks` | Inspect one page of existing company webhook registrations without creating or changing notification delivery. | [Tool](/guides/tools/customize-tools) |
+| `remove-task-completion` | Clear completion from a task on behalf of an explicit user without deleting the task itself. | [Tool](/guides/tools/customize-tools) |
+| `remove-user-from-department` | Remove one employee's department membership without deleting the employee or department. | [Tool](/guides/tools/customize-tools) |
+| `remove-user-from-location` | Remove an employee's location membership without deleting the location or employee. | [Tool](/guides/tools/customize-tools) |
+| `remove-user-from-role` | Remove an employee's role membership without deleting the role or employee. | [Tool](/guides/tools/customize-tools) |
+| `send-user-invitation` | Request a 7shifts invitation for an existing company user. | [Tool](/guides/tools/customize-tools) |
+| `send-webhook-test-notification` | Request a sample webhook notification for a topic, optionally targeting one existing registration. Does not create or renew a registration. | [Tool](/guides/tools/customize-tools) |
+| `update-availability` | Partially modify an existing weekly or repeating availability without changing its employee or directly making an approval decision. | [Tool](/guides/tools/customize-tools) |
+| `update-availability-approval` | Approve an employee availability, optionally attaching a review message. | [Tool](/guides/tools/customize-tools) |
+| `update-availability-reason` | Replace an availability reason's label and comment requirement. | [Tool](/guides/tools/customize-tools) |
+| `update-availability-rejection` | Decline an employee availability, optionally attaching a review message. | [Tool](/guides/tools/customize-tools) |
+| `update-company` | Partially modify a company's name, country, photo, or point-of-sale setting. | [Tool](/guides/tools/customize-tools) |
+| `update-department` | Replace a department's editable name and default selection without changing its location. | [Tool](/guides/tools/customize-tools) |
+| `update-employment-record` | Modify selected dates, classification or business entity on an existing employment record. | [Tool](/guides/tools/customize-tools) |
+| `update-external-user-mapping` | Change either side of an existing external user mapping while preserving its scope. | [Tool](/guides/tools/customize-tools) |
+| `update-location` | Partially modify a location's address, operating hours, employee message, or administrative settings. | [Tool](/guides/tools/customize-tools) |
+| `update-log-book-category` | Change a log book category's label, layout, or notification and required-entry settings without changing its type. | [Tool](/guides/tools/customize-tools) |
+| `update-receipt` | Partially update a receipt identified by 7shifts UUID or by its POS receipt ID and location. | [Tool](/guides/tools/customize-tools) |
+| `update-receipt-void-status` | Mark a receipt voided and set its net and gross totals to zero, retaining its receipt identity. | [Tool](/guides/tools/customize-tools) |
+| `update-role` | Partially modify a role, department assignment, tipping state, or station specification. | [Tool](/guides/tools/customize-tools) |
+| `update-sales-forecast` | Replace a location's daily sales forecast, optionally for one department, with a supplied amount in cents. | [Tool](/guides/tools/customize-tools) |
+| `update-schedule-event` | Partially change an event or its this-and-future recurring scope. | [Tool](/guides/tools/customize-tools) |
+| `update-shift` | Partially change shift timing, assignment, publication, audience, attendance, or breaks. | [Tool](/guides/tools/customize-tools) |
+| `update-task-completion` | Record completion of a task on behalf of an explicit user, with optional completion evidence. | [Tool](/guides/tools/customize-tools) |
+| `update-task-list-template` | Partially modify a reusable task-list template, including its schedule, assignments, and task definitions. | [Tool](/guides/tools/customize-tools) |
+| `update-time-off` | Partially modify an existing time-off record's employee, dates, partial-day details, category, status, comments, or hour allocation. | [Tool](/guides/tools/customize-tools) |
+| `update-time-off-approval` | Approve an existing time-off request with an optional decision message. | [Tool](/guides/tools/customize-tools) |
+| `update-time-off-rejection` | Decline an existing time-off request with an optional decision message, retaining the request record. | [Tool](/guides/tools/customize-tools) |
+| `update-time-off-settings` | Modify a company's paid/sick time-off availability, request comment policy, or numeric notice setting. | [Tool](/guides/tools/customize-tools) |
+| `update-time-punch` | Correct a punch, record clock-out, or replace its recorded breaks while preserving fields omitted by the caller. | [Tool](/guides/tools/customize-tools) |
+| `update-tip-pool-manual-entry` | Replace the business values of one known manual tip-pool entry. | [Tool](/guides/tools/customize-tools) |
+| `update-user` | Partially modify a user's personnel profile, access type, permission template and notification or scheduling preferences. | [Tool](/guides/tools/customize-tools) |
+| `update-user-role-assignment` | Modify an existing role membership's primary selection, skill level, or ordering value. | [Tool](/guides/tools/customize-tools) |
+| `upsert-employment-record` | Create or update a user's sole employment record using company and user as the match key. | [Tool](/guides/tools/customize-tools) |

@@ -2,72 +2,159 @@
 
 | Function name | Description | Type |
 | - | - | - |
-| `activate-contact` | Mark an inactive contact as active again. | [Tool](/guides/tools/customize-tools) |
-| `activate-item` | Mark an inactive item as active again in Zoho Inventory. | [Tool](/guides/tools/customize-tools) |
-| `apply-credit-note-to-invoice` | Apply a credit note to one or more invoices. | [Tool](/guides/tools/customize-tools) |
-| `cancel-purchase-order` | Cancel a purchase order in Zoho Inventory. | [Tool](/guides/tools/customize-tools) |
-| `confirm-sales-order` | Transition a draft sales order to confirmed status, making it ready for fulfillment/invoicing. | [Tool](/guides/tools/customize-tools) |
-| `create-bill` | Create a new vendor bill. | [Tool](/guides/tools/customize-tools) |
-| `create-contact` | Create a customer or vendor contact in Zoho Inventory. | [Tool](/guides/tools/customize-tools) |
-| `create-credit-note` | Create a new credit note for a customer. | [Tool](/guides/tools/customize-tools) |
-| `create-customer-payment` | Record a payment from a customer and apply it against one or more of their open invoices. | [Tool](/guides/tools/customize-tools) |
-| `create-invoice` | Create a new invoice for a customer. | [Tool](/guides/tools/customize-tools) |
-| `create-item` | Create a new inventory item (goods or service). | [Tool](/guides/tools/customize-tools) |
-| `create-purchase-order` | Create a new purchase order for a vendor in Zoho Inventory. | [Tool](/guides/tools/customize-tools) |
-| `create-sales-order` | Create a new sales order for a customer. | [Tool](/guides/tools/customize-tools) |
-| `deactivate-contact` | Mark a contact as inactive in Zoho Inventory. | [Tool](/guides/tools/customize-tools) |
-| `deactivate-item` | Mark an item as inactive, hiding it from default active-only item pickers without deleting it. | [Tool](/guides/tools/customize-tools) |
-| `delete-bill` | Delete a vendor bill that has no payments applied. | [Tool](/guides/tools/customize-tools) |
-| `delete-contact` | Permanently delete a contact that has no transactions associated with it. | [Tool](/guides/tools/customize-tools) |
-| `delete-credit-note` | Delete a credit note that has not been applied to an invoice or refunded. | [Tool](/guides/tools/customize-tools) |
-| `delete-customer-payment` | Delete a recorded customer payment, reversing its application to any invoices it was applied to. | [Tool](/guides/tools/customize-tools) |
-| `delete-invoice` | Delete an invoice (only if it has no payments or credit notes applied). | [Tool](/guides/tools/customize-tools) |
-| `delete-item` | Permanently delete an item that has no transactions associated with it. | [Tool](/guides/tools/customize-tools) |
-| `delete-purchase-order` | Delete a purchase order in Zoho Inventory (only when it has no dependent bills or receives). | [Tool](/guides/tools/customize-tools) |
-| `delete-sales-order` | Delete a sales order (only if it has no dependent invoices/packages). | [Tool](/guides/tools/customize-tools) |
-| `find-or-create-salesorder-for-customer` | Create a sales order for a customer identified by exact name, creating the contact first if it does not exist. | [Tool](/guides/tools/customize-tools) |
-| `get-bill` | Get full details for one vendor bill by ID. | [Tool](/guides/tools/customize-tools) |
-| `get-contact` | Get full details for one contact by ID, including addresses and contact persons. | [Tool](/guides/tools/customize-tools) |
-| `get-credit-note` | Get full details for one Zoho Inventory credit note by ID, including the invoices it has been applied to. | [Tool](/guides/tools/customize-tools) |
-| `get-customer-payment` | Get full details for one recorded customer payment by ID. | [Tool](/guides/tools/customize-tools) |
-| `get-invoice` | Get full details for one invoice by ID, including line items, balance due, and payment totals. | [Tool](/guides/tools/customize-tools) |
-| `get-item` | Get full details for one item by ID, including stock levels and pricing. | [Tool](/guides/tools/customize-tools) |
-| `get-organization` | Get full details (address, fiscal settings, currency, custom fields) for one organization by ID. | [Tool](/guides/tools/customize-tools) |
-| `get-purchase-order` | Retrieve a single purchase order from Zoho Inventory by ID. | [Tool](/guides/tools/customize-tools) |
-| `get-sales-order-fulfillment-status` | Get a consolidated fulfillment, invoicing, and payment rollup for one Zoho Inventory sales order. | [Tool](/guides/tools/customize-tools) |
-| `get-sales-order` | Retrieve a single sales order from Zoho Inventory, including line items and status rollups. | [Tool](/guides/tools/customize-tools) |
-| `get-tax` | Get details for one configured tax rate by ID. | [Tool](/guides/tools/customize-tools) |
-| `list-bills` | List vendor bills in the organization. | [Tool](/guides/tools/customize-tools) |
-| `list-contacts` | List customers and vendors (contacts) in a Zoho Inventory organization, with name, email, and phone search plus active/inactive filtering. | [Tool](/guides/tools/customize-tools) |
-| `list-credit-notes` | List credit notes issued to customers in Zoho Inventory. | [Tool](/guides/tools/customize-tools) |
-| `list-customer-payments` | List customer payments from Zoho Inventory. | [Tool](/guides/tools/customize-tools) |
-| `list-invoices` | List invoices in a Zoho Inventory organization, with optional status and customer filtering. | [Tool](/guides/tools/customize-tools) |
-| `list-items` | List inventory items (products/services) with filtering by status, category, SKU, and modification time. | [Tool](/guides/tools/customize-tools) |
-| `list-organizations` | List every Zoho organization this connection can see, to discover the organization_id to pass to other calls when more than one organization exists. | [Tool](/guides/tools/customize-tools) |
-| `list-purchase-orders` | List purchase orders issued to vendors. | [Tool](/guides/tools/customize-tools) |
-| `list-sales-orders` | List sales orders in the organization. | [Tool](/guides/tools/customize-tools) |
-| `list-taxes` | List configured sales/purchase tax rates for the organization. | [Tool](/guides/tools/customize-tools) |
-| `mark-bill-open` | Transition a draft bill to open status. | [Tool](/guides/tools/customize-tools) |
-| `mark-invoice-sent` | Transition a draft invoice to sent status without actually emailing it. | [Tool](/guides/tools/customize-tools) |
-| `mark-purchase-order-issued` | Mark a draft purchase order as issued. | [Tool](/guides/tools/customize-tools) |
-| `record-payment-against-open-invoices` | Record a customer payment and apply it across specific invoices after validating each is open and unpaid. | [Tool](/guides/tools/customize-tools) |
-| `update-bill` | Update an existing vendor bill in Zoho Inventory. | [Tool](/guides/tools/customize-tools) |
-| `update-contact` | Partially update an existing contact in Zoho Inventory. | [Tool](/guides/tools/customize-tools) |
-| `update-credit-note` | Update an existing credit note in Zoho Inventory. | [Tool](/guides/tools/customize-tools) |
-| `update-customer-payment` | Update an existing customer payment in Zoho Inventory. | [Tool](/guides/tools/customize-tools) |
-| `update-invoice` | Update an existing invoice in Zoho Inventory. | [Tool](/guides/tools/customize-tools) |
-| `update-item` | Partially update an existing item (price, tax, description, etc.). | [Tool](/guides/tools/customize-tools) |
-| `update-purchase-order` | Update an existing purchase order's fields or line items. | [Tool](/guides/tools/customize-tools) |
-| `update-sales-order` | Update an existing sales order in Zoho Inventory. | [Tool](/guides/tools/customize-tools) |
-| `void-bill` | Void a vendor bill in Zoho Inventory. | [Tool](/guides/tools/customize-tools) |
-| `void-credit-note` | Void a Zoho Inventory credit note. | [Tool](/guides/tools/customize-tools) |
-| `void-invoice` | Void (cancel) a Zoho Inventory invoice. | [Tool](/guides/tools/customize-tools) |
-| `void-sales-order` | Void (cancel) a Zoho Inventory sales order. | [Tool](/guides/tools/customize-tools) |
-| `bills` | Sync all vendor bills in the organization. | [Sync](/guides/syncs/sync-functions) |
-| `contacts` | Sync all customer/vendor contacts in the organization. | [Sync](/guides/syncs/sync-functions) |
-| `credit-notes` | Sync all credit notes issued to customers. | [Sync](/guides/syncs/sync-functions) |
-| `customer-payments` | Sync all recorded customer payments in the organization. | [Sync](/guides/syncs/sync-functions) |
-| `invoices` | Sync all invoices in the organization. | [Sync](/guides/syncs/sync-functions) |
-| `items` | Sync all inventory items (products/services) in the organization. | [Sync](/guides/syncs/sync-functions) |
-| `purchase-orders` | Sync all purchase orders issued to vendors. | [Sync](/guides/syncs/sync-functions) |
-| `sales-orders` | Sync all sales orders in the organization. | [Sync](/guides/syncs/sync-functions) |
+| `sync-bills` | Replicate bill accounting summaries for an organization, including vendor, dates, status, balance, currency, and modification time. | [Sync](/guides/syncs/sync-functions) |
+| `sync-contacts` | Make an organization's customer and vendor directory available as contact summary records, including lifecycle state, primary contact details, payment terms, and receivable balances. | [Sync](/guides/syncs/sync-functions) |
+| `sync-customer-payments` | Make an organization's customer payment summary records available as a replicated dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-inventory-adjustments` | Make an organization's inventory adjustment summary records available as a replicated dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-invoices` | Make an organization's invoices available as structured records with customer references, financial summaries, and line items. | [Sync](/guides/syncs/sync-functions) |
+| `sync-items` | Make the organization's individual-item catalog available as replicated records, including sales and purchasing data and custom values. | [Sync](/guides/syncs/sync-functions) |
+| `sync-packages` | Package summaries for an organization, including source order, customer, preparation date, notes, custom fields, and modification time. | [Sync](/guides/syncs/sync-functions) |
+| `sync-purchase-orders` | Make an organization's purchase order summaries available as replicated records, including vendor, lifecycle state, currency, totals, business dates, and modification instants. | [Sync](/guides/syncs/sync-functions) |
+| `sync-purchase-receives` | Make purchase receive summaries available for an organization, including vendor and purchase order references, receipt and billing states, quantities and modification instants. | [Sync](/guides/syncs/sync-functions) |
+| `sync-sales-orders` | Sales order summaries for all available orders in a configured organization, including customer, lifecycle, dates, amounts and fulfillment quantities. | [Sync](/guides/syncs/sync-functions) |
+| `activate-contact` | Mark a stored customer or vendor active without creating a new identity. | [Tool](/guides/tools/customize-tools) |
+| `activate-item-group` | Mark an item group and all its items active. | [Tool](/guides/tools/customize-tools) |
+| `activate-item-master` | Change an item-master parent's status to active. | [Tool](/guides/tools/customize-tools) |
+| `add-attachment-to-credit-note` | Attach one existing stored document to a credit note without uploading bytes again. | [Tool](/guides/tools/customize-tools) |
+| `apply-invoice-credit` | Apply a specified amount from one existing customer credit note or excess payment to an invoice. | [Tool](/guides/tools/customize-tools) |
+| `batch-activate-item-masters` | Mark up to 50 item-master parents active in a native batch action. | [Tool](/guides/tools/customize-tools) |
+| `batch-activate-items` | Mark up to 50 items active in one native request. | [Tool](/guides/tools/customize-tools) |
+| `batch-add-attachments-to-credit-note` | Attach up to five existing documents to one note in a native request. | [Tool](/guides/tools/customize-tools) |
+| `batch-apply-credit-note-to-invoices` | Apply one credit note to up to 20 invoices using the native invoices array. | [Tool](/guides/tools/customize-tools) |
+| `batch-apply-invoice-credits` | Apply up to 50 existing credit-note or excess-payment sources to one invoice in one native request. | [Tool](/guides/tools/customize-tools) |
+| `batch-approve-purchase-orders` | Approve up to 50 submitted purchase orders in one organization using the normal approval sequence and return the provider's aggregate acknowledgement. | [Tool](/guides/tools/customize-tools) |
+| `batch-deactivate-item-masters` | Mark up to 50 item-master parents inactive through the native batch action. | [Tool](/guides/tools/customize-tools) |
+| `batch-deactivate-item-variants` | Mark up to 100 item variants inactive in one native request. | [Tool](/guides/tools/customize-tools) |
+| `batch-delete-item-variants` | Delete up to 50 item variants with one native request; recovery is not documented. | [Tool](/guides/tools/customize-tools) |
+| `batch-export-invoices-pdf` | Export up to 25 selected invoices as a single PDF, returning bounded file content. | [Tool](/guides/tools/customize-tools) |
+| `batch-fulfill-sales-order-shipments` | Mark all items in up to 200 sales orders as fulfilled and shipped. | [Tool](/guides/tools/customize-tools) |
+| `batch-unfulfill-sales-order-shipments` | Reverse fulfillment of all items in up to 200 sales orders. | [Tool](/guides/tools/customize-tools) |
+| `batch-ungroup-items` | Remove up to 50 ordinary items from variant grouping. | [Tool](/guides/tools/customize-tools) |
+| `cancel-purchase-order` | Mark a purchase order cancelled while retaining its identity rather than deleting the order. | [Tool](/guides/tools/customize-tools) |
+| `confirm-sales-order` | Confirm one existing sales order using the native confirmation action. | [Tool](/guides/tools/customize-tools) |
+| `create-bill` | Create a vendor bill, optionally linked to purchase orders and received items, with taxes and stock-tracking allocations. | [Tool](/guides/tools/customize-tools) |
+| `create-category` | Create a category with a URL slug, optional parent, visibility, navigation, custom fields and tax preferences. | [Tool](/guides/tools/customize-tools) |
+| `create-contact` | Create a customer or vendor with company details, representatives, addresses, payment terms, and edition-specific tax settings. | [Tool](/guides/tools/customize-tools) |
+| `create-contact-person` | Create a person associated with a contact, optionally enabling portal access and communication preferences. | [Tool](/guides/tools/customize-tools) |
+| `create-customer-payment` | Record a customer payment and its invoice allocations, deposit account, tax withholding, and optional custom fields. | [Tool](/guides/tools/customize-tools) |
+| `create-inventory-adjustment` | Create an inventory quantity adjustment, including optional serial, batch, and bin allocations. | [Tool](/guides/tools/customize-tools) |
+| `create-invoice` | Create an invoice for a customer with catalog lines, tax and fulfillment references, dates, terms, and optional immediate sending. | [Tool](/guides/tools/customize-tools) |
+| `create-invoice-comment` | Create a comment on an invoice, with explicit client visibility and an optional expected payment date. | [Tool](/guides/tools/customize-tools) |
+| `create-item` | Create an individual catalog item with sales, purchasing, inventory, unit-conversion, and tax settings. | [Tool](/guides/tools/customize-tools) |
+| `create-item-group` | Create an item group with optional variant items, attributes and a product image. | [Tool](/guides/tools/customize-tools) |
+| `create-item-master` | Create an item-master parent and optional nested variants with shared catalog settings. | [Tool](/guides/tools/customize-tools) |
+| `create-item-variant` | Create a variant with commercial, inventory, tax, attribute, opening-stock and optional image information. | [Tool](/guides/tools/customize-tools) |
+| `create-package` | Prepare a package from sales order lines, optionally linked to picklist lines, with serial, batch, bin, and kit allocations. | [Tool](/guides/tools/customize-tools) |
+| `create-purchase-order` | Create a vendor purchase order with ordered items, delivery details, tax treatment, and optional sales order links for backorders or drop shipments. | [Tool](/guides/tools/customize-tools) |
+| `create-purchase-receive` | Create a purchase receive against a purchase order, including billed-item mappings and inventory tracking details. | [Tool](/guides/tools/customize-tools) |
+| `create-sales-order` | Create a customer sales order with inventory lines, pricing, shipment details and optional tax and commercial settings. | [Tool](/guides/tools/customize-tools) |
+| `create-shipment-order` | Create a shipment order for existing packages of a sales order, with carrier method, tracking and commercial details. | [Tool](/guides/tools/customize-tools) |
+| `create-transfer-order` | Create a stock transfer between locations, with optional warehouse, batch, serial and bin allocations. | [Tool](/guides/tools/customize-tools) |
+| `create-unit` | Create a measurement unit and optional conversions from it to existing units. | [Tool](/guides/tools/customize-tools) |
+| `create-unit-group` | Create a measurement unit group around a base unit and optional target conversions. | [Tool](/guides/tools/customize-tools) |
+| `deactivate-contact` | Mark a customer or vendor inactive while retaining the stored contact identity. | [Tool](/guides/tools/customize-tools) |
+| `deactivate-item` | Mark an existing item inactive without deleting it. | [Tool](/guides/tools/customize-tools) |
+| `deactivate-item-group` | Mark an item group and all its items inactive without deleting them. | [Tool](/guides/tools/customize-tools) |
+| `deactivate-item-variant` | Mark an existing item variant inactive without deleting it. | [Tool](/guides/tools/customize-tools) |
+| `delete-bill` | Delete an existing bill from the organization. Recovery is not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-category` | Delete a category, optionally including its subcategories. Recovery is not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-contact` | Delete an existing customer or vendor. Recovery and effects on related transactions are not documented; use deactivation when the contact should remain stored. | [Tool](/guides/tools/customize-tools) |
+| `delete-contact-person` | Delete a person associated with a contact without deleting the parent contact. | [Tool](/guides/tools/customize-tools) |
+| `delete-credit-note` | Delete an existing credit note when accounting state permits; recovery is not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-credit-note-comment` | Delete one credit note comment when user and entry state permit. | [Tool](/guides/tools/customize-tools) |
+| `delete-credit-note-refund` | Delete a saved credit note refund when accounting state permits. | [Tool](/guides/tools/customize-tools) |
+| `delete-customer-payment` | Delete an existing customer payment. Recovery and the precise accounting reversal effects are not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-invoice-attachment` | Delete the file attached to an invoice without deleting the invoice. | [Tool](/guides/tools/customize-tools) |
+| `delete-invoice-comment` | Delete an editable comment from an invoice. Recovery is not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-item` | Delete one individual item from the organization. Recovery is not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-item-back-image` | Delete an item's back image, optionally identifying the specific back-image document. | [Tool](/guides/tools/customize-tools) |
+| `delete-item-group` | Delete an existing item group and all its variant items. No recovery operation is documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-item-master` | Delete an item-master parent. Deletion recovery and the effect on nested variants are not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-unit` | Delete a measurement unit, subject to provider restrictions on units in use. | [Tool](/guides/tools/customize-tools) |
+| `delete-unit-group` | Delete a measurement unit group; recovery and cascading effects are not documented. | [Tool](/guides/tools/customize-tools) |
+| `disable-invoice-payment-reminders` | Stop automated payment reminders for an invoice. | [Tool](/guides/tools/customize-tools) |
+| `download-credit-note` | Download exact rendered PDF or HTML bytes up to 1,000,000 bytes. | [Tool](/guides/tools/customize-tools) |
+| `download-invoice-attachment` | Download the separate file attached to an invoice, or its thumbnail, up to 1 MiB. | [Tool](/guides/tools/customize-tools) |
+| `get-bill` | Get a bill’s line items, accounting amounts, payment references, and custom fields. | [Tool](/guides/tools/customize-tools) |
+| `get-contact` | Get a customer's or vendor's stored identity, representatives, addresses, payment settings, balances, tax settings, and template references. | [Tool](/guides/tools/customize-tools) |
+| `get-contact-person` | Get a person's communication details, portal access and primary-contact status within a parent contact. | [Tool](/guides/tools/customize-tools) |
+| `get-contact-statement-email-content` | Get default email content, candidate senders and recipients, and the statement filename for a contact's billing statement without sending mail. | [Tool](/guides/tools/customize-tools) |
+| `get-credit-note` | Get one credit note's accounting summary, document content, lines and addresses. | [Tool](/guides/tools/customize-tools) |
+| `get-inventory-adjustment` | Get an inventory adjustment with its line items, serial numbers, batches, and bin allocations. | [Tool](/guides/tools/customize-tools) |
+| `get-invoice` | Get an invoice's customer, line items, amounts, addresses, custom fields, and payment-reminder state. | [Tool](/guides/tools/customize-tools) |
+| `get-invoice-payment-reminder-content` | Preview the rendered payment-reminder email and suggested recipients for an invoice without sending it. | [Tool](/guides/tools/customize-tools) |
+| `get-item` | Get an individual item's sales, purchase, tax, unit, custom-field, and location details. | [Tool](/guides/tools/customize-tools) |
+| `get-item-group` | Retrieve an item group's details, variant items, tax information and attributes. | [Tool](/guides/tools/customize-tools) |
+| `get-item-variant` | Get one item variant, optionally using transaction-specific pricing, tax and stock context. | [Tool](/guides/tools/customize-tools) |
+| `get-item-variant-opening-stock` | Get a variant's opening quantity, unit rate, serial numbers, batches and location quantities. | [Tool](/guides/tools/customize-tools) |
+| `get-location` | Get a location's contact, address, tax, hierarchy, access and numbering details. | [Tool](/guides/tools/customize-tools) |
+| `get-package` | Get a package's packed items, kit mappings, stock allocations, addresses, and shipment details. | [Tool](/guides/tools/customize-tools) |
+| `get-purchase-order` | Get a known purchase order's items, amounts, vendor, delivery dates, and linked bills and purchase receives. | [Tool](/guides/tools/customize-tools) |
+| `get-putaway-numbering-settings` | Get the organization's putaway auto-numbering preference, prefix and next sequence number. | [Tool](/guides/tools/customize-tools) |
+| `get-sales-order` | Retrieve a sales order with its lines, financial totals, packages and invoice references. | [Tool](/guides/tools/customize-tools) |
+| `get-shipment-order` | Retrieve shipment order tracking, status, carrier and commercial details by identifier. | [Tool](/guides/tools/customize-tools) |
+| `get-user` | Retrieve a user's organization profile, including returned email choices, status, and role. | [Tool](/guides/tools/customize-tools) |
+| `issue-purchase-order` | Mark a purchase order issued in Zoho Inventory. This status action does not establish that an order was emailed or delivered to its vendor. | [Tool](/guides/tools/customize-tools) |
+| `list-bills` | List one page of bills in an organization with accounting summaries. | [Tool](/guides/tools/customize-tools) |
+| `list-categories` | List one page of categories with hierarchy, text, name, visibility-related filters and modification criteria. | [Tool](/guides/tools/customize-tools) |
+| `list-composite-items` | Browse one page of composite items, optionally matching names, SKUs, type, or inventory status. | [Tool](/guides/tools/customize-tools) |
+| `list-contact-addresses` | List the stored address collection for one customer or vendor, including address IDs and postal and telephone details. | [Tool](/guides/tools/customize-tools) |
+| `list-contact-persons` | List one page of people associated with a customer or vendor contact. | [Tool](/guides/tools/customize-tools) |
+| `list-contacts` | List one page of customer and vendor summaries, optionally matching names, contact details, notes, or lifecycle filters. | [Tool](/guides/tools/customize-tools) |
+| `list-credit-note-comments` | List user comments and system history for one credit note. | [Tool](/guides/tools/customize-tools) |
+| `list-credit-note-email-history` | Read recorded email history for a credit note. | [Tool](/guides/tools/customize-tools) |
+| `list-credit-note-templates` | List all available credit note PDF templates in an organization. | [Tool](/guides/tools/customize-tools) |
+| `list-credit-notes` | Browse one page of credit note summaries with business filters and text matching. | [Tool](/guides/tools/customize-tools) |
+| `list-customer-payments` | List one page of customer payments, optionally filtering by payment details or matching reference, customer name, and description. | [Tool](/guides/tools/customize-tools) |
+| `list-inventory-adjustments` | List one page of an organization's inventory adjustment summaries. | [Tool](/guides/tools/customize-tools) |
+| `list-invoice-payments` | List payments recorded against one invoice, including the invoice-payment identifiers needed to delete a payment. | [Tool](/guides/tools/customize-tools) |
+| `list-invoices` | List one page of invoices, optionally filtered by customer, status, invoice number, dates, or matching text. | [Tool](/guides/tools/customize-tools) |
+| `list-item-delivery-challans` | List delivery challans associated with an item, with item-specific quantity and price summaries. | [Tool](/guides/tools/customize-tools) |
+| `list-item-groups` | Browse one page of item groups in an organization. | [Tool](/guides/tools/customize-tools) |
+| `list-item-masters` | Browse one page of item-master parent records and their nested variants. | [Tool](/guides/tools/customize-tools) |
+| `list-item-purchase-orders` | List purchase orders associated with an item and the item's quantity and pricing on each. | [Tool](/guides/tools/customize-tools) |
+| `list-item-putaways` | List putaways associated with an item, including quantity and warehouse/location context. | [Tool](/guides/tools/customize-tools) |
+| `list-items` | Browse one page of individual items, optionally matching text, SKU, status, or catalog associations. | [Tool](/guides/tools/customize-tools) |
+| `list-locations` | List available locations in an organization as a flat collection retaining parent identifiers. | [Tool](/guides/tools/customize-tools) |
+| `list-organization-credit-note-refunds` | List one page of an organization's credit note refunds, optionally restricted to a customer. | [Tool](/guides/tools/customize-tools) |
+| `list-organizations` | List the organizations available to the connected user, including their currency, timezone, and subscription information. | [Tool](/guides/tools/customize-tools) |
+| `list-packages` | List one page of package summaries in an organization, with optional text, customer, date, shipment-state, and sorting criteria. | [Tool](/guides/tools/customize-tools) |
+| `list-pricebooks` | List one page of sales or purchase pricebooks, including percentage adjustments, item rates, discounts, and volume tiers. | [Tool](/guides/tools/customize-tools) |
+| `list-purchase-orders` | Browse one page of purchase order summaries in a selected organization. | [Tool](/guides/tools/customize-tools) |
+| `list-purchase-receives` | Browse one page of purchase receive summaries, optionally matching business references, vendors, dates or receipt and billing status. | [Tool](/guides/tools/customize-tools) |
+| `list-retainer-invoices` | Browse one page of retainer invoice summaries with status filtering and ordering. | [Tool](/guides/tools/customize-tools) |
+| `list-sales-orders` | Browse one page of sales order summaries in an organization, optionally restricted to known sales order IDs. | [Tool](/guides/tools/customize-tools) |
+| `list-taxes` | List one page of an organization's simple and compound taxes with rate and account metadata. | [Tool](/guides/tools/customize-tools) |
+| `list-transfer-orders` | List one page of transfer orders, optionally matching status, text, dates and locations. | [Tool](/guides/tools/customize-tools) |
+| `list-unit-groups` | List one page of measurement unit groups and their base units. | [Tool](/guides/tools/customize-tools) |
+| `list-units` | List measurement units, optionally including each unit's conversions. | [Tool](/guides/tools/customize-tools) |
+| `list-users` | List one page of users in an organization, optionally filtered and sorted. | [Tool](/guides/tools/customize-tools) |
+| `mark-contact-person-primary` | Designate a person as the parent contact's primary person for communication. | [Tool](/guides/tools/customize-tools) |
+| `move-item-to-group` | Move an existing item to a destination item group, mapping up to three attributes. | [Tool](/guides/tools/customize-tools) |
+| `reorder-item-images` | Change the display order of an item's existing images. | [Tool](/guides/tools/customize-tools) |
+| `restore-credit-note-to-draft` | Return a voided credit note to draft status while retaining its identity. | [Tool](/guides/tools/customize-tools) |
+| `search-sales-orders-for-picklist` | Find sales orders available for picklist creation, optionally filtered by customers and location. | [Tool](/guides/tools/customize-tools) |
+| `send-contact-email` | Send a new email in a contact's context to explicit recipients, optionally attaching a customer statement and files. | [Tool](/guides/tools/customize-tools) |
+| `send-credit-note-email` | Email a credit note to explicit recipients with supplied subject/body and optional extra files. | [Tool](/guides/tools/customize-tools) |
+| `send-invoice-email` | Email an existing invoice to explicit recipients, optionally with customized content, a customer statement, and the stored invoice attachment. | [Tool](/guides/tools/customize-tools) |
+| `ungroup-item` | Remove one ordinary item's variant-group association without deleting the item. | [Tool](/guides/tools/customize-tools) |
+| `update-bill` | Partially modify a bill’s header and existing line quantities, rates, descriptions, and tax references while preserving omitted data. | [Tool](/guides/tools/customize-tools) |
+| `update-contact` | Partially modify a customer or vendor while preserving omitted settings. A supplied representative list replaces that list and removes omitted people. | [Tool](/guides/tools/customize-tools) |
+| `update-contact-person` | Partially modify a person's details, portal access or SMS and WhatsApp preferences while retaining omitted values. | [Tool](/guides/tools/customize-tools) |
+| `update-credit-note` | Partially modify a note's date, number, reference, notes, terms or existing line quantities while preserving omitted values. | [Tool](/guides/tools/customize-tools) |
+| `update-credit-note-refund` | Partially modify a saved credit note refund. | [Tool](/guides/tools/customize-tools) |
+| `update-credit-note-shipping-address` | Partially modify a credit note's shipping address snapshot. | [Tool](/guides/tools/customize-tools) |
+| `update-customer-payment` | Partially modify a customer payment, preserving omitted details and replacing invoice allocations only when supplied. | [Tool](/guides/tools/customize-tools) |
+| `update-invoice` | Modify an invoice's selected header fields and optionally replace its complete line-item list, preserving omitted fields. | [Tool](/guides/tools/customize-tools) |
+| `update-invoice-shipping-address` | Modify selected shipping-address components on one invoice without changing the customer's saved address. | [Tool](/guides/tools/customize-tools) |
+| `update-item` | Partially modify an individual item's catalog, selling, purchasing, tax, and inventory settings. | [Tool](/guides/tools/customize-tools) |
+| `update-item-back-image` | Designate an existing item image as its rear/back image. | [Tool](/guides/tools/customize-tools) |
+| `update-item-master` | Partially modify shared item-master settings and selected existing variant prices or names. | [Tool](/guides/tools/customize-tools) |
+| `update-item-variant` | Partially update a variant's commercial and inventory configuration, optionally changing its image and applying rate changes to recurring invoices. | [Tool](/guides/tools/customize-tools) |
+| `update-purchase-order` | Modify selected purchase order details while preserving omitted fields. A supplied line item collection replaces the order's line collection. | [Tool](/guides/tools/customize-tools) |
+| `update-sales-order` | Partially modify a sales order's commercial details or replace its line collection while preserving omitted writable values. | [Tool](/guides/tools/customize-tools) |
+| `upload-item-back-image` | Upload an item's back image or use an existing image document as its back image. | [Tool](/guides/tools/customize-tools) |
+| `void-bill` | Mark a bill void while retaining its identity rather than deleting it. | [Tool](/guides/tools/customize-tools) |
+| `void-credit-note` | Mark a credit note as void without deleting its identity. | [Tool](/guides/tools/customize-tools) |
+| `void-invoice` | Void an invoice and move its associated payments and credits to customer credits. | [Tool](/guides/tools/customize-tools) |
+| `write-off-invoice` | Write off the remaining balance of an invoice, not a caller-selected partial amount. | [Tool](/guides/tools/customize-tools) |

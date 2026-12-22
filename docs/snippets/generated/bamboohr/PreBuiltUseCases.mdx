@@ -1,74 +1,51 @@
-### Unified HRIS API
-
-| Function name | Description | Type |
-| - | - | - |
-| `unified-employees` | Fetches employees from BambooHR and maps them to the standard HRIS employee model. | [Sync](/guides/syncs/sync-functions) |
-
 ### Others
 
 | Function name | Description | Type |
 | - | - | - |
-| `create-applicant` | Create a new candidate application for a job opening in the BambooHR ATS. | [Tool](/guides/tools/customize-tools) |
-| `create-employee-goal` | Create a performance goal for an employee in BambooHR. | [Tool](/guides/tools/customize-tools) |
-| `create-employee-table-row` | Create an employee table row in BambooHR. | [Tool](/guides/tools/customize-tools) |
-| `create-employee-training` | Create a training record for an employee in BambooHR. | [Tool](/guides/tools/customize-tools) |
-| `create-employee` | Create an employee in BambooHR | [Tool](/guides/tools/customize-tools) |
-| `create-time-off-request` | Create a time off request in BambooHR. | [Tool](/guides/tools/customize-tools) |
-| `create-webhook` | Create a webhook subscription in BambooHR. | [Tool](/guides/tools/customize-tools) |
-| `delete-company-file` | Permanently delete a company file in BambooHR. | [Tool](/guides/tools/customize-tools) |
-| `delete-employee-file` | Delete a file from an employee record in BambooHR. | [Tool](/guides/tools/customize-tools) |
-| `delete-employee-goal` | Delete a performance goal from an employee record in BambooHR. | [Tool](/guides/tools/customize-tools) |
-| `delete-employee-table-row` | Delete or archive an employee table row in BambooHR. | [Tool](/guides/tools/customize-tools) |
-| `delete-employee-training` | Delete a training record from an employee in BambooHR. | [Tool](/guides/tools/customize-tools) |
-| `delete-employee` | Delete or archive an employee in BambooHR. | [Tool](/guides/tools/customize-tools) |
-| `delete-time-off-request` | Delete or archive a time off request in BambooHR by canceling it. | [Tool](/guides/tools/customize-tools) |
-| `delete-time-tracking-entry` | Delete a time tracking entry for an employee in BambooHR. | [Tool](/guides/tools/customize-tools) |
-| `delete-webhook` | Delete a webhook subscription in BambooHR. | [Tool](/guides/tools/customize-tools) |
-| `get-applicant` | Retrieve a single applicant from the BambooHR ATS. | [Tool](/guides/tools/customize-tools) |
-| `get-company-file` | Retrieve a single company file from BambooHR. | [Tool](/guides/tools/customize-tools) |
-| `get-company-report` | Run a BambooHR custom company report. | [Tool](/guides/tools/customize-tools) |
-| `get-employee-file` | Retrieve a single file from an employee record in BambooHR. | [Tool](/guides/tools/customize-tools) |
-| `get-employee-table-row` | Retrieve a single employee table row from BambooHR. | [Tool](/guides/tools/customize-tools) |
-| `get-employee` | Retrieve a single employee from BambooHR. | [Tool](/guides/tools/customize-tools) |
-| `get-saved-report` | Run a saved BambooHR report by ID. | [Tool](/guides/tools/customize-tools) |
-| `get-time-off-balance` | Retrieve the time off balance for an employee in BambooHR. | [Tool](/guides/tools/customize-tools) |
-| `get-time-off-request` | Retrieve a single time off request from BambooHR. | [Tool](/guides/tools/customize-tools) |
-| `get-user` | Retrieve a single BambooHR user account. | [Tool](/guides/tools/customize-tools) |
-| `list-applicants` | List applicants from the BambooHR ATS. | [Tool](/guides/tools/customize-tools) |
-| `list-company-files` | List company files from BambooHR. | [Tool](/guides/tools/customize-tools) |
-| `list-departments` | List departments configured in BambooHR. | [Tool](/guides/tools/customize-tools) |
-| `list-dataset-fields` | List available fields for a BambooHR v2 dataset (e.g. "employee"). Use this to discover valid field names before configuring the employees sync. | [Tool](/guides/tools/customize-tools) |
-| `list-employee-fields` | List available BambooHR employee fields. | [Tool](/guides/tools/customize-tools) |
-| `list-employee-files` | List files attached to an employee record in BambooHR. | [Tool](/guides/tools/customize-tools) |
-| `list-employee-goals` | List performance goals for an employee in BambooHR. | [Tool](/guides/tools/customize-tools) |
-| `list-employee-table-rows` | List employee table rows from BambooHR. | [Tool](/guides/tools/customize-tools) |
-| `list-employee-training` | List training records for an employee in BambooHR. | [Tool](/guides/tools/customize-tools) |
-| `list-employees` | List employees from BambooHR. | [Tool](/guides/tools/customize-tools) |
-| `list-job-openings` | List job openings from the BambooHR ATS. | [Tool](/guides/tools/customize-tools) |
-| `list-job-titles` | List job titles configured in BambooHR. | [Tool](/guides/tools/customize-tools) |
-| `list-locations` | List office locations configured in BambooHR. | [Tool](/guides/tools/customize-tools) |
-| `list-time-off-requests` | List time off requests from BambooHR. | [Tool](/guides/tools/customize-tools) |
-| `list-time-off-types` | List time off types configured in BambooHR. | [Tool](/guides/tools/customize-tools) |
-| `list-time-tracking-entries` | List time tracking entries for an employee in BambooHR. | [Tool](/guides/tools/customize-tools) |
-| `list-training-types` | List training types configured in BambooHR. | [Tool](/guides/tools/customize-tools) |
-| `list-users` | List BambooHR user accounts. | [Tool](/guides/tools/customize-tools) |
-| `list-webhooks` | List webhook subscriptions in BambooHR. | [Tool](/guides/tools/customize-tools) |
-| `update-employee-goal` | Update a performance goal for an employee in BambooHR. | [Tool](/guides/tools/customize-tools) |
-| `update-employee-table-row` | Update an employee table row in BambooHR. | [Tool](/guides/tools/customize-tools) |
-| `update-employee-training` | Update a training record for an employee in BambooHR. | [Tool](/guides/tools/customize-tools) |
-| `update-employee` | Update an employee in BambooHR. | [Tool](/guides/tools/customize-tools) |
-| `update-time-off-request-status` | Approve, deny, or cancel a time off request in BambooHR. | [Tool](/guides/tools/customize-tools) |
-| `applicants` | Sync applicants from the BambooHR ATS. | [Sync](/guides/syncs/sync-functions) |
-| `company-files` | Sync company files from BambooHR | [Sync](/guides/syncs/sync-functions) |
-| `departments` | Sync department list values from BambooHR | [Sync](/guides/syncs/sync-functions) |
-| `employee-files` | Sync employee file metadata from BambooHR. | [Sync](/guides/syncs/sync-functions) |
-| `employee-table-rows` | Sync employee table rows from BambooHR. | [Sync](/guides/syncs/sync-functions) |
-| `employees` | Sync employees from BambooHR using the v2 datasets API with incremental updates via lastChanged. | [Sync](/guides/syncs/sync-functions) |
-| `goals` | Sync employee performance goals from BambooHR | [Sync](/guides/syncs/sync-functions) |
-| `job-openings` | Sync job openings from the BambooHR ATS. | [Sync](/guides/syncs/sync-functions) |
-| `locations` | Sync office location list values from BambooHR. | [Sync](/guides/syncs/sync-functions) |
-| `time-off-requests` | Sync time off requests from BambooHR | [Sync](/guides/syncs/sync-functions) |
-| `time-off-types` | Sync time off types configured in BambooHR. | [Sync](/guides/syncs/sync-functions) |
-| `time-tracking` | Sync time tracking entries from BambooHR | [Sync](/guides/syncs/sync-functions) |
-| `training-records` | Sync employee training records from BambooHR. | [Sync](/guides/syncs/sync-functions) |
-| `users` | Sync BambooHR user accounts. | [Sync](/guides/syncs/sync-functions) |
+| `sync-company-files` | Visible company file metadata, including category references, upload time, size, sharing, and user-relative permissions. File bytes are not included. | [Sync](/guides/syncs/sync-functions) |
+| `sync-custom-fields` | Active custom field and custom table definitions with nested table fields, list options, and legacy identifiers. | [Sync](/guides/syncs/sync-functions) |
+| `sync-employee-dependents` | Employee dependent records, including relationships, birth dates, addresses, unknown-status values, and masked government identifiers. Requires Benefits Administration permissions. OAuth requires employee:dependent or employee:dependent:ssn. | [Sync](/guides/syncs/sync-functions) |
+| `sync-employee-directory` | Make published directory employees available with company-configured field values and descriptors. This dataset is not an exhaustive HR roster. | [Sync](/guides/syncs/sync-functions) |
+| `sync-job-applications` | Sync job applications. Application summaries with applicant identity, opening, current status, rating, source, and submission instant. Requires ATS settings access. Requires any one OAuth scope: hiring:applications, application, or private.mobile. | [Sync](/guides/syncs/sync-functions) |
+| `sync-job-openings` | Job opening summaries with lifecycle status, posting information, lead and organizational references, and applicant counts. Requires ATS settings access. OAuth requires any one of hiring:applications, application, or private.mobile. | [Sync](/guides/syncs/sync-functions) |
+| `sync-member-benefit-events` | Per-member benefit histories within BambooHR's past-year window, retaining plan grouping and chronological coverage events. Requires benefit settings access. | [Sync](/guides/syncs/sync-functions) |
+| `sync-time-off-policies` | Make time off policy definitions available with their currently effective versions, chronological accrual milestones, and active assigned-employee counts. | [Sync](/guides/syncs/sync-functions) |
+| `sync-time-off-requests` | Make visible time off requests available with employee/category references, daily quantities, notes, and UTC submission and status audit timestamps. Requests replaced by later edits are excluded by the source. | [Sync](/guides/syncs/sync-functions) |
+| `sync-users` | Company user accounts with linked employee IDs, account status, and most recent login. Support administrator accounts are excluded. | [Sync](/guides/syncs/sync-functions) |
+| `batch-create-company-file-categories` | Create up to 50 company file categories in one native request, without an atomicity or per-name outcome guarantee. | [Tool](/guides/tools/customize-tools) |
+| `batch-create-employee-file-categories` | Create up to 50 employee file categories in one native request, automatically granting the admin user group edit permission on each new category. | [Tool](/guides/tools/customize-tools) |
+| `create-company-file-category` | Create one company file category. | [Tool](/guides/tools/customize-tools) |
+| `create-employee` | Create an employee with legal names and optional standard or company-configured, non-secret writable fields. | [Tool](/guides/tools/customize-tools) |
+| `create-employee-dependent` | Create a dependent for an employee. Creation may trigger downstream benefit enrollment processing; government identifiers are not accepted by this tool. | [Tool](/guides/tools/customize-tools) |
+| `create-employee-file-category` | Create one employee file category and automatically grant the admin user group edit permission on it. | [Tool](/guides/tools/customize-tools) |
+| `create-job-application` | Create a candidate application for a job opening, optionally including a resume, cover letter, and standard-question answers. | [Tool](/guides/tools/customize-tools) |
+| `create-job-opening` | Create a job opening with explicit lifecycle status, work arrangement, hiring lead, and standard application-question settings. Requires ATS settings access. | [Tool](/guides/tools/customize-tools) |
+| `create-time-off-request` | Create an employee's time off request with an explicit initial status, optionally superseding an earlier request and destroying its approval workflow. | [Tool](/guides/tools/customize-tools) |
+| `download-employee-photo` | Download exact employee photo bytes at a selected size, or report that no photo is on file. | [Tool](/guides/tools/customize-tools) |
+| `get-company-information` | Get the connected company's legal and display names, primary address, phone number, subdomain, and configured timezone. | [Tool](/guides/tools/customize-tools) |
+| `get-country` | Get one country by its ISO alpha-2 code. | [Tool](/guides/tools/customize-tools) |
+| `get-employee` | Read selected standard or company-configured fields for one employee, including the authenticated caller's own record. | [Tool](/guides/tools/customize-tools) |
+| `get-time-off-balances` | Get an employee's visible time off balances and year-to-date usage as of a calendar date, including future projections. | [Tool](/guides/tools/customize-tools) |
+| `list-applicant-statuses` | List configured system and custom applicant statuses. Requires ATS settings access. | [Tool](/guides/tools/customize-tools) |
+| `list-benefit-coverages` | List configured benefit coverage levels, including company-wide and plan-specific definitions. | [Tool](/guides/tools/customize-tools) |
+| `list-company-file-categories` | List company file categories, including empty categories and upload permission for the connection user. | [Tool](/guides/tools/customize-tools) |
+| `list-company-files` | List visible company file metadata with category references, sharing state, size, and caller-relative permissions. Does not download bytes. | [Tool](/guides/tools/customize-tools) |
+| `list-company-locations` | List company locations eligible for job openings, excluding remote and archived locations. | [Tool](/guides/tools/customize-tools) |
+| `list-countries` | List countries with their internal identifiers and ISO codes. | [Tool](/guides/tools/customize-tools) |
+| `list-custom-fields` | List one page of active custom field and custom table definitions, retaining nested fields, list options, and legacy references. | [Tool](/guides/tools/customize-tools) |
+| `list-custom-reports` | List one page of saved custom report identifiers and names. Does not execute reports or return their employee data. | [Tool](/guides/tools/customize-tools) |
+| `list-employee-changes` | List employee IDs changed since an instant, with last-change action and timestamp. This is change metadata, not a full audit log or employee profiles. | [Tool](/guides/tools/customize-tools) |
+| `list-employee-dependents` | List dependents for one employee or the company, with masked government identifiers. Requires Benefits Administration permissions. | [Tool](/guides/tools/customize-tools) |
+| `list-employee-directory` | List the company's published coworker directory, including the field descriptors that define its company-configured contents. This is not an exhaustive HR roster. | [Tool](/guides/tools/customize-tools) |
+| `list-hiring-leads` | List employees eligible to be assigned as hiring leads. Requires ATS settings access. | [Tool](/guides/tools/customize-tools) |
+| `list-job-applications` | List one provider-sized page of job applications with recruiting filters, general text matching, and sorting. | [Tool](/guides/tools/customize-tools) |
+| `list-job-openings` | List job opening summaries, lifecycle state, posting links, organizational references, and applicant counts. Requires ATS settings access. | [Tool](/guides/tools/customize-tools) |
+| `list-list-fields` | List option-backed employee fields with their aliases, active and archived options, and API editability. | [Tool](/guides/tools/customize-tools) |
+| `list-member-benefit-events` | List the past year's benefit histories grouped by employee or dependent and benefit plan. Requires benefit settings access. | [Tool](/guides/tools/customize-tools) |
+| `list-tabular-fields` | List employee table aliases and their field IDs, aliases, labels, and data types. | [Tool](/guides/tools/customize-tools) |
+| `list-time-off-policies` | List one filtered, sorted page of time off policies with current accrual versions, milestones, and active assigned-employee counts. | [Tool](/guides/tools/customize-tools) |
+| `list-time-off-requests` | List one filtered, sorted page of time off requests with daily amounts, notes, UTC audit timestamps, and optionally caller-available action names. | [Tool](/guides/tools/customize-tools) |
+| `list-time-off-types` | List visible active time off types and the company's default hours-per-day schedule, optionally limited to types the authenticated employee may request. | [Tool](/guides/tools/customize-tools) |
+| `list-users` | List company user accounts, excluding support administrator accounts. | [Tool](/guides/tools/customize-tools) |
+| `update-employee` | Partially update an employee's non-secret fields, including standard contact/job fields and company-specific writable fields. | [Tool](/guides/tools/customize-tools) |
+| `upload-company-file` | Upload a file into a company file category, optionally sharing it with all employees. | [Tool](/guides/tools/customize-tools) |

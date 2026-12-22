@@ -1,3 +1,64 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-app-reports` | Replicate report metadata and installed-app context for the connected user. | [Sync](/guides/syncs/sync-functions) |
+| `sync-dashboards` | Dashboard metadata for one configured workspace, or the My workspace collection including shared dashboards and shared-app dashboards. | [Sync](/guides/syncs/sync-functions) |
+| `sync-dataflows` | Make the available metadata of dataflows in a configured workspace available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-datasets` | Make dataset metadata from a selected workspace available as records, including ownership, storage mode, dependencies, embedding requirements and replica settings when available. | [Sync](/guides/syncs/sync-functions) |
+| `sync-installed-apps` | Replicate installed-app metadata for the connected Power BI user. | [Sync](/guides/syncs/sync-functions) |
+| `sync-my-workspace-datasets` | Make My workspace dataset metadata available as records, including available ownership, navigation, refresh capability, storage and replica configuration. | [Sync](/guides/syncs/sync-functions) |
+| `sync-refreshables` | Refresh monitoring records across accessible capacities, including statistics, latest refresh attempts and diagnostics, owners, and local schedules. This is not a complete dataset inventory. | [Sync](/guides/syncs/sync-functions) |
+| `sync-reports` | Make report metadata available for one configured workspace or the connected user's My workspace collection, including its shared reports and shared-app reports. | [Sync](/guides/syncs/sync-functions) |
+| `sync-workspace-users` | Make available direct workspace-role assignments in accessible workspaces whose access lists the connection can read. Includes users, groups, applications and profiles rather than expanded directory-group members. | [Sync](/guides/syncs/sync-functions) |
+| `sync-workspaces` | Make available workspace records accessible to the connected user, including capacity, storage defaults and available Log Analytics assignments. My workspace is not part of this collection. | [Sync](/guides/syncs/sync-functions) |
+| `add-workspace-user` | Grant a user, group, application or service principal profile a workspace role. Workspace access-management authority is required. | [Tool](/guides/tools/customize-tools) |
+| `cancel-dataset-refresh` | Request cancellation of a specified dataset refresh without deleting the dataset or its history. | [Tool](/guides/tools/customize-tools) |
+| `copy-report` | Create a separate report from an existing report, optionally in another workspace and associated with a different dataset. | [Tool](/guides/tools/customize-tools) |
+| `create-dataflow-refresh` | Request a dataflow refresh with a choice of process and failure-email notification, without waiting for refresh completion. | [Tool](/guides/tools/customize-tools) |
+| `create-dataset-refresh` | Submit a standard or enhanced dataset refresh and return acceptance without waiting for execution. Enhanced processing is limited to supported nonshared capacities. | [Tool](/guides/tools/customize-tools) |
+| `create-dataset-row` | Append one new data row to a push dataset table. This does not update, match, or deduplicate existing rows. | [Tool](/guides/tools/customize-tools) |
+| `create-full-deployment-pipeline-deployment` | Create a trackable operation to deploy all supported items from a pipeline stage, subject to the provider's 300-item maximum. | [Tool](/guides/tools/customize-tools) |
+| `create-push-dataset` | Create a push dataset with initial tables, optional data, measures, and relationships in My workspace or a specified workspace. | [Tool](/guides/tools/customize-tools) |
+| `create-workspace` | Create a named workspace for the connected user. | [Tool](/guides/tools/customize-tools) |
+| `delete-all-dataset-table-rows` | Delete every data row from one push dataset table without deleting the table resource. There is no row filter or documented restore operation. | [Tool](/guides/tools/customize-tools) |
+| `delete-dataset` | Delete a dataset from its workspace. This tool offers no restoration operation. | [Tool](/guides/tools/customize-tools) |
+| `delete-report` | Delete a report from a workspace or My workspace. This function offers no restore mechanism. | [Tool](/guides/tools/customize-tools) |
+| `download-report-export` | Download the exact file produced by a completed workspace report export, up to 1 MiB of file bytes. | [Tool](/guides/tools/customize-tools) |
+| `export-report-to-file` | Start an asynchronous rendered-file export of a workspace report and return job metadata without waiting for rendering. | [Tool](/guides/tools/customize-tools) |
+| `get-dashboard` | Get common metadata and available navigation or embedding URLs for a dashboard in My workspace or a named workspace. | [Tool](/guides/tools/customize-tools) |
+| `get-dashboard-tile` | Get one dashboard tile's available title, layout spans, report/dataset references, and embedding information. | [Tool](/guides/tools/customize-tools) |
+| `get-dataflow` | Get the available metadata for one dataflow in a known workspace. | [Tool](/guides/tools/customize-tools) |
+| `get-dataset` | Get the available metadata for a known dataset in a workspace. | [Tool](/guides/tools/customize-tools) |
+| `get-dataset-query-results` | Execute one DAX query against a workspace dataset and return its result rows, label and any partial-result diagnostics. | [Tool](/guides/tools/customize-tools) |
+| `get-dataset-refresh` | Get the current execution details of one dataset refresh, including processing targets, status, attempts and diagnostics. | [Tool](/guides/tools/customize-tools) |
+| `get-dataset-refresh-schedule` | Get an imported dataset's scheduled-refresh configuration, including local weekdays, times, timezone and notifications. | [Tool](/guides/tools/customize-tools) |
+| `get-deployment-pipeline-operation` | Get a deployment operation's observed status, actor, differences, execution steps, and available provider failure details. | [Tool](/guides/tools/customize-tools) |
+| `get-import` | Get an import job's current publication state, artifact references and failure details. | [Tool](/guides/tools/customize-tools) |
+| `get-installed-app` | Get metadata for one app installed for the connected user. | [Tool](/guides/tools/customize-tools) |
+| `get-report` | Get a report's metadata, dataset reference, and navigation links from a workspace or My workspace. | [Tool](/guides/tools/customize-tools) |
+| `get-report-export` | Get current state, progress, and retrieval metadata for one report export job in a workspace or My workspace. | [Tool](/guides/tools/customize-tools) |
+| `get-workspace` | Get a workspace's properties and its Log Analytics assignment when available. | [Tool](/guides/tools/customize-tools) |
+| `import-content` | Submit PBIX, Excel, JSON or RDL content, or a OneDrive for Business Excel path, for import into a workspace or My workspace. Returns the import job without waiting for publication; overwrite policies can replace existing content. | [Tool](/guides/tools/customize-tools) |
+| `list-app-dashboards` | List dashboards in one installed app, including available navigation and embedding links. | [Tool](/guides/tools/customize-tools) |
+| `list-app-reports` | List reports in an installed app, with available dataset references and navigation information. | [Tool](/guides/tools/customize-tools) |
+| `list-capacities` | List capacities accessible to the connected user, including state, SKU, region, administrators, and assignment rights. | [Tool](/guides/tools/customize-tools) |
+| `list-dashboard-tiles` | List available tiles in a dashboard, including layout spans, report/dataset references, and embedding information. | [Tool](/guides/tools/customize-tools) |
+| `list-dashboards` | List dashboards in a named workspace, or the My workspace collection that also includes shared dashboards and dashboards from shared apps. | [Tool](/guides/tools/customize-tools) |
+| `list-dataflow-transactions` | List the transactions exposed for a dataflow with status, refresh type, and available timing values. | [Tool](/guides/tools/customize-tools) |
+| `list-dataflows` | List the dataflows in a workspace with their available metadata. | [Tool](/guides/tools/customize-tools) |
+| `list-dataset-data-sources` | List a dataset's data source types, connection details and gateway bindings. Dataset Write permission is required even with a read scope. | [Tool](/guides/tools/customize-tools) |
+| `list-dataset-parameters` | List a dataset's parameters, their types, current values, required flags and suggested values. | [Tool](/guides/tools/customize-tools) |
+| `list-dataset-refreshes` | List recent refresh requests, statuses, attempts and diagnostics for a dataset. Dataset Write permission is required; OneDrive history is excluded. | [Tool](/guides/tools/customize-tools) |
+| `list-datasets` | List the datasets in a workspace with the metadata available to the connected user. | [Tool](/guides/tools/customize-tools) |
+| `list-deployment-pipelines` | List deployment pipelines accessible to the connected user. | [Tool](/guides/tools/customize-tools) |
+| `list-installed-apps` | List the apps installed for the connected Power BI user. | [Tool](/guides/tools/customize-tools) |
+| `list-my-workspace-datasets` | List dataset metadata visible to the connected user in My workspace. | [Tool](/guides/tools/customize-tools) |
+| `list-report-pages` | List internal page names, display names, and page order for a workspace report. | [Tool](/guides/tools/customize-tools) |
+| `list-reports` | List report metadata in a workspace or the reports available through My workspace, including shared reports and reports from shared apps. | [Tool](/guides/tools/customize-tools) |
+| `list-workspace-users` | List one page of principals and their workspace roles, including users, groups, applications and service principal profiles when returned. | [Tool](/guides/tools/customize-tools) |
+| `list-workspaces` | List one page of accessible workspaces, optionally filtered by an OData condition. | [Tool](/guides/tools/customize-tools) |
+| `remove-workspace-user` | Remove a user's or service principal's direct workspace permissions, optionally targeting a service principal profile. Does not delete the principal or workspace. | [Tool](/guides/tools/customize-tools) |
+| `update-dataset-parameter` | Replace one existing dataset parameter's value. The connected user must own the dataset. | [Tool](/guides/tools/customize-tools) |
+| `update-dataset-refresh-schedule` | Configure an imported dataset's future refresh schedule or disable it without other changes. Dataset ownership is required. | [Tool](/guides/tools/customize-tools) |
+| `update-workspace-user` | Replace one principal's workspace role without changing other assignments or directory metadata. Requires workspace access-management authority. | [Tool](/guides/tools/customize-tools) |

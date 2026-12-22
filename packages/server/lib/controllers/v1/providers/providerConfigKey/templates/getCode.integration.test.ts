@@ -64,12 +64,12 @@ describe(`GET ${route}`, () => {
             method: 'GET',
             token: apiKey.secret,
             query: { env: 'dev', type: 'sync' },
-            params: { providerConfigKey: 'github', name: 'issues' }
+            params: { providerConfigKey: 'github', name: 'sync-issues' }
         });
 
         expect(res.res.status).toBe(200);
         isSuccess(res.json);
         expect(res.json).toStrictEqual({ type: 'sync', code: 'sync source' });
-        expect(getFileSpy).toHaveBeenCalledWith('templates-zero/github/syncs/issues.ts');
+        expect(getFileSpy).toHaveBeenCalledWith(expect.stringMatching(/^templates-zero\/github\/syncs\/sync-issues\/[0-9a-f]{64}\.ts$/));
     });
 });

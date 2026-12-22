@@ -2,26 +2,62 @@
 
 | Function name | Description | Type |
 | - | - | - |
-| `create-heartbeats-bulk` | Send one or more coding-activity heartbeats in a single call (up to 25 per request, per WakaTime's documented limit). | [Tool](/guides/tools/customize-tools) |
-| `delete-heartbeats-bulk` | Permanently delete one or more heartbeats on a given day by their IDs. | [Tool](/guides/tools/customize-tools) |
-| `delete-project` | Permanently delete a project record by its ID. | [Tool](/guides/tools/customize-tools) |
-| `get-all-time-since-today` | Get the total coding time logged since the account was created, up through today. | [Tool](/guides/tools/customize-tools) |
-| `get-coding-activity-digest` | Get a consolidated view of the user's coding activity: profile, recent stats, today's heartbeats, goals, and lifetime total, flagging any component still being calculated. | [Tool](/guides/tools/customize-tools) |
-| `get-current-user` | Get the authenticated WakaTime user's profile. | [Tool](/guides/tools/customize-tools) |
-| `get-leaderboard-standing` | COMPOSITE: find out where this user ranks - checks their private (team) leaderboard first (the first one, or the one given by leaderboard_id), and falls back to the public global leaderboard if they are not part of one. | [Tool](/guides/tools/customize-tools) |
-| `get-meta` | Get WakaTime infrastructure metadata, including the public IP ranges of its API, website, and worker servers. | [Tool](/guides/tools/customize-tools) |
-| `get-stats` | Get aggregate coding-activity stats (languages, editors, OSes, projects, categories) for a given range. | [Tool](/guides/tools/customize-tools) |
-| `get-summaries` | Get per-day coding-activity summaries over a date range. | [Tool](/guides/tools/customize-tools) |
-| `list-durations` | List individual coding-activity duration blocks for a single given day. | [Tool](/guides/tools/customize-tools) |
-| `list-external-durations` | List externally-reported duration blocks for a single day. | [Tool](/guides/tools/customize-tools) |
-| `list-goals` | List the user's coding goals (e.g. daily/weekly time targets per project or language). | [Tool](/guides/tools/customize-tools) |
-| `list-heartbeats` | List all heartbeats (individual coding-activity pings) recorded for a single given day. | [Tool](/guides/tools/customize-tools) |
-| `list-orgs` | List the WakaTime for Teams organizations this user belongs to. | [Tool](/guides/tools/customize-tools) |
-| `list-private-leaderboards` | List the private leaderboards (team/custom leaderboards) this user belongs to. | [Tool](/guides/tools/customize-tools) |
-| `list-projects` | List all projects WakaTime has recorded activity for (auto-created from heartbeats). | [Tool](/guides/tools/customize-tools) |
-| `list-public-leaderboard` | List WakaTime's public global coding leaderboard, optionally filtered by language, country, or hireable status. | [Tool](/guides/tools/customize-tools) |
-| `log-heartbeat-and-confirm` | COMPOSITE: Create one or more heartbeats, poll until they are confirmed visible (or a timeout is reached), and optionally delete the heartbeats and any project they created. | [Tool](/guides/tools/customize-tools) |
-| `daily-summaries` | Syncs per-day coding-activity summaries (grand totals plus language, project, and category breakdowns) over a rolling date window. | [Sync](/guides/syncs/sync-functions) |
-| `goals` | Sync the user's configured coding goals. | [Sync](/guides/syncs/sync-functions) |
-| `heartbeats` | Sync individual coding-activity heartbeats, windowed one day at a time. | [Sync](/guides/syncs/sync-functions) |
-| `projects` | Sync all projects WakaTime has derived from the user's heartbeat history. | [Sync](/guides/syncs/sync-functions) |
+| `sync-coding-durations` | Make the connected user's daily, project-sliced coding intervals and available AI/human activity metrics available as one record per reporting day and timezone, using account calculation preferences. | [Sync](/guides/syncs/sync-functions) |
+| `sync-daily-summaries` | Make the connected user's daily coding summaries available as timezone-aware date records, including activity dimensions and AI measurements. | [Sync](/guides/syncs/sync-functions) |
+| `sync-dashboard-members` | Make member profiles and activity-visibility flags available across an organization's dashboards accessible to the connected user. | [Sync](/guides/syncs/sync-functions) |
+| `sync-dashboard-summaries` | Make member-day coding totals and supplied activity breakdowns available across an organization's accessible dashboards, retaining member-specific calendar dates and timezones. | [Sync](/guides/syncs/sync-functions) |
+| `sync-goals` | Make the connected user's coding goals available with settings, ownership, sharing identities, and period-by-period progress. | [Sync](/guides/syncs/sync-functions) |
+| `sync-heartbeats` | Make the connected user's plugin activity pings available with precise activity instants, file context, machine references, and AI telemetry. | [Sync](/guides/syncs/sync-functions) |
+| `sync-organizations` | Make the connected user's organizations available with membership counts, privacy and activity preferences, and connected-user administrative permissions. | [Sync](/guides/syncs/sync-functions) |
+| `sync-project-commits` | Make the connected user's project commits and their attributed coding time available across projects, using each repository's default branch. | [Sync](/guides/syncs/sync-functions) |
+| `sync-projects` | Make the connected user's WakaTime projects available with repository, sharing, client, and coding-recency metadata. | [Sync](/guides/syncs/sync-functions) |
+| `sync-users` | Make the connected user's profile available as a user record with identity, account metadata, sharing preferences, and recent coding context. This is not an account-wide directory. | [Sync](/guides/syncs/sync-functions) |
+| `batch-create-heartbeats` | Submit up to 25 plugin activity pings sharing an editor and operating-system source context in one native request. | [Tool](/guides/tools/customize-tools) |
+| `batch-delete-external-durations` | Permanently delete up to 100 external durations within one user-local calendar day and remove their dashboard statistics. | [Tool](/guides/tools/customize-tools) |
+| `batch-delete-heartbeats` | Permanently delete up to 100 heartbeat IDs within one user-local day and remove their dashboard code statistics. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-custom-rules` | Replace the complete desired custom-rule set with up to 100 rules and submit historical application of the resulting rules. | [Tool](/guides/tools/customize-tools) |
+| `batch-upsert-external-durations` | Create or update up to 1,000 external activity intervals in one native request, returning the provider's per-interval status codes. | [Tool](/guides/tools/customize-tools) |
+| `cancel-custom-rules-job` | Abort the account's current application of custom rules to past coding statistics while keeping the rules active for new incoming heartbeats. | [Tool](/guides/tools/customize-tools) |
+| `create-custom-rule` | Create one rule that transforms or deletes matching heartbeat activity, retaining existing rules and submitting application to past statistics. | [Tool](/guides/tools/customize-tools) |
+| `create-data-export` | Create a background request to export daily summaries or heartbeats, optionally emailing the download link when ready. | [Tool](/guides/tools/customize-tools) |
+| `create-heartbeat` | Record one plugin activity ping with source attribution and optional file, cursor, dependency, and AI telemetry. | [Tool](/guides/tools/customize-tools) |
+| `delete-custom-rule` | Delete one custom rule without triggering historical application or cancelling any already-running historical-processing job. | [Tool](/guides/tools/customize-tools) |
+| `delete-external-duration` | Permanently delete one external duration on a specified user-local day and remove its statistics from dashboards. | [Tool](/guides/tools/customize-tools) |
+| `delete-heartbeat` | Permanently delete one plugin heartbeat within a specified user-local day and remove its code statistics from dashboards. | [Tool](/guides/tools/customize-tools) |
+| `get-aggregate-stats` | Get coding-activity distributions across all WakaTime users for the last seven days or a completed year since 2013, including available AI and manual-coding distributions. | [Tool](/guides/tools/customize-tools) |
+| `get-coding-insight` | Get a selected coding-activity insight for a named range, calendar year, or month, including cache freshness and calculation progress. | [Tool](/guides/tools/customize-tools) |
+| `get-coding-stats` | Get a user's coding totals, activity breakdowns, AI measurements, reporting preferences, and cache freshness for their profile range or an explicit reporting period. | [Tool](/guides/tools/customize-tools) |
+| `get-custom-rules-progress` | Get the current percentage complete for a job applying custom rules to historical coding statistics. | [Tool](/guides/tools/customize-tools) |
+| `get-goal` | Get a goal's cached configuration and progress, including an explicit indication when the provider has not populated its cache. | [Tool](/guides/tools/customize-tools) |
+| `get-lifetime-coding-time` | Get total coding time since account creation, or since a selected project was created, with calculation freshness and reporting range. | [Tool](/guides/tools/customize-tools) |
+| `get-project-commit` | Get a known project commit's revision metadata, authorship, attributed coding time, and synchronization status. | [Tool](/guides/tools/customize-tools) |
+| `get-server-metadata` | Get server IP addresses, their category descriptions, and the last modification time of the IP list. | [Tool](/guides/tools/customize-tools) |
+| `get-today-status` | Get cached coding activity for today's IDE status display, including available activity breakdowns and cache time. An empty cache can report zero while it warms in the background. | [Tool](/guides/tools/customize-tools) |
+| `get-user` | Get one WakaTime user's profile, visible account metadata, sharing preferences, and recent coding context. Omit the identifier for the connected user. | [Tool](/guides/tools/customize-tools) |
+| `list-coding-durations` | List a day's heartbeat-derived coding intervals with optional project, branch, timezone, slicing, and calculation preferences, including available human and AI activity metrics. | [Tool](/guides/tools/customize-tools) |
+| `list-custom-rules` | List custom heartbeat transformation and deletion rules, their execution priorities, and any active historical-processing job identifier. | [Tool](/guides/tools/customize-tools) |
+| `list-daily-summaries` | List daily coding summaries for a bounded calendar interval or named relative period, with project, branch, timezone, and calculation filters. | [Tool](/guides/tools/customize-tools) |
+| `list-dashboard-durations` | List each dashboard developer's coding timeline for a calendar day, optionally filtered by project and branches and sliced by a selected dimension. | [Tool](/guides/tools/customize-tools) |
+| `list-dashboard-member-durations` | List one dashboard member's coding-duration segments for a calendar day, with optional project, branch, and slicing choices. | [Tool](/guides/tools/customize-tools) |
+| `list-dashboard-member-summaries` | List one dashboard member's daily coding summaries over calendar dates or a named relative range, including cumulative totals and daily averages. | [Tool](/guides/tools/customize-tools) |
+| `list-dashboard-members` | List one page of dashboard members, including profiles and whether their coding activity is hidden from the dashboard. | [Tool](/guides/tools/customize-tools) |
+| `list-dashboard-summaries` | List the dashboard developers' daily coding totals and breakdowns for one day, including the dashboard-wide cumulative total. | [Tool](/guides/tools/customize-tools) |
+| `list-data-exports` | List data-export requests, processing progress, failure indicators, and available expiring download links. | [Tool](/guides/tools/customize-tools) |
+| `list-editors` | List editor plugins, current versions, chart colors, release flags, and deprecation/archive indicators. | [Tool](/guides/tools/customize-tools) |
+| `list-external-durations` | List externally recorded activity for a calendar day, optionally restricted to a project or branches. | [Tool](/guides/tools/customize-tools) |
+| `list-goals` | List a user's coding goals with settings, progress periods, ownership, sharing, and subscriber information. | [Tool](/guides/tools/customize-tools) |
+| `list-heartbeats` | List plugin activity pings for one user-local calendar day, including file context, machine references, and AI telemetry. | [Tool](/guides/tools/customize-tools) |
+| `list-machines` | List machines associated with a user, including display and host names, network address, timezone, and observation instants. | [Tool](/guides/tools/customize-tools) |
+| `list-organization-custom-rules` | List the organization's heartbeat transformation and deletion rules with their execution priorities. | [Tool](/guides/tools/customize-tools) |
+| `list-organization-dashboards` | List one page of an organization's dashboards with visibility settings, membership counts, timezone, and connected-user permissions. | [Tool](/guides/tools/customize-tools) |
+| `list-organizations` | List one page of a user's organizations with membership counts, preferences, and the connected user's administrative permissions. | [Tool](/guides/tools/customize-tools) |
+| `list-private-leaderboard-members` | List one page of private leaderboard members in descending activity order with language, country, and ranking-type choices. | [Tool](/guides/tools/customize-tools) |
+| `list-private-leaderboards` | List one page of a user's private leaderboard definitions, permissions, membership capacity, and timezone-ready member counts. | [Tool](/guides/tools/customize-tools) |
+| `list-programming-languages` | List one page of verified programming languages supported by WakaTime, including their chart colors. | [Tool](/guides/tools/customize-tools) |
+| `list-project-commits` | List one page of a project's commits, their attributed coding time, authorship, and project synchronization status. | [Tool](/guides/tools/customize-tools) |
+| `list-projects` | List a user's WakaTime projects, optionally filtering their names by a search term. | [Tool](/guides/tools/customize-tools) |
+| `list-public-leaderboard-entries` | List one page of public users ranked by coded hours, manual coding, AI lines, or estimated AI spend. | [Tool](/guides/tools/customize-tools) |
+| `list-user-agents` | List plugins that have sent data for a user, including editor, platform, version, AI model detection, and first/last-seen metadata. | [Tool](/guides/tools/customize-tools) |
+| `update-custom-rule` | Replace one existing custom rule's specification while retaining other rules, and submit historical application. | [Tool](/guides/tools/customize-tools) |
+| `update-organization-custom-rules` | Update an organization's complete custom-rule configuration and merge it with team members' custom rules. Requires organization rule-administration authority. | [Tool](/guides/tools/customize-tools) |
+| `upsert-external-duration` | Record an external activity interval, or update the interval matched by its external integration ID. | [Tool](/guides/tools/customize-tools) |

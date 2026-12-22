@@ -2,71 +2,42 @@
 
 | Function name | Description | Type |
 | - | - | - |
-| `add-content-type-to-list` | Associate a content type with a SharePoint list. | [Tool](/guides/tools/customize-tools) |
-| `add-drive-item-permission` | Invite users or groups to access a drive item. | [Tool](/guides/tools/customize-tools) |
-| `copy-drive-item` | Copy a file or folder to another location in a site drive. | [Tool](/guides/tools/customize-tools) |
-| `create-content-type` | Create a content type on a SharePoint site. | [Tool](/guides/tools/customize-tools) |
-| `create-drive-folder` | Create a folder in a SharePoint document library. | [Tool](/guides/tools/customize-tools) |
-| `create-drive-upload-session` | Start a large file upload session in a site drive. | [Tool](/guides/tools/customize-tools) |
-| `create-list-column` | Create a column on a SharePoint list. | [Tool](/guides/tools/customize-tools) |
-| `create-list-item` | Create an item in a SharePoint list. | [Tool](/guides/tools/customize-tools) |
-| `create-list` | Create a SharePoint list on a site | [Tool](/guides/tools/customize-tools) |
-| `create-sharing-link` | Create a shareable link for a drive item. | [Tool](/guides/tools/customize-tools) |
-| `create-site-column` | Create a site-level column definition on a SharePoint site. | [Tool](/guides/tools/customize-tools) |
-| `create-site-page` | Create a modern site page. | [Tool](/guides/tools/customize-tools) |
-| `delete-content-type` | Delete a content type from a SharePoint site. | [Tool](/guides/tools/customize-tools) |
-| `delete-drive-item` | Delete a file or folder from a site drive. | [Tool](/guides/tools/customize-tools) |
-| `delete-list-column` | Delete a column from a SharePoint list. | [Tool](/guides/tools/customize-tools) |
-| `delete-list-item` | Delete an item from a SharePoint list. | [Tool](/guides/tools/customize-tools) |
-| `delete-list` | Delete a SharePoint list. | [Tool](/guides/tools/customize-tools) |
-| `delete-site-column` | Delete a site-level column definition. | [Tool](/guides/tools/customize-tools) |
-| `delete-site-page` | Delete a site page. | [Tool](/guides/tools/customize-tools) |
-| `download-drive-item-content` | Download the file content of a SharePoint drive item | [Tool](/guides/tools/customize-tools) |
-| `get-content-type` | Retrieve a single content type from a SharePoint site. | [Tool](/guides/tools/customize-tools) |
-| `get-drive-item-thumbnail` | Retrieve thumbnail URLs for a drive item. | [Tool](/guides/tools/customize-tools) |
-| `get-drive-item` | Retrieve a file or folder from a site drive. | [Tool](/guides/tools/customize-tools) |
-| `get-drive` | Retrieve a site drive by ID. | [Tool](/guides/tools/customize-tools) |
-| `get-list-item` | Retrieve a SharePoint list item by ID. | [Tool](/guides/tools/customize-tools) |
-| `get-list` | Retrieve a SharePoint list by ID. | [Tool](/guides/tools/customize-tools) |
-| `get-site-page` | Retrieve a site page by ID. | [Tool](/guides/tools/customize-tools) |
-| `get-site` | Retrieve a SharePoint site by ID or path. | [Tool](/guides/tools/customize-tools) |
-| `list-content-types` | List content types defined on a SharePoint site. | [Tool](/guides/tools/customize-tools) |
-| `list-drive-children` | List items under a folder in a site drive. | [Tool](/guides/tools/customize-tools) |
-| `list-drive-item-permissions` | List all permissions on a drive item. | [Tool](/guides/tools/customize-tools) |
-| `list-drive-item-versions` | List the version history of a drive item. | [Tool](/guides/tools/customize-tools) |
-| `list-drives` | List document libraries on a site. | [Tool](/guides/tools/customize-tools) |
-| `list-list-columns` | List columns on a SharePoint list. | [Tool](/guides/tools/customize-tools) |
-| `list-list-content-types` | List the content types associated with a SharePoint list. | [Tool](/guides/tools/customize-tools) |
-| `list-list-items` | List items in a SharePoint list | [Tool](/guides/tools/customize-tools) |
-| `list-lists` | List SharePoint lists on a site. | [Tool](/guides/tools/customize-tools) |
-| `list-shared-sites` | List SharePoint sites for user selection workflows. | [Tool](/guides/tools/customize-tools) |
-| `list-site-columns` | List site-level column definitions on a SharePoint site. | [Tool](/guides/tools/customize-tools) |
-| `list-site-pages` | List modern site pages on a site. | [Tool](/guides/tools/customize-tools) |
-| `publish-site-page` | Publish a site page. | [Tool](/guides/tools/customize-tools) |
-| `remove-drive-item-permission` | Remove a permission from a drive item. | [Tool](/guides/tools/customize-tools) |
-| `restore-drive-item-version` | Restore a previous version of a drive item. | [Tool](/guides/tools/customize-tools) |
-| `search-drive-items` | Search for files and folders within a site drive. | [Tool](/guides/tools/customize-tools) |
-| `search-sites` | Search for sites by keyword. | [Tool](/guides/tools/customize-tools) |
-| `update-drive-item-permission` | Update an existing permission on a drive item. | [Tool](/guides/tools/customize-tools) |
-| `update-drive-item` | Rename or move a file or folder in a site drive. | [Tool](/guides/tools/customize-tools) |
-| `update-list-column` | Update a SharePoint list column. | [Tool](/guides/tools/customize-tools) |
-| `update-list-item` | Update fields on a SharePoint list item. | [Tool](/guides/tools/customize-tools) |
-| `update-list` | Update mutable list properties. | [Tool](/guides/tools/customize-tools) |
-| `update-site-column` | Update a site-level column definition. | [Tool](/guides/tools/customize-tools) |
-| `update-site-page` | Update a modern site page draft. | [Tool](/guides/tools/customize-tools) |
-| `upload-drive-item` | Upload small file content directly to a site drive (≤4 MB). For larger files use create-drive-upload-session. | [Tool](/guides/tools/customize-tools) |
-| `content-types` | Sync content type definitions for configured sites. | [Sync](/guides/syncs/sync-functions) |
-| `drive-item-versions` | Sync version history for drive items in configured site drives | [Sync](/guides/syncs/sync-functions) |
-| `drive-items` | Sync files and folders from selected site drives | [Sync](/guides/syncs/sync-functions) |
-| `drives` | Sync document libraries for selected sites | [Sync](/guides/syncs/sync-functions) |
-| `list-columns` | Sync SharePoint list schemas. | [Sync](/guides/syncs/sync-functions) |
-| `list-items` | Sync items from selected SharePoint lists. | [Sync](/guides/syncs/sync-functions) |
-| `lists` | Sync SharePoint lists for selected sites. | [Sync](/guides/syncs/sync-functions) |
-| `permissions` | Sync permission grants on drive items for configured site drives. | [Sync](/guides/syncs/sync-functions) |
-| `shared-sites-selection` | Sync selected files from chosen SharePoint shared sites. | [Sync](/guides/syncs/sync-functions) |
-| `site-columns` | Sync site-level column definitions for configured sites. | [Sync](/guides/syncs/sync-functions) |
-| `site-pages` | Sync modern site pages for selected sites. | [Sync](/guides/syncs/sync-functions) |
-| `sites` | Sync targeted SharePoint sites. | [Sync](/guides/syncs/sync-functions) |
-| `subsites` | Sync subsites under selected parent sites. | [Sync](/guides/syncs/sync-functions) |
-| `user-files-selection` | Sync selected user files from SharePoint. | [Sync](/guides/syncs/sync-functions) |
-| `user-files` | Sync file metadata from user-accessible SharePoint files. | [Sync](/guides/syncs/sync-functions) |
+| `sync-document-libraries` | Make one site's document-library metadata available as records, including Graph drive identity, browser links, SharePoint list identity and available quota information. This dataset does not contain files or folders. | [Sync](/guides/syncs/sync-functions) |
+| `sync-list-items` | Row metadata and column values for a configured SharePoint list. | [Sync](/guides/syncs/sync-functions) |
+| `sync-lists` | List metadata for a configured SharePoint site, including system lists. | [Sync](/guides/syncs/sync-functions) |
+| `sync-site-pages` | Make one site's page metadata available as records, including identity, browser links, layout and publication state. Records do not contain authored page bodies or web parts. | [Sync](/guides/syncs/sync-functions) |
+| `sync-sites` | Make SharePoint site metadata available as a replicated collection, including identifiers, titles, browser URLs, timestamps, personal-site indicators, geography and archival state when available. | [Sync](/guides/syncs/sync-functions) |
+| `create-list` | Create a list in a SharePoint site with a chosen template and optional initial columns. | [Tool](/guides/tools/customize-tools) |
+| `create-list-item` | Create one list row using column values and an optional content type. | [Tool](/guides/tools/customize-tools) |
+| `create-list-item-sharing-link` | Create or obtain a sharing link for a list item, with explicit audience, notification, and inheritance choices. | [Tool](/guides/tools/customize-tools) |
+| `create-site-page` | Create a site-page shell with a name, title and layout. This task does not author web parts or publish the page. | [Tool](/guides/tools/customize-tools) |
+| `delete-list` | Delete a list and its contained data from its site. Recovery is not guaranteed. | [Tool](/guides/tools/customize-tools) |
+| `delete-list-item` | Delete one row from a list. Recovery and document-retention behavior are not guaranteed. | [Tool](/guides/tools/customize-tools) |
+| `delete-list-item-permission` | Revoke one permission resource from a list item without deleting the item. | [Tool](/guides/tools/customize-tools) |
+| `delete-site-page` | Delete one page from a site's pages list, optionally conditioned on its version tag. Recoverability is not established by the reviewed documentation. | [Tool](/guides/tools/customize-tools) |
+| `get-default-document-library` | Get the site's default document library and available quota information without discovering a library ID first. | [Tool](/guides/tools/customize-tools) |
+| `get-document-library` | Get metadata and available quota information for one document library by its Graph drive identifier. | [Tool](/guides/tools/customize-tools) |
+| `get-list` | Get one list's metadata and settings. | [Tool](/guides/tools/customize-tools) |
+| `get-list-document-library` | Resolve a document-library list to its drive metadata. | [Tool](/guides/tools/customize-tools) |
+| `get-list-item` | Get one list row's metadata and column values. | [Tool](/guides/tools/customize-tools) |
+| `get-list-item-drive-item` | Resolve a document-library row to its drive-item metadata. | [Tool](/guides/tools/customize-tools) |
+| `get-list-item-fields` | Read column values for one row without retrieving its metadata. | [Tool](/guides/tools/customize-tools) |
+| `get-site` | Get a SharePoint site's metadata by its known Graph site identifier. | [Tool](/guides/tools/customize-tools) |
+| `get-site-page` | Get metadata and publication state for one site page. | [Tool](/guides/tools/customize-tools) |
+| `list-document-libraries` | List one page of a site's document-library metadata, optionally restricted by a search phrase, including available storage quota. | [Tool](/guides/tools/customize-tools) |
+| `list-list-columns` | Get one page of a list's column definitions, including internal names and type-specific settings. | [Tool](/guides/tools/customize-tools) |
+| `list-list-item-permissions` | Inspect one page of permissions associated with a list item. | [Tool](/guides/tools/customize-tools) |
+| `list-list-item-versions` | Read one page of retained list-item versions with metadata and available column snapshots. | [Tool](/guides/tools/customize-tools) |
+| `list-list-items` | Browse one page of rows and their column values, optionally matching a phrase or column criterion. | [Tool](/guides/tools/customize-tools) |
+| `list-list-permissions` | Inspect one page of permission objects associated with a SharePoint list, including roles, identities, sharing links, invitations and inheritance references when supplied. | [Tool](/guides/tools/customize-tools) |
+| `list-lists` | Browse one page of lists in a site, optionally including system lists or matching a phrase. | [Tool](/guides/tools/customize-tools) |
+| `list-site-pages` | List one page of site-page metadata, optionally restricted by a search phrase. | [Tool](/guides/tools/customize-tools) |
+| `list-sites` | List one page of organization sites, with an option to discover sites across all geographic locations. | [Tool](/guides/tools/customize-tools) |
+| `list-subsites` | List one page of subsites defined directly under a known SharePoint site. | [Tool](/guides/tools/customize-tools) |
+| `restore-list-item-version` | Make a retained prior version current by creating a new version while preserving existing item history. | [Tool](/guides/tools/customize-tools) |
+| `search-sites` | Find organization sites matching a keyword query and return one page of site metadata. | [Tool](/guides/tools/customize-tools) |
+| `update-list` | Partially modify a list's title, visibility, or content-type setting. | [Tool](/guides/tools/customize-tools) |
+| `update-list-item` | Change one list item's content type without changing its identity. | [Tool](/guides/tools/customize-tools) |
+| `update-list-item-fields` | Partially change specified column values on one list row. | [Tool](/guides/tools/customize-tools) |
+| `update-site-page` | Partially update a site page's name, title, description or layout without replacing its body or publishing it. | [Tool](/guides/tools/customize-tools) |
+| `upload-list-item-file` | Replace the bytes of an existing file-backed list item with a file of up to 1 MiB. | [Tool](/guides/tools/customize-tools) |

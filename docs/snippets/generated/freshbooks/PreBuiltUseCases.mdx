@@ -2,45 +2,24 @@
 
 | Function name | Description | Type |
 | - | - | - |
-| `create-client` | Create a client. | [Tool](/guides/tools/customize-tools) |
-| `create-estimate` | Create an estimate. | [Tool](/guides/tools/customize-tools) |
-| `create-expense` | Create an expense. | [Tool](/guides/tools/customize-tools) |
-| `create-invoice` | Create an invoice. | [Tool](/guides/tools/customize-tools) |
-| `create-payment` | Create a payment against an invoice. | [Tool](/guides/tools/customize-tools) |
-| `create-project` | Create a project. | [Tool](/guides/tools/customize-tools) |
-| `create-time-entry` | Create a time entry. | [Tool](/guides/tools/customize-tools) |
-| `delete-client` | Archive (soft-delete) a client | [Tool](/guides/tools/customize-tools) |
-| `delete-estimate` | Archive (soft-delete) an estimate | [Tool](/guides/tools/customize-tools) |
-| `delete-expense` | Archive (soft-delete) an expense. | [Tool](/guides/tools/customize-tools) |
-| `delete-invoice` | Archive (soft-delete) an invoice. | [Tool](/guides/tools/customize-tools) |
-| `delete-payment` | Archive (soft-delete) a payment. | [Tool](/guides/tools/customize-tools) |
-| `delete-project` | Delete a project. | [Tool](/guides/tools/customize-tools) |
-| `delete-time-entry` | Delete a time entry. | [Tool](/guides/tools/customize-tools) |
-| `get-account-id` | Retrieve the FreshBooks accountId and businessId for the authenticated user. | [Tool](/guides/tools/customize-tools) |
-| `get-client` | Retrieve a single client. | [Tool](/guides/tools/customize-tools) |
-| `get-expense` | Retrieve a single expense. | [Tool](/guides/tools/customize-tools) |
-| `get-invoice` | Retrieve a single invoice. | [Tool](/guides/tools/customize-tools) |
-| `get-payment` | Retrieve a single payment. | [Tool](/guides/tools/customize-tools) |
-| `get-project` | Retrieve a single project. | [Tool](/guides/tools/customize-tools) |
-| `get-time-entry` | Retrieve a single time entry. | [Tool](/guides/tools/customize-tools) |
-| `list-clients` | List clients. | [Tool](/guides/tools/customize-tools) |
-| `list-estimates` | List estimates. | [Tool](/guides/tools/customize-tools) |
-| `list-expenses` | List expenses. | [Tool](/guides/tools/customize-tools) |
-| `list-invoices` | List invoices. | [Tool](/guides/tools/customize-tools) |
-| `list-payments` | List payments. | [Tool](/guides/tools/customize-tools) |
-| `list-projects` | List projects. | [Tool](/guides/tools/customize-tools) |
-| `list-time-entries` | List time entries. | [Tool](/guides/tools/customize-tools) |
-| `send-invoice` | Send an invoice by email or mark it as sent. | [Tool](/guides/tools/customize-tools) |
-| `update-client` | Update a client | [Tool](/guides/tools/customize-tools) |
-| `update-estimate` | Update an estimate. | [Tool](/guides/tools/customize-tools) |
-| `update-expense` | Update an expense. | [Tool](/guides/tools/customize-tools) |
-| `update-invoice` | Update an invoice. | [Tool](/guides/tools/customize-tools) |
-| `update-project` | Update a project. | [Tool](/guides/tools/customize-tools) |
-| `update-time-entry` | Update a time entry. | [Tool](/guides/tools/customize-tools) |
-| `clients` | Sync clients. | [Sync](/guides/syncs/sync-functions) |
-| `estimates` | Sync estimates. | [Sync](/guides/syncs/sync-functions) |
-| `expenses` | Sync expenses. | [Sync](/guides/syncs/sync-functions) |
-| `invoices` | Sync invoices. | [Sync](/guides/syncs/sync-functions) |
-| `payments` | Sync payments. | [Sync](/guides/syncs/sync-functions) |
-| `projects` | Sync projects. | [Sync](/guides/syncs/sync-functions) |
-| `time-entries` | Sync time entries. | [Sync](/guides/syncs/sync-functions) |
+| `sync-applications` | Make developer application metadata available without storing client secrets. | [Sync](/guides/syncs/sync-functions) |
+| `sync-businesses` | Make businesses visible through the connected user's memberships available with account references and membership roles. | [Sync](/guides/syncs/sync-functions) |
+| `sync-ledger-account-subtypes` | Make ledger account subtype classifications and their available parent references accessible as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-ledger-account-types` | Make the ledger account type catalog available as identified classification records. | [Sync](/guides/syncs/sync-functions) |
+| `cancel-business-subscription` | Remove the billing subscription for a business's accounting account without deleting the business itself. | [Tool](/guides/tools/customize-tools) |
+| `create-application` | Create a FreshBooks developer application with its redirect and presentation metadata. | [Tool](/guides/tools/customize-tools) |
+| `create-business` | Create a new FreshBooks business under the connected user. | [Tool](/guides/tools/customize-tools) |
+| `create-client` | Create a client in a selected accounting account, optionally including secondary contacts and a postal address. | [Tool](/guides/tools/customize-tools) |
+| `create-payment-method-setup-intent` | Submit an existing Stripe payment method reference for future-use setup under FreshBooks' documented MOTO workflow. | [Tool](/guides/tools/customize-tools) |
+| `delete-business` | Delete a FreshBooks business after its billing subscription has been removed. Recovery and retention behavior are not documented. | [Tool](/guides/tools/customize-tools) |
+| `get-current-user` | Get the connected FreshBooks user's identity, business memberships, and account references. | [Tool](/guides/tools/customize-tools) |
+| `get-item-sales-report` | Get an account's item-sales report with item totals and contributing invoice details for selected dates and filters. | [Tool](/guides/tools/customize-tools) |
+| `invite-team-member-to-projects` | Invite one email recipient into an identified FreshBooks context and selected project groups with explicit capacity choices. | [Tool](/guides/tools/customize-tools) |
+| `list-applications` | List the connected developer's FreshBooks applications without exposing client secrets. | [Tool](/guides/tools/customize-tools) |
+| `list-businesses` | List businesses visible through the connected user's memberships, including their accounting account IDs. | [Tool](/guides/tools/customize-tools) |
+| `list-ledger-account-subtypes` | List the ledger account subtype classifications available in FreshBooks. | [Tool](/guides/tools/customize-tools) |
+| `list-ledger-account-types` | List the ledger account type classifications available in FreshBooks. | [Tool](/guides/tools/customize-tools) |
+| `list-payment-gateways` | List an account's configured payment gateways and their public connection and checkout settings, including Stripe's publishable key when available. | [Tool](/guides/tools/customize-tools) |
+| `save-payment-method-to-recurring-profiles` | Save one existing Stripe payment method for a client and authorize its use by selected recurring invoice profiles. | [Tool](/guides/tools/customize-tools) |
+| `update-application` | Partially update a developer application's nonsecret metadata while retaining its other editable metadata. | [Tool](/guides/tools/customize-tools) |
+| `upload-image` | Upload image bytes without an accounting account ID and return the available image references. | [Tool](/guides/tools/customize-tools) |

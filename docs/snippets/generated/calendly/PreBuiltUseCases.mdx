@@ -2,27 +2,54 @@
 
 | Function name | Description | Type |
 | - | - | - |
-| `create-user` | Invite a user to the Calendly organization. | [Tool](/guides/tools/customize-tools) |
-| `create-webhook-subscription` | Create a webhook subscription in Calendly. | [Tool](/guides/tools/customize-tools) |
-| `delete-webhook-subscription` | Delete or archive a webhook subscription in Calendly. | [Tool](/guides/tools/customize-tools) |
-| `get-event-invitee` | Retrieve a single event invitee from Calendly. | [Tool](/guides/tools/customize-tools) |
-| `get-event-type` | Retrieve a single event type from Calendly. | [Tool](/guides/tools/customize-tools) |
-| `get-scheduled-event` | Retrieve a single scheduled event from Calendly | [Tool](/guides/tools/customize-tools) |
-| `get-webhook-subscription` | Retrieve a single webhook subscription from Calendly. | [Tool](/guides/tools/customize-tools) |
-| `list-event-invitees` | List event invitees from Calendly | [Tool](/guides/tools/customize-tools) |
-| `delete-user` | Remove a user from the Calendly organization. | [Tool](/guides/tools/customize-tools) |
-| `get-current-organization` | Fetch the authenticated user organization | [Tool](/guides/tools/customize-tools) |
-| `get-current-user` | Fetch the authenticated Calendly user. | [Tool](/guides/tools/customize-tools) |
-| `get-organization-membership` | Retrieve a single organization membership from Calendly | [Tool](/guides/tools/customize-tools) |
-| `get-routing-form` | Retrieve a single routing form from Calendly. | [Tool](/guides/tools/customize-tools) |
-| `list-event-types` | List event types from Calendly. | [Tool](/guides/tools/customize-tools) |
-| `list-organization-memberships` | List organization memberships from Calendly. | [Tool](/guides/tools/customize-tools) |
-| `list-routing-forms` | List routing forms from Calendly | [Tool](/guides/tools/customize-tools) |
-| `list-scheduled-events` | List scheduled events from Calendly. Returns a paginated list of events with optional filters for date range, status, and invitee email. | [Tool](/guides/tools/customize-tools) |
-| `list-webhook-subscriptions` | List webhook subscriptions from Calendly | [Tool](/guides/tools/customize-tools) |
-| `event-invitees` | Sync event invitees from Calendly | [Sync](/guides/syncs/sync-functions) |
-| `event-types` | Sync event types from Calendly | [Sync](/guides/syncs/sync-functions) |
-| `organization-memberships` | Sync organization memberships from Calendly | [Sync](/guides/syncs/sync-functions) |
-| `routing-forms` | Sync routing forms from Calendly | [Sync](/guides/syncs/sync-functions) |
-| `scheduled-events` | Sync scheduled events from Calendly | [Sync](/guides/syncs/sync-functions) |
-| `webhook-subscriptions` | Sync webhook subscriptions from Calendly | [Sync](/guides/syncs/sync-functions) |
+| `sync-contacts` | Contacts visible to the connection, including profile details, addresses, custom values, app links, and recorded interaction instants. | [Sync](/guides/syncs/sync-functions) |
+| `sync-event-invitees` | Invitee bookings for a configured scheduled event, including answers, attribution, lifecycle chains, payment, attendance, and hosted management links. | [Sync](/guides/syncs/sync-functions) |
+| `sync-event-types` | Event type configuration records for a selected user or organization, including booking questions, locations, and lifecycle metadata. | [Sync](/guides/syncs/sync-functions) |
+| `sync-meeting-recaps` | Accessible Calendly and external-meeting recap records, including availability, Markdown notes, meeting context, and separate recap versus tracked-meeting timestamps. Requires paid-plan Notetaker/recap access. | [Sync](/guides/syncs/sync-functions) |
+| `sync-organization-memberships` | Organization membership records with roles, organization references, member profiles, and membership timestamps. | [Sync](/guides/syncs/sync-functions) |
+| `sync-routing-form-submissions` | A routing form's submissions with answers, attribution, associated invitees, and typed routing outcomes. | [Sync](/guides/syncs/sync-functions) |
+| `sync-routing-forms` | An organization's routing forms with publication state, ordered non-deleted questions, and timestamps. | [Sync](/guides/syncs/sync-functions) |
+| `sync-scheduled-events` | Scheduled events for a selected user, organization, or group, including time, lifecycle, location, hosts, guests, notes, and cancellation metadata. | [Sync](/guides/syncs/sync-functions) |
+| `sync-user-availability-schedules` | Availability schedules belonging to users in the connected user's current organization, subject to that user's access. Records retain schedule names, default status, named timezones, weekday rules, date overrides, and closed days. | [Sync](/guides/syncs/sync-functions) |
+| `sync-users` | Make the connected OAuth user's profile available as a single-record dataset, including current organization and scheduling preferences. This is not an organization directory. | [Sync](/guides/syncs/sync-functions) |
+| `add-contact-to-contact-list` | Add one contact to a static List without creating or changing the contact. | [Tool](/guides/tools/customize-tools) |
+| `cancel-organization-invitation` | Revoke an organization invitation, invalidating its previously sent invitation link. | [Tool](/guides/tools/customize-tools) |
+| `cancel-scheduled-event` | Cancel a future active scheduled event, optionally recording a reason. This cancels the whole event, not only one invitee. | [Tool](/guides/tools/customize-tools) |
+| `create-contact` | Create a contact with email addresses, optional profile details, phone numbers, and custom values. | [Tool](/guides/tools/customize-tools) |
+| `create-event-type` | Create a one-on-one solo event type with scheduling-page, duration, and location choices. | [Tool](/guides/tools/customize-tools) |
+| `create-invitee-no-show` | Mark a booked invitee as a no-show and return the attendance marker. | [Tool](/guides/tools/customize-tools) |
+| `create-note` | Create a private plain-text note about one contact, optionally with a reminder at an exact instant. | [Tool](/guides/tools/customize-tools) |
+| `create-one-off-event-type` | Create a one-off event type for a host and optional co-hosts with a date range, future-day window, or dedicated time spots. | [Tool](/guides/tools/customize-tools) |
+| `create-organization-invitation` | Invite a person by email to join an organization and return the invitation record. | [Tool](/guides/tools/customize-tools) |
+| `create-scheduled-event` | Book an event type at a selected time for an invitee on Standard-or-higher plans, running ordinary Calendly notifications, calendar invitations, and workflows. | [Tool](/guides/tools/customize-tools) |
+| `create-share` | Create a customized single-use share of a one-on-one event type, inheriting omitted settings without modifying the event type. | [Tool](/guides/tools/customize-tools) |
+| `create-single-use-scheduling-link` | Create a link that can schedule one event for an existing event type, letting the invitee choose the booking time. | [Tool](/guides/tools/customize-tools) |
+| `create-user-availability-schedule` | Create a named schedule for the connected user with a complete weekly pattern and optional date overrides. Creation does not apply it to an event type. | [Tool](/guides/tools/customize-tools) |
+| `delete-contact` | Delete a contact. Restoration and historical-event erasure are not promised. | [Tool](/guides/tools/customize-tools) |
+| `delete-invitee-no-show` | Remove a no-show marker, reversing the invitee's no-show designation without deleting the booking. | [Tool](/guides/tools/customize-tools) |
+| `get-event-invitee` | Retrieve an invitee booking, its answers, attribution, lifecycle metadata, and hosted management links. | [Tool](/guides/tools/customize-tools) |
+| `get-event-type` | Get an event type's configuration, questions, locations, booking page, and lifecycle information, including deleted types referenced by historical events. | [Tool](/guides/tools/customize-tools) |
+| `get-organization` | Retrieve an organization's name, subscription plan, billing stage, kind, and timestamps. | [Tool](/guides/tools/customize-tools) |
+| `get-organization-membership` | Retrieve a membership's role, organization, embedded user profile, and timestamps. | [Tool](/guides/tools/customize-tools) |
+| `get-routing-form` | Retrieve a routing form, its publication state, and its ordered non-deleted questions. | [Tool](/guides/tools/customize-tools) |
+| `get-routing-form-submission` | Retrieve one routing form submission with answers, attribution, booked-invitee reference, and routing outcome. | [Tool](/guides/tools/customize-tools) |
+| `get-scheduled-event` | Retrieve a scheduled event's times, lifecycle, location, hosts, guests, notes, and cancellation information. | [Tool](/guides/tools/customize-tools) |
+| `get-user` | Get a known user's profile, or discover the connected user's profile and current organization. | [Tool](/guides/tools/customize-tools) |
+| `get-user-availability-schedule` | Get a configured user schedule by identifier, preserving its named timezone and local rules. | [Tool](/guides/tools/customize-tools) |
+| `list-event-invitees` | List one page of a scheduled event's invitee bookings, answers, lifecycle details, attribution, and management links. | [Tool](/guides/tools/customize-tools) |
+| `list-event-type-available-times` | List bookable times for an event type within a future range no longer than 31 days, including capacity and scheduling links. | [Tool](/guides/tools/customize-tools) |
+| `list-event-type-hosts` | List one page of host memberships and host identity for an event type. | [Tool](/guides/tools/customize-tools) |
+| `list-event-types` | List one page of event types for a user or organization, with optional state, availability schedule, and administrator-management filters. | [Tool](/guides/tools/customize-tools) |
+| `list-groups` | List one page of groups belonging to an organization. | [Tool](/guides/tools/customize-tools) |
+| `list-organization-invitations` | List one page of an organization's invitations, optionally filtered by recipient and lifecycle state. | [Tool](/guides/tools/customize-tools) |
+| `list-organization-memberships` | List one page of organization memberships, including member profiles and roles. | [Tool](/guides/tools/customize-tools) |
+| `list-routing-form-submissions` | List one page of a routing form's submitted answers, attribution, booking references, and routing outcomes. | [Tool](/guides/tools/customize-tools) |
+| `list-routing-forms` | List one page of an organization's routing forms with publication states and ordered non-deleted questions. | [Tool](/guides/tools/customize-tools) |
+| `list-scheduled-events` | List one page of scheduled events by user, organization, or group, including lifecycle, time, location and host details. | [Tool](/guides/tools/customize-tools) |
+| `list-teams` | List one page of accessible teams and their public scheduling pages, optionally restricted to a user. | [Tool](/guides/tools/customize-tools) |
+| `list-user-availability-schedules` | List a user's configured schedules with named timezones, local weekday rules, date overrides and closed days. | [Tool](/guides/tools/customize-tools) |
+| `list-user-busy-times` | List ascending internal, reserved and external busy intervals for an accessible user over a future range of at most seven days. | [Tool](/guides/tools/customize-tools) |
+| `remove-organization-membership` | Remove a user's membership in an organization. Requires organization administrator authority and cannot remove the owner. | [Tool](/guides/tools/customize-tools) |
+| `update-contact` | Partially modify a contact's profile or custom values, with explicit replacement of supplied email and phone lists. | [Tool](/guides/tools/customize-tools) |
+| `update-event-type` | Partially modify a solo event type's name, active state, description, durations, language, color, or locations. | [Tool](/guides/tools/customize-tools) |
+| `update-user-availability-schedule` | Partially update a schedule, replace its complete rules, or make it default. Changes affect every event type using it without changing those associations. | [Tool](/guides/tools/customize-tools) |

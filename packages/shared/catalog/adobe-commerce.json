@@ -2312,6 +2312,117 @@
         },
         {
             "type": "sync",
+            "description": "Make Commerce payment transaction records available with internal and business identifiers, order/payment references, creation times and nested child transactions.",
+            "auto_start": true,
+            "endpoints": [],
+            "input": null,
+            "name": "sync-transactions",
+            "output": [
+                "Transactions"
+            ],
+            "runs": "every hour",
+            "scopes": [],
+            "sync_type": "full",
+            "track_deletes": false,
+            "usedModels": [
+                "Transactions"
+            ],
+            "version": "1.0.0",
+            "webhookSubscriptions": [],
+            "json_schema": {
+                "definitions": {
+                    "Transactions": {
+                        "type": "object",
+                        "properties": {
+                            "id": {
+                                "type": "string",
+                                "description": "Internal Commerce transaction identifier."
+                            },
+                            "orderId": {
+                                "type": "string",
+                                "description": "Associated order identifier."
+                            },
+                            "paymentId": {
+                                "type": "string",
+                                "description": "Associated payment identifier."
+                            },
+                            "businessId": {
+                                "type": "string",
+                                "description": "Transaction business/processor identifier."
+                            },
+                            "parentBusinessId": {
+                                "type": "string",
+                                "description": "Parent business identifier; empty text is retained."
+                            },
+                            "type": {
+                                "type": "string",
+                                "description": "Provider transaction-type code."
+                            },
+                            "isClosed": {
+                                "type": "boolean",
+                                "description": "Whether Commerce marks the transaction closed."
+                            },
+                            "createdAt": {
+                                "type": "string",
+                                "format": "date-time",
+                                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
+                                "description": "Creation instant normalized to UTC Z, preserving supported precision."
+                            },
+                            "parentId": {
+                                "description": "Internal parent transaction identifier; null means no parent and omission means unavailable.",
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            },
+                            "additionalInformation": {
+                                "description": "Provider additional-information strings; absent, null and empty remain distinct.",
+                                "anyOf": [
+                                    {
+                                        "type": "array",
+                                        "items": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    {
+                                        "type": "null"
+                                    }
+                                ]
+                            },
+                            "childTransactions": {
+                                "type": "array",
+                                "items": {
+                                    "$ref": "#"
+                                },
+                                "description": "Child transaction records recursively using the same typed model."
+                            }
+                        },
+                        "required": [
+                            "id",
+                            "orderId",
+                            "paymentId",
+                            "businessId",
+                            "parentBusinessId",
+                            "type",
+                            "isClosed",
+                            "createdAt",
+                            "childTransactions"
+                        ],
+                        "additionalProperties": false,
+                        "description": "Commerce payment transaction and its nested child transactions."
+                    }
+                }
+            },
+            "features": [
+                "checkpoints"
+            ],
+            "location": {
+                "js": "templates-zero/adobe-commerce/syncs/sync-transactions/9478d0aa68d1b3f99b72baff6656c1f257acff26b51df2364b3a5dea991830e6.cjs",
+                "ts": "templates-zero/adobe-commerce/syncs/sync-transactions/9478d0aa68d1b3f99b72baff6656c1f257acff26b51df2364b3a5dea991830e6.ts"
+            }
+        },
+        {
+            "type": "sync",
             "description": "Make Commerce website metadata available with codes, names and default store-group associations.",
             "auto_start": true,
             "endpoints": [],
@@ -6444,6 +6555,128 @@
         },
         {
             "type": "tool",
+            "name": "get-category-tree",
+            "integrationId": "adobe-commerce",
+            "description": "Retrieve the category hierarchy beneath a root, optionally limited in depth.",
+            "trigger": {
+                "kind": "http"
+            },
+            "requires": {
+                "connection": true,
+                "outbound": true,
+                "invoke": false
+            },
+            "capabilities": {
+                "usesRecords": false,
+                "usesCheckpoints": false,
+                "usesMetadata": false,
+                "usesOutbound": true,
+                "usesInvoke": false
+            },
+            "limits": {
+                "concurrency": {
+                    "perConnection": "max"
+                }
+            },
+            "input_schema_ref": "#/definitions/FunctionInput_adobe_commerce_getcategorytree",
+            "output_schema_ref": "#/definitions/FunctionOutput_adobe_commerce_getcategorytree",
+            "model_schema_refs": [],
+            "metadata_schema_ref": null,
+            "checkpoint_schema_ref": null,
+            "json_schema": {
+                "definitions": {
+                    "FunctionInput_adobe_commerce_getcategorytree": {
+                        "type": "object",
+                        "properties": {
+                            "depth": {
+                                "description": "Maximum hierarchy depth requested; omitted to use provider behavior. The public maximum is 10.",
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 10
+                            },
+                            "rootCategoryId": {
+                                "description": "Opaque identifier of the root category; omission uses the store's default root.",
+                                "type": "string",
+                                "pattern": "^[0-9]+$"
+                            }
+                        },
+                        "additionalProperties": false,
+                        "description": "Optional root category and maximum depth for the hierarchy."
+                    },
+                    "FunctionOutput_adobe_commerce_getcategorytree": {
+                        "type": "object",
+                        "properties": {
+                            "id": {
+                                "description": "Opaque category identifier, when supplied.",
+                                "type": "string"
+                            },
+                            "name": {
+                                "type": "string",
+                                "description": "Category display name."
+                            },
+                            "level": {
+                                "type": "integer",
+                                "minimum": -9007199254740991,
+                                "maximum": 9007199254740991,
+                                "description": "Provider hierarchy level."
+                            },
+                            "children": {
+                                "type": "array",
+                                "items": {
+                                    "$ref": "#"
+                                },
+                                "description": "Nested child category nodes returned at the requested depth; empty when none are returned."
+                            },
+                            "isActive": {
+                                "type": "boolean",
+                                "description": "Whether this category is active."
+                            },
+                            "position": {
+                                "type": "integer",
+                                "minimum": -9007199254740991,
+                                "maximum": 9007199254740991,
+                                "description": "Position among sibling categories."
+                            },
+                            "productCount": {
+                                "type": "integer",
+                                "minimum": -9007199254740991,
+                                "maximum": 9007199254740991,
+                                "description": "Product count reported for this category, without inferring recursive counting semantics."
+                            },
+                            "parentCategoryId": {
+                                "type": "string",
+                                "description": "Opaque parent category identifier; preserves the provider's root sentinel."
+                            }
+                        },
+                        "required": [
+                            "name",
+                            "level",
+                            "children",
+                            "isActive",
+                            "position",
+                            "productCount",
+                            "parentCategoryId"
+                        ],
+                        "additionalProperties": false,
+                        "description": "A category node and its nested hierarchy as returned by Adobe Commerce."
+                    }
+                }
+            },
+            "tags": {
+                "read_only_hint": "true",
+                "destructive_hint": "false",
+                "idempotent_hint": "true",
+                "instructions": "Use for hierarchical navigation. Use `list-categories` for a paginated flat collection or `get-category` for category attributes. Obtain a root ID from either tool. Limit depth when working with a large catalog."
+            },
+            "filePath": "./adobe-commerce/tools/get-category-tree.ts",
+            "version": "7b6024bf4424ccd869cdb6c577800ac4cd9d422076ff99a6588601678e683d13",
+            "location": {
+                "js": "templates-zero/adobe-commerce/tools/get-category-tree/7b6024bf4424ccd869cdb6c577800ac4cd9d422076ff99a6588601678e683d13.cjs",
+                "ts": "templates-zero/adobe-commerce/tools/get-category-tree/7b6024bf4424ccd869cdb6c577800ac4cd9d422076ff99a6588601678e683d13.ts"
+            }
+        },
+        {
+            "type": "tool",
             "name": "get-company",
             "integrationId": "adobe-commerce",
             "description": "Get a B2B company account, its administrator references, address, status and purchasing settings.",
@@ -8857,6 +9090,149 @@
             "location": {
                 "js": "templates-zero/adobe-commerce/tools/get-stock-item/04c5aed1f289a6f7782628b38faf3582a1b52fe19474e47814f02d9cfc3af0de.cjs",
                 "ts": "templates-zero/adobe-commerce/tools/get-stock-item/04c5aed1f289a6f7782628b38faf3582a1b52fe19474e47814f02d9cfc3af0de.ts"
+            }
+        },
+        {
+            "type": "tool",
+            "name": "get-transaction",
+            "integrationId": "adobe-commerce",
+            "description": "Get a Commerce payment transaction with its business identifier, order/payment references and nested child transactions.",
+            "trigger": {
+                "kind": "http"
+            },
+            "requires": {
+                "connection": true,
+                "outbound": true,
+                "invoke": false
+            },
+            "capabilities": {
+                "usesRecords": false,
+                "usesCheckpoints": false,
+                "usesMetadata": false,
+                "usesOutbound": true,
+                "usesInvoke": false
+            },
+            "limits": {
+                "concurrency": {
+                    "perConnection": "max"
+                }
+            },
+            "input_schema_ref": "#/definitions/FunctionInput_adobe_commerce_gettransaction",
+            "output_schema_ref": "#/definitions/FunctionOutput_adobe_commerce_gettransaction",
+            "model_schema_refs": [],
+            "metadata_schema_ref": null,
+            "checkpoint_schema_ref": null,
+            "json_schema": {
+                "definitions": {
+                    "FunctionInput_adobe_commerce_gettransaction": {
+                        "type": "object",
+                        "properties": {
+                            "transactionId": {
+                                "type": "string",
+                                "pattern": "^[0-9]+$",
+                                "description": "Internal Commerce transaction identifier, distinct from the processor business ID."
+                            }
+                        },
+                        "required": [
+                            "transactionId"
+                        ],
+                        "additionalProperties": false,
+                        "description": "Internal identifier of the Commerce payment transaction to retrieve."
+                    },
+                    "FunctionOutput_adobe_commerce_gettransaction": {
+                        "type": "object",
+                        "properties": {
+                            "id": {
+                                "type": "string",
+                                "description": "Internal Commerce transaction identifier."
+                            },
+                            "type": {
+                                "type": "string",
+                                "description": "Provider transaction-type code, not restricted to guessed enums."
+                            },
+                            "orderId": {
+                                "type": "string",
+                                "description": "Associated order identifier."
+                            },
+                            "isClosed": {
+                                "type": "boolean",
+                                "description": "Whether Commerce marks the transaction closed."
+                            },
+                            "parentId": {
+                                "description": "Internal parent transaction identifier, or null if no parent; omitted if unavailable.",
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            },
+                            "createdAt": {
+                                "type": "string",
+                                "format": "date-time",
+                                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
+                                "description": "Creation instant normalized to UTC Z, preserving supported precision."
+                            },
+                            "paymentId": {
+                                "type": "string",
+                                "description": "Associated payment identifier."
+                            },
+                            "businessId": {
+                                "type": "string",
+                                "description": "Transaction business/processor identifier, preserved verbatim."
+                            },
+                            "parentBusinessId": {
+                                "type": "string",
+                                "description": "Parent business identifier; preserve an empty string if returned."
+                            },
+                            "childTransactions": {
+                                "type": "array",
+                                "items": {
+                                    "$ref": "#"
+                                },
+                                "description": "Nested child transaction records, recursively using this same model."
+                            },
+                            "additionalInformation": {
+                                "description": "Provider additional-information strings; null and empty array remain distinct; no undocumented JSON decoding.",
+                                "anyOf": [
+                                    {
+                                        "type": "array",
+                                        "items": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    {
+                                        "type": "null"
+                                    }
+                                ]
+                            }
+                        },
+                        "required": [
+                            "id",
+                            "type",
+                            "orderId",
+                            "isClosed",
+                            "createdAt",
+                            "paymentId",
+                            "businessId",
+                            "parentBusinessId",
+                            "childTransactions"
+                        ],
+                        "additionalProperties": false,
+                        "description": "Recorded Commerce payment transaction and its nested child transactions.",
+                        "$id": "urn:nango:adobe-commerce:get-transaction:transaction"
+                    }
+                }
+            },
+            "tags": {
+                "read_only_hint": "true",
+                "destructive_hint": "false",
+                "idempotent_hint": "true",
+                "instructions": "Use the internal id from `list-transactions`, not the payment processor's businessId. This is a read of recorded payment activity; it does not capture, refund or void payments. Use `list-transactions` to find records by order or business ID."
+            },
+            "filePath": "./adobe-commerce/tools/get-transaction.ts",
+            "version": "9978d1caf92be3ccdaf0f0d8ee47b6f4298c7eb726d35257a805a7952306a936",
+            "location": {
+                "js": "templates-zero/adobe-commerce/tools/get-transaction/9978d1caf92be3ccdaf0f0d8ee47b6f4298c7eb726d35257a805a7952306a936.cjs",
+                "ts": "templates-zero/adobe-commerce/tools/get-transaction/9978d1caf92be3ccdaf0f0d8ee47b6f4298c7eb726d35257a805a7952306a936.ts"
             }
         },
         {

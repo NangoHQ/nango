@@ -7992,6 +7992,455 @@
         },
         {
             "type": "tool",
+            "name": "get-organization-user",
+            "integrationId": "attention",
+            "description": "Get one visible user by identifier, including profile, roles, teams, and meeting-assistant settings. Optionally allow a deactivated user to be returned.",
+            "trigger": {
+                "kind": "http"
+            },
+            "requires": {
+                "connection": true,
+                "outbound": true,
+                "invoke": false
+            },
+            "capabilities": {
+                "usesRecords": false,
+                "usesCheckpoints": false,
+                "usesMetadata": false,
+                "usesOutbound": true,
+                "usesInvoke": false
+            },
+            "limits": {
+                "concurrency": {
+                    "perConnection": "max"
+                }
+            },
+            "input_schema_ref": "#/definitions/FunctionInput_attention_getorganizationuser",
+            "output_schema_ref": "#/definitions/FunctionOutput_attention_getorganizationuser",
+            "model_schema_refs": [],
+            "metadata_schema_ref": null,
+            "checkpoint_schema_ref": null,
+            "json_schema": {
+                "definitions": {
+                    "FunctionInput_attention_getorganizationuser": {
+                        "type": "object",
+                        "properties": {
+                            "userId": {
+                                "type": "string",
+                                "minLength": 1,
+                                "description": "Opaque identifier of the user to retrieve, such as an id returned by list-users."
+                            },
+                            "includeDeleted": {
+                                "description": "Allow deactivated users to be returned as well as active users; defaults to false.",
+                                "default": false,
+                                "type": "boolean"
+                            }
+                        },
+                        "required": [
+                            "userId"
+                        ],
+                        "additionalProperties": false,
+                        "description": "Identify one Attention organization user and choose whether deactivated users are eligible."
+                    },
+                    "FunctionOutput_attention_getorganizationuser": {
+                        "type": "object",
+                        "properties": {
+                            "id": {
+                                "type": "string",
+                                "description": "Opaque unique user identifier."
+                            },
+                            "email": {
+                                "description": "User's email address, when supplied; null is preserved.",
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            },
+                            "roles": {
+                                "description": "Assigned roles as reported; empty and null are preserved rather than inferred from absence.",
+                                "anyOf": [
+                                    {
+                                        "type": "array",
+                                        "items": {
+                                            "type": "object",
+                                            "properties": {
+                                                "id": {
+                                                    "description": "Opaque role identifier from uuid.",
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ]
+                                                },
+                                                "name": {
+                                                    "description": "Role display name.",
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ]
+                                                },
+                                                "type": {
+                                                    "description": "Provider's role classification, preserved without a closed enumeration.",
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ]
+                                                }
+                                            },
+                                            "additionalProperties": false,
+                                            "description": "An assigned role."
+                                        }
+                                    },
+                                    {
+                                        "type": "null"
+                                    }
+                                ]
+                            },
+                            "teams": {
+                                "description": "Assigned teams and any embedded child-team hierarchy as reported.",
+                                "anyOf": [
+                                    {
+                                        "type": "array",
+                                        "items": {
+                                            "$ref": "#/definitions/__schema0"
+                                        }
+                                    },
+                                    {
+                                        "type": "null"
+                                    }
+                                ]
+                            },
+                            "botName": {
+                                "description": "Display name of the user's meeting bot.",
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            },
+                            "lastName": {
+                                "description": "User's family name, preserving Unicode and empty text.",
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            },
+                            "seatType": {
+                                "description": "Provider's seat classification; retained as an open string.",
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            },
+                            "settings": {
+                                "description": "Reported user meeting-assistant settings; omitted when unavailable, with missing individual settings left absent.",
+                                "anyOf": [
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "dealsEnabled": {
+                                                "description": "Reported deals feature setting.",
+                                                "type": [
+                                                    "boolean",
+                                                    "null"
+                                                ]
+                                            },
+                                            "joinWhenPeerIsHost": {
+                                                "description": "Reported bot-joining setting when a peer is host.",
+                                                "type": [
+                                                    "boolean",
+                                                    "null"
+                                                ]
+                                            },
+                                            "autoCalculateCrmFields": {
+                                                "description": "Reported automatic CRM-field calculation setting.",
+                                                "type": [
+                                                    "boolean",
+                                                    "null"
+                                                ]
+                                            },
+                                            "joinWhenIAmHostAndAlone": {
+                                                "description": "Reported bot-joining setting when the user is host and alone.",
+                                                "type": [
+                                                    "boolean",
+                                                    "null"
+                                                ]
+                                            },
+                                            "realTimeCapabilitiesOff": {
+                                                "description": "Reported realTimeCapabilitiesOFF flag; true means the disable flag is set, not an inference about entitlement.",
+                                                "type": [
+                                                    "boolean",
+                                                    "null"
+                                                ]
+                                            },
+                                            "joinWhenIAmHostWithPeers": {
+                                                "description": "Reported bot-joining setting when the user hosts with peers present.",
+                                                "type": [
+                                                    "boolean",
+                                                    "null"
+                                                ]
+                                            },
+                                            "joinWhenUnlicensedPeerIsHost": {
+                                                "description": "Reported bot-joining setting when an unlicensed peer is host.",
+                                                "type": [
+                                                    "boolean",
+                                                    "null"
+                                                ]
+                                            }
+                                        },
+                                        "additionalProperties": false
+                                    },
+                                    {
+                                        "type": "null"
+                                    }
+                                ]
+                            },
+                            "createdAt": {
+                                "description": "User creation instant normalized to UTC with Z, retaining fractional precision; omitted if unavailable.",
+                                "anyOf": [
+                                    {
+                                        "type": "string",
+                                        "format": "date-time",
+                                        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                    },
+                                    {
+                                        "type": "null"
+                                    }
+                                ]
+                            },
+                            "firstName": {
+                                "description": "User's given name, preserving Unicode and empty text.",
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            },
+                            "botImageUrl": {
+                                "description": "URL of the bot's profile image, without downloading the image.",
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            },
+                            "deactivatedAt": {
+                                "description": "User deactivation instant from deletedAt, normalized to UTC with Z; absence is not itself proof of active status.",
+                                "anyOf": [
+                                    {
+                                        "type": "string",
+                                        "format": "date-time",
+                                        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                    },
+                                    {
+                                        "type": "null"
+                                    }
+                                ]
+                            },
+                            "primaryTeamId": {
+                                "description": "Opaque identifier of the user's primary team.",
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            },
+                            "organizationRoleId": {
+                                "description": "Opaque identifier of the user's role in the organization.",
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            },
+                            "showReferralScreen": {
+                                "description": "Whether a referral screen is shown to this user.",
+                                "type": [
+                                    "boolean",
+                                    "null"
+                                ]
+                            },
+                            "transcriptLanguage": {
+                                "description": "Preferred transcript language code exactly as reported, without locale canonicalization.",
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            },
+                            "realTimeCapabilities": {
+                                "description": "Reported real-time transcription capability; distinct from the settings disable flag.",
+                                "type": [
+                                    "boolean",
+                                    "null"
+                                ]
+                            },
+                            "joinOutsideHostMeetings": {
+                                "description": "Whether the user can join meetings outside their host organization, as reported.",
+                                "type": [
+                                    "boolean",
+                                    "null"
+                                ]
+                            }
+                        },
+                        "required": [
+                            "id"
+                        ],
+                        "additionalProperties": false,
+                        "description": "The matching Attention organization user, with reported profile, roles, teams, and meeting-assistant settings.",
+                        "$id": "urn:nango:attention:get-organization-user:user",
+                        "definitions": {
+                            "__schema0": {
+                                "type": "object",
+                                "properties": {
+                                    "id": {
+                                        "description": "Opaque team identifier from uuid.",
+                                        "type": [
+                                            "string",
+                                            "null"
+                                        ]
+                                    },
+                                    "name": {
+                                        "description": "Team display name.",
+                                        "type": [
+                                            "string",
+                                            "null"
+                                        ]
+                                    },
+                                    "domain": {
+                                        "description": "Domain associated with the team; original spelling is preserved.",
+                                        "type": [
+                                            "string",
+                                            "null"
+                                        ]
+                                    },
+                                    "phrases": {
+                                        "description": "Keywords or phrases associated with this team.",
+                                        "anyOf": [
+                                            {
+                                                "type": "array",
+                                                "items": {
+                                                    "type": "string",
+                                                    "description": "A keyword or phrase associated with the team."
+                                                }
+                                            },
+                                            {
+                                                "type": "null"
+                                            }
+                                        ]
+                                    },
+                                    "parentTeamId": {
+                                        "description": "Opaque parent-team identifier when supplied.",
+                                        "type": [
+                                            "string",
+                                            "null"
+                                        ]
+                                    },
+                                    "organizationId": {
+                                        "description": "Opaque identifier of the team's organization.",
+                                        "type": [
+                                            "string",
+                                            "null"
+                                        ]
+                                    },
+                                    "slackConnection": {
+                                        "description": "Reported Slack connection metadata, not credentials.",
+                                        "anyOf": [
+                                            {
+                                                "type": "object",
+                                                "properties": {
+                                                    "id": {
+                                                        "description": "Opaque Slack connection identifier.",
+                                                        "type": [
+                                                            "string",
+                                                            "null"
+                                                        ]
+                                                    },
+                                                    "info": {
+                                                        "description": "Connected Slack workspace metadata when supplied.",
+                                                        "anyOf": [
+                                                            {
+                                                                "type": "object",
+                                                                "properties": {
+                                                                    "id": {
+                                                                        "description": "Opaque Slack team identifier.",
+                                                                        "type": [
+                                                                            "string",
+                                                                            "null"
+                                                                        ]
+                                                                    },
+                                                                    "name": {
+                                                                        "description": "Slack team display name.",
+                                                                        "type": [
+                                                                            "string",
+                                                                            "null"
+                                                                        ]
+                                                                    }
+                                                                },
+                                                                "additionalProperties": false
+                                                            },
+                                                            {
+                                                                "type": "null"
+                                                            }
+                                                        ]
+                                                    }
+                                                },
+                                                "additionalProperties": false
+                                            },
+                                            {
+                                                "type": "null"
+                                            }
+                                        ]
+                                    },
+                                    "consentEmailEnabled": {
+                                        "description": "Whether email consent is enabled for this team.",
+                                        "type": [
+                                            "boolean",
+                                            "null"
+                                        ]
+                                    },
+                                    "organizerJoinInternalMeetings": {
+                                        "description": "Whether team organizers can join internal meetings.",
+                                        "type": [
+                                            "boolean",
+                                            "null"
+                                        ]
+                                    },
+                                    "children": {
+                                        "description": "Embedded child teams; omitted, null, and an empty array remain distinct.",
+                                        "anyOf": [
+                                            {
+                                                "type": "array",
+                                                "items": {
+                                                    "description": "An embedded team.",
+                                                    "allOf": [
+                                                        {
+                                                            "$ref": "#/definitions/__schema0"
+                                                        }
+                                                    ]
+                                                }
+                                            },
+                                            {
+                                                "type": "null"
+                                            }
+                                        ]
+                                    }
+                                },
+                                "additionalProperties": false,
+                                "description": "An assigned or embedded team."
+                            }
+                        }
+                    }
+                }
+            },
+            "tags": {
+                "read_only_hint": "true",
+                "destructive_hint": "false",
+                "idempotent_hint": "true",
+                "instructions": "Use this when you know one user ID. Obtain IDs from `list-organization-users`; use that tool instead for email lookups, team filtering, or several users. Deactivated users are excluded unless includeDeleted is true. A not-found result can mean the user is absent, excluded, or not visible to the connection."
+            },
+            "filePath": "./attention/tools/get-organization-user.ts",
+            "version": "6f3dd7844cab89e60541415b8e2a1d7ef75f0a0bfd53ecdd819a9c80812b0efc",
+            "location": {
+                "js": "templates-zero/attention/tools/get-organization-user/6f3dd7844cab89e60541415b8e2a1d7ef75f0a0bfd53ecdd819a9c80812b0efc.cjs",
+                "ts": "templates-zero/attention/tools/get-organization-user/6f3dd7844cab89e60541415b8e2a1d7ef75f0a0bfd53ecdd819a9c80812b0efc.ts"
+            }
+        },
+        {
+            "type": "tool",
             "name": "get-scim-group",
             "integrationId": "attention",
             "description": "Get an identity-provider group's profile and reported members by its SCIM ID.",
@@ -9262,6 +9711,147 @@
             "location": {
                 "js": "templates-zero/attention/tools/get-super-agent-session-history/7a6d125ec82448d6ecb99102225e86937c931dadf0c2ef124699b5bba0c6629d.cjs",
                 "ts": "templates-zero/attention/tools/get-super-agent-session-history/7a6d125ec82448d6ecb99102225e86937c931dadf0c2ef124699b5bba0c6629d.ts"
+            }
+        },
+        {
+            "type": "tool",
+            "name": "get-team",
+            "integrationId": "attention",
+            "description": "Retrieve one team's identity, hierarchy, integration details and settings.",
+            "trigger": {
+                "kind": "http"
+            },
+            "requires": {
+                "connection": true,
+                "outbound": true,
+                "invoke": false
+            },
+            "capabilities": {
+                "usesRecords": false,
+                "usesCheckpoints": false,
+                "usesMetadata": false,
+                "usesOutbound": true,
+                "usesInvoke": false
+            },
+            "limits": {
+                "concurrency": {
+                    "perConnection": "max"
+                }
+            },
+            "input_schema_ref": "#/definitions/FunctionInput_attention_getteam",
+            "output_schema_ref": "#/definitions/FunctionOutput_attention_getteam",
+            "model_schema_refs": [],
+            "metadata_schema_ref": null,
+            "checkpoint_schema_ref": null,
+            "json_schema": {
+                "definitions": {
+                    "FunctionInput_attention_getteam": {
+                        "type": "object",
+                        "properties": {
+                            "teamId": {
+                                "type": "string",
+                                "minLength": 1,
+                                "description": "Team identifier from list-teams."
+                            }
+                        },
+                        "required": [
+                            "teamId"
+                        ],
+                        "additionalProperties": false,
+                        "description": "Identifies the Attention team to retrieve."
+                    },
+                    "FunctionOutput_attention_getteam": {
+                        "type": "object",
+                        "properties": {
+                            "id": {
+                                "type": "string",
+                                "description": "Team identifier."
+                            },
+                            "name": {
+                                "description": "Team display name when supplied.",
+                                "type": "string"
+                            },
+                            "domain": {
+                                "description": "Associated domain when supplied.",
+                                "type": "string"
+                            },
+                            "phrases": {
+                                "description": "Associated keywords or phrases when supplied.",
+                                "type": "array",
+                                "items": {
+                                    "type": "string"
+                                }
+                            },
+                            "children": {
+                                "description": "Nested child teams when supplied; empty preserved.",
+                                "type": "array",
+                                "items": {
+                                    "$ref": "#"
+                                }
+                            },
+                            "parentTeamId": {
+                                "description": "Parent team identifier; omitted when absent.",
+                                "type": "string"
+                            },
+                            "organizationId": {
+                                "description": "Owning organization identifier when supplied.",
+                                "type": "string"
+                            },
+                            "slackConnection": {
+                                "description": "Slack integration details when supplied.",
+                                "type": "object",
+                                "properties": {
+                                    "id": {
+                                        "description": "Slack connection identifier.",
+                                        "type": "string"
+                                    },
+                                    "info": {
+                                        "description": "Connected Slack workspace information.",
+                                        "type": "object",
+                                        "properties": {
+                                            "id": {
+                                                "description": "Slack workspace identifier.",
+                                                "type": "string"
+                                            },
+                                            "name": {
+                                                "description": "Workspace display name.",
+                                                "type": "string"
+                                            }
+                                        },
+                                        "additionalProperties": false
+                                    }
+                                },
+                                "additionalProperties": false
+                            },
+                            "consentEmailEnabled": {
+                                "description": "Whether email consent is enabled when supplied.",
+                                "type": "boolean"
+                            },
+                            "organizerJoinInternalMeetings": {
+                                "description": "Whether organizers can join internal meetings when supplied.",
+                                "type": "boolean"
+                            }
+                        },
+                        "required": [
+                            "id"
+                        ],
+                        "additionalProperties": false,
+                        "description": "An Attention team with its identity, hierarchy, integration details and settings.",
+                        "$id": "urn:nango:attention:get-team:team"
+                    }
+                }
+            },
+            "tags": {
+                "read_only_hint": "true",
+                "destructive_hint": "false",
+                "idempotent_hint": "true",
+                "instructions": "Use a team ID from `list-teams`. For member identities and roles, use `list-team-members` rather than relying on the team settings record."
+            },
+            "filePath": "./attention/tools/get-team.ts",
+            "version": "8370e91ba9c0cb3878e9afa20257481b8513191e6c18cbc2b8568cc2b1c7cf46",
+            "location": {
+                "js": "templates-zero/attention/tools/get-team/8370e91ba9c0cb3878e9afa20257481b8513191e6c18cbc2b8568cc2b1c7cf46.cjs",
+                "ts": "templates-zero/attention/tools/get-team/8370e91ba9c0cb3878e9afa20257481b8513191e6c18cbc2b8568cc2b1c7cf46.ts"
             }
         },
         {
@@ -12826,6 +13416,483 @@
             "location": {
                 "js": "templates-zero/attention/tools/list-organization-roles/e23fe4ed6fbd67a4410bb9bf90b204610e6dd690b57b0c58668b6b73777d8d1a.cjs",
                 "ts": "templates-zero/attention/tools/list-organization-roles/e23fe4ed6fbd67a4410bb9bf90b204610e6dd690b57b0c58668b6b73777d8d1a.ts"
+            }
+        },
+        {
+            "type": "tool",
+            "name": "list-organization-users",
+            "integrationId": "attention",
+            "description": "List users visible to the connection, optionally filtered by user identifiers, email addresses, or team. Optionally include deactivated users.",
+            "trigger": {
+                "kind": "http"
+            },
+            "requires": {
+                "connection": true,
+                "outbound": true,
+                "invoke": false
+            },
+            "capabilities": {
+                "usesRecords": false,
+                "usesCheckpoints": false,
+                "usesMetadata": false,
+                "usesOutbound": true,
+                "usesInvoke": false
+            },
+            "limits": {
+                "concurrency": {
+                    "perConnection": "max"
+                }
+            },
+            "input_schema_ref": "#/definitions/FunctionInput_attention_listorganizationusers",
+            "output_schema_ref": "#/definitions/FunctionOutput_attention_listorganizationusers",
+            "model_schema_refs": [],
+            "metadata_schema_ref": null,
+            "checkpoint_schema_ref": null,
+            "json_schema": {
+                "definitions": {
+                    "FunctionInput_attention_listorganizationusers": {
+                        "type": "object",
+                        "properties": {
+                            "emails": {
+                                "uniqueItems": true,
+                                "description": "Email addresses to match using Attention's email matching rules; omit to leave this filter unset.",
+                                "minItems": 1,
+                                "type": "array",
+                                "items": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "description": "An email address supplied to Attention's matcher."
+                                }
+                            },
+                            "teamId": {
+                                "description": "Opaque team identifier restricting the directory results; omit for no team restriction.",
+                                "type": "string",
+                                "minLength": 1
+                            },
+                            "userIds": {
+                                "uniqueItems": true,
+                                "description": "User identifiers to match; omit to leave the identifier filter unset. Identifiers are opaque.",
+                                "minItems": 1,
+                                "type": "array",
+                                "items": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "description": "An opaque user identifier to match."
+                                }
+                            },
+                            "includeDeleted": {
+                                "default": false,
+                                "description": "Whether to include deactivated users as well as active users. Defaults to false.",
+                                "type": "boolean"
+                            }
+                        },
+                        "additionalProperties": false,
+                        "description": "Optional filters for the Attention organization directory."
+                    },
+                    "FunctionOutput_attention_listorganizationusers": {
+                        "type": "object",
+                        "properties": {
+                            "items": {
+                                "type": "array",
+                                "items": {
+                                    "type": "object",
+                                    "properties": {
+                                        "id": {
+                                            "type": "string",
+                                            "description": "Opaque unique user identifier."
+                                        },
+                                        "email": {
+                                            "description": "User's email address, when supplied; null is preserved.",
+                                            "type": [
+                                                "string",
+                                                "null"
+                                            ]
+                                        },
+                                        "roles": {
+                                            "description": "Assigned roles as reported; empty and null are preserved rather than inferred from absence.",
+                                            "anyOf": [
+                                                {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "object",
+                                                        "properties": {
+                                                            "id": {
+                                                                "description": "Opaque role identifier from uuid.",
+                                                                "type": [
+                                                                    "string",
+                                                                    "null"
+                                                                ]
+                                                            },
+                                                            "name": {
+                                                                "description": "Role display name.",
+                                                                "type": [
+                                                                    "string",
+                                                                    "null"
+                                                                ]
+                                                            },
+                                                            "type": {
+                                                                "description": "Provider's role classification, preserved without a closed enumeration.",
+                                                                "type": [
+                                                                    "string",
+                                                                    "null"
+                                                                ]
+                                                            }
+                                                        },
+                                                        "additionalProperties": false,
+                                                        "description": "A role assigned to a directory user."
+                                                    }
+                                                },
+                                                {
+                                                    "type": "null"
+                                                }
+                                            ]
+                                        },
+                                        "teams": {
+                                            "description": "Assigned teams and any embedded child-team hierarchy as reported.",
+                                            "anyOf": [
+                                                {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "$ref": "#/definitions/__schema0"
+                                                    }
+                                                },
+                                                {
+                                                    "type": "null"
+                                                }
+                                            ]
+                                        },
+                                        "botName": {
+                                            "description": "Display name of the user's meeting bot.",
+                                            "type": [
+                                                "string",
+                                                "null"
+                                            ]
+                                        },
+                                        "lastName": {
+                                            "description": "User's family name, preserving Unicode and empty text.",
+                                            "type": [
+                                                "string",
+                                                "null"
+                                            ]
+                                        },
+                                        "seatType": {
+                                            "description": "Provider's seat classification; retained as an open string.",
+                                            "type": [
+                                                "string",
+                                                "null"
+                                            ]
+                                        },
+                                        "settings": {
+                                            "description": "Reported user meeting-assistant settings; omitted when unavailable, with missing individual settings left absent.",
+                                            "anyOf": [
+                                                {
+                                                    "type": "object",
+                                                    "properties": {
+                                                        "dealsEnabled": {
+                                                            "description": "Reported deals feature setting.",
+                                                            "type": [
+                                                                "boolean",
+                                                                "null"
+                                                            ]
+                                                        },
+                                                        "joinWhenPeerIsHost": {
+                                                            "description": "Reported bot-joining setting when a peer is host.",
+                                                            "type": [
+                                                                "boolean",
+                                                                "null"
+                                                            ]
+                                                        },
+                                                        "autoCalculateCrmFields": {
+                                                            "description": "Reported automatic CRM-field calculation setting.",
+                                                            "type": [
+                                                                "boolean",
+                                                                "null"
+                                                            ]
+                                                        },
+                                                        "joinWhenIAmHostAndAlone": {
+                                                            "description": "Reported bot-joining setting when the user is host and alone.",
+                                                            "type": [
+                                                                "boolean",
+                                                                "null"
+                                                            ]
+                                                        },
+                                                        "realTimeCapabilitiesOff": {
+                                                            "description": "Reported realTimeCapabilitiesOFF flag; true means the disable flag is set, not an inference about entitlement.",
+                                                            "type": [
+                                                                "boolean",
+                                                                "null"
+                                                            ]
+                                                        },
+                                                        "joinWhenIAmHostWithPeers": {
+                                                            "description": "Reported bot-joining setting when the user hosts with peers present.",
+                                                            "type": [
+                                                                "boolean",
+                                                                "null"
+                                                            ]
+                                                        },
+                                                        "joinWhenUnlicensedPeerIsHost": {
+                                                            "description": "Reported bot-joining setting when an unlicensed peer is host.",
+                                                            "type": [
+                                                                "boolean",
+                                                                "null"
+                                                            ]
+                                                        }
+                                                    },
+                                                    "additionalProperties": false
+                                                },
+                                                {
+                                                    "type": "null"
+                                                }
+                                            ]
+                                        },
+                                        "createdAt": {
+                                            "description": "User creation instant normalized to UTC with Z, retaining fractional precision; omitted if unavailable.",
+                                            "anyOf": [
+                                                {
+                                                    "type": "string",
+                                                    "format": "date-time",
+                                                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                                },
+                                                {
+                                                    "type": "null"
+                                                }
+                                            ]
+                                        },
+                                        "firstName": {
+                                            "description": "User's given name, preserving Unicode and empty text.",
+                                            "type": [
+                                                "string",
+                                                "null"
+                                            ]
+                                        },
+                                        "botImageUrl": {
+                                            "description": "URL of the bot's profile image, without downloading the image.",
+                                            "type": [
+                                                "string",
+                                                "null"
+                                            ]
+                                        },
+                                        "deactivatedAt": {
+                                            "description": "User deactivation instant from deletedAt, normalized to UTC with Z; absence is not itself proof of active status.",
+                                            "anyOf": [
+                                                {
+                                                    "type": "string",
+                                                    "format": "date-time",
+                                                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                                },
+                                                {
+                                                    "type": "null"
+                                                }
+                                            ]
+                                        },
+                                        "primaryTeamId": {
+                                            "description": "Opaque identifier of the user's primary team.",
+                                            "type": [
+                                                "string",
+                                                "null"
+                                            ]
+                                        },
+                                        "organizationRoleId": {
+                                            "description": "Opaque identifier of the user's role in the organization.",
+                                            "type": [
+                                                "string",
+                                                "null"
+                                            ]
+                                        },
+                                        "showReferralScreen": {
+                                            "description": "Whether a referral screen is shown to this user.",
+                                            "type": [
+                                                "boolean",
+                                                "null"
+                                            ]
+                                        },
+                                        "transcriptLanguage": {
+                                            "description": "Preferred transcript language code exactly as reported, without locale canonicalization.",
+                                            "type": [
+                                                "string",
+                                                "null"
+                                            ]
+                                        },
+                                        "realTimeCapabilities": {
+                                            "description": "Reported real-time transcription capability; distinct from the settings disable flag.",
+                                            "type": [
+                                                "boolean",
+                                                "null"
+                                            ]
+                                        },
+                                        "joinOutsideHostMeetings": {
+                                            "description": "Whether the user can join meetings outside their host organization, as reported.",
+                                            "type": [
+                                                "boolean",
+                                                "null"
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "id"
+                                    ],
+                                    "additionalProperties": false,
+                                    "description": "An organization user visible to the connection."
+                                },
+                                "description": "Users returned by this directory request; an empty array means no users matched."
+                            }
+                        },
+                        "required": [
+                            "items"
+                        ],
+                        "additionalProperties": false,
+                        "$id": "urn:nango:attention:list-organization-users:output",
+                        "description": "The user collection returned by one Attention directory request.",
+                        "definitions": {
+                            "__schema0": {
+                                "description": "A team and its reported child-team hierarchy.",
+                                "type": "object",
+                                "properties": {
+                                    "id": {
+                                        "description": "Opaque team identifier from uuid.",
+                                        "type": [
+                                            "string",
+                                            "null"
+                                        ]
+                                    },
+                                    "name": {
+                                        "description": "Team display name.",
+                                        "type": [
+                                            "string",
+                                            "null"
+                                        ]
+                                    },
+                                    "domain": {
+                                        "description": "Domain associated with the team; original spelling is preserved.",
+                                        "type": [
+                                            "string",
+                                            "null"
+                                        ]
+                                    },
+                                    "phrases": {
+                                        "description": "Keywords or phrases associated with this team.",
+                                        "anyOf": [
+                                            {
+                                                "type": "array",
+                                                "items": {
+                                                    "type": "string",
+                                                    "description": "A keyword or phrase associated with the team."
+                                                }
+                                            },
+                                            {
+                                                "type": "null"
+                                            }
+                                        ]
+                                    },
+                                    "parentTeamId": {
+                                        "description": "Opaque parent-team identifier when supplied.",
+                                        "type": [
+                                            "string",
+                                            "null"
+                                        ]
+                                    },
+                                    "organizationId": {
+                                        "description": "Opaque identifier of the team's organization.",
+                                        "type": [
+                                            "string",
+                                            "null"
+                                        ]
+                                    },
+                                    "slackConnection": {
+                                        "description": "Reported Slack connection metadata, not credentials.",
+                                        "anyOf": [
+                                            {
+                                                "type": "object",
+                                                "properties": {
+                                                    "id": {
+                                                        "description": "Opaque Slack connection identifier.",
+                                                        "type": [
+                                                            "string",
+                                                            "null"
+                                                        ]
+                                                    },
+                                                    "info": {
+                                                        "description": "Connected Slack workspace metadata when supplied.",
+                                                        "anyOf": [
+                                                            {
+                                                                "type": "object",
+                                                                "properties": {
+                                                                    "id": {
+                                                                        "description": "Opaque Slack team identifier.",
+                                                                        "type": [
+                                                                            "string",
+                                                                            "null"
+                                                                        ]
+                                                                    },
+                                                                    "name": {
+                                                                        "description": "Slack team display name.",
+                                                                        "type": [
+                                                                            "string",
+                                                                            "null"
+                                                                        ]
+                                                                    }
+                                                                },
+                                                                "additionalProperties": false
+                                                            },
+                                                            {
+                                                                "type": "null"
+                                                            }
+                                                        ]
+                                                    }
+                                                },
+                                                "additionalProperties": false
+                                            },
+                                            {
+                                                "type": "null"
+                                            }
+                                        ]
+                                    },
+                                    "consentEmailEnabled": {
+                                        "description": "Whether email consent is enabled for this team.",
+                                        "type": [
+                                            "boolean",
+                                            "null"
+                                        ]
+                                    },
+                                    "organizerJoinInternalMeetings": {
+                                        "description": "Whether team organizers can join internal meetings.",
+                                        "type": [
+                                            "boolean",
+                                            "null"
+                                        ]
+                                    },
+                                    "children": {
+                                        "description": "Embedded child teams; omitted, null, and an empty array remain distinct.",
+                                        "anyOf": [
+                                            {
+                                                "type": "array",
+                                                "items": {
+                                                    "$ref": "#/definitions/__schema0"
+                                                }
+                                            },
+                                            {
+                                                "type": "null"
+                                            }
+                                        ]
+                                    }
+                                },
+                                "additionalProperties": false
+                            }
+                        }
+                    }
+                }
+            },
+            "tags": {
+                "read_only_hint": "true",
+                "destructive_hint": "false",
+                "idempotent_hint": "true",
+                "instructions": "Use this to browse users or find users by email or team. Use `get-organization-user` when you already know one user ID. Returned user IDs can be used for subsequent user-specific tasks. This returns the collection supplied by one directory request; no page-size or continuation controls are documented. Deactivated users are excluded unless requested."
+            },
+            "filePath": "./attention/tools/list-organization-users.ts",
+            "version": "4d448cb0af39592166661e3b42a882a6ded0abba2f5761970213c0bb7f04fa36",
+            "location": {
+                "js": "templates-zero/attention/tools/list-organization-users/4d448cb0af39592166661e3b42a882a6ded0abba2f5761970213c0bb7f04fa36.cjs",
+                "ts": "templates-zero/attention/tools/list-organization-users/4d448cb0af39592166661e3b42a882a6ded0abba2f5761970213c0bb7f04fa36.ts"
             }
         },
         {

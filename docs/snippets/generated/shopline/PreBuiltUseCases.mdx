@@ -1,3 +1,113 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-customers` | Customer profile records including names, contact data, lifecycle state, birthday, tags, order summary, and marketing-consent information. | [Sync](/guides/syncs/sync-functions) |
+| `sync-draft-orders` | Make draft-order identities, lifecycle, product lines, customer associations, notes, and invoice links available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-fulfillment-orders` | Make fulfillment allocations for configured store locations available as records with parent identity, state, and fulfillable lines. | [Sync](/guides/syncs/sync-functions) |
+| `sync-fulfillments` | Make shipments for a configured selection of orders available with lifecycle state and current tracking entries. | [Sync](/guides/syncs/sync-functions) |
+| `sync-inventory-levels` | Make available stock for configured inventory items and optional locations available as exact item/location records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-locations` | Make store locations, including address, contact information, and operational flags, available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-orders` | Make store order identities, lifecycle and payment summaries, exact monetary totals, and product snapshots available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-price-rules` | Make discount price rules and their eligibility, limits, thresholds, and combination settings available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-products` | Replicate the connected store's products, including variants, media, lifecycle state and catalog descriptions. | [Sync](/guides/syncs/sync-functions) |
+| `sync-refunds` | Replicate store refund records with parent orders, refunded lines and payment processing outcomes. | [Sync](/guides/syncs/sync-functions) |
+| `add-inventory-item-to-location` | Associate an inventory item with a location, optionally switching inventory calculation to that location. | [Tool](/guides/tools/customize-tools) |
+| `add-product-to-collection` | Associate one existing product with an existing collection, returning its membership. | [Tool](/guides/tools/customize-tools) |
+| `batch-add-products-to-manual-collection` | Add up to 50 existing products to one manual collection in a native batch request. | [Tool](/guides/tools/customize-tools) |
+| `batch-create-fulfillments` | Create a fulfillment covering selected lines from up to ten fulfillment orders of the same parent order. The provider returns an aggregate shipment, not per-allocation successes. | [Tool](/guides/tools/customize-tools) |
+| `batch-get-customer-addresses` | Get addresses for up to 50 customers in one native query, retaining customer grouping. | [Tool](/guides/tools/customize-tools) |
+| `batch-get-inventory-items` | Get inventory metadata for up to fifty known inventory-item identifiers in one native lookup. | [Tool](/guides/tools/customize-tools) |
+| `batch-get-manual-collections` | Get up to 50 known manual collections using a native multiple-ID query. | [Tool](/guides/tools/customize-tools) |
+| `batch-get-orders` | Get current order summaries for up to 100 known system order IDs through a native multiple-ID query. | [Tool](/guides/tools/customize-tools) |
+| `batch-get-product-images` | Get up to 50 known image records for one product using a native multiple-ID filter. | [Tool](/guides/tools/customize-tools) |
+| `cancel-fulfillment` | Cancel an existing fulfillment shipment without deleting its parent order. | [Tool](/guides/tools/customize-tools) |
+| `cancel-order` | Cancel an order with explicit inventory-restocking, refund-method, amount, and email choices. | [Tool](/guides/tools/customize-tools) |
+| `create-customer` | Create a customer profile without accepting a password, including names, tags, birthday, and marketing-consent records. | [Tool](/guides/tools/customize-tools) |
+| `create-customer-address` | Create an address for an existing customer, optionally making it the default. | [Tool](/guides/tools/customize-tools) |
+| `create-discount-code` | Create a checkout discount code under an existing price rule. | [Tool](/guides/tools/customize-tools) |
+| `create-draft-order` | Create a customer draft order with products, inventory handling, and optional customer, shipping, discount, and payment details. | [Tool](/guides/tools/customize-tools) |
+| `create-fulfillment` | Create a fulfillment for selected product quantities in one fulfillment order. | [Tool](/guides/tools/customize-tools) |
+| `create-gift-card` | Create a stored-value gift card, optionally assigning an owner and recipient delivery information. | [Tool](/guides/tools/customize-tools) |
+| `create-manual-collection` | Create a manual product collection with optional imagery, presentation settings, and an ordered set of up to 500 products. | [Tool](/guides/tools/customize-tools) |
+| `create-order` | Create an order with product snapshots, explicit pricing, buyer information, inventory handling, and optional buyer emails. | [Tool](/guides/tools/customize-tools) |
+| `create-order-from-draft` | Convert a prepared draft order into an order. | [Tool](/guides/tools/customize-tools) |
+| `create-price-rule` | Create a discount-code price rule for percentage, fixed-amount, Buy X Get Y, or free-shipping discounts. | [Tool](/guides/tools/customize-tools) |
+| `create-product` | Create a product with catalog text, lifecycle state, media URLs, options and variants. | [Tool](/guides/tools/customize-tools) |
+| `create-product-image` | Create a product image from a URL, optionally associating it with a variant. | [Tool](/guides/tools/customize-tools) |
+| `create-product-variant` | Create a variant with option values, prices, image, and tax, shipping, weight, and inventory settings for an existing product. | [Tool](/guides/tools/customize-tools) |
+| `create-refund` | Issue an order refund with explicit payment allocations, optional refunded product lines, shipping, restocking choices and customer notification. | [Tool](/guides/tools/customize-tools) |
+| `create-return` | Create a return for fulfilled order products with quantities, reasons, occurrence time and an explicit customer-notification choice. | [Tool](/guides/tools/customize-tools) |
+| `create-smart-collection` | Create an automatically populated product collection using inclusion rules and storefront presentation settings. | [Tool](/guides/tools/customize-tools) |
+| `delete-customer` | Delete a customer's information by ID and return the provider's remaining summary. Recoverability and order-deletion effects are not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-customer-address` | Delete one customer's address. No restoration mechanism is promised. | [Tool](/guides/tools/customize-tools) |
+| `delete-discount-code` | Delete a checkout discount code under its price rule without deleting the rule. No undo is documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-draft-order` | Delete a draft order from the connected store. Recovery is not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-manual-collection` | Delete a specific manual collection from the store. | [Tool](/guides/tools/customize-tools) |
+| `delete-price-rule` | Delete an existing discount-code price rule by ID. | [Tool](/guides/tools/customize-tools) |
+| `delete-product` | Delete a product by ID. Recovery and cascade behavior are not documented; treat deletion as nonrecoverable through these tools. | [Tool](/guides/tools/customize-tools) |
+| `delete-product-image` | Delete an image resource from a product. | [Tool](/guides/tools/customize-tools) |
+| `delete-product-variant` | Delete a variant from its parent product. | [Tool](/guides/tools/customize-tools) |
+| `delete-smart-collection` | Delete a smart collection's identity and configuration. No recovery is documented through these tools. | [Tool](/guides/tools/customize-tools) |
+| `get-customer` | Get a customer's profile, order summary, marketing consent, and address summary by ID. | [Tool](/guides/tools/customize-tools) |
+| `get-customer-address` | Get one address by its customer and address IDs. | [Tool](/guides/tools/customize-tools) |
+| `get-discount-code` | Get one checkout discount code and its usage information by code ID and price rule ID. | [Tool](/guides/tools/customize-tools) |
+| `get-draft-order` | Look up one draft order by its identifier. | [Tool](/guides/tools/customize-tools) |
+| `get-fulfillment` | Get a fulfillment shipment by order and fulfillment identifiers. | [Tool](/guides/tools/customize-tools) |
+| `get-fulfillment-order` | Get one fulfillment order and its fulfillable product lines. | [Tool](/guides/tools/customize-tools) |
+| `get-gift-card` | Get a gift card's balance, owner, expiration, and gifting information without requiring its redemption code. | [Tool](/guides/tools/customize-tools) |
+| `get-inventory-item` | Get an inventory item's SKU, cost, tracking settings, variant reference, and customs information. | [Tool](/guides/tools/customize-tools) |
+| `get-inventory-level` | Get available stock for one inventory item at one location. | [Tool](/guides/tools/customize-tools) |
+| `get-location` | Get the address, contact information, and operational flags of a store location. | [Tool](/guides/tools/customize-tools) |
+| `get-manual-collection` | Get a manual collection's content, presentation, sorting, and publication details by ID. | [Tool](/guides/tools/customize-tools) |
+| `get-order` | Get an order's current details by its system order ID. | [Tool](/guides/tools/customize-tools) |
+| `get-order-transaction` | Get one payment transaction by its ID and parent order ID. | [Tool](/guides/tools/customize-tools) |
+| `get-price-rule` | Get discount calculation, eligibility, usage limits, and combination settings for one price rule. | [Tool](/guides/tools/customize-tools) |
+| `get-product` | Get a product and its variants, options, and media by its store-scoped ID. | [Tool](/guides/tools/customize-tools) |
+| `get-product-image` | Get image metadata and a usable image URL for a known product image. | [Tool](/guides/tools/customize-tools) |
+| `get-product-variant` | Get a variant's SKU, options, prices, image, weight, tax, shipping, and inventory settings by variant ID. | [Tool](/guides/tools/customize-tools) |
+| `get-refund` | Get a refund associated with a known order, including its item and payment outcomes. | [Tool](/guides/tools/customize-tools) |
+| `get-refund-calculation` | Calculate a trial refund for selected order lines and shipping, including suggested payment allocations and refundable limits, without issuing the refund. | [Tool](/guides/tools/customize-tools) |
+| `get-return` | Get a return by its ID, optionally verifying its parent order. | [Tool](/guides/tools/customize-tools) |
+| `get-smart-collection` | Get a rule-based product collection, its matching logic, storefront settings and presentation. | [Tool](/guides/tools/customize-tools) |
+| `list-customer-addresses` | List the addresses returned for one customer, optionally restricted by address category. | [Tool](/guides/tools/customize-tools) |
+| `list-customers` | List one page of store customer profiles, optionally filtered by IDs or inclusive creation and update times. | [Tool](/guides/tools/customize-tools) |
+| `list-discount-codes` | List the discount codes returned for one price rule, up to SHOPLINE's 10,000-code response ceiling. | [Tool](/guides/tools/customize-tools) |
+| `list-draft-orders` | Return one page of draft orders, optionally filtered by IDs, checkout numbers, status, or update interval. | [Tool](/guides/tools/customize-tools) |
+| `list-fulfillment-orders` | List the fulfillment orders belonging to one order. | [Tool](/guides/tools/customize-tools) |
+| `list-fulfillment-orders-at-locations` | Browse one page of fulfillment allocations across orders at selected locations, optionally filtered by assignment status. | [Tool](/guides/tools/customize-tools) |
+| `list-fulfillments` | List an order's fulfillment shipments and current tracking information. | [Tool](/guides/tools/customize-tools) |
+| `list-gift-cards` | Browse one page of gift cards with status, creation, and expiration filters. | [Tool](/guides/tools/customize-tools) |
+| `list-inventory-levels` | List available stock quantities for selected inventory items, optionally restricted to locations. | [Tool](/guides/tools/customize-tools) |
+| `list-locations` | List all store locations with their addresses and operational flags. | [Tool](/guides/tools/customize-tools) |
+| `list-manual-collections` | List one page of manual collections, optionally filtered by title, handle, IDs, or update time. | [Tool](/guides/tools/customize-tools) |
+| `list-order-refunds` | List the refunds returned for one order, up to a requested maximum of 250. | [Tool](/guides/tools/customize-tools) |
+| `list-order-returns` | List the return records associated with a known order. | [Tool](/guides/tools/customize-tools) |
+| `list-order-transactions` | List payment transactions using either an order ID or an order number, preserving provider payment and failure states. | [Tool](/guides/tools/customize-tools) |
+| `list-orders` | List one page of order details with optional text, buyer, lifecycle, location, contract, and time filters. | [Tool](/guides/tools/customize-tools) |
+| `list-price-rules` | List one page of discount price rule summaries filtered by creation, update, start, end, or usage count. | [Tool](/guides/tools/customize-tools) |
+| `list-product-collection-relationships` | List one page of product memberships in collections, optionally restricted to a product or collection. | [Tool](/guides/tools/customize-tools) |
+| `list-product-images` | List image URLs and metadata for one product. | [Tool](/guides/tools/customize-tools) |
+| `list-product-variants` | List one page of variants and their product, pricing, option, and inventory information for one product. | [Tool](/guides/tools/customize-tools) |
+| `list-products` | List one page of products using catalog, lifecycle, and creation or update-time criteria. | [Tool](/guides/tools/customize-tools) |
+| `list-refunds` | List one page of store refunds within SHOPLINE's creation-time query window. | [Tool](/guides/tools/customize-tools) |
+| `list-smart-collections` | List one page of rule-based product collections, optionally filtered by identity, title or update time. | [Tool](/guides/tools/customize-tools) |
+| `remove-product-from-collection` | Remove a product's membership in a collection using the relationship ID, without deleting either resource. | [Tool](/guides/tools/customize-tools) |
+| `search-customers` | Find one page of customers through fuzzy contact/name/address text or typed customer criteria. | [Tool](/guides/tools/customize-tools) |
+| `update-customer` | Partially update a customer's profile and marketing consent without changing passwords or replacing addresses. | [Tool](/guides/tools/customize-tools) |
+| `update-customer-address` | Partially modify a customer address, including its default status, or clear optional text values with empty strings. | [Tool](/guides/tools/customize-tools) |
+| `update-discount-code` | Change the checkout text of an existing discount code while retaining its price rule. | [Tool](/guides/tools/customize-tools) |
+| `update-draft-order` | Replace a draft's product list and inventory settings, and optionally modify its note, customer, shipping address, discount, and shipping method. | [Tool](/guides/tools/customize-tools) |
+| `update-fulfillment-tracking` | Replace a fulfillment's tracking entries and optionally notify the customer by email. | [Tool](/guides/tools/customize-tools) |
+| `update-gift-card` | Modify a gift card's balance, note, expiration, unassigned owner, or gifting information. | [Tool](/guides/tools/customize-tools) |
+| `update-inventory-item` | Partially modify an inventory item's SKU, cost, inventory tracking, or shipping requirement. | [Tool](/guides/tools/customize-tools) |
+| `update-inventory-level` | Replace the available stock count for one inventory item at one location. | [Tool](/guides/tools/customize-tools) |
+| `update-inventory-level-by-adjustment` | Increase or decrease available units for an inventory item at a location by a signed adjustment. | [Tool](/guides/tools/customize-tools) |
+| `update-manual-collection` | Partially update manual collection content, images, page presentation, sorting, or ordered product associations. SEO information is not changed. | [Tool](/guides/tools/customize-tools) |
+| `update-order` | Partially update buyer contact, customer reference, order or line-item tags, merchant note logs, and shipping address on an order. | [Tool](/guides/tools/customize-tools) |
+| `update-price-rule` | Partially modify a price rule while preserving unspecified discount settings through a read-merge-write. | [Tool](/guides/tools/customize-tools) |
+| `update-product` | Partially modify product information, including publishing, unpublishing, archiving, visibility, classification, variants and media. | [Tool](/guides/tools/customize-tools) |
+| `update-product-image` | Update an existing product image's alternative text, variant association, or position. | [Tool](/guides/tools/customize-tools) |
+| `update-product-variant` | Partially modify variant options, prices, image, and tax, shipping, weight, or inventory settings while preserving omitted values. | [Tool](/guides/tools/customize-tools) |
+| `update-return-status-to-closed` | Close an existing return, optionally requesting a customer notification. No reopening operation is exposed. | [Tool](/guides/tools/customize-tools) |
+| `update-smart-collection` | Partially change a smart collection's matching rules, storefront sorting and presentation without replacing its identity. | [Tool](/guides/tools/customize-tools) |

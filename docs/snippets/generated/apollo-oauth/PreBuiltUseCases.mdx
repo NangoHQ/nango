@@ -2,35 +2,63 @@
 
 | Function name | Description | Type |
 | - | - | - |
-| `bulk-enrich-people` | Bulk enrich people by emails or IDs. Supports up to 10 people per request. | [Tool](/guides/tools/customize-tools) |
-| `create-account` | Create an account in Apollo. | [Tool](/guides/tools/customize-tools) |
-| `create-contact` | Create a contact in Apollo. | [Tool](/guides/tools/customize-tools) |
-| `create-opportunity` | Create an opportunity in Apollo | [Tool](/guides/tools/customize-tools) |
-| `create-task` | Create a task in Apollo | [Tool](/guides/tools/customize-tools) |
-| `delete-account` | Delete or archive an account in Apollo by setting its existence_level to none | [Tool](/guides/tools/customize-tools) |
-| `delete-contact` | Delete or archive a contact in Apollo | [Tool](/guides/tools/customize-tools) |
-| `delete-opportunity` | Archive (soft-delete) an opportunity in Apollo by marking it as closed. | [Tool](/guides/tools/customize-tools) |
-| `enrich-organization` | Enrich an organization by domain or Apollo ID | [Tool](/guides/tools/customize-tools) |
-| `enrich-person` | Enrich a person by email or Apollo ID | [Tool](/guides/tools/customize-tools) |
-| `get-account` | Retrieve a single account from Apollo. | [Tool](/guides/tools/customize-tools) |
-| `get-contact` | Retrieve a single contact from Apollo. | [Tool](/guides/tools/customize-tools) |
-| `get-opportunity` | Retrieve a single opportunity from Apollo. | [Tool](/guides/tools/customize-tools) |
-| `list-accounts` | List accounts from Apollo. | [Tool](/guides/tools/customize-tools) |
-| `list-contacts` | List contacts from Apollo. | [Tool](/guides/tools/customize-tools) |
-| `list-opportunities` | List opportunities from Apollo. | [Tool](/guides/tools/customize-tools) |
-| `list-sequences` | List sequences from Apollo. | [Tool](/guides/tools/customize-tools) |
-| `list-tasks` | List tasks from Apollo | [Tool](/guides/tools/customize-tools) |
-| `list-users` | List users (team members) in the Apollo organisation. | [Tool](/guides/tools/customize-tools) |
-| `remove-contact-from-sequence` | Remove or stop one or more contacts from an Apollo sequence. | [Tool](/guides/tools/customize-tools) |
-| `search-organizations` | Search Apollo organization records. | [Tool](/guides/tools/customize-tools) |
-| `search-people` | Search Apollo people records | [Tool](/guides/tools/customize-tools) |
-| `update-account` | Update an account in Apollo | [Tool](/guides/tools/customize-tools) |
-| `update-contact` | Update a contact in Apollo. | [Tool](/guides/tools/customize-tools) |
-| `update-opportunity` | Update an opportunity in Apollo. | [Tool](/guides/tools/customize-tools) |
-| `update-task` | Update a task in Apollo. Note: Due to OAuth limitations, the original task cannot be directly modified or deleted. A new task is created with the updated fields, and the original task should be manually deleted in the Apollo UI. | [Tool](/guides/tools/customize-tools) |
-| `accounts` | Sync accounts from Apollo | [Sync](/guides/syncs/sync-functions) |
-| `contacts` | Sync contacts from Apollo | [Sync](/guides/syncs/sync-functions) |
-| `opportunities` | Sync opportunities from Apollo | [Sync](/guides/syncs/sync-functions) |
-| `organization-search` | Sync organizations matching saved Apollo filters | [Sync](/guides/syncs/sync-functions) |
-| `sequences` | Sync sequences from Apollo. | [Sync](/guides/syncs/sync-functions) |
-| `tasks` | Sync tasks from Apollo. | [Sync](/guides/syncs/sync-functions) |
+| `sync-accounts` | Make the team's saved company accounts available with ownership, stage, contact counts, and custom field data. These are saved accounts, not prospect organizations. | [Sync](/guides/syncs/sync-functions) |
+| `sync-calls` | Make the team's searchable Apollo dialer call records available with associations, status, timing, duration, and notes. Requires master API key access. | [Sync](/guides/syncs/sync-functions) |
+| `sync-contacts` | Make the workspace's saved contacts available with contact details, account, ownership, stage, lists, and custom values. Apollo's search visibility and display limits apply to the source dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-conversations` | Make visible recorded-conversation records available with summaries, transcripts, participants, associations, and recording links when accessible. AI-insight detail records may consume credits. | [Sync](/guides/syncs/sync-functions) |
+| `sync-deal-stages` | Make deal-stage definitions available for interpreting pipeline, forecast, probability, and lifecycle values. | [Sync](/guides/syncs/sync-functions) |
+| `sync-deals` | Make the workspace's sales deals available with financial, ownership, account, stage, lifecycle, forecast, and custom-value fields. | [Sync](/guides/syncs/sync-functions) |
+| `sync-outreach-emails` | Make outreach email identities, subjects, lifecycle states, recipient/sequence references and available scheduled/completion instants available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-sequences` | Make team sequence identities, lifecycle states, ownership, schedule references and available aggregate engagement counts available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-tasks` | Make team sales tasks available with action, lifecycle, priority, assignment, contact/account/sequence/deal references, due instant and note. | [Sync](/guides/syncs/sync-functions) |
+| `sync-users` | Workspace user directory with assignment IDs, names, email addresses, permission references, and deleted flags. | [Sync](/guides/syncs/sync-functions) |
+| `add-contact-to-sequence` | Enroll one saved contact in a sequence with chosen sending mailboxes, safeguards, and optional scheduled unpausing. | [Tool](/guides/tools/customize-tools) |
+| `add-record-to-lists` | Add one saved contact or account to up to five named lists, creating missing lists for that record type. | [Tool](/guides/tools/customize-tools) |
+| `create-account` | Create a new saved company account without deduplicating against existing accounts. | [Tool](/guides/tools/customize-tools) |
+| `create-call` | Log a call made through an external calling system in Apollo without dialing anyone. | [Tool](/guides/tools/customize-tools) |
+| `create-contact` | Create a new saved contact without overwriting an existing match. | [Tool](/guides/tools/customize-tools) |
+| `create-deal` | Create a sales deal with optional account, ownership, monetary value, stage, estimated close date, and custom fields. | [Tool](/guides/tools/customize-tools) |
+| `create-email-draft` | Create an unsent email for a saved contact, or an unsent reply within an existing Apollo email thread. | [Tool](/guides/tools/customize-tools) |
+| `create-organization-enrichment` | Match an organization and retrieve available firmographic, location, technology, and hierarchy data. A match can consume credits. | [Tool](/guides/tools/customize-tools) |
+| `create-person-enrichment` | Match a person from known identity evidence and retrieve available demographic and contact data, optionally starting phone or waterfall discovery. | [Tool](/guides/tools/customize-tools) |
+| `create-task` | Create a sales-action task for a saved contact and assigned team user. Identical requests create additional tasks. | [Tool](/guides/tools/customize-tools) |
+| `get-account` | Retrieve a saved company account by its Apollo account ID. | [Tool](/guides/tools/customize-tools) |
+| `get-contact` | Get one saved contact with identity, ownership, stage, contact details, and custom values. | [Tool](/guides/tools/customize-tools) |
+| `get-conversation` | Get a recorded conversation's details, transcript, participants, associations, and recording links. AI-insight conversations can consume one credit. | [Tool](/guides/tools/customize-tools) |
+| `get-current-user-profile` | Get the user profile Apollo resolves for this connection, optionally including user and team credit usage, allowances, and remaining lead credits. | [Tool](/guides/tools/customize-tools) |
+| `get-deal` | Get a sales deal's financial, lifecycle, ownership, account, stage, forecast, and custom-value details. | [Tool](/guides/tools/customize-tools) |
+| `get-organization` | Get a prospect organization's profile by its Apollo organization ID. | [Tool](/guides/tools/customize-tools) |
+| `get-outreach-email` | Get an outreach email's contents, recipient reference and available open/click engagement details. Requires a master API key. | [Tool](/guides/tools/customize-tools) |
+| `get-person` | Get a person's profile, employment history, location, and current employer, distinguishing a revealed email from Apollo's unrevealed placeholder. | [Tool](/guides/tools/customize-tools) |
+| `get-person-enrichment-result` | Check once for available person phone or waterfall discovery results without starting another enrichment. | [Tool](/guides/tools/customize-tools) |
+| `get-task` | Get a sales task's lifecycle, assignment, due instant, note, references and available contact/account/call context. | [Tool](/guides/tools/customize-tools) |
+| `list-account-stages` | List the account stages available to the connected Apollo team. | [Tool](/guides/tools/customize-tools) |
+| `list-contact-sequence-activity` | List up to 50 of one contact's newest enrollment and reply events, optionally narrowed to one sequence. Older activity is not pageable. | [Tool](/guides/tools/customize-tools) |
+| `list-contact-stages` | List the contact stages available in the connected workspace. | [Tool](/guides/tools/customize-tools) |
+| `list-deal-stages` | List the workspace's deal stages with pipeline, ordering, probability, forecast, and lifecycle metadata. | [Tool](/guides/tools/customize-tools) |
+| `list-deals` | Browse one page of deals, optionally narrowing by keywords, account, owner, stage, pipeline, lifecycle, amount, or dates. | [Tool](/guides/tools/customize-tools) |
+| `list-email-accounts` | List teammates' linked mailbox identities, signatures, active state, and sending limits. | [Tool](/guides/tools/customize-tools) |
+| `list-fields` | List workspace field definitions, including their editable IDs, entity types, data types, and configuration. | [Tool](/guides/tools/customize-tools) |
+| `list-lists` | List saved Apollo lists with their record types, owners, and cached membership counts. | [Tool](/guides/tools/customize-tools) |
+| `list-notes` | List one page of notes related to contacts, an account, an opportunity, a calendar event, or conversations. | [Tool](/guides/tools/customize-tools) |
+| `list-organization-job-postings` | List one page of current job-posting metadata for an Apollo organization. | [Tool](/guides/tools/customize-tools) |
+| `list-sequences` | List one page of team outreach sequences, optionally narrowed by words in the sequence name. | [Tool](/guides/tools/customize-tools) |
+| `list-tasks` | List one page of team sales tasks, optionally ordered by due time or priority and accompanied by task-type counts. | [Tool](/guides/tools/customize-tools) |
+| `list-users` | List one page of Apollo workspace users for ownership and assignment lookup. | [Tool](/guides/tools/customize-tools) |
+| `remove-record-from-lists` | Remove one saved contact or account from up to five named lists without deleting the record or other memberships. | [Tool](/guides/tools/customize-tools) |
+| `reply-email` | Create and immediately queue a reply using an existing Apollo email's thread, contact, and default recipients. | [Tool](/guides/tools/customize-tools) |
+| `search-accounts` | Find one page of saved accounts by partial company name, account stage, or account label. | [Tool](/guides/tools/customize-tools) |
+| `search-calls` | Find one page of searchable calls by dates, duration, direction, users, contact labels, purpose, outcome, or keywords. | [Tool](/guides/tools/customize-tools) |
+| `search-contacts` | Find one page of saved contacts by keywords, stages, or list membership. | [Tool](/guides/tools/customize-tools) |
+| `search-conversations` | Find one page of recorded-conversation summaries by type, accounts, contacts, dates, labels, trackers, organizations, or scorecard criteria. | [Tool](/guides/tools/customize-tools) |
+| `search-news-articles` | Find one page of news related to selected organizations, optionally narrowed by category and publication dates. | [Tool](/guides/tools/customize-tools) |
+| `search-organizations` | Find one page of prospect organizations by company attributes, territory, industry, funding, hiring, growth, or lookalike companies. | [Tool](/guides/tools/customize-tools) |
+| `search-outreach-emails` | Find one page of outreach emails by content, status, response sentiment, sender, sequence, or scheduled/delivered date range. | [Tool](/guides/tools/customize-tools) |
+| `search-people` | Find one page of prospect people using identity, role, territory, employer, technology, hiring, and growth criteria. Results explicitly distinguish available data from revealed contact details. | [Tool](/guides/tools/customize-tools) |
+| `send-email` | Queue an existing drafted, scheduled, or failed Apollo email for immediate asynchronous sending. | [Tool](/guides/tools/customize-tools) |
+| `update-account` | Partially update a saved account's details, owner, stage, or selected custom fields. | [Tool](/guides/tools/customize-tools) |
+| `update-contact` | Partially modify a saved contact, including replacing its list memberships. | [Tool](/guides/tools/customize-tools) |
+| `update-deal` | Partially modify a deal's name, owner, amount, stage, estimated close date, or custom values. | [Tool](/guides/tools/customize-tools) |
+| `update-sequence-enrollment` | Submit a request to finish, stop, or remove one contact's enrollment in one sequence. Returns the submitted background job, not completed processing. | [Tool](/guides/tools/customize-tools) |
+| `update-task` | Partially edit a task while preserving omitted priority and creator values that Apollo would otherwise reset. Only note, priority and contact can be changed after completion or skipping. | [Tool](/guides/tools/customize-tools) |
+| `update-task-to-completed` | Mark an existing task completed, optionally recording a note, while separately reporting a task that Apollo says was already removed. | [Tool](/guides/tools/customize-tools) |

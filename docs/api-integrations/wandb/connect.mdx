@@ -1,0 +1,70 @@
+---
+title: 'Weights & Biases - How do I link my account?'
+sidebarTitle: 'Weights & Biases'
+---
+
+## Overview
+
+To authenticate with Weights & Biases (W&B), you need:
+
+1. **W&B Host** — the API host of your W&B deployment.
+2. **API Key** — a personal, organization or service account API key.
+
+This guide will show you how to get them.
+
+### Prerequisites
+
+- A W&B account on [CoreWeave Forge](https://forge.coreweave.com). You can [sign up](https://id.coreweave.com/signup) for the Free plan.
+
+### Step 1: Find your API host
+
+- **Multi-tenant Cloud**: enter `api.forge.coreweave.com`.
+- **Dedicated Cloud or Self-Managed**: enter the host of your W&B instance, for example `your-company.wandb.io`. Nango connects over HTTPS.
+
+Enter the host only, without `https://` or a path.
+
+### Step 2: Create an API key
+
+Any of these keys works:
+
+**Personal API key**
+
+1. Log in to [CoreWeave Forge](https://forge.coreweave.com), click the account selector in the upper-right corner, then select **User settings**.
+
+    <img src="/api-integrations/wandb/account_selector_user_settings.png" alt="Forge account selector menu with User settings highlighted" />
+
+2. In the **API keys** section, click **New key**.
+3. Enter a descriptive name, choose an **Expiration**, then click **Create API key**.
+
+    <img src="/api-integrations/wandb/create_api_key_dialog.png" alt="Create API key dialog with name and expiration fields" />
+
+4. Copy the API key now: you cannot view it again after you close the dialog.
+
+    <img src="/api-integrations/wandb/api_key_created.png" alt="Dialog showing the newly created W&B API key with a copy button" />
+
+**Organization API key** (Multi-tenant Cloud only)
+
+In **Organization settings**, open the **API Keys** tab, click **New key**, then copy the key.
+
+<img src="/api-integrations/wandb/organization_api_key_created.png" alt="Organization API key created dialog in Organization settings" />
+
+**Service account API key**
+
+In your team or organization settings, open the **Service Accounts** tab, then create an API key from the service account's action menu (or create a new service account). Copy the key.
+
+<img src="/api-integrations/wandb/service_account_api_key_created.png" alt="Service account API key created dialog" />
+
+Newer keys start with `wandb_v1_`. Copy the entire key, including any prefix.
+
+### Step 3: Enter your credentials in the Connect UI
+
+1. Open the form where you need to authenticate with Weights & Biases.
+2. Enter your host from Step 1 in the **W&B Host** field.
+3. Paste the API key from Step 2 into the **API Key** field.
+4. Submit the form.
+
+Nango checks the key against your W&B host when you submit the form and rejects a wrong one.
+
+<img src="/api-integrations/wandb/form.png" alt="Weights & Biases Connect UI form with the W&B Host and API Key fields" style={{maxWidth: "450px" }}/>
+
+You are now connected to Weights & Biases.

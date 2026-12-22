@@ -2,11 +2,11 @@
 
 | Function name | Description | Type |
 | - | - | - |
-| `delete-bulk-file` | Remove an uploaded bulk file from the account. | [Tool](/guides/tools/customize-tools) |
-| `download-bulk-file-report` | Download the verification results report for a completed bulk file | [Tool](/guides/tools/customize-tools) |
-| `get-bulk-file-info` | Retrieve processing status and result counts for an uploaded bulk file. | [Tool](/guides/tools/customize-tools) |
-| `get-credits` | Check the remaining single-verification and bulk credit balance. | [Tool](/guides/tools/customize-tools) |
-| `list-bulk-files` | List uploaded bulk verification files, with filtering. | [Tool](/guides/tools/customize-tools) |
-| `stop-bulk-file` | Halt in-progress verification of an uploaded bulk file. | [Tool](/guides/tools/customize-tools) |
-| `verify-email` | Verify a single email address in real time. | [Tool](/guides/tools/customize-tools) |
-| `bulk-files` | Sync uploaded bulk verification file records (job history). | [Sync](/guides/syncs/sync-functions) |
+| `sync-files` | Make uploaded verification-file records available as a dataset, including identity, state, progress, classification counts, and processing errors. Report bytes are not part of this dataset. | [Sync](/guides/syncs/sync-functions) |
+| `cancel-file-verification` | Cancel remaining verification of an in-progress file while keeping results for already verified addresses. | [Tool](/guides/tools/customize-tools) |
+| `delete-file` | Delete an uploaded bulk-verification file. Recovery is not available through these tools; save needed reports first. | [Tool](/guides/tools/customize-tools) |
+| `download-report` | Download an uploaded file's original verification report, optionally filtering classifications, free domains, and role addresses. This tool returns reports no larger than 1 MiB. | [Tool](/guides/tools/customize-tools) |
+| `get-credits` | Get available verification credits and the account's separate provider-reported balance categories. | [Tool](/guides/tools/customize-tools) |
+| `get-file` | Get one uploaded verification file's state, progress, classification counts, and processing error. | [Tool](/guides/tools/customize-tools) |
+| `list-files` | List one page of uploaded verification files, optionally filtering by identifiers, filename, state, timestamps, progress, or processing errors. | [Tool](/guides/tools/customize-tools) |
+| `verify-email` | Verify an email address in real time and return its classification, flags, and spelling suggestion. Live verification may consume credits. | [Tool](/guides/tools/customize-tools) |

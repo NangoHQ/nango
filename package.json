@@ -109,10 +109,7 @@
         },
         "dd-trace": "5.134.0",
         "@elastic/transport": {
-            "undici": "6.29.1"
-        },
-        "@ai-sdk/provider-utils": {
-            "undici": "7.30.1"
+            "undici": "6.29.2"
         },
         "jsdom": {
             "undici": "8.12.3"
@@ -129,7 +126,7 @@
         "joi": "17.13.9",
         "valibot": "1.5.0",
         "follow-redirects": "1.16.2",
-        "vite": "8.3.5",
+        "vite": "8.3.8",
         "ws": "8.23.1",
         "zod": "4.6.7"
     }

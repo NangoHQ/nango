@@ -2,46 +2,60 @@
 
 | Function name | Description | Type |
 | - | - | - |
-| `create-campaign` | Create an email campaign with its initial email content. | [Tool](/guides/tools/customize-tools) |
-| `create-contact-list` | Create a contact list. | [Tool](/guides/tools/customize-tools) |
-| `create-contact` | Create a contact via the standard authenticated contacts API (full field set, explicit create_source). | [Tool](/guides/tools/customize-tools) |
-| `create-custom-field` | Create a contact custom field definition. | [Tool](/guides/tools/customize-tools) |
-| `create-tag` | Create a contact tag | [Tool](/guides/tools/customize-tools) |
-| `delete-campaign` | Delete an email campaign | [Tool](/guides/tools/customize-tools) |
-| `delete-contact-list` | Delete a contact list. | [Tool](/guides/tools/customize-tools) |
-| `delete-contact` | Delete a contact | [Tool](/guides/tools/customize-tools) |
-| `delete-custom-field` | Delete a contact custom field definition. | [Tool](/guides/tools/customize-tools) |
-| `delete-tag` | Delete a contact tag | [Tool](/guides/tools/customize-tools) |
-| `get-account-summary` | Retrieve the account's organization/contact profile summary. | [Tool](/guides/tools/customize-tools) |
-| `get-account-user-privileges` | Get the list of permission/privilege names granted to the authenticated account user. | [Tool](/guides/tools/customize-tools) |
-| `get-activity` | Get the status of an asynchronous bulk-operation activity (e.g. a delete-tag or delete-contact-list job). | [Tool](/guides/tools/customize-tools) |
-| `get-campaign-activity` | Retrieve a campaign activity's email content (subject, preheader, from/reply-to addresses, contact_list_ids, status). | [Tool](/guides/tools/customize-tools) |
-| `get-campaign-summary-report` | Get account-wide aggregate email campaign performance (opens/clicks/bounces/unsubscribes). | [Tool](/guides/tools/customize-tools) |
-| `get-campaign` | Retrieve a single email campaign, including its campaign_activities (primary_email, permalink roles). | [Tool](/guides/tools/customize-tools) |
-| `get-contact-list` | Retrieve a single contact list | [Tool](/guides/tools/customize-tools) |
-| `get-contact` | Retrieve a single contact by id. | [Tool](/guides/tools/customize-tools) |
-| `get-custom-field` | Retrieve a single contact custom field definition. | [Tool](/guides/tools/customize-tools) |
-| `get-tag` | Retrieve a single contact tag. | [Tool](/guides/tools/customize-tools) |
-| `list-account-verified-email-addresses` | List the account's verified (confirmed) sender/reply-to email addresses and their roles. | [Tool](/guides/tools/customize-tools) |
-| `list-activities` | List recent asynchronous bulk-operation activities on the account. | [Tool](/guides/tools/customize-tools) |
-| `list-campaign-schedules` | List the pending schedule(s) for a campaign activity | [Tool](/guides/tools/customize-tools) |
-| `list-campaigns` | List email campaigns. | [Tool](/guides/tools/customize-tools) |
-| `list-contact-lists` | List contact lists | [Tool](/guides/tools/customize-tools) |
-| `list-contacts` | List contacts, optionally filtered by list membership, email, or update time. | [Tool](/guides/tools/customize-tools) |
-| `list-custom-fields` | List contact custom field definitions. | [Tool](/guides/tools/customize-tools) |
-| `list-tags` | List contact tags. | [Tool](/guides/tools/customize-tools) |
-| `schedule-campaign` | Schedule a campaign activity to send at a future date/time. | [Tool](/guides/tools/customize-tools) |
-| `submit-contact-sign-up-form` | Add or update a contact via Constant Contact's public opt-in/sign-up-form submission endpoint. | [Tool](/guides/tools/customize-tools) |
-| `unschedule-campaign` | Cancel a campaign activity's pending schedule. | [Tool](/guides/tools/customize-tools) |
-| `update-account-summary` | Update the account's organization/contact profile summary (name, organization, time zone, country). | [Tool](/guides/tools/customize-tools) |
-| `update-campaign-activity` | Update a campaign activity's email content and/or target contact lists. | [Tool](/guides/tools/customize-tools) |
-| `update-campaign` | Rename a campaign or change its campaign-level metadata. | [Tool](/guides/tools/customize-tools) |
-| `update-contact-list` | Update a contact list's name, description, or favorite flag. | [Tool](/guides/tools/customize-tools) |
-| `update-contact` | Update a contact's fields, including list memberships, tags, and custom fields (full-replace semantics). | [Tool](/guides/tools/customize-tools) |
-| `update-custom-field` | Rename a contact custom field definition. | [Tool](/guides/tools/customize-tools) |
-| `update-tag` | Rename a contact tag | [Tool](/guides/tools/customize-tools) |
-| `campaigns` | Sync Constant Contact email campaigns and their activity metadata (subject, from/reply-to, status). | [Sync](/guides/syncs/sync-functions) |
-| `contact-lists` | Sync contact lists. | [Sync](/guides/syncs/sync-functions) |
-| `contacts` | Sync contacts from Constant Contact with email permissions, list memberships, tags, phone numbers, street addresses, notes, and custom field values. | [Sync](/guides/syncs/sync-functions) |
-| `custom-fields` | Sync contact custom field definitions. | [Sync](/guides/syncs/sync-functions) |
-| `tags` | Sync contact tags from Constant Contact. | [Sync](/guides/syncs/sync-functions) |
+| `sync-contact-lists` | Account contact list metadata records, including names, descriptions, favorite settings, and lifecycle instants when supplied. | [Sync](/guides/syncs/sync-functions) |
+| `sync-contact-tags` | Account contact tag definitions with names, sources, assigned-contact counts when supplied, and lifecycle instants. | [Sync](/guides/syncs/sync-functions) |
+| `sync-contacts` | Contact profiles with email consent, current SMS identity, memberships, tag associations, custom values, and available audit dates. | [Sync](/guides/syncs/sync-functions) |
+| `sync-email-campaign-activities` | Make available email campaign activities into records containing content, sender metadata, audience references and public web-version URLs. Removed activities are unavailable from the activity API. | [Sync](/guides/syncs/sync-functions) |
+| `sync-email-campaign-summaries` | Make reported email campaigns' unique engagement counts, campaign types, and last-send instants available as a reporting dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-email-campaigns` | Make email campaign metadata and associated activity references available as replicated records, including Removed campaigns when returned. | [Sync](/guides/syncs/sync-functions) |
+| `sync-email-tracking-activities` | Make contact-level tracking reports available for selected campaign activities. Each record contains one activity's report collection, preserving repeated events without inventing event IDs. | [Sync](/guides/syncs/sync-functions) |
+| `sync-event-registrations` | Make registration summaries across the account's events and their default registration tracks available as records, including registrant details, registration and payment states, and attendance counts. Non-default tracks are not included because the available event schema exposes only the default track. | [Sync](/guides/syncs/sync-functions) |
+| `sync-events` | Make event identities, lifecycle states, schedules, location classifications, and registration links available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-segments` | Make contact segment names, structured selection criteria, and definition timestamps available as records. | [Sync](/guides/syncs/sync-functions) |
+| `add-contact-list-membership` | Submit addition of one contact to one list without removing existing list memberships. | [Tool](/guides/tools/customize-tools) |
+| `add-contact-tag` | Submit assignment of one existing tag to one contact, retaining other tags. | [Tool](/guides/tools/customize-tools) |
+| `cancel-email-campaign-activity-schedule` | Cancel the pending send schedule of a SCHEDULED email campaign activity, reverting it to its prior status without deleting the activity's content. | [Tool](/guides/tools/customize-tools) |
+| `create-contact` | Create a contact with profile information, channel consent, custom-field values, and list memberships. | [Tool](/guides/tools/customize-tools) |
+| `create-contact-list` | Create a named contact list with an optional description and favorite setting. | [Tool](/guides/tools/customize-tools) |
+| `create-contact-tag` | Create a uniquely named tag definition, optionally recording the source used to identify contacts to tag. | [Tool](/guides/tools/customize-tools) |
+| `create-email-campaign` | Create a custom HTML email campaign without scheduling or sending it. | [Tool](/guides/tools/customize-tools) |
+| `create-email-campaign-activity-schedule` | Schedule an existing primary email campaign activity to send to its configured audience at a specified instant or calendar date. | [Tool](/guides/tools/customize-tools) |
+| `create-segment` | Create a named contact targeting segment from a structured selection-rule document. | [Tool](/guides/tools/customize-tools) |
+| `delete-contact` | Delete a contact from active use so it no longer receives email or counts as active. This is recoverable deletion, not permanent erasure. | [Tool](/guides/tools/customize-tools) |
+| `delete-contact-list` | Submit deletion of one contact list and its memberships without deleting contact records. | [Tool](/guides/tools/customize-tools) |
+| `delete-email-campaign` | Delete a campaign and its associated activities. Deleted campaigns can be restored through the Constant Contact UI. | [Tool](/guides/tools/customize-tools) |
+| `get-account-details` | Get the connected account's identity, owner contact details, organization information, geography, and timezone. | [Tool](/guides/tools/customize-tools) |
+| `get-activity` | Get a background activity's state, progress, aggregate counts, errors, and export reference when available. | [Tool](/guides/tools/customize-tools) |
+| `get-contact` | Get a known contact's profile, email consent, SMS channel, memberships, custom values, addresses, phone numbers, and notes. | [Tool](/guides/tools/customize-tools) |
+| `get-contact-list` | Get a known contact list and optionally its all-contact or active-contact membership count. | [Tool](/guides/tools/customize-tools) |
+| `get-email-campaign` | Get one email campaign's metadata and associated activity references. | [Tool](/guides/tools/customize-tools) |
+| `get-email-campaign-activity` | Get an activity's content, sender, targeting, footer, and applicable legacy document settings. | [Tool](/guides/tools/customize-tools) |
+| `get-email-campaign-activity-preview` | Get directly usable HTML and plain-text previews, sender headers, and subject information for an email campaign activity. | [Tool](/guides/tools/customize-tools) |
+| `get-email-campaign-activity-stats` | Get detailed engagement, device, bounce-reason counts, and reporting freshness for one email campaign activity. | [Tool](/guides/tools/customize-tools) |
+| `get-email-campaign-stats` | Get engagement counts, percentages, device breakdowns, and reporting freshness for one email campaign. | [Tool](/guides/tools/customize-tools) |
+| `get-event` | Get an event's schedule, organizer, venue, registration configuration, links, and configuration indicators. | [Tool](/guides/tools/customize-tools) |
+| `get-segment` | Get a segment's name, structured selection criteria, and definition timestamps, including retained details of a deleted segment with a known ID. | [Tool](/guides/tools/customize-tools) |
+| `list-account-emails` | List account email addresses with their confirmation metadata, current roles, and pending roles. | [Tool](/guides/tools/customize-tools) |
+| `list-automations` | List one provider response page of automation summaries with optional channel, origin, goal, and exact-name filters. | [Tool](/guides/tools/customize-tools) |
+| `list-contact-activities` | Browse one page of a contact's email and landing-page tracking activities in descending activity-date order. | [Tool](/guides/tools/customize-tools) |
+| `list-contact-custom-fields` | Browse one page of account contact custom-field definitions and their select choices. | [Tool](/guides/tools/customize-tools) |
+| `list-contact-lists` | Browse one page of contact lists with optional exact-name, lifecycle, channel, and membership-count choices. | [Tool](/guides/tools/customize-tools) |
+| `list-contact-tags` | Browse one page of contact tags, optionally including assigned-contact counts. | [Tool](/guides/tools/customize-tools) |
+| `list-contacts` | Browse one page of contact profiles with optional identity, lifecycle, membership, consent, date-range, and segment filters. | [Tool](/guides/tools/customize-tools) |
+| `list-email-campaign-summaries` | List one page of campaign reporting summaries, newest last-send first, including unique engagement counts and page-scoped aggregate percentages. | [Tool](/guides/tools/customize-tools) |
+| `list-email-campaigns` | List one page of email campaign metadata, including removed campaigns, optionally filtered by last-update time. | [Tool](/guides/tools/customize-tools) |
+| `list-email-link-stats` | List unique-contact click counts, original URLs, and click-segmentation actions for links in an email campaign activity. | [Tool](/guides/tools/customize-tools) |
+| `list-email-tracking-activities` | List one page of opens, unique opens, clicks, bounces, non-openers, forwards, opt-outs, or sends for an email campaign activity. | [Tool](/guides/tools/customize-tools) |
+| `list-event-registrations` | List one page of registrations in an event track, optionally filtered by registration state, payment state, or registrant text. | [Tool](/guides/tools/customize-tools) |
+| `list-events` | List one page of events with schedule, lifecycle, location, registration links, and registration counts. | [Tool](/guides/tools/customize-tools) |
+| `list-segments` | List one page of non-deleted contact segments, sorted by name or last edit. | [Tool](/guides/tools/customize-tools) |
+| `list-sms-campaign-summaries` | List one page of sent SMS campaign summaries for a time interval, with unique activity counts and page-scoped aggregate percentages. | [Tool](/guides/tools/customize-tools) |
+| `list-user-privileges` | List the connected user's privileges, including privileges not currently used by the V3 API. | [Tool](/guides/tools/customize-tools) |
+| `remove-contact-list-membership` | Submit removal of one contact from one list without deleting either resource. | [Tool](/guides/tools/customize-tools) |
+| `remove-contact-tag` | Submit removal of one tag from one contact without deleting the tag or contact. | [Tool](/guides/tools/customize-tools) |
+| `send-email-campaign-activity` | Request immediate sending of an existing primary email campaign activity to its already configured contact lists or segments. | [Tool](/guides/tools/customize-tools) |
+| `send-email-campaign-activity-test` | Send an existing primary email campaign activity as a test to one to five addresses, optionally prefixed with a personal message. | [Tool](/guides/tools/customize-tools) |
+| `update-contact` | Partially modify a known contact while preserving unspecified profile fields. Updating a deleted contact can restore it. | [Tool](/guides/tools/customize-tools) |
+| `update-contact-list` | Partially modify a contact list's name, description, or favorite setting while preserving omitted editable fields. | [Tool](/guides/tools/customize-tools) |
+| `update-email-campaign-activity` | Modify selected editable fields of a primary email campaign activity while preserving omitted fields, including content, sender, targeting, footer and legacy settings. | [Tool](/guides/tools/customize-tools) |
+| `upsert-contact` | Create or partially update a contact from a consent-based signup, matching email or SMS identity and appending requested list memberships and custom values. | [Tool](/guides/tools/customize-tools) |

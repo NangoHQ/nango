@@ -2,24 +2,40 @@
 
 | Function name | Description | Type |
 | - | - | - |
-| `create-like` | Like a post or comment as a member or organization. | [Tool](/guides/tools/customize-tools) |
-| `create-post` | Publish an organic LinkedIn post for a member or organization. | [Tool](/guides/tools/customize-tools) |
-| `delete-like` | Remove a like from a post or comment. | [Tool](/guides/tools/customize-tools) |
-| `delete-post` | Delete a post by its share or ugcPost URN. | [Tool](/guides/tools/customize-tools) |
-| `get-current-member-profile` | Retrieve the authenticated member's basic profile (name, headline, profile picture). | [Tool](/guides/tools/customize-tools) |
-| `list-post-likes` | List the likes/reactions on a post or comment. | [Tool](/guides/tools/customize-tools) |
-| `update-post` | Partially update a post's editable fields (commentary, call-to-action, lifecycle state). | [Tool](/guides/tools/customize-tools) |
-| `get-member-connections-size` | Get the authenticated member's 1st-degree connection count. | [Tool](/guides/tools/customize-tools) |
-| `get-member-post-analytics` | Retrieve engagement analytics for the member's own posts, either a single post or aggregated across all of them. | [Tool](/guides/tools/customize-tools) |
-| `get-organization-network-size` | Get an organization's total follower count (its "network size"). | [Tool](/guides/tools/customize-tools) |
-| `get-organization` | Retrieve full administrative details for an organization the member manages. | [Tool](/guides/tools/customize-tools) |
-| `get-post` | Retrieve a single post by its share or ugcPost URN. | [Tool](/guides/tools/customize-tools) |
-| `get-social-action-summary` | Get the like and comment counts for a post or comment. | [Tool](/guides/tools/customize-tools) |
-| `list-organization-acls` | List the organizations (company pages) the authenticated member has an administrative role on. | [Tool](/guides/tools/customize-tools) |
-| `list-organizations-by-ids` | Batch look up public organization profiles by ID — works for ANY organization, not just ones the member administers. | [Tool](/guides/tools/customize-tools) |
-| `list-post-comments` | List the first-level comments on a post (or nested replies on a comment). | [Tool](/guides/tools/customize-tools) |
-| `list-posts-by-author` | List posts authored by a specific LinkedIn member or organization. | [Tool](/guides/tools/customize-tools) |
-| `organization-post-comments` | Sync comments on the organic posts synced by the organization-posts sync. | [Sync](/guides/syncs/sync-functions) |
-| `organization-post-likes` | Sync likes and reactions on the organic posts synced by the organization-posts sync. | [Sync](/guides/syncs/sync-functions) |
-| `organization-posts` | Sync the organic posts authored by the LinkedIn organizations this connection has access to. | [Sync](/guides/syncs/sync-functions) |
-| `organizations` | Sync the LinkedIn organizations (company pages) the authenticated member administers. | [Sync](/guides/syncs/sync-functions) |
+| `sync-comments` | Make immediate comments from configured posts or parent comments available as records with text, authors and parent context. | [Sync](/guides/syncs/sync-functions) |
+| `sync-images` | Make image asset metadata from configured account media libraries available as records, including processing and library lifecycle states. | [Sync](/guides/syncs/sync-functions) |
+| `sync-organization-access-controls` | Make the connected member's organization role assignments and approval states available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-organization-page-statistics` | Make each configured organization's lifetime page-traffic totals and demographic breakdowns available as a record. | [Sync](/guides/syncs/sync-functions) |
+| `sync-organization-share-statistics` | Make each configured organization's provider lifetime organic content statistics available as one record, subject to LinkedIn's rolling12-month retention. | [Sync](/guides/syncs/sync-functions) |
+| `sync-reactions` | Make reactions on configured posts or comments available as records with actor, reaction type and audit instants. | [Sync](/guides/syncs/sync-functions) |
+| `sync-targeting-facets` | Make the application's available advertising targeting facets available as reference records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-videos` | Make video metadata from configured account media libraries available as records, including processing, duration and available media links. | [Sync](/guides/syncs/sync-functions) |
+| `batch-get-images` | Retrieve up to 100 image assets with correlated resource results and item failures. | [Tool](/guides/tools/customize-tools) |
+| `batch-get-post-statistics` | Get provider lifetime organic statistics for up to50 selected posts belonging to one organization. | [Tool](/guides/tools/customize-tools) |
+| `batch-get-targeting-entities` | Resolve known targeting entity URNs to labels and metadata, optionally expanding one taxonomy node. | [Tool](/guides/tools/customize-tools) |
+| `batch-get-videos` | Retrieve up to 100 known video assets with correlated item results and failures. | [Tool](/guides/tools/customize-tools) |
+| `create-comment` | Publish a top-level comment on a post as an authorized member or organization. | [Tool](/guides/tools/customize-tools) |
+| `create-post` | Publish a text, article, media, multi-image or poll post on behalf of a member or organization, with optional audience targeting or sponsored-only distribution. | [Tool](/guides/tools/customize-tools) |
+| `delete-post` | Delete a known post or share, including legacy and compliance-authorized content. | [Tool](/guides/tools/customize-tools) |
+| `get-audience-estimate` | Estimate the total and active LinkedIn audience matching structured targeting criteria. | [Tool](/guides/tools/customize-tools) |
+| `get-current-member-profile` | Get the connected member's application-scoped person ID, localized names, and available profile metadata. | [Tool](/guides/tools/customize-tools) |
+| `get-current-user` | Get the connected member's OpenID Connect profile and optional email claims. | [Tool](/guides/tools/customize-tools) |
+| `get-image` | Get an image asset's ownership, processing state, accessibility text, and available download link. | [Tool](/guides/tools/customize-tools) |
+| `get-organization-network-size` | Get the number of members following an organization. | [Tool](/guides/tools/customize-tools) |
+| `get-organization-page-statistics` | Get lifetime segmented or time-bound organization-page views and clicks, retaining demographic and device breakdowns. | [Tool](/guides/tools/customize-tools) |
+| `get-organization-share-statistics` | Get aggregate organic share statistics for an organization, optionally broken into daily or monthly time intervals. | [Tool](/guides/tools/customize-tools) |
+| `get-post` | Get a known post's reader or author view, including readable commentary, content, distribution and lifecycle state. | [Tool](/guides/tools/customize-tools) |
+| `get-targeting-entity` | Resolve one known targeting entity URN to its localized label and targeting metadata. | [Tool](/guides/tools/customize-tools) |
+| `get-video` | Get a video's processing state, duration, available download links and library metadata. | [Tool](/guides/tools/customize-tools) |
+| `initialize-image-upload` | Reserve an image asset and obtain an expiring URL for uploading its bytes, optionally adding it to an account's media library. | [Tool](/guides/tools/customize-tools) |
+| `initialize-video-upload` | Reserve a video asset and obtain ordered multipart upload instructions, optionally requesting captions, a thumbnail, attribution and media-library registration. | [Tool](/guides/tools/customize-tools) |
+| `list-images` | List one page of images in an associated account's media library. | [Tool](/guides/tools/customize-tools) |
+| `list-organization-access-controls` | List the connected member's organization roles or the role assignments within a specified organization. | [Tool](/guides/tools/customize-tools) |
+| `list-reactions` | List one page of reactions on a post or comment with chronological or relevance sorting. | [Tool](/guides/tools/customize-tools) |
+| `list-targeting-entities` | List the available demographic or professional values within a targeting facet. | [Tool](/guides/tools/customize-tools) |
+| `list-targeting-facets` | List the advertising targeting categories available to the application. | [Tool](/guides/tools/customize-tools) |
+| `list-videos` | List one page of an associated account's media-library videos, newest modified first. | [Tool](/guides/tools/customize-tools) |
+| `register-asset-upload` | Reserve a recipe-based image or video asset and return instructions for an application-managed upload. | [Tool](/guides/tools/customize-tools) |
+| `reply-to-comment` | Publish a nested reply linked to an existing comment and its containing post. | [Tool](/guides/tools/customize-tools) |
+| `reshare-post` | Publish a new main-feed post that reshares an existing post, optionally adding commentary. | [Tool](/guides/tools/customize-tools) |
+| `search-targeting-entities` | Find matching targeting entities within a facet using partial text or similarity to known entities. | [Tool](/guides/tools/customize-tools) |

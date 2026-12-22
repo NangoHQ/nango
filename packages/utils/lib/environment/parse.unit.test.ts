@@ -604,9 +604,9 @@ describe('parse', () => {
         expect(parseEnvs(ENVS, { AUTH_SIGNUP_ALLOWED_DOMAINS: 'xn--bcher-kva.example' }).AUTH_SIGNUP_ALLOWED_DOMAINS).toEqual(['xn--bcher-kva.example']);
     });
 
-    it('should default RUNNER_EGRESS_NANGO_PORTS to 80', () => {
+    it('should default RUNNER_EGRESS_NANGO_PORTS to the jobs, persist, and server pod ports', () => {
         const res = parseEnvs(ENVS, {});
-        expect(res.RUNNER_EGRESS_NANGO_PORTS).toEqual([80]);
+        expect(res.RUNNER_EGRESS_NANGO_PORTS).toEqual([3005, 3007, 8080]);
     });
 
     it('should parse a comma-separated RUNNER_EGRESS_NANGO_PORTS list', () => {
@@ -624,6 +624,31 @@ describe('parse', () => {
         expect(() => {
             parseEnvs(ENVS, { RUNNER_EGRESS_NANGO_PORTS: '80,not-a-port' });
         }).toThrow('Invalid port in RUNNER_EGRESS_NANGO_PORTS');
+    });
+
+    it('should default RUNNER_EGRESS_DNS_CIDRS to none', () => {
+        const res = parseEnvs(ENVS, {});
+        expect(res.RUNNER_EGRESS_DNS_CIDRS).toEqual([]);
+    });
+
+    it('should parse a JSON array of RUNNER_EGRESS_DNS_CIDRS', () => {
+        const res = parseEnvs(ENVS, { RUNNER_EGRESS_DNS_CIDRS: '["172.20.0.10/32", "fd00::a/128", "172.20.0.10/32"]' });
+        expect(res.RUNNER_EGRESS_DNS_CIDRS).toEqual(['172.20.0.10/32', 'fd00::a/128']);
+    });
+
+    it('should throw on an invalid CIDR in RUNNER_EGRESS_DNS_CIDRS', () => {
+        expect(() => {
+            parseEnvs(ENVS, { RUNNER_EGRESS_DNS_CIDRS: '["172.20.0.10"]' });
+        }).toThrow('RUNNER_EGRESS_DNS_CIDRS contains an invalid CIDR');
+    });
+
+    it('should throw when RUNNER_EGRESS_DNS_CIDRS is not a JSON array', () => {
+        expect(() => {
+            parseEnvs(ENVS, { RUNNER_EGRESS_DNS_CIDRS: '172.20.0.10/32' });
+        }).toThrow('Invalid JSON in RUNNER_EGRESS_DNS_CIDRS');
+        expect(() => {
+            parseEnvs(ENVS, { RUNNER_EGRESS_DNS_CIDRS: '"172.20.0.10/32"' });
+        }).toThrow('RUNNER_EGRESS_DNS_CIDRS must be a JSON array of CIDRs');
     });
 
     it('should default NANGO_LOGS_PROVIDER to elasticsearch', () => {
@@ -855,6 +880,21 @@ describe('parse', () => {
         it('should accept a custom EMAIL_HTTP_TIMEOUT_MS', () => {
             const res = parseEnvs(ENVS, { EMAIL_HTTP_TIMEOUT_MS: '30000' });
             expect(res.EMAIL_HTTP_TIMEOUT_MS).toBe(30_000);
+        });
+    });
+
+    describe('AUTH_SIGNUP_BLOCKED_EMAIL_DOMAINS', () => {
+        it('should default to an empty list', () => {
+            expect(parseEnvs(ENVS, {}).AUTH_SIGNUP_BLOCKED_EMAIL_DOMAINS).toStrictEqual([]);
+        });
+
+        it('should split, trim, lowercase and drop empty entries', () => {
+            const res = parseEnvs(ENVS, { AUTH_SIGNUP_BLOCKED_EMAIL_DOMAINS: ' One.example ,,two.example, ' });
+            expect(res.AUTH_SIGNUP_BLOCKED_EMAIL_DOMAINS).toStrictEqual(['one.example', 'two.example']);
+        });
+
+        it.each(['@one.example', 'https://one.example', '*.one.example', 'localhost'])('should reject %s', (value) => {
+            expect(() => parseEnvs(ENVS, { AUTH_SIGNUP_BLOCKED_EMAIL_DOMAINS: value })).toThrow();
         });
     });
 
