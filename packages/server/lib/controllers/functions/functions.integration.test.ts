@@ -274,6 +274,47 @@ describe('functions public API', () => {
         expect(res.json.error.code).toBe('invalid_body');
     });
 
+    describe('without custom code access', () => {
+        const code = 'export default {}';
+
+        it.each([
+            { path: '/functions/compile', body: { code } },
+            { path: '/functions/dryruns', body: { integration_id: 'github', function_type: 'sync', code, connection_id: 'conn' } },
+            { path: '/functions/deployments', body: { type: 'function', integration_id: 'github', function_name: 'syncIssues', function_type: 'sync', code } },
+            { path: '/functions/deployments/bundle/preview', body: {} },
+            { path: '/functions/deployments/bundle', body: {} },
+            { path: '/sync/deploy/confirmation', body: {} },
+            { path: '/sync/deploy', body: {} }
+        ])('blocks POST $path and says how to get access', async ({ path, body }) => {
+            const { apiKey } = await seeders.seedAccountEnvAndUser({ plan: { can_use_custom_code: false } });
+
+            const res = await api.fetch(path as '/functions/compile', { method: 'POST', token: apiKey.secret, body: body as { code: string } });
+
+            expect(res.res.status).toBe(403);
+            expect(res.json).toStrictEqual({
+                error: {
+                    code: 'custom_code_not_enabled',
+                    message:
+                        'Custom functions are not enabled for this account. Upgrade to a paid plan or contact support@nango.dev to get access. Catalog templates still work.'
+                }
+            });
+        });
+
+        it('still deploys a catalog template', async () => {
+            vi.spyOn(remoteFileService, 'copy').mockResolvedValue('_LOCAL_FILE_');
+            const { env, apiKey } = await seeders.seedAccountEnvAndUser({ plan: { can_use_custom_code: false } });
+            await seeders.createConfigSeed(env, 'airtable', 'airtable');
+
+            const res = await api.fetch('/functions/deployments', {
+                method: 'POST',
+                token: apiKey.secret,
+                body: { type: 'template', integration_id: 'airtable', template: 'sync-bases' }
+            });
+
+            expect(res.res.status).toBe(202);
+        });
+    });
+
     it('returns connection_not_found on POST /functions/dryruns', async () => {
         const { env, apiKey } = await seedAccount();
         await seeders.createConfigSeed(env, 'github', 'github');
