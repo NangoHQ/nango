@@ -34,6 +34,7 @@ export function getTestPlan(override?: Partial<DBPlan>): DBPlan {
         has_webhooks_script: false,
         has_webhooks_forward: false,
         has_rbac: false,
+        has_api_key_ip_allowlist: false,
         has_audit_trail_control_plane: false,
         has_audit_trail_access: false,
         audit_trail_data_plane_scopes: [],
