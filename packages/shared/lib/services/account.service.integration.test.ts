@@ -487,6 +487,50 @@ describe('Account service', () => {
         });
     });
 
+    describe('customer keys with an IP allowlist', () => {
+        async function createKey(allowedIps: string[], hasFeature = true) {
+            const { account, env } = await seedAccountEnvAndUser({ plan: { has_api_key_ip_allowlist: hasFeature } });
+            return (
+                await customerKeyService.createApiKey(db.knex, { accountId: account.id, environmentId: env.id, displayName: `allowlist-${uuid()}`, allowedIps })
+            ).unwrap();
+        }
+
+        it('resolves a key from an address or a range in its allowlist', async () => {
+            const apiKey = await createKey(['203.0.113.7', '10.0.0.0/8', '192.168.1.7/24']);
+
+            for (const ip of ['203.0.113.7', '10.1.2.3', '::ffff:10.1.2.3', '::FFFF:a01:203', '192.168.1.200']) {
+                const context = await accountService.getAccountContextByApiKey({ secretKey: apiKey.secret, ip });
+                expect(context?.auth.apiKeyId, ip).toBe(apiKey.id);
+            }
+        });
+
+        it('rejects a key from any other address without marking it as used', async () => {
+            const apiKey = await createKey(['203.0.113.7', '10.0.0.0/8']);
+
+            for (const ip of ['203.0.113.8', '11.0.0.1', '2001:db8::1', 'fe80::1%eth0', 'not-an-ip', undefined]) {
+                expect(await accountService.getAccountContextByApiKey({ secretKey: apiKey.secret, ip }), String(ip)).toBeNull();
+            }
+            const row = await db.knex<DBCustomerKey>('customer_keys').select('last_used_at').where({ id: apiKey.id }).first();
+            expect(row?.last_used_at).toBeNull();
+        });
+
+        it('resolves a key from any address while the plan does not have the feature', async () => {
+            const apiKey = await createKey(['203.0.113.7'], false);
+
+            for (const ip of ['203.0.113.8', undefined]) {
+                expect(await accountService.getAccountContextByApiKey({ secretKey: apiKey.secret, ip }), String(ip)).not.toBeNull();
+            }
+        });
+
+        it('resolves a key with an empty allowlist from any address', async () => {
+            const apiKey = await createKey([]);
+
+            for (const ip of ['203.0.113.8', 'not-an-ip', undefined]) {
+                expect(await accountService.getAccountContextByApiKey({ secretKey: apiKey.secret, ip }), String(ip)).not.toBeNull();
+            }
+        });
+    });
+
     it('should return null when matching customer key relation is not environment-scoped (no fallback to api_secrets)', async () => {
         const account = await createTestAccount();
         const environment = (await environmentService.createEnvironment(db.knex, { accountId: account.id, name: uuid() })).unwrap().environment;
@@ -608,7 +652,7 @@ describe('Account service', () => {
             deploymentId
         });
 
-        await customerKeyService.updateApiKeyScopes(db.knex, parentKey.id, ['environment:records:read'], environment.id);
+        await customerKeyService.updateApiKey(db.knex, parentKey.id, { scopes: ['environment:records:read'] }, environment.id);
 
         const afterDeployScopeRemoval = await accountService.getAccountContext({ secretKey: sandboxToken });
         expect(afterDeployScopeRemoval?.auth).toStrictEqual({
@@ -693,7 +737,7 @@ describe('Account service', () => {
             expiresAt: new Date(Date.now() + 60 * 1000)
         });
 
-        await customerKeyService.updateApiKeyScopes(db.knex, parentKey.id, ['environment:records:read'], environment!.id);
+        await customerKeyService.updateApiKey(db.knex, parentKey.id, { scopes: ['environment:records:read'] }, environment!.id);
 
         const bySecretKey = await accountService.getAccountContext({ secretKey: sandboxToken });
 

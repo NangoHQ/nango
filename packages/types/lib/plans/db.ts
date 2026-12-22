@@ -156,6 +156,12 @@ export interface DBPlan extends Timestamps {
     has_rbac: boolean;
 
     /**
+     * Let API keys be restricted to a list of IP addresses
+     * @default false
+     */
+    has_api_key_ip_allowlist: boolean;
+
+    /**
      * Record control-plane audit trail events
      * @default false
      */
