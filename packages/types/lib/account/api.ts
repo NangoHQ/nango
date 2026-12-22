@@ -62,7 +62,7 @@ export type PostSignup = ApiEndpoint<{
         | ApiError<'error_creating_account'>
         | ApiError<'not_found'>
         | ApiError<'email_not_verified'>
-        | ApiError<'disposable_email'>;
+        | ApiError<'email_domain_not_allowed'>;
     Success: {
         data: {
             uuid: string;
