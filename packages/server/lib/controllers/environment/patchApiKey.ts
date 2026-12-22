@@ -5,6 +5,7 @@ import { CustomerKeyError, customerKeyService, environmentService } from '@nango
 import { report, requireEmptyQuery, zodErrorToHTTP } from '@nangohq/utils';
 
 import { asyncWrapper } from '../../utils/asyncWrapper.js';
+import { apiKeyAllowedIpsDisabledError, apiKeyAllowedIpsSchema, canSetApiKeyAllowedIps } from '../shared/environments/apiKeyAllowedIps.js';
 import { apiKeyScopeSchema, renameDeprecatedScopes } from '../shared/environments/apiKeyScopes.js';
 
 import type { ApiKeyScope, PatchPublicApiKey } from '@nangohq/types';
@@ -14,10 +15,13 @@ const validationParams = z.object({ environmentUuid: z.uuid(), keyUuid: z.uuid()
 const validationBody = z
     .object({
         display_name: z.string().min(1).max(255).optional(),
-        scopes: z.array(apiKeyScopeSchema).nonempty('At least one scope is required when scopes are provided').optional()
+        scopes: z.array(apiKeyScopeSchema).nonempty('At least one scope is required when scopes are provided').optional(),
+        allowed_ips: apiKeyAllowedIpsSchema.optional()
     })
     .strict()
-    .refine((data) => data.display_name !== undefined || data.scopes !== undefined, { message: 'At least one of display_name or scopes is required' });
+    .refine((data) => data.display_name !== undefined || data.scopes !== undefined || data.allowed_ips !== undefined, {
+        message: 'At least one of display_name, scopes or allowed_ips is required'
+    });
 
 export const patchPublicEnvironmentApiKey = asyncWrapper<PatchPublicApiKey>(async (req, res) => {
     const emptyQuery = requireEmptyQuery(req);
@@ -39,7 +43,12 @@ export const patchPublicEnvironmentApiKey = asyncWrapper<PatchPublicApiKey>(asyn
     }
 
     const { environmentUuid, keyUuid } = valParams.data;
-    const { display_name: displayName, scopes: requestedScopes } = valBody.data;
+    const { display_name: displayName, scopes: requestedScopes, allowed_ips: allowedIps } = valBody.data;
+
+    if (!canSetApiKeyAllowedIps(allowedIps, res.locals.plan)) {
+        res.status(403).send({ error: apiKeyAllowedIpsDisabledError });
+        return;
+    }
 
     const account = res.locals.account;
     if (!account) {
@@ -66,14 +75,14 @@ export const patchPublicEnvironmentApiKey = asyncWrapper<PatchPublicApiKey>(asyn
         return;
     }
 
-    // Name and scopes change together or not at all, so a rejected rename never leaves new scopes behind.
+    // All fields change together or not at all, so a rejected rename never leaves new scopes or a new allowlist behind.
     try {
         await db.knex.transaction(async (trx) => {
             if (displayName !== undefined) {
                 (await customerKeyService.renameApiKey(trx, found.id, displayName, environment.id, account.id)).unwrap();
             }
-            if (scopes !== undefined) {
-                (await customerKeyService.updateApiKeyScopes(trx, found.id, scopes, environment.id)).unwrap();
+            if (scopes !== undefined || allowedIps !== undefined) {
+                (await customerKeyService.updateApiKey(trx, found.id, { scopes, allowed_ips: allowedIps }, environment.id)).unwrap();
             }
         });
     } catch (err) {
@@ -97,6 +106,7 @@ export const patchPublicEnvironmentApiKey = asyncWrapper<PatchPublicApiKey>(asyn
             scopes: scopes ?? ((found.scopes ?? []) as ApiKeyScope[]),
             last_used_at: last_used_at?.toISOString() ?? null,
             expires_at: expires_at?.toISOString() ?? null,
+            allowed_ips: allowedIps ?? found.allowed_ips,
             created_at: created_at.toISOString()
         }
     });

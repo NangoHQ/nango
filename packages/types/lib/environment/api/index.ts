@@ -211,6 +211,7 @@ export type ListApiKeys = ApiEndpoint<{
             secret: string;
             last_used_at: string | null;
             expires_at: string | null;
+            allowed_ips: string[];
             created_at: string;
         }[];
     };
@@ -223,6 +224,7 @@ export type CreateApiKey = ApiEndpoint<{
     Body: {
         display_name: string;
         scopes?: ApiKeyScope[];
+        allowed_ips?: string[];
     };
     Success: {
         data: {
@@ -231,10 +233,11 @@ export type CreateApiKey = ApiEndpoint<{
             display_name: string;
             scopes: ApiKeyScope[];
             secret: string;
+            allowed_ips: string[];
             created_at: string;
         };
     };
-    Error: ApiError<'conflict' | 'resource_capped'>;
+    Error: ApiError<'conflict' | 'resource_capped' | 'feature_disabled'>;
 }>;
 
 export type PostPublicApiKey = ApiEndpoint<{
@@ -245,6 +248,7 @@ export type PostPublicApiKey = ApiEndpoint<{
     Body: {
         display_name: string;
         scopes?: ApiKeyScope[];
+        allowed_ips?: string[];
     };
     Success: {
         data: {
@@ -253,10 +257,11 @@ export type PostPublicApiKey = ApiEndpoint<{
             display_name: string;
             scopes: ApiKeyScope[];
             secret: string;
+            allowed_ips: string[];
             created_at: string;
         };
     };
-    Error: ApiError<'conflict' | 'resource_capped'>;
+    Error: ApiError<'conflict' | 'resource_capped' | 'feature_disabled'>;
 }>;
 
 export type GetPublicApiKeys = ApiEndpoint<{
@@ -273,6 +278,7 @@ export type GetPublicApiKeys = ApiEndpoint<{
             scopes: ApiKeyScope[];
             last_used_at: string | null;
             expires_at: string | null;
+            allowed_ips: string[];
             created_at: string;
         }[];
     };
@@ -292,6 +298,7 @@ export type GetPublicApiKey = ApiEndpoint<{
             secret: string;
             last_used_at: string | null;
             expires_at: string | null;
+            allowed_ips: string[];
             created_at: string;
         };
     };
@@ -305,6 +312,7 @@ export type PatchPublicApiKey = ApiEndpoint<{
     Body: {
         display_name?: string;
         scopes?: ApiKeyScope[];
+        allowed_ips?: string[];
     };
     Success: {
         data: {
@@ -314,10 +322,11 @@ export type PatchPublicApiKey = ApiEndpoint<{
             scopes: ApiKeyScope[];
             last_used_at: string | null;
             expires_at: string | null;
+            allowed_ips: string[];
             created_at: string;
         };
     };
-    Error: ApiError<'conflict' | 'not_found'>;
+    Error: ApiError<'conflict' | 'not_found' | 'feature_disabled'>;
 }>;
 
 export type DeletePublicApiKey = ApiEndpoint<{
@@ -344,7 +353,8 @@ export type PatchApiKey = ApiEndpoint<{
     Body: {
         scopes?: ApiKeyScope[];
         display_name?: string;
+        allowed_ips?: string[];
     };
     Success: { success: true };
-    Error: ApiError<'conflict' | 'not_found'>;
+    Error: ApiError<'conflict' | 'not_found' | 'feature_disabled'>;
 }>;

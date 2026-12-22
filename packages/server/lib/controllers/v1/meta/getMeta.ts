@@ -8,6 +8,7 @@ import { getAgentPlaygroundAvailability } from '../../../services/agentPlaygroun
 import { asyncWrapper } from '../../../utils/asyncWrapper.js';
 import { canViewAuditTrail } from '../../../utils/auditTrail.js';
 import { getEnvironmentRolesAvailability } from '../../../utils/rbac.js';
+import { getApiKeyIpAllowlistAvailability } from '../../shared/environments/apiKeyAllowedIps.js';
 
 import type { GetMeta } from '@nangohq/types';
 
@@ -39,6 +40,7 @@ export const getMeta = asyncWrapper<GetMeta>(async (req, res) => {
             accountGroup: accountGroupProperties(account, plan),
             agentPlayground: await getAgentPlaygroundAvailability(account.uuid),
             environmentRoles: await getEnvironmentRolesAvailability(account),
+            apiKeyIpAllowlist: getApiKeyIpAllowlistAvailability(plan),
             hasBaa: account.has_baa
         }
     });
