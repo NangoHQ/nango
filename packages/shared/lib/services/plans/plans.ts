@@ -361,6 +361,7 @@ function mergePlanFlags({ currentPlan, newPlanDefinition }: { currentPlan: DBPla
             case 'has_webhooks_script':
             case 'has_webhooks_forward':
             case 'has_rbac':
+            case 'has_api_key_ip_allowlist':
             case 'has_audit_trail_control_plane':
             case 'has_audit_trail_access':
             case 'can_disable_connect_ui_watermark':
