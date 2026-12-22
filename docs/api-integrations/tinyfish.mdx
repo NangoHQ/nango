@@ -80,7 +80,7 @@ Official docs: [TinyFish API reference](https://docs.tinyfish.ai/?utm_source=nan
 ## API gotchas
 
 - Each TinyFish product has its own host. The connection's base URL is Search (`https://api.search.tinyfish.ai`). Call Fetch with `baseUrlOverride` set to `https://api.fetch.tinyfish.ai` (`POST /` with `{"urls": [...]}`, up to 10 URLs) and the Agent API with `baseUrlOverride` set to `https://agent.tinyfish.ai` (for example `POST /v1/automation/run`). Nango keeps the connection's credentials and headers. See [TinyFish Fetch](https://docs.tinyfish.ai/api-reference/fetch-and-extract-content-from-urls).
-- Search takes filters as query parameters: `location`, `language`, `include_domains` and `exclude_domains` (comma-separated), `recency_minutes`, `after_date` and `before_date` (`YYYY-MM-DD`), `domain_type` (`web`, `news` or `research_paper`) and `page` (0 to 10). `recency_minutes` can't be combined with the date bounds. See [Search](https://docs.tinyfish.ai/tinysearch/api/search).
+- Search takes filters as query parameters: `location`, `language`, `include_domains` and `exclude_domains` (comma-separated), `recency_minutes`, `after_date` and `before_date` (`YYYY-MM-DD`), `domain_type` (`web`, `news` or `research_paper`) and `page` (0 to 10). `recency_minutes` can't be combined with the date bounds, and none of the three work with `research_paper`. See [Search](https://docs.tinyfish.ai/tinysearch/api/search).
 - Fetch reports failures per URL in `errors[]` and returns `200` for the request as a whole, so check `errors[]` as well as the status code.
 
 ## 🧩 Pre-built syncs & tools for TinyFish
