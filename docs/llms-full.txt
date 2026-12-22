@@ -8174,6 +8174,8 @@ NANGO_SERVER_TRUSTED_PROXY_COUNT=1
 | A Google Cloud external Application Load Balancer, which adds the client's address and its own | `2` |
 | No proxy in front of the server | `0` |
 
+With `0`, Nango also ignores `X-Forwarded-Proto`. Keep it at `1` or higher if a proxy handles HTTPS for the server, or dashboard login stops working.
+
 <Warning>
   Don't set a number higher than the addresses your proxies add. Clients could then choose the IP address Nango records.
 </Warning>
