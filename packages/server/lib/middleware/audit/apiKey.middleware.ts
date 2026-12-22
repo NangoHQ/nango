@@ -24,7 +24,8 @@ export const auditApiKeyCreated = auditable<CreateApiKey>({
     // Never read the secret from the response — only the id and display name identify the key.
     targetFromResponse: (response) => makeTarget('api_key', response.data.uuid, response.data.display_name),
     metadata: (req) => omitUndefined({ displayName: nonEmptyString(bodyField(req, 'display_name')) }),
-    metadataFromResponse: (response) => omitUndefined({ scopes: response.data.scopes, allowedIps: response.data.allowed_ips })
+    metadataFromResponse: (response) =>
+        omitUndefined({ scopes: response.data.scopes, allowedIps: response.data.allowed_ips, expiresAt: response.data.expires_at ?? undefined })
 });
 
 export const auditPublicApiKeyCreated = auditable<PostPublicApiKey>({
@@ -32,7 +33,8 @@ export const auditPublicApiKeyCreated = auditable<PostPublicApiKey>({
     environment: (req, locals) => environmentFromUuid(req.params.environmentUuid, locals),
     targetFromResponse: (response) => makeTarget('api_key', response.data.uuid, response.data.display_name),
     metadata: (req) => omitUndefined({ displayName: nonEmptyString(bodyField(req, 'display_name')) }),
-    metadataFromResponse: (response) => omitUndefined({ scopes: response.data.scopes, allowedIps: response.data.allowed_ips })
+    metadataFromResponse: (response) =>
+        omitUndefined({ scopes: response.data.scopes, allowedIps: response.data.allowed_ips, expiresAt: response.data.expires_at ?? undefined })
 });
 
 export const auditAccountApiKeyCreated = auditable<CreateAccountApiKey>({

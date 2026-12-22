@@ -9618,7 +9618,8 @@ Each environment comes with a **Default - Full access** key that grants access t
 3. Enter a display name (e.g., "CI Deploy Key", "Backend service")
 4. Choose **Full access** or **Custom** permissions — custom lets you pick individual scopes
 5. Optionally, list the [IP addresses](#ip-allowlist) the key can be used from
-6. The key is created immediately and can be revealed and copied from the key list
+6. Optionally, choose when the key [expires](#expiration)
+7. The key is created immediately and can be revealed and copied from the key list
 
 ### Rotating an Environment API key
 
@@ -9644,6 +9645,16 @@ You can also set `allowed_ips` when you [create](/reference/backend/http-api/env
 <Info>
     IP allowlists are available on [Growth and Enterprise plans](https://nango.dev/pricing), and with the Growth add-on. If your account moves to a plan without them, saved allowlists are kept but no longer applied, and the keys can be used from any address.
 </Info>
+
+### Expiration
+
+If you want a key to stop working on a date, for example a key you hand to a contractor or use for a migration, set an expiration when you create it. Under **Expiration**, pick 30 days, 90 days, 1 year or a custom date. By default a key never expires.
+
+After that date, requests with the key get the same `401` response as an invalid key. The key stays in the list, marked as expired, until you delete it.
+
+The expiration cannot be changed after the key is created. To keep access past that date, [rotate](#rotating-an-environment-api-key) to a new key.
+
+You can also set `expires_at` when you [create](/reference/backend/http-api/environments/create-api-key) a key through the API.
 
 ### Using an Environment API key
 

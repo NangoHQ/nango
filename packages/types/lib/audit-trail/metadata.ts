@@ -65,6 +65,10 @@ export interface ApiKeyUpdatedMetadata {
     allowedIps?: string[];
 }
 
+export interface ApiKeyCreatedMetadata extends ApiKeyUpdatedMetadata {
+    expiresAt?: string;
+}
+
 export interface SyncBaseMetadata {
     providerConfigKey?: string;
     connectionId?: string;

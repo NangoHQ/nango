@@ -74,6 +74,32 @@ describe('API Keys endpoints', () => {
             expect(res.json.data.uuid).toBeUUID();
         });
 
+        it('should create an api key that expires', async () => {
+            const { env, user } = await seeders.seedAccountEnvAndUser();
+            const session = await authenticateUser(api, user);
+            const expiresAt = new Date(Date.now() + 60 * 60 * 1000).toISOString();
+
+            const created = await api.fetch('/api/v1/environment/api-keys', {
+                method: 'POST',
+                // @ts-expect-error query params are required
+                query: { env: env.name },
+                body: { display_name: 'temporary', expires_at: expiresAt },
+                session
+            });
+            expect(created.res.status).toBe(200);
+            isSuccess(created.json);
+            expect(created.json.data.expires_at).toBe(expiresAt);
+
+            const past = await api.fetch('/api/v1/environment/api-keys', {
+                method: 'POST',
+                // @ts-expect-error query params are required
+                query: { env: env.name },
+                body: { display_name: 'already expired', expires_at: new Date(Date.now() - 1000).toISOString() },
+                session
+            });
+            expect(past.res.status).toBe(400);
+        });
+
         it('should default to environment:* scopes', async () => {
             const { env, user } = await seeders.seedAccountEnvAndUser();
             const session = await authenticateUser(api, user);

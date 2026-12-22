@@ -36,7 +36,7 @@ export function useApiKeys(env: string) {
 
 export function useCreateApiKey(env: string) {
     const queryClient = useQueryClient();
-    return useMutation<{ data: ApiKeyListItem }, APIError, { display_name: string; scopes?: string[]; allowed_ips?: string[] }>({
+    return useMutation<{ data: ApiKeyListItem }, APIError, { display_name: string; scopes?: string[]; allowed_ips?: string[]; expires_at?: string }>({
         mutationFn: async (body) => {
             const res = await apiFetch(`/api/v1/environment/api-keys?env=${env}`, {
                 method: 'POST',
