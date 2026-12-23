@@ -1,20 +1,23 @@
 import { Code, Plus } from 'lucide-react';
 import { parseAsString, useQueryState } from 'nuqs';
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
 
-import { Button } from '@nangohq/design-system';
+import { Button, LinkButton } from '@nangohq/design-system';
 
 import { CriticalErrorAlert } from '@/components/patterns/CriticalErrorAlert';
 import { SearchField } from '@/components/patterns/SearchField';
 import { ButtonLink } from '@/components/ui/ButtonLink';
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/DropdownMenu';
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuTrigger } from '@/components/ui/DropdownMenu';
 import { EmptyCard } from '@/components/ui/EmptyCard';
 import { InfoTooltip } from '@/components/ui/InfoTooltip';
+import { Separator } from '@/components/ui/Separator';
 import { Skeleton } from '@/components/ui/Skeleton';
 import { DockedFunctionLayout } from '@/features/Functions/DockedFunctionLayout';
 import { FunctionList, FunctionListCell, FunctionListNoMatches, FunctionListRow } from '@/features/Functions/FunctionList';
 import { FunctionTypeTabs } from '@/features/Functions/FunctionTypeTabs';
 import { ToolHintBadges } from '@/features/Functions/ToolMetaItems';
+import { CUSTOM_CODE_BLOCKED_MESSAGE, UPGRADE_PATH, useCustomCodeBlocked } from '@/hooks/useCustomCodeBlocked';
 import { useDebouncedValue } from '@/hooks/useDebouncedValue';
 import { useInfiniteScroll } from '@/hooks/useInfiniteScroll';
 import { useGetIntegrationFunction, useGetIntegrationFunctions, useGetIntegrationTemplates } from '@/hooks/useIntegrationFunctions';
@@ -24,6 +27,7 @@ import { useSearchQueryState } from '@/hooks/useSearchQueryState';
 import { useStore } from '@/store';
 import { track } from '@/utils/analytics';
 import { isSyncOrAction } from '@/utils/scripts';
+import { openSupportChat } from '@/utils/support';
 import { cn } from '@/utils/utils';
 import { FunctionSwitch } from '../../components/FunctionSwitch.js';
 import { FunctionDetailsPanel } from './FunctionDetailsPanel';
@@ -142,6 +146,7 @@ interface FunctionsTabProps {
 export const FunctionsTab: React.FC<FunctionsTabProps> = ({ integration, onFunctionOpenChange }) => {
     const env = useStore((state) => state.env);
     const { data: metaData } = useMeta();
+    const customCodeBlocked = useCustomCodeBlocked();
     const [templateTail, setTemplateTail] = useState<{ scope: string; keys: string[] }>({ scope: '', keys: [] });
 
     const [search, setSearch] = useSearchQueryState();
@@ -324,10 +329,23 @@ export const FunctionsTab: React.FC<FunctionsTabProps> = ({ integration, onFunct
         return (
             <EmptyCard>
                 <h3 className="text-title-body text-text-strong">No functions deployed in this integration yet</h3>
-                <p className="text-text-secondary text-body-medium-regular text-center">Build your own custom functions.</p>
-                <ButtonLink to="https://nango.dev/docs/guides/platform/functions/functions-guide" target="_blank" variant="secondary">
-                    <Code /> Build custom
-                </ButtonLink>
+                <p className="max-w-md text-text-secondary text-body-medium-regular text-center">
+                    {customCodeBlocked ? CUSTOM_CODE_BLOCKED_MESSAGE : 'Build your own custom functions.'}
+                </p>
+                {customCodeBlocked ? (
+                    <div className="flex items-center gap-4">
+                        <ButtonLink to={UPGRADE_PATH} variant="outline" size="sm">
+                            Upgrade
+                        </ButtonLink>
+                        <LinkButton size="sm" onClick={openSupportChat}>
+                            Contact us
+                        </LinkButton>
+                    </div>
+                ) : (
+                    <ButtonLink to="https://nango.dev/docs/guides/platform/functions/functions-guide" target="_blank" variant="secondary">
+                        <Code /> Build custom
+                    </ButtonLink>
+                )}
             </EmptyCard>
         );
     }
@@ -433,23 +451,49 @@ export const FunctionsTab: React.FC<FunctionsTabProps> = ({ integration, onFunct
                             <Plus /> Add
                         </Button>
                     </DropdownMenuTrigger>
-                    <DropdownMenuContent align="end" className="w-64">
-                        <DropdownMenuItem asChild>
-                            <a
-                                href="https://nango.dev/docs/guides/platform/functions/functions-guide#guide"
-                                target="_blank"
-                                rel="noreferrer"
-                                className="flex items-center gap-4"
-                            >
-                                <Code />
-                                <div>
-                                    <span className="text-text-strong text-body-medium-medium">Build custom</span>
-                                    <p className="text-text-secondary text-body-small-regular">
-                                        Bring your own code or leverage AI agents to build for your use case.
-                                    </p>
+                    <DropdownMenuContent align="end" className={customCodeBlocked ? 'w-80' : 'w-64'}>
+                        {customCodeBlocked ? (
+                            <>
+                                <DropdownMenuItem disabled className="type-text-medium-sm">
+                                    <Code /> Build custom
+                                </DropdownMenuItem>
+                                <DropdownMenuLabel inset className="pt-0 type-text-regular-xs">
+                                    {CUSTOM_CODE_BLOCKED_MESSAGE}
+                                </DropdownMenuLabel>
+                                <div className="flex items-center gap-1 pb-1 pl-6">
+                                    <DropdownMenuItem asChild>
+                                        <Link to={UPGRADE_PATH}>
+                                            <LinkButton asChild>
+                                                <span>Upgrade</span>
+                                            </LinkButton>
+                                        </Link>
+                                    </DropdownMenuItem>
+                                    <Separator orientation="vertical" className="data-[orientation=vertical]:h-4" />
+                                    <DropdownMenuItem onSelect={openSupportChat}>
+                                        <LinkButton asChild>
+                                            <span>Contact us</span>
+                                        </LinkButton>
+                                    </DropdownMenuItem>
                                 </div>
-                            </a>
-                        </DropdownMenuItem>
+                            </>
+                        ) : (
+                            <DropdownMenuItem asChild>
+                                <a
+                                    href="https://nango.dev/docs/guides/platform/functions/functions-guide#guide"
+                                    target="_blank"
+                                    rel="noreferrer"
+                                    className="flex items-center gap-4"
+                                >
+                                    <Code />
+                                    <div>
+                                        <span className="text-text-strong text-body-medium-medium">Build custom</span>
+                                        <p className="text-text-secondary text-body-small-regular">
+                                            Bring your own code or leverage AI agents to build for your use case.
+                                        </p>
+                                    </div>
+                                </a>
+                            </DropdownMenuItem>
+                        )}
                     </DropdownMenuContent>
                 </DropdownMenu>
             </div>
