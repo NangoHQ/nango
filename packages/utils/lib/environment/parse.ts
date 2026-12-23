@@ -340,6 +340,8 @@ const ENVS_SHAPE = z.object({
     AUTH_SIGNUP_ALLOWED_EMAIL_DOMAINS: emailDomainListSchema('AUTH_SIGNUP_ALLOWED_EMAIL_DOMAINS'),
     // Email domains, and their subdomains, that may not create a team, on top of the public disposable list. Invitations are not affected.
     AUTH_SIGNUP_BLOCKED_EMAIL_DOMAINS: emailDomainListSchema('AUTH_SIGNUP_BLOCKED_EMAIL_DOMAINS'),
+    // Unlike the domain lists above, this also applies to invitations.
+    AUTH_SIGNUP_REQUIRE_USER_AGENT: z.stringbool().optional().default(false),
     DEFAULT_USER_ROLE: z.enum(globalRoles).optional().default('administrator'),
     AUTH_SHADOW_CACHE_TTL_MS: z.coerce.number().int().positive().optional().default(60_000), // 1 minute
     // In-process cache of the persist auth context (persist internal-secret route).

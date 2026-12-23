@@ -96,6 +96,7 @@ function signupRequest(body: Record<string, unknown>, headers: Record<string, st
 describe('signup', () => {
     afterEach(() => {
         envs.AUTH_SIGNUP_ALLOWED_EMAIL_DOMAINS = [];
+        envs.AUTH_SIGNUP_REQUIRE_USER_AGENT = false;
     });
 
     beforeEach(() => {
@@ -322,10 +323,24 @@ describe('signup', () => {
         { userAgent: 'an empty', headers: { 'user-agent': '' } },
         { userAgent: 'a blank', headers: { 'user-agent': '  ' } }
     ])('with $userAgent user agent', ({ headers }) => {
+        it('signs up when AUTH_SIGNUP_REQUIRE_USER_AGENT is off', async () => {
+            const token = crypto.randomUUID();
+            const email = 'someone@example.com';
+            mockGetInvitation.mockResolvedValue({ token, email, account_id: 7, role: nonDefaultRole });
+            const status = vi.fn().mockReturnThis();
+            const send = vi.fn().mockReturnThis();
+
+            await signup(signupRequest({ email, name: 'Someone', password: 'Password123!', token }, headers), { status, send } as unknown as Response, vi.fn());
+
+            expect(mockCreateUser).toHaveBeenCalledWith(expect.objectContaining({ email, account_id: 7 }));
+            expect(status).toHaveBeenCalledWith(200);
+        });
+
         it.each([
             { kind: 'a new team', token: undefined },
             { kind: 'an invited user', token: crypto.randomUUID() }
-        ])('refuses $kind', async ({ token }) => {
+        ])('refuses $kind when AUTH_SIGNUP_REQUIRE_USER_AGENT is on', async ({ token }) => {
+            envs.AUTH_SIGNUP_REQUIRE_USER_AGENT = true;
             const email = 'someone@example.com';
             mockGetInvitation.mockResolvedValue({ token, email, account_id: 7, role: nonDefaultRole });
             const status = vi.fn().mockReturnThis();

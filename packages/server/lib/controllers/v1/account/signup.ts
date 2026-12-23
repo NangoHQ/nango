@@ -61,7 +61,7 @@ export const signup = asyncWrapper<PostSignup>(async (req, res) => {
     const { email, password, name, token, foundUs, acquisition }: PostSignup['Body'] = val.data;
 
     // Blocks scripted signups: browsers always send a user agent.
-    if (!req.headers['user-agent']?.trim()) {
+    if (envs.AUTH_SIGNUP_REQUIRE_USER_AGENT && !req.headers['user-agent']?.trim()) {
         res.status(400).send({ error: { code: 'error_creating_account', message: errorCreatingAccountMessage } });
         return;
     }
