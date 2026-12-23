@@ -149,14 +149,14 @@ describe(`GET ${endpoint}`, () => {
 
     it('does not return catalog function code when the feature is disabled', async () => {
         const { env, apiKey } = await seeders.seedAccountEnvAndUser();
-        await seeders.createConfigSeed(env, 'aircall', 'aircall');
+        await seeders.createConfigSeed(env, 'github', 'github');
 
         const spy = vi.spyOn(getFlags(), 'hasCatalogTools').mockResolvedValue(false);
         try {
             const res = await api.fetch(endpoint, {
                 method: 'GET',
                 token: apiKey.secret,
-                params: { uniqueKey: 'aircall', name: 'create-contact' },
+                params: { uniqueKey: 'github', name: 'create-issue' },
                 query: { type: 'action' }
             });
 
@@ -171,7 +171,7 @@ describe(`GET ${endpoint}`, () => {
 
     it('returns catalog function code', async () => {
         const { env, apiKey } = await seeders.seedAccountEnvAndUser();
-        await seeders.createConfigSeed(env, 'aircall', 'aircall');
+        await seeders.createConfigSeed(env, 'github', 'github');
 
         const catalogSpy = vi.spyOn(getFlags(), 'hasCatalogTools').mockResolvedValue(true);
         const getFileSpy = vi.spyOn(remoteFileService, 'getFile').mockResolvedValue('catalog source');
@@ -179,20 +179,20 @@ describe(`GET ${endpoint}`, () => {
             const res = await api.fetch(endpoint, {
                 method: 'GET',
                 token: apiKey.secret,
-                params: { uniqueKey: 'aircall', name: 'create-contact' },
+                params: { uniqueKey: 'github', name: 'create-issue' },
                 query: { type: 'action' }
             });
 
             expect(res.res.status).toBe(200);
             expect(res.json).toEqual({ type: 'action', code: 'catalog source' });
-            expect(getFileSpy).toHaveBeenCalledWith('templates-zero/aircall/actions/create-contact.ts');
+            expect(getFileSpy).toHaveBeenCalledWith('templates-zero/github/actions/create-issue.ts');
         } finally {
             getFileSpy.mockRestore();
             catalogSpy.mockRestore();
         }
     });
 
-    it.skip('returns catalog tool code', async () => {
+    it('returns catalog tool code', async () => {
         const { env, apiKey } = await seeders.seedAccountEnvAndUser();
         await seeders.createConfigSeed(env, 'replicate', 'replicate');
         const catalog = getCatalogEntry('replicate', 'get-model');
@@ -343,8 +343,8 @@ describe(`GET ${endpoint}`, () => {
 
     it('returns the catalog action when a deployed sync shares its name and no type is given', async () => {
         const { env, apiKey } = await seeders.seedAccountEnvAndUser();
-        const config = await seeders.createConfigSeed(env, 'aircall', 'aircall');
-        await insertSyncConfig({ environment_id: env.id, nango_config_id: config.id!, sync_name: 'create-contact', type: 'sync' });
+        const config = await seeders.createConfigSeed(env, 'github', 'github');
+        await insertSyncConfig({ environment_id: env.id, nango_config_id: config.id!, sync_name: 'create-issue', type: 'sync' });
 
         const catalogSpy = vi.spyOn(getFlags(), 'hasCatalogTools').mockResolvedValue(true);
         const getFileSpy = vi.spyOn(remoteFileService, 'getFile').mockResolvedValue('catalog source');
@@ -352,18 +352,18 @@ describe(`GET ${endpoint}`, () => {
             const res = await api.fetch(endpoint, {
                 method: 'GET',
                 token: apiKey.secret,
-                params: { uniqueKey: 'aircall', name: 'create-contact' },
+                params: { uniqueKey: 'github', name: 'create-issue' },
                 query: {}
             });
 
             expect(res.res.status).toBe(200);
             expect(res.json).toEqual({ type: 'action', code: 'catalog source' });
-            expect(getFileSpy).toHaveBeenCalledWith('templates-zero/aircall/actions/create-contact.ts');
+            expect(getFileSpy).toHaveBeenCalledWith('templates-zero/github/actions/create-issue.ts');
 
             const syncOnly = await api.fetch(endpoint, {
                 method: 'GET',
                 token: apiKey.secret,
-                params: { uniqueKey: 'aircall', name: 'create-contact' },
+                params: { uniqueKey: 'github', name: 'create-issue' },
                 query: { type: 'sync' }
             });
             expect(syncOnly.res.status).toBe(404);

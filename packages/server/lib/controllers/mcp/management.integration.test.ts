@@ -715,14 +715,14 @@ describe('POST /mcp management server', () => {
     it('deploys a function template and retrieves its completed deployment', async () => {
         vi.spyOn(remoteFileService, 'copy').mockResolvedValue('_LOCAL_FILE_');
         const { secret, env, account } = await createKeyWithScopes(['environment:deploy']);
-        await seeders.createConfigSeed(env, 'airtable', 'airtable');
+        await seeders.createConfigSeed(env, 'github', 'github');
         const elicitationHandler = vi.fn(() => ({ action: 'accept' as const, content: {} }));
         const client = await createModernMcpClient({ token: secret, elicitationHandler });
 
         try {
             const result = await client.callTool({
                 name: 'deploy_template',
-                arguments: { integration_id: 'airtable', template: 'tables' }
+                arguments: { integration_id: 'github', template: 'issues' }
             });
             expect(result.structuredContent).toStrictEqual({
                 id: expect.any(String),
@@ -737,8 +737,8 @@ describe('POST /mcp management server', () => {
             expect(status.structuredContent).toMatchObject({
                 id: deploymentId,
                 status: 'success',
-                integration_id: 'airtable',
-                function_name: 'tables',
+                integration_id: 'github',
+                function_name: 'issues',
                 function_type: 'sync'
             });
             expect(parseClientToolText(status)).toStrictEqual(status.structuredContent);
@@ -752,8 +752,8 @@ describe('POST /mcp management server', () => {
                     environment: { id: env.uuid, display: env.name },
                     resource: 'function',
                     action: 'deployed',
-                    targets: [{ type: 'function', id: 'tables' }],
-                    metadata: { providerConfigKey: 'airtable' },
+                    targets: [{ type: 'function', id: 'issues' }],
+                    metadata: { providerConfigKey: 'github' },
                     context: { interface: 'mcp' },
                     outcome: 'success'
                 });
@@ -774,7 +774,7 @@ describe('POST /mcp management server', () => {
                 method: 'tools/call',
                 params: {
                     name: 'deploy_template',
-                    arguments: { integration_id: 'airtable', template: 'tables', code: 'not allowed' }
+                    arguments: { integration_id: 'github', template: 'issues', code: 'not allowed' }
                 }
             }
         });

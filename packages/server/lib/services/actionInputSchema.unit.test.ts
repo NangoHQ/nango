@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { catalogStore, getCatalogTool, listCatalogTools } from '@nangohq/shared';
+import { CatalogReader, CatalogStore, getCatalogTool, PUBLISHED_CATALOG_DIR } from '@nangohq/shared';
 
 import { expectsStructuredInput, hasUndeclaredInputField } from './actionInputSchema.js';
 
@@ -125,21 +125,29 @@ describe('expectsStructuredInput', () => {
         expect(expectsStructuredInput(deployed({ definitions: {} }))).toBe(false);
     });
 
-    it('is true for the Calendar create-event catalog action', () => {
-        const tool = getCatalogTool('google-calendar', 'create-event');
-        if (!tool) throw new Error('Missing Calendar catalog action');
+    it('is true for a catalog action that takes input', () => {
+        const tool = getCatalogTool('github', 'create-issue');
+        if (!tool) throw new Error('Missing GitHub catalog action');
         expect(expectsStructuredInput({ kind: 'catalog', tool })).toBe(true);
     });
 
-    it('recognises the input schema of every catalog action that takes input', () => {
+    it('is false for a catalog action without input', () => {
+        const tool = getCatalogTool('replicate', 'list-models');
+        if (!tool) throw new Error('Missing Replicate catalog action');
+        expect(expectsStructuredInput({ kind: 'catalog', tool })).toBe(false);
+    });
+
+    it('recognises the input schema of every published catalog action that takes input', () => {
+        const published = new CatalogStore({ dir: PUBLISHED_CATALOG_DIR, maxProviders: 50, maxBytes: 50 * 1024 * 1024 });
+        const reader = new CatalogReader(published);
         const unrecognised: string[] = [];
-        for (const provider of catalogStore.listProviders()) {
-            for (const tool of listCatalogTools(provider)) {
+        for (const provider of published.listProviders()) {
+            for (const tool of reader.listActions(provider)) {
                 const root = tool.input ? tool.jsonSchema?.definitions?.[tool.input] : undefined;
                 const takesInput = typeof root === 'object' && root.type !== 'null';
                 if (takesInput && !expectsStructuredInput({ kind: 'catalog', tool })) unrecognised.push(`${provider}/${tool.name}`);
             }
         }
         expect(unrecognised).toEqual([]);
-    });
+    }, 30_000);
 });

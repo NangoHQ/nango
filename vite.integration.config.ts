@@ -73,7 +73,8 @@ export default defineConfig({
         // Same suite, split into two filesets that differ only in `isolate`. globalSetup stays
         // at the root so one set of containers is started for the run and shared by both,
         // rather than each fileset spinning up its own Postgres and Elasticsearch.
-        globalSetup: './tests/setup.ts',
+        // The second one points tests at a fixture catalog, not the one integration-templates writes into packages/shared.
+        globalSetup: ['./tests/setup.ts', './tests/catalog/setup.ts'],
         projects: [
             {
                 test: {

@@ -20,19 +20,19 @@ describe('PATCH /api/v1/flows/:id/enable', () => {
     it('should allow re-enabling a disabled flow', async () => {
         vi.spyOn(remoteFileService, 'copy').mockResolvedValue('_LOCAL_FILE_');
         const { env, apiKey } = await seeders.seedAccountEnvAndUser();
-        const integration = await seeders.createConfigSeed(env, 'airtable-enable', 'airtable');
+        const integration = await seeders.createConfigSeed(env, 'github-enable', 'github');
 
         const deployRes = await api.fetch(deployEndpoint, {
             method: 'POST',
             query: { env: 'dev' },
             token: apiKey.secret,
-            body: { providerConfigKey: 'airtable-enable', scriptName: 'tables', type: 'sync' }
+            body: { providerConfigKey: 'github-enable', scriptName: 'issues', type: 'sync' }
         });
 
         isSuccess(deployRes.json);
         expect(deployRes.res.status).toBe(201);
 
-        const sync = await getSyncConfigRaw({ environmentId: env.id, config_id: integration.id!, name: 'tables', isAction: false });
+        const sync = await getSyncConfigRaw({ environmentId: env.id, config_id: integration.id!, name: 'issues', isAction: false });
         expect(sync).not.toBeNull();
 
         await db.knex.from('_nango_sync_configs').where({ id: sync!.id }).update({ enabled: false });
@@ -42,7 +42,7 @@ describe('PATCH /api/v1/flows/:id/enable', () => {
             params: { id: sync!.id },
             query: { env: 'dev' },
             token: apiKey.secret,
-            body: { provider: 'airtable', providerConfigKey: 'airtable-enable', scriptName: 'tables', type: 'sync' }
+            body: { provider: 'github', providerConfigKey: 'github-enable', scriptName: 'issues', type: 'sync' }
         });
 
         isSuccess(res.json);

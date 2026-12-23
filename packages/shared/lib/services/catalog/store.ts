@@ -12,7 +12,7 @@ import { envs } from '../../env.js';
 import type { CatalogIndex, CatalogIndexAlias, CatalogIndexProvider, FlowZeroJson } from '@nangohq/types';
 
 /** `packages/shared`, where integration-templates writes catalog.json and catalog/. Same depth from lib/ and dist/. */
-const SHARED_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
+export const PUBLISHED_CATALOG_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
 
 export interface CatalogCounts {
     actions: number;
@@ -217,7 +217,7 @@ export class CatalogStore {
 }
 
 export const catalogStore = new CatalogStore({
-    dir: SHARED_DIR,
+    dir: envs.NANGO_CATALOG_DIR ?? PUBLISHED_CATALOG_DIR,
     maxProviders: envs.NANGO_CATALOG_CACHE_MAX_PROVIDERS,
     maxBytes: envs.NANGO_CATALOG_CACHE_MAX_BYTES
 });

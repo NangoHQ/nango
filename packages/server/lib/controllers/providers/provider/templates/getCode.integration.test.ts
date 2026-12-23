@@ -36,7 +36,7 @@ describe(`GET ${route}`, () => {
         expect(getFileSpy).toHaveBeenCalledWith(expect.stringMatching(/^templates-zero\/github\/syncs\/issues\/[0-9a-f]{64}\.ts$/));
     });
 
-    it.skip.each([undefined, 'tool'] as const)('returns catalog tool source: %s', async (type) => {
+    it.each([undefined, 'tool'] as const)('returns catalog tool source: %s', async (type) => {
         const { apiKey } = await seeders.seedAccountEnvAndUser();
         const definition = listCatalogEntries('replicate').find((entry) => entry.type === 'tool');
         if (definition?.type !== 'tool') {
@@ -61,10 +61,10 @@ describe(`GET ${route}`, () => {
         const { apiKey } = await seeders.seedAccountEnvAndUser();
         const getFileSpy = vi.spyOn(remoteFileService, 'getFile').mockResolvedValue('sync source');
 
-        const res = await api.fetch(route, { method: 'GET', token: apiKey.secret, params: { provider: 'airtable-pat', name: 'bases' }, query: {} });
+        const res = await api.fetch(route, { method: 'GET', token: apiKey.secret, params: { provider: 'github-app', name: 'issues' }, query: {} });
 
         expect(res.res.status).toBe(200);
-        expect(getFileSpy).toHaveBeenCalledWith(expect.stringMatching(/^templates-zero\/airtable\/syncs\/bases\/[0-9a-f]{64}\.ts$/));
+        expect(getFileSpy).toHaveBeenCalledWith(expect.stringMatching(/^templates-zero\/github\/syncs\/issues\/[0-9a-f]{64}\.ts$/));
     });
 
     it('should reject a name shared by several types', async () => {
