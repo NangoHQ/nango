@@ -8,14 +8,13 @@ This guide shows you how to register your own app with ZoomInfo to obtain your O
 
 <Steps>
   <Step id="create-account" title="Create a ZoomInfo account">
-    If you don't already have one, sign up for a [GTM.ai account](https://gtm.ai/pricing). Platform access is free and includes the API.
-
-    Enterprise customers create apps in the [ZoomInfo Developer Portal](https://developer.zoominfo.com/) instead: sign in and select **Create App**, then follow the same steps.
+    If you don't already have one, sign up for a [GTM.ai account](https://gtm.ai/pricing). Platform access is free and includes the API. ZoomInfo Enterprise customers can use their existing account.
   </Step>
   <Step id="create-app" title="Create the app">
-    1. Sign in to [GTM Studio](https://gtm-studio.zoominfo.com) and open **Custom Apps** in the left navigation.
-    2. Click **Create**, then choose **API App**.
-    3. Enter an **App name**.
+    1. Start a new API app:
+        - **GTM.ai account**: sign in to [GTM Studio](https://gtm-studio.zoominfo.com), open **Custom Apps** in the left navigation, click **Create** and choose **API App**.
+        - **ZoomInfo Enterprise**: sign in to the [ZoomInfo Developer Portal](https://developer.zoominfo.com/) and select **Create App**.
+    2. Enter an **App name**.
   </Step>
   <Step id="configure-oauth" title="Configure OAuth">
     1. Keep **Authentication method** set to **Authorization Code**. Nango adds PKCE to the authorization request itself.
@@ -29,7 +28,7 @@ This guide shows you how to register your own app with ZoomInfo to obtain your O
     Leave the scopes on your Nango integration empty: users then get every scope selected on the app. If you do set scopes in Nango, list exactly the scopes selected on the app. ZoomInfo refreshes tokens with all of the app's scopes, so a connection granted fewer scopes cannot be refreshed.
   </Step>
   <Step id="copy-credentials" title="Copy your credentials">
-    1. In the **Custom apps** list, click your app's name to open its panel.
+    1. Open your app. In GTM Studio, click its name in the **Custom apps** list.
     2. Copy the **Client ID**.
     3. In the **Client Secrets** table, click the copy icon next to the masked secret to copy the **Client Secret**. ZoomInfo never shows the secret as text.
 
