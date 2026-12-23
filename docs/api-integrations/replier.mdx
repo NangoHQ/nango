@@ -1,0 +1,81 @@
+---
+title: 'Replier'
+sidebarTitle: 'Replier'
+description: 'Integrate your application with the Replier API'
+---
+
+## 🚀 Quickstart
+
+Connect to Replier with Nango and see data flow in 2 minutes.
+
+<Steps>
+    <Step title="Create the integration">
+    In Nango ([free signup](https://app.nango.dev)), go to [Integrations](https://app.nango.dev/dev/integrations) -> _Configure New Integration_ -> _Replier_.
+    </Step>
+    <Step title="Authorize Replier">
+    Go to [Connections](https://app.nango.dev/dev/connections) -> _Add Test Connection_ -> _Authorize_, then enter your Replier API key. Later, you'll let your users do the same directly from your app.
+    </Step>
+    <Step title="Call the Replier API">
+    Let's make your first request to the Replier API (list the workspaces the key can use). Replace the placeholders below with your [Environment API key](/reference/backend/http-api/api-keys), [integration ID](https://app.nango.dev/dev/integrations), and [connection ID](https://app.nango.dev/dev/connections):
+    <Tabs>
+        <Tab title="cURL">
+
+            ```bash
+            curl "https://api.nango.dev/proxy/v1/workspaces" \
+              -H "Authorization: Bearer <NANGO-API-KEY>" \
+              -H "Provider-Config-Key: <INTEGRATION-ID>" \
+              -H "Connection-Id: <CONNECTION-ID>"
+            ```
+
+        </Tab>
+
+        <Tab title="Node">
+
+        Install Nango's backend SDK with `npm i @nangohq/node`. Then run:
+
+        ```typescript
+        import { Nango } from '@nangohq/node';
+
+        const nango = new Nango({ apiKey: '<NANGO-API-KEY>' });
+
+        const res = await nango.get({
+            endpoint: '/v1/workspaces',
+            providerConfigKey: '<INTEGRATION-ID>',
+            connectionId: '<CONNECTION-ID>'
+        });
+
+        console.log(res.data);
+        ```
+        </Tab>
+
+    </Tabs>
+    Or fetch credentials with the [Node SDK](/reference/backend/backend-sdk/node#get-a-connection-with-credentials) or [API](/reference/backend/http-api/connections/get).
+
+    ✅ You're connected! Check the [Logs](https://app.nango.dev/dev/logs) tab in Nango to inspect requests.
+    </Step>
+
+    <Step title="Implement Nango in your app">
+        Follow our [Auth implementation guide](/guides/auth/overview) to integrate Nango in your app.
+
+        To obtain your own production API key, follow the connect guide linked below.
+    </Step>
+</Steps>
+
+## 📚 Replier Integration Guides
+
+Nango-maintained guides for common use cases.
+
+- [How to create a Replier API key](/api-integrations/replier/connect)  
+Create an API key to connect Replier to Nango
+
+Official docs: [Replier API guide](https://docs.usereplier.com/guides/api), [Replier API reference](https://docs.usereplier.com/api-reference/workspaces/list-workspaces)
+
+## API gotchas
+
+- A key acts as the Replier user who created it, in every workspace they belong to, with their role in each. Every endpoint but `GET /v1/workspaces` takes a workspace ID from that list.
+- A key is either view-only or can also make changes. A view-only key gets `403 WRITE_ACCESS_REQUIRED` on any write.
+- Writes take an `Idempotency-Key` header. Sending catch-up, backfill or one-time replies, and creating a one-time automation, are refused with `IDEMPOTENCY_KEY_REQUIRED` without it.
+- Each key can make 300 requests a minute. Over that, Replier answers `429 RATE_LIMITED` with a `Retry-After` header, which Nango's proxy honors.
+- OAuth tokens are refused on `/v1`. To let users connect with OAuth and call Replier's tools, use [Replier (MCP)](/api-integrations/replier-mcp).
+
+---

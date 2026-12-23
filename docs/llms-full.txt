@@ -17368,6 +17368,8 @@ Use these slugs to construct provider-specific docs URLs only when needed.
 | `render-mcp` | Render (MCP) | API_KEY | [docs](https://nango.dev/docs/api-integrations/render-mcp.md) | [connect](https://nango.dev/docs/api-integrations/render-mcp/connect.md) |  | dev-tools, mcp |
 | `renderform` | RenderForm | API_KEY | [docs](https://nango.dev/docs/api-integrations/renderform.md) | [connect](https://nango.dev/docs/api-integrations/renderform/connect.md) |  | design |
 | `replicate` | Replicate | API_KEY | [docs](https://nango.dev/docs/api-integrations/replicate.md) |  |  | dev-tools |
+| `replier` | Replier | API_KEY | [docs](https://nango.dev/docs/api-integrations/replier.md) | [connect](https://nango.dev/docs/api-integrations/replier/connect.md) |  | marketing, social |
+| `replier-mcp` | Replier (MCP) | MCP_OAUTH2 | [docs](https://nango.dev/docs/api-integrations/replier-mcp.md) |  |  | mcp, marketing, social |
 | `reply-io` | Reply.io | API_KEY | [docs](https://nango.dev/docs/api-integrations/reply-io.md) | [connect](https://nango.dev/docs/api-integrations/reply-io/connect.md) |  | marketing, communication |
 | `researchdesk` | ResearchDesk | TWO_STEP | [docs](https://nango.dev/docs/api-integrations/researchdesk.md) | [connect](https://nango.dev/docs/api-integrations/researchdesk/connect.md) |  | other |
 | `resend` | Resend | API_KEY | [docs](https://nango.dev/docs/api-integrations/resend.md) | [connect](https://nango.dev/docs/api-integrations/resend/connect.md) |  | communication |
