@@ -225,14 +225,6 @@ describe('proxyService', () => {
             expect(result.isOk()).toBe(true);
             expect(call.mock.calls[0]?.[0].url).toBe('https://bucket.example.com/users');
         });
-
-        it('ignores a request to forward headers on redirects', async () => {
-            const { call } = await send({ forwardHeadersOnRedirect: true });
-            const options = { href: 'https://example.com/', headers: {} };
-            call.mock.calls[0]?.[0].beforeRedirect?.(options, { headers: {}, statusCode: 302 }, { headers: {}, url: '', method: 'GET' });
-            expect(options.headers).toEqual({});
-            expect(logCtx.warn).toHaveBeenCalledOnce();
-        });
     });
 
     it('returns a domain error when the integration does not exist', async () => {

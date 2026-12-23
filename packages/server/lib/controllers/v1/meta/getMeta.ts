@@ -3,6 +3,7 @@ import { getFlags } from '@nangohq/feature-flags';
 import { accountGroupProperties, environmentService } from '@nangohq/shared';
 import { baseUrl, NANGO_VERSION, requireEmptyQuery, zodErrorToHTTP } from '@nangohq/utils';
 
+import { envs } from '../../../env.js';
 import * as agentGettingStartedService from '../../../services/agentGettingStarted.service.js';
 import { getAgentPlaygroundAvailability } from '../../../services/agentPlayground/availability.js';
 import { asyncWrapper } from '../../../utils/asyncWrapper.js';
@@ -42,6 +43,7 @@ export const getMeta = asyncWrapper<GetMeta>(async (req, res) => {
             agentPlayground: await getAgentPlaygroundAvailability(account.uuid),
             environmentRoles: await getEnvironmentRolesAvailability(account),
             apiKeyIpAllowlist: getApiKeyIpAllowlistAvailability(plan),
+            proxyBaseUrlOverride: envs.NANGO_PROXY_BASE_URL_OVERRIDE_ENABLED ? 'enabled' : 'disabled_by_instance',
             customCode: getCustomCodeAvailability(plan),
             hasBaa: account.has_baa
         }

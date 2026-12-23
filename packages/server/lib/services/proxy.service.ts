@@ -286,11 +286,6 @@ export class ProxyService {
             };
             // Undefined while a rolling deploy still serves rows without the column.
             const crossOriginOverrideDisabled = environment.proxy_base_url_override_enabled === false;
-            // Forwarding headers would let a redirect carry credentials to another host, which the setting is meant to prevent.
-            const ignoreForwardHeaders = crossOriginOverrideDisabled && params.forwardHeadersOnRedirect === true;
-            if (ignoreForwardHeaders) {
-                void logCtx.warn('Forward-Headers-On-Redirect was ignored because base URL override is disabled for this environment');
-            }
 
             const proxyConfig = getProxyConfiguration({
                 externalConfig: {
@@ -305,9 +300,7 @@ export class ProxyService {
                     method: params.method,
                     retryOn: params.retryOn ?? null,
                     responseType: 'stream',
-                    ...(params.forwardHeadersOnRedirect !== undefined && !ignoreForwardHeaders
-                        ? { forwardHeadersOnRedirect: params.forwardHeadersOnRedirect }
-                        : {}),
+                    ...(params.forwardHeadersOnRedirect !== undefined ? { forwardHeadersOnRedirect: params.forwardHeadersOnRedirect } : {}),
                     ...(!envs.NANGO_PROXY_BASE_URL_OVERRIDE_ENABLED || crossOriginOverrideDisabled || baseUrlOverrideDenylist.size > 0
                         ? {
                               validateProxyRequestUrl: ({ absoluteUrl, proxyConfig, connection, integrationConfig }) => {

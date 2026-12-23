@@ -27,7 +27,7 @@ export const General: React.FC = () => {
     const { toast } = useToast();
     const { confirm, DialogComponent } = useConfirmDialog();
 
-    const { refetch: refetchMeta } = useMeta();
+    const { data: meta, refetch: refetchMeta } = useMeta();
     const { data } = useEnvironment(env);
     const environment = data?.environmentAndAccount?.environment;
     const { mutateAsync: patchEnvironmentAsync } = usePatchEnvironment(env);
@@ -38,7 +38,8 @@ export const General: React.FC = () => {
     const canToggleIsProduction = can('account:environments:set_production');
     const canDeleteEnvironment = can('environment:delete');
 
-    const baseUrlOverrideEnabled = environment?.proxy_base_url_override_enabled !== false;
+    const baseUrlOverrideBlocked = meta?.data.proxyBaseUrlOverride === 'disabled_by_instance';
+    const baseUrlOverrideEnabled = !baseUrlOverrideBlocked && environment?.proxy_base_url_override_enabled !== false;
     const isProdEnv = env === PROD_ENVIRONMENT_NAME;
     const [name, setName] = useState(env);
     const [saving, setSaving] = useState(false);
@@ -98,7 +99,7 @@ export const General: React.FC = () => {
         confirm({
             title: checked ? 'Allow base URL overrides' : 'Disable base URL overrides',
             description: checked
-                ? 'API keys with proxy access will be able to send connection credentials to any host.'
+                ? 'API keys with proxy access will be able to send connection credentials to other hosts.'
                 : "Proxy requests that override the base URL with another host will start failing. Overrides on the integration's own host keep working.",
             onConfirm: async () => {
                 try {
@@ -186,7 +187,10 @@ export const General: React.FC = () => {
 
                 <SettingsRow label="Proxy base URL override" description="Lets proxy requests replace the integration's base URL with another host.">
                     <div className="flex items-center gap-2 md:pt-1.5">
-                        <PermissionGate condition={canEditEnvironment}>
+                        <PermissionGate
+                            condition={canEditEnvironment && !baseUrlOverrideBlocked}
+                            message={baseUrlOverrideBlocked ? 'Base URL overrides are turned off for this Nango instance.' : undefined}
+                        >
                             {(allowed) => (
                                 <Switch
                                     aria-label="Proxy base URL override"
