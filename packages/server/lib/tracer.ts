@@ -20,7 +20,7 @@ tracer.use('express', {
     headers: ['x-forwarded-for'],
     hooks: {
         request: (span, req) => {
-            // dd-trace's clientIpHeader option takes the leftmost address, which the client can forge.
+            // dd-trace reads x-forwarded-for from the left and ignores trust proxy, so the client can forge it.
             const { ip } = req as Request;
             if (ip) {
                 span?.setTag('http.client_ip', ip);
