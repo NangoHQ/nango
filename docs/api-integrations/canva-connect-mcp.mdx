@@ -92,7 +92,7 @@ Connect to the Canva MCP server with Nango and call MCP tools in minutes. Canva'
 
 ## 📚 Canva Connect (MCP) guides
 
-Canva's MCP OAuth server does not let Nango register its own client, so you create an app in the Canva Developer Portal, turn on Canva MCP and enter its client ID and client secret in the Nango integration. Nango requests only `profile:read` by default (Canva refuses a request with no scopes). Add the scopes your tools need in the integration settings, for example `design:meta:read` (search designs), `design:content:read`, `folder:read`, `asset:read` or `brandkit:read`, and the write scopes for tools that create or edit content: `design:content:write`, `folder:write`, `brandtemplate:content:write`, `comment:write`, `asset:write` and `help:answers:write`.
+Canva's MCP OAuth server does not let Nango register its own client, so you create an app in the Canva Developer Portal, turn on Canva MCP and enter its client ID and client secret in the Nango integration. Nango requests no scopes by default. Add the scopes your tools need in the integration settings, for example `design:meta:read` (search designs), `design:content:read`, `folder:read`, `asset:read` or `brandkit:read`, and the write scopes for tools that create or edit content: `design:content:write`, `folder:write`, `brandtemplate:content:write`, `comment:write`, `asset:write` and `help:answers:write`.
 
 Every user signs in with their own Canva account, and the operations available to them match their own access in Canva: there is no service account. Canva's AI Connector is available for all Canva accounts, including Canva Free and Canva Education. Design resizing, autofill, brand kits and brand templates need Canva Pro or above.
 
@@ -103,6 +103,7 @@ Official resources: [Canva MCP server](https://www.canva.dev/docs/apps/mcp/), [A
 
 ## API gotchas
 
+- Add at least one scope to the integration's scopes before users connect (for example `profile:read`). Canva refuses a sign-in that requests no scopes with `invalid_scope` ("Requested scopes are not allowed for this client").
 - This connection reaches only the Canva MCP server. To call Canva's Connect REST API, use the `canva` integration.
 
 ---

@@ -44,7 +44,7 @@ This guide shows you how to create a Canva app to get the client ID and client s
     <img src="/api-integrations/canva-connect-mcp/redirect_urls.png" alt="Redirect URLs page under Outside Canva in the Canva Developer Portal with the URL 1 field highlighted" />
   </Step>
   <Step id="next" title="Next">
-    Enter your **Client ID** and **Client secret** in the integration settings in Nango. Nango requests only `profile:read` by default (Canva refuses a request with no scopes); add the scopes your tools need in the integration settings (such as `design:meta:read`, `design:content:read` or `design:content:write`). Then follow the [_Quickstart_](/getting-started/quickstart) to connect your first account.
+    Enter your **Client ID** and **Client secret** in the integration settings in Nango. Nango requests no scopes by default, and Canva refuses a sign-in without at least one: add the scopes your tools need in the integration settings (such as `design:meta:read`, `design:content:read` or `design:content:write`). Then follow the [_Quickstart_](/getting-started/quickstart) to connect your first account.
   </Step>
 </Steps>
 

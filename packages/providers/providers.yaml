@@ -9033,8 +9033,6 @@ canva-connect-mcp:
     client_registration: static
     authorization_url: https://www.canva.com/api/oauth/authorize
     token_url: https://api.canva.com/auth/v1/oauth/token
-    default_scopes:
-        - profile:read
     authorization_params:
         response_type: code
         resource: https://api.canva.com/connect/v1/mcp
