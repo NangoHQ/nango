@@ -80,7 +80,7 @@
         "ts-node": "10.9.2",
         "tsup": "8.5.1",
         "typescript": "5.8.3",
-        "undici": "6.29.2",
+        "undici": "7.30.4",
         "unzipper": "0.12.5",
         "zod": "4.6.7"
     },

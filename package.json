@@ -109,7 +109,7 @@
         },
         "dd-trace": "5.134.0",
         "@elastic/transport": {
-            "undici": "6.29.2"
+            "undici": "7.30.4"
         },
         "jsdom": {
             "undici": "8.12.3"
