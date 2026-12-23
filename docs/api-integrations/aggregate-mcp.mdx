@@ -89,10 +89,16 @@ Connect to the Aggregate MCP server with Nango and call MCP tools in minutes. Ag
 
 ## 📚 Aggregate (MCP) guides
 
-Nango registers its own client with Aggregate's MCP OAuth server (dynamic client registration), so you do not need to create an app in Aggregate. Nango requests `finance:read`, which Aggregate's MCP server needs before it answers at all, and `offline_access`, so Aggregate issues a refresh token. Tools that write records need `records:write`: add it to the integration's scopes to use them.
+Nango registers its own client with Aggregate's MCP OAuth server (dynamic client registration), so you do not need to create an app in Aggregate. Nango requests only `offline_access` by default, so Aggregate issues a refresh token. Add the scopes your tools need to the integration's scopes: `finance:read` to read financial data and `records:write` to write records.
 
 Users sign in with their Aggregate account, which is free during beta. On Aggregate's consent page they choose what the connection can see and whether it can add records. The connection can never move money, pay bills or send invoices or emails.
 
 Official resources: [Connect your AI to Aggregate](https://docs.aggregate.finance/connect-your-ai)
+
+---
+
+## API gotchas
+
+- Add `finance:read` to the integration's scopes before users connect. With only `offline_access`, sign-in works, but the MCP server answers every request with 403 `insufficient_scope`.
 
 ---

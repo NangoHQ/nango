@@ -89,7 +89,7 @@ Connect to the GSC Wizard MCP server with Nango and call MCP tools in minutes. G
 
 ## 📚 GSC Wizard (MCP) guides
 
-Nango registers its own client with GSC Wizard's MCP OAuth server (dynamic client registration), so you do not need to create an app in GSC Wizard. Nango requests `mcp:read` by default. Write tools need `mcp:write`: add it to the integration's scopes to use them.
+Nango registers its own client with GSC Wizard's MCP OAuth server (dynamic client registration), so you do not need to create an app in GSC Wizard. Nango requests no scopes by default. Add `mcp:read` to the integration's scopes for the read tools, and `mcp:write` for the write tools.
 
 Users sign in to GSC Wizard with Google and approve. They need a paid plan or the 7-day free trial, which needs no credit card: MCP access is part of every plan and stops answering when a trial ends without a subscription. The connection acts as the user and reaches only the Search Console properties that user has connected or been granted.
 
@@ -97,6 +97,7 @@ Official resources: [GSC Wizard MCP](https://www.gscwizard.com/docs/mcp-and-chat
 
 ## API gotchas
 
+- Add at least `mcp:read` to the integration's scopes before users connect: the tools need it.
 - To connect with a GSC Wizard API key (`gscw_live_...`) instead of signing in with Google, use the `gsc-wizard` integration.
 
 ---
