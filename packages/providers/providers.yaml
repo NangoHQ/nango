@@ -46189,6 +46189,31 @@ tanium:
             doc_section: '#step-2-find-your-hostname'
             order: 1
 
+taplio:
+    display_name: Taplio
+    categories:
+        - marketing
+        - social
+    auth_mode: API_KEY
+    proxy:
+        base_url: https://api.taplio.com
+        headers:
+            authorization: Bearer ${apiKey}
+        verification:
+            method: GET
+            endpoints:
+                - /v1/me
+    docs: https://nango.dev/docs/api-integrations/taplio
+    docs_connect: https://nango.dev/docs/api-integrations/taplio/connect
+    credentials:
+        apiKey:
+            type: string
+            title: API Key
+            description: Your Taplio API key.
+            example: 019b2c4e-****-****-****-********8f1d
+            pattern: '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'
+            doc_section: '#step-1-copy-your-api-key'
+
 tavily:
     display_name: Tavily
     categories:
