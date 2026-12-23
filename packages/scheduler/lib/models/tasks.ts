@@ -497,7 +497,7 @@ export async function transitionState(
                 return db.raw(`to_json(?::text)`, [val]);
             }
             default:
-                return db.raw(`to_json(?::json)`, [val]);
+                return db.raw(`to_json(?::json)`, [JSON.stringify(val)]);
         }
     };
 

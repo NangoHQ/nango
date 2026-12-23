@@ -1,5 +1,6 @@
 import { ArrowUpRight, Play, Trash2, X } from 'lucide-react';
 import { useCallback, useMemo } from 'react';
+import { Link } from 'react-router-dom';
 
 import { CopyButton, IconButton, LinkButton } from '@nangohq/design-system';
 
@@ -9,12 +10,14 @@ import { FunctionMetadataItem, FunctionMetadataList, FunctionPanel, FunctionPane
 import { FunctionScopesItem } from '@/features/Functions/FunctionScopesItem';
 import { ToolMetaItems } from '@/features/Functions/ToolMetaItems';
 import { useConfirmDialog } from '@/hooks/useConfirmDialog';
+import { UPGRADE_PATH, useCustomCodeBlocked } from '@/hooks/useCustomCodeBlocked';
 import { useDeleteIntegrationFunction } from '@/hooks/useIntegration';
 import { useGetIntegrationFunctionCode, useGetTemplateFunctionCode } from '@/hooks/useIntegrationFunctions';
 import { useToast } from '@/hooks/useToast';
 import { useStore } from '@/store';
 import { APIError } from '@/utils/api';
 import { openPlaygroundWithContext, useCanRunFunctions } from '@/utils/playground';
+import { openSupportChat } from '@/utils/support';
 import { toFunctionDetails } from './functionDetails.utils';
 import { FunctionSourceLabel } from './FunctionSourceLabel';
 
@@ -32,6 +35,7 @@ interface FunctionDetailsPanelProps {
 export const FunctionDetailsPanel: React.FC<FunctionDetailsPanelProps> = ({ fn: rawFunction, integration, onClose }) => {
     const env = useStore((state) => state.env);
     const canOpenPlayground = useCanRunFunctions();
+    const customCodeBlocked = useCustomCodeBlocked();
     const { toast } = useToast();
     const { confirm, DialogComponent } = useConfirmDialog();
     const fn = useMemo(
@@ -152,6 +156,20 @@ export const FunctionDetailsPanel: React.FC<FunctionDetailsPanelProps> = ({ fn: 
                             <span className="min-w-0 flex-1 type-code-medium-xs text-text-secondary">{pullCommand}</span>
                             <CopyButton size="sm" inline value={pullCommand} />
                         </div>
+                        {customCodeBlocked && (
+                            <p className="pt-1 type-text-regular-xs text-text-secondary">
+                                You can pull this code, but deploying your own version isn&apos;t enabled on your account.
+                                <br />
+                                <LinkButton asChild size="sm">
+                                    <Link to={UPGRADE_PATH}>Upgrade</Link>
+                                </LinkButton>{' '}
+                                or{' '}
+                                <LinkButton size="sm" onClick={openSupportChat}>
+                                    contact us
+                                </LinkButton>{' '}
+                                to get access.
+                            </p>
+                        )}
                     </div>
                 </div>
 

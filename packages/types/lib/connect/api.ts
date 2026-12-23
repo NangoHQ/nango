@@ -1,6 +1,7 @@
 import type { ApiEndpoint } from '../api.js';
 import type { ConnectUISettings } from '../connectUISettings/dto.js';
 import type { ApiEndUser } from '../endUser/index.js';
+import type { ApiProvider } from '../providers/api.js';
 
 export interface ConnectSessionInput {
     allowed_integrations?: string[] | undefined;
@@ -112,6 +113,17 @@ export type GetConnectSession = ApiEndpoint<{
     Path: '/connect/session';
     Success: {
         data: ConnectSessionOutput;
+    };
+}>;
+
+// Internal, used by Connect UI only.
+export type GetConnectProvider = ApiEndpoint<{
+    Audit: { kind: 'no-audit'; reason: 'non-auditable' };
+    Method: 'GET';
+    Path: '/connect/providers/:provider';
+    Params: { provider: string };
+    Success: {
+        data: ApiProvider;
     };
 }>;
 

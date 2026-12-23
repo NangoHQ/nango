@@ -196,12 +196,15 @@ export function withDiscoveredMcpTools({
         return integration;
     }
 
+    // A public listing may differ from what the connected account can access.
+    const pinned = integration.pinned.filter((tool) => !tool.mcp);
+    const searchable = integration.searchable.filter((tool) => !tool.mcp);
     if (discovery.status === 'unavailable') {
-        return { ...integration, mcpServer: 'unavailable' };
+        return { ...integration, pinned, searchable, mcpServer: 'unavailable' };
     }
 
     // The compiled tools are the deployed actions, which keep their name over a server tool.
-    const taken = new Set([...integration.pinned, ...integration.searchable].map((tool) => tool.name));
+    const taken = new Set([...pinned, ...searchable].map((tool) => tool.name));
     const pinnedNames = new Set(policy.pinnedNames);
     const allowed = discovery.tools
         .filter((tool) => !taken.has(tool.name) && isAllowed(tool.name, policy))
@@ -209,8 +212,8 @@ export function withDiscoveredMcpTools({
 
     return {
         ...integration,
-        pinned: [...integration.pinned, ...allowed.filter((tool) => pinnedNames.has(tool.name))],
-        searchable: [...integration.searchable, ...allowed.filter((tool) => !pinnedNames.has(tool.name))],
+        pinned: [...pinned, ...allowed.filter((tool) => pinnedNames.has(tool.name))],
+        searchable: [...searchable, ...allowed.filter((tool) => !pinnedNames.has(tool.name))],
         mcpServer: 'available'
     };
 }

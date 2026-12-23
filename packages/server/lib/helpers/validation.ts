@@ -4,6 +4,7 @@ import * as z from 'zod';
 
 import { getProvider } from '@nangohq/providers';
 import {
+    configService,
     connectionTagsKeySchema,
     connectionTagsSchema,
     getServerOutboundUrlPolicy,
@@ -201,6 +202,14 @@ export const sharedCredentialsSchema = z
         const provider = getProvider(ctx.value.name);
         if (!provider) {
             return;
+        }
+        if (configService.providerNeedsClientSecretForProxy(provider)) {
+            ctx.issues.push({
+                code: 'custom',
+                path: ['name'],
+                message: "Shared credentials aren't supported for providers whose proxy requests need the client secret",
+                input: ctx.value
+            });
         }
         if (provider.auth_mode === 'APP' && !ctx.value.app_link) {
             ctx.issues.push({ code: 'custom', path: ['app_link'], message: 'app_link is required for providers with auth_mode APP', input: ctx.value });

@@ -1,10 +1,13 @@
+import { isIP } from 'node:net';
+
 import db from '@nangohq/database';
-import { Err, FixedSizeMap, flagHasPlan, getLogger, isCloud, metrics, Ok, report, TTLFixedSizeMap } from '@nangohq/utils';
+import { Err, FixedSizeMap, flagHasPlan, flags, getLogger, isCloud, metrics, Ok, report, TTLFixedSizeMap } from '@nangohq/utils';
 
 import { envs } from '../env.js';
 import { LogActionEnum } from '../models/Telemetry.js';
 import { getEncryptionManager } from '../utils/encryption.manager.js';
 import errorManager, { ErrorSourceEnum } from '../utils/error.manager.js';
+import { unmapIpv4 } from '../utils/ip.js';
 import { productTracking } from '../utils/productTracking.js';
 import environmentService from './environment.service.js';
 import { plansList } from './plans/definitions.js';
@@ -144,6 +147,11 @@ const ENVIRONMENT_COLUMNS = [
 ] as const satisfies readonly (keyof EnvironmentWithoutSecrets)[];
 
 type TaskTokenEnvironmentColumns = Pick<EnvironmentWithoutSecrets, (typeof ENVIRONMENT_COLUMNS)[number]>;
+
+// Postgres cannot cast an address with a zone, such as `fe80::1%eth0`.
+function allowlistIp(ip: string | undefined): string | null {
+    return ip && isIP(ip) && !ip.includes('%') ? unmapIpv4(ip) : null;
+}
 
 function planFromRow(plan: DBPlan): DBPlan {
     return {
@@ -338,7 +346,8 @@ class AccountService {
         foundUs = '',
         isSignup = true,
         acquisition,
-        advertising
+        advertising,
+        trx: parentTrx = db.knex
     }: {
         name: string;
         email?: string | undefined;
@@ -346,8 +355,9 @@ class AccountService {
         isSignup?: boolean;
         acquisition?: SignupAcquisition | undefined;
         advertising?: SignupAdvertising | undefined;
+        trx?: Knex;
     }): Promise<DBTeam | null> {
-        const account = await db.knex.transaction(async (trx) => {
+        const account = await parentTrx.transaction(async (trx) => {
             const emailTeamName = emailToTeamName({ email });
             const teamName = `${emailTeamName || name}'s Team`;
             const result = await trx.from<DBTeam>(`_nango_accounts`).insert({ name: teamName, found_us: foundUs }).returning('*');
@@ -412,7 +422,7 @@ class AccountService {
         return result || null;
     }
 
-    async getAccountContextByApiKey(opts: { secretKey: string } | { internalSecretKey: string }): Promise<ApiKeyContext | null> {
+    async getAccountContextByApiKey(opts: { secretKey: string; ip?: string | undefined } | { internalSecretKey: string }): Promise<ApiKeyContext | null> {
         const key = 'secretKey' in opts ? opts.secretKey : opts.internalSecretKey;
 
         if (!isCloud) {
@@ -436,7 +446,7 @@ class AccountService {
             return result.value ? this.toApiKeyContext(result.value) : null;
         }
 
-        return this.getApiKeyContextByCustomerKey(opts.secretKey);
+        return this.getApiKeyContextByCustomerKey(opts.secretKey, opts.ip);
     }
 
     private toApiKeyContext(context: AuthenticatedAccountContext): ApiKeyContext {
@@ -788,7 +798,11 @@ class AccountService {
         return hashed.value;
     }
 
-    private async getApiKeyContextByCustomerKey(secretKey: string): Promise<ApiKeyContext | null> {
+    /**
+     * An API key with an IP allowlist resolves only when `ip` is in it, so a caller that passes no `ip` cannot use such a key.
+     * The allowlist is ignored while the account does not have the feature.
+     */
+    private async getApiKeyContextByCustomerKey(secretKey: string, ip?: string): Promise<ApiKeyContext | null> {
         const hash = await this.hashSecretWithCache(secretKey);
         const wouldHit = customerKeyShadowCache.wouldHit(hash);
 
@@ -809,12 +823,20 @@ class AccountService {
                 auth_api_key_id: number;
                 auth_api_key_uuid: string;
                 auth_display_name: string;
+                ip_allowed: boolean;
             }[];
         }>(
             `
                 WITH matched_customer_key AS (
-                    SELECT ck.id, ck.uuid, ck.account_id, ck.scopes, ck.display_name
+                    SELECT ck.id, ck.uuid, ck.account_id, ck.scopes, ck.display_name,
+                        COALESCE(
+                            cardinality(ck.allowed_ips) = 0
+                                OR NOT COALESCE(?::boolean, key_plan.has_api_key_ip_allowlist, false)
+                                OR ?::inet <<= ANY(ck.allowed_ips::inet[]),
+                            false
+                        ) AS ip_allowed
                     FROM customer_keys ck
+                    LEFT JOIN plans key_plan ON key_plan.account_id = ck.account_id
                     WHERE ck.hashed = ?
                       AND ck.key_type = 'api'
                       AND ck.deleted_at IS NULL
@@ -828,6 +850,7 @@ class AccountService {
                     SET last_used_at = NOW()
                     FROM matched_customer_key mck
                     WHERE ck.id = mck.id
+                      AND mck.ip_allowed
                       AND (ck.last_used_at IS NULL OR ck.last_used_at < NOW() - INTERVAL '1 minute')
                     RETURNING ck.id
                 ),
@@ -857,7 +880,8 @@ class AccountService {
                     matched_with_environments.scopes AS auth_scopes,
                     matched_with_environments.id AS auth_api_key_id,
                     matched_with_environments.uuid AS auth_api_key_uuid,
-                    matched_with_environments.display_name AS auth_display_name
+                    matched_with_environments.display_name AS auth_display_name,
+                    matched_with_environments.ip_allowed
                 FROM matched_with_environments
                 JOIN _nango_accounts ON _nango_accounts.id = matched_with_environments.account_id
                 LEFT JOIN _nango_environments AS environment
@@ -872,7 +896,7 @@ class AccountService {
                 LEFT JOIN plans ON plans.account_id = _nango_accounts.id
                 LIMIT 1;
             `,
-            [hash]
+            [flagHasPlan ? null : flags.hasPaidFeaturesWithoutPlan, allowlistIp(ip), hash]
         );
         if (!row) {
             return null;
@@ -880,6 +904,12 @@ class AccountService {
 
         hashLocalCache.set(secretKey, hash);
         customerKeyShadowCache.populate(hash, wouldHit);
+
+        if (!row.ip_allowed) {
+            logger.info('API key used from an IP address outside its allowlist', { accountId: row.account.id, apiKeyUuid: row.auth_api_key_uuid, ip });
+            metrics.increment(metrics.Types.AUTH_API_KEY_IP_NOT_ALLOWED, 1, { accountId: row.account.id });
+            return null;
+        }
 
         const defaultSecret = row.default_secret ? getEncryptionManager().decryptAPISecret(row.default_secret) : null;
         const pendingKey = row.pending_secret ? getEncryptionManager().decryptAPISecret(row.pending_secret) : null;

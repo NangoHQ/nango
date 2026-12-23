@@ -13,6 +13,7 @@ import { deleteAgentSession } from './controllers/agent/deleteSession.js';
 import { getAgentSessionTools } from './controllers/agent/getTools.js';
 import { getAgentSessionMcp, postAgentSessionMcp } from './controllers/agent/mcp/sessionMcp.js';
 import { postAgentSessions } from './controllers/agent/postSessions.js';
+import { postAgentSignup } from './controllers/agentSignup/postAgentSignup.js';
 import appAuthController from './controllers/appAuth.controller.js';
 import { postPublicApiKeyAuthorization } from './controllers/auth/postApiKey.js';
 import { postPublicAwsSigV4Authorization } from './controllers/auth/postAwsSigV4.js';
@@ -32,6 +33,8 @@ import { postCliTelemetry } from './controllers/cli/postTelemetry.js';
 import { getClientMetadata } from './controllers/clientMetadata/environmentUuid/getClientMetadata.js';
 import configController from './controllers/config.controller.js';
 import { deleteConnectSession } from './controllers/connect/deleteSession.js';
+// GET /providers/:provider shares the GET /connect/providers/:provider handler.
+import { getConnectProvider, getConnectProvider as getPublicProvider } from './controllers/connect/getProvider.js';
 import { getConnectSession } from './controllers/connect/getSession.js';
 import { postConnectSessionsReconnect } from './controllers/connect/postReconnect.js';
 import { postConnectSessions } from './controllers/connect/postSessions.js';
@@ -86,7 +89,6 @@ import { getPublicIntegration } from './controllers/integrations/uniqueKey/getIn
 import { patchPublicIntegration } from './controllers/integrations/uniqueKey/patchIntegration.js';
 import { getConnectionToolsMcp, postConnectionToolsMcp, requireConnectionMcp } from './controllers/mcp/connectionTools.js';
 import oauthController from './controllers/oauth.controller.js';
-import { getPublicProvider } from './controllers/providers/getProvider.js';
 import { getPublicProviders } from './controllers/providers/getProviders.js';
 import { getPublicProviderTemplateCode } from './controllers/providers/provider/templates/getCode.js';
 import { getPublicProviderTemplates } from './controllers/providers/provider/templates/getTemplates.js';
@@ -109,6 +111,8 @@ import { postWebhook } from './controllers/webhook/environmentUuid/postWebhook.j
 import { envs } from './env.js';
 import { acceptLanguageMiddleware } from './middleware/accept-language.middleware.js';
 import authMiddleware from './middleware/access.middleware.js';
+import { rejectSuspendedAccount } from './middleware/account-suspension.middleware.js';
+import { agentSignupEnabled, agentSignupRateLimit } from './middleware/agentSignup.middleware.js';
 import {
     auditConnectionCreated,
     auditDeprecatedProviderConfigCredentialsRead,
@@ -147,6 +151,7 @@ import { catalogCodeRateLimit } from './middleware/catalogCodeRateLimit.middlewa
 import { cliMaxVersion, cliMinVersion } from './middleware/cliVersionCheck.js';
 import { trackConnectionAuthorize } from './middleware/connectionAuthorize.middleware.js';
 import { connectSessionBrowserBinding } from './middleware/connectSessionBinding.middleware.js';
+import { requireCustomCode } from './middleware/custom-code.middleware.js';
 import { egressMeterMiddleware } from './middleware/egress-meter.middleware.js';
 import { apiAuth, envAuth } from './middleware/env-auth.js';
 import { withEnvironmentTarget } from './middleware/environment-target.middleware.js';
@@ -159,18 +164,35 @@ import { isBinaryContentType } from './utils/utils.js';
 import type { RequestLocals } from './utils/express.js';
 import type { Request, RequestHandler } from 'express';
 
-const connectSessionAuth: RequestHandler[] = [authMiddleware.connectSessionAuth.bind(authMiddleware), rateLimiterMiddleware, egressMeterMiddleware];
-const agentSessionAuth: RequestHandler[] = [authMiddleware.agentSessionAuth.bind(authMiddleware), rateLimiterMiddleware, egressMeterMiddleware];
-const connectSessionAuthBody: RequestHandler[] = [authMiddleware.connectSessionAuthBody.bind(authMiddleware), rateLimiterMiddleware, egressMeterMiddleware];
+const connectSessionAuth: RequestHandler[] = [
+    authMiddleware.connectSessionAuth.bind(authMiddleware),
+    rateLimiterMiddleware,
+    rejectSuspendedAccount,
+    egressMeterMiddleware
+];
+const agentSessionAuth: RequestHandler[] = [
+    authMiddleware.agentSessionAuth.bind(authMiddleware),
+    rateLimiterMiddleware,
+    rejectSuspendedAccount,
+    egressMeterMiddleware
+];
+const connectSessionAuthBody: RequestHandler[] = [
+    authMiddleware.connectSessionAuthBody.bind(authMiddleware),
+    rateLimiterMiddleware,
+    rejectSuspendedAccount,
+    egressMeterMiddleware
+];
 const connectSessionOrApiAuth: RequestHandler[] = [
     authMiddleware.connectSessionOrSecretKeyAuth.bind(authMiddleware),
     rateLimiterMiddleware,
+    rejectSuspendedAccount,
     egressMeterMiddleware
 ];
 const connectSessionOrEnvAuth: RequestHandler[] = [...connectSessionOrApiAuth, resolveEnvironment];
 const connectSessionOrPublicAuth: RequestHandler[] = [
     authMiddleware.connectSessionOrPublicKeyAuth.bind(authMiddleware),
     rateLimiterMiddleware,
+    rejectSuspendedAccount,
     egressMeterMiddleware
 ];
 
@@ -285,6 +307,7 @@ publicAPI
     .route('/oauth/callback')
     .get(cookieParser(), auditConnectionCreated, trackConnectionAuthorize('OAUTH2'), oauthController.oauthCallback.bind(oauthController));
 publicAPI.route('/oauth/client-metadata/:environmentUuid/:providerConfigKey').get(getClientMetadata);
+publicAPI.route('/agent-signup').post(agentSignupEnabled, jsonContentTypeMiddleware, agentSignupRateLimit, postAgentSignup);
 publicAPI.route('/app-auth/connect').get(auditConnectionCreated, appAuthController.connect.bind(appAuthController));
 
 publicAPI.use('/oauth', jsonContentTypeMiddleware);
@@ -506,8 +529,8 @@ publicAPI
 
 // Deploy
 publicAPI.use('/sync', jsonContentTypeMiddleware);
-publicAPI.route('/sync/deploy').post(envAuth, auditFunctionDeployedCli, can('environment:deploy'), cliMinVersion('0.39.25'), postDeploy);
-publicAPI.route('/sync/deploy/confirmation').post(envAuth, can('environment:deploy'), cliMinVersion('0.39.25'), postDeployConfirmation);
+publicAPI.route('/sync/deploy').post(envAuth, auditFunctionDeployedCli, can('environment:deploy'), requireCustomCode, cliMinVersion('0.39.25'), postDeploy);
+publicAPI.route('/sync/deploy/confirmation').post(envAuth, can('environment:deploy'), requireCustomCode, cliMinVersion('0.39.25'), postDeployConfirmation);
 publicAPI.route('/sync/deploy/internal').post(envAuth, can('environment:deploy'), postDeployInternal);
 
 // CLI
@@ -545,16 +568,18 @@ publicAPI.use('/functions', jsonContentTypeMiddleware);
 
 publicAPI.route('/functions').get(envAuth, can('environment:functions:list'), getFunctions);
 
-publicAPI.route('/functions/compile').post(functionCompileAuth, postFunctionCompile);
-publicAPI.route('/functions/dryruns').post(functionDryrunAuth, postFunctionDryrun);
+publicAPI.route('/functions/compile').post(functionCompileAuth, requireCustomCode, postFunctionCompile);
+publicAPI.route('/functions/dryruns').post(functionDryrunAuth, requireCustomCode, postFunctionDryrun);
 publicAPI.route('/functions/dryruns/:id').get(functionDryrunAuth, getFunctionDryrun);
 publicAPI.route('/functions/dryruns/:id/result').post(functionDryrunResultAuth, postFunctionDryrunResult);
 publicAPI.route('/functions/deployments').post(envAuth, auditFunctionDeployedFromTemplate, can('environment:deploy'), postFunctionDeployment);
 publicAPI.route('/functions/deployments/:id').get(functionDeployAuth, getFunctionDeployment);
 publicAPI.route('/functions/deployments/:id/result').post(functionDeploymentResultAuth, postFunctionDeploymentResult);
 
-publicAPI.route('/functions/deployments/bundle/preview').post(envAuth, can('environment:deploy'), postFunctionDeploymentBundlePreview);
-publicAPI.route('/functions/deployments/bundle').post(envAuth, auditFunctionDeploymentBundle, can('environment:deploy'), postFunctionDeploymentBundle);
+publicAPI.route('/functions/deployments/bundle/preview').post(envAuth, can('environment:deploy'), requireCustomCode, postFunctionDeploymentBundlePreview);
+publicAPI
+    .route('/functions/deployments/bundle')
+    .post(envAuth, auditFunctionDeploymentBundle, can('environment:deploy'), requireCustomCode, postFunctionDeploymentBundle);
 
 publicAPI
     .route('/connections/:connectionId/functions/:functionUuid/invocations')
@@ -589,6 +614,7 @@ publicAPI.route('/connect/sessions').post(envAuth, can('environment:connect_sess
 publicAPI.route('/connect/sessions/reconnect').post(envAuth, can('environment:connect_sessions:write'), postConnectSessionsReconnect);
 publicAPI.route('/connect/session').get(connectSessionAuth, getConnectSession);
 publicAPI.route('/connect/session').delete(connectSessionAuth, deleteConnectSession);
+publicAPI.route('/connect/providers/:provider').get(connectSessionAuth, acceptLanguageMiddleware, getConnectProvider);
 publicAPI.route('/connect/telemetry').post(connectSessionAuthBody, postConnectTelemetry);
 
 // Agent sessions

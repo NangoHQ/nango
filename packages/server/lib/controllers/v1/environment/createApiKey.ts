@@ -4,6 +4,7 @@ import { productTracking } from '@nangohq/shared';
 import { requireEmptyQuery, zodErrorToHTTP } from '@nangohq/utils';
 
 import { asyncWrapperWithEnvironment } from '../../../utils/asyncWrapper.js';
+import { apiKeyAllowedIpsDisabledError, apiKeyAllowedIpsSchema, canSetApiKeyAllowedIps } from '../../shared/environments/apiKeyAllowedIps.js';
 import { apiKeyScopeSchema, renameDeprecatedScopes } from '../../shared/environments/apiKeyScopes.js';
 import { handleCreateApiKey } from '../../shared/environments/postApiKey.js';
 
@@ -12,7 +13,8 @@ import type { CreateApiKey } from '@nangohq/types';
 const validationBody = z
     .object({
         display_name: z.string().min(1).max(255),
-        scopes: z.array(apiKeyScopeSchema).nonempty('At least one scope is required when scopes are provided').optional()
+        scopes: z.array(apiKeyScopeSchema).nonempty('At least one scope is required when scopes are provided').optional(),
+        allowed_ips: apiKeyAllowedIpsSchema.optional()
     })
     .strict();
 
@@ -30,14 +32,20 @@ export const createApiKey = asyncWrapperWithEnvironment<CreateApiKey>(async (req
     }
 
     const { environment, account } = res.locals;
-    const { display_name: displayName, scopes } = valBody.data;
+    const { display_name: displayName, scopes, allowed_ips: allowedIps } = valBody.data;
+
+    if (!canSetApiKeyAllowedIps(allowedIps, res.locals.plan)) {
+        res.status(403).send({ error: apiKeyAllowedIpsDisabledError });
+        return;
+    }
 
     const created = await handleCreateApiKey({
         res,
         accountId: account.id,
         environmentId: environment.id,
         displayName,
-        scopes: scopes && renameDeprecatedScopes(scopes, account.id)
+        scopes: scopes && renameDeprecatedScopes(scopes, account.id),
+        allowedIps
     });
     if (created) {
         productTracking.track({ name: 'environments:environment_update', eventProperties: { section: 'api_keys' } });

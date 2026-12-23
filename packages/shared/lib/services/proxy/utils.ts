@@ -23,6 +23,7 @@ import type { ProxyTracking } from './telemetry.js';
 import type { OutboundUrlPolicy } from '@nangohq/egress';
 import type {
     ApplicationConstructedProxyConfiguration,
+    BasicApiCredentials,
     ConnectionForProxy,
     HTTP_METHOD,
     IntegrationConfigForProxy,
@@ -420,6 +421,37 @@ export function enforceProxyOutboundUrlPolicy({
     }
 }
 
+// Zoho hosts follow <service>.zoho.<extension>, but Canada's are <service>.zohocloud.ca
+// (e.g. desk.zohocloud.ca), and <service>.zoho.ca doesn't serve the API.
+function applyProxyHostOverrides(base: string): string {
+    let host: string;
+    try {
+        host = new URL(base).host;
+    } catch {
+        return base;
+    }
+    if (!host.endsWith('.zoho.ca')) {
+        return base;
+    }
+    return base.replace(`//${host}`, `//${host.slice(0, -'.zoho.ca'.length)}.zohocloud.ca`);
+}
+
+/**
+ * Strip the base from an absolute endpoint that starts with it, so it isn't duplicated.
+ * Only strips at a real boundary — end of string, or the next char is a path/query/fragment delimiter — so a
+ * different host that merely shares the prefix (e.g. https://api.example.com.evil.com) isn't wrongly rewritten.
+ */
+function stripBasePrefix(endpoint: string, base: string): string {
+    if (!endpoint.startsWith(base)) {
+        return endpoint;
+    }
+    const rest = endpoint.slice(base.length);
+    if (rest === '' || rest[0] === '/' || rest[0] === '?' || rest[0] === '#') {
+        return rest.replace(/^\/+/, '');
+    }
+    return endpoint;
+}
+
 /**
  * Construct URL
  */
@@ -460,13 +492,9 @@ export function buildProxyURL({
     let normalizedEndpoint = apiEndpoint.replace(/^\/+/, '');
 
     // If the endpoint is absolute and starts with the effective base, strip the base to avoid duplicating it.
-    // Only strip at a real boundary — end of string, or the next char is a path/query/fragment delimiter — so a
-    // different host that merely shares the prefix (e.g. https://api.example.com.evil.com) isn't wrongly rewritten.
-    if (normalizedBase && !normalizedBase.includes('${') && normalizedEndpoint.startsWith(normalizedBase)) {
-        const rest = normalizedEndpoint.slice(normalizedBase.length);
-        if (rest === '' || rest[0] === '/' || rest[0] === '?' || rest[0] === '#') {
-            normalizedEndpoint = rest.replace(/^\/+/, '');
-        }
+    // A templated base (e.g. https://desk.zoho.${connectionConfig.extension}/api) can only be matched once it's resolved, below.
+    if (normalizedBase && !normalizedBase.includes('${')) {
+        normalizedEndpoint = stripBasePrefix(normalizedEndpoint, normalizedBase);
     }
 
     const baseFormatted = interpolateProxyUrlParts(normalizedBase);
@@ -480,9 +508,12 @@ export function buildProxyURL({
     const resolvedBase = baseFormatted
         ? config.baseUrlOverride
             ? interpolateProxyTemplate(baseFormatted, replacers, config, connection, 'caller_base_url_override', tracking)
-            : interpolateIfNeeded(baseFormatted, replacers)
+            : applyProxyHostOverrides(interpolateIfNeeded(baseFormatted, replacers))
         : '';
-    const resolvedEndpoint = endpointFormatted ? interpolateProxyTemplate(endpointFormatted, replacers, config, connection, 'caller_endpoint', tracking) : '';
+    let resolvedEndpoint = endpointFormatted ? interpolateProxyTemplate(endpointFormatted, replacers, config, connection, 'caller_endpoint', tracking) : '';
+    if (resolvedBase && normalizedBase?.includes('${')) {
+        resolvedEndpoint = stripBasePrefix(resolvedEndpoint, resolvedBase);
+    }
     const fullEndpoint = [resolvedBase, resolvedEndpoint].filter(Boolean).join('/');
 
     let url = new URL(fullEndpoint);
@@ -919,6 +950,32 @@ export function buildProxyHeaders({
             headers,
             body: resolveSigV4Payload(config),
             credentials: connection.credentials
+        });
+        removeExistingHeaders(headers, Object.keys(signedHeaders));
+        headers = { ...headers, ...signedHeaders };
+    }
+
+    const staticSigV4 = 'proxy' in config.provider ? config.provider.proxy?.aws_sigv4 : undefined;
+    // A caller that sends its own authorization signed the request itself, for example for another
+    // service on a baseUrlOverride host (Tigris IAM or STS), so it's left as is.
+    const callerSignedRequest = Object.keys(config.headers ?? {}).some((key) => key.toLowerCase() === 'authorization');
+    if (staticSigV4 && connection.credentials.type === 'BASIC' && !callerSignedRequest) {
+        // S3-compatible APIs with long-lived keys: the username and password are the access key ID and
+        // secret access key. Sign last, like AWS_SIGV4, so caller x-amz-* headers are part of the signature,
+        // and drop the Basic header, which the signature replaces.
+        removeExistingHeaders(headers, ['authorization']);
+        const { username, password } = connection.credentials as BasicApiCredentials;
+        const signedHeaders = signAwsSigV4Request({
+            url,
+            method: config.method,
+            headers,
+            body: resolveSigV4Payload(config),
+            credentials: {
+                access_key_id: username,
+                secret_access_key: password ?? '',
+                region: staticSigV4.region,
+                service: staticSigV4.service
+            }
         });
         removeExistingHeaders(headers, Object.keys(signedHeaders));
         headers = { ...headers, ...signedHeaders };

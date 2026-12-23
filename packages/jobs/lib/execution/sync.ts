@@ -97,6 +97,9 @@ export async function startSync(task: TaskSync, startScriptFn = startScript): Pr
         if (!accountContext) {
             throw new Error(`Account and environment not found`);
         }
+        if (accountContext.account.suspended_at) {
+            return Err(new Error('Account is suspended'));
+        }
         team = accountContext.account;
         environment = accountContext.environment;
         const plan = accountContext.plan;
@@ -211,11 +214,7 @@ export async function startSync(task: TaskSync, startScriptFn = startScript): Pr
             ...(lastSyncDate ? { lastSyncDate } : {}),
             endUser,
             heartbeatTimeoutSecs: task.heartbeatTimeoutSecs,
-            integrationConfig: {
-                oauth_client_id: providerConfig.oauth_client_id,
-                oauth_client_secret: providerConfig.oauth_client_secret,
-                custom: providerConfig.custom
-            },
+            integrationConfig: configService.toRunnerIntegrationConfig(providerConfig),
             ...(plan?.sync_function_runtime === 'lambda'
                 ? {
                       lifecycle: {

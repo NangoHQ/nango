@@ -62,6 +62,9 @@ export async function startFunction(task: TaskFunction): Promise<Result<void>> {
         if (!accountContext) {
             throw new Error('Account and environment not found');
         }
+        if (accountContext.account.suspended_at) {
+            return Err(new Error('Account is suspended'));
+        }
         account = accountContext.account;
         environment = accountContext.environment;
         const plan = accountContext.plan;
@@ -196,11 +199,7 @@ export async function startFunction(task: TaskFunction): Promise<Result<void>> {
             startedAt: now,
             endUser,
             heartbeatTimeoutSecs: task.heartbeatTimeoutSecs,
-            integrationConfig: {
-                oauth_client_id: providerConfig.oauth_client_id,
-                oauth_client_secret: providerConfig.oauth_client_secret,
-                custom: providerConfig.custom
-            }
+            integrationConfig: configService.toRunnerIntegrationConfig(providerConfig)
         };
 
         const routingContext: RoutingContext = {

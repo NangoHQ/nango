@@ -1,0 +1,47 @@
+---
+title: 'JamFrame - How do I link my account?'
+sidebarTitle: 'JamFrame'
+---
+
+## Overview
+
+To authenticate with JamFrame, you need:
+
+1. **API Key** — a JamFrame workspace API key.
+
+This guide will show you how to get it.
+
+### Prerequisites
+
+- A JamFrame account with editor access to the workspace you want to connect. You can [sign up](https://app.jamframe.com/signup) for free, with no credit card.
+
+### Step 1: Create an API key
+
+1. Sign in to [JamFrame](https://app.jamframe.com/signin) and open the workspace you want to connect.
+2. In the sidebar, under **Developers**, click **API Keys**.
+
+<img src="/api-integrations/jamframe/sidebar_api_keys.png" alt="JamFrame sidebar with API Keys under Developers"/>
+
+3. Click **New API key**. If the workspace has no keys yet, click **Create your first key**.
+
+<img src="/api-integrations/jamframe/create_first_key.png" alt="JamFrame API keys page with the Create your first key button"/>
+
+4. In **Name**, type where you'll use the key, then click **Create key**.
+
+<img src="/api-integrations/jamframe/name_key_dialog.png" alt="JamFrame new API key dialog with the Name field and Create key button"/>
+
+5. Click **Copy** and store the key somewhere safe. It starts with `jf_live_` and JamFrame shows it only once. Then click **I've saved this — close**.
+
+<img src="/api-integrations/jamframe/copy_api_key.png" alt="JamFrame Your API key dialog with the Copy button"/>
+
+The key works only in the workspace where you created it.
+
+### Step 2: Enter your API key in the Connect UI
+
+1. Open the form where you need to authenticate with JamFrame.
+2. Enter your **API Key** in the designated field.
+3. Submit the form, and you should be successfully authenticated.
+
+<img src="/api-integrations/jamframe/form.png" alt="JamFrame connection form in the Nango Connect UI" style={{maxWidth: "450px" }}/>
+
+You are now connected to JamFrame.

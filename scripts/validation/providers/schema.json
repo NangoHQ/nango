@@ -90,8 +90,16 @@
             "type": "object",
             "additionalProperties": false,
             "required": ["display_name", "docs"],
-            "if": { "required": ["mcp_endpoint"] },
-            "then": { "required": ["proxy"], "properties": { "proxy": { "type": "object", "required": ["base_url"] } } },
+            "allOf": [
+                {
+                    "if": { "required": ["mcp_endpoint"] },
+                    "then": { "required": ["proxy"], "properties": { "proxy": { "type": "object", "required": ["base_url"] } } }
+                },
+                {
+                    "if": { "required": ["proxy"], "properties": { "proxy": { "type": "object", "required": ["aws_sigv4"] } } },
+                    "then": { "required": ["auth_mode"], "properties": { "auth_mode": { "const": "BASIC" } } }
+                }
+            ],
             "properties": {
                 "alias": {
                     "type": "string"
@@ -297,6 +305,21 @@
                     "additionalProperties": false,
                     "required": ["base_url"],
                     "properties": {
+                        "aws_sigv4": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "required": ["region", "service"],
+                            "properties": {
+                                "region": {
+                                    "type": "string",
+                                    "minLength": 1
+                                },
+                                "service": {
+                                    "type": "string",
+                                    "minLength": 1
+                                }
+                            }
+                        },
                         "base_url": {
                             "type": "string"
                         },

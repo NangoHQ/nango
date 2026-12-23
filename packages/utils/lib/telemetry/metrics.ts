@@ -11,6 +11,9 @@ export enum Types {
 
     CATALOG_CODE_RATE_LIMITED = 'nango.catalog.code.rateLimited',
 
+    AGENT_SIGNUP_CREATED = 'nango.agentSignup.created',
+    AGENT_SIGNUP_RATE_LIMITED = 'nango.agentSignup.rateLimited',
+
     AUTH_SECRET_KEY_HASH_CACHE = 'nango.auth.secretKeyHashCache',
     AUTH_SHADOW_CACHE = 'nango.auth.shadowCache',
     AUTH_CONTEXT_CACHE = 'nango.auth.contextCache',
@@ -18,6 +21,7 @@ export enum Types {
     AUTH_GET_ENV_BY_CONNECT_SESSION = 'nango.auth.getEnvByConnectSession',
     AUTH_GET_ENV_BY_SECRET_KEY = 'nango.auth.getEnvBySecretKey',
     AUTH_GET_ENV_BY_SECRET_KEY_SOURCE = 'nango.auth.getEnvBySecretKey.source',
+    AUTH_API_KEY_IP_NOT_ALLOWED = 'nango.auth.apiKey.ipNotAllowed',
     AUTH_GET_ENV_BY_CONNECT_SESSION_OR_SECRET_KEY = 'nango.auth.getEnvByConnectSessionOrSecretKey',
     AUTH_GET_ENV_BY_CONNECT_SESSION_OR_PUBLIC_KEY = 'nango.auth.getEnvByConnectSessionOrPublicKey',
     AUTH_WITH_PUBLIC_KEY = 'nango.auth.withPublicKey',
@@ -85,6 +89,11 @@ export enum Types {
     WEBHOOK_INCOMING_FORWARDED_FAILED = 'nango.webhook.incoming.forwarded.failed',
     WEBHOOK_OUTGOING_SUCCESS = 'nango.webhook.outgoing.success',
     WEBHOOK_OUTGOING_FAILED = 'nango.webhook.outgoing.failed',
+    WEBHOOK_DELIVERY_SUCCESS = 'nango.webhook.delivery.success',
+    WEBHOOK_DELIVERY_FAILED = 'nango.webhook.delivery.failed',
+    WEBHOOK_DELIVERY_QUEUED = 'nango.webhook.delivery.queued',
+    WEBHOOK_DELIVERY_OLDEST_DUE_SECONDS = 'nango.webhook.delivery.oldest_due_seconds',
+    WEBHOOK_DELIVERY_LAG_MS = 'nango.webhook.delivery.lag_ms',
     WEBHOOK_ASYNC_ACTION_SUCCESS = 'nango.webhook.async_action.success',
     WEBHOOK_ASYNC_ACTION_FAILED = 'nango.webhook.async_action.failed',
     WEBHOOK_INCOMING_PAYLOAD_SIZE_BYTES = 'nango.webhook.incoming.payloadSizeBytes',

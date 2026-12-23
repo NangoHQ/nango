@@ -4,13 +4,95 @@ sidebarTitle: "Changelog"
 description: "Important developer & product updates, including deprecations & breaking changes."
 ---
 
-<Update label="Replay protection for webhooks from Nango" description="December 11, 2026">
+<Update label="IP allowlists for API keys" description="December 22, 2026">
+  You can now restrict Nango API keys to the IP addresses of your backend. A key is rejected when it is used from anywhere else with a 401-invalid key error, protecting you from API key leaks.
+
+  - Add IPv4 addresses or CIDR ranges under **Allowed IP addresses** when you create or edit an [Environment API key](/reference/backend/http-api/api-keys#environment-api-keys) in **Environment Settings**, or an [Account API key](/reference/backend/http-api/api-keys#account-api-keys).
+  - Set `allowed_ips` when you create or update an Environment API key through the API.
+  - A key with no entries keeps working from any address.
+
+  This does not apply to [Connect sessions](/guides/auth/setup#generate-session-token), which your users open from their own browsers.
+
+  Available on Growth and Enterprise plans. See [IP allowlist](/reference/backend/http-api/api-keys#ip-allowlist).
+
+  ![Allowed IP addresses field on the New API key form](/images/changelog/api-key-ip-allowlist.png)
+</Update>
+---
+
+<Update label="Discover MCP server tools before the user connects" description="December 18, 2026">
+  When an [agent session](/guides/agent-sessions) toolset includes an MCP server integration that has no connection yet, agent sessions now ask the server for its public tool list. If the server answers, as Google Calendar (MCP) and Gmail (MCP) do, your agent can search and pin those tools right away, and the toolset summary reports the integration with `connected: false` and `mcp_server: "available"`.
+
+  Running a tool still requires a connection. Once the user connects, the authenticated list replaces the public one. See [MCP server tools](/guides/agent-sessions/toolsets#mcp-server-tools).
+</Update>
+---
+
+<Update label="Connection MCP removal on January 15, 2027" description="December 17, 2026">
+  Connection MCP server was deprecated on December 14, 2026, as [announced in October](/updates/changelog#connection-mcp-deprecation). Accounts still using it keep access until January 15, 2027, when it is disabled for everyone.
+
+  Move your agents to [agent sessions](/guides/agent-sessions) with the [migration guide](/guides/platform/migrations/migrate-from-connection-mcp).
+</Update>
+---
+
+<Update label="Small improvements" description="December 17, 2026">
+  - **Jira webhooks for Atlassian service accounts:** Nango can now receive and verify Jira admin webhooks on `atlassian-service-account-oauth2` connections. Each connection gets its own webhook URL and secret. See [webhooks](/api-integrations/atlassian-service-account-oauth2/webhooks).
+  - **Encrypted private keys for Snowflake JWT:** `snowflake-jwt` connections accept passphrase-protected private keys. Enter the passphrase in the new **Private Key Passphrase** field. See [Snowflake (JWT)](/api-integrations/snowflake-jwt/connect).
+</Update>
+---
+
+<Update label="New Metrics page" description="December 16, 2026">
+  The Metrics page has been redesigned to show only the features you use. Each one gets a card with a daily chart of the last 14 days, broken down by status. You can now:
+  - Click a card to open its detail page
+  - Click a day on a chart to open Logs filtered to that feature and day
+  - Find the features you don't use yet as setup tiles below the cards, with links to their docs
+
+  ![The new Metrics page, with a card and daily chart for each feature in use](/images/changelog/metrics-page.png)
+</Update>
+---
+
+<Update label="Retry tool calls safely with a dedup key" description="December 15, 2026">
+  Earlier, when a tool call failed because of a connection drop or a timeout, you couldn't tell whether the tool ran, or whether it was safe to retry.
+
+  You can now send a `Nango-Dedup-Key` header with a key of your choice and use it as an idempotency key for Nango tool calls. Nango runs the tool only once per key, connection and tool within a 24-hour window.
+
+  Repeat calls wait if the earlier call is still running, then return the first call's result with a 409 instead of running the tool again. In the Node SDK, use `getDedupKeyOriginalCall` to get that result as a typed value.
+
+  See [avoid duplicate tool calls](/guides/tools/overview#avoid-duplicate-tool-calls).
+
+  ![A deduplicated tool call in Logs, showing the dedup key in the payload and the warning that the tool did not run again](/images/changelog/dedup-key-logs.png)
+</Update>
+---
+
+<Update label="Pricing estimator" description="December 15, 2026">
+  The [pricing page](https://nango.dev/pricing#estimate) now has a bill estimator. Drag the sliders for connections, tool calls, webhooks, proxy requests and sync usage to see what your monthly bill would be before you pick a plan. The sliders start at the Free plan limits, so you can also see how far the Free plan takes you.
+
+  ![The bill estimator on the pricing page, with a slider per feature and the estimated monthly total](/images/changelog/pricing-estimator.png)
+</Update>
+---
+
+<Update label="OAuth apps for Google Classroom and Zoho Recruit" description="December 15, 2026">
+  Google Classroom and Zoho Recruit now have Nango-managed OAuth apps. See the [full list](/guides/auth/overview#apis-with-a-nango-managed-oauth-app).
+</Update>
+---
+
+<Update label="Replay protection for Nango webhooks" description="December 11, 2026">
   Webhooks from Nango now include three new headers, so you can reject stale or replayed webhooks before processing them:
   - `X-Nango-Webhook-Id`: unique per webhook and the same across retries, for deduplication
   - `X-Nango-Webhook-Signature-Timestamp`: when the attempt was signed and sent
   - `X-Nango-Webhook-Signature`: an HMAC of the id, signature timestamp and body
 
   `X-Nango-Hmac-Sha256` is unchanged. See [rejecting replayed webhooks](/guides/platform/webhooks-from-nango#rejecting-replayed-webhooks).
+
+  ![A webhook from Nango in Logs, with the X-Nango-Webhook-Id and X-Nango-Webhook-Signature-Timestamp request headers highlighted](/images/changelog/webhook-replay-protection.png)
+</Update>
+---
+
+<Update label="SendGrid, Acumatica Webhooks" description="December 10, 2026">
+  Nango can now receive, verify, and forward webhooks from [SendGrid](/api-integrations/sendgrid/webhooks) and [Acumatica](/api-integrations/acumatica/webhooks).
+</Update>
+---
+
+<Update label="Small improvements" description="December 10, 2026">
+  - **Environment API keys can update environment settings:** `PATCH /environments/{uuid}` now accepts an Environment API key for the environment in the path, not only an Account API key. See the [API reference](/reference/backend/http-api/environments/update).
 </Update>
 ---
 

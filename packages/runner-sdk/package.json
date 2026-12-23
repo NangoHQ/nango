@@ -38,7 +38,7 @@
         "ajv-formats": "3.0.1",
         "lodash-es": "4.18.1",
         "parse-link-header": "2.0.0",
-        "undici": "6.29.1"
+        "undici": "7.30.4"
     },
     "devDependencies": {
         "@types/lodash-es": "4.17.12",

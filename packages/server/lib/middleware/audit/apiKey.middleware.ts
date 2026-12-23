@@ -24,7 +24,7 @@ export const auditApiKeyCreated = auditable<CreateApiKey>({
     // Never read the secret from the response — only the id and display name identify the key.
     targetFromResponse: (response) => makeTarget('api_key', response.data.uuid, response.data.display_name),
     metadata: (req) => omitUndefined({ displayName: nonEmptyString(bodyField(req, 'display_name')) }),
-    metadataFromResponse: (response) => omitUndefined({ scopes: response.data.scopes })
+    metadataFromResponse: (response) => omitUndefined({ scopes: response.data.scopes, allowedIps: response.data.allowed_ips })
 });
 
 export const auditPublicApiKeyCreated = auditable<PostPublicApiKey>({
@@ -32,7 +32,7 @@ export const auditPublicApiKeyCreated = auditable<PostPublicApiKey>({
     environment: (req, locals) => environmentFromUuid(req.params.environmentUuid, locals),
     targetFromResponse: (response) => makeTarget('api_key', response.data.uuid, response.data.display_name),
     metadata: (req) => omitUndefined({ displayName: nonEmptyString(bodyField(req, 'display_name')) }),
-    metadataFromResponse: (response) => omitUndefined({ scopes: response.data.scopes })
+    metadataFromResponse: (response) => omitUndefined({ scopes: response.data.scopes, allowedIps: response.data.allowed_ips })
 });
 
 export const auditAccountApiKeyCreated = auditable<CreateAccountApiKey>({
@@ -41,7 +41,7 @@ export const auditAccountApiKeyCreated = auditable<CreateAccountApiKey>({
     metadata: (req) => omitUndefined({ displayName: nonEmptyString(bodyField(req, 'display_name')) }),
     // Scopes are chosen by the service/controller today and will be request-configurable later —
     // always record what was actually persisted.
-    metadataFromResponse: (response) => omitUndefined({ scopes: response.data.scopes })
+    metadataFromResponse: (response) => omitUndefined({ scopes: response.data.scopes, allowedIps: response.data.allowed_ips })
 });
 
 export const auditApiKeyUpdated = auditable<PatchApiKey>({
@@ -50,7 +50,8 @@ export const auditApiKeyUpdated = auditable<PatchApiKey>({
     metadata: (req) =>
         omitUndefined({
             displayName: nonEmptyString(bodyField(req, 'display_name')),
-            scopes: stringArray(bodyField(req, 'scopes'))
+            scopes: stringArray(bodyField(req, 'scopes')),
+            allowedIps: stringArray(bodyField(req, 'allowed_ips'))
         })
 });
 
@@ -61,7 +62,8 @@ export const auditPublicApiKeyUpdated = auditable<PatchPublicApiKey>({
     metadata: (req) =>
         omitUndefined({
             displayName: nonEmptyString(bodyField(req, 'display_name')),
-            scopes: stringArray(bodyField(req, 'scopes'))
+            scopes: stringArray(bodyField(req, 'scopes')),
+            allowedIps: stringArray(bodyField(req, 'allowed_ips'))
         })
 });
 

@@ -16,6 +16,7 @@ import type {
     DBExternalWebhook,
     DBOAuthSession,
     DBSlackNotification,
+    DBWebhookDelivery,
     IntegrationConfig
 } from '@nangohq/types';
 
@@ -50,6 +51,7 @@ export async function deleteEnvironmentData(environment: DBEnvironment, opts: Ba
 
     await deleteRemainingConnectionsByEnvironmentId(environment, opts);
     await deleteEndUserData(environment, opts);
+    await deleteWebhookDeliveriesByEnvironmentId(environment, opts);
     await deleteExternalWebhooksByEnvironmentId(environment, opts);
     await deleteSlackNotificationsByEnvironmentId(environment, opts);
     await deleteEnvironmentVariablesByEnvironmentId(environment, opts);
@@ -135,6 +137,26 @@ async function deleteOAuthSessionsByEnvironmentId(environment: DBEnvironment, op
                 .delete();
 
             return oauthSessions;
+        }
+    });
+}
+
+async function deleteWebhookDeliveriesByEnvironmentId(environment: DBEnvironment, opts: BatchDeleteSharedOptions) {
+    const { logger } = opts;
+    logger.info('Deleting all webhook deliveries in environment...', { environmentId: environment.id, environmentName: environment.name });
+
+    await batchDelete({
+        ...opts,
+        name: 'webhook_deliveries < environment',
+        deleteFn: async () => {
+            const webhookDeliveries = await db.knex
+                .from<DBWebhookDelivery>('webhook_deliveries')
+                .whereIn('id', function (sub) {
+                    sub.select('id').from<DBWebhookDelivery>('webhook_deliveries').where({ environment_id: environment.id }).limit(opts.limit);
+                })
+                .delete();
+
+            return webhookDeliveries;
         }
     });
 }

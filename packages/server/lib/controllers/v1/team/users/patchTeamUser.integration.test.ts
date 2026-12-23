@@ -2,13 +2,13 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
 import db from '@nangohq/database';
 import { seeders, updatePlan, userService } from '@nangohq/shared';
-import { roles } from '@nangohq/utils';
+import { globalRoles } from '@nangohq/utils';
 
 import { envs } from '../../../../env.js';
 import { authenticateUser, isSuccess, runServer, shouldBeProtected, shouldRequireSessionEnv } from '../../../../utils/tests.js';
 
 const route = '/api/v1/team/users/:id';
-const nonDefaultRole = roles.find((role) => role !== envs.DEFAULT_USER_ROLE);
+const nonDefaultRole = globalRoles.find((role) => role !== envs.DEFAULT_USER_ROLE);
 
 if (!nonDefaultRole) {
     throw new Error('Expected a non-default role for team user tests');

@@ -3,6 +3,7 @@ import { createContext, useContext } from 'react';
 
 import { LinkButton, TableRowLink, tableRowLinkCellClassName } from '@nangohq/design-system';
 
+import { useCustomCodeBlocked } from '@/hooks/useCustomCodeBlocked';
 import { cn } from '@/utils/utils';
 
 const FUNCTIONS_GUIDE_URL = 'https://nango.dev/docs/guides/platform/functions/functions-guide';
@@ -52,7 +53,7 @@ export const FunctionList: React.FC<FunctionListProps> = ({ title, columns = [],
 );
 
 const ColumnHead: React.FC<{ className?: string | undefined; children: string }> = ({ className, children }) => (
-    <th className={cn('px-3 py-2 text-left type-label-xs uppercase text-text-muted', className)}>{children}</th>
+    <th className={cn('px-3 py-2 text-left type-label-caps text-text-muted', className)}>{children}</th>
 );
 
 interface FunctionListRowProps {
@@ -117,21 +118,27 @@ interface FunctionListNoMatchesProps {
     onClear: () => void;
 }
 
-export const FunctionListNoMatches: React.FC<FunctionListNoMatchesProps> = ({ query, noun, onClear }) => (
-    <div className="flex flex-col items-center gap-2 px-6 py-12 text-center">
-        <span className="type-text-medium-sm text-text-strong">
-            No {noun} match “{query}”
-        </span>
-        <span className="type-text-regular-xs text-text-secondary">Try another word, or build your own.</span>
-        <div className="flex items-center gap-4 pt-1">
-            <LinkButton size="lg" onClick={onClear}>
-                Clear search
-            </LinkButton>
-            <LinkButton asChild size="lg">
-                <a href={FUNCTIONS_GUIDE_URL} target="_blank" rel="noreferrer">
-                    Build your own <ArrowUpRight />
-                </a>
-            </LinkButton>
+export const FunctionListNoMatches: React.FC<FunctionListNoMatchesProps> = ({ query, noun, onClear }) => {
+    const customCodeBlocked = useCustomCodeBlocked();
+
+    return (
+        <div className="flex flex-col items-center gap-2 px-6 py-12 text-center">
+            <span className="type-text-medium-sm text-text-strong">
+                No {noun} match “{query}”
+            </span>
+            <span className="type-text-regular-xs text-text-secondary">{customCodeBlocked ? 'Try another word.' : 'Try another word, or build your own.'}</span>
+            <div className="flex items-center gap-4 pt-1">
+                <LinkButton size="lg" onClick={onClear}>
+                    Clear search
+                </LinkButton>
+                {!customCodeBlocked && (
+                    <LinkButton asChild size="lg">
+                        <a href={FUNCTIONS_GUIDE_URL} target="_blank" rel="noreferrer">
+                            Build your own <ArrowUpRight />
+                        </a>
+                    </LinkButton>
+                )}
+            </div>
         </div>
-    </div>
-);
+    );
+};

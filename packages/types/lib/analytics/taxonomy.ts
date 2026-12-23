@@ -18,6 +18,7 @@ export interface AnalyticsCategories {
 
 export interface AnalyticsObjects {
     account: 'A Nango account';
+    agent_signup: 'An account an agent created for its user, which the user claims later';
     user: 'A person in an account';
     connection: "An end user's authorised link to an integration";
     integration: 'A provider configured in an environment. Never `provider`';

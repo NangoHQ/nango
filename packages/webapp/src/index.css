@@ -295,6 +295,17 @@
         overscroll-behavior: none;
     }
 
+    #main-content:focus,
+    #main-content h1:focus {
+        outline: none;
+    }
+
+    #main-content h1:focus-visible {
+        border-radius: var(--radius-ds-xs);
+        outline: 2px solid var(--color-focus-ring-default);
+        outline-offset: 2px;
+    }
+
     [data-theme='dark'] {
         color-scheme: dark;
     }
