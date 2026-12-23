@@ -758,9 +758,6 @@ const ENVS_SHAPE = z.object({
     AWS_TEMPLATES_BUCKET_NAME: z.string().trim().min(1).optional(),
     AWS_TEMPLATES_REGION: z.string().trim().min(1).optional(),
 
-    // Catalog: the directory holding catalog.json and catalog/. Unset: the catalog integration-templates writes into
-    // packages/shared. Tests point it at a small fixture catalog, so they don't depend on what integration-templates publishes.
-    NANGO_CATALOG_DIR: z.string().trim().min(1).optional(),
     // Catalog (packages/shared/catalog.json): how many providers' definitions stay in memory, by count and by total
     // size of their (pretty-printed) files. Parsed, a provider takes ~0.8x its file size, so 150 MiB ≈ 115 MiB of heap.
     NANGO_CATALOG_CACHE_MAX_PROVIDERS: z.coerce.number().int().positive().optional().default(200),

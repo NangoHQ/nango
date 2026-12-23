@@ -217,7 +217,7 @@ export class CatalogStore {
 }
 
 export const catalogStore = new CatalogStore({
-    dir: envs.NANGO_CATALOG_DIR ?? PUBLISHED_CATALOG_DIR,
+    dir: PUBLISHED_CATALOG_DIR,
     maxProviders: envs.NANGO_CATALOG_CACHE_MAX_PROVIDERS,
     maxBytes: envs.NANGO_CATALOG_CACHE_MAX_BYTES
 });

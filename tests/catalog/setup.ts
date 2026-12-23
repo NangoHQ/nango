@@ -6,14 +6,22 @@ import path from 'node:path';
 import { aliases, providers } from './providers.js';
 
 import type { CatalogIndex } from '@nangohq/types';
+import type { TestProject } from 'vitest/node';
+
+declare module 'vitest' {
+    export interface ProvidedContext {
+        /** The fixture catalog's directory, for ./store.ts. */
+        catalogDir: string;
+    }
+}
 
 let dir: string | undefined;
 
 /**
  * Vitest global setup: writes the fixture catalog (./providers.ts) to a temporary directory, the way
- * integration-templates writes catalog.json and catalog/, and points the catalog store at it.
+ * integration-templates writes catalog.json and catalog/. ./store.ts points the catalog store at it.
  */
-export function setup(): void {
+export function setup(project: TestProject): void {
     dir = fs.mkdtempSync(path.join(os.tmpdir(), 'nango-catalog-'));
     fs.mkdirSync(path.join(dir, 'catalog'));
 
@@ -39,7 +47,7 @@ export function setup(): void {
     }
     fs.writeFileSync(path.join(dir, 'catalog.json'), JSON.stringify(index, null, 4));
 
-    process.env['NANGO_CATALOG_DIR'] = dir;
+    project.provide('catalogDir', dir);
 }
 
 export function teardown(): void {
