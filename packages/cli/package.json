@@ -75,7 +75,7 @@
         "ora": "9.2.0",
         "parse-link-header": "2.0.0",
         "promptly": "3.2.0",
-        "semver": "7.5.4",
+        "semver": "7.8.6",
         "serialize-error": "11.0.3",
         "ts-node": "10.9.2",
         "tsup": "8.5.1",
