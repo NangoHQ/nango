@@ -62,9 +62,11 @@ jobs:
             # A check is performed later on to see if the deployment was successful - if not, the major version will be bumped.
             - name: Run version script
               id: version-script
+              env:
+                  COMMIT_HASH: ${{ inputs.commit_hash }}
               run: |
                   echo "running version script"
-                  node scripts/manage-managed-release.mjs ${{ inputs.commit_hash }}
+                  node scripts/manage-managed-release.mjs "$COMMIT_HASH"
                   echo "image_version=$(node -p "require('./managed-manifest.json').latest.imageVersion")" >> $GITHUB_OUTPUT
                   echo "app_version=$(node -p "require('./managed-manifest.json').latest.appVersion")" >> $GITHUB_OUTPUT
 
@@ -104,8 +106,11 @@ jobs:
             # for amd64 only and loaded locally for the kind test.
             - name: Decide whether to push
               id: mode
+              env:
+                  DRY_RUN: ${{ inputs.dry_run }}
+                  PUSH_CANDIDATE: ${{ inputs.push_candidate }}
               run: |
-                  if [ -z "$ACT" ] && { [ "${{ inputs.dry_run }}" != "true" ] || [ "${{ inputs.push_candidate }}" = "true" ]; }; then
+                  if [ -z "$ACT" ] && { [ "$DRY_RUN" != "true" ] || [ "$PUSH_CANDIDATE" = "true" ]; }; then
                       echo "push=true" >> "$GITHUB_OUTPUT"
                   else
                       echo "push=false" >> "$GITHUB_OUTPUT"
@@ -193,11 +198,14 @@ jobs:
                   done
 
             - name: Deploy to sandbox
+              env:
+                  COMMIT_HASH: ${{ needs.manage-versions.outputs.commit_hash }}
+                  INPUT_COMMIT_HASH: ${{ inputs.commit_hash }}
               run: |
-                  echo "commit_hash: ${{ needs.manage-versions.outputs.commit_hash }}"
+                  echo "commit_hash: $COMMIT_HASH"
                   # Create a new kind cluster for testing
                   kind create cluster --name nango-test
-                  kind load docker-image "nangohq/nango:managed-candidate-${{ needs.manage-versions.outputs.commit_hash }}" --name nango-test
+                  kind load docker-image "nangohq/nango:managed-candidate-$COMMIT_HASH" --name nango-test
 
                   # Create namespace and secrets
                   kubectl create namespace nango
@@ -229,10 +237,10 @@ jobs:
 
                   # Install Nango using Helm in background
                   echo "Installing Helm chart..."
-                  echo "commit_hash: ${{ inputs.commit_hash }}"
+                  echo "commit_hash: $INPUT_COMMIT_HASH"
 
                   # Debug: Show the exact command
-                  HELM_CMD="helm upgrade --install nango nangohq/nango --version 1.1.5 --namespace nango --create-namespace --set shared.namespace=nango --set shared.tag=\"managed-candidate-${{ needs.manage-versions.outputs.commit_hash }}\" --set imagePullPolicy=IfNotPresent --set shared.encryptionEnabled=true --set shared.NANGO_SERVER_URL=\"http://localhost:3003\" --set shared.NANGO_CALLBACK_URL=\"http://localhost:3003/oauth/callback\" --set shared.NANGO_LOGS_ENABLED=false --set server.useLoadBalancer=false --set server.RECORDS_DATABASE_SSL=false --set elasticsearch.enabled=false --set postgresql.auth.postgresPassword=nango123 --set postgresql.image.repository=bitnamilegacy/postgresql --set postgresql.image.tag=16.1.0-debian-11-r9 --wait=false"
+                  HELM_CMD="helm upgrade --install nango nangohq/nango --version 1.1.5 --namespace nango --create-namespace --set shared.namespace=nango --set shared.tag=\"managed-candidate-$COMMIT_HASH\" --set imagePullPolicy=IfNotPresent --set shared.encryptionEnabled=true --set shared.NANGO_SERVER_URL=\"http://localhost:3003\" --set shared.NANGO_CALLBACK_URL=\"http://localhost:3003/oauth/callback\" --set shared.NANGO_LOGS_ENABLED=false --set server.useLoadBalancer=false --set server.RECORDS_DATABASE_SSL=false --set elasticsearch.enabled=false --set postgresql.auth.postgresPassword=nango123 --set postgresql.image.repository=bitnamilegacy/postgresql --set postgresql.image.tag=16.1.0-debian-11-r9 --wait=false"
                   echo "Executing: $HELM_CMD"
 
                   # Execute the command
@@ -533,21 +541,29 @@ jobs:
               env:
                   DIGEST: ${{ needs.test-deployment.outputs.digest }}
                   PLATFORMS: ${{ needs.test-deployment.outputs.platforms }}
+                  TEST_STATUS: ${{ needs.test-deployment.outputs.status }}
+                  BUMP_IMAGE_VERSION: ${{ steps.bump-major.outputs.image_version }}
+                  BUMP_APP_VERSION: ${{ steps.bump-major.outputs.app_version }}
+                  MANAGE_IMAGE_VERSION: ${{ needs.manage-versions.outputs.image_version }}
+                  MANAGE_APP_VERSION: ${{ needs.manage-versions.outputs.app_version }}
+                  MANAGE_COMMIT_HASH: ${{ needs.manage-versions.outputs.commit_hash }}
+                  DRY_RUN: ${{ inputs.dry_run }}
+                  PUSH_CANDIDATE: ${{ inputs.push_candidate }}
               run: |
-                  if [ "${{ needs.test-deployment.outputs.status }}" = "failure" ]; then
+                  if [ "$TEST_STATUS" = "failure" ]; then
                       echo "Test deployment failed, using bumped major version"
-                      MANAGED_VERSION="${{ steps.bump-major.outputs.image_version }}"
-                      IMAGE_TAG="managed-${MANAGED_VERSION}-${{ steps.bump-major.outputs.app_version }}-${{ needs.manage-versions.outputs.commit_hash }}"
+                      MANAGED_VERSION="$BUMP_IMAGE_VERSION"
+                      IMAGE_TAG="managed-${MANAGED_VERSION}-$BUMP_APP_VERSION-$MANAGE_COMMIT_HASH"
                   else
                       echo "Test deployment successful, using original versions"
-                      MANAGED_VERSION="${{ needs.manage-versions.outputs.image_version }}"
-                      IMAGE_TAG="managed-${MANAGED_VERSION}-${{ needs.manage-versions.outputs.app_version }}-${{ needs.manage-versions.outputs.commit_hash }}"
+                      MANAGED_VERSION="$MANAGE_IMAGE_VERSION"
+                      IMAGE_TAG="managed-${MANAGED_VERSION}-$MANAGE_APP_VERSION-$MANAGE_COMMIT_HASH"
                   fi
 
-                  if [ "${{ inputs.dry_run }}" != "true" ]; then
+                  if [ "$DRY_RUN" != "true" ]; then
                       PUSH_TAG="${IMAGE_TAG}"
-                  elif [ "${{ inputs.push_candidate }}" = "true" ]; then
-                      PUSH_TAG="managed-candidate-${{ needs.manage-versions.outputs.commit_hash }}"
+                  elif [ "$PUSH_CANDIDATE" = "true" ]; then
+                      PUSH_TAG="managed-candidate-$MANAGE_COMMIT_HASH"
                   fi
 
                   if [ -n "$PUSH_TAG" ]; then
