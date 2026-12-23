@@ -287,28 +287,31 @@ export class ConnectionService {
         );
     }
 
-    public async upsertConnection({
-        connectionId,
-        providerConfigKey,
-        parsedRawCredentials,
-        connectionConfig,
-        webhookUrlOverride,
-        environmentId,
-        metadata,
-        tags
-    }: {
-        connectionId: string;
-        providerConfigKey: string;
-        parsedRawCredentials: AllAuthCredentials;
-        connectionConfig?: ConnectionConfig;
-        webhookUrlOverride?: string | null | undefined;
-        environmentId: number;
-        metadata?: Metadata | null;
-        tags?: Tags | undefined;
-    }): Promise<ConnectionUpsertResponse[]> {
-        const config_id = await configService.getIdByProviderConfigKey(environmentId, providerConfigKey);
+    public async upsertConnection(
+        db: Knex,
+        {
+            connectionId,
+            providerConfigKey,
+            parsedRawCredentials,
+            connectionConfig,
+            webhookUrlOverride,
+            environmentId,
+            metadata,
+            tags
+        }: {
+            connectionId: string;
+            providerConfigKey: string;
+            parsedRawCredentials: AllAuthCredentials;
+            connectionConfig?: ConnectionConfig;
+            webhookUrlOverride?: string | null | undefined;
+            environmentId: number;
+            metadata?: Metadata | null;
+            tags?: Tags | undefined;
+        }
+    ): Promise<ConnectionUpsertResponse[]> {
+        const config_id = await configService.getIdByProviderConfigKey(environmentId, providerConfigKey, db);
 
-        return await db.knex.transaction(async (trx) => {
+        return await db.transaction(async (trx) => {
             const storedConnection = await this.findExistingConnectionOrLockCreation(trx, { connectionId, providerConfigKey, environmentId });
 
             if (storedConnection) {
@@ -369,36 +372,39 @@ export class ConnectionService {
         });
     }
 
-    public async upsertAuthConnection({
-        connectionId,
-        providerConfigKey,
-        credentials,
-        connectionConfig,
-        webhookUrlOverride,
-        metadata,
-        config,
-        environment,
-        tags
-    }: {
-        connectionId: string;
-        providerConfigKey: string;
-        credentials:
-            | TwoStepCredentials
-            | TbaCredentials
-            | JwtCredentials
-            | ApiKeyCredentials
-            | BasicApiCredentials
-            | BillCredentials
-            | SignatureCredentials
-            | AwsSigV4Credentials;
-        connectionConfig?: ConnectionConfig;
-        webhookUrlOverride?: string | null | undefined;
-        config: ProviderConfig;
-        metadata?: Metadata | null | undefined;
-        environment: DBEnvironment;
-        tags?: Tags | undefined;
-    }): Promise<ConnectionUpsertResponse[]> {
-        return await db.knex.transaction(async (trx) => {
+    public async upsertAuthConnection(
+        db: Knex,
+        {
+            connectionId,
+            providerConfigKey,
+            credentials,
+            connectionConfig,
+            webhookUrlOverride,
+            metadata,
+            config,
+            environment,
+            tags
+        }: {
+            connectionId: string;
+            providerConfigKey: string;
+            credentials:
+                | TwoStepCredentials
+                | TbaCredentials
+                | JwtCredentials
+                | ApiKeyCredentials
+                | BasicApiCredentials
+                | BillCredentials
+                | SignatureCredentials
+                | AwsSigV4Credentials;
+            connectionConfig?: ConnectionConfig;
+            webhookUrlOverride?: string | null | undefined;
+            config: ProviderConfig;
+            metadata?: Metadata | null | undefined;
+            environment: DBEnvironment;
+            tags?: Tags | undefined;
+        }
+    ): Promise<ConnectionUpsertResponse[]> {
+        return await db.transaction(async (trx) => {
             const exists = await this.findExistingConnectionOrLockCreation(trx, {
                 connectionId,
                 providerConfigKey,
@@ -432,7 +438,7 @@ export class ConnectionService {
                 tags: tags ?? exists?.tags ?? {}
             });
 
-            const [connection] = await trx
+            const [upserted] = await trx
                 .from<DBConnection>(`_nango_connections`)
                 .insert(encryptedConnection)
                 .onConflict(['connection_id', 'provider_config_key', 'environment_id', 'deleted_at'])
@@ -455,33 +461,37 @@ export class ConnectionService {
                     updated_at: new Date(),
                     tags: encryptedConnection.tags
                 })
-                .returning('*');
-
-            return [{ connection: connection!, operation: exists ? 'override' : 'creation' }];
+                // xmax is 0 only on a row that this statement inserted. A concurrent request can have created it since the read above.
+                .returning<(DBConnection & { inserted: boolean })[]>(['*', trx.raw('(xmax = 0) as inserted')]);
+            const { inserted, ...connection } = upserted!;
+            return [{ connection, operation: inserted ? 'creation' : 'override' }];
         });
     }
 
-    public async upsertUnauthConnection({
-        connectionId,
-        providerConfigKey,
-        metadata,
-        connectionConfig,
-        webhookUrlOverride,
-        environment,
-        tags
-    }: {
-        connectionId: string;
-        providerConfigKey: string;
-        metadata?: Metadata | null;
-        connectionConfig?: ConnectionConfig;
-        webhookUrlOverride?: string | null | undefined;
-        environment: DBEnvironment;
-        tags?: Tags | undefined;
-    }): Promise<ConnectionUpsertResponse[]> {
-        const config_id = await configService.getIdByProviderConfigKey(environment.id, providerConfigKey); // TODO remove that
+    public async upsertUnauthConnection(
+        db: Knex,
+        {
+            connectionId,
+            providerConfigKey,
+            metadata,
+            connectionConfig,
+            webhookUrlOverride,
+            environment,
+            tags
+        }: {
+            connectionId: string;
+            providerConfigKey: string;
+            metadata?: Metadata | null;
+            connectionConfig?: ConnectionConfig;
+            webhookUrlOverride?: string | null | undefined;
+            environment: DBEnvironment;
+            tags?: Tags | undefined;
+        }
+    ): Promise<ConnectionUpsertResponse[]> {
+        const config_id = await configService.getIdByProviderConfigKey(environment.id, providerConfigKey, db); // TODO remove that
         const expiresAt = getExpiresAtFromCredentials({});
 
-        return await db.knex.transaction(async (trx) => {
+        return await db.transaction(async (trx) => {
             const storedConnection = await this.findExistingConnectionOrLockCreation(trx, {
                 connectionId,
                 providerConfigKey,
@@ -538,28 +548,29 @@ export class ConnectionService {
         });
     }
 
-    public async importOAuthConnection({
-        connectionId,
-        providerConfigKey,
-        environment,
-        metadata = null,
-        connectionConfig = {},
-        webhookUrlOverride,
-        parsedRawCredentials,
-        connectionCreatedHook,
-        tags
-    }: {
-        connectionId: string;
-        providerConfigKey: string;
-        environment: DBEnvironment;
-        metadata?: Metadata | null;
-        connectionConfig?: ConnectionConfig;
-        webhookUrlOverride?: string | null | undefined;
-        parsedRawCredentials: OAuth2Credentials | OAuth1Credentials | OAuth2ClientCredentials;
-        connectionCreatedHook: (res: ConnectionUpsertResponse) => MaybePromise<void>;
-        tags?: Tags;
-    }) {
-        const [importedConnection] = await this.upsertConnection({
+    public async importOAuthConnection(
+        db: Knex,
+        {
+            connectionId,
+            providerConfigKey,
+            environment,
+            metadata = null,
+            connectionConfig = {},
+            webhookUrlOverride,
+            parsedRawCredentials,
+            tags
+        }: {
+            connectionId: string;
+            providerConfigKey: string;
+            environment: DBEnvironment;
+            metadata?: Metadata | null;
+            connectionConfig?: ConnectionConfig;
+            webhookUrlOverride?: string | null | undefined;
+            parsedRawCredentials: OAuth2Credentials | OAuth1Credentials | OAuth2ClientCredentials;
+            tags?: Tags;
+        }
+    ) {
+        const [importedConnection] = await this.upsertConnection(db, {
             connectionId,
             providerConfigKey,
             parsedRawCredentials,
@@ -570,42 +581,39 @@ export class ConnectionService {
             tags
         });
 
-        if (importedConnection) {
-            void connectionCreatedHook(importedConnection);
-        }
-
         return [importedConnection];
     }
 
-    public async importApiAuthConnection({
-        connectionId,
-        providerConfigKey,
-        metadata = null,
-        environment,
-        connectionConfig = {},
-        webhookUrlOverride,
-        credentials,
-        connectionCreatedHook,
-        tags
-    }: {
-        connectionId: string;
-        providerConfigKey: string;
-        environment: DBEnvironment;
-        metadata?: Metadata | null;
-        connectionConfig?: ConnectionConfig;
-        webhookUrlOverride?: string | null | undefined;
-        credentials: BasicApiCredentials | ApiKeyCredentials;
-        connectionCreatedHook: (res: ConnectionUpsertResponse) => MaybePromise<void>;
-        tags?: Tags;
-    }) {
-        const config = await configService.getProviderConfig(providerConfigKey, environment.id);
+    public async importApiAuthConnection(
+        db: Knex,
+        {
+            connectionId,
+            providerConfigKey,
+            metadata = null,
+            environment,
+            connectionConfig = {},
+            webhookUrlOverride,
+            credentials,
+            tags
+        }: {
+            connectionId: string;
+            providerConfigKey: string;
+            environment: DBEnvironment;
+            metadata?: Metadata | null;
+            connectionConfig?: ConnectionConfig;
+            webhookUrlOverride?: string | null | undefined;
+            credentials: BasicApiCredentials | ApiKeyCredentials;
+            tags?: Tags;
+        }
+    ) {
+        const config = await configService.getProviderConfig(providerConfigKey, environment.id, db);
 
         if (!config) {
             logger.error('Unknown provider');
             return [];
         }
 
-        const [importedConnection] = await this.upsertAuthConnection({
+        const [importedConnection] = await this.upsertAuthConnection(db, {
             connectionId,
             providerConfigKey,
             credentials,
@@ -616,10 +624,6 @@ export class ConnectionService {
             environment,
             tags
         });
-
-        if (importedConnection) {
-            void connectionCreatedHook(importedConnection);
-        }
 
         return [importedConnection];
     }
@@ -1845,6 +1849,22 @@ export class ConnectionService {
         }
     }
 
+    public async createAppCredentials({
+        integration,
+        provider,
+        connectionConfig
+    }: {
+        integration: ProviderConfig;
+        provider: ProviderGithubApp;
+        connectionConfig: ConnectionConfig;
+    }): ReturnType<typeof githubAppClient.createCredentials> {
+        const create = await githubAppClient.createCredentials({ integration, provider, connectionConfig });
+        if (create.isOk() && create.value.jwtToken) {
+            connectionConfig['jwtToken'] = create.value.jwtToken;
+        }
+        return create;
+    }
+
     public async getAppCredentialsAndFinishConnection(
         connectionId: string,
         integration: ProviderConfig,
@@ -1855,19 +1875,12 @@ export class ConnectionService {
         tags?: Tags,
         webhookUrlOverride?: string | null
     ): Promise<Result<ConnectionUpsertResponse | undefined, AuthCredentialsError>> {
-        const create = await githubAppClient.createCredentials({
-            integration,
-            provider,
-            connectionConfig
-        });
+        const create = await this.createAppCredentials({ integration, provider, connectionConfig });
         if (create.isErr()) {
             return Err(create.error);
         }
 
-        const { jwtToken } = create.value;
-        connectionConfig['jwtToken'] = jwtToken;
-
-        const [updatedConnection] = await this.upsertConnection({
+        const [updatedConnection] = await this.upsertConnection(db.knex, {
             connectionId,
             providerConfigKey: integration.unique_key,
             parsedRawCredentials: create.value,
@@ -2731,8 +2744,8 @@ export class ConnectionService {
             .limit(limit);
     }
 
-    async hardDelete(id: number): Promise<number> {
-        return await db.knex.from<DBConnection>('_nango_connections').where('id', id).delete();
+    async hardDelete(id: number, trx: Knex = db.knex): Promise<number> {
+        return await trx.from<DBConnection>('_nango_connections').where('id', id).delete();
     }
 
     async trackExecution(id: number): Promise<Result<void>> {

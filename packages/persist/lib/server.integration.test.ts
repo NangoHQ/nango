@@ -1476,7 +1476,7 @@ const initDb = async () => {
         .returning('*');
     if (!syncConfig) throw new Error('Sync config not created');
 
-    const connectionRes = await connectionService.upsertConnection({
+    const connectionRes = await connectionService.upsertConnection(db.knex, {
         connectionId: `conn-test`,
         providerConfigKey: `provider-test`,
         parsedRawCredentials: {} as AllAuthCredentials,

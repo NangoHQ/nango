@@ -16,7 +16,7 @@
     "keywords": [],
     "dependencies": {
         "@nangohq/utils": "file:../utils",
-        "js-yaml": "4.3.2",
+        "js-yaml": "4.3.3",
         "knex": "3.2.9",
         "pg": "8.21.0",
         "tarn": "3.0.2"

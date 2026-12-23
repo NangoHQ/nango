@@ -10,7 +10,7 @@ export const createConnectionSeeds = async (env: DBEnvironment): Promise<number[
 
     for (let i = 0; i < 4; i++) {
         const name = Math.random().toString(36).substring(7);
-        const result = await connectionService.upsertConnection({
+        const result = await connectionService.upsertConnection(db.knex, {
             connectionId: `conn-${name}`,
             providerConfigKey: `provider-${name}`,
             parsedRawCredentials: {} as AllAuthCredentials,
@@ -55,7 +55,7 @@ export const createConnectionSeed = async ({
     >
 > & { webhook_url_override?: string | null }): Promise<DBConnection> => {
     const name = connectionId ? connectionId : Math.random().toString(36).substring(7);
-    const result = await connectionService.upsertConnection({
+    const result = await connectionService.upsertConnection(db.knex, {
         connectionId: name,
         providerConfigKey: provider,
         parsedRawCredentials: rawCredentials || ({} as AllAuthCredentials),

@@ -46,23 +46,26 @@ runs:
           shell: bash
           env:
               REF_NAME: ${{ github.ref_name }}
+              PHASE: ${{ inputs.phase }}
+              STARTED_AT: ${{ inputs.started_at }}
+              OUTCOME: ${{ inputs.outcome }}
           run: |
               # Read the ref via env (not direct interpolation) and strip any double
               # quotes so an exotic branch name can't break the YAML payload below.
               echo "safe_ref=${REF_NAME//\"/}" >> "$GITHUB_OUTPUT"
 
-              if [[ "${{ inputs.phase }}" == "start" ]]; then
+              if [[ "$PHASE" == "start" ]]; then
                 echo "started_at=$(date +%s)" >> "$GITHUB_OUTPUT"
                 echo "color=#36C5F0" >> "$GITHUB_OUTPUT"
                 echo "headline=:rocket: *Deploy started*" >> "$GITHUB_OUTPUT"
               else
                 # Human-readable elapsed time since the start notification.
                 duration=""
-                if [[ -n "${{ inputs.started_at }}" ]]; then
-                  elapsed=$(( $(date +%s) - ${{ inputs.started_at }} ))
+                if [[ -n "$STARTED_AT" ]]; then
+                  elapsed=$(( $(date +%s) - $STARTED_AT ))
                   duration="$((elapsed / 60))m $((elapsed % 60))s"
                 fi
-                case "${{ inputs.outcome }}" in
+                case "$OUTCOME" in
                   success)
                     echo "color=#2EB67D" >> "$GITHUB_OUTPUT"
                     echo "headline=:white_check_mark: *Deploy succeeded*${duration:+ in $duration}" >> "$GITHUB_OUTPUT"

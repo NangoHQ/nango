@@ -1,0 +1,109 @@
+---
+title: 'Canva Connect (MCP)'
+sidebarTitle: 'Canva Connect (MCP)'
+description: 'Connect AI tools to Canva via the Model Context Protocol (MCP) to search, create and edit designs'
+---
+
+## 🚀 Quickstart
+
+Connect to the Canva MCP server with Nango and call MCP tools in minutes. Canva's MCP server does not support dynamic client registration, so you first register your own Canva app.
+
+<Steps>
+    <Step id="register-oauth-app" title="Register your Canva app">
+        Follow [How to register your own Canva Connect MCP OAuth app](/api-integrations/canva-connect-mcp/how-to-register-your-own-canva-connect-mcp-oauth-app) to get a client ID and client secret.
+    </Step>
+    <Step id="create-integration" title="Create the integration">
+        In Nango ([free signup](https://app.nango.dev)), go to the _Integrations_ tab -> _Configure New Integration_ -> _Canva Connect (MCP)_, then enter your client ID and client secret.
+    </Step>
+    <Step id="authorize-canva" title="Authorize Canva">
+        Go to the _Connections_ tab -> _Add Test Connection_ -> _Authorize_, then log in to Canva. Later, you'll let your users do the same directly from your app.
+    </Step>
+    <Step id="call-canva-mcp" title="Call the Canva MCP server">
+        Make your first MCP request (initialize handshake). Replace the placeholders below with your [Environment API key](/reference/backend/http-api/api-keys), integration ID (_Integrations_ tab), and connection ID (_Connections_ tab):
+        <Tabs>
+            <Tab title="cURL">
+
+                ```bash
+                curl "https://api.nango.dev/proxy/connect/v1/mcp" \
+                  -X POST \
+                  -H "Authorization: Bearer <NANGO-API-KEY>" \
+                  -H "Provider-Config-Key: <INTEGRATION-ID>" \
+                  -H "Connection-Id: <CONNECTION-ID>" \
+                  -H "Content-Type: application/json" \
+                  -d '{
+                    "jsonrpc": "2.0",
+                    "id": 1,
+                    "method": "initialize",
+                    "params": {
+                        "protocolVersion": "2024-11-05",
+                        "capabilities": {},
+                        "clientInfo": {
+                            "name": "nango-client",
+                            "version": "1.0.0"
+                        }
+                    }
+                }'
+                ```
+
+            </Tab>
+
+            <Tab title="Node">
+
+                Install Nango's backend SDK with `npm i @nangohq/node`. Then run:
+
+                ```typescript
+                import { Nango } from '@nangohq/node';
+
+                const nango = new Nango({ apiKey: '<NANGO-API-KEY>' });
+
+                const res = await nango.post({
+                    endpoint: '/connect/v1/mcp',
+                    providerConfigKey: '<INTEGRATION-ID>',
+                    connectionId: '<CONNECTION-ID>',
+                    data: {
+                        jsonrpc: '2.0',
+                        id: 1,
+                        method: 'initialize',
+                        params: {
+                            protocolVersion: '2024-11-05',
+                            capabilities: {},
+                            clientInfo: {
+                                name: 'nango-client',
+                                version: '1.0.0'
+                            }
+                        }
+                    }
+                });
+
+                console.log(res.data);
+                ```
+            </Tab>
+
+        </Tabs>
+        Or fetch credentials with the [Node SDK](/reference/backend/backend-sdk/node#get-a-connection-with-credentials) or [API](/reference/backend/http-api/connections/get).
+
+        ✅ You're connected! Check the _Logs_ tab in Nango to inspect requests.
+    </Step>
+
+    <Step id="implement-nango" title="Implement Nango in your app">
+        Follow our [Auth implementation guide](/guides/auth/overview) to integrate Nango in your app.
+    </Step>
+</Steps>
+
+## 📚 Canva Connect (MCP) guides
+
+Canva's MCP OAuth server does not let Nango register its own client, so you create an app in the Canva Developer Portal, turn on Canva MCP and enter its client ID and client secret in the Nango integration. Nango requests no scopes by default. Add the scopes your tools need in the integration settings, for example `design:meta:read` (search designs), `design:content:read`, `folder:read`, `asset:read` or `brandkit:read`, and the write scopes for tools that create or edit content: `design:content:write`, `folder:write`, `brandtemplate:content:write`, `comment:write`, `asset:write` and `help:answers:write`.
+
+Every user signs in with their own Canva account, and the operations available to them match their own access in Canva: there is no service account. Canva's AI Connector is available for all Canva accounts, including Canva Free and Canva Education. Design resizing, autofill, brand kits and brand templates need Canva Pro or above.
+
+- [How to register your own Canva Connect MCP OAuth app](/api-integrations/canva-connect-mcp/how-to-register-your-own-canva-connect-mcp-oauth-app)  
+Create a Canva app with Canva MCP turned on and connect it to Nango.
+
+Official resources: [Canva MCP server](https://www.canva.dev/docs/apps/mcp/), [Access and authentication](https://www.canva.dev/docs/apps/mcp/access/)
+
+## API gotchas
+
+- Add at least one scope to the integration's scopes before users connect (for example `profile:read`). Canva refuses a sign-in that requests no scopes with `invalid_scope` ("Requested scopes are not allowed for this client").
+- This connection reaches only the Canva MCP server. To call Canva's Connect REST API, use the `canva` integration.
+
+---

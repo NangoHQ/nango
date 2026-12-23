@@ -130,3 +130,4 @@ export { default as socialtapCredentialsVerification } from './providers/socialt
 export { default as specstreamCredentialsVerification } from './providers/specstream/credentials-verification.js';
 export { default as assetfeedCredentialsVerification } from './providers/assetfeed/credentials-verification.js';
 export { default as contextCredentialsVerification } from './providers/context/credentials-verification.js';
+export { default as buddyPunchCredentialsVerification } from './providers/buddy-punch/credentials-verification.js';
