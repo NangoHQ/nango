@@ -33,7 +33,7 @@ describe(`GET ${route}`, () => {
         expect(res.res.status).toBe(200);
         isSuccess(res.json);
         expect(res.json).toStrictEqual({ type: 'sync', code: 'sync source' });
-        expect(getFileSpy).toHaveBeenCalledWith('templates-zero/github/syncs/issues.ts');
+        expect(getFileSpy).toHaveBeenCalledWith(expect.stringMatching(/^templates-zero\/github\/syncs\/issues\/[0-9a-f]{64}\.ts$/));
     });
 
     it.skip.each([undefined, 'tool'] as const)('returns catalog tool source: %s', async (type) => {
@@ -64,7 +64,7 @@ describe(`GET ${route}`, () => {
         const res = await api.fetch(route, { method: 'GET', token: apiKey.secret, params: { provider: 'airtable-pat', name: 'bases' }, query: {} });
 
         expect(res.res.status).toBe(200);
-        expect(getFileSpy).toHaveBeenCalledWith('templates-zero/airtable/syncs/bases.ts');
+        expect(getFileSpy).toHaveBeenCalledWith(expect.stringMatching(/^templates-zero\/airtable\/syncs\/bases\/[0-9a-f]{64}\.ts$/));
     });
 
     it('should reject a name shared by several types', async () => {

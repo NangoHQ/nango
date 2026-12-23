@@ -101,6 +101,8 @@ export interface DBCustomerKey extends Timestamps {
     sandbox_signing_secret_tag: string | null;
     last_used_at: Date | null;
     expires_at: Date | null;
+    /** IP addresses and CIDR ranges the API key can be used from. Empty means any address. */
+    allowed_ips: string[];
     deleted_at: Date | null;
 }
 

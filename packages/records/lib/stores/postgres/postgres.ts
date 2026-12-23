@@ -1028,7 +1028,7 @@ export class PostgresStore implements RecordsStore {
                                         `SELECT upsert_metadata.id, v.connection_id, v.model, v.data
                                     FROM upsert_metadata
                                     JOIN (VALUES ${encryptedRecords.map(() => '(?::uuid, ?::integer, ?::text, ?::jsonb)').join(', ')}) AS v(id, connection_id, model, data) ON v.id = upsert_metadata.id`,
-                                        encryptedRecords.flatMap((r) => [r.id, r.connection_id, r.model, r.json])
+                                        encryptedRecords.flatMap((r) => [r.id, r.connection_id, r.model, JSON.stringify(r.json)])
                                     )
                                 )
                                     .into(RECORDS_DATA_TABLE)
@@ -1975,7 +1975,7 @@ class LockError extends Error {}
 
 async function acquireAdvisoryLock(trx: Knex.Transaction, { name, connectionId, model }: { name: string; connectionId: number; model: string }): Promise<void> {
     try {
-        await trx.raw(`SELECT pg_advisory_xact_lock(?) as ${name}`, [newLockId(connectionId, model)]);
+        await trx.raw(`SELECT pg_advisory_xact_lock(?) as ${name}`, [newLockId(connectionId, model).toString()]);
     } catch {
         throw new LockError(`Failed to acquire lock for model ${model} (connection ${connectionId}). Another operation may be in progress. Please retry.`);
     }

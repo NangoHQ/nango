@@ -17,9 +17,9 @@
         "@nangohq/egress": "file:../egress",
         "@types/oidc-provider": "9.13.1",
         "jose": "6.2.12",
-        "knex": "3.1.0",
+        "knex": "3.2.9",
         "oidc-provider": "9.12.2",
-        "undici": "6.29.1",
+        "undici": "6.29.2",
         "zod": "4.6.7"
     },
     "devDependencies": {

@@ -51,6 +51,7 @@ describe('functionDeploymentService', () => {
 
         const result = await deployFunction({
             environment,
+            plan: null,
             parentCustomerApiKeyId: 7,
             body: {
                 type: 'function',
@@ -110,6 +111,7 @@ describe('functionDeploymentService', () => {
 
         await deployFunction({
             environment,
+            plan: null,
             parentCustomerApiKeyId: 7,
             body: {
                 type: 'function',
@@ -132,6 +134,7 @@ describe('functionDeploymentService', () => {
 
         const result = await deployFunction({
             environment,
+            plan: null,
             parentCustomerApiKeyId: 7,
             body: {
                 type: 'function',
@@ -161,6 +164,7 @@ describe('functionDeploymentService', () => {
 
         const result = await deployFunction({
             environment,
+            plan: null,
             parentCustomerApiKeyId: 7,
             body: { type: 'function', integration_id: 'github', function_name: 'sync-issues', function_type, code: 'export default {}' }
         });
@@ -180,6 +184,7 @@ describe('functionDeploymentService', () => {
 
         await deployFunction({
             environment,
+            plan: null,
             parentCustomerApiKeyId: 7,
             body: { type: 'function', integration_id: 'github', function_name: 'sync-issues', function_type, code: 'export default {}' }
         });
@@ -195,6 +200,7 @@ describe('functionDeploymentService', () => {
 
         const result = await deployFunction({
             environment,
+            plan: null,
             parentCustomerApiKeyId: 7,
             body: { type: 'function', integration_id: 'github', function_name: 'create-issue', function_type: 'action', code: 'export default {}' }
         });
@@ -212,6 +218,7 @@ describe('functionDeploymentService', () => {
 
         await deployFunction({
             environment,
+            plan: null,
             parentCustomerApiKeyId: 7,
             body: {
                 type: 'function',
@@ -231,6 +238,7 @@ describe('functionDeploymentService', () => {
 
         const result = await deployFunction({
             environment,
+            plan: null,
             body: {
                 type: 'function',
                 integration_id: 'github',
@@ -254,6 +262,7 @@ describe('functionDeploymentService', () => {
 
         const result = await deployFunction({
             environment,
+            plan: null,
             parentCustomerApiKeyId: 7,
             body: {
                 type: 'function',
@@ -282,6 +291,7 @@ describe('functionDeploymentService', () => {
 
         const result = await deployFunction({
             environment,
+            plan: null,
             parentCustomerApiKeyId: 7,
             body: {
                 type: 'function',
@@ -322,6 +332,7 @@ describe('functionDeploymentService', () => {
 
         const result = await deployFunction({
             environment,
+            plan: null,
             parentCustomerApiKeyId: 7,
             body: {
                 type: 'function',
@@ -364,6 +375,7 @@ describe('functionDeploymentService', () => {
 
         const result = await deployFunction({
             environment,
+            plan: null,
             parentCustomerApiKeyId: 7,
             body: {
                 type: 'function',
@@ -432,6 +444,22 @@ describe('functionDeploymentService', () => {
                 code: 'ambiguous_function',
                 message: "'settings' exists as both a sync and an action; specify 'function_type' to disambiguate"
             });
+        }
+    });
+
+    it("passes on why a template's files couldn't be copied", async () => {
+        const cause = new Error("Couldn't copy templates-zero/airtable/syncs/tables/abc.cjs from the templates bucket.");
+        vi.spyOn(integrationTemplateService, 'deployIntegrationTemplate').mockResolvedValue({ ok: false, reason: 'template_files_unavailable', cause });
+
+        const result = await deployTemplate({
+            account,
+            environment,
+            body: { type: 'template', integration_id: 'airtable', template: 'tables' }
+        });
+
+        expect(result.isErr()).toBe(true);
+        if (result.isErr()) {
+            expect(result.error).toMatchObject({ code: 'template_files_unavailable', message: cause.message });
         }
     });
 

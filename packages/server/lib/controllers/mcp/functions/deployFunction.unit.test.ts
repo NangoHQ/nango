@@ -3,6 +3,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { Err, Ok } from '@nangohq/utils';
 
 import * as functionDeploymentService from '../../../services/functionDeployment.service.js';
+import { customCodeNotEnabledError } from '../../../utils/customCode.js';
 import { InternalMcpError, PublicMcpError } from '../utils.js';
 import { deployFunctionTool } from './deployFunction.js';
 
@@ -35,6 +36,7 @@ describe('deployFunctionTool', () => {
         }
         expect(deploySpy).toHaveBeenCalledWith({
             environment: context.environment,
+            plan: context.plan,
             parentCustomerApiKeyId: 7,
             body: {
                 type: 'function',
@@ -46,6 +48,23 @@ describe('deployFunctionTool', () => {
                 allow_destructive: true
             }
         });
+    });
+
+    it('tells the agent how to get access when custom code is not enabled', async () => {
+        vi.spyOn(functionDeploymentService, 'deployFunction').mockResolvedValue(
+            Err(new functionDeploymentService.FunctionDeploymentServiceError(customCodeNotEnabledError))
+        );
+
+        const result = await deployFunctionTool.handler(
+            { integration_id: 'github', function_name: 'sync-issues', function_type: 'sync', code: 'export default {}' },
+            context
+        );
+
+        expect(result.isErr()).toBe(true);
+        if (result.isErr()) {
+            expect(result.error).toBeInstanceOf(PublicMcpError);
+            expect(result.error.message).toContain('contact support@nango.dev to get access');
+        }
     });
 
     it.each([

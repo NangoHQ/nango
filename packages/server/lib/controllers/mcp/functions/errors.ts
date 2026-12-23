@@ -27,6 +27,7 @@ export function listFunctionsServiceErrorToMcp(error: ListFunctionsError): Error
 export function deployFunctionServiceErrorToMcp(error: DeployFunctionServiceError): Error {
     const code = error.code;
     switch (code) {
+        case 'custom_code_not_enabled':
         case 'legacy_actions_deprecated':
         case 'customer_api_key_required':
         case 'integration_not_found':
@@ -54,6 +55,7 @@ export function deployTemplateServiceErrorToMcp(error: DeployTemplateServiceErro
         case 'template_not_found':
         case 'ambiguous_function':
         case 'template_already_deployed':
+        case 'template_files_unavailable':
             return new PublicMcpError(error.message);
         case 'non_runnable_template':
         case 'template_deployment_failed':

@@ -167,6 +167,7 @@ try {
     lambdaKeepWarmProcessor.start();
 
     webhookDeliveryWorker.start();
+    logger.info('webhook delivery worker started');
 
     if (webhookDispatchConsumer) {
         webhookDispatchConsumer.start();
