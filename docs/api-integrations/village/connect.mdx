@@ -1,0 +1,41 @@
+---
+title: 'Village - How do I link my account?'
+sidebarTitle: 'Village'
+---
+
+## Overview
+
+To authenticate with Village, you need:
+
+1. **API Token** — your personal Village API token.
+
+This guide will show you how to get it.
+
+### Prerequisites
+
+- A Village account. API access is available on every plan, including Free. You can [sign up](https://village.ai/signup) if you don't have one.
+
+### Step 1: Copy your API token
+
+1. Log in to [Village](https://village.ai/login).
+2. Open **Settings**, then under **Personal Settings**, click **API Token**.
+
+<img src="/api-integrations/village/settings_api_token.png" alt="Village Settings with API Token under Personal Settings"/>
+
+3. Next to **Your API Token**, click **Copy**. Village creates one token for each user, so there is nothing to create. Click **Regenerate** only if the token has leaked.
+
+<img src="/api-integrations/village/copy_api_token.png" alt="Village API Token page with the Copy button next to Your API Token"/>
+
+The token acts as you, so keep it out of web pages, apps and code repositories.
+
+If you build on the Village Developer Platform, a user token your app backend gets from `POST /v2/auth/tokens` with its secret key also works here, in place of a personal API token.
+
+### Step 2: Enter your API token in the Connect UI
+
+1. Open the form where you need to authenticate with Village.
+2. Enter your **API Token** in the designated field.
+3. Submit the form. Nango checks the token with Village and connects your account if it is valid.
+
+<img src="/api-integrations/village/form.png" alt="Village connection form in the Nango Connect UI" style={{maxWidth: "450px" }}/>
+
+You are now connected to Village.
