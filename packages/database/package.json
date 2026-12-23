@@ -18,7 +18,7 @@
         "@nangohq/utils": "file:../utils",
         "js-yaml": "4.3.2",
         "knex": "3.2.9",
-        "pg": "8.11.3",
+        "pg": "8.21.0",
         "tarn": "3.0.2"
     },
     "devDependencies": {
