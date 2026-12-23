@@ -1859,7 +1859,7 @@ export class ConnectionService {
         connectionConfig: ConnectionConfig;
     }): ReturnType<typeof githubAppClient.createCredentials> {
         const create = await githubAppClient.createCredentials({ integration, provider, connectionConfig });
-        if (create.isOk()) {
+        if (create.isOk() && create.value.jwtToken) {
             connectionConfig['jwtToken'] = create.value.jwtToken;
         }
         return create;

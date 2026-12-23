@@ -17,6 +17,7 @@ import type {
     DBCreateIntegration,
     DBIntegrationCrypted,
     IntegrationConfig,
+    IntegrationConfigForProxy,
     Provider,
     Result,
     SharedCredentials
@@ -359,6 +360,22 @@ class ConfigService {
             isValid: (config) => !!config.custom?.['private_key']
         }
     ];
+
+    providerNeedsClientSecretForProxy(provider: Provider): boolean {
+        if (provider.auth_mode === 'OAUTH1') {
+            return true;
+        }
+        const templates = [...Object.values(provider.proxy?.headers ?? {}), ...Object.values(provider.proxy?.query ?? {})];
+        return templates.some((value) => typeof value === 'string' && value.includes('${clientSecret}'));
+    }
+
+    toRunnerIntegrationConfig(providerConfig: ProviderConfig): IntegrationConfigForProxy {
+        return {
+            oauth_client_id: providerConfig.oauth_client_id,
+            oauth_client_secret: providerConfig.shared_credentials_id ? null : providerConfig.oauth_client_secret,
+            custom: providerConfig.custom
+        };
+    }
 
     validateProviderConfig(authMode: AuthModeType, providerConfig: ProviderConfig, provider?: Provider): string[] {
         if (providerConfig.shared_credentials_id) {
