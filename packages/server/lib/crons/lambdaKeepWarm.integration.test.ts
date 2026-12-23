@@ -22,19 +22,21 @@ const BETWEEN_WINDOWS_MS = (ACCOUNT_AGE_MS + EXECUTION_WINDOW_MS) / 2;
 async function seedEnv({
     plan,
     accountAgeMs = OLD_ACCOUNT_MS,
-    executionAgesMs = []
+    executionAgesMs = [],
+    suspended = false
 }: {
     plan?: Partial<DBPlan>;
     accountAgeMs?: number;
     /** One connection per entry, with last_execution_at set this many ms ago (null = never executed) */
     executionAgesMs?: (number | null)[];
+    suspended?: boolean;
 }): Promise<number> {
     const seed = await seeders.seedAccountEnvAndUser();
     (await updatePlan(db.knex, { id: seed.plan.id, lambda_tenant_isolation: true, ...plan })).unwrap();
     await db
         .knex('_nango_accounts')
         .where({ id: seed.account.id })
-        .update({ created_at: new Date(Date.now() - accountAgeMs) });
+        .update({ created_at: new Date(Date.now() - accountAgeMs), suspended_at: suspended ? new Date() : null });
 
     if (executionAgesMs.length > 0) {
         const connectionIds = await seeders.createConnectionSeeds(seed.env);
@@ -81,20 +83,6 @@ describe('lambdaKeepWarm cron exec', () => {
 
     it('keeps a new free account warm', async () => {
         const envId = await seedEnv({ plan: { name: 'free' }, accountAgeMs: NEW_ACCOUNT_MS });
-        expect(await warmedEnvironmentIds()).toContain(envId);
-    });
-
-    it('does not keep a new free account without custom code warm when nothing ran recently', async () => {
-        const envId = await seedEnv({ plan: { name: 'free', can_use_custom_code: false }, accountAgeMs: NEW_ACCOUNT_MS });
-        expect(await warmedEnvironmentIds()).not.toContain(envId);
-    });
-
-    it('keeps a free account without custom code warm when a connection in the environment ran recently', async () => {
-        const envId = await seedEnv({
-            plan: { name: 'free', can_use_custom_code: false },
-            accountAgeMs: NEW_ACCOUNT_MS,
-            executionAgesMs: [RECENT_EXECUTION_MS]
-        });
         expect(await warmedEnvironmentIds()).toContain(envId);
     });
 
@@ -154,6 +142,17 @@ describe('lambdaKeepWarm cron exec', () => {
     it('always keeps paid plans warm', async () => {
         const envId = await seedEnv({ plan: { name: 'pay-as-you-go' } });
         expect(await warmedEnvironmentIds()).toContain(envId);
+    });
+
+    it('skips suspended accounts whatever their plan, age or recent executions', async () => {
+        const paid = await seedEnv({ plan: { name: 'pay-as-you-go' }, suspended: true });
+        const newFree = await seedEnv({ plan: { name: 'free' }, accountAgeMs: NEW_ACCOUNT_MS, suspended: true });
+        const recentlyExecuted = await seedEnv({ plan: { name: 'free' }, executionAgesMs: [RECENT_EXECUTION_MS], suspended: true });
+
+        const warmed = await warmedEnvironmentIds();
+        expect(warmed).not.toContain(paid);
+        expect(warmed).not.toContain(newFree);
+        expect(warmed).not.toContain(recentlyExecuted);
     });
 
     it('skips deleted environments and plans without tenant isolation', async () => {
