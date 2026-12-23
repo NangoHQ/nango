@@ -1,0 +1,36 @@
+---
+title: 'BlindPay - How do I link my account?'
+sidebarTitle: 'BlindPay'
+---
+
+## Overview
+
+To authenticate with BlindPay, you need:
+
+1. **Instance ID** - the ID of the BlindPay instance you want to connect.
+2. **API Key** - an API key created in that instance.
+
+This guide will show you how to get them.
+
+### Prerequisites
+
+- A [BlindPay](https://blindpay.com) account with an instance. To test, use a development instance, which moves no real money.
+
+### Step 1: Find your instance ID
+
+1. Sign in to the [BlindPay dashboard](https://app.blindpay.com) and select an instance.
+2. Copy the instance ID from the page address. It starts with `in_`.
+
+### Step 2: Create an API key
+
+1. In the same instance, open the **API Keys** tab and create a key.
+2. If it is a production instance, add the IP addresses of the application you are connecting to the IP whitelist. Production keys require at least one.
+3. Copy the key. It is shown only once. See [API keys](https://blindpay.com/docs/learn/api-keys).
+
+### Step 3: Enter your credentials in the Connect UI
+
+1. Open the form where you need to authenticate with BlindPay.
+2. Enter your **Instance ID** and **API Key**.
+3. Submit the form, and you should be successfully authenticated.
+
+You are now connected to BlindPay.
