@@ -1565,6 +1565,70 @@ describe('buildProxyURL', () => {
         expect(url).toBe('https://amplitude.com/api/test');
     });
 
+    describe('zoho-desk regional base URL', () => {
+        const zohoDeskProxy = (endpoint = '/test') => {
+            const provider = getProvider('zoho-desk');
+            if (!provider) {
+                throw new Error('unknown provider zoho-desk');
+            }
+            return getDefaultProxy({ endpoint, provider });
+        };
+        const zohoConnection = (connection_config: Record<string, string>) =>
+            getTestConnection({
+                credentials: { type: 'OAUTH2', access_token: 'token', raw: {} },
+                connection_config
+            });
+
+        it.each([
+            ['com', 'https://desk.zoho.com/api/test'],
+            ['in', 'https://desk.zoho.in/api/test'],
+            ['eu', 'https://desk.zoho.eu/api/test'],
+            ['com.au', 'https://desk.zoho.com.au/api/test'],
+            ['com.cn', 'https://desk.zoho.com.cn/api/test'],
+            ['jp', 'https://desk.zoho.jp/api/test'],
+            ['sa', 'https://desk.zoho.sa/api/test'],
+            ['ae', 'https://desk.zoho.ae/api/test'],
+            ['ca', 'https://desk.zohocloud.ca/api/test']
+        ])('uses the regional host for extension %s', (extension, expected) => {
+            const url = buildProxyURL({ config: zohoDeskProxy(), connection: zohoConnection({ extension }) });
+
+            expect(url).toBe(expected);
+        });
+
+        it('falls back to the US host when the connection has no extension', () => {
+            const url = buildProxyURL({ config: zohoDeskProxy(), connection: zohoConnection({}) });
+
+            expect(url).toBe('https://desk.zoho.com/api/test');
+        });
+
+        it.each([
+            ['com', 'https://desk.zoho.com/api/v1/tickets?limit=10', 'https://desk.zoho.com/api/v1/tickets?limit=10'],
+            ['eu', 'https://desk.zoho.eu/api/v1/tickets', 'https://desk.zoho.eu/api/v1/tickets'],
+            ['ca', 'https://desk.zohocloud.ca/api/v1/tickets', 'https://desk.zohocloud.ca/api/v1/tickets']
+        ])('does not duplicate the regional base when the endpoint is absolute (extension %s)', (extension, endpoint, expected) => {
+            const url = buildProxyURL({ config: zohoDeskProxy(endpoint), connection: zohoConnection({ extension }) });
+
+            expect(url).toBe(expected);
+        });
+
+        it('does not strip a resolved base that only shares a prefix with the endpoint host', () => {
+            const url = buildProxyURL({ config: zohoDeskProxy('https://desk.zoho.com/apix/v1'), connection: zohoConnection({ extension: 'com' }) });
+
+            expect(url).toBe('https://desk.zoho.com/api/https://desk.zoho.com/apix/v1');
+        });
+
+        it('leaves www.zohoapis.ca untouched for Canadian Zoho connections', () => {
+            const provider = getProvider('zoho');
+            if (!provider) {
+                throw new Error('unknown provider zoho');
+            }
+
+            const url = buildProxyURL({ config: getDefaultProxy({ endpoint: '/test', provider }), connection: zohoConnection({ extension: 'ca' }) });
+
+            expect(url).toBe('https://www.zohoapis.ca/test');
+        });
+    });
+
     it.each([
         ['send', 'https://send.api.mailtrap.io/api/test'],
         ['sandbox', 'https://sandbox.api.mailtrap.io/api/test']

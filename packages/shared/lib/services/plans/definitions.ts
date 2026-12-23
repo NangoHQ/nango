@@ -27,11 +27,13 @@ export const freePlan: PlanDefinition = {
         has_webhooks_script: true,
         has_webhooks_forward: true,
         has_rbac: false,
+        has_api_key_ip_allowlist: false,
         has_audit_trail_control_plane: false,
         audit_trail_data_plane_scopes: [],
         can_override_docs_connect_url: false,
         can_customize_connect_ui_theme: false,
         can_disable_connect_ui_watermark: false,
+        can_use_custom_code: false,
         has_overdue_invoices_banner: true,
         sync_function_runtime: 'lambda',
         action_function_runtime: 'lambda',
@@ -72,11 +74,13 @@ export const starterV1Plan: PlanDefinition = {
         has_webhooks_script: false,
         has_webhooks_forward: false,
         has_rbac: false,
+        has_api_key_ip_allowlist: false,
         has_audit_trail_control_plane: true,
         audit_trail_data_plane_scopes: ['read_credentials'],
         can_override_docs_connect_url: false,
         can_customize_connect_ui_theme: false,
         can_disable_connect_ui_watermark: false,
+        can_use_custom_code: true,
         has_overdue_invoices_banner: true,
         lambda_tenant_isolation: true
     }
@@ -113,11 +117,13 @@ export const growthV1Plan: PlanDefinition = {
         has_webhooks_script: true,
         has_webhooks_forward: true,
         has_rbac: true,
+        has_api_key_ip_allowlist: true,
         has_audit_trail_control_plane: true,
         audit_trail_data_plane_scopes: ['read_credentials'],
         can_override_docs_connect_url: true,
         can_customize_connect_ui_theme: true,
         can_disable_connect_ui_watermark: true,
+        can_use_custom_code: true,
         has_overdue_invoices_banner: true,
         lambda_tenant_isolation: true
     }
@@ -203,11 +209,13 @@ export const enterprisePlan: PlanDefinition = {
         has_webhooks_script: true,
         has_webhooks_forward: true,
         has_rbac: true,
+        has_api_key_ip_allowlist: true,
         has_audit_trail_control_plane: true,
         audit_trail_data_plane_scopes: ['read_credentials'],
         can_override_docs_connect_url: true,
         can_customize_connect_ui_theme: true,
         can_disable_connect_ui_watermark: true,
+        can_use_custom_code: true,
         has_overdue_invoices_banner: false,
         lambda_tenant_isolation: true
     }
@@ -283,11 +291,13 @@ export const starterLegacyPlan: PlanDefinition = {
         has_webhooks_script: true,
         has_webhooks_forward: true,
         has_rbac: false,
+        has_api_key_ip_allowlist: false,
         has_audit_trail_control_plane: true,
         audit_trail_data_plane_scopes: ['read_credentials'],
         can_override_docs_connect_url: false,
         can_customize_connect_ui_theme: false,
         can_disable_connect_ui_watermark: false,
+        can_use_custom_code: true,
         has_overdue_invoices_banner: true,
         lambda_tenant_isolation: true
     }
@@ -322,11 +332,13 @@ export const scaleLegacyPlan: PlanDefinition = {
         has_webhooks_script: true,
         has_webhooks_forward: true,
         has_rbac: false,
+        has_api_key_ip_allowlist: false,
         has_audit_trail_control_plane: true,
         audit_trail_data_plane_scopes: ['read_credentials'],
         can_override_docs_connect_url: false,
         can_customize_connect_ui_theme: false,
         can_disable_connect_ui_watermark: false,
+        can_use_custom_code: true,
         has_overdue_invoices_banner: true,
         lambda_tenant_isolation: true
     }
@@ -362,21 +374,30 @@ export const growthLegacyPlan: PlanDefinition = {
         has_webhooks_script: true,
         has_webhooks_forward: true,
         has_rbac: false,
+        has_api_key_ip_allowlist: false,
         has_audit_trail_control_plane: true,
         audit_trail_data_plane_scopes: ['read_credentials'],
         can_override_docs_connect_url: false,
         can_customize_connect_ui_theme: true,
         can_disable_connect_ui_watermark: true,
+        can_use_custom_code: true,
         has_overdue_invoices_banner: true,
         lambda_tenant_isolation: true
     }
 };
 
-type GrowthFeatureFlag = 'has_otel' | 'has_rbac' | 'can_override_docs_connect_url' | 'can_customize_connect_ui_theme' | 'can_disable_connect_ui_watermark';
+type GrowthFeatureFlag =
+    | 'has_otel'
+    | 'has_rbac'
+    | 'has_api_key_ip_allowlist'
+    | 'can_override_docs_connect_url'
+    | 'can_customize_connect_ui_theme'
+    | 'can_disable_connect_ui_watermark';
 
 export const GROWTH_FEATURE_FLAGS = {
     has_otel: true,
     has_rbac: true,
+    has_api_key_ip_allowlist: true,
     can_override_docs_connect_url: true,
     can_customize_connect_ui_theme: true,
     can_disable_connect_ui_watermark: true

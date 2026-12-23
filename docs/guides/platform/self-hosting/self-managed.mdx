@@ -675,6 +675,12 @@ The runner boundary has the same set of variables prefixed with `NANGO_CUSTOMER_
 
 ### Securing your instance
 
+#### Client IP addresses
+
+Nango reads the address of the caller from the last entry of the `X-Forwarded-For` header, which is the one your reverse proxy or load balancer adds. Run exactly one such proxy in front of the Nango server. With none, a caller can send its own `X-Forwarded-For` header and choose the address Nango sees. With more than one, Nango sees the address of a proxy rather than the caller.
+
+Two features rely on this address: [API key IP allowlists](/reference/backend/http-api/api-keys#ip-allowlist) and the originating IP recorded in the [audit trail](#audit-trail).
+
 #### Proxy base URL override hardening
 
 The [proxy](/guides/auth/proxy-requests) can send authenticated requests to external APIs. Some proxy calls accept a **base URL override** (HTTP header `Base-Url-Override`, SDK `baseUrlOverride`, or an integration `custom.baseUrl`) to target a host that differs from the provider's default API base URL.
