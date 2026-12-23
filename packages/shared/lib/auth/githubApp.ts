@@ -37,6 +37,7 @@ export async function createCredentials({
         const templateTokenUrl = typeof provider.token_url === 'string' ? provider.token_url : provider.token_url.APP;
         const tokenUrl = interpolateStringFromObject(templateTokenUrl, { connectionConfig });
         const override = configOverride ?? (connection?.credentials.type === 'APP' ? connection.credentials.config_override : undefined);
+        const includeJwtToken = !integration.shared_credentials_id || Boolean(override);
         const privateKeyBase64 = override ? override.private_key : integration.custom ? integration.custom['private_key'] : integration.oauth_client_secret;
 
         const privateKey = Buffer.from(privateKeyBase64 as string, 'base64').toString('utf8');
@@ -63,7 +64,8 @@ export async function createCredentials({
             connection.credentials &&
             'expires_at' in connection.credentials &&
             'access_token' in connection.credentials &&
-            refreshGithubAppJwtToken
+            refreshGithubAppJwtToken &&
+            includeJwtToken
         ) {
             const createdJwtToken = jwtClient.fetchJwtToken({
                 privateKey,
@@ -112,7 +114,7 @@ export async function createCredentials({
             access_token: tokenResponse.token!,
             expires_at: tokenResponse.expires_at,
             raw: tokenResponse,
-            jwtToken,
+            ...(includeJwtToken && { jwtToken }),
             ...(override && { config_override: override })
         };
 

@@ -154,7 +154,9 @@ class AppAuthController {
 
             const { value: parsedRawCredentials } = credentialsRes;
             const { jwtToken } = parsedRawCredentials;
-            connectionConfig['jwtToken'] = jwtToken;
+            if (jwtToken) {
+                connectionConfig['jwtToken'] = jwtToken;
+            }
 
             let connectSession: ConnectSessionAndEndUser | undefined;
             if (session.connectSessionId) {

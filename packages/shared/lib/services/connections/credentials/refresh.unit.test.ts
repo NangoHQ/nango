@@ -7,7 +7,56 @@ import { shouldRefreshCredentials } from './refresh.js';
 import type { Config } from '../../../models/index.js';
 import type { ProviderOAuth2 } from '@nangohq/types';
 
+function unsignedJwt(payload: Record<string, unknown>): string {
+    const encode = (value: Record<string, unknown>) => Buffer.from(JSON.stringify(value)).toString('base64url');
+    return `${encode({ alg: 'none', typ: 'JWT' })}.${encode(payload)}.signature`;
+}
+
 describe('shouldRefreshCredentials', () => {
+    describe('github-app jwt token', () => {
+        const expiredJwt = unsignedJwt({ exp: Math.floor(Date.now() / 1000) - 600 });
+        const freshAppCredentials = { type: 'APP' as const, access_token: 'token', raw: {}, expires_at: new Date(Date.now() + 100000000) };
+
+        it('refreshes an expired JWT on a customer-owned app', async () => {
+            const res = await shouldRefreshCredentials({
+                connection: getTestConnection({ connection_config: { jwtToken: expiredJwt } }),
+                credentials: freshAppCredentials,
+                instantRefresh: false,
+                refreshGithubAppJwtToken: true,
+                provider: { auth_mode: 'OAUTH2' } as ProviderOAuth2,
+                providerConfig: { provider: 'github-app', shared_credentials_id: null } as Config
+            });
+
+            expect(res).toStrictEqual({ should: true, reason: 'expired_jwt_token' });
+        });
+
+        it('ignores a stored JWT on the Nango-managed app, which no longer issues one', async () => {
+            const res = await shouldRefreshCredentials({
+                connection: getTestConnection({ connection_config: { jwtToken: expiredJwt } }),
+                credentials: freshAppCredentials,
+                instantRefresh: false,
+                refreshGithubAppJwtToken: true,
+                provider: { auth_mode: 'OAUTH2' } as ProviderOAuth2,
+                providerConfig: { provider: 'github-app', shared_credentials_id: 736 } as Config
+            });
+
+            expect(res.reason).not.toBe('expired_jwt_token');
+        });
+
+        it('refreshes an expired JWT on the Nango-managed app when the connection overrides the app', async () => {
+            const res = await shouldRefreshCredentials({
+                connection: getTestConnection({ connection_config: { jwtToken: expiredJwt } }),
+                credentials: { ...freshAppCredentials, config_override: { private_key: 'key', webhook_secret: 'secret' } },
+                instantRefresh: false,
+                refreshGithubAppJwtToken: true,
+                provider: { auth_mode: 'OAUTH2' } as ProviderOAuth2,
+                providerConfig: { provider: 'github-app', shared_credentials_id: 736 } as Config
+            });
+
+            expect(res).toStrictEqual({ should: true, reason: 'expired_jwt_token' });
+        });
+    });
+
     describe('facebook', () => {
         it('should return true if facebook and instant refresh', async () => {
             const connection = getTestConnection();
