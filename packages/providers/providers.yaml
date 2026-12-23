@@ -53790,6 +53790,32 @@ snipe-it:
             doc_section: '#step-2-finding-your-domain'
             order: 1
 
+zoominfo-pkce:
+    display_name: ZoomInfo (PKCE)
+    categories:
+        - crm
+        - marketing
+    auth_mode: OAUTH2
+    authorization_url: https://api.zoominfo.com/gtm/oauth/v1/authorize
+    token_url: https://api.zoominfo.com/gtm/oauth/v1/token
+    authorization_params:
+        response_type: code
+    token_params:
+        grant_type: authorization_code
+    refresh_params:
+        grant_type: refresh_token
+    token_expiration_buffer: 60
+    token_request_auth_method: basic
+    authorization_method: header
+    proxy:
+        base_url: https://api.zoominfo.com/gtm
+        retry:
+            at:
+                - 'x-ratelimit-reset'
+            remaining: 'x-ratelimit-remaining-second'
+    docs: https://nango.dev/docs/api-integrations/zoominfo-pkce
+    setup_guide_url: https://nango.dev/docs/api-integrations/zoominfo-pkce/how-to-register-your-own-zoominfo-pkce-api-oauth-app
+
 zorus:
     display_name: Zorus
     categories:
