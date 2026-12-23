@@ -96,11 +96,11 @@ function signupRequest(body: Record<string, unknown>, headers: Record<string, st
 describe('signup', () => {
     afterEach(() => {
         envs.AUTH_SIGNUP_ALLOWED_EMAIL_DOMAINS = [];
-        envs.AUTH_SIGNUP_REQUIRE_USER_AGENT = false;
     });
 
     beforeEach(() => {
         vi.clearAllMocks();
+        envs.AUTH_SIGNUP_REQUIRE_USER_AGENT = false;
         mockAcceptInvitation.mockResolvedValue(undefined);
         mockPbkdf2.mockResolvedValue(Buffer.from('hashed-password'));
         mockGetAccountById.mockResolvedValue({ id: 7 });
