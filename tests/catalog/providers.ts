@@ -34,6 +34,13 @@ const issue: JSONSchema7 = {
     additionalProperties: false
 };
 
+/** An action's input: an object with these string properties, of which `required` must be set. */
+function input(properties: string[], required: string[]): JSONSchema7 {
+    return { type: 'object', properties: Object.fromEntries(properties.map((name) => [name, { type: 'string' }])), required, additionalProperties: false };
+}
+
+const anyObject: JSONSchema7 = { type: 'object' };
+
 const github: FlowZeroJson = {
     providerConfigKey: 'github',
     sdkVersion,
@@ -51,6 +58,19 @@ const github: FlowZeroJson = {
             version: '1.0.0',
             json_schema: { definitions: { GithubIssue: issue } },
             location: location('github', 'syncs', 'issues', '1')
+        }),
+        sync({
+            name: 'list-files',
+            description: 'Files of a repository.',
+            endpoints: [{ method: 'GET', path: '/files', group: 'Files' }],
+            runs: 'every hour',
+            scopes: ['repo'],
+            input: null,
+            output: ['GithubRepoFile'],
+            usedModels: ['GithubRepoFile'],
+            version: '1.0.0',
+            json_schema: { definitions: { GithubRepoFile: anyObject } },
+            location: location('github', 'syncs', 'list-files', '5')
         })
     ],
     // Legacy actions: the tools catalog serves them, and they deploy as templates.
@@ -102,8 +122,159 @@ const github: FlowZeroJson = {
                     GithubIssue: issue
                 }
             }
+        }),
+        action({
+            name: 'create-or-update-file',
+            description: 'Create a file in a repository, or update it.',
+            input: 'ActionInput_github_createorupdatefile',
+            output: ['ActionOutput_github_createorupdatefile'],
+            scopes: ['repo'],
+            usedModels: ['ActionInput_github_createorupdatefile', 'ActionOutput_github_createorupdatefile'],
+            version: '1.0.0',
+            json_schema: {
+                definitions: {
+                    ActionInput_github_createorupdatefile: input(
+                        ['owner', 'repo', 'path', 'message', 'content'],
+                        ['owner', 'repo', 'path', 'message', 'content']
+                    ),
+                    ActionOutput_github_createorupdatefile: anyObject
+                }
+            }
+        }),
+        action({
+            name: 'add-issue-comment',
+            description: 'Comment on an issue.',
+            input: 'ActionInput_github_addissuecomment',
+            output: ['ActionOutput_github_addissuecomment'],
+            scopes: ['repo'],
+            usedModels: ['ActionInput_github_addissuecomment', 'ActionOutput_github_addissuecomment'],
+            version: '1.0.0',
+            json_schema: {
+                definitions: {
+                    // A required number, so tests can send input with the wrong type.
+                    ActionInput_github_addissuecomment: {
+                        type: 'object',
+                        properties: { owner: { type: 'string' }, repo: { type: 'string' }, issue_number: { type: 'number' }, body: { type: 'string' } },
+                        required: ['owner', 'repo', 'issue_number', 'body'],
+                        additionalProperties: false
+                    },
+                    ActionOutput_github_addissuecomment: anyObject
+                }
+            }
         })
     ]
+};
+
+const airtable: FlowZeroJson = {
+    providerConfigKey: 'airtable',
+    sdkVersion,
+    onEventScripts: noOnEventScripts,
+    syncs: ['tables', 'bases'].map((name, index) =>
+        sync({
+            name,
+            description: `The ${name} the connection can read.`,
+            endpoints: [{ method: 'GET', path: `/syncs/${name}` }],
+            runs: 'every day',
+            scopes: ['schema.bases:read'],
+            input: null,
+            output: [name === 'tables' ? 'Table' : 'Base'],
+            usedModels: [name === 'tables' ? 'Table' : 'Base'],
+            version: '1.0.0',
+            json_schema: { definitions: { [name === 'tables' ? 'Table' : 'Base']: anyObject } },
+            location: location('airtable', 'syncs', name, String(6 + index))
+        })
+    ),
+    actions: [
+        action({
+            name: 'batch-create-records',
+            description: 'Create records in a table.',
+            input: 'ActionInput_airtable_batchcreaterecords',
+            output: ['ActionOutput_airtable_batchcreaterecords'],
+            scopes: ['data.records:write'],
+            usedModels: ['ActionInput_airtable_batchcreaterecords', 'ActionOutput_airtable_batchcreaterecords'],
+            version: '1.0.0',
+            json_schema: {
+                definitions: {
+                    ActionInput_airtable_batchcreaterecords: input(['baseId', 'tableId'], ['baseId', 'tableId']),
+                    ActionOutput_airtable_batchcreaterecords: anyObject
+                }
+            }
+        })
+    ]
+};
+
+const aircall: FlowZeroJson = {
+    providerConfigKey: 'aircall',
+    sdkVersion,
+    onEventScripts: noOnEventScripts,
+    syncs: [],
+    actions: [
+        action({
+            name: 'create-contact',
+            description: 'Create a contact.',
+            input: 'ActionInput_aircall_createcontact',
+            output: ['ActionOutput_aircall_createcontact'],
+            scopes: ['public_api'],
+            usedModels: ['ActionInput_aircall_createcontact', 'ActionOutput_aircall_createcontact'],
+            version: '1.0.0',
+            json_schema: {
+                definitions: {
+                    ActionInput_aircall_createcontact: input(['first_name', 'last_name'], []),
+                    ActionOutput_aircall_createcontact: anyObject
+                }
+            }
+        })
+    ]
+};
+
+/** A legacy action and a native tool, which an agent session can search beside the deployed actions. */
+const slack: FlowZeroJson = {
+    providerConfigKey: 'slack',
+    sdkVersion,
+    onEventScripts: noOnEventScripts,
+    syncs: [],
+    actions: [
+        action({
+            name: 'get-channel-info',
+            description: 'Get information about a channel.',
+            input: 'ActionInput_slack_getchannelinfo',
+            output: ['ActionOutput_slack_getchannelinfo'],
+            scopes: ['channels:read'],
+            usedModels: ['ActionInput_slack_getchannelinfo', 'ActionOutput_slack_getchannelinfo'],
+            version: '1.0.0',
+            json_schema: {
+                definitions: {
+                    ActionInput_slack_getchannelinfo: input(['channel'], ['channel']),
+                    ActionOutput_slack_getchannelinfo: anyObject
+                }
+            }
+        })
+    ],
+    functions: [
+        {
+            type: 'tool',
+            name: 'search-messages',
+            description: 'Search messages.',
+            tags: {},
+            trigger: { kind: 'http' },
+            requires: { connection: true, outbound: true, invoke: false },
+            capabilities: { usesRecords: false, usesOutbound: true, usesCheckpoints: false, usesMetadata: false, usesInvoke: false },
+            limits: { concurrency: { perConnection: 'max' } },
+            input_schema_ref: '#/definitions/FunctionInput_slack_searchmessages',
+            output_schema_ref: '#/definitions/FunctionOutput_slack_searchmessages',
+            model_schema_refs: [],
+            metadata_schema_ref: null,
+            checkpoint_schema_ref: null,
+            json_schema: {
+                definitions: {
+                    FunctionInput_slack_searchmessages: input(['query'], ['query']),
+                    FunctionOutput_slack_searchmessages: anyObject
+                }
+            },
+            version: '8'.repeat(64),
+            location: location('slack', 'tools', 'search-messages', '8')
+        }
+    ] satisfies CatalogFunctionManifestEntry[]
 };
 
 const replicate: FlowZeroJson = {
@@ -196,12 +367,26 @@ const settings: JSONSchema7 = {
     additionalProperties: false
 };
 
-/** A sync and an action sharing a name, which every lookup by name has to tell apart. */
 const googleCalendar: FlowZeroJson = {
     providerConfigKey: 'google-calendar',
     sdkVersion,
     onEventScripts: noOnEventScripts,
     syncs: [
+        sync({
+            name: 'calendar-events',
+            description: 'Events of the calendars the connection can read.',
+            endpoints: [],
+            runs: 'every hour',
+            scopes: ['https://www.googleapis.com/auth/calendar.events.readonly'],
+            // A sync with an input model.
+            input: 'SyncMetadata_google_calendar_calendarevents',
+            output: ['CalendarEvent'],
+            usedModels: ['SyncMetadata_google_calendar_calendarevents', 'CalendarEvent'],
+            version: '1.0.0',
+            json_schema: { definitions: { SyncMetadata_google_calendar_calendarevents: input(['calendarId'], []), CalendarEvent: anyObject } },
+            location: location('google-calendar', 'syncs', 'calendar-events', '9')
+        }),
+        // A sync and an action sharing a name, which every lookup by name has to tell apart.
         sync({
             name: 'settings',
             description: 'Calendar settings of the connected user.',
@@ -218,6 +403,36 @@ const googleCalendar: FlowZeroJson = {
     ],
     actions: [
         action({
+            name: 'add-attendee',
+            description: 'Add an attendee to an event.',
+            input: 'ActionInput_google_calendar_addattendee',
+            output: ['ActionOutput_google_calendar_addattendee'],
+            scopes: ['https://www.googleapis.com/auth/calendar.events'],
+            usedModels: ['ActionInput_google_calendar_addattendee', 'ActionOutput_google_calendar_addattendee'],
+            version: '1.0.0',
+            json_schema: {
+                definitions: {
+                    ActionInput_google_calendar_addattendee: input(['calendarId', 'eventId', 'email'], ['calendarId', 'eventId', 'email']),
+                    ActionOutput_google_calendar_addattendee: anyObject
+                }
+            }
+        }),
+        action({
+            name: 'create-event',
+            description: 'Create an event.',
+            input: 'ActionInput_google_calendar_createevent',
+            output: ['ActionOutput_google_calendar_createevent'],
+            scopes: ['https://www.googleapis.com/auth/calendar.events'],
+            usedModels: ['ActionInput_google_calendar_createevent', 'ActionOutput_google_calendar_createevent'],
+            version: '1.0.0',
+            json_schema: {
+                definitions: {
+                    ActionInput_google_calendar_createevent: input(['calendarId', 'summary', 'start', 'end'], ['calendarId', 'start', 'end']),
+                    ActionOutput_google_calendar_createevent: anyObject
+                }
+            }
+        }),
+        action({
             name: 'settings',
             description: 'Get the calendar settings of the connected user.',
             input: null,
@@ -230,7 +445,7 @@ const googleCalendar: FlowZeroJson = {
     ]
 };
 
-export const providers: FlowZeroJson[] = [github, replicate, googleCalendar];
+export const providers: FlowZeroJson[] = [github, airtable, aircall, googleCalendar, replicate, slack];
 
 /** Providers that symlink another one in integration-templates: they have its templates, read from its folder. */
-export const aliases: Record<string, string> = { 'github-app': 'github' };
+export const aliases: Record<string, string> = { 'airtable-pat': 'airtable' };

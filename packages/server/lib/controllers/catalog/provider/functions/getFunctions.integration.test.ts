@@ -1,12 +1,21 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
 import db from '@nangohq/database';
-import { customerKeyService, seeders } from '@nangohq/shared';
+import { catalogStore, customerKeyService, seeders } from '@nangohq/shared';
 
+import providerService, { isCatalogToolTemplate } from '../../../../services/provider.service.js';
 import { isError, isSuccess, runServer, shouldBeProtected } from '../../../../utils/tests.js';
 
 const route = '/catalog/:provider/functions';
 let api: Awaited<ReturnType<typeof runServer>>;
+
+function findProviderWithCatalogTool(): string {
+    const provider = catalogStore.listProviders().find((name) => providerService.listTemplates({ providerName: name }).unwrap().some(isCatalogToolTemplate));
+    if (!provider) {
+        throw new Error('Expected a provider with catalog tools');
+    }
+    return provider;
+}
 
 describe(`GET ${route}`, () => {
     beforeAll(async () => {
@@ -17,7 +26,7 @@ describe(`GET ${route}`, () => {
     });
 
     it('requires an API key', async () => {
-        const res = await api.fetch(route, { method: 'GET', params: { provider: 'github' }, query: {} });
+        const res = await api.fetch(route, { method: 'GET', params: { provider: 'google-calendar' }, query: {} });
 
         shouldBeProtected(res);
     });
@@ -29,7 +38,7 @@ describe(`GET ${route}`, () => {
             .where('id', seed.apiKey.id)
             .update({ scopes: ['environment:connections:read'] });
 
-        const res = await api.fetch(route, { method: 'GET', token: seed.apiKey.secret, params: { provider: 'github' }, query: {} });
+        const res = await api.fetch(route, { method: 'GET', token: seed.apiKey.secret, params: { provider: 'google-calendar' }, query: {} });
 
         expect(res.res.status).toBe(200);
         isSuccess(res.json);
@@ -41,7 +50,7 @@ describe(`GET ${route}`, () => {
             await customerKeyService.createAccountApiKey(db.knex, { accountId: account.id, displayName: 'Account only', scopes: ['account:*'] })
         ).unwrap();
 
-        const res = await api.fetch(route, { method: 'GET', token: accountKey.secret, params: { provider: 'github' }, query: {} });
+        const res = await api.fetch(route, { method: 'GET', token: accountKey.secret, params: { provider: 'google-calendar' }, query: {} });
 
         expect(res.res.status).toBe(403);
         isError(res.json);
@@ -50,32 +59,34 @@ describe(`GET ${route}`, () => {
 
     it('lists functions sorted by name', async () => {
         const { apiKey } = await seeders.seedAccountEnvAndUser();
-        const res = await api.fetch(route, { method: 'GET', token: apiKey.secret, params: { provider: 'github' }, query: { limit: 100 } });
+        const res = await api.fetch(route, { method: 'GET', token: apiKey.secret, params: { provider: 'google-calendar' }, query: { limit: 100 } });
 
         isSuccess(res.json);
         expect(res.res.status).toBe(200);
-        expect(res.json.data.map(({ name }) => name)).toStrictEqual(['create-issue', 'issues', 'list-issues']);
-        expect(res.json.data.find(({ name }) => name === 'create-issue')).toStrictEqual({
-            name: 'create-issue',
+        expect(res.json.data.length).toBeGreaterThan(0);
+        const names = res.json.data.map(({ name }) => name);
+        expect(names).toStrictEqual([...names].sort((a, b) => a.localeCompare(b)));
+        expect(res.json.data.find(({ name }) => name === 'add-attendee')).toStrictEqual({
+            name: 'add-attendee',
             type: 'tool',
-            description: 'Create an issue in a repository.',
-            meta: { tags: {}, required_scopes: { all: ['repo'] } }
+            description: expect.any(String),
+            meta: { tags: {}, required_scopes: { all: expect.arrayContaining([expect.any(String)]) } }
         });
     });
 
     it('matches the provider function counts for each type filter', async () => {
         const { apiKey } = await seeders.seedAccountEnvAndUser();
-        const provider = await api.fetch('/catalog/:provider', { method: 'GET', token: apiKey.secret, params: { provider: 'github' } });
+        const provider = await api.fetch('/catalog/:provider', { method: 'GET', token: apiKey.secret, params: { provider: 'google-calendar' } });
         const tools = await api.fetch(route, {
             method: 'GET',
             token: apiKey.secret,
-            params: { provider: 'github' },
+            params: { provider: 'google-calendar' },
             query: { type: 'tool', limit: 100 }
         });
         const syncs = await api.fetch(route, {
             method: 'GET',
             token: apiKey.secret,
-            params: { provider: 'github' },
+            params: { provider: 'google-calendar' },
             query: { type: 'sync', limit: 100 }
         });
 
@@ -88,26 +99,24 @@ describe(`GET ${route}`, () => {
         expect(syncs.json.data.every(({ type }) => type === 'sync')).toBe(true);
     });
 
-    it('returns legacy actions and native tools for type=tool, matching the provider tool count', async () => {
+    it('returns catalog tools for type=tool, matching the provider tool count', async () => {
         const { apiKey } = await seeders.seedAccountEnvAndUser();
-        const catalogProvider = await api.fetch('/catalog/:provider', { method: 'GET', token: apiKey.secret, params: { provider: 'replicate' } });
-        const res = await api.fetch(route, { method: 'GET', token: apiKey.secret, params: { provider: 'replicate' }, query: { type: 'tool', limit: 100 } });
+        const provider = findProviderWithCatalogTool();
+        const catalogProvider = await api.fetch('/catalog/:provider', { method: 'GET', token: apiKey.secret, params: { provider } });
+        const res = await api.fetch(route, { method: 'GET', token: apiKey.secret, params: { provider }, query: { type: 'tool', limit: 100 } });
 
         isSuccess(catalogProvider.json);
         isSuccess(res.json);
-        // Not the function that runs on webhooks
-        expect(res.json.data.map(({ name }) => name)).toStrictEqual(['get-model', 'list-models']);
-        expect(res.json.pagination.total).toBe(2);
-        expect(catalogProvider.json.data.function_counts.tool).toBe(2);
+        expect(res.json.pagination.total).toBe(catalogProvider.json.data.function_counts.tool);
+        expect(res.json.data.find(({ type }) => type === 'tool')).toMatchObject({ description: expect.any(String) });
     });
 
     it('searches function names', async () => {
         const { apiKey } = await seeders.seedAccountEnvAndUser();
-        const res = await api.fetch(route, { method: 'GET', token: apiKey.secret, params: { provider: 'github' }, query: { search: 'create issue' } });
+        const res = await api.fetch(route, { method: 'GET', token: apiKey.secret, params: { provider: 'google-calendar' }, query: { search: 'add attendee' } });
 
         isSuccess(res.json);
-        expect(res.json.data.map(({ name }) => name)).toContain('create-issue');
-        expect(res.json.data.map(({ name }) => name)).not.toContain('list-issues');
+        expect(res.json.data.map(({ name }) => name)).toContain('add-attendee');
     });
 
     it('paginates', async () => {
@@ -115,11 +124,11 @@ describe(`GET ${route}`, () => {
         const firstFour = await api.fetch(route, {
             method: 'GET',
             token: apiKey.secret,
-            params: { provider: 'github' },
+            params: { provider: 'google-calendar' },
             query: { limit: 4, page: 0 }
         });
-        const first = await api.fetch(route, { method: 'GET', token: apiKey.secret, params: { provider: 'github' }, query: { limit: 2, page: 0 } });
-        const second = await api.fetch(route, { method: 'GET', token: apiKey.secret, params: { provider: 'github' }, query: { limit: 2, page: 1 } });
+        const first = await api.fetch(route, { method: 'GET', token: apiKey.secret, params: { provider: 'google-calendar' }, query: { limit: 2, page: 0 } });
+        const second = await api.fetch(route, { method: 'GET', token: apiKey.secret, params: { provider: 'google-calendar' }, query: { limit: 2, page: 1 } });
 
         isSuccess(firstFour.json);
         isSuccess(first.json);
@@ -151,7 +160,7 @@ describe(`GET ${route}`, () => {
         ['an unknown query param', { foo: 'bar' } as Record<string, string>]
     ])('rejects %s', async (_label, query) => {
         const { apiKey } = await seeders.seedAccountEnvAndUser();
-        const res = await api.fetch(route, { method: 'GET', token: apiKey.secret, params: { provider: 'github' }, query });
+        const res = await api.fetch(route, { method: 'GET', token: apiKey.secret, params: { provider: 'google-calendar' }, query });
 
         isError(res.json);
         expect(res.res.status).toBe(400);

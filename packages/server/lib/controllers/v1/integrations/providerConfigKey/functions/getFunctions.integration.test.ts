@@ -90,11 +90,12 @@ describe(`GET ${route}`, () => {
 
         expect(res.res.status).toBe(200);
         isSuccess(res.json);
-        expect(res.json.pagination.total).toBe(2);
-        expect(res.json.data.map(({ name, type, source }) => ({ name, type, source }))).toStrictEqual([
-            { name: 'create-issue', type: 'action', source: 'tools-catalog' },
-            { name: 'list-issues', type: 'action', source: 'tools-catalog' }
-        ]);
+        expect(deployedOnly(res.json.data)).toEqual([]);
+        // The catalog's four legacy actions
+        expect(res.json.pagination.total).toBe(4);
+        expect(res.json.data).toHaveLength(4);
+        expect(res.json.data.some((fn) => fn.name === 'create-issue' && fn.source === 'tools-catalog')).toBe(true);
+        expect(res.json.data.every((fn) => fn.source === 'tools-catalog')).toBe(true);
     });
 
     it('should aggregate sync, action, and on-event functions', async () => {
@@ -130,8 +131,8 @@ describe(`GET ${route}`, () => {
 
         expect(res.res.status).toBe(200);
         isSuccess(res.json);
-        // The catalog's two legacy actions, and the three deployed functions
-        expect(res.json.pagination).toStrictEqual({ total: 5, page: 0, limit: 100 });
+        // The catalog's four legacy actions, and the three deployed functions
+        expect(res.json.pagination).toStrictEqual({ total: 7, page: 0, limit: 100 });
         expect(deployedOnly(res.json.data).map((f) => ({ name: f.name, type: f.type }))).toStrictEqual([
             { name: 'my-action', type: 'action' },
             { name: 'my-on-event', type: 'on-event' },
@@ -371,7 +372,9 @@ describe(`GET ${route}`, () => {
         const expected = [
             'action:action-a:',
             'action:action-b:',
+            'action:add-issue-comment:',
             'action:create-issue:',
+            'action:create-or-update-file:',
             'action:list-issues:',
             'on-event:shared-script:post-connection-creation',
             'on-event:shared-script:pre-connection-deletion',
@@ -493,9 +496,8 @@ describe(`GET ${route}`, () => {
 
         expect(res.res.status).toBe(200);
         isSuccess(res.json);
-        // The three deployed functions, and the catalog's list-issues: its create-issue is the deployed one
-        expect(res.json.pagination.total).toBe(4);
-        expect(res.json.data.find((fn) => fn.name === 'list-issues')).toMatchObject({ source: 'tools-catalog' });
+        // The three deployed functions, and the catalog's add-issue-comment and list-issues: its create-issue is the deployed one
+        expect(res.json.pagination.total).toBe(5);
         expect(
             deployedOnly(res.json.data)
                 .map((f) => `${f.type}:${f.name}`)

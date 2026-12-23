@@ -95,13 +95,10 @@ describe(`GET ${route}`, () => {
 
         expect(res.res.status).toBe(200);
         isSuccess(res.json);
-        // The deployed sync and action, and the catalog's two legacy actions
-        expect(res.json.pagination).toStrictEqual({ total: 4, page: 0, limit: 100 });
+        // The deployed sync and action, and the catalog's four legacy actions
+        expect(res.json.pagination).toStrictEqual({ total: 6, page: 0, limit: 100 });
         expect(res.json.data).toEqual(
-            expect.arrayContaining([
-                expect.objectContaining({ name: 'create-issue', type: 'action', source: 'tools-catalog', id: null, last_deployed: null }),
-                expect.objectContaining({ name: 'list-issues', type: 'action', source: 'tools-catalog', id: null, last_deployed: null })
-            ])
+            expect.arrayContaining([expect.objectContaining({ name: 'create-issue', type: 'action', source: 'tools-catalog', id: null, last_deployed: null })])
         );
         expect(deployedOnly(res.json.data).map((f) => ({ name: f.name, type: f.type }))).toStrictEqual([
             { name: 'my-action', type: 'action' },

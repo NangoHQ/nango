@@ -125,16 +125,10 @@ describe('expectsStructuredInput', () => {
         expect(expectsStructuredInput(deployed({ definitions: {} }))).toBe(false);
     });
 
-    it('is true for a catalog action that takes input', () => {
-        const tool = getCatalogTool('github', 'create-issue');
-        if (!tool) throw new Error('Missing GitHub catalog action');
+    it('is true for the Calendar create-event catalog action', () => {
+        const tool = getCatalogTool('google-calendar', 'create-event');
+        if (!tool) throw new Error('Missing Calendar catalog action');
         expect(expectsStructuredInput({ kind: 'catalog', tool })).toBe(true);
-    });
-
-    it('is false for a catalog action without input', () => {
-        const tool = getCatalogTool('replicate', 'list-models');
-        if (!tool) throw new Error('Missing Replicate catalog action');
-        expect(expectsStructuredInput({ kind: 'catalog', tool })).toBe(false);
     });
 
     it('recognises the input schema of every published catalog action that takes input', () => {

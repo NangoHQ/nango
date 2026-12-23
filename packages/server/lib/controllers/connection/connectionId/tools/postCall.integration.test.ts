@@ -15,8 +15,8 @@ import type { DBFunctionConfigVersion, DBSyncConfig } from '@nangohq/types';
 const route = '/connections/:connectionId/tools/:name/calls';
 const name = 'calendar_delete_event';
 const input = { eventId: 'event123' };
-const catalogActionName = 'create-issue';
-const catalogActionInput = { repo: 'nango', title: 'Test issue' };
+const catalogActionName = 'add-issue-comment';
+const catalogActionInput = { owner: 'NangoHQ', repo: 'nango', issue_number: 1, body: 'Test comment' };
 let api: Awaited<ReturnType<typeof runServer>>;
 
 const version = {
@@ -177,7 +177,7 @@ describe(`POST ${route}`, () => {
     it.each([
         { name: 'JSON-encoded input', input: JSON.stringify(catalogActionInput) },
         { name: 'missing required fields', input: {} },
-        { name: 'wrong property types', input: { ...catalogActionInput, title: 1 } }
+        { name: 'wrong property types', input: { ...catalogActionInput, issue_number: 'one' } }
     ])('passes $name through to a legacy catalog action', async ({ input: invalidInput }) => {
         const seed = await seedTool();
         vi.mocked(getFlags().hasCatalogTools).mockResolvedValue(true);
