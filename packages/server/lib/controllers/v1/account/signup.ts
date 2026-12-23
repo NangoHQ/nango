@@ -7,15 +7,20 @@ import { acceptInvitation, accountService, getInvitation, pbkdf2, userService, v
 import { flagHasUsage, PBKDF2_ITERATIONS, requireEmptyQuery, zodErrorToHTTP } from '@nangohq/utils';
 
 import { envs } from '../../../env.js';
+import { requireUserRole } from '../../../formatters/user.js';
 import { sendVerificationEmail } from '../../../helpers/email.js';
 import { identifyAccountMembership } from '../../../services/accountAnalytics.service.js';
 import { asyncWrapper } from '../../../utils/asyncWrapper.js';
 import { linkNewTeamToBilling } from '../../../utils/billing.js';
-import { isDisposableEmail } from '../../../utils/disposableEmail.js';
+import { isSignupEmailDomainAllowed } from '../../../utils/emailDomain.js';
+import { environmentRolesDisabledError, invitedRoleAllowed } from '../../../utils/rbac.js';
 import { signupAcquisitionSchema } from '../../../utils/signupAcquisition.js';
 import { signupAdvertisingFromRequest } from '../../../utils/signupAdvertising.js';
 
-import type { DBTeam, PostSignup, Role } from '@nangohq/types';
+import type { DBTeam, PostSignup, UserRole } from '@nangohq/types';
+
+export const emailDomainNotAllowedMessage =
+    "We can't create an account with this email address. Try a different one, such as your work email, or contact support if you think this is a mistake.";
 
 export const passwordSchema = z
     .string()
@@ -53,9 +58,9 @@ export const signup = asyncWrapper<PostSignup>(async (req, res) => {
 
     const { email, password, name, token, foundUs, acquisition }: PostSignup['Body'] = val.data;
 
-    // Before the user lookup, so an unverified disposable signup can't get a fresh verification email.
-    if (!token && envs.AUTH_ALLOW_SIGNUP && isDisposableEmail(email)) {
-        res.status(400).send({ error: { code: 'disposable_email', message: 'Please sign up with a permanent email address.' } });
+    // Before the user lookup, so a refused address can't get a fresh verification email or learn whether it has an account.
+    if (!token && envs.AUTH_ALLOW_SIGNUP && !isSignupEmailDomainAllowed(email)) {
+        res.status(400).send({ error: { code: 'email_domain_not_allowed', message: emailDomainNotAllowedMessage } });
         return;
     }
 
@@ -80,7 +85,7 @@ export const signup = asyncWrapper<PostSignup>(async (req, res) => {
     }
 
     let account: DBTeam | null;
-    let invitationRole: Role = envs.DEFAULT_USER_ROLE;
+    let invitationRole: UserRole = envs.DEFAULT_USER_ROLE;
     if (token) {
         // Invitation signup
         const invitation = validateInvitation(await getInvitation(token), email);
@@ -95,7 +100,11 @@ export const signup = asyncWrapper<PostSignup>(async (req, res) => {
             return;
         }
 
-        invitationRole = invitation.value.role;
+        invitationRole = requireUserRole(invitation.value);
+        if (!(await invitedRoleAllowed(invitationRole, account))) {
+            res.status(403).send({ error: environmentRolesDisabledError });
+            return;
+        }
         await acceptInvitation(token);
     } else {
         if (!envs.AUTH_ALLOW_SIGNUP) {

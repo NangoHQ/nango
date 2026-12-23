@@ -13,6 +13,7 @@ function key(overrides: Partial<ApiKeyListItem>): ApiKeyListItem {
         secret: 'secret',
         last_used_at: null,
         expires_at: null,
+        allowed_ips: [],
         created_at: '2026-01-01',
         updated_at: '2026-01-01',
         ...overrides

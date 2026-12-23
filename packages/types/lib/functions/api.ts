@@ -187,7 +187,7 @@ export type PostFunctionCompile = ApiEndpoint<{
     Method: 'POST';
     Path: '/functions/compile';
     Body: FunctionCompileBody;
-    Error: ApiError<FunctionErrorCode>;
+    Error: ApiError<FunctionErrorCode | 'custom_code_not_enabled'>;
     Success: FunctionCompileSuccess;
 }>;
 
@@ -196,7 +196,7 @@ export type PostFunctionDryrun = ApiEndpoint<{
     Method: 'POST';
     Path: '/functions/dryruns';
     Body: FunctionDryrunBody;
-    Error: ApiError<FunctionErrorCode>;
+    Error: ApiError<FunctionErrorCode | 'custom_code_not_enabled'>;
     Success: FunctionDryrunCreateSuccess;
 }>;
 
@@ -224,7 +224,9 @@ export type PostFunctionDeployment = ApiEndpoint<{
     Method: 'POST';
     Path: '/functions/deployments';
     Body: FunctionDeploymentBody;
-    Error: ApiError<FunctionErrorCode> | ApiError<'template_not_found' | 'ambiguous_function' | 'template_already_deployed' | 'legacy_actions_deprecated'>;
+    Error:
+        | ApiError<FunctionErrorCode>
+        | ApiError<'template_not_found' | 'ambiguous_function' | 'template_already_deployed' | 'legacy_actions_deprecated' | 'custom_code_not_enabled'>;
     // Both variants return the same shape. `function` deploys are async (status waiting/running, poll for the result);
     // `template` deploys run synchronously, so the response already carries a terminal status (success/failed).
     Success: FunctionDeploymentCreateSuccess;
@@ -614,7 +616,7 @@ export type PostFunctionDeploymentBundlePreview = ApiEndpoint<{
     Method: 'POST';
     Path: '/functions/deployments/bundle/preview';
     Body: FunctionDeploymentBundleBody;
-    Error: ApiError<'functions_deployment_error' | 'integration_not_found' | 'invalid_request'>;
+    Error: ApiError<'functions_deployment_error' | 'integration_not_found' | 'invalid_request' | 'custom_code_not_enabled'>;
     Success: FunctionDeploymentBundleSuccess;
 }>;
 
@@ -623,6 +625,6 @@ export type PostFunctionDeploymentBundle = ApiEndpoint<{
     Method: 'POST';
     Path: '/functions/deployments/bundle';
     Body: FunctionDeploymentBundleBody;
-    Error: ApiError<'functions_deployment_error' | 'concurrent_deployment' | 'integration_not_found' | 'invalid_request'>;
+    Error: ApiError<'functions_deployment_error' | 'concurrent_deployment' | 'integration_not_found' | 'invalid_request' | 'custom_code_not_enabled'>;
     Success: FunctionDeploymentBundleSuccess;
 }>;

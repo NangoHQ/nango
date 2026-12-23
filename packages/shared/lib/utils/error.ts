@@ -41,6 +41,29 @@ export class ConnectionCreationCappedError extends NangoInternalError {
     }
 }
 
+const CATALOG_INSTALL_GUIDE = 'https://nango.dev/docs/guides/platform/self-hosting/install-integration-catalog';
+
+/** A catalog template isn't in the catalog this version of Nango was built with. */
+export class TemplateNotInCatalogError extends NangoInternalError {
+    constructor(name: string) {
+        super('template_not_found');
+        this.status = 404;
+        this.message = `'${name}' isn't in the catalog.`;
+    }
+}
+
+/**
+ * A catalog template's file couldn't be copied from the templates bucket, usually because the catalog that matches
+ * this version of Nango isn't installed there (self-managed instances install it themselves).
+ */
+export class TemplateFilesUnavailableError extends NangoInternalError {
+    constructor(path: string) {
+        super('template_files_unavailable');
+        this.status = 503;
+        this.message = `Couldn't copy ${path} from the templates bucket. On a self-managed instance, install the integration catalog that matches this version of Nango: ${CATALOG_INSTALL_GUIDE}`;
+    }
+}
+
 export class NangoError extends NangoInternalError {
     public additional_properties?: Record<string, JsonValue> | undefined = undefined;
     public override readonly message: string;
