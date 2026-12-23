@@ -32,7 +32,7 @@
         "dd-trace": "5.134.0",
         "express": "5.1.0",
         "soap": "1.9.3",
-        "superjson": "2.2.1",
+        "superjson": "2.2.3",
         "undici": "6.29.2",
         "unzipper": "0.12.5",
         "zod": "4.6.7"
