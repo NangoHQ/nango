@@ -16,6 +16,8 @@ export type AgentPlaygroundAvailability = 'enabled' | 'not_available' | 'not_set
 
 export type EnvironmentRolesAvailability = 'enabled' | 'not_available';
 
+export type ApiKeyIpAllowlistAvailability = 'enabled' | 'not_available';
+
 export type GetMeta = ApiEndpoint<{
     Audit: { kind: 'no-audit'; reason: 'non-auditable' };
     Method: 'GET';
@@ -37,6 +39,7 @@ export type GetMeta = ApiEndpoint<{
             accountGroup: AccountGroupProperties;
             agentPlayground: AgentPlaygroundAvailability;
             environmentRoles: EnvironmentRolesAvailability;
+            apiKeyIpAllowlist: ApiKeyIpAllowlistAvailability;
             hasBaa: boolean;
         };
     };

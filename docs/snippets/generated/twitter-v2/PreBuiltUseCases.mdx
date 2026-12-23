@@ -2,63 +2,34 @@
 
 | Function name | Description | Type |
 | - | - | - |
-| `sync-bookmarks` | Accessible posts bookmarked by the connected account, retaining bookmark-owner context and available base and long-form content. | [Sync](/guides/syncs/sync-functions) |
-| `sync-direct-message-events` | Recent direct message and participant membership events available to the connected user across conversations, including content and resource references. | [Sync](/guides/syncs/sync-functions) |
-| `sync-followed-users` | Profiles of users followed by the connected account, preserving outgoing follow context. | [Sync](/guides/syncs/sync-functions) |
-| `sync-home-timeline` | Make Posts in the connected account's home timeline available as a replicated collection, with text and source context. | [Sync](/guides/syncs/sync-functions) |
-| `sync-liked-posts` | Accessible posts liked by the connected account, with liking-account context and available base and long-form text. | [Sync](/guides/syncs/sync-functions) |
-| `sync-lists` | Lists owned by the connected user, with available settings, owner reference and counts. | [Sync](/guides/syncs/sync-functions) |
-| `sync-posts` | A replicated collection of accessible Posts matching a configured search expression in the recent window or full archive. | [Sync](/guides/syncs/sync-functions) |
-| `sync-user-followers` | Profiles of users following the connected account, with the incoming relationship direction preserved. | [Sync](/guides/syncs/sync-functions) |
-| `sync-user-mentions` | Accessible posts mentioning the connected account, retaining mentioned-account context and available base and long-form text. | [Sync](/guides/syncs/sync-functions) |
-| `sync-user-posts` | The connected account's accessible Posts, with available base and long-form text, author and conversation references, and reply, quote or repost context. | [Sync](/guides/syncs/sync-functions) |
-| `add-followed-user` | Follow a user from the connected account or submit a follow request requiring approval. | [Tool](/guides/tools/customize-tools) |
-| `add-list-member` | Add one existing user's membership to an owned List. | [Tool](/guides/tools/customize-tools) |
-| `add-post-like` | Like an existing post from the connected account. | [Tool](/guides/tools/customize-tools) |
-| `add-post-repost` | Repost an existing Post as the connected account. | [Tool](/guides/tools/customize-tools) |
-| `add-post-to-bookmarks` | Save a post to the connected account's bookmarks, optionally in a folder. | [Tool](/guides/tools/customize-tools) |
-| `add-user-block` | Block one user from the connected account, also removing follows in both directions. | [Tool](/guides/tools/customize-tools) |
-| `add-user-mute` | Mute a specified user from the connected account without deleting the user or their posts. | [Tool](/guides/tools/customize-tools) |
-| `create-list` | Create a public or private List owned by the connected user. | [Tool](/guides/tools/customize-tools) |
-| `create-post` | Publish a standalone Post as the connected user, with media, poll, audience, disclosure and card options. | [Tool](/guides/tools/customize-tools) |
-| `create-post-quote` | Publish commentary referencing an existing Post as a quote, without modifying the source. | [Tool](/guides/tools/customize-tools) |
-| `delete-list` | Delete a List owned by the connected user without deleting its member users or their posts. | [Tool](/guides/tools/customize-tools) |
-| `delete-post` | Delete a Post owned by the connected user; this tool provides no restore operation. | [Tool](/guides/tools/customize-tools) |
-| `get-current-user` | Get the profile and stable user ID represented by the connection. | [Tool](/guides/tools/customize-tools) |
-| `get-direct-message-event` | Get the available content and references for one direct message event. | [Tool](/guides/tools/customize-tools) |
-| `get-list` | Get one accessible List's identity, settings, owner reference and available counts. | [Tool](/guides/tools/customize-tools) |
-| `get-media-upload-status` | Check an uploaded media ID's processing state, remaining session lifetime and available file details. | [Tool](/guides/tools/customize-tools) |
-| `get-post` | Get a known Post's text, long-form content, references, attachments, engagement counts and edit eligibility. | [Tool](/guides/tools/customize-tools) |
-| `get-post-analytics` | Get available engagement metrics for one Post over a defined interval, optionally grouped into time buckets. | [Tool](/guides/tools/customize-tools) |
-| `get-post-counts` | Get one page of time-bucketed counts for an X Post-search expression in recent history or the accessible archive. | [Tool](/guides/tools/customize-tools) |
-| `get-space` | Get lifecycle, scheduling, participants and metadata for one known Space. | [Tool](/guides/tools/customize-tools) |
-| `get-user` | Get a user's profile by ID. | [Tool](/guides/tools/customize-tools) |
-| `get-user-by-username` | Resolve an exact username to a user profile and stable ID. | [Tool](/guides/tools/customize-tools) |
-| `list-bookmarks` | List one page of posts bookmarked by the connected account. | [Tool](/guides/tools/customize-tools) |
-| `list-direct-message-events` | List one page of recent direct message events across conversations, in one conversation, or with one participant. | [Tool](/guides/tools/customize-tools) |
-| `list-followed-users` | List one page of accounts followed by a specified user. | [Tool](/guides/tools/customize-tools) |
-| `list-home-timeline` | Read one reverse-chronological page of the connected user's home timeline with optional time, ID and type filters. | [Tool](/guides/tools/customize-tools) |
-| `list-liked-posts` | List one page of accessible posts liked by a user. | [Tool](/guides/tools/customize-tools) |
-| `list-list-members` | List one page of users who are members of a specified List. | [Tool](/guides/tools/customize-tools) |
-| `list-list-posts` | Read one page of Posts from a specified List's timeline. | [Tool](/guides/tools/customize-tools) |
-| `list-location-trends` | Lists current trending topics for a supported location WOEID, including Post counts when provided. | [Tool](/guides/tools/customize-tools) |
-| `list-owned-lists` | List one page of Lists owned by a specified user, subject to the connection's visibility. | [Tool](/guides/tools/customize-tools) |
-| `list-post-liking-users` | List one page of users who liked a specified Post. | [Tool](/guides/tools/customize-tools) |
-| `list-post-quotes` | List one page of Posts quoting a source Post, optionally excluding replies or reposts. | [Tool](/guides/tools/customize-tools) |
-| `list-post-reposting-users` | List one page of users who reposted a specified Post. | [Tool](/guides/tools/customize-tools) |
-| `list-user-followers` | List one page of users following a specified account. | [Tool](/guides/tools/customize-tools) |
-| `list-user-mentions` | List one page of posts mentioning a user, optionally bounded by creation instants or post IDs. | [Tool](/guides/tools/customize-tools) |
-| `list-user-posts` | Read one page of a user's Posts, with optional time, ID and reply/repost exclusions. | [Tool](/guides/tools/customize-tools) |
-| `remove-followed-user` | Stop the connected account from following one user, without deleting or blocking either account. | [Tool](/guides/tools/customize-tools) |
-| `remove-list-member` | Remove one user's List membership without deleting the user or their Posts. | [Tool](/guides/tools/customize-tools) |
-| `remove-post-from-bookmarks` | Remove a post from the connected account's bookmarks without deleting the post. | [Tool](/guides/tools/customize-tools) |
-| `remove-post-like` | Remove the connected account's like from a post without deleting or editing the post. | [Tool](/guides/tools/customize-tools) |
-| `remove-post-repost` | Remove the connected account's repost of a source Post without deleting the original Post. | [Tool](/guides/tools/customize-tools) |
-| `reply-direct-message-conversation` | Send a response into an existing direct message conversation, including a group conversation. | [Tool](/guides/tools/customize-tools) |
-| `reply-to-post` | Publish a text or media reply in an existing Post's conversation as the connected user. | [Tool](/guides/tools/customize-tools) |
-| `search-posts` | Find one page of Posts matching an X search expression in recent history or the accessible full archive. | [Tool](/guides/tools/customize-tools) |
-| `search-spaces` | Find a provider result set of Spaces matching a query and optional live or scheduled state. | [Tool](/guides/tools/customize-tools) |
-| `search-users` | Find user profiles matching a name or handle query, one page at a time. | [Tool](/guides/tools/customize-tools) |
-| `send-direct-message` | Send a new text and/or media direct message to one user. | [Tool](/guides/tools/customize-tools) |
-| `update-list` | Partially update the name, description, or privacy of a List owned by the connected user. | [Tool](/guides/tools/customize-tools) |
-| `upload-media` | Upload a file of at most 5 MiB for posts, direct messages, ads or subtitles and return its identifiers and current processing information. | [Tool](/guides/tools/customize-tools) |
+| `bookmark-tweet` | Bookmark a tweet for an authenticated user. | [Tool](/guides/tools/customize-tools) |
+| `create-liked-tweet` | Create a liked tweet in Twitter/X | [Tool](/guides/tools/customize-tools) |
+| `create-list` | Create a list in Twitter/X | [Tool](/guides/tools/customize-tools) |
+| `create-tweet` | Create a tweet in Twitter/X. | [Tool](/guides/tools/customize-tools) |
+| `delete-liked-tweet` | Remove a liked tweet (unlike) for the authenticated user. | [Tool](/guides/tools/customize-tools) |
+| `delete-list` | Delete a List owned by the authenticated user | [Tool](/guides/tools/customize-tools) |
+| `delete-tweet` | Delete or archive a tweet in Twitter/X | [Tool](/guides/tools/customize-tools) |
+| `follow-user` | Follow a user from the authenticated account. | [Tool](/guides/tools/customize-tools) |
+| `get-liked-tweet` | Retrieve a single liked tweet from Twitter/X by its ID. | [Tool](/guides/tools/customize-tools) |
+| `get-list` | Retrieve a single list from Twitter/X | [Tool](/guides/tools/customize-tools) |
+| `get-mention` | Retrieve a single mention from Twitter/X. | [Tool](/guides/tools/customize-tools) |
+| `get-space` | Retrieve a single space from Twitter/X | [Tool](/guides/tools/customize-tools) |
+| `get-tweet` | Retrieve a single tweet from Twitter/X. | [Tool](/guides/tools/customize-tools) |
+| `get-user` | Retrieve a single user from Twitter/X | [Tool](/guides/tools/customize-tools) |
+| `like-tweet` | Like a tweet | [Tool](/guides/tools/customize-tools) |
+| `list-liked-tweets` | List liked tweets from a specific Twitter/X user | [Tool](/guides/tools/customize-tools) |
+| `list-lists` | List all Lists owned by a specified user from X API | [Tool](/guides/tools/customize-tools) |
+| `list-mentions` | List mentions from Twitter/X for a specified user. | [Tool](/guides/tools/customize-tools) |
+| `list-spaces` | List Spaces from Twitter/X matching a search query | [Tool](/guides/tools/customize-tools) |
+| `list-tweets` | List tweets from a specific Twitter/X user timeline. | [Tool](/guides/tools/customize-tools) |
+| `list-users` | List users from Twitter/X by IDs or usernames | [Tool](/guides/tools/customize-tools) |
+| `remove-bookmark` | Remove a tweet bookmark | [Tool](/guides/tools/customize-tools) |
+| `unfollow-user` | Unfollow a user from the authenticated account | [Tool](/guides/tools/customize-tools) |
+| `unlike-tweet` | Unlike a Tweet | [Tool](/guides/tools/customize-tools) |
+| `update-list` | Update a list in Twitter/X. | [Tool](/guides/tools/customize-tools) |
+| `liked-tweets` | Sync liked tweets from Twitter/X | [Sync](/guides/syncs/sync-functions) |
+| `lists` | Sync lists from Twitter/X. | [Sync](/guides/syncs/sync-functions) |
+| `mentions` | Sync mentions from Twitter/X | [Sync](/guides/syncs/sync-functions) |
+| `spaces` | Sync spaces from Twitter/X using the search endpoint | [Sync](/guides/syncs/sync-functions) |
+| `tweets` | Sync tweets from Twitter/X user timeline | [Sync](/guides/syncs/sync-functions) |
+| `users` | Sync users from Twitter/X | [Sync](/guides/syncs/sync-functions) |

@@ -1,58 +1,20 @@
+### Interviews
+
+| Function name | Description | Type |
+| - | - | - |
+| `interviews` | Fetches a list of interviews from hackerrank work | [Sync](/guides/syncs/sync-functions) |
+
+### Tests
+
+| Function name | Description | Type |
+| - | - | - |
+| `tests` | Fetches a list of tests from hackerrank work | [Sync](/guides/syncs/sync-functions) |
+
 ### Others
 
 | Function name | Description | Type |
 | - | - | - |
-| `sync-interview-templates` | Make accessible interview templates available with question and role references, scorecards, lifecycle and access indicators. | [Sync](/guides/syncs/sync-functions) |
-| `sync-interviews` | Make accessible interviews available with scheduling, actual lifecycle, participants, consent, review content, links and configuration. | [Sync](/guides/syncs/sync-functions) |
-| `sync-invite-templates` | Make accessible invitation templates available with their subjects, HTML content, default indicators, creator references, and timestamps. | [Sync](/guides/syncs/sync-functions) |
-| `sync-questions` | Make accessible question records available with statements, answer configurations, languages, ownership, lifecycle, and scoring metadata. | [Sync](/guides/syncs/sync-functions) |
-| `sync-team-memberships` | Make the user-to-team associations for a configured team available as records. | [Sync](/guides/syncs/sync-functions) |
-| `sync-teams` | Make company teams available as records with identity, capacities, membership counts, and invitation branding. | [Sync](/guides/syncs/sync-functions) |
-| `sync-test-candidates` | Make candidate invitations and attempt summaries across accessible tests available as parent-qualified records. | [Sync](/guides/syncs/sync-functions) |
-| `sync-test-inviters` | Make inviter user profiles and permissions for accessible assessments available as test-qualified records, including active and locked users. | [Sync](/guides/syncs/sync-functions) |
-| `sync-tests` | Make accessible assessment identities, schedules, lifecycle states, ownership, and question associations available as records. | [Sync](/guides/syncs/sync-functions) |
-| `sync-users` | Make company-user records available with profiles, active or locked account state, email activation, team references, administrator flags, last activity, and resource permissions. | [Sync](/guides/syncs/sync-functions) |
-| `add-user-to-team` | Create a team membership for an existing user, optionally unlocking a locked user with a specified license. | [Tool](/guides/tools/customize-tools) |
-| `archive-test` | Change one assessment to the archived lifecycle state rather than delete it. | [Tool](/guides/tools/customize-tools) |
-| `cancel-test-candidate-invitation` | Cancel one candidate's invitation to a test rather than delete their report. | [Tool](/guides/tools/customize-tools) |
-| `create-interview` | Create an interview with optional schedule, candidate, interviewers, template, briefing and AI/Desktop App configuration, optionally sending invitation email. | [Tool](/guides/tools/customize-tools) |
-| `create-interview-template` | Create a reusable interview template with a name, optional role and initial questions. Flexible-role companies require the CREATE_EDIT entitlement. | [Tool](/guides/tools/customize-tools) |
-| `create-question` | Create a question with its statement, solving duration, tags, languages, and applicable multiple-choice answer configuration. | [Tool](/guides/tools/customize-tools) |
-| `create-team` | Create a company team with optional capacities, locations, departments, and invitation branding. | [Tool](/guides/tools/customize-tools) |
-| `create-test` | Create an assessment with a login window, questions, candidate form, scoring, publication, and integrity settings. | [Tool](/guides/tools/customize-tools) |
-| `create-test-candidate-invitation` | Record one candidate's test invitation, optionally emailing it, resending an existing invitation, or permitting another attempt. | [Tool](/guides/tools/customize-tools) |
-| `create-user` | Create a company user with a role, optional initial team memberships, administrator flags, and resource permissions. Send an activation email by default, with an opt-out for SSO deployments. | [Tool](/guides/tools/customize-tools) |
-| `delete-interview` | Delete one interview from the account. No restore operation or permanent-erasure guarantee is documented. | [Tool](/guides/tools/customize-tools) |
-| `disable-user` | Lock a company user's account and remove the user from every current team. This does not permanently erase the account. | [Tool](/guides/tools/customize-tools) |
-| `get-interview` | Get an interview's schedule, actual lifecycle, participants, consent, briefing, feedback, links and configuration. | [Tool](/guides/tools/customize-tools) |
-| `get-interview-artifacts` | Get existing question-artifact download links, a transcript descriptor and evaluator-note references for an ended Interviews V2 interview. | [Tool](/guides/tools/customize-tools) |
-| `get-interview-template` | Get a reusable interview template's questions, roles, scorecard, lifecycle and current-user access indicators. | [Tool](/guides/tools/customize-tools) |
-| `get-interview-transcript` | Get transcript messages with speaker details and spoken-at UTC timestamps for one interview. | [Tool](/guides/tools/customize-tools) |
-| `get-question` | Retrieve a question's statement, answer configuration, authoring metadata, languages, and scoring information. | [Tool](/guides/tools/customize-tools) |
-| `get-team` | Get a team's identity, membership counts, capacities, and settings. | [Tool](/guides/tools/customize-tools) |
-| `get-test` | Get an assessment's schedule, lifecycle, question associations, candidate form, scoring, and integrity configuration. | [Tool](/guides/tools/customize-tools) |
-| `get-test-candidate` | Get candidate invitation, attempt, scoring, integrity summaries, report links, and optional question-level result details. | [Tool](/guides/tools/customize-tools) |
-| `get-test-candidate-pdf` | Get a candidate's PDF report download URL without transferring the PDF bytes. | [Tool](/guides/tools/customize-tools) |
-| `get-user` | Retrieve a company user's profile, account state, team memberships, and resource permissions. | [Tool](/guides/tools/customize-tools) |
-| `list-interview-notes` | Get visible per-interviewer notes for an interview in the new Interviews experience, optionally filtered by note IDs. | [Tool](/guides/tools/customize-tools) |
-| `list-interview-templates` | Return one page of accessible reusable interview templates, optionally limited to owned or shared templates. | [Tool](/guides/tools/customize-tools) |
-| `list-interviews` | Return one page of interviews with lifecycle, participants, scheduling and review links, optionally filtered and sorted. | [Tool](/guides/tools/customize-tools) |
-| `list-invite-templates` | Browse one page of accessible invitation templates, optionally restricting access to owned or shared templates. | [Tool](/guides/tools/customize-tools) |
-| `list-questions` | Browse one page of questions using lifecycle, access, difficulty, type, owner, tag, skill, and language filters. | [Tool](/guides/tools/customize-tools) |
-| `list-team-memberships` | List one page of user-to-team associations for a specified team. | [Tool](/guides/tools/customize-tools) |
-| `list-teams` | Browse one page of company teams, including their membership counts, capacities, and invitation branding. | [Tool](/guides/tools/customize-tools) |
-| `list-test-candidates` | Browse one page of candidate invitations and attempt summaries within a test. | [Tool](/guides/tools/customize-tools) |
-| `list-tests` | Browse one page of assessments with their identities, login windows, ownership, and lifecycle states. | [Tool](/guides/tools/customize-tools) |
-| `list-users` | List one page of company users with optional exact identity, role, account-state, administrator, activation, and team-membership filters. | [Tool](/guides/tools/customize-tools) |
-| `remove-user-from-team` | Remove one user's association with a team without deleting the user or team. | [Tool](/guides/tools/customize-tools) |
-| `search-candidates` | Find candidates by name or email and return their accessible test-attempt results, one page of candidate matches at a time. | [Tool](/guides/tools/customize-tools) |
-| `search-test-candidates` | Find candidates by name or email within one assessment, one page at a time. | [Tool](/guides/tools/customize-tools) |
-| `search-users` | Find company users by name or email and return one page of matching users, including available profile and administrative information. | [Tool](/guides/tools/customize-tools) |
-| `send-interview-invitations` | Request invitation email to the existing attendants of one interview without intentionally changing its schedule or participants. | [Tool](/guides/tools/customize-tools) |
-| `update-interview` | Partially change an interview's schedule, title, briefing, participants, template, metadata or AI/Desktop configuration, optionally resending invitations. | [Tool](/guides/tools/customize-tools) |
-| `update-question` | Partially modify a question's authoring fields while preserving omitted fields from its current representation. | [Tool](/guides/tools/customize-tools) |
-| `update-team` | Partially modify team settings without changing its identity or memberships. | [Tool](/guides/tools/customize-tools) |
-| `update-test` | Partially change assessment scheduling, publication, question associations, candidate form, scoring, and integrity settings. | [Tool](/guides/tools/customize-tools) |
-| `update-test-candidate` | Partially change candidate name, application state, invitation validity, metadata, tags, evaluator, redirect, or added-time accommodation. | [Tool](/guides/tools/customize-tools) |
-| `update-user` | Partially update a company user's profile, role, administrator flags, and resource permissions while leaving unspecified fields unchanged. | [Tool](/guides/tools/customize-tools) |
-| `upsert-interview-note` | Create or replace the connection user's single per-interviewer note for an interview in the new Interviews experience. | [Tool](/guides/tools/customize-tools) |
+| `create-interview` | Action to create an interview on hackerrank work | [Tool](/guides/tools/customize-tools) |
+| `create-test` | Action to create a test on hackerrank work | [Tool](/guides/tools/customize-tools) |
+| `teams` | Fetches a list of teams from hackerrank work | [Sync](/guides/syncs/sync-functions) |
+| `users` | Fetches a list of users from hackerrank work | [Sync](/guides/syncs/sync-functions) |

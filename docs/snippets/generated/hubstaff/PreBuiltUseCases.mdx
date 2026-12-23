@@ -2,155 +2,28 @@
 
 | Function name | Description | Type |
 | - | - | - |
-| `sync-activities` | Organization activity blocks with worked and input-activity durations, source application, billing states, and lock states. | [Sync](/guides/syncs/sync-functions) |
-| `sync-attendance-shifts` | Actual organization work shifts with expected and actual timing, durations, schedule references and provider status. | [Sync](/guides/syncs/sync-functions) |
-| `sync-clients` | Make an organization's active and archived clients available with contact information, invoice defaults, projects, budgets and metadata. | [Sync](/guides/syncs/sync-functions) |
-| `sync-daily-activities` | Organization-local daily activity records retaining worked, input-active, billable, manual, idle, resumed and break durations. | [Sync](/guides/syncs/sync-functions) |
-| `sync-organization-members` | Make organization membership identities, roles, lifecycle, tracking state, metadata, visible rates and allowance limits available as replicated records. | [Sync](/guides/syncs/sync-functions) |
-| `sync-projects` | Project records for a selected organization, including active and archived states, metadata, default rates and complete returned budget configurations. | [Sync](/guides/syncs/sync-functions) |
-| `sync-tasks` | Tasks visible in one organization, retaining assignments, lifecycle, metadata, task rate overrides and external references. | [Sync](/guides/syncs/sync-functions) |
-| `sync-teams` | Make an organization's teams available with metadata, lead settings and timestamps. | [Sync](/guides/syncs/sync-functions) |
-| `sync-time-off-requests` | Visible leave requests for one organization, including daily allocations, approval state, payment and attachment metadata. | [Sync](/guides/syncs/sync-functions) |
-| `sync-timesheets` | Organization timesheet approval aggregates, including activity percentages, worked seconds, approval periods and payment references. | [Sync](/guides/syncs/sync-functions) |
-| `add-project-to-team` | Associate an existing project with a team and update affected project roles based on team membership. | [Tool](/guides/tools/customize-tools) |
-| `archive-client` | Change a client's lifecycle status to archived without deleting its identity. | [Tool](/guides/tools/customize-tools) |
-| `archive-overtime-policy` | Close an overtime policy without deleting its history. Requires an organization Owner or Manager. | [Tool](/guides/tools/customize-tools) |
-| `archive-project` | Change a project's lifecycle status to archived while retaining its identity and content. | [Tool](/guides/tools/customize-tools) |
-| `archive-time-off-policy` | Retire a time off policy by archiving it instead of deleting its usage history. | [Tool](/guides/tools/customize-tools) |
-| `batch-create-invites` | Create up to 50 organization email invitations in one native request and return the provider's aggregate and detailed outcomes. | [Tool](/guides/tools/customize-tools) |
-| `batch-create-job-site-rules` | Create up to 50 entry/exit automation rules on one job site using the native multiple-rule operation. | [Tool](/guides/tools/customize-tools) |
-| `batch-remove-job-site-rules` | Remove up to 50 automation rules from one job site using the native multiple-rule operation. | [Tool](/guides/tools/customize-tools) |
-| `batch-update-app-and-url-tracking-settings` | Apply one Track Apps & URLs mode to up to 100 selected members using the native multiple-member operation. | [Tool](/guides/tools/customize-tools) |
-| `batch-update-job-site-rules` | Partially modify up to 50 rules on one job site in one native request. | [Tool](/guides/tools/customize-tools) |
-| `batch-update-organization-members` | Update up to 150 organization memberships in one request, including roles, tracking, payroll, limits, metadata, project associations, and removals. | [Tool](/guides/tools/customize-tools) |
-| `batch-update-project-members` | Update roles, project rates, or remove up to 100 direct project memberships in one native request. | [Tool](/guides/tools/customize-tools) |
-| `batch-update-screenshot-settings` | Apply one screenshot frequency to up to 50 specified members using Hubstaff's native multiple-member operation. Requires an Owner or Manager. | [Tool](/guides/tools/customize-tools) |
-| `batch-update-team-members` | Update roles, lead status, or remove up to 150 team memberships in one native request. | [Tool](/guides/tools/customize-tools) |
-| `batch-update-team-projects` | Add or remove up to 50 existing project associations for one team in a native request. | [Tool](/guides/tools/customize-tools) |
-| `batch-update-time-off-balances` | Apply up to 50 user-policy balance adjustments in one native request with a shared reason and accrual choice. | [Tool](/guides/tools/customize-tools) |
-| `create-attendance-schedule` | Create an expected work shift for a member, optionally repeating weekly or biweekly with excluded local dates. | [Tool](/guides/tools/customize-tools) |
-| `create-client` | Create an organization client with invoice recipients, contact details, associated projects, metadata and an optional budget. | [Tool](/guides/tools/customize-tools) |
-| `create-global-todo` | Create a reusable global to-do that members of associated projects can track time against. Global to-dos cannot be completed. | [Tool](/guides/tools/customize-tools) |
-| `create-invite` | Invite one email address into an organization with role, project assignments, and tracking settings. | [Tool](/guides/tools/customize-tools) |
-| `create-invite-link` | Create a shareable organization joining link with role, assignments, and optional expiry and join cap. | [Tool](/guides/tools/customize-tools) |
-| `create-job-site-rule` | Create one entry/exit automation rule on an existing job site. | [Tool](/guides/tools/customize-tools) |
-| `create-overtime-policy` | Create an overtime policy, assign members and schedule its effective period. Requires an organization Owner or Manager. | [Tool](/guides/tools/customize-tools) |
-| `create-payroll-adjustment` | Create a fixed or percentage payroll addition or deduction and assign active members. Requires financial-management authority and team payments. | [Tool](/guides/tools/customize-tools) |
-| `create-project` | Create a project with optional client, initial members, metadata, rates and budget controls. | [Tool](/guides/tools/customize-tools) |
-| `create-project-member-limit` | Create a cost or hours budget group for project members, potentially moving them from other groups. | [Tool](/guides/tools/customize-tools) |
-| `create-task` | Create a simple task in a non-integrated project, with optional assignees, task rate overrides and metadata. | [Tool](/guides/tools/customize-tools) |
-| `create-team` | Create a team with optional members, projects, metadata and lead settings. | [Tool](/guides/tools/customize-tools) |
-| `create-team-payment` | Create, but do not send, a team payment from tracked hours, fixed member amounts, or approved unpaid timesheets. | [Tool](/guides/tools/customize-tools) |
-| `create-time-entry` | Create a manual time entry for a user and project. Entries requiring manual-time approval cannot be created through this API. | [Tool](/guides/tools/customize-tools) |
-| `create-time-off-policy` | Create a time off policy with an accrual model, explicit approval/payment choices and optional member lists or automatic membership rules. | [Tool](/guides/tools/customize-tools) |
-| `create-time-off-request` | Create leave using the target user's local wall-clock times and explicit daily allocations. Auto-approved leave can optionally remove overlapping attendance shifts. | [Tool](/guides/tools/customize-tools) |
-| `delete-global-todo` | Irreversibly delete a global to-do. A new global to-do with the same name cannot share its historical reporting identity. | [Tool](/guides/tools/customize-tools) |
-| `delete-invite` | Delete an unaccepted email invitation without removing an organization member. | [Tool](/guides/tools/customize-tools) |
-| `delete-invite-link` | Delete a non-default invitation link, immediately preventing further joins while retaining existing members. | [Tool](/guides/tools/customize-tools) |
-| `delete-payroll-adjustment` | Permanently delete a payroll adjustment and its member assignments; already-made payments retain their history without a link back to it. | [Tool](/guides/tools/customize-tools) |
-| `delete-project-member-limit` | Delete a project member budget group and its group assignments without removing project memberships or changing shared alerts. | [Tool](/guides/tools/customize-tools) |
-| `delete-task` | Delete one simple Hubstaff task. Recovery and effects on historical time records are not documented. | [Tool](/guides/tools/customize-tools) |
-| `delete-team` | Delete a team. SCIM-managed teams cannot be deleted; recovery is not documented. | [Tool](/guides/tools/customize-tools) |
-| `delete-time-off-policy` | Delete an eligible policy and its accrual/manual balance adjustments. Policies with paid or approved requests or used time off cannot be deleted. | [Tool](/guides/tools/customize-tools) |
-| `delete-time-off-request` | Delete an eligible time off request. Approved or paid requests cannot be deleted; recovery is not documented. | [Tool](/guides/tools/customize-tools) |
-| `delete-webhook` | Permanently delete an existing webhook, immediately stopping its event delivery. | [Tool](/guides/tools/customize-tools) |
-| `get-budget-history` | Retrieve a historical budget configuration and its spent value by budget history ID. | [Tool](/guides/tools/customize-tools) |
-| `get-current-user` | Get the connected Hubstaff user's profile and identity without knowing their identifier. | [Tool](/guides/tools/customize-tools) |
-| `get-invite` | Get an email invitation, its acceptance state, and intended access settings. | [Tool](/guides/tools/customize-tools) |
-| `get-invite-link` | Get a shareable invitation link, its joining settings, expiry, and usage. | [Tool](/guides/tools/customize-tools) |
-| `get-job-site` | Get a geofenced job site's address, coordinates, lifecycle, and returned automation rules. | [Tool](/guides/tools/customize-tools) |
-| `get-limit-history` | Get one historical tracking limit, its covered period, allowed duration, and reported usage. | [Tool](/guides/tools/customize-tools) |
-| `get-organization` | Get an organization's identity, lifecycle, metadata and custom member profile definitions. | [Tool](/guides/tools/customize-tools) |
-| `get-organization-seats` | Get paid, occupied and open billing-seat counters for an organization. | [Tool](/guides/tools/customize-tools) |
-| `get-overtime-policy` | Get an overtime policy version, assigned members, multipliers and effective period. Requires an Owner or Manager. | [Tool](/guides/tools/customize-tools) |
-| `get-payroll-adjustment` | Get a payroll adjustment's amount basis, assignments and finished state. Requires financial-management authority and team payments. | [Tool](/guides/tools/customize-tools) |
-| `get-payroll-member` | Get an active member's payroll readiness, compensation, payout methods and policy counts. Requires an Owner or Manager with manage billing permission. | [Tool](/guides/tools/customize-tools) |
-| `get-project` | Get a project's lifecycle, rates, metadata and complete returned budget configuration. | [Tool](/guides/tools/customize-tools) |
-| `get-project-member-limit` | Get a member budget group and the project's shared alerts. Requires organization owner or manager authority. | [Tool](/guides/tools/customize-tools) |
-| `get-task` | Get a task's summary, lifecycle, assignments, metadata, rates and external references by its Hubstaff ID. | [Tool](/guides/tools/customize-tools) |
-| `get-team-payment` | Get a team payment's amounts, work period and payment lines by identifier. | [Tool](/guides/tools/customize-tools) |
-| `get-time-off-policy` | Get a visible time off policy, its accrual configuration and membership rules. | [Tool](/guides/tools/customize-tools) |
-| `get-time-off-request` | Get leave details and the policy balance impact for a known request. | [Tool](/guides/tools/customize-tools) |
-| `get-user` | Get a visible Hubstaff user profile and configured timezone by identifier. | [Tool](/guides/tools/customize-tools) |
-| `list-activities` | List one page of 10-minute activity blocks for an organization or project, by activity time or modification time. | [Tool](/guides/tools/customize-tools) |
-| `list-app-and-url-tracking-settings` | List one page of organization member Track Apps & URLs settings. Requires an organization Owner or Manager. | [Tool](/guides/tools/customize-tools) |
-| `list-attendance-schedules` | List one page of organization expected work schedules covering a date range, including recurring definitions with any occurrence in the range. | [Tool](/guides/tools/customize-tools) |
-| `list-attendance-shifts` | List one page of actual organization work shifts with expected and actual timing, duration and provider status within retention. | [Tool](/guides/tools/customize-tools) |
-| `list-budget-histories` | List one page of historical budget configurations and spent values for an organization, project or client. | [Tool](/guides/tools/customize-tools) |
-| `list-client-invoices` | List one page of organization client invoices, optionally including line items and generated-time provenance. | [Tool](/guides/tools/customize-tools) |
-| `list-clients` | List one page of organization clients, including their contact details, invoice settings, budgets and metadata. | [Tool](/guides/tools/customize-tools) |
-| `list-daily-activities` | List one page of daily activity aggregates for an organization or project, selected by local date or modification time. | [Tool](/guides/tools/customize-tools) |
-| `list-daily-tool-usages` | List one page of organization or project daily productivity tool usage totals. Requires management authority with view-others-data permission. | [Tool](/guides/tools/customize-tools) |
-| `list-error-codes` | List Hubstaff error codes and descriptions for error interpretation and localization. | [Tool](/guides/tools/customize-tools) |
-| `list-global-todos` | List one page of organization global to-dos and their project associations. | [Tool](/guides/tools/customize-tools) |
-| `list-holidays` | List one page of organization holidays with optional holiday-date and record-creation filters. | [Tool](/guides/tools/customize-tools) |
-| `list-integration-project-links` | List one page of active Hubstaff-to-remote project mappings for either one integration or one Hubstaff project. | [Tool](/guides/tools/customize-tools) |
-| `list-integrations` | List one page of organization integrations with lifecycle status, disabled reason and last synchronization instant. | [Tool](/guides/tools/customize-tools) |
-| `list-invite-links` | List one page of organization invitation links, including disabled and expired links. | [Tool](/guides/tools/customize-tools) |
-| `list-invites` | List one page of organization email invitations, optionally filtered by status and pending-invite email. | [Tool](/guides/tools/customize-tools) |
-| `list-job-site-visits` | List one page of active geofence entry/exit visits for an organization and entry-time interval. | [Tool](/guides/tools/customize-tools) |
-| `list-job-sites` | List one page of organization geofenced job sites, optionally filtered by creation interval. | [Tool](/guides/tools/customize-tools) |
-| `list-last-activities` | List one page of latest activity and Hubstaff online state for members of an organization or project. | [Tool](/guides/tools/customize-tools) |
-| `list-limit-histories` | List one page of organization historical tracking limits with optional user, start-date, and type filters. | [Tool](/guides/tools/customize-tools) |
-| `list-manual-time-requests` | List one page of an organization's manual time requests, with review-state, date-overlap, resource, and modification filters. | [Tool](/guides/tools/customize-tools) |
-| `list-notes` | List one page of organization or project time-entry notes within an interval no longer than 31 days. | [Tool](/guides/tools/customize-tools) |
-| `list-organization-locations` | List one page of organization GPS records for a time-slot interval of at most seven days. | [Tool](/guides/tools/customize-tools) |
-| `list-organization-members` | List one page of organization memberships with identity, lifecycle, role, limits and optional project details. | [Tool](/guides/tools/customize-tools) |
-| `list-organizations` | List organizations where the connected user is an active member. | [Tool](/guides/tools/customize-tools) |
-| `list-overtime-policies` | List an organization's overtime policies, assignments, multipliers and lifecycle periods. Requires an Owner or Manager. | [Tool](/guides/tools/customize-tools) |
-| `list-passive-job-site-visits` | List one page of automatic job site detections without active geofence triggers. | [Tool](/guides/tools/customize-tools) |
-| `list-payroll-adjustments` | List payroll additions and deductions, including finished adjustments. Requires an Owner or Manager with manage financials permission and a team-payments plan. | [Tool](/guides/tools/customize-tools) |
-| `list-payroll-members` | List active members' payroll readiness, rates, payout methods and policy counts. Requires an Owner or Manager with manage billing permission. | [Tool](/guides/tools/customize-tools) |
-| `list-project-locations` | List one page of GPS location records for a project over a time-slot interval of at most seven days. | [Tool](/guides/tools/customize-tools) |
-| `list-project-member-limits` | List one page of a project's member budget limit groups and shared alert settings. Requires organization owner or manager authority. | [Tool](/guides/tools/customize-tools) |
-| `list-project-members` | List one page of project memberships, including direct or team-derived associations, roles, lifecycle and visible rates. | [Tool](/guides/tools/customize-tools) |
-| `list-projects` | List an organization's projects, optionally restricted by lifecycle or project IDs, with rates, metadata and budgets. | [Tool](/guides/tools/customize-tools) |
-| `list-rates` | List one page of organization-default pay and bill rates. Project and task rates can override these rates in payroll. | [Tool](/guides/tools/customize-tools) |
-| `list-screenshot-settings` | List one page of member screenshot frequencies for an organization. Requires an organization Owner or Manager. | [Tool](/guides/tools/customize-tools) |
-| `list-screenshots` | List one page of screenshot metadata and image links in an organization or project within a recent time-slot interval. | [Tool](/guides/tools/customize-tools) |
-| `list-tasks` | List one page of tasks in an organization, project or integration, with assignment, lifecycle, global-to-do or external-ID filters. | [Tool](/guides/tools/customize-tools) |
-| `list-team-invoices` | List one page of an organization's internal payroll invoices, optionally including line items and their generation provenance. | [Tool](/guides/tools/customize-tools) |
-| `list-team-members` | List one page of team memberships with default project roles and lead status. | [Tool](/guides/tools/customize-tools) |
-| `list-team-payments` | List one page of organization payroll disbursements, with exact amounts, work periods and nested payment details. | [Tool](/guides/tools/customize-tools) |
-| `list-team-projects` | List one page of a team's project associations and their timestamps. | [Tool](/guides/tools/customize-tools) |
-| `list-teams` | List one page of organization teams with metadata and lead settings. | [Tool](/guides/tools/customize-tools) |
-| `list-time-edit-logs` | List one page of manual-time addition, edit and deletion audit logs for an organization or project. | [Tool](/guides/tools/customize-tools) |
-| `list-time-off-balances` | List one page of organization user-policy balances, optionally filtered by calendar year, user name, users or policies. | [Tool](/guides/tools/customize-tools) |
-| `list-time-off-policies` | List one page of visible organization time off policies with accrual configuration and membership rules. | [Tool](/guides/tools/customize-tools) |
-| `list-time-off-requests` | List one page of visible organization time off requests with daily allocations and lifecycle information. | [Tool](/guides/tools/customize-tools) |
-| `list-timesheets` | List one page of organization timesheet approval aggregates, not individual time entries. | [Tool](/guides/tools/customize-tools) |
-| `list-tool-usages` | List one page of organization or project productivity tool usage with time-slot and available URL detail. Requires management authority with view-others-data permission. | [Tool](/guides/tools/customize-tools) |
-| `list-tracking-states` | List one page of organization timer start/stop events over at most seven days. | [Tool](/guides/tools/customize-tools) |
-| `list-user-time-off-policies` | List one page of active time off policies a specified user belongs to, for choosing a policy for a time off request. | [Tool](/guides/tools/customize-tools) |
-| `remove-job-site-rule` | Remove one entry/exit automation rule from a job site without deleting the site or its members. | [Tool](/guides/tools/customize-tools) |
-| `remove-project-from-team` | Remove a team-project association and update affected project roles based on team membership. | [Tool](/guides/tools/customize-tools) |
-| `remove-project-member` | Remove a user's direct project membership without removing the organization membership or account. | [Tool](/guides/tools/customize-tools) |
-| `remove-team-member` | Remove a user's team membership, potentially removing access inherited through the team. | [Tool](/guides/tools/customize-tools) |
-| `restore-client` | Return an archived client to active lifecycle status while retaining its identity. | [Tool](/guides/tools/customize-tools) |
-| `restore-overtime-policy` | Restore an archived overtime policy, reopening an unused version or creating a scheduled copy of a used version. Requires an Owner or Manager. | [Tool](/guides/tools/customize-tools) |
-| `restore-project` | Return an archived project to active lifecycle status without changing other project properties. | [Tool](/guides/tools/customize-tools) |
-| `restore-time-off-policy` | Restore an archived time off policy. Hubstaff appends a restoration-date suffix to the policy name. | [Tool](/guides/tools/customize-tools) |
-| `update-attendance-schedule` | Partially modify an expected attendance schedule, including replacement or incremental changes to excluded local dates. | [Tool](/guides/tools/customize-tools) |
-| `update-client` | Partially update client contact and invoice settings, project associations, or a complete budget configuration. | [Tool](/guides/tools/customize-tools) |
-| `update-global-todo` | Change a global to-do's name or automatic new-project setting, and submit projects to add to it. | [Tool](/guides/tools/customize-tools) |
-| `update-invite` | Partially change an unaccepted invitation's role, projects, pay rate, or tracking permission. | [Tool](/guides/tools/customize-tools) |
-| `update-invite-link` | Partially modify an invitation link's joining settings or enable or disable it. | [Tool](/guides/tools/customize-tools) |
-| `update-job-site` | Partially change a job site's geofence, address, name, or active/archived lifecycle. | [Tool](/guides/tools/customize-tools) |
-| `update-job-site-rule` | Partially modify one job site rule's actions, targeting, or auto-start project. | [Tool](/guides/tools/customize-tools) |
-| `update-organization-app-and-url-tracking-default` | Change the organization's Track Apps & URLs default and initiate its cascade to all current and future members. Existing per-member configuration cannot be restored in bulk. | [Tool](/guides/tools/customize-tools) |
-| `update-organization-member` | Modify one organization member's role, names, tracking, payroll, complete allowance limits, metadata, or selected project associations. | [Tool](/guides/tools/customize-tools) |
-| `update-organization-screenshot-default` | Change the screenshot-frequency default for every current and future organization member. Requires an Owner or Manager; large-organization application may continue in the background. | [Tool](/guides/tools/customize-tools) |
-| `update-overtime-policy` | Partially modify overtime settings or replace policy membership. Requires an Owner or Manager; an in-use policy can produce a replacement version. | [Tool](/guides/tools/customize-tools) |
-| `update-project` | Partially modify project properties, default rates or a complete budget configuration without changing lifecycle. | [Tool](/guides/tools/customize-tools) |
-| `update-project-member` | Update one direct project member's permission role or project-specific pay and bill rates. | [Tool](/guides/tools/customize-tools) |
-| `update-project-member-limit` | Replace a group's member assignments or complete budget configuration, or change shared project alerts. | [Tool](/guides/tools/customize-tools) |
-| `update-task` | Partially update a simple task's summary, assignees, pay/bill overrides, or active/completed status. The implementation obtains the required concurrency version. | [Tool](/guides/tools/customize-tools) |
-| `update-task-metadata` | Create, change or remove selected metadata keys on a task while preserving unrelated keys. The implementation obtains the required concurrency version. | [Tool](/guides/tools/customize-tools) |
-| `update-team` | Partially update a team's name or lead permissions. Requires organization owner or manager authority. | [Tool](/guides/tools/customize-tools) |
-| `update-team-member` | Update a team member's default project role or team-lead status. Only organization owners/managers can change lead status. | [Tool](/guides/tools/customize-tools) |
-| `update-team-metadata` | Create, replace or remove selected team metadata keys while leaving other keys unchanged. | [Tool](/guides/tools/customize-tools) |
-| `update-time-off-policy` | Partially update mutable policy settings and optionally replace list-based member IDs. Accrual type and automatic membership rules cannot be changed. | [Tool](/guides/tools/customize-tools) |
-| `update-time-off-request` | Replace editable leave details and daily allocations. Updating denied leave resubmits it, and an approval-free policy can auto-approve it. | [Tool](/guides/tools/customize-tools) |
-| `update-time-off-request-to-approved` | Approve submitted or denied unpaid leave, optionally deleting overlapping attendance shifts. | [Tool](/guides/tools/customize-tools) |
-| `update-time-off-request-to-denied` | Deny submitted or approved unpaid leave with an ordinary-text reason. | [Tool](/guides/tools/customize-tools) |
-| `update-timesheet-status` | Change a timesheet approval status or replace the denial reason on an already denied timesheet. Approval can deny pending manual time requests when explicitly requested. | [Tool](/guides/tools/customize-tools) |
+| `create-client` | Create a new client in an organization. | [Tool](/guides/tools/customize-tools) |
+| `create-project` | Create a new project in an organization. | [Tool](/guides/tools/customize-tools) |
+| `create-task` | Create a new task in a project. | [Tool](/guides/tools/customize-tools) |
+| `create-time-entry` | Manually log tracked time for a user against a project | [Tool](/guides/tools/customize-tools) |
+| `delete-task` | Delete (soft-delete) a task | [Tool](/guides/tools/customize-tools) |
+| `get-client` | Get a single client by id. | [Tool](/guides/tools/customize-tools) |
+| `get-current-user` | Get the profile of the user this connection authenticates as. | [Tool](/guides/tools/customize-tools) |
+| `get-project` | Get a single project by id. | [Tool](/guides/tools/customize-tools) |
+| `get-task` | Get a single task by id. | [Tool](/guides/tools/customize-tools) |
+| `list-activities` | List tracked-time activity records for an organization within a date range. | [Tool](/guides/tools/customize-tools) |
+| `list-clients` | List clients in an organization. | [Tool](/guides/tools/customize-tools) |
+| `list-notes` | List notes attached to tracked time, within a date range. | [Tool](/guides/tools/customize-tools) |
+| `list-organization-members` | List members of an organization, with their role and membership status. | [Tool](/guides/tools/customize-tools) |
+| `list-organizations` | List organizations this account belongs to. | [Tool](/guides/tools/customize-tools) |
+| `list-projects` | List projects in an organization. | [Tool](/guides/tools/customize-tools) |
+| `list-screenshots` | List screenshots captured during tracked time, within a date range. | [Tool](/guides/tools/customize-tools) |
+| `list-tasks` | List tasks in a project. | [Tool](/guides/tools/customize-tools) |
+| `list-teams` | List teams within an organization. | [Tool](/guides/tools/customize-tools) |
+| `update-client` | Update a client's details, or archive it by setting status. | [Tool](/guides/tools/customize-tools) |
+| `update-project` | Update a project's name, or archive it by setting status. | [Tool](/guides/tools/customize-tools) |
+| `update-task` | Update a task's summary or other fields. | [Tool](/guides/tools/customize-tools) |
+| `activities` | Sync tracked-time activity records (10-minute slots) across all organizations this connection can access. | [Sync](/guides/syncs/sync-functions) |
+| `clients` | Sync clients across all organizations. | [Sync](/guides/syncs/sync-functions) |
+| `projects` | Sync projects across all organizations this connection can access. | [Sync](/guides/syncs/sync-functions) |
+| `tasks` | Sync tasks across all projects | [Sync](/guides/syncs/sync-functions) |

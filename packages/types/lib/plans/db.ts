@@ -156,6 +156,12 @@ export interface DBPlan extends Timestamps {
     has_rbac: boolean;
 
     /**
+     * Let API keys be restricted to a list of IP addresses
+     * @default false
+     */
+    has_api_key_ip_allowlist: boolean;
+
+    /**
      * Record control-plane audit trail events
      * @default false
      */
@@ -190,6 +196,9 @@ export interface DBPlan extends Timestamps {
      * @default false
      */
     can_disable_connect_ui_watermark: boolean;
+
+    /** Compile, dry-run and deploy functions the customer wrote. Catalog templates don't need it. */
+    can_use_custom_code: boolean;
 
     /** @default true */
     has_overdue_invoices_banner: boolean;

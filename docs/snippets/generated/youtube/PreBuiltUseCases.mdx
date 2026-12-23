@@ -2,61 +2,30 @@
 
 | Function name | Description | Type |
 | - | - | - |
-| `sync-channels` | Profiles and public statistics for channels owned by the connected user, or channels managed by a configured content owner. | [Sync](/guides/syncs/sync-functions) |
-| `sync-comment-threads` | Thread summaries for configured videos, posts, or a channel's videos, with top-level text, reply counts, and viewer reply capability. | [Sync](/guides/syncs/sync-functions) |
-| `sync-comments` | Individual top-level comments and replies for configured videos or posts, including available author, text, rating, and moderation metadata. Post comments require pilot access. | [Sync](/guides/syncs/sync-functions) |
-| `sync-live-broadcasts` | A dataset of the connected channel's event broadcasts, including schedule, lifecycle, chat and stream references. | [Sync](/guides/syncs/sync-functions) |
-| `sync-members` | The connected creator channel's membership collection, represented as one creator record containing identified and anonymous member entries. Requires an allowlisted project and enabled memberships. | [Sync](/guides/syncs/sync-functions) |
-| `sync-playlist-items` | Make video memberships in configured playlists available as records, including position, note, visibility, and addition time. | [Sync](/guides/syncs/sync-functions) |
-| `sync-playlists` | Make playlists owned by the connected user available as records, including metadata, visibility, podcast state, and translations. | [Sync](/guides/syncs/sync-functions) |
-| `sync-subscribers` | Public subscription relationships to the connected user's channel that YouTube makes available, limited to its exposed subscriber set of up to 1,000. This is not a complete private subscriber roster. | [Sync](/guides/syncs/sync-functions) |
-| `sync-subscriptions` | The connected user's followed-channel subscription relationships, with their identities and display metadata. | [Sync](/guides/syncs/sync-functions) |
-| `sync-videos` | Video metadata and statistics for uploads belonging to one configured YouTube channel, including non-public videos when the connected user can access them. | [Sync](/guides/syncs/sync-functions) |
-| `add-live-broadcast-stream` | Associate a broadcast with an ingestion stream, replacing any previous binding. | [Tool](/guides/tools/customize-tools) |
-| `add-video-to-playlist` | Add an existing video to a playlist, optionally at a chosen zero-based position. | [Tool](/guides/tools/customize-tools) |
-| `create-comment-thread` | Create a top-level text comment and its thread on a video or a pilot-enabled post as the connected user. | [Tool](/guides/tools/customize-tools) |
-| `create-live-broadcast` | Schedule a new event broadcast on the connected channel with visibility and playback settings. | [Tool](/guides/tools/customize-tools) |
-| `create-live-stream` | Create a reusable or one-event ingestion stream with encoder protocol, resolution and frame-rate settings. | [Tool](/guides/tools/customize-tools) |
-| `create-playlist` | Create a playlist with a title, description, privacy setting, and optional translations. | [Tool](/guides/tools/customize-tools) |
-| `create-subscription` | Subscribe the connected user's channel to another YouTube channel's public activity. | [Tool](/guides/tools/customize-tools) |
-| `delete-comment` | Delete a comment authored by the connected user. Channel moderation is a separate task. | [Tool](/guides/tools/customize-tools) |
-| `delete-playlist` | Delete a standard user playlist without deleting its underlying videos. | [Tool](/guides/tools/customize-tools) |
-| `delete-subscription` | Remove a subscription owned by the connected user, unsubscribing them from the followed channel. | [Tool](/guides/tools/customize-tools) |
-| `delete-video` | Delete a YouTube video by ID. No API undo or recovery is promised. | [Tool](/guides/tools/customize-tools) |
-| `download-caption` | Download a caption file, optionally converting format or machine-translating language. Requires permission to edit the video's captions. | [Tool](/guides/tools/customize-tools) |
-| `get-channel` | Resolve one channel by ID, handle, or legacy username and return its profile, statistics, and uploads playlist. | [Tool](/guides/tools/customize-tools) |
-| `get-comment-thread` | Get a known thread with its top-level comment and a limited reply sample. | [Tool](/guides/tools/customize-tools) |
-| `get-live-broadcast` | Get a live broadcast by its YouTube broadcast ID. | [Tool](/guides/tools/customize-tools) |
-| `get-playlist` | Get a playlist's metadata, visibility, podcast status, translations, thumbnails, and item count. | [Tool](/guides/tools/customize-tools) |
-| `get-video` | Get a video's metadata, statistics, playback information and optionally owner-only processing and file information. | [Tool](/guides/tools/customize-tools) |
-| `list-activities` | List one page of activity events for a channel or the connected user's channel. | [Tool](/guides/tools/customize-tools) |
-| `list-captions` | List caption track metadata associated with one video, optionally selecting known track IDs. | [Tool](/guides/tools/customize-tools) |
-| `list-channel-sections` | List sections featured on a channel, or retrieve up to 50 known sections. | [Tool](/guides/tools/customize-tools) |
-| `list-channels` | List one page of owned or CMS-managed channels, or retrieve up to 50 known channels. | [Tool](/guides/tools/customize-tools) |
-| `list-comment-threads` | List one page of comment threads for a video, post, or channel's videos, optionally filtered by moderation state and search terms; also supports known thread IDs. | [Tool](/guides/tools/customize-tools) |
-| `list-comments` | List one page of replies to a top-level comment, or retrieve up to 50 known comments. | [Tool](/guides/tools/customize-tools) |
-| `list-live-broadcasts` | List one page of the connected channel's event broadcasts, optionally by lifecycle category. | [Tool](/guides/tools/customize-tools) |
-| `list-live-chat-messages` | Read one page of recent or subsequent live chat events, including the current active poll and polling guidance. | [Tool](/guides/tools/customize-tools) |
-| `list-live-streams` | List one page of reusable ingestion streams owned by the connected channel. | [Tool](/guides/tools/customize-tools) |
-| `list-members` | List one page of current channel members or subsequent join, rejoin and upgrade updates for the connected creator channel. | [Tool](/guides/tools/customize-tools) |
-| `list-playlist-items` | List one page of a playlist's video memberships, optionally restricted to one video. | [Tool](/guides/tools/customize-tools) |
-| `list-playlists` | List one page of playlists owned by the connected user or a specified channel. | [Tool](/guides/tools/customize-tools) |
-| `list-subscriptions` | List one page of the user's subscriptions, a channel's public subscriptions, or public subscriptions to the connected user's channel. | [Tool](/guides/tools/customize-tools) |
-| `list-super-chat-events` | Read a bounded page of recent Super Chat and Super Sticker purchases for the connected channel's live streams. | [Tool](/guides/tools/customize-tools) |
-| `list-video-categories` | List video categories available in a country with optionally localized titles. | [Tool](/guides/tools/customize-tools) |
-| `list-videos` | List one page of a regional popularity chart or videos personally liked or disliked by the connected user. | [Tool](/guides/tools/customize-tools) |
-| `remove-video-from-playlist` | Remove one playlist membership without deleting the referenced video. | [Tool](/guides/tools/customize-tools) |
-| `reply-to-comment` | Post a text reply to an existing top-level video or post comment as the connected user. | [Tool](/guides/tools/customize-tools) |
-| `search-resources` | Search YouTube videos, channels, and playlists using text, publication, ownership, location, and specialized media filters. | [Tool](/guides/tools/customize-tools) |
-| `send-live-chat-message` | Post a text message to a live chat as the connected YouTube user. | [Tool](/guides/tools/customize-tools) |
-| `update-channel` | Partially modify channel branding, replace localized metadata, or change the channel's self-declared made-for-kids status. | [Tool](/guides/tools/customize-tools) |
-| `update-comment` | Edit a comment's text, set the connected viewer's like/dislike rating, or both. | [Tool](/guides/tools/customize-tools) |
-| `update-comment-moderation` | Publish, hold, or reject one comment, optionally banning its author when rejecting. | [Tool](/guides/tools/customize-tools) |
-| `update-live-broadcast` | Partially modify broadcast metadata, schedule, visibility and playback settings while preserving omitted settings. | [Tool](/guides/tools/customize-tools) |
-| `update-live-broadcast-status` | Request testing, live transmission or completion for a broadcast. | [Tool](/guides/tools/customize-tools) |
-| `update-playlist` | Partially update playlist metadata, visibility, podcast status, or translations while preserving fields not supplied. | [Tool](/guides/tools/customize-tools) |
-| `update-playlist-item` | Change a membership's position or note without making the caller resupply playlist and video context. | [Tool](/guides/tools/customize-tools) |
-| `update-video` | Partially modify a video's metadata, privacy, schedule, localization, audience and sponsorship declarations while preserving unspecified writable values. | [Tool](/guides/tools/customize-tools) |
-| `update-video-rating` | Set the connected user's personal like or dislike rating, or remove their existing rating. | [Tool](/guides/tools/customize-tools) |
-| `upload-caption` | Create a caption track from a timed caption document and playback metadata. | [Tool](/guides/tools/customize-tools) |
-| `upload-video-thumbnail` | Upload image content and replace a video's custom thumbnail, including a processed YouTube Short's thumbnail. | [Tool](/guides/tools/customize-tools) |
+| `add-playlist-item` | Add a video to a YouTube playlist | [Tool](/guides/tools/customize-tools) |
+| `create-comment-reply` | Reply to an existing YouTube comment | [Tool](/guides/tools/customize-tools) |
+| `create-comment` | Create a top-level comment on a YouTube video or channel thread. | [Tool](/guides/tools/customize-tools) |
+| `create-playlist` | Create a YouTube playlist for the authenticated channel. | [Tool](/guides/tools/customize-tools) |
+| `delete-comment` | Delete a YouTube comment by comment ID | [Tool](/guides/tools/customize-tools) |
+| `delete-playlist-item` | Remove an item from a YouTube playlist | [Tool](/guides/tools/customize-tools) |
+| `delete-playlist` | Delete a YouTube playlist by playlist ID | [Tool](/guides/tools/customize-tools) |
+| `delete-video` | Delete a YouTube video owned by the authenticated channel. | [Tool](/guides/tools/customize-tools) |
+| `get-channel` | Retrieve YouTube channel details by ID, handle, username, or mine | [Tool](/guides/tools/customize-tools) |
+| `get-comment` | Retrieve a YouTube comment by comment ID. | [Tool](/guides/tools/customize-tools) |
+| `get-playlist` | Retrieve a YouTube playlist by playlist ID. | [Tool](/guides/tools/customize-tools) |
+| `get-video` | Retrieve a YouTube video by video ID | [Tool](/guides/tools/customize-tools) |
+| `list-captions` | List caption tracks for a YouTube video. | [Tool](/guides/tools/customize-tools) |
+| `list-channel-playlists` | List playlists for a YouTube channel | [Tool](/guides/tools/customize-tools) |
+| `list-comment-threads` | List YouTube comment threads for a video or channel. | [Tool](/guides/tools/customize-tools) |
+| `list-playlist-items` | List items in a YouTube playlist | [Tool](/guides/tools/customize-tools) |
+| `list-uploaded-videos` | List uploaded videos for a channel using its uploads playlist. | [Tool](/guides/tools/customize-tools) |
+| `update-comment` | Update the text of a YouTube comment. | [Tool](/guides/tools/customize-tools) |
+| `update-playlist-item` | Update a playlist item's metadata or position. | [Tool](/guides/tools/customize-tools) |
+| `update-playlist` | Update a YouTube playlist's metadata or privacy state | [Tool](/guides/tools/customize-tools) |
+| `update-video` | Update YouTube video metadata for an owned video. | [Tool](/guides/tools/customize-tools) |
+| `caption-tracks` | Sync caption track metadata for YouTube videos in scope | [Sync](/guides/syncs/sync-functions) |
+| `channel-playlists` | Sync playlists for YouTube channels in scope | [Sync](/guides/syncs/sync-functions) |
+| `channels` | Sync one or more YouTube channels in scope | [Sync](/guides/syncs/sync-functions) |
+| `comment-threads` | Sync comment threads for YouTube videos or channels in scope | [Sync](/guides/syncs/sync-functions) |
+| `playlist-items` | Sync items from YouTube playlists in scope | [Sync](/guides/syncs/sync-functions) |
+| `uploaded-videos` | Sync uploaded videos for YouTube channels in scope | [Sync](/guides/syncs/sync-functions) |

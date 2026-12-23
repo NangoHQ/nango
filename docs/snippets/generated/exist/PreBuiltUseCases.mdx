@@ -2,28 +2,24 @@
 
 | Function name | Description | Type |
 | - | - | - |
-| `sync-attribute-templates` | Make supported attribute template definitions available as records for attribute selection and value interpretation. | [Sync](/guides/syncs/sync-functions) |
-| `sync-attribute-values` | Make readable daily observations available as attribute/day records, preserving user-local dates, missing data and value interpretation. | [Sync](/guides/syncs/sync-functions) |
-| `sync-attributes` | Make readable attribute definitions available with grouping, value interpretation, activity and service ownership metadata. | [Sync](/guides/syncs/sync-functions) |
-| `sync-averages` | Make readable weekly average records available with overall and weekday benchmarks. These product-named averages are medians over the preceding 60 days. | [Sync](/guides/syncs/sync-functions) |
-| `sync-correlations` | Make accessible correlation records available with statistical confidence, explanatory text, categories and user ratings. The source exposes correlations generated in the last week. | [Sync](/guides/syncs/sync-functions) |
-| `sync-insights` | Make accessible generated insights available as records with ordinary text, HTML, creation instants, target dates and attribute context. | [Sync](/guides/syncs/sync-functions) |
-| `acquire-attribute` | Make this OAuth2 client the owner of an existing attribute, or acquire a template and create its attribute if missing. | [Tool](/guides/tools/customize-tools) |
-| `batch-acquire-attributes` | Acquire ownership of 1–35 existing or templated attributes with confirmed successes and item failures. | [Tool](/guides/tools/customize-tools) |
-| `batch-create-attributes` | Create 1–35 template-based or custom definitions in one request, returning confirmed successes and provider-reported failures. | [Tool](/guides/tools/customize-tools) |
-| `batch-increment-attribute-values` | Apply 1–35 numeric deltas in one request and return confirmed new totals and provider item failures. | [Tool](/guides/tools/customize-tools) |
-| `batch-release-attributes` | Relinquish ownership of 1–35 attributes, returning confirmed releases and provider item failures. | [Tool](/guides/tools/customize-tools) |
-| `batch-update-attribute-values` | Replace 1–35 attribute/day totals in one request, preserving confirmed successes and provider item failures. | [Tool](/guides/tools/customize-tools) |
-| `create-attribute` | Create a template-based or custom attribute definition for the connected user. | [Tool](/guides/tools/customize-tools) |
-| `get-attribute` | Get one readable attribute definition by its user-scoped name. | [Tool](/guides/tools/customize-tools) |
-| `get-user-profile` | Get the connected user's basic profile, named timezone, unit preferences and account flags. | [Tool](/guides/tools/customize-tools) |
-| `increment-attribute-value` | Apply a numeric delta to one owned attribute's daily total and return the provider's new total. | [Tool](/guides/tools/customize-tools) |
-| `list-attribute-templates` | List one page of supported attribute templates, including their groups and value interpretations. | [Tool](/guides/tools/customize-tools) |
-| `list-attribute-values` | Read one page of daily observations for a known attribute, with its value interpretation. | [Tool](/guides/tools/customize-tools) |
-| `list-attributes` | List one page of attribute definitions, optionally restricted to attributes owned by this connection's OAuth2 client. | [Tool](/guides/tools/customize-tools) |
-| `list-attributes-with-values` | List one page of readable attributes and up to 31 recent daily observations per attribute. | [Tool](/guides/tools/customize-tools) |
-| `list-averages` | List one page of current or historical weekly average records. Exist's averages are medians calculated from the preceding 60 days. | [Tool](/guides/tools/customize-tools) |
-| `list-correlations` | List one page of correlations generated in the last week, with optional attribute, strength and confidence filters. | [Tool](/guides/tools/customize-tools) |
-| `list-insights` | List one page of generated insights with ordinary text, HTML, creation instants and attribute context. | [Tool](/guides/tools/customize-tools) |
-| `release-attribute` | Relinquish this OAuth2 client's ownership of an attribute, allowing handoff to another service or inactivity. | [Tool](/guides/tools/customize-tools) |
-| `update-attribute-value` | Replace the complete value of one owned attribute for one user-local calendar day. | [Tool](/guides/tools/customize-tools) |
+| `acquire-attributes` | Take ownership of one or more attributes so this connection can write values for them. | [Tool](/guides/tools/customize-tools) |
+| `create-attributes` | Create new custom attributes (or acquire-by-template in one call) and take ownership of them. | [Tool](/guides/tools/customize-tools) |
+| `get-attribute-values` | Get the full paged value history for one specific attribute. | [Tool](/guides/tools/customize-tools) |
+| `get-correlation` | Look up the correlation (if any) between two specific attributes. | [Tool](/guides/tools/customize-tools) |
+| `get-metric-snapshot` | COMPOSITE: get a consolidated view of one metric - its recent values, this week's correlations involving it, and its recent weekly averages - in a single call. | [Tool](/guides/tools/customize-tools) |
+| `get-profile` | Get the authenticated user's basic profile and unit preferences. | [Tool](/guides/tools/customize-tools) |
+| `increment-attribute-values` | Add to (rather than overwrite) an owned numeric attribute's value for a given date, creating the day's entry if needed. | [Tool](/guides/tools/customize-tools) |
+| `list-attribute-templates` | List the attribute templates Exist supports (the catalog of trackable metrics, not the user's own tracked attributes). | [Tool](/guides/tools/customize-tools) |
+| `list-attributes-with-values` | List the user's attributes together with their recent values (up to the last 31 days) in one call. | [Tool](/guides/tools/customize-tools) |
+| `list-attributes` | List the user's attributes (metadata only, no values), including templated and custom attributes owned by any service or none. | [Tool](/guides/tools/customize-tools) |
+| `list-averages` | List weekly average values per attribute, optionally filtered by date range, group, or attribute. | [Tool](/guides/tools/customize-tools) |
+| `list-correlations` | List correlations Exist has generated in the last week, optionally filtered by attribute, strength, or confidence. | [Tool](/guides/tools/customize-tools) |
+| `list-insights` | List personalized insights Exist has generated for the user, optionally filtered by date range and priority. | [Tool](/guides/tools/customize-tools) |
+| `list-owned-attributes` | List only the attributes this connection's service currently owns (i.e. can write values for). | [Tool](/guides/tools/customize-tools) |
+| `release-attributes` | Give up ownership of one or more attributes, the closest thing to removing an attribute since the provider has no delete endpoint. | [Tool](/guides/tools/customize-tools) |
+| `track-custom-metric` | COMPOSITE: record a value for a named metric today (or a given date), automatically creating or re-acquiring the underlying attribute first if needed - the common 'log this custom thing' use case without the caller having to manage attribute lifecycle state themselves. | [Tool](/guides/tools/customize-tools) |
+| `update-attribute-values` | Write (overwrite) values for one or more owned attributes on specific dates. | [Tool](/guides/tools/customize-tools) |
+| `attribute-values` | Sync the full value history for every currently-owned (active) Exist attribute. | [Sync](/guides/syncs/sync-functions) |
+| `attributes` | Sync the user's attribute metadata (templated and custom, active and inactive), without values. | [Sync](/guides/syncs/sync-functions) |
+| `averages` | Sync weekly average values per attribute. | [Sync](/guides/syncs/sync-functions) |
+| `insights` | Sync the personalized insights Exist has generated for the user. | [Sync](/guides/syncs/sync-functions) |

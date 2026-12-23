@@ -2,293 +2,81 @@
 
 | Function name | Description | Type |
 | - | - | - |
-| `sync-alerts` | Make an organization's alert records available with triggers, actions, ownership, firing settings and connected monitor IDs. | [Sync](/guides/syncs/sync-functions) |
-| `sync-cron-monitors` | Cron monitors in one selected organization, including schedule, ownership, lifecycle and nested environment health and incidents. | [Sync](/guides/syncs/sync-functions) |
-| `sync-error-events` | Make a project's available error-event records and structured diagnostic context available as a dataset. | [Sync](/guides/syncs/sync-functions) |
-| `sync-issues` | Make an organization's issue identities, triage states, assignment, counts, and occurrence times available as records. | [Sync](/guides/syncs/sync-functions) |
-| `sync-monitors` | Make an organization's monitor records available with ownership, detection settings, data sources, state and connected alert IDs. | [Sync](/guides/syncs/sync-functions) |
-| `sync-organization-members` | Organization memberships and approved pending invitations with roles, invitation state, restrictions, and linked user identity. | [Sync](/guides/syncs/sync-functions) |
-| `sync-projects` | Project inventory for a selected organization, including identity, platform, environments, features, and team associations. | [Sync](/guides/syncs/sync-functions) |
-| `sync-release-deploys` | Release deploy records for one organization with release context, environment, names, URLs and deployment instants. | [Sync](/guides/syncs/sync-functions) |
-| `sync-releases` | Organization-scoped release records with version identity, lifecycle, project associations, source references, counts and release instants. | [Sync](/guides/syncs/sync-functions) |
-| `sync-teams` | Make an organization's team identities, membership counts, policy flags and connected-user access context available as records. | [Sync](/guides/syncs/sync-functions) |
-| `add-custom-integration-issue-link` | Submit an installed custom integration's link form, optionally requiring an exact canonical external issue URL before storing the association. | [Tool](/guides/tools/customize-tools) |
-| `add-issue-tracker-link` | Link an existing external tracker issue to a Sentry issue, optionally posting a supported comment. | [Tool](/guides/tools/customize-tools) |
-| `add-member-to-team` | Add an existing organization member to a team, or request access when approval is required. | [Tool](/guides/tools/customize-tools) |
-| `add-organization-member` | Add or invite a person by email, choosing organization and team roles and whether to send or regenerate an invitation. | [Tool](/guides/tools/customize-tools) |
-| `add-repository-to-project` | Link an existing organization repository to a project without creating a repository. | [Tool](/guides/tools/customize-tools) |
-| `add-scim-team-member` | Associate an existing organization member with one SCIM team. | [Tool](/guides/tools/customize-tools) |
-| `add-service-span-star` | Star a named service span for the connected user without changing recorded telemetry. | [Tool](/guides/tools/customize-tools) |
-| `add-team-to-project` | Give an existing organization team access to a project. | [Tool](/guides/tools/customize-tools) |
-| `archive-release` | Change a release's lifecycle status to archived without deleting it. | [Tool](/guides/tools/customize-tools) |
-| `batch-add-scim-team-members` | Add up to 100 existing organization members to one team in a native SCIM membership request. | [Tool](/guides/tools/customize-tools) |
-| `batch-create-debug-file-assemblies` | Request assembly or current assembly states for up to 20 debug files from previously uploaded chunks. | [Tool](/guides/tools/customize-tools) |
-| `batch-delete-alerts` | Delete up to 100 selected organization alerts using the native batch operation. | [Tool](/guides/tools/customize-tools) |
-| `batch-delete-cron-monitor-environments` | Request deletion of up to 20 named environments of one cron monitor in a single native filtered request, retaining the parent monitor. | [Tool](/guides/tools/customize-tools) |
-| `batch-delete-issues` | Request permanent removal of up to 100 explicitly identified issues, optionally scoped to a project. | [Tool](/guides/tools/customize-tools) |
-| `batch-delete-monitors` | Delete up to 100 explicitly selected monitors using the native batch operation. | [Tool](/guides/tools/customize-tools) |
-| `batch-disable-alerts` | Disable up to 100 selected alerts while retaining their rules and connections. | [Tool](/guides/tools/customize-tools) |
-| `batch-disable-monitors` | Disable detection for up to 100 selected monitors without deleting their settings. | [Tool](/guides/tools/customize-tools) |
-| `batch-disable-projects-spike-protection` | Disable Spike Protection for selected projects or all current organization projects. | [Tool](/guides/tools/customize-tools) |
-| `batch-enable-alerts` | Enable up to 100 selected alerts in one native state mutation. | [Tool](/guides/tools/customize-tools) |
-| `batch-enable-monitors` | Enable up to 100 explicitly selected monitors using one native state mutation. | [Tool](/guides/tools/customize-tools) |
-| `batch-enable-projects-spike-protection` | Enable Spike Protection for selected projects or all current organization projects. | [Tool](/guides/tools/customize-tools) |
-| `batch-remove-scim-team-members` | Remove up to 100 member associations from one team in a native SCIM operation list, without deleting organization members. | [Tool](/guides/tools/customize-tools) |
-| `batch-update-issue-grouping-by-merging` | Merge 2–100 selected issues using Sentry's native grouping operation. | [Tool](/guides/tools/customize-tools) |
-| `batch-update-issue-grouping-by-unmerging` | Request Sentry's native unmerge behavior for up to 100 explicitly selected issues in one project. | [Tool](/guides/tools/customize-tools) |
-| `batch-update-issues` | Apply common triage changes to at most 100 explicitly selected issues in an organization. | [Tool](/guides/tools/customize-tools) |
-| `batch-update-issues-to-discarded` | Request Sentry's discard lifecycle for up to 100 explicitly selected issues. | [Tool](/guides/tools/customize-tools) |
-| `batch-update-project-environments` | Apply one hidden or visible state to up to 1,000 named environments in a project using the native batch operation. | [Tool](/guides/tools/customize-tools) |
-| `batch-update-repository-settings` | Apply the same partial review settings change to up to 1,000 repositories in one organization. | [Tool](/guides/tools/customize-tools) |
-| `batch-upsert-code-mappings` | Create or update up to 300 code mappings for one project and repository, matching on project, stack root, and source root. | [Tool](/guides/tools/customize-tools) |
-| `copy-project-settings` | Copy settings, team associations and client keys into an existing destination project. | [Tool](/guides/tools/customize-tools) |
-| `create-alert` | Create an organization alert with event triggers, filtered actions, environment and connected monitors. | [Tool](/guides/tools/customize-tools) |
-| `create-code-mapping` | Create a project's repository path mapping using an installed integration. | [Tool](/guides/tools/customize-tools) |
-| `create-codeowners-configuration` | Create project code ownership from ordinary CODEOWNERS text and a code mapping. | [Tool](/guides/tools/customize-tools) |
-| `create-cron-monitor` | Create a cron monitor with a local cron or interval schedule, ownership, incident thresholds and lifecycle settings. | [Tool](/guides/tools/customize-tools) |
-| `create-custom-inbound-filter` | Create an experimental custom ingestion rule that drops matching project data when active. | [Tool](/guides/tools/customize-tools) |
-| `create-custom-integration-issue` | Submit an installed custom integration's create form to create an external issue and store its Sentry association. | [Tool](/guides/tools/customize-tools) |
-| `create-dashboard` | Create a custom dashboard with saved filters, time selection, widgets, queries and edit permissions. | [Tool](/guides/tools/customize-tools) |
-| `create-debug-file-assembly` | Request assembly of one debug file from already uploaded chunks, or inspect its current assembly state. | [Tool](/guides/tools/customize-tools) |
-| `create-external-team` | Link an external provider team to an existing Sentry team without creating either team. | [Tool](/guides/tools/customize-tools) |
-| `create-external-user` | Link an external provider identity to an existing Sentry user; does not create either account. | [Tool](/guides/tools/customize-tools) |
-| `create-issue-tracker-issue` | Create a new issue in an external tracker and link it to a Sentry issue. | [Tool](/guides/tools/customize-tools) |
-| `create-issue-view` | Create a custom issue view for the connected organization member, including saved search and display preferences. | [Tool](/guides/tools/customize-tools) |
-| `create-monitor` | Create a project's metric issue monitor with threshold, percentage comparison or anomaly detection and connected alerts. | [Tool](/guides/tools/customize-tools) |
-| `create-project` | Create an organization project and its automatically associated personal team. | [Tool](/guides/tools/customize-tools) |
-| `create-project-client-key` | Create a server-generated project ingestion key and DSNs, optionally limiting accepted errors. | [Tool](/guides/tools/customize-tools) |
-| `create-project-symbol-source` | Create an unauthenticated HTTP custom symbol source for a project, with layout and file selection filters. | [Tool](/guides/tools/customize-tools) |
-| `create-release` | Create an organization-scoped release with project associations, source references or explicit commits, ownership, and go-live metadata. | [Tool](/guides/tools/customize-tools) |
-| `create-release-deploy` | Record a release deployment to an environment, optionally for selected release projects; does not deploy software. | [Tool](/guides/tools/customize-tools) |
-| `create-replay-deletion-job` | Create a native asynchronous job to delete replays in one project matching an explicit time interval, environment selection and query. Returns the job, not completed deletion. | [Tool](/guides/tools/customize-tools) |
-| `create-saved-query` | Save a Discover query definition with fields, filters, time selection and visualization settings, without executing it. | [Tool](/guides/tools/customize-tools) |
-| `create-scim-member` | Provision an organization member using a SAML email and optional organization role. Secondary emails cannot be set. | [Tool](/guides/tools/customize-tools) |
-| `create-scim-team` | Provision an organization team with an initially empty member set. | [Tool](/guides/tools/customize-tools) |
-| `create-seer-issue-fix-run` | Start an asynchronous Seer issue fix or continue a run at a chosen step, including solution generation, code changes, pull requests, or coding-agent handoff. | [Tool](/guides/tools/customize-tools) |
-| `create-skipped-size-analysis-status-check` | Create a neutral status check for a commit whose mobile artifact upload was intentionally skipped. | [Tool](/guides/tools/customize-tools) |
-| `create-skipped-snapshot-status-check` | Create a neutral repository status check for a commit whose Snapshot artifact upload was intentionally skipped. | [Tool](/guides/tools/customize-tools) |
-| `create-team` | Create an organization team using a unique slug. | [Tool](/guides/tools/customize-tools) |
-| `create-team-project` | Create a project bound to an existing team, with platform, slug, and default-alert choices. | [Tool](/guides/tools/customize-tools) |
-| `delete-alert` | Delete one alert and its rule configuration. Recovery is not documented. | [Tool](/guides/tools/customize-tools) |
-| `delete-code-mapping` | Delete one repository path mapping without deleting repository files. | [Tool](/guides/tools/customize-tools) |
-| `delete-codeowners-configuration` | Delete one project's CODEOWNERS configuration, not the repository file or project. | [Tool](/guides/tools/customize-tools) |
-| `delete-cron-monitor` | Request deletion of an entire cron monitor, rather than selected environments. Restoration is not documented. | [Tool](/guides/tools/customize-tools) |
-| `delete-cron-monitor-environment` | Request deletion of one named environment from a cron monitor while retaining the parent monitor. Restoration is not documented. | [Tool](/guides/tools/customize-tools) |
-| `delete-custom-inbound-filter` | Delete an experimental custom ingestion rule; for a legacy-backed rule, empty the associated settings list. | [Tool](/guides/tools/customize-tools) |
-| `delete-custom-integration` | Delete a custom integration definition. Recovery and installation cascades are not documented. | [Tool](/guides/tools/customize-tools) |
-| `delete-custom-integration-issue-link` | Delete the Sentry external issue link record owned by a custom integration installation. | [Tool](/guides/tools/customize-tools) |
-| `delete-dashboard` | Delete a custom dashboard definition and its saved widget configuration. Recovery is not documented; underlying event data is not deleted. | [Tool](/guides/tools/customize-tools) |
-| `delete-data-forwarder` | Delete an organization's event-data forwarding pipeline and all its project-specific overrides. | [Tool](/guides/tools/customize-tools) |
-| `delete-external-team` | Delete a Sentry-to-external-team identity link while retaining both teams. | [Tool](/guides/tools/customize-tools) |
-| `delete-external-user` | Delete the link between an external identity and a Sentry user, retaining both accounts. | [Tool](/guides/tools/customize-tools) |
-| `delete-integration` | Remove an integration installation from an organization; dependent integration features may stop working. | [Tool](/guides/tools/customize-tools) |
-| `delete-issue` | Queue one issue for asynchronous deletion. | [Tool](/guides/tools/customize-tools) |
-| `delete-monitor` | Delete a monitor and its configuration. Recovery and effects on previously created issues are not documented. | [Tool](/guides/tools/customize-tools) |
-| `delete-project` | Schedule a project for asynchronous deletion; it becomes hidden from most public views when deletion begins. | [Tool](/guides/tools/customize-tools) |
-| `delete-project-client-key` | Delete a client's project key and its ingestion configuration. | [Tool](/guides/tools/customize-tools) |
-| `delete-project-symbol-source` | Delete a project's custom symbol-source configuration, not the remote symbol files. | [Tool](/guides/tools/customize-tools) |
-| `delete-release` | Permanently delete an organization release and all its files. | [Tool](/guides/tools/customize-tools) |
-| `delete-release-file` | Permanently remove a release artifact; physical storage removal follows the selected organization or project route's artifact-bundle behavior. | [Tool](/guides/tools/customize-tools) |
-| `delete-replay` | Delete an individual replay from its project. No restore operation is documented for this deletion. | [Tool](/guides/tools/customize-tools) |
-| `delete-saved-query` | Delete a saved Discover definition, not underlying event data. Recovery is not documented. | [Tool](/guides/tools/customize-tools) |
-| `delete-scim-member` | Delete an organization membership through SCIM. This is deprovisioning, not reversible suspension or deletion of a global user account. | [Tool](/guides/tools/customize-tools) |
-| `delete-scim-team` | Delete an organization team through SCIM. No recovery mechanism is promised. | [Tool](/guides/tools/customize-tools) |
-| `delete-service-hook` | Delete an existing service hook registration and stop its future notification delivery. | [Tool](/guides/tools/customize-tools) |
-| `delete-snapshot-permanently` | Permanently and irreversibly delete a Snapshot and all its images, comparisons, and metrics. | [Tool](/guides/tools/customize-tools) |
-| `delete-spike-protection-notification-action` | Delete an existing Spike Protection notification action, removing its notification routing configuration. No undo is promised. | [Tool](/guides/tools/customize-tools) |
-| `delete-team` | Schedule a team for asynchronous deletion and release its slug while deletion is pending. | [Tool](/guides/tools/customize-tools) |
-| `disable-alert` | Disable one alert while retaining its rule configuration and monitor connections. | [Tool](/guides/tools/customize-tools) |
-| `disable-monitor` | Disable detection for one monitor while retaining its settings and identity. | [Tool](/guides/tools/customize-tools) |
-| `disable-project-spike-protection` | Disable Spike Protection for one project. | [Tool](/guides/tools/customize-tools) |
-| `download-event-attachment` | Download an event attachment's exact bytes as base64, limited to 1 MiB of content. Requires the event-attachments organization feature. | [Tool](/guides/tools/customize-tools) |
-| `download-release-file` | Download one release artifact's exact bytes as base64, for artifacts up to 1 MiB. | [Tool](/guides/tools/customize-tools) |
-| `enable-alert` | Enable one alert without replacing its triggers, actions or connections. | [Tool](/guides/tools/customize-tools) |
-| `enable-monitor` | Enable detection for one monitor while retaining its configuration. | [Tool](/guides/tools/customize-tools) |
-| `enable-project-spike-protection` | Enable Spike Protection for one project. | [Tool](/guides/tools/customize-tools) |
-| `export-project-event-statistics` | Export one bounded project-ingestion summary response as the provider's CSV text. | [Tool](/guides/tools/customize-tools) |
-| `get-ai-conversation` | Get one page of a conversation's recorded spans or normalized transcript, with metadata and first-page usage statistics. | [Tool](/guides/tools/customize-tools) |
-| `get-alert` | Get an alert's ownership, triggers, action settings, environment, firing frequency and connected monitors. | [Tool](/guides/tools/customize-tools) |
-| `get-build-install-details` | Get a mobile build artifact's installation availability, links, application metadata, signing details, and distribution settings. | [Tool](/guides/tools/customize-tools) |
-| `get-build-size-analysis` | Get a mobile artifact's current size-analysis state, metrics, components, insights, and optional base-build comparisons. | [Tool](/guides/tools/customize-tools) |
-| `get-codeowners-configuration` | Get one project's CODEOWNERS text, mapping reference and owner-resolution diagnostics. | [Tool](/guides/tools/customize-tools) |
-| `get-cron-monitor` | Get a cron monitor's schedule, ownership, lifecycle and environment health, optionally constrained to a project. | [Tool](/guides/tools/customize-tools) |
-| `get-current-credentials` | Inspect the API version, scopes granted to the connection, and a summary of the authenticated user. Does not return credential secrets. | [Tool](/guides/tools/customize-tools) |
-| `get-current-user` | Get the connected user's profile, account state, email verification, preferences, SSO identities, and two-factor authenticator metadata. This cannot retrieve another user's account. | [Tool](/guides/tools/customize-tools) |
-| `get-custom-inbound-filter` | Get an experimental custom filter's conditions, activation and legacy restrictions. | [Tool](/guides/tools/customize-tools) |
-| `get-custom-integration` | Get a custom integration by ID or slug, including permissions and structured UI configuration, without returning credentials. | [Tool](/guides/tools/customize-tools) |
-| `get-dashboard` | Retrieve a custom dashboard's saved settings, widgets and query definitions without executing its queries. | [Tool](/guides/tools/customize-tools) |
-| `get-event-attachment` | Get one event attachment's metadata without downloading its contents. Requires the event-attachments organization feature. | [Tool](/guides/tools/customize-tools) |
-| `get-event-location` | Locate an event's project and issue within an organization and return its diagnostic summary. | [Tool](/guides/tools/customize-tools) |
-| `get-event-source-map-debug` | Get source-map processing diagnostics for an event, including debug-ID, release-artifact, and scraping outcomes per frame. | [Tool](/guides/tools/customize-tools) |
-| `get-explore-event-timeseries` | Get one or more Explore aggregates over time, optionally grouped, compared with an offset period, or filled and smoothed. | [Tool](/guides/tools/customize-tools) |
-| `get-feature-flag-log` | Get a historical feature flag change record by its organization-scoped ID. | [Tool](/guides/tools/customize-tools) |
-| `get-integration` | Get an organization's installed integration by its known ID. | [Tool](/guides/tools/customize-tools) |
-| `get-integration-channel-validation` | Check whether a messaging channel exists for an installed integration. | [Tool](/guides/tools/customize-tools) |
-| `get-issue` | Get an issue's triage state, occurrence counts, assignment, activity, tags, and release context. | [Tool](/guides/tools/customize-tools) |
-| `get-issue-by-short-id` | Resolve a human-readable issue short ID to its internal issue ID, project, and issue summary. | [Tool](/guides/tools/customize-tools) |
-| `get-issue-event` | Get a specific, latest, oldest, or recommended issue event with diagnostic entries and optional LLM rendering. | [Tool](/guides/tools/customize-tools) |
-| `get-issue-tag` | Get an issue tag's summary counts and top values, optionally scoped to environments. | [Tool](/guides/tools/customize-tools) |
-| `get-issue-tracker-config` | Get the integration-specific form fields required to create or link a tracker issue for a Sentry issue. | [Tool](/guides/tools/customize-tools) |
-| `get-latest-base-snapshot` | Find the most recent base Snapshot for an application, optionally restricted to a branch and project, including image download URLs. | [Tool](/guides/tools/customize-tools) |
-| `get-latest-installable-build` | Find the latest installable build matching application and distribution filters, optionally identifying the current build for update-check context. | [Tool](/guides/tools/customize-tools) |
-| `get-monitor` | Get one monitor's identity, state, ownership, detection configuration, sources and connected alerts. | [Tool](/guides/tools/customize-tools) |
-| `get-organization` | Get an organization's identity, lifecycle status, access, and membership security settings. | [Tool](/guides/tools/customize-tools) |
-| `get-organization-event-statistics` | Get grouped ingestion quantities or occurrence totals and their time series for an organization time range. | [Tool](/guides/tools/customize-tools) |
-| `get-organization-flamegraph` | Get an aggregated profiling flamegraph from transactions, profiles, functions or spans, optionally including aggregated function metrics. | [Tool](/guides/tools/customize-tools) |
-| `get-organization-member` | Get an organization membership or approved pending invitation with team roles, restrictions, and available role choices. | [Tool](/guides/tools/customize-tools) |
-| `get-profile` | Get one stored profile's metadata, sampled stack data and associated release when present. | [Tool](/guides/tools/customize-tools) |
-| `get-profile-chunks` | Get continuous-profiling data for one profiler in one project over an explicit time range. | [Tool](/guides/tools/customize-tools) |
-| `get-project` | Get project identity, teams, access, lifecycle and configuration without exposing security-report tokens. | [Tool](/guides/tools/customize-tools) |
-| `get-project-client-key` | Get a known client key's ingestion credentials, error cap, and JavaScript loader configuration. | [Tool](/guides/tools/customize-tools) |
-| `get-project-environment` | Get an environment's identifier, exact name, and hidden state in a specified project. | [Tool](/guides/tools/customize-tools) |
-| `get-project-event` | Get an error event's diagnostic entries and context using its project and client event ID. | [Tool](/guides/tools/customize-tools) |
-| `get-project-event-counts` | Get a bounded event-count time series for received, rejected, generated, or blacklisted project events. | [Tool](/guides/tools/customize-tools) |
-| `get-project-event-statistics` | Get summarized event-ingestion statistics by project for one organization time range. | [Tool](/guides/tools/customize-tools) |
-| `get-project-ownership-configuration` | Get ownership rule text and automatic assignment settings for a project. | [Tool](/guides/tools/customize-tools) |
-| `get-project-release-setup-progress` | Get cached release-tagging, repository, commit-association and deployment setup indicators for a project. | [Tool](/guides/tools/customize-tools) |
-| `get-project-symbol-source` | Get the nonsecret configuration of one custom symbol source by project-scoped ID. | [Tool](/guides/tools/customize-tools) |
-| `get-release` | Get a release by exact version, optionally with project-specific health and adoption context. | [Tool](/guides/tools/customize-tools) |
-| `get-release-file` | Get metadata for one release artifact without downloading bytes. | [Tool](/guides/tools/customize-tools) |
-| `get-release-session-statistics` | Query bounded session health totals and time series grouped by project, release, environment or session status. | [Tool](/guides/tools/customize-tools) |
-| `get-replay` | Get one replay's timing, application context, linked errors and traces, clicked element attributes and counters. | [Tool](/guides/tools/customize-tools) |
-| `get-replay-counts` | Get replay counts for issue, transaction or replay targets selected by a Sentry query. | [Tool](/guides/tools/customize-tools) |
-| `get-replay-deletion-job` | Get a replay deletion job's current reported state, stored selection and aggregate deletion count. | [Tool](/guides/tools/customize-tools) |
-| `get-replay-recording-segment` | Get a known recording segment's identity and storage instant. This endpoint returns segment metadata, not its recording events. | [Tool](/guides/tools/customize-tools) |
-| `get-saved-query` | Retrieve a saved Discover query's fields, filtering, visualization and time selection without executing it. | [Tool](/guides/tools/customize-tools) |
-| `get-scim-member` | Get an organization member's SCIM identity, role, compatibility active flag, and email entries. | [Tool](/guides/tools/customize-tools) |
-| `get-scim-resource-type` | Get the discovery definition of the SCIM User or Group resource type. | [Tool](/guides/tools/customize-tools) |
-| `get-scim-schema` | Get a supported SCIM schema definition and its extensible attribute descriptors. | [Tool](/guides/tools/customize-tools) |
-| `get-scim-service-provider-config` | Inspect the SCIM protocol features, advertised limits, and authentication schemes available for an organization. | [Tool](/guides/tools/customize-tools) |
-| `get-scim-team` | Get a team's SCIM identity and provider-returned membership, limited to 10,000 members. | [Tool](/guides/tools/customize-tools) |
-| `get-seer-issue-fix` | Get an issue's current Seer fix state, optionally with a Markdown or XML rendering. This API is experimental. | [Tool](/guides/tools/customize-tools) |
-| `get-service-hook` | Inspect an existing hook's destination, subscribed events and status without exposing its signing secret. | [Tool](/guides/tools/customize-tools) |
-| `get-size-analysis-status-check-rules` | Get a project's current size-analysis enforcement setting and normalized threshold rules, including parsed build filters. | [Tool](/guides/tools/customize-tools) |
-| `get-snapshot` | Get a Snapshot's state, categorized image comparisons, counts, VCS context, and approvals. | [Tool](/guides/tools/customize-tools) |
-| `get-snapshot-image` | Get a Snapshot image's head and base metadata, download URLs, comparison result, and previous filename for renames. | [Tool](/guides/tools/customize-tools) |
-| `get-snapshot-status-check-rules` | Get a project's current Snapshot status-check enforcement setting and the unapproved change types that fail checks. | [Tool](/guides/tools/customize-tools) |
-| `get-spike-protection-notification-action` | Inspect a known Spike Protection notification action's project, service, integration, and target configuration without changing delivery. | [Tool](/guides/tools/customize-tools) |
-| `get-stack-trace-source-link` | Resolve a stack trace frame to a source repository URL using project code mappings and connected integrations. | [Tool](/guides/tools/customize-tools) |
-| `get-team` | Get a team's identity, membership and access context, and linked external teams. | [Tool](/guides/tools/customize-tools) |
-| `get-trace` | Retrieve a trace's nested spans, related errors and occurrences, and optional uptime checks. | [Tool](/guides/tools/customize-tools) |
-| `get-trace-item-statistics` | Compute one page of attribute distributions over up to 1000 matching spans or occurrences. | [Tool](/guides/tools/customize-tools) |
-| `get-trace-metadata` | Retrieve counts and operation/transaction breakdowns for a known trace, optionally including uptime counts. | [Tool](/guides/tools/customize-tools) |
-| `list-ai-conversations` | List one page of AI conversation summaries with usage, failures, recorded previews and trace references. | [Tool](/guides/tools/customize-tools) |
-| `list-alerts` | List one page of organization alerts, optionally filtered by project, query, alert IDs or connected monitor IDs. | [Tool](/guides/tools/customize-tools) |
-| `list-code-mappings` | List one page of accessible organization code mappings, optionally filtered by projects or integration. | [Tool](/guides/tools/customize-tools) |
-| `list-code-owner-associations` | List CODEOWNERS association groups and missing-identity or access diagnostics for accessible projects. | [Tool](/guides/tools/customize-tools) |
-| `list-codeowners-configurations` | List a project's CODEOWNERS configurations and source text. | [Tool](/guides/tools/customize-tools) |
-| `list-cron-monitor-check-ins` | List one page of a cron monitor's historical check-ins, including job duration, timing and the configuration recorded with each check-in. | [Tool](/guides/tools/customize-tools) |
-| `list-cron-monitors` | List one page of cron monitor summaries, optionally filtered by projects, environments and owners. | [Tool](/guides/tools/customize-tools) |
-| `list-custom-inbound-filters` | List the experimental custom ingestion rules configured for a project. | [Tool](/guides/tools/customize-tools) |
-| `list-custom-integration-components` | List one page of prepared UI components for an organization's installed custom integrations, including issue-link forms. | [Tool](/guides/tools/customize-tools) |
-| `list-custom-integration-field-options` | List select-field choices from an installed custom integration, with optional search and dependent field values. | [Tool](/guides/tools/customize-tools) |
-| `list-custom-integration-installations` | List one page of custom integration installations in an organization. | [Tool](/guides/tools/customize-tools) |
-| `list-custom-integration-issue-links` | List one page of custom integration issue links for a Sentry issue. | [Tool](/guides/tools/customize-tools) |
-| `list-custom-integrations` | List custom integrations created by an organization, including permissions and structured UI configuration, without exposing credentials. | [Tool](/guides/tools/customize-tools) |
-| `list-dashboards` | List one page of an organization's custom dashboard summaries, with title, ownership, favorite and visibility filters. | [Tool](/guides/tools/customize-tools) |
-| `list-data-filters` | List built-in inbound data filter states, preserving the full legacy-browser selection. | [Tool](/guides/tools/customize-tools) |
-| `list-data-forwarders` | List organization event-data forwarders, enrolled projects, and project-specific effective destination settings, excluding destination credentials. | [Tool](/guides/tools/customize-tools) |
-| `list-debug-files` | List one page of project debug-file metadata with optional substring, debug ID, code ID and format filters. | [Tool](/guides/tools/customize-tools) |
-| `list-event-attachments` | List one page of attachment metadata for an event, optionally matching a filename or screenshot kind. Requires the event-attachments organization feature. | [Tool](/guides/tools/customize-tools) |
-| `list-feature-flag-logs` | List one page of recorded feature flag creations, updates and deletions for an organization. | [Tool](/guides/tools/customize-tools) |
-| `list-feature-flags` | List feature-flag keys observed through Sentry's flag discovery backend, not flags in an external configuration service. | [Tool](/guides/tools/customize-tools) |
-| `list-integration-channels` | List messaging channels available through an installed integration, preserving any provider warning. | [Tool](/guides/tools/customize-tools) |
-| `list-integration-providers` | List available integration provider types, features, and setup metadata for an organization. | [Tool](/guides/tools/customize-tools) |
-| `list-integration-repositories` | List repositories available through an integration, optionally filtering by name, installation eligibility, and installation access. | [Tool](/guides/tools/customize-tools) |
-| `list-integrations` | List one page of organization integration installations, optionally filtered by provider and features. | [Tool](/guides/tools/customize-tools) |
-| `list-issue-events` | List one page of error events associated with an issue, optionally including full diagnostic entries and deterministic sampling. | [Tool](/guides/tools/customize-tools) |
-| `list-issue-hashes` | List one page of an issue's grouping signatures and latest event context. | [Tool](/guides/tools/customize-tools) |
-| `list-issue-tag-values` | List one provider page of values associated with an issue tag, in a chosen native sort order. | [Tool](/guides/tools/customize-tools) |
-| `list-issue-tracker-integrations` | List one page of tracker integrations and their external issues linked to a Sentry issue. | [Tool](/guides/tools/customize-tools) |
-| `list-issue-views` | List one page of custom issue views visible to the connected organization member. | [Tool](/guides/tools/customize-tools) |
-| `list-issues` | List one page of organization issues, optionally matching a Sentry query, projects, environments, or saved view. | [Tool](/guides/tools/customize-tools) |
-| `list-monitors` | List one page of an organization's monitors, optionally filtered by project, ownership query, type, identity or enabled state. | [Tool](/guides/tools/customize-tools) |
-| `list-organization-client-keys` | List one page of client-key inventory across projects, including public SDK DSNs and ingestion limits but excluding secret credentials. | [Tool](/guides/tools/customize-tools) |
-| `list-organization-environments` | List an organization's environment catalog, optionally selecting visible, hidden, or all environments. | [Tool](/guides/tools/customize-tools) |
-| `list-organization-members` | List one page of organization memberships, including approved invitations awaiting acceptance. | [Tool](/guides/tools/customize-tools) |
-| `list-organization-projects` | List one page of organization projects, optionally filtered by name or slug. | [Tool](/guides/tools/customize-tools) |
-| `list-organization-repositories` | List one page of connected version-control repositories with optional name, status, integration, and code-review settings choices. | [Tool](/guides/tools/customize-tools) |
-| `list-organization-trusted-relays` | List the organization's observed trusted Relays with public keys, software versions, and first/last-seen instants. | [Tool](/guides/tools/customize-tools) |
-| `list-organizations` | List one page of organizations visible to the connected user in the connection's Sentry region, with optional ownership and query filters. | [Tool](/guides/tools/customize-tools) |
-| `list-project-client-keys` | List one page of a project's client keys and ingestion configuration. | [Tool](/guides/tools/customize-tools) |
-| `list-project-environments` | List a project's environments and their project-specific hidden state. | [Tool](/guides/tools/customize-tools) |
-| `list-project-events` | List one provider-sized page of a project's error events, optionally including full diagnostic entries and deterministic sampling. | [Tool](/guides/tools/customize-tools) |
-| `list-project-members` | List active organization memberships belonging to teams assigned to a project, not observed application users. | [Tool](/guides/tools/customize-tools) |
-| `list-project-repositories` | List repository associations for a project, optionally including code-path mapping counts. | [Tool](/guides/tools/customize-tools) |
-| `list-project-symbol-sources` | List nonsecret custom symbol-source configuration for a project, including existing cloud and App Store Connect sources. | [Tool](/guides/tools/customize-tools) |
-| `list-project-tag-values` | List one page of values associated with a project tag key, optionally containing a substring. | [Tool](/guides/tools/customize-tools) |
-| `list-project-teams` | List one page of teams that have access to a project. | [Tool](/guides/tools/customize-tools) |
-| `list-project-user-reports` | List one page of legacy event-associated User Reports; excludes modern Feedback Widget submissions. | [Tool](/guides/tools/customize-tools) |
-| `list-project-users` | List one page of application end users observed in a project's events, optionally matching Sentry user criteria. | [Tool](/guides/tools/customize-tools) |
-| `list-release-changed-files` | List source paths changed by a release's commits, distinct from uploaded release artifacts. | [Tool](/guides/tools/customize-tools) |
-| `list-release-commits` | List one page of commits associated with a release, optionally through a project context. | [Tool](/guides/tools/customize-tools) |
-| `list-release-deploys` | List one page of recorded deploys for an exact release version. | [Tool](/guides/tools/customize-tools) |
-| `list-release-files` | List one page of uploaded release-file metadata with optional partial-name and exact-checksum filters. | [Tool](/guides/tools/customize-tools) |
-| `list-release-threshold-statuses` | List experimental derived release-threshold statuses for a specified time range, optionally filtered by projects, releases and environments. | [Tool](/guides/tools/customize-tools) |
-| `list-releases` | List one page of organization releases with optional project, environment, creation-time, version, lifecycle, health, and ranking criteria. | [Tool](/guides/tools/customize-tools) |
-| `list-replay-clicks` | List one page of a replay's clicked RRWeb DOM node IDs and click instants in time order. | [Tool](/guides/tools/customize-tools) |
-| `list-replay-deletion-jobs` | List a project's reported replay deletion jobs with their stored selections, states and aggregate deletion counts. | [Tool](/guides/tools/customize-tools) |
-| `list-replay-issue-ids` | Return associated issue IDs rather than replay counts for targets selected by a Sentry query. | [Tool](/guides/tools/customize-tools) |
-| `list-replay-recording-segments` | List one page of replay recording segments, each containing its recording event objects. | [Tool](/guides/tools/customize-tools) |
-| `list-replay-selectors` | List one page of an organization's clicked-element selectors, element attributes and dead-click/rage-click counts. | [Tool](/guides/tools/customize-tools) |
-| `list-replay-viewers` | List the Sentry users who have viewed a replay, with identity, profile and account-state information returned by Sentry. | [Tool](/guides/tools/customize-tools) |
-| `list-replays` | List one page of organization replays with application context, timing, linked errors and traces, and replay statistics. | [Tool](/guides/tools/customize-tools) |
-| `list-repository-commits` | List one page of commits known to Sentry for a repository, with author and linked pull-request summaries. | [Tool](/guides/tools/customize-tools) |
-| `list-saved-queries` | List one page of saved Discover query definitions, optionally filtered by name. | [Tool](/guides/tools/customize-tools) |
-| `list-scim-members` | List one page of organization SCIM members, optionally selected by an equality criterion. | [Tool](/guides/tools/customize-tools) |
-| `list-scim-resource-types` | List the User and Group SCIM discovery definitions supported by an organization. | [Tool](/guides/tools/customize-tools) |
-| `list-scim-teams` | List one page of organization teams, optionally selected by SCIM equality criteria. Membership is omitted; get one team to inspect its returned member set. | [Tool](/guides/tools/customize-tools) |
-| `list-seer-models` | List AI model names currently used in production by Seer in the connection's region. | [Tool](/guides/tools/customize-tools) |
-| `list-service-hooks` | Audit one page of existing project service hooks without registering notification delivery. | [Tool](/guides/tools/customize-tools) |
-| `list-spike-protection-notification-actions` | Inspect an organization's existing Spike Protection notification-action configuration, optionally filtered by project. | [Tool](/guides/tools/customize-tools) |
-| `list-stack-trace-prefixes` | List ranked directory prefixes from project stack traces and existing mappings to help configure code mappings. | [Tool](/guides/tools/customize-tools) |
-| `list-tags` | List observed tag keys for an organization's selected projects, environments, dataset and time range, retaining available value statistics. | [Tool](/guides/tools/customize-tools) |
-| `list-team-members` | List one page of a team's organization members, excluding members with pending invites. | [Tool](/guides/tools/customize-tools) |
-| `list-team-projects` | List one page of projects bound to a team with project identity, platform, environment and access context. | [Tool](/guides/tools/customize-tools) |
-| `list-teams` | List one page of teams in an organization, optionally filtered by name or slug. | [Tool](/guides/tools/customize-tools) |
-| `list-trace-item-attributes` | List one page of typed attribute keys for spans, logs or another trace-item dataset, with optional search and metadata. | [Tool](/guides/tools/customize-tools) |
-| `list-trace-metrics` | List observed trace metric names, instrument types, units, window counts, last-seen instants and optional authored context. | [Tool](/guides/tools/customize-tools) |
-| `list-user-teams` | List teams accessible to the connected user in one organization; accessible teams are not necessarily joined teams. | [Tool](/guides/tools/customize-tools) |
-| `remove-custom-integration-issue-link` | Remove a custom integration's association with a Sentry issue without deleting the external issue. | [Tool](/guides/tools/customize-tools) |
-| `remove-issue-tracker-link` | Remove a tracker issue association from a Sentry issue without deleting the external ticket. | [Tool](/guides/tools/customize-tools) |
-| `remove-member-from-team` | Remove an organization member's team association without deleting the organization member or team. | [Tool](/guides/tools/customize-tools) |
-| `remove-organization-member` | Remove a person's membership or pending invitation from an organization without deleting their Sentry user account. | [Tool](/guides/tools/customize-tools) |
-| `remove-scim-team-member` | Remove a member's team association without deleting the organization member. | [Tool](/guides/tools/customize-tools) |
-| `remove-service-span-star` | Remove a service span's personal star for the connected user without deleting telemetry. | [Tool](/guides/tools/customize-tools) |
-| `remove-team-from-project` | Revoke a team's project access association without deleting the team or project. | [Tool](/guides/tools/customize-tools) |
-| `restore-organization` | Cancel pending organization deletion before deletion completes. | [Tool](/guides/tools/customize-tools) |
-| `restore-release` | Reopen an archived release by changing its status to open; does not recover deleted releases. | [Tool](/guides/tools/customize-tools) |
-| `search-explore-events` | Query one page of Explore rows or grouped aggregates with chosen fields, equations and search conditions. | [Tool](/guides/tools/customize-tools) |
-| `update-alert` | Partially modify an alert's name, owner, environment, firing frequency, monitor connections, triggers and filtered actions. | [Tool](/guides/tools/customize-tools) |
-| `update-code-mapping` | Replace the required project, repository, and path settings of an existing code mapping. | [Tool](/guides/tools/customize-tools) |
-| `update-codeowners-configuration` | Partially change CODEOWNERS text or the associated code mapping. | [Tool](/guides/tools/customize-tools) |
-| `update-cron-monitor` | Partially modify a cron monitor's name, instrumentation slug, project association, schedule, ownership, lifecycle or incident settings. | [Tool](/guides/tools/customize-tools) |
-| `update-custom-inbound-filter` | Partially change an experimental custom ingestion rule while preserving omitted settings and enforcing legacy restrictions. | [Tool](/guides/tools/customize-tools) |
-| `update-custom-integration` | Update a custom integration's name, API permissions, UI components and other non-notification settings. Requires authority over the owning organization. | [Tool](/guides/tools/customize-tools) |
-| `update-dashboard` | Partially modify dashboard settings and, when supplied, replace its saved widget collection including layout, queries and edit permissions. | [Tool](/guides/tools/customize-tools) |
-| `update-data-filter` | Change a built-in inbound filter toggle or replace the complete legacy-browser selection. | [Tool](/guides/tools/customize-tools) |
-| `update-data-forwarder-project-override` | Create or modify a project's non-secret forwarding overrides and explicit enabled state without changing organization-wide destination credentials. | [Tool](/guides/tools/customize-tools) |
-| `update-external-team` | Replace identity settings for an existing external team link within a Sentry team. | [Tool](/guides/tools/customize-tools) |
-| `update-external-user` | Replace the required identity settings of an existing external user link. | [Tool](/guides/tools/customize-tools) |
-| `update-issue` | Partially update one issue's assignment, priority, lifecycle, resolution conditions, visibility, and connected-member triage flags. | [Tool](/guides/tools/customize-tools) |
-| `update-issue-to-discarded` | Request Sentry's discard lifecycle for a single issue, distinct from ordinary deletion or ignored status. | [Tool](/guides/tools/customize-tools) |
-| `update-monitor` | Partially modify an existing monitor's common settings and type-specific detection configuration without changing its identity or kind. | [Tool](/guides/tools/customize-tools) |
-| `update-organization` | Partially update organization identity, security, privacy, Relay, replay-access, and feature settings. Supplied collection settings replace those collections. | [Tool](/guides/tools/customize-tools) |
-| `update-organization-member-roles` | Partially update a member's organization role and selected team-role assignments. | [Tool](/guides/tools/customize-tools) |
-| `update-project` | Partially change project identity, ingestion, privacy, grouping, email, sampling, Seer and preproduction settings. Security credentials are preserved internally, never accepted as inputs. | [Tool](/guides/tools/customize-tools) |
-| `update-project-client-key` | Partially modify a client key's name, activation state, error cap, and JavaScript loader settings. | [Tool](/guides/tools/customize-tools) |
-| `update-project-environment` | Hide or show one existing environment in a project without renaming or deleting it. | [Tool](/guides/tools/customize-tools) |
-| `update-project-ownership-configuration` | Partially modify project ownership rules, fallback ownership, assignment mode, and CODEOWNERS synchronization. | [Tool](/guides/tools/customize-tools) |
-| `update-project-preferences` | Modify the subset of project bookmark, Seer, and preproduction preferences explicitly writable with project:read permission. | [Tool](/guides/tools/customize-tools) |
-| `update-project-symbol-source` | Replace the configuration of an existing unauthenticated HTTP symbol source while preserving its ID. | [Tool](/guides/tools/customize-tools) |
-| `update-release` | Partially update release references, URL, go-live time, or commit associations without renaming the version. | [Tool](/guides/tools/customize-tools) |
-| `update-release-file` | Change a release artifact's reference name/full path; does not replace bytes, distribution or headers. | [Tool](/guides/tools/customize-tools) |
-| `update-repository-settings` | Partially update code review enablement or review triggers for one repository. | [Tool](/guides/tools/customize-tools) |
-| `update-saved-query` | Partially change a saved Discover definition without executing it or resetting unrelated settings. | [Tool](/guides/tools/customize-tools) |
-| `update-scim-team` | Change a SCIM team's slug without replacing its membership. | [Tool](/guides/tools/customize-tools) |
-| `update-scim-team-members` | Replace a team's entire member set with the explicitly supplied set, including an empty set. | [Tool](/guides/tools/customize-tools) |
-| `update-team` | Partially modify a team's display name or organization-scoped slug, preserving omitted attributes. | [Tool](/guides/tools/customize-tools) |
-| `update-team-member-role` | Change an existing team member's team-level role to contributor or admin. | [Tool](/guides/tools/customize-tools) |
-| `upload-release-file` | Upload exact file bytes to a release with optional project context, distribution, and artifact headers. | [Tool](/guides/tools/customize-tools) |
-| `upload-snapshot` | Upload a Snapshot's application and image metadata, optionally with VCS context that can trigger a comparison against a matching base Snapshot. | [Tool](/guides/tools/customize-tools) |
-| `upsert-custom-integration-issue-link` | Create or update a Sentry custom integration association using an existing external issue reference, without invoking an app create/link form. | [Tool](/guides/tools/customize-tools) |
+| `add-member-to-team` | Add an organization member to a team. | [Tool](/guides/tools/customize-tools) |
+| `add-team-to-project` | Assign an additional team to a project. | [Tool](/guides/tools/customize-tools) |
+| `bulk-delete-issues` | Permanently delete a set of issues by their IDs. | [Tool](/guides/tools/customize-tools) |
+| `bulk-update-issues` | Update the given field(s) on up to 1000 issues at once, selected by id or by the current search query. | [Tool](/guides/tools/customize-tools) |
+| `create-alert-rule` | Create a new alert rule. | [Tool](/guides/tools/customize-tools) |
+| `create-monitor` | Create a new cron monitor for a project. | [Tool](/guides/tools/customize-tools) |
+| `create-project-key` | Create an additional client key (DSN) for a project. | [Tool](/guides/tools/customize-tools) |
+| `create-project` | Create a new project bound to a team | [Tool](/guides/tools/customize-tools) |
+| `create-release-deploy` | Record a new deploy of a release to an environment. | [Tool](/guides/tools/customize-tools) |
+| `create-release` | Create a new release, optionally attaching commits | [Tool](/guides/tools/customize-tools) |
+| `create-team` | Create a new team in a Sentry organization. | [Tool](/guides/tools/customize-tools) |
+| `delete-alert-rule` | Delete an alert rule. | [Tool](/guides/tools/customize-tools) |
+| `delete-issue` | Permanently delete an issue. | [Tool](/guides/tools/customize-tools) |
+| `delete-monitor` | Delete a monitor. | [Tool](/guides/tools/customize-tools) |
+| `delete-project-key` | Delete a project key (DSN). | [Tool](/guides/tools/customize-tools) |
+| `delete-project` | Delete a project. | [Tool](/guides/tools/customize-tools) |
+| `delete-release` | Delete a release. | [Tool](/guides/tools/customize-tools) |
+| `delete-team` | Delete a team | [Tool](/guides/tools/customize-tools) |
+| `get-alert-rule` | Retrieve a single alert rule. | [Tool](/guides/tools/customize-tools) |
+| `get-issue-event` | Retrieve a single event belonging to an issue, with full payload (message, exception, stacktrace, tags, user, contexts). | [Tool](/guides/tools/customize-tools) |
+| `get-issue-tag` | Get aggregate info for one tag key on an issue (unique/total value counts, top values). | [Tool](/guides/tools/customize-tools) |
+| `get-issue` | Retrieve details of a single Sentry issue, including its stats, comment/user-report counts and latest event context. | [Tool](/guides/tools/customize-tools) |
+| `get-monitor` | Retrieve a single monitor's details. | [Tool](/guides/tools/customize-tools) |
+| `get-organization-event-counts` | Get event counts for the organization grouped and time-bucketed by an arbitrary dimension (category, project, outcome, etc.). | [Tool](/guides/tools/customize-tools) |
+| `get-organization-member` | Retrieve a single organization member. | [Tool](/guides/tools/customize-tools) |
+| `get-organization-stats-summary` | Get accepted, filtered, and dropped event counts per project for the organization over a time window. | [Tool](/guides/tools/customize-tools) |
+| `get-organization` | Retrieve details for the connected Sentry organization. | [Tool](/guides/tools/customize-tools) |
+| `get-project-environment` | Retrieve a single project environment by name | [Tool](/guides/tools/customize-tools) |
+| `get-project-event` | Retrieve a single event's full payload by project and event ID | [Tool](/guides/tools/customize-tools) |
+| `get-project-key` | Retrieve a single project key (DSN). | [Tool](/guides/tools/customize-tools) |
+| `get-project` | Retrieve details of a single Sentry project | [Tool](/guides/tools/customize-tools) |
+| `get-release` | Retrieve a single release's details. | [Tool](/guides/tools/customize-tools) |
+| `get-team` | Retrieve a single team's details. | [Tool](/guides/tools/customize-tools) |
+| `invite-organization-member` | Invite a new member to a Sentry organization by email | [Tool](/guides/tools/customize-tools) |
+| `list-alert-rules` | List the organization's alert rules (Sentry's current public API models these as "alerts"/"workflows"). | [Tool](/guides/tools/customize-tools) |
+| `list-issue-events` | List the individual events that make up an issue (group). | [Tool](/guides/tools/customize-tools) |
+| `list-issue-tag-values` | List the distinct values seen for one tag key on an issue, with cursor pagination. | [Tool](/guides/tools/customize-tools) |
+| `list-monitor-checkins` | List check-in events recorded for a monitor. | [Tool](/guides/tools/customize-tools) |
+| `list-monitors` | List cron monitors for the organization, optionally filtered by project or environment. | [Tool](/guides/tools/customize-tools) |
+| `list-organization-environments` | List environment names known to the organization | [Tool](/guides/tools/customize-tools) |
+| `list-organization-issues` | List issues across a Sentry organization, optionally filtered by projects, environments, time window, or search query. | [Tool](/guides/tools/customize-tools) |
+| `list-organization-members` | List members of the organization. | [Tool](/guides/tools/customize-tools) |
+| `list-organizations` | List organizations accessible to the connected account. | [Tool](/guides/tools/customize-tools) |
+| `list-project-environments` | List a project's environments (including hidden ones only when requested). | [Tool](/guides/tools/customize-tools) |
+| `list-project-events` | List events ingested for a project, optionally windowed by time. | [Tool](/guides/tools/customize-tools) |
+| `list-project-issues` | List issues bound to a single project, with optional search query, sorting, and cursor pagination. | [Tool](/guides/tools/customize-tools) |
+| `list-project-keys` | List a project's client keys (DSNs). | [Tool](/guides/tools/customize-tools) |
+| `list-project-releases` | List releases associated with a single project. | [Tool](/guides/tools/customize-tools) |
+| `list-project-teams` | List the teams a project is assigned to. | [Tool](/guides/tools/customize-tools) |
+| `list-projects` | List all projects in a Sentry organization. | [Tool](/guides/tools/customize-tools) |
+| `list-release-commits` | List commits associated with a release. | [Tool](/guides/tools/customize-tools) |
+| `list-release-deploys` | List the deploys recorded for a release. | [Tool](/guides/tools/customize-tools) |
+| `list-release-files` | List source/asset files uploaded for a release. | [Tool](/guides/tools/customize-tools) |
+| `list-releases` | List releases for the organization. | [Tool](/guides/tools/customize-tools) |
+| `list-team-members` | List the members of a team. | [Tool](/guides/tools/customize-tools) |
+| `list-team-projects` | List a team's projects | [Tool](/guides/tools/customize-tools) |
+| `list-teams` | List all teams in a Sentry organization | [Tool](/guides/tools/customize-tools) |
+| `remove-member-from-team` | Remove an organization member from a team. | [Tool](/guides/tools/customize-tools) |
+| `remove-organization-member` | Remove a member from the organization. | [Tool](/guides/tools/customize-tools) |
+| `remove-team-from-project` | Unassign a team from a project, revoking its access | [Tool](/guides/tools/customize-tools) |
+| `update-alert-rule` | Update an alert rule's name, enabled state, config, or trigger/action wiring. | [Tool](/guides/tools/customize-tools) |
+| `update-issue` | Update an issue's status, assignment, bookmark, or subscription state. | [Tool](/guides/tools/customize-tools) |
+| `update-monitor` | Update a monitor's name, slug, or schedule config. | [Tool](/guides/tools/customize-tools) |
+| `update-organization-member` | Update a member's organization-level role and/or per-team roles. | [Tool](/guides/tools/customize-tools) |
+| `update-project-environment` | Hide or unhide a project environment. | [Tool](/guides/tools/customize-tools) |
+| `update-project-key` | Update a project key's name, rate limit, or active state. | [Tool](/guides/tools/customize-tools) |
+| `update-project` | Update a project's settings (name, slug, platform, bookmarked flag, digest delays, and more). Only submitted fields are changed. | [Tool](/guides/tools/customize-tools) |
+| `update-release` | Update a release's ref/url/dateReleased or commit list. | [Tool](/guides/tools/customize-tools) |
+| `update-team` | Update the slug, name, or other settings of a team. | [Tool](/guides/tools/customize-tools) |
+| `alert-rules` | Sync the organization's alert rules (workflows in Sentry's current public API) | [Sync](/guides/syncs/sync-functions) |
+| `events` | Sync events ingested per project, using time-window pagination | [Sync](/guides/syncs/sync-functions) |
+| `issues` | Sync issues (error groups) across all projects in the organization. | [Sync](/guides/syncs/sync-functions) |
+| `members` | Sync organization members. | [Sync](/guides/syncs/sync-functions) |
+| `monitors` | Sync cron monitors for a Sentry organization, including schedule configuration and nested monitor environments. | [Sync](/guides/syncs/sync-functions) |
+| `project-keys` | Sync all client keys (DSNs) across every project in the Sentry organization | [Sync](/guides/syncs/sync-functions) |
+| `projects` | Sync all projects in a Sentry organization, including their teams and environments. Full refresh; projects deleted in Sentry are removed from the cache. | [Sync](/guides/syncs/sync-functions) |
+| `releases` | Sync releases for the organization. | [Sync](/guides/syncs/sync-functions) |
+| `teams` | Sync all teams in the Sentry organization. | [Sync](/guides/syncs/sync-functions) |

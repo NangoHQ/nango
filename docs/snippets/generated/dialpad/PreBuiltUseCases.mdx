@@ -1,64 +1,12 @@
+### Users
+
+| Function name | Description | Type |
+| - | - | - |
+| `users` | Fetches a list of users from Dialpad | [Sync](/guides/syncs/sync-functions) |
+
 ### Others
 
 | Function name | Description | Type |
 | - | - | - |
-| `sync-call-center-operators` | User and room memberships in company call centers, with center-specific role and available duty information. | [Sync](/guides/syncs/sync-functions) |
-| `sync-call-centers` | Company call center inventory with identity, office, timezone, phone numbers, and enablement state. | [Sync](/guides/syncs/sync-functions) |
-| `sync-call-transcripts` | Make available AI transcripts for concluded calls visible to the connection, including speech, moments, speaker references, and spoken-at instants. | [Sync](/guides/syncs/sync-functions) |
-| `sync-calls` | Make concluded call records available with participants, lifecycle times, recordings, transcription, satisfaction data, and API Call Router audit information. Visibility follows the connection's user or company authority. | [Sync](/guides/syncs/sync-functions) |
-| `sync-contacts` | Make accessible company-shared and local contacts available as records with ownership and contact channels. | [Sync](/guides/syncs/sync-functions) |
-| `sync-departments` | Make department identity, office membership, local availability, phone numbers and principal call settings available as records. | [Sync](/guides/syncs/sync-functions) |
-| `sync-offices` | A dataset of offices visible to the connection, with identity, lifecycle, numbers, timezone and local operating hours. Company-wide visibility requires company-administrator authority. | [Sync](/guides/syncs/sync-functions) |
-| `sync-phone-numbers` | Company phone-number inventory with type, assignment, office/company references and port-out state. Requires company administrator authority. | [Sync](/guides/syncs/sync-functions) |
-| `sync-sms-opt-outs` | Make company SMS opt-out and opted-back-in entries available as replicated records with their restriction scope and transition instant. Requires company-admin access. | [Sync](/guides/syncs/sync-functions) |
-| `sync-users` | Make company users' identity, contact, billing-license, lifecycle and administrative membership data available as replicated records. | [Sync](/guides/syncs/sync-functions) |
-| `add-blocked-number` | Block inbound calls and texts from one phone number for every user in the company. Reversible by removing the block. | [Tool](/guides/tools/customize-tools) |
-| `add-call-center-operator` | Add a user to a call center with role, skill, licensing, and phone-number-retention choices. | [Tool](/guides/tools/customize-tools) |
-| `add-labels-to-call` | Attach labels to one call, retaining existing labels and avoiding duplicate labels. This cannot remove labels. | [Tool](/guides/tools/customize-tools) |
-| `add-participant-to-call` | Add another participant to a call by telephone number or Dialpad target with a primary telephone number. | [Tool](/guides/tools/customize-tools) |
-| `cancel-call` | End a live call without deleting its call history. | [Tool](/guides/tools/customize-tools) |
-| `cancel-scheduled-message` | Cancel a pending scheduled message so it will not be sent at its scheduled time. | [Tool](/guides/tools/customize-tools) |
-| `create-call` | Initiate an outbound call through a user's active Dialpad devices, optionally as a consultation call. | [Tool](/guides/tools/customize-tools) |
-| `create-callback` | Request a callback to a telephone number by an operator in a call center, joining that center's normal queue. | [Tool](/guides/tools/customize-tools) |
-| `create-contact` | Create a company-shared contact or a local contact owned by a specified user. | [Tool](/guides/tools/customize-tools) |
-| `create-recording-share-link` | Create a listening or download link for a call recording, administrative call recording or voicemail with an explicit privacy choice. | [Tool](/guides/tools/customize-tools) |
-| `create-scheduled-message` | Schedule an SMS/MMS to phone recipients or a message to a Dialpad channel at a future instant. | [Tool](/guides/tools/customize-tools) |
-| `create-statistics-export` | Start an asynchronous company, office, or target statistics export, including call-record time windows and custom-moment occurrence records. | [Tool](/guides/tools/customize-tools) |
-| `create-user` | Provision a user in an office with a billing license and optional automatic number assignment. | [Tool](/guides/tools/customize-tools) |
-| `delete-contact` | Delete a contact by ID and return the contact information in the provider's deletion response. Recovery is undocumented. | [Tool](/guides/tools/customize-tools) |
-| `delete-user` | Delete a user account by identifier. Recovery and associated-data retention are not documented. | [Tool](/guides/tools/customize-tools) |
-| `get-call` | Get detailed information for one concluded call, including recordings, transcription, satisfaction data, and API Call Router exchanges. | [Tool](/guides/tools/customize-tools) |
-| `get-call-ai-recap` | Get a call's AI summary, purposes, disposition, action items, and recap metadata in a selected summary format. | [Tool](/guides/tools/customize-tools) |
-| `get-call-center` | Get a call center's hours, routing, queue, recording, alert, and intelligence configuration. | [Tool](/guides/tools/customize-tools) |
-| `get-call-center-status` | Get live availability, available and on-duty operator counts, queued calls, and longest wait. | [Tool](/guides/tools/customize-tools) |
-| `get-call-transcript` | Get a call's AI transcript, preserving spoken lines, speaker references, and AI moments. | [Tool](/guides/tools/customize-tools) |
-| `get-company` | Get the connected company's identity, enablement, pricing tier and available AI settings. | [Tool](/guides/tools/customize-tools) |
-| `get-contact` | Get a shared or local contact by its Dialpad identifier. | [Tool](/guides/tools/customize-tools) |
-| `get-department` | Get a department's identity, local opening hours, and call-handling settings. | [Tool](/guides/tools/customize-tools) |
-| `get-office` | Get an office's identity, lifecycle state, telephone numbers, availability and local business hours. | [Tool](/guides/tools/customize-tools) |
-| `get-phone-number` | Get a company phone number's type, assignment and port-out state. Requires company administrator authority. | [Tool](/guides/tools/customize-tools) |
-| `get-statistics-export` | Get the current processing state and result-file URL of a statistics export request. | [Tool](/guides/tools/customize-tools) |
-| `get-user` | Get a user's profile, contact details, memberships, presence, lifecycle, and voicemail settings. | [Tool](/guides/tools/customize-tools) |
-| `list-call-center-operators` | List user and room operator memberships, roles, and duty information for one call center. | [Tool](/guides/tools/customize-tools) |
-| `list-call-center-queue` | List one page of waiting calls and callbacks, including unanswered ringing calls, oldest queued first. | [Tool](/guides/tools/customize-tools) |
-| `list-call-centers` | List one page of company call center inventory, optionally filtered by office and name substring. | [Tool](/guides/tools/customize-tools) |
-| `list-call-labels` | List company call label text up to a requested maximum in one response. | [Tool](/guides/tools/customize-tools) |
-| `list-calls` | List one page of concluded calls, newest call start first, with optional start-time and target filters. | [Tool](/guides/tools/customize-tools) |
-| `list-contacts` | List one page of company-shared or user-local contacts, optionally filtered by name. | [Tool](/guides/tools/customize-tools) |
-| `list-departments` | List one page of departments, optionally filtered by office or a substring of their name. | [Tool](/guides/tools/customize-tools) |
-| `list-offices` | List one page of offices visible to the connected user, optionally restricted to active offices. | [Tool](/guides/tools/customize-tools) |
-| `list-phone-numbers` | List one page of company phone-number inventory, optionally filtered by area code and assignment status. Requires company administrator authority. | [Tool](/guides/tools/customize-tools) |
-| `list-scheduled-messages` | List one page of active pending scheduled messages for a user; sent and deleted schedules are excluded. | [Tool](/guides/tools/customize-tools) |
-| `list-users` | List one page of company users with optional identity, lifecycle, and administrator filters. | [Tool](/guides/tools/customize-tools) |
-| `move-call` | Transfer a call to a telephone number, another ongoing call, a Dialpad target, or an operator within a target. | [Tool](/guides/tools/customize-tools) |
-| `remove-blocked-number` | Remove a company-wide phone-number block, restoring inbound calls and texts from that number under this blocking setting. | [Tool](/guides/tools/customize-tools) |
-| `remove-call-center-operator` | Remove a user's call center membership without changing or releasing licenses. | [Tool](/guides/tools/customize-tools) |
-| `search-contacts` | Search readable contacts using phone, email, name, group affinity or external identifiers, returning one page and stored external IDs. | [Tool](/guides/tools/customize-tools) |
-| `search-users` | Find one page of users matching a name, email, or phone-number query. | [Tool](/guides/tools/customize-tools) |
-| `send-sms` | Send text, or MMS with one attachment, to up to ten phone numbers or one Dialpad channel on behalf of a sender. | [Tool](/guides/tools/customize-tools) |
-| `send-user-screen-pop` | Open a record URL or native-app URI on a user's active Dialpad device. | [Tool](/guides/tools/customize-tools) |
-| `update-contact` | Modify supplied fields of an existing contact without changing its ownership. | [Tool](/guides/tools/customize-tools) |
-| `update-operator-duty-status` | Change a user's on-duty flag across all call centers to which the user belongs, optionally supplying a reason. | [Tool](/guides/tools/customize-tools) |
-| `update-user` | Partially modify a user's profile, ordered contact lists, license, lifecycle, office membership, and administrative privileges. | [Tool](/guides/tools/customize-tools) |
-| `update-user-do-not-disturb` | Set a user's do-not-disturb state globally or within a supported group. | [Tool](/guides/tools/customize-tools) |
-| `upsert-contact` | Create or update a shared contact using a stable company-scoped unique key. | [Tool](/guides/tools/customize-tools) |
+| `create-user` | Creates a user in Dialpad | [Tool](/guides/tools/customize-tools) |
+| `delete-user` | Deletes a user in Dialpad by email | [Tool](/guides/tools/customize-tools) |

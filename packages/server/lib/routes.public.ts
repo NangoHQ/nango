@@ -151,6 +151,7 @@ import { catalogCodeRateLimit } from './middleware/catalogCodeRateLimit.middlewa
 import { cliMaxVersion, cliMinVersion } from './middleware/cliVersionCheck.js';
 import { trackConnectionAuthorize } from './middleware/connectionAuthorize.middleware.js';
 import { connectSessionBrowserBinding } from './middleware/connectSessionBinding.middleware.js';
+import { requireCustomCode } from './middleware/custom-code.middleware.js';
 import { egressMeterMiddleware } from './middleware/egress-meter.middleware.js';
 import { apiAuth, envAuth } from './middleware/env-auth.js';
 import { withEnvironmentTarget } from './middleware/environment-target.middleware.js';
@@ -528,8 +529,8 @@ publicAPI
 
 // Deploy
 publicAPI.use('/sync', jsonContentTypeMiddleware);
-publicAPI.route('/sync/deploy').post(envAuth, auditFunctionDeployedCli, can('environment:deploy'), cliMinVersion('0.39.25'), postDeploy);
-publicAPI.route('/sync/deploy/confirmation').post(envAuth, can('environment:deploy'), cliMinVersion('0.39.25'), postDeployConfirmation);
+publicAPI.route('/sync/deploy').post(envAuth, auditFunctionDeployedCli, can('environment:deploy'), requireCustomCode, cliMinVersion('0.39.25'), postDeploy);
+publicAPI.route('/sync/deploy/confirmation').post(envAuth, can('environment:deploy'), requireCustomCode, cliMinVersion('0.39.25'), postDeployConfirmation);
 publicAPI.route('/sync/deploy/internal').post(envAuth, can('environment:deploy'), postDeployInternal);
 
 // CLI
@@ -567,16 +568,18 @@ publicAPI.use('/functions', jsonContentTypeMiddleware);
 
 publicAPI.route('/functions').get(envAuth, can('environment:functions:list'), getFunctions);
 
-publicAPI.route('/functions/compile').post(functionCompileAuth, postFunctionCompile);
-publicAPI.route('/functions/dryruns').post(functionDryrunAuth, postFunctionDryrun);
+publicAPI.route('/functions/compile').post(functionCompileAuth, requireCustomCode, postFunctionCompile);
+publicAPI.route('/functions/dryruns').post(functionDryrunAuth, requireCustomCode, postFunctionDryrun);
 publicAPI.route('/functions/dryruns/:id').get(functionDryrunAuth, getFunctionDryrun);
 publicAPI.route('/functions/dryruns/:id/result').post(functionDryrunResultAuth, postFunctionDryrunResult);
 publicAPI.route('/functions/deployments').post(envAuth, auditFunctionDeployedFromTemplate, can('environment:deploy'), postFunctionDeployment);
 publicAPI.route('/functions/deployments/:id').get(functionDeployAuth, getFunctionDeployment);
 publicAPI.route('/functions/deployments/:id/result').post(functionDeploymentResultAuth, postFunctionDeploymentResult);
 
-publicAPI.route('/functions/deployments/bundle/preview').post(envAuth, can('environment:deploy'), postFunctionDeploymentBundlePreview);
-publicAPI.route('/functions/deployments/bundle').post(envAuth, auditFunctionDeploymentBundle, can('environment:deploy'), postFunctionDeploymentBundle);
+publicAPI.route('/functions/deployments/bundle/preview').post(envAuth, can('environment:deploy'), requireCustomCode, postFunctionDeploymentBundlePreview);
+publicAPI
+    .route('/functions/deployments/bundle')
+    .post(envAuth, auditFunctionDeploymentBundle, can('environment:deploy'), requireCustomCode, postFunctionDeploymentBundle);
 
 publicAPI
     .route('/connections/:connectionId/functions/:functionUuid/invocations')

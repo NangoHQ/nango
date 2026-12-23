@@ -2,93 +2,91 @@
 
 | Function name | Description | Type |
 | - | - | - |
-| `sync-allowlist-entries` | Make rejection-allowlist entries available with email identity, explanation, and addition instant. Source results are capped at 1000 entries per filtered result; this dataset does not assert uncapped account coverage. | [Sync](/guides/syncs/sync-functions) |
-| `sync-email-rejections` | Make available email rejection entries exposed by Mandrill, including diagnostic text, renewal, expiration and sender/subaccount scope. Provider visibility is capped, so this is not a guaranteed complete inventory of large denylists. | [Sync](/guides/syncs/sync-functions) |
-| `sync-mailchimp-transactional-templates` | Mailchimp Transactional template records with draft and published content, sending defaults, timestamps and rendering-error state. | [Sync](/guides/syncs/sync-functions) |
-| `sync-messages` | Sync messages: make available recent email and SMS message summaries exposed by Mandrill search, including recipients, status, engagement counts and custom metadata. Constrained by searchable retention and capped provider visibility, not an all-time message archive. | [Sync](/guides/syncs/sync-functions) |
-| `sync-scheduled-emails` | Make available scheduled email identities, creation and scheduled-send instants, sender, recipient and subject. | [Sync](/guides/syncs/sync-functions) |
-| `sync-sender-domains` | Make registered sender domains and their stored ownership and DNS-authentication details available as replicated records. | [Sync](/guides/syncs/sync-functions) |
-| `sync-senders` | Make sending addresses, first-seen instants, and lifetime sending counters available as replicated records. | [Sync](/guides/syncs/sync-functions) |
-| `sync-subaccounts` | Make subaccount identities, sending status, manual quota configuration, and basic sending counters available as replicated records. The source collection exposes at most 1,000 subaccounts. | [Sync](/guides/syncs/sync-functions) |
-| `sync-tags` | Make user-defined tags available as replicated records with lifetime sending counters, reputation, confidence, and content-review metrics. | [Sync](/guides/syncs/sync-functions) |
-| `sync-templates` | Make account email templates available as records with draft and published content, sending defaults, labels and lifecycle metadata. | [Sync](/guides/syncs/sync-functions) |
-| `add-email-to-allowlist` | Add an email address to the rejection allowlist, automatically removing any existing denylist entry for that address. | [Tool](/guides/tools/customize-tools) |
-| `add-email-to-rejection-denylist` | Add a manually maintained, nonexpiring email rejection entry, optionally scoped to a subaccount. | [Tool](/guides/tools/customize-tools) |
-| `add-phone-to-sms-rejection-denylist` | Add a nonexpiring manual SMS rejection entry for a phone number, optionally limited to a subaccount. | [Tool](/guides/tools/customize-tools) |
-| `cancel-scheduled-email` | Cancel the pending send of one scheduled email without recalling already sent email. | [Tool](/guides/tools/customize-tools) |
-| `check-connection` | Check that Mandrill accepts the connected API key and responds to a lightweight ping. | [Tool](/guides/tools/customize-tools) |
-| `check-inbound-domain` | Ask Mandrill to check MX settings for an already configured inbound domain and return its status. | [Tool](/guides/tools/customize-tools) |
-| `check-sender-domain` | Refresh a sender domain's SPF and DKIM checks and return authentication details. A domain not already registered is registered automatically. | [Tool](/guides/tools/customize-tools) |
-| `check-tracking-domain` | Recheck an existing tracking domain's CNAME configuration and return verification and readiness status. | [Tool](/guides/tools/customize-tools) |
-| `create-dedicated-ip-pool` | Create a named dedicated IP pool. An existing pool with the same name is returned without modification. | [Tool](/guides/tools/customize-tools) |
-| `create-export-job` | Request an activity-history, rejection-allowlist, or rejection-denylist export and return the export-job metadata without waiting for the archive. | [Tool](/guides/tools/customize-tools) |
-| `create-inbound-domain` | Create an account inbound-domain configuration and return its reported MX status. This does not change DNS or register an external delivery destination. | [Tool](/guides/tools/customize-tools) |
-| `create-metadata-field` | Create an account-level custom metadata field to be indexed for message search, optionally with an activity-log display template. | [Tool](/guides/tools/customize-tools) |
-| `create-sender-domain` | Register a sender domain before sending and return its authentication and ownership-verification details. | [Tool](/guides/tools/customize-tools) |
-| `create-subaccount` | Create a customer- or purpose-specific subaccount with optional display text and a manual hourly sending quota. | [Tool](/guides/tools/customize-tools) |
-| `create-template` | Create an email template with HTML, plain text, sender defaults and labels, optionally publishing it immediately. | [Tool](/guides/tools/customize-tools) |
-| `create-tracking-domain` | Create an account tracking-domain configuration and return its CNAME verification and tracking readiness. | [Tool](/guides/tools/customize-tools) |
-| `delete-dedicated-ip-pool` | Delete an empty, non-default dedicated IP pool without deleting any IPs. | [Tool](/guides/tools/customize-tools) |
-| `delete-inbound-domain` | Delete an inbound-domain configuration. All mail stops routing for that domain immediately. | [Tool](/guides/tools/customize-tools) |
-| `delete-mailbox-route` | Delete an existing inbound mailbox routing rule without deleting its inbound domain. | [Tool](/guides/tools/customize-tools) |
-| `delete-metadata-field` | Request asynchronous deletion of an indexed metadata-field registration. | [Tool](/guides/tools/customize-tools) |
-| `delete-sender-domain` | Delete an unverified sender-domain registration. Verified domains cannot be deleted through this API. | [Tool](/guides/tools/customize-tools) |
-| `delete-subaccount` | Delete a subaccount and its statistics while retaining related email. Future sending calls using the deleted subaccount fail. | [Tool](/guides/tools/customize-tools) |
-| `delete-tag-permanently` | Permanently delete a tag, remove it from previously sent messages, and delete its statistics. This cannot be undone. | [Tool](/guides/tools/customize-tools) |
-| `delete-template` | Delete an existing template from the account. No API restoration is documented. | [Tool](/guides/tools/customize-tools) |
-| `delete-tracking-domain` | Delete an unverified account tracking-domain configuration. Verified domains must be deleted through Mandrill's logged-in interface. | [Tool](/guides/tools/customize-tools) |
-| `get-account` | Get the connected account's identity, reputation, hourly quota, queued backlog and historical aggregate sending statistics. | [Tool](/guides/tools/customize-tools) |
-| `get-allowlist-entry` | Get the rejection-allowlist exemption for one exact email address. | [Tool](/guides/tools/customize-tools) |
-| `get-dedicated-ip-pool` | Get a dedicated IP pool with creation time and member IP state. | [Tool](/guides/tools/customize-tools) |
-| `get-export-job` | Get an export job's current state and archive download URL when available. | [Tool](/guides/tools/customize-tools) |
-| `get-inbound-domain` | Get one configured inbound domain and its reported MX status without requesting a fresh DNS check. | [Tool](/guides/tools/customize-tools) |
-| `get-mailbox-route` | Get one existing mailbox routing rule by its opaque id within a configured inbound domain. | [Tool](/guides/tools/customize-tools) |
-| `get-mailchimp-transactional-template` | Get a Mailchimp Transactional template's draft and published content, default sending settings and metadata. | [Tool](/guides/tools/customize-tools) |
-| `get-message` | Get status, recipients, tracking activity and delivery diagnostics for one sent email or SMS. | [Tool](/guides/tools/customize-tools) |
-| `get-message-content` | Get the available full body of a recently sent email or SMS, including email headers and attachments. | [Tool](/guides/tools/customize-tools) |
-| `get-message-search-statistics` | Get hourly sending and engagement aggregates for recent messages matching a query and optional date, tag and sender filters. | [Tool](/guides/tools/customize-tools) |
-| `get-sender` | Get one sending address's lifetime counters and recent aggregate sending statistics. | [Tool](/guides/tools/customize-tools) |
-| `get-sender-domain` | Get a registered sender domain's stored details without testing DNS or registering a missing domain. | [Tool](/guides/tools/customize-tools) |
-| `get-subaccount` | Get a subaccount's configuration, sending status, current quota, and recent sending statistics. | [Tool](/guides/tools/customize-tools) |
-| `get-tag` | Get a tag's lifetime sending counters, reputation, and recent aggregate statistics. | [Tool](/guides/tools/customize-tools) |
-| `get-template` | Get a template's draft and published content, sending defaults, labels and lifecycle metadata. | [Tool](/guides/tools/customize-tools) |
-| `get-webhook` | Get an existing webhook's configuration and delivery counters without creating or renewing a notification registration. | [Tool](/guides/tools/customize-tools) |
-| `list-allowlist-entries` | List up to 1000 rejection-allowlist entries, optionally restricted by an email address or prefix. The result is capped and is not a guaranteed complete account inventory. | [Tool](/guides/tools/customize-tools) |
-| `list-dedicated-ip-pools` | List dedicated IP pools with their creation times and member IP state. | [Tool](/guides/tools/customize-tools) |
-| `list-dedicated-ips` | List dedicated IPs with pool membership, reverse DNS configuration and warmup state. | [Tool](/guides/tools/customize-tools) |
-| `list-email-rejections` | List up to 1000 email rejection denylist entries with optional address, subaccount and expiration filters. | [Tool](/guides/tools/customize-tools) |
-| `list-inbound-domains` | List account inbound-domain configurations and their reported MX status. | [Tool](/guides/tools/customize-tools) |
-| `list-mailbox-routes` | List the existing mailbox routing rules for one inbound domain, including matching patterns and delivery destinations. | [Tool](/guides/tools/customize-tools) |
-| `list-mailchimp-transactional-templates` | List Mailchimp Transactional templates with draft and published content, optionally filtered by the provider's search query. | [Tool](/guides/tools/customize-tools) |
-| `list-metadata-fields` | List indexed metadata registrations, lifecycle states and activity-log display templates for the account. | [Tool](/guides/tools/customize-tools) |
-| `list-scheduled-emails` | List scheduled email records, optionally restricted to a recipient address. | [Tool](/guides/tools/customize-tools) |
-| `list-sender-domains` | List registered sender domains and their stored ownership and DNS-authentication details without refreshing checks. | [Tool](/guides/tools/customize-tools) |
-| `list-sender-hourly-stats` | List the provider's hourly sending statistics for one sender over the last 30 days. | [Tool](/guides/tools/customize-tools) |
-| `list-senders` | List email addresses that have tried to send through the account, including first-seen instants and lifetime sending counters. | [Tool](/guides/tools/customize-tools) |
-| `list-sms-rejections` | List up to 1000 SMS rejection denylist entries, optionally filtered by phone, subaccount and expiration. | [Tool](/guides/tools/customize-tools) |
-| `list-subaccounts` | List up to 1,000 subaccounts, optionally filtering identifiers and names by a prefix. | [Tool](/guides/tools/customize-tools) |
-| `list-tag-hourly-stats` | List the last 30 days of hourly sending statistics for one tag or for all tags, retaining each row's tag identity. | [Tool](/guides/tools/customize-tools) |
-| `list-tags` | List user-defined tags with lifetime sending counters, reputation, confidence, and content-review metrics. | [Tool](/guides/tools/customize-tools) |
-| `list-template-hourly-stats` | List a template's provider-reported hourly sending and engagement statistics for the last 30 days. | [Tool](/guides/tools/customize-tools) |
-| `list-templates` | List account templates, optionally filtered by a label, including draft and published content. | [Tool](/guides/tools/customize-tools) |
-| `list-tracking-domains` | List account tracking-domain configurations with stored CNAME verification and readiness status. | [Tool](/guides/tools/customize-tools) |
-| `list-webhooks` | List existing webhook configurations and delivery counters without creating or renewing notification registrations. | [Tool](/guides/tools/customize-tools) |
-| `parse-mime-email` | Parse a complete MIME document into decoded content, addresses, headers and attachments without sending it. | [Tool](/guides/tools/customize-tools) |
-| `pause-subaccount` | Pause a subaccount's sending. Future emails are queued for at most three days until the subaccount is resumed. | [Tool](/guides/tools/customize-tools) |
-| `publish-template` | Publish a template's current draft so new messages use that content. | [Tool](/guides/tools/customize-tools) |
-| `remove-email-from-allowlist` | Remove an email address's rejection-allowlist exemption without requesting a denylist entry. | [Tool](/guides/tools/customize-tools) |
-| `remove-email-from-rejection-denylist` | Remove an email's rejection association in the selected scope, allowing future sending if no other restriction applies. | [Tool](/guides/tools/customize-tools) |
-| `remove-phone-from-sms-rejection-denylist` | Remove a phone number's SMS rejection association in the selected scope without resending old messages. | [Tool](/guides/tools/customize-tools) |
-| `render-mailchimp-transactional-template` | Render a template's published or draft HTML with optional merge variables without sending a message. | [Tool](/guides/tools/customize-tools) |
-| `render-template` | Render a stored template with editable-region content and merge variables, returning HTML without sending email. | [Tool](/guides/tools/customize-tools) |
-| `reschedule-email` | Change the send instant of one scheduled email while retaining its identity and content. | [Tool](/guides/tools/customize-tools) |
-| `resume-subaccount` | Resume a paused subaccount's sending and allow its queued emails to be processed. | [Tool](/guides/tools/customize-tools) |
-| `search-messages` | Find recent email and SMS messages using search terms and optional date, sender and tag filters. | [Tool](/guides/tools/customize-tools) |
-| `send-email` | Submit a transactional email with ordinary content, a Mandrill template, or a Mailchimp Transactional template, including personalization and optional scheduling. | [Tool](/guides/tools/customize-tools) |
-| `send-inbound-mime-message` | Submit an original MIME email to existing inbound processing as if received over SMTP. This can trigger real deliveries to configured destinations and does not send an outbound email. | [Tool](/guides/tools/customize-tools) |
-| `send-mime-email` | Submit a complete MIME email with optional envelope overrides and scheduling. | [Tool](/guides/tools/customize-tools) |
-| `send-sender-domain-verification-email` | Request an ownership-verification email at a mailbox on a sender domain. Requesting the email does not itself verify ownership. | [Tool](/guides/tools/customize-tools) |
-| `send-sms-message` | Submit one SMS to one or more recipients with explicit consent mode and optional personalization. | [Tool](/guides/tools/customize-tools) |
-| `update-metadata-field` | Replace an existing indexed metadata field's activity-log display template without renaming it or modifying message metadata values. | [Tool](/guides/tools/customize-tools) |
-| `update-subaccount` | Partially modify a subaccount's display name, notes, or manual hourly quota while preserving omitted configuration. | [Tool](/guides/tools/customize-tools) |
-| `update-template` | Partially update a template's draft content, sender defaults or labels, optionally publishing the resulting draft. | [Tool](/guides/tools/customize-tools) |
+| `add-allowlist-entry` | Add an email address to the rejection allowlist. | [Tool](/guides/tools/customize-tools) |
+| `add-inbound-domain` | Add an inbound-routing domain to the account. | [Tool](/guides/tools/customize-tools) |
+| `add-inbound-route` | Add a new mailbox route to an inbound domain. | [Tool](/guides/tools/customize-tools) |
+| `add-metadata-field` | Add a new custom metadata field definition for the account. | [Tool](/guides/tools/customize-tools) |
+| `add-reject` | Add an email address to the rejection denylist. | [Tool](/guides/tools/customize-tools) |
+| `add-sender-domain` | Add a sender domain to the account for SPF/DKIM verification. | [Tool](/guides/tools/customize-tools) |
+| `add-sms-reject` | Add a phone number to the SMS rejection denylist. | [Tool](/guides/tools/customize-tools) |
+| `add-tracking-domain` | Add a click/open-tracking domain to the account. | [Tool](/guides/tools/customize-tools) |
+| `cancel-scheduled-message` | Cancel a scheduled email before it sends. | [Tool](/guides/tools/customize-tools) |
+| `check-inbound-domain` | Check the MX settings for an inbound-routing domain. | [Tool](/guides/tools/customize-tools) |
+| `check-ip-custom-dns` | Test whether a custom reverse DNS record is correctly configured for a dedicated IP. | [Tool](/guides/tools/customize-tools) |
+| `check-sender-domain` | Check the SPF and DKIM settings for a sender domain. | [Tool](/guides/tools/customize-tools) |
+| `check-tracking-domain` | Check the CNAME settings for a tracking domain. | [Tool](/guides/tools/customize-tools) |
+| `create-ip-pool` | Create a new dedicated IP pool. | [Tool](/guides/tools/customize-tools) |
+| `create-subaccount` | Add a new subaccount. | [Tool](/guides/tools/customize-tools) |
+| `create-template` | Add a new Mandrill template. | [Tool](/guides/tools/customize-tools) |
+| `create-webhook` | Add a new webhook for account events | [Tool](/guides/tools/customize-tools) |
+| `delete-allowlist-entry` | Remove an email address from the rejection allowlist. | [Tool](/guides/tools/customize-tools) |
+| `delete-dedicated-ip` | Delete a dedicated IP. | [Tool](/guides/tools/customize-tools) |
+| `delete-inbound-domain` | Delete an inbound-routing domain from the account. | [Tool](/guides/tools/customize-tools) |
+| `delete-inbound-route` | Delete an existing inbound mailbox route. | [Tool](/guides/tools/customize-tools) |
+| `delete-ip-pool` | Delete a dedicated IP pool. | [Tool](/guides/tools/customize-tools) |
+| `delete-metadata-field` | Delete an existing custom metadata field definition. | [Tool](/guides/tools/customize-tools) |
+| `delete-reject` | Remove an email address from the rejection denylist. | [Tool](/guides/tools/customize-tools) |
+| `delete-sender-domain` | Delete an unverified sender domain from the account. | [Tool](/guides/tools/customize-tools) |
+| `delete-sms-reject` | Remove a phone number from the SMS rejection denylist. | [Tool](/guides/tools/customize-tools) |
+| `delete-subaccount` | Delete an existing subaccount. | [Tool](/guides/tools/customize-tools) |
+| `delete-tag` | Permanently delete a tag and its stats. | [Tool](/guides/tools/customize-tools) |
+| `delete-template` | Delete a template. | [Tool](/guides/tools/customize-tools) |
+| `delete-tracking-domain` | Delete an unverified tracking domain from the account. | [Tool](/guides/tools/customize-tools) |
+| `delete-webhook` | Delete an existing webhook. | [Tool](/guides/tools/customize-tools) |
+| `get-account-info` | Return information about the API-connected Mandrill account/user. | [Tool](/guides/tools/customize-tools) |
+| `get-all-tags-time-series` | Get recent hourly stats aggregated across all tags | [Tool](/guides/tools/customize-tools) |
+| `get-export-info` | Get the status and (if finished) download URL of an export job. | [Tool](/guides/tools/customize-tools) |
+| `get-ip-pool-info` | Get information about a single dedicated IP pool. | [Tool](/guides/tools/customize-tools) |
+| `get-message-content` | Get the full content (headers, html, text) of a single recently sent message. | [Tool](/guides/tools/customize-tools) |
+| `get-message-info` | Get delivery/tracking information for a single recently sent message. | [Tool](/guides/tools/customize-tools) |
+| `get-sender-info` | Get detailed sending information about a single sender address. | [Tool](/guides/tools/customize-tools) |
+| `get-sender-time-series` | Get recent hourly stats for a single sender address. | [Tool](/guides/tools/customize-tools) |
+| `get-subaccount-info` | Get detailed information about a single subaccount. | [Tool](/guides/tools/customize-tools) |
+| `get-tag-info` | Get detailed information about a single tag. | [Tool](/guides/tools/customize-tools) |
+| `get-tag-time-series` | Get recent hourly stats for a single tag. | [Tool](/guides/tools/customize-tools) |
+| `get-template-info` | Get information for a single existing template. | [Tool](/guides/tools/customize-tools) |
+| `get-template-time-series` | Get recent hourly stats for a single template. | [Tool](/guides/tools/customize-tools) |
+| `get-webhook-info` | Get data about a single existing webhook. | [Tool](/guides/tools/customize-tools) |
+| `list-account-senders` | List the sender email addresses (verified and unverified) that have been used on this account. | [Tool](/guides/tools/customize-tools) |
+| `list-exports` | List the account's export jobs. | [Tool](/guides/tools/customize-tools) |
+| `list-scheduled-messages` | List messages that are scheduled to be sent in the future. | [Tool](/guides/tools/customize-tools) |
+| `parse-mime-message` | Parse a raw MIME document into its constituent pieces (headers, text, html, attachments) without sending it. | [Tool](/guides/tools/customize-tools) |
+| `pause-subaccount` | Pause a subaccount's sending. | [Tool](/guides/tools/customize-tools) |
+| `ping-api-v2` | Validate an API key using the JSON parser version of the ping. | [Tool](/guides/tools/customize-tools) |
+| `ping-api` | Validate an API key and respond to a ping (legacy parser). | [Tool](/guides/tools/customize-tools) |
+| `publish-template` | Publish the draft content of a template so it becomes the live version. | [Tool](/guides/tools/customize-tools) |
+| `render-template` | Inject content and merge variables into a template and return the rendered HTML, without sending it. | [Tool](/guides/tools/customize-tools) |
+| `reschedule-message` | Change the send time of a scheduled email. | [Tool](/guides/tools/customize-tools) |
+| `resume-subaccount` | Resume a paused subaccount's sending. | [Tool](/guides/tools/customize-tools) |
+| `search-messages-time-series` | Search recently sent messages and return hourly send/open/click/bounce stats instead of individual messages. | [Tool](/guides/tools/customize-tools) |
+| `search-messages` | Search recently sent messages by date range, query, tags, senders, or API key. | [Tool](/guides/tools/customize-tools) |
+| `send-message-template` | Send a transactional email rendered from a stored Mandrill template. | [Tool](/guides/tools/customize-tools) |
+| `send-message` | Send a new transactional email message. | [Tool](/guides/tools/customize-tools) |
+| `send-raw-inbound-message` | Take a raw MIME document and pass it through Mandrill's inbound webhook pipeline as if it had arrived by email. | [Tool](/guides/tools/customize-tools) |
+| `send-raw-message` | Send a raw MIME document as a transactional message. | [Tool](/guides/tools/customize-tools) |
+| `start-activity-export` | Begin an asynchronous export of the account's activity history. | [Tool](/guides/tools/customize-tools) |
+| `start-allowlist-export` | Begin an asynchronous export of the account's rejection allowlist. | [Tool](/guides/tools/customize-tools) |
+| `start-rejects-export` | Begin an asynchronous export of the account's rejection denylist. | [Tool](/guides/tools/customize-tools) |
+| `update-inbound-route` | Update the pattern or destination webhook of an existing inbound route. | [Tool](/guides/tools/customize-tools) |
+| `update-metadata-field` | Update an existing custom metadata field definition. | [Tool](/guides/tools/customize-tools) |
+| `update-subaccount` | Update an existing subaccount's name, notes, or custom quota. | [Tool](/guides/tools/customize-tools) |
+| `update-template` | Update the code/content of an existing template. | [Tool](/guides/tools/customize-tools) |
+| `update-webhook` | Update an existing webhook's url, description, or subscribed events. | [Tool](/guides/tools/customize-tools) |
+| `verify-sender-domain` | Send a verification email to confirm ownership of a sender domain. | [Tool](/guides/tools/customize-tools) |
+| `allowlist` | Sync all entries on the rejection allowlist. | [Sync](/guides/syncs/sync-functions) |
+| `dedicated-ips` | Sync all dedicated IPs on this account. | [Sync](/guides/syncs/sync-functions) |
+| `inbound-domains` | Sync all inbound-routing domains configured on this account. | [Sync](/guides/syncs/sync-functions) |
+| `inbound-routes` | Sync all inbound mailbox routes across all known inbound domains | [Sync](/guides/syncs/sync-functions) |
+| `ip-pools` | Sync all dedicated IP pools on this account. | [Sync](/guides/syncs/sync-functions) |
+| `mc-templates` | Sync all Mailchimp (not Mandrill) templates available to this account. | [Sync](/guides/syncs/sync-functions) |
+| `messages` | Sync recently sent transactional messages (activity log). | [Sync](/guides/syncs/sync-functions) |
+| `metadata-fields` | Sync all custom metadata field definitions configured on this account. | [Sync](/guides/syncs/sync-functions) |
+| `rejects-sms` | Sync all entries on the SMS rejection denylist. | [Sync](/guides/syncs/sync-functions) |
+| `rejects` | Sync all entries on the email rejection denylist. | [Sync](/guides/syncs/sync-functions) |
+| `sender-domains` | Sync sender domains added to the account for SPF/DKIM verification. | [Sync](/guides/syncs/sync-functions) |
+| `senders` | Sync sender addresses that have been used to send from this account. | [Sync](/guides/syncs/sync-functions) |
+| `subaccounts` | Sync all subaccounts on this account. | [Sync](/guides/syncs/sync-functions) |
+| `tags` | Sync all user-defined tags and their aggregate stats | [Sync](/guides/syncs/sync-functions) |
+| `templates` | Sync all Mandrill templates. | [Sync](/guides/syncs/sync-functions) |
+| `tracking-domains` | Sync all click/open-tracking domains configured on this account. | [Sync](/guides/syncs/sync-functions) |
+| `webhooks` | Sync all webhooks configured on this account. | [Sync](/guides/syncs/sync-functions) |

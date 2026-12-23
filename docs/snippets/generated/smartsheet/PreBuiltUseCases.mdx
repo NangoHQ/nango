@@ -1,64 +1,13 @@
+### Users
+
+| Function name | Description | Type |
+| - | - | - |
+| `users` | Fetches a list of users from Smartsheet | [Sync](/guides/syncs/sync-functions) |
+
 ### Others
 
 | Function name | Description | Type |
 | - | - | - |
-| `sync-attachments` | Attachment metadata for selected sheets, including row and discussion attachments. File bytes and expiring retrieval URLs are not replicated. | [Sync](/guides/syncs/sync-functions) |
-| `sync-columns` | Column definitions across sheets accessible to the connected user, including position, actual data type, formulas, choices, locks, and project roles. Cell values are not part of this dataset. | [Sync](/guides/syncs/sync-functions) |
-| `sync-comments` | Individual discussion comments across sheets accessible to the connected user, with ordinary text, authorship, timestamps, and discussion and parent identity. | [Sync](/guides/syncs/sync-functions) |
-| `sync-folders` | Metadata records for selected root folders and their accessible descendant folders. | [Sync](/guides/syncs/sync-functions) |
-| `sync-groups` | Make organization group metadata, ownership and member identities available as replicated group records. | [Sync](/guides/syncs/sync-functions) |
-| `sync-reports` | Make accessible report catalog records available with names, direct links, report kinds, and the connected user's access levels. | [Sync](/guides/syncs/sync-functions) |
-| `sync-rows` | Rows across sheets accessible to the connected user, including native cell values, structured complex values, hierarchy, locks, links, and creation and modification metadata. | [Sync](/guides/syncs/sync-functions) |
-| `sync-sheets` | Make accessible sheet listings available as records with names, links, access, origin, and creation and modification metadata. | [Sync](/guides/syncs/sync-functions) |
-| `sync-users` | Make organization users available as records with membership state, visible administrative flags, image metadata, and optional login information. | [Sync](/guides/syncs/sync-functions) |
-| `sync-workspaces` | Make accessible workspace metadata available as records with names, browser links, permission levels, timestamps, and available creation provenance. Records exclude nested contents. | [Sync](/guides/syncs/sync-functions) |
-| `copy-row` | Copy one row to the bottom of another sheet, optionally including children, attachments and discussions. | [Tool](/guides/tools/customize-tools) |
-| `copy-sheet` | Create another sheet in a folder or workspace by copying a sheet and selected optional elements. | [Tool](/guides/tools/customize-tools) |
-| `create-asset-share` | Grant a user or group access to an asset, optionally sending an invitation email. Requires authority to share the asset. | [Tool](/guides/tools/customize-tools) |
-| `create-attachment` | Create a named URL or cloud-link attachment on a sheet, row, or comment without uploading the linked file's bytes. | [Tool](/guides/tools/customize-tools) |
-| `create-column` | Create one column at a specified sheet position, including dropdown, contact, symbol and supported system-generated columns. Requires sheet administration authority. | [Tool](/guides/tools/customize-tools) |
-| `create-comment` | Create a comment in an existing sheet discussion, optionally including one file attachment of at most 1 MiB. | [Tool](/guides/tools/customize-tools) |
-| `create-discussion` | Start a new discussion on a sheet or row with an initial comment and optional file. | [Tool](/guides/tools/customize-tools) |
-| `create-folder` | Create a folder inside an existing folder. | [Tool](/guides/tools/customize-tools) |
-| `create-folder-in-workspace` | Create a new folder directly inside an existing workspace. | [Tool](/guides/tools/customize-tools) |
-| `create-row` | Create a row with cell values or formulas and an optional position within a sheet. | [Tool](/guides/tools/customize-tools) |
-| `create-sheet` | Create a sheet from initial columns or a template in a folder or at the top level of a workspace. | [Tool](/guides/tools/customize-tools) |
-| `create-workspace` | Create a workspace with a chosen name and return its available identifier, link, and access level. | [Tool](/guides/tools/customize-tools) |
-| `delete-attachment` | Delete the attachment identified by an attachment ID, without promising removal of every version in its family. | [Tool](/guides/tools/customize-tools) |
-| `delete-column` | Delete a column and its cell contents from a sheet. Requires sheet administration authority; this tool offers no restoration. | [Tool](/guides/tools/customize-tools) |
-| `delete-row` | Delete one row from a sheet, subject to Smartsheet's hierarchy deletion rules. | [Tool](/guides/tools/customize-tools) |
-| `delete-sheet` | Delete a sheet and make its content unavailable through ordinary sheet access. Recovery is not established by the frozen reference. | [Tool](/guides/tools/customize-tools) |
-| `get-attachment` | Get attachment metadata and a temporary file download URL. | [Tool](/guides/tools/customize-tools) |
-| `get-column` | Get a column's definition, allowed choices, formula and project roles, not its cell values. | [Tool](/guides/tools/customize-tools) |
-| `get-current-user` | Get the connected user's profile, optionally including their group memberships. | [Tool](/guides/tools/customize-tools) |
-| `get-dashboard` | Get a dashboard's metadata, source relationship, layout and read-only widget content, including complex metric data. | [Tool](/guides/tools/customize-tools) |
-| `get-discussion` | Get a known discussion's metadata and any comment content returned with it. | [Tool](/guides/tools/customize-tools) |
-| `get-folder` | Get a folder's identity, name, link and timestamps without its contents. | [Tool](/guides/tools/customize-tools) |
-| `get-group` | Get a group's metadata, ownership, and member identities by group ID. | [Tool](/guides/tools/customize-tools) |
-| `get-report` | Get a report's metadata, location reference, access level, and available capabilities. | [Tool](/guides/tools/customize-tools) |
-| `get-row` | Get a row's cells, hierarchy, position and locking state. | [Tool](/guides/tools/customize-tools) |
-| `get-sheet` | Get a sheet's metadata, column definitions, settings, and one bounded page of rows. | [Tool](/guides/tools/customize-tools) |
-| `get-sheet-summary` | Get a sheet's summary field definitions and values as a summary object. | [Tool](/guides/tools/customize-tools) |
-| `get-user` | Get a user's profile and administrative attributes visible to the connection. | [Tool](/guides/tools/customize-tools) |
-| `get-workspace` | Get one workspace's metadata, access level, timestamps, and available creation source, without its contents. | [Tool](/guides/tools/customize-tools) |
-| `list-asset-shares` | List one page of user and group grants on an asset, optionally restricted by grant scope. | [Tool](/guides/tools/customize-tools) |
-| `list-attachments` | List one page of attachment metadata for a sheet, row, or discussion. | [Tool](/guides/tools/customize-tools) |
-| `list-columns` | List one page of column definitions in a sheet, without retrieving cell values. | [Tool](/guides/tools/customize-tools) |
-| `list-dashboards` | List one page of dashboards accessible to the connected user. | [Tool](/guides/tools/customize-tools) |
-| `list-discussions` | List one page of discussion threads on a sheet or a particular row. | [Tool](/guides/tools/customize-tools) |
-| `list-folder-children` | List one page of immediate child resources in a folder, optionally restricted by resource kind. | [Tool](/guides/tools/customize-tools) |
-| `list-groups` | List one page of organization groups, optionally restricted to groups modified on or after a given instant. | [Tool](/guides/tools/customize-tools) |
-| `list-report-rows` | Read one page of report rows, preserving source-sheet references, report-column references, and typed cell values. | [Tool](/guides/tools/customize-tools) |
-| `list-reports` | List one page of reports accessible to the connected user, optionally restricted by modification time. | [Tool](/guides/tools/customize-tools) |
-| `list-rows` | List one page of rows and cell values from a specified sheet. | [Tool](/guides/tools/customize-tools) |
-| `list-sheets` | List one page of sheets accessible to the connected user, optionally modified on or after an instant. | [Tool](/guides/tools/customize-tools) |
-| `list-users` | List one page of organization users, optionally filtered by email or by plan and seat type. | [Tool](/guides/tools/customize-tools) |
-| `list-workspace-children` | Browse one page of immediate workspace child-resource references, including timestamps and available source and owner metadata. | [Tool](/guides/tools/customize-tools) |
-| `list-workspaces` | List one page of workspaces accessible to the connected user, without loading their contents. | [Tool](/guides/tools/customize-tools) |
-| `move-row` | Move a row from its source sheet to the bottom of another sheet. | [Tool](/guides/tools/customize-tools) |
-| `search-content` | Find text matches across accessible content, optionally restricted by content category and modification time. | [Tool](/guides/tools/customize-tools) |
-| `search-sheet` | Find matching text in a known sheet and return resource IDs and excerpts. | [Tool](/guides/tools/customize-tools) |
-| `update-column` | Partially update a column's heading, position, type or supported configuration. Type changes convert its cells and clear validation. | [Tool](/guides/tools/customize-tools) |
-| `update-row` | Partially modify a row's cells, lock state, expansion, formatting reset or hierarchical position. | [Tool](/guides/tools/customize-tools) |
-| `update-sheet` | Partially update a sheet's name, project work calendar, or the connected user's display settings; does not edit rows or columns. | [Tool](/guides/tools/customize-tools) |
-| `upload-attachment` | Upload exact file bytes as a new attachment to a sheet, row, or comment. | [Tool](/guides/tools/customize-tools) |
+| `create-user` | Creates a user in Smartsheet | [Tool](/guides/tools/customize-tools) |
+| `delete-user` | Deletes a user from Smartsheet. User is transitioned to a free collaborator with read-only access to owned reports, sheets, Sights, workspaces, and any shared templates (unless those are optionally transferred to another user). | [Tool](/guides/tools/customize-tools) |
+| `disable-user` | Disables a user in an organization account. User will no longer be able to access Smartsheet in any way. User's assets will continue to be owned by this user until they are transferred to another user. | [Tool](/guides/tools/customize-tools) |

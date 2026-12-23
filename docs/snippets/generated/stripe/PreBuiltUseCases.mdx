@@ -2,184 +2,74 @@
 
 | Function name | Description | Type |
 | - | - | - |
-| `sync-ach-inbound-transfers` | Make legacy Treasury inbound transfer records available for one financial account, including return and failure information. | [Sync](/guides/syncs/sync-functions) |
-| `sync-active-entitlements` | Make active feature entitlements available as records across the connected Stripe account’s customers, excluding customers associated with test clocks. Each record identifies the customer, feature, and active entitlement. | [Sync](/guides/syncs/sync-functions) |
-| `sync-balance` | Make the authorized account's current available, pending, and connected-account reserve funds available as one balance record. | [Sync](/guides/syncs/sync-functions) |
-| `sync-charges` | Make the authorized account's charges available as payment-state records, including capture and refund amounts, customer references, receipts, metadata, and failure information. | [Sync](/guides/syncs/sync-functions) |
-| `sync-checkout-session-line-items` | Make purchased Checkout Session line items and their quantities, Price references, and monetary totals available as a replicated dataset. | [Sync](/guides/syncs/sync-functions) |
-| `sync-checkout-sessions` | Make Checkout Session lifecycle, payment state, monetary totals, and related billing identifiers available as a replicated dataset. | [Sync](/guides/syncs/sync-functions) |
-| `sync-connected-accounts` | Make the authorized platform's connected-account identities and controller responsibility allocation available as records. | [Sync](/guides/syncs/sync-functions) |
-| `sync-customer-balance-transactions` | Make customer invoice credit-balance ledger entries available across the connected account's ordinary customers, excluding test-clock customers. | [Sync](/guides/syncs/sync-functions) |
-| `sync-customers` | Make customer identities, contact details, and invoice-balance summaries available as a replicated dataset. Test-clock customers are excluded by the provider's ordinary customer collection. | [Sync](/guides/syncs/sync-functions) |
-| `sync-entitlement-features` | Make entitlement features exposed by Stripe's feature collection available as structured records. | [Sync](/guides/syncs/sync-functions) |
-| `sync-event-destinations` | Make existing event destination identities and non-secret configuration available as records. | [Sync](/guides/syncs/sync-functions) |
-| `sync-events` | Make account event records and original version-specific event data available from Stripe's 30-day source window. | [Sync](/guides/syncs/sync-functions) |
-| `sync-files` | Make accessible Stripe file metadata available as records, without copying file content. | [Sync](/guides/syncs/sync-functions) |
-| `sync-financial-addresses` | Make financial-address identities, lifecycle state, and non-secret bank summaries available for one authorized connected account. | [Sync](/guides/syncs/sync-functions) |
-| `sync-invoices` | Make invoice identities, customer references, billing totals, collection state, metadata, and hosted invoice links available as replicated records. | [Sync](/guides/syncs/sync-functions) |
-| `sync-payment-intents` | Replicated PaymentIntent records with lifecycle state, financial amounts, customer and payment references, creation time, and application attributes. Client secrets are excluded. | [Sync](/guides/syncs/sync-functions) |
-| `sync-payment-links` | Replicated hosted payment-link records with public URLs, availability, checkout policies, and application attributes. | [Sync](/guides/syncs/sync-functions) |
-| `sync-payment-methods` | Replicated non-secret PaymentMethod records visible through the account-level collection, excluding custom types that Stripe omits from the unfiltered collection. | [Sync](/guides/syncs/sync-functions) |
-| `sync-payout-methods` | Replicated saved payout-method identities and usage eligibility for the connection's own account, excluding full bank and card credentials. | [Sync](/guides/syncs/sync-functions) |
-| `sync-prices` | Replicated non-inline price records, including active and inactive prices, exact base amounts, recurrence, and product references. | [Sync](/guides/syncs/sync-functions) |
-| `sync-product-features` | Replicated entitlement feature attachments across products, retaining association, product, and feature identities. | [Sync](/guides/syncs/sync-functions) |
-| `sync-products` | Replicated catalog product records, including availability, descriptive content, price references, and application metadata. | [Sync](/guides/syncs/sync-functions) |
-| `sync-received-credits` | Replicated received-credit funding records for financial accounts accessible in the connection's own account. | [Sync](/guides/syncs/sync-functions) |
-| `sync-received-debits` | Replicated externally initiated financial-account debit records with lifecycle, mandate correlation, and dispute indicators. | [Sync](/guides/syncs/sync-functions) |
-| `sync-setup-intents` | Replicate SetupIntent identities, lifecycle states, stored payment-method references, and merchant attributes without client secrets. | [Sync](/guides/syncs/sync-functions) |
-| `sync-spending-mandates` | Replicate spending-mandate authorizations and states for one configured money-management account context. | [Sync](/guides/syncs/sync-functions) |
-| `sync-subscriptions` | Replicate subscription identities, lifecycle states, customer and billing references, and merchant attributes for the connected account. | [Sync](/guides/syncs/sync-functions) |
-| `sync-verification-reports` | Make verification report identities, session references, and individual check outcomes available as a replicated reporting dataset without copying identity numbers or document images. | [Sync](/guides/syncs/sync-functions) |
-| `sync-verification-sessions` | Make identity verification session IDs, lifecycle states, references, and redaction states available as a replicated administrative dataset without ephemeral secrets or hosted verification URLs. | [Sync](/guides/syncs/sync-functions) |
-| `sync-webhook-endpoints` | Make existing webhook endpoint configurations available as an audit dataset without signing secrets or notification-subscription setup. Requires read_only or read_write OAuth scope. | [Sync](/guides/syncs/sync-functions) |
-| `add-entitlement-feature-to-product` | Attach an existing entitlement feature to a product and return the product-feature association. | [Tool](/guides/tools/customize-tools) |
-| `add-payment-method-to-customer` | Associate an existing PaymentMethod with a Customer or an Account representing a customer. | [Tool](/guides/tools/customize-tools) |
-| `add-payment-to-invoice` | Associate a PaymentIntent or an out-of-band PaymentRecord with an invoice and return its resulting payment totals. | [Tool](/guides/tools/customize-tools) |
-| `batch-get-products` | Retrieve up to 100 specified products using Stripe's native multiple-ID filter. | [Tool](/guides/tools/customize-tools) |
-| `cancel-payment-intent` | Cancel an eligible PaymentIntent so it cannot make further charges, releasing its remaining capturable amount. | [Tool](/guides/tools/customize-tools) |
-| `cancel-setup-intent` | Abandon a cancelable SetupIntent so it can no longer complete setup. | [Tool](/guides/tools/customize-tools) |
-| `cancel-subscription` | Cancel a customer's subscription immediately, optionally invoicing pending usage and crediting unused time. | [Tool](/guides/tools/customize-tools) |
-| `cancel-verification-session` | Irreversibly disable future submissions for a verification session that requires input. | [Tool](/guides/tools/customize-tools) |
-| `capture-payment-intent` | Capture all or part of an authorized PaymentIntent, with an explicit final-capture choice. | [Tool](/guides/tools/customize-tools) |
-| `confirm-ach-inbound-transfer` | Confirm a Treasury inbound transfer awaiting platform review, optionally holding funds for additional seconds. | [Tool](/guides/tools/customize-tools) |
-| `confirm-payment-intent` | Attempt payment on an existing PaymentIntent with its current or a supplied existing payment method. | [Tool](/guides/tools/customize-tools) |
-| `confirm-setup-intent` | Attempt to complete setup of an existing intent using its current or another stored payment method. | [Tool](/guides/tools/customize-tools) |
-| `create-ach-inbound-transfer` | Initiate a pull of USD funds from an already-verified, owned US bank payment method into a legacy Treasury financial account. | [Tool](/guides/tools/customize-tools) |
-| `create-card-token-from-saved-card` | Create a single-use card token by referencing an existing customer and saved card instead of supplying card details. | [Tool](/guides/tools/customize-tools) |
-| `create-checkout-session` | Create a Checkout Session for a one-time payment, subscription, or payment-method setup and return its hosted URL or client initialization secret. | [Tool](/guides/tools/customize-tools) |
-| `create-connected-account` | Create a connected account with explicitly chosen dashboard access, responsibility allocation, and requested payment capabilities. The connecting account must be an eligible Connect platform with Accounts v1 creation enabled. | [Tool](/guides/tools/customize-tools) |
-| `create-customer` | Create a customer with contact information, billing preferences, and optional references to an existing payment method. | [Tool](/guides/tools/customize-tools) |
-| `create-customer-balance-transaction` | Create an immutable credit or debit adjustment to a customer's invoice credit balance. | [Tool](/guides/tools/customize-tools) |
-| `create-entitlement-feature` | Create an entitlement feature with an internal name, a unique application lookup key, and optional metadata. | [Tool](/guides/tools/customize-tools) |
-| `create-financial-address` | Request a receiving financial address for a storage financial account in an authorized connected account context. | [Tool](/guides/tools/customize-tools) |
-| `create-inbound-transfer` | Initiate USD or GBP funding of a storage financial account by debiting an eligible linked bank-account credential. | [Tool](/guides/tools/customize-tools) |
-| `create-inbound-transfer-mandate` | Record already-collected online acceptance of Bacs debit instructions for a stored GB bank-account credential. | [Tool](/guides/tools/customize-tools) |
-| `create-invoice` | Create a customer invoice draft with collection, due-time, tax, discount, presentation, and Connect allocation settings. | [Tool](/guides/tools/customize-tools) |
-| `create-invoice-item` | Create a priced or ad hoc invoice item for a Customer or customer-configured Account, optionally attached to a draft invoice. | [Tool](/guides/tools/customize-tools) |
-| `create-payment-intent` | Create a PaymentIntent for an amount and currency, optionally attempting payment immediately using an existing payment method. | [Tool](/guides/tools/customize-tools) |
-| `create-payment-link` | Create a shareable hosted payment link from existing prices, including recurring prices when selling subscriptions. | [Tool](/guides/tools/customize-tools) |
-| `create-payment-method` | Create a PaymentMethod for a supported credential-free payment type, with optional non-secret billing information and redisplay policy. | [Tool](/guides/tools/customize-tools) |
-| `create-payout-intent` | Prepare, send, or schedule a payout from a financial account to an existing recipient payout method. Requires Treasury and separate PayoutIntents preview access. | [Tool](/guides/tools/customize-tools) |
-| `create-price` | Create a one-time or recurring price with fixed, tiered, or customer-adjustable amounts. | [Tool](/guides/tools/customize-tools) |
-| `create-product` | Create a customer-facing product with catalog, tax, shipping, and marketing information. | [Tool](/guides/tools/customize-tools) |
-| `create-report-run` | Start an asynchronous Stripe report and return its run identifier and initial status without waiting for the report file. | [Tool](/guides/tools/customize-tools) |
-| `create-setup-intent` | Create a SetupIntent for future use of a stored payment method or an account's Stripe balance, optionally attempting confirmation immediately. | [Tool](/guides/tools/customize-tools) |
-| `create-spending-mandate` | Authorize an ACH originator to debit a financial address, with an optional USD per-debit limit. | [Tool](/guides/tools/customize-tools) |
-| `create-storage-financial-account` | Create a storage financial account in an authorized connected account's context. | [Tool](/guides/tools/customize-tools) |
-| `create-subscription` | Subscribe an existing customer to recurring prices with explicit payment, tax, trial, and collection choices. | [Tool](/guides/tools/customize-tools) |
-| `create-tax-calculation` | Calculate tax for purchase line items and customer location, returning a reusable calculation reference and tax totals. | [Tool](/guides/tools/customize-tools) |
-| `create-tax-registration` | Record a tax registration for an accessible connected account so Stripe can calculate tax in that jurisdiction. | [Tool](/guides/tools/customize-tools) |
-| `create-tax-transaction` | Commit an unexpired tax calculation as a tax transaction associated with an order or sale. | [Tool](/guides/tools/customize-tools) |
-| `create-transfer` | Create a transfer to a connected account tied to an existing source charge. | [Tool](/guides/tools/customize-tools) |
-| `create-treasury-financial-account` | Create a financial account for an existing Treasury integration, optionally requesting supported account features. | [Tool](/guides/tools/customize-tools) |
-| `create-verification-session` | Provision a Stripe Identity verification record for a chosen check type or template, with business references and optional document-check configuration. | [Tool](/guides/tools/customize-tools) |
-| `delete-connected-account` | Delete an eligible connected account through Accounts v1. For an eligible v2-backed account this closes the account; accounts with customer configuration or Global Payouts capabilities cannot use this route. | [Tool](/guides/tools/customize-tools) |
-| `delete-customer` | Permanently delete a customer and immediately cancel their active subscriptions. This cannot be undone. | [Tool](/guides/tools/customize-tools) |
-| `delete-invoice-draft-permanently` | Permanently delete a one-off invoice draft. The deletion cannot be undone. | [Tool](/guides/tools/customize-tools) |
-| `delete-product` | Delete a product that has no associated prices and, for goods, no associated SKUs. | [Tool](/guides/tools/customize-tools) |
-| `delete-webhook-endpoint` | Delete an existing webhook endpoint registration so it no longer receives future event deliveries. | [Tool](/guides/tools/customize-tools) |
-| `disable-payment-link` | Deactivate an existing payment link so customers visiting its URL see a deactivated-link page. | [Tool](/guides/tools/customize-tools) |
-| `enable-payment-link` | Make an existing payment link active for customer use again. | [Tool](/guides/tools/customize-tools) |
-| `expire-checkout-session` | Expire an open Checkout Session so the customer can no longer complete it. | [Tool](/guides/tools/customize-tools) |
-| `finalize-invoice` | Finalize an invoice draft so it can be collected or sent, optionally controlling automatic advancement. | [Tool](/guides/tools/customize-tools) |
-| `fund-financial-account` | Move available Stripe payments-balance funds to a financial account owned by the same account. | [Tool](/guides/tools/customize-tools) |
-| `get-active-entitlement` | Get the feature and lookup key of an active entitlement by its identifier. | [Tool](/guides/tools/customize-tools) |
-| `get-balance` | Get available, pending, reserve, and instant-payout funds for the Stripe account authorized by this connection. | [Tool](/guides/tools/customize-tools) |
-| `get-balance-settings` | Get the authorized account's payout schedule and currency-specific automatic transfers from its payments balance to financial accounts. | [Tool](/guides/tools/customize-tools) |
-| `get-charge` | Get a charge's payment, capture, refund, failure, receipt, and customer-reference details by ID. | [Tool](/guides/tools/customize-tools) |
-| `get-checkout-session` | Get a Checkout Session's lifecycle, payment state, totals, and related billing identifiers. | [Tool](/guides/tools/customize-tools) |
-| `get-customer` | Get a customer's contact and billing summary, including a tombstone for a deleted customer. | [Tool](/guides/tools/customize-tools) |
-| `get-customer-balance-transaction` | Get one transaction from a customer's invoice credit-balance ledger. | [Tool](/guides/tools/customize-tools) |
-| `get-event` | Retrieve a recent event and its original version-specific data by event ID. | [Tool](/guides/tools/customize-tools) |
-| `get-file` | Retrieve a file's metadata and available content URL by its Stripe file ID. | [Tool](/guides/tools/customize-tools) |
-| `get-invoice` | Get an invoice's billing details, amounts, collection state, customer references, and hosted document links. | [Tool](/guides/tools/customize-tools) |
-| `get-payment-intent` | Get a PaymentIntent's current payment state, financial amounts, references, and application attributes without returning its client secret. | [Tool](/guides/tools/customize-tools) |
-| `get-payment-link` | Get a payment link's public URL, availability, and principal checkout settings. | [Tool](/guides/tools/customize-tools) |
-| `get-payment-method` | Get a payment method from the connected Stripe account or from a specified Customer, returning non-secret identifying and billing information. | [Tool](/guides/tools/customize-tools) |
-| `get-price` | Get a price by its price or compatible plan identifier. | [Tool](/guides/tools/customize-tools) |
-| `get-product` | Get a catalog product by its known identifier. | [Tool](/guides/tools/customize-tools) |
-| `get-setup-intent` | Get the status and payment-method references of an existing SetupIntent. | [Tool](/guides/tools/customize-tools) |
-| `get-subscription` | Get a subscription's current lifecycle, billing references, and item identities. | [Tool](/guides/tools/customize-tools) |
-| `get-tax-calculation` | Get an unexpired tax calculation's totals and tax-rule instant. | [Tool](/guides/tools/customize-tools) |
-| `get-tax-settings` | Get the connected merchant's tax setup status, default tax treatment, and head-office location. | [Tool](/guides/tools/customize-tools) |
-| `get-tax-transaction` | Get a committed tax transaction's reference, liability dates, customer context, and shipping tax. | [Tool](/guides/tools/customize-tools) |
-| `get-verification-report` | Get an identity verification report's check outcomes and available document details. | [Tool](/guides/tools/customize-tools) |
-| `get-verification-session` | Get an identity verification session's lifecycle, references, configuration, and redaction status without returning short-lived access secrets or browser links. | [Tool](/guides/tools/customize-tools) |
-| `get-webhook-endpoint` | Inspect an existing webhook endpoint's destination, enabled events, status, and event API version without creating or renewing notification delivery. | [Tool](/guides/tools/customize-tools) |
-| `increment-payment-intent-authorization` | Attempt to raise an eligible PaymentIntent's authorized total before capture. | [Tool](/guides/tools/customize-tools) |
-| `list-ach-inbound-transfers` | List one page of inbound transfers into a financial account in an existing legacy Treasury integration. | [Tool](/guides/tools/customize-tools) |
-| `list-active-entitlements` | List one page of active feature entitlements for a known customer. | [Tool](/guides/tools/customize-tools) |
-| `list-charges` | Browse one newest-first page of charges, optionally filtered by customer, PaymentIntent, transfer group, or creation interval. | [Tool](/guides/tools/customize-tools) |
-| `list-checkout-session-line-items` | List one page of a Checkout Session's purchased line items with quantities, prices, and tax-inclusive totals. | [Tool](/guides/tools/customize-tools) |
-| `list-checkout-sessions` | List one page of Checkout Sessions filtered by customer, payment, subscription, payment link, or lifecycle state. | [Tool](/guides/tools/customize-tools) |
-| `list-connected-accounts` | Browse one page of accounts connected to the authorized Connect platform, including their controller responsibilities. | [Tool](/guides/tools/customize-tools) |
-| `list-customer-balance-transactions` | List one page of a customer's invoice credit-balance ledger, optionally limited to an invoice. | [Tool](/guides/tools/customize-tools) |
-| `list-customers` | List one page of customers, newest first, optionally matching an exact case-sensitive email or a test clock. | [Tool](/guides/tools/customize-tools) |
-| `list-entitlement-features` | List one page of entitlement features, optionally selecting archive status and an exact lookup key. | [Tool](/guides/tools/customize-tools) |
-| `list-event-destinations` | Inspect one page of existing event destinations without registering or changing delivery infrastructure. | [Tool](/guides/tools/customize-tools) |
-| `list-events` | List one page of account events available from the last 30 days, with event-type, creation-time, and delivery filters. | [Tool](/guides/tools/customize-tools) |
-| `list-files` | List one page of accessible file metadata, newest first, optionally filtered by purpose and creation interval. | [Tool](/guides/tools/customize-tools) |
-| `list-financial-addresses` | List one provider page of financial addresses in an authorized connected account context, including receiving bank details when Stripe returns them. | [Tool](/guides/tools/customize-tools) |
-| `list-invoices` | List one page of invoices in reverse creation order, optionally narrowed by customer, subscription, collection method, lifecycle state, or creation interval. | [Tool](/guides/tools/customize-tools) |
-| `list-payment-intent-line-items` | List one page of a PaymentIntent's amount-detail line items. | [Tool](/guides/tools/customize-tools) |
-| `list-payment-intents` | List one page of PaymentIntents, optionally for a customer or creation-time interval. | [Tool](/guides/tools/customize-tools) |
-| `list-payment-link-line-items` | List one page of sale line items for a payment link, including price references and amount breakdowns. | [Tool](/guides/tools/customize-tools) |
-| `list-payment-links` | Browse one page of payment links, optionally restricted to active or inactive links. | [Tool](/guides/tools/customize-tools) |
-| `list-payment-methods` | List one page of payment methods for the account, a Customer, or an Account representing a customer, with optional type and redisplay filters. | [Tool](/guides/tools/customize-tools) |
-| `list-payout-methods` | Browse one page of saved payout methods and inspect payment or transfer eligibility. | [Tool](/guides/tools/customize-tools) |
-| `list-prices` | Browse one page of non-inline prices with product, currency, lookup-key, and purchase-status filters. | [Tool](/guides/tools/customize-tools) |
-| `list-product-features` | Browse one page of entitlement feature associations attached to a product. | [Tool](/guides/tools/customize-tools) |
-| `list-products` | Browse one page of products, newest-created first, with catalog filters. | [Tool](/guides/tools/customize-tools) |
-| `list-received-credits` | Browse one page of funding transactions received by financial accounts. | [Tool](/guides/tools/customize-tools) |
-| `list-received-debits` | Browse one page of externally initiated debits, optionally restricted by financial account, creation time, or spending mandate. | [Tool](/guides/tools/customize-tools) |
-| `list-setup-intents` | List one page of SetupIntents, optionally for a customer or stored payment method. | [Tool](/guides/tools/customize-tools) |
-| `list-spending-mandates` | List one page of spending mandates for an account, optionally filtered by financial account and lifecycle states. | [Tool](/guides/tools/customize-tools) |
-| `list-subscriptions` | List one page of subscriptions with customer, recurring price, status, and collection-method filters. | [Tool](/guides/tools/customize-tools) |
-| `list-tax-calculation-line-items` | List one page of calculated line items for an unexpired tax calculation. | [Tool](/guides/tools/customize-tools) |
-| `list-tax-transaction-line-items` | List one page of line items for a committed standalone tax transaction. | [Tool](/guides/tools/customize-tools) |
-| `list-verification-reports` | List one page of verification report summaries by session, report type, merchant reference, or creation interval. | [Tool](/guides/tools/customize-tools) |
-| `list-verification-sessions` | List one page of identity verification sessions with lifecycle, customer, reference, and creation-time filters. | [Tool](/guides/tools/customize-tools) |
-| `list-webhook-endpoints` | List one page of existing webhook endpoint configurations for inspection and auditing. | [Tool](/guides/tools/customize-tools) |
-| `mark-invoice-uncollectible` | Mark invoice debt as uncollectible for bad-debt accounting while retaining the invoice record. | [Tool](/guides/tools/customize-tools) |
-| `pause-subscription` | Pause subscription billing, collection, and servicing, with explicit treatment of unused time and outstanding usage. | [Tool](/guides/tools/customize-tools) |
-| `pause-subscription-collection` | Suspend payment collection while leaving subscription status and invoice generation unchanged. | [Tool](/guides/tools/customize-tools) |
-| `pay-invoice` | Attempt collection of an existing invoice using its default or a specified stored payment method or source. | [Tool](/guides/tools/customize-tools) |
-| `preview-credit-note` | Calculate a prospective invoice-line credit note's total and tax-exclusive amount without creating the credit note or refunding money. | [Tool](/guides/tools/customize-tools) |
-| `preview-invoice` | Estimate an upcoming invoice or the effects of subscription or schedule changes without creating an editable or payable invoice. | [Tool](/guides/tools/customize-tools) |
-| `reconcile-payment-intent-customer-balance` | Manually apply a customer's cash balance to a customer_balance PaymentIntent. | [Tool](/guides/tools/customize-tools) |
-| `record-invoice-payment-outside-stripe` | Mark an invoice as paid outside Stripe without making a Stripe charge. | [Tool](/guides/tools/customize-tools) |
-| `redact-verification-session` | Request irreversible redaction of a verification session and its related collected information, including reports and logs. | [Tool](/guides/tools/customize-tools) |
-| `remove-entitlement-feature-from-product` | Remove one entitlement feature association from a product without deleting the feature definition. | [Tool](/guides/tools/customize-tools) |
-| `remove-payment-method-from-customer` | Permanently detach a PaymentMethod from its Customer, making it unusable for future payments and impossible to reattach. | [Tool](/guides/tools/customize-tools) |
-| `resume-subscription` | Initiate resumption of a paused automatic-charge subscription with billing-anchor, proration, and payment choices. | [Tool](/guides/tools/customize-tools) |
-| `resume-subscription-collection` | Remove a subscription's payment-collection suspension without changing a paused subscription's lifecycle or retroactively collecting draft invoices. | [Tool](/guides/tools/customize-tools) |
-| `reverse-tax-transaction` | Create a full or partial reversal of a committed tax transaction without issuing a payment refund. | [Tool](/guides/tools/customize-tools) |
-| `revise-invoice` | Create a new draft revision of an existing invoice without silently replacing the original invoice. | [Tool](/guides/tools/customize-tools) |
-| `search-charges` | Find one page of matching charges using Stripe's charge search language. | [Tool](/guides/tools/customize-tools) |
-| `search-customers` | Search customers by Stripe Search Query Language and return one page of matching profiles. | [Tool](/guides/tools/customize-tools) |
-| `search-invoices` | Find previously created invoices using a Stripe search expression and return one page of matching billing summaries. | [Tool](/guides/tools/customize-tools) |
-| `search-payment-intents` | Find previously created PaymentIntents with Stripe's search query language, returning one page. | [Tool](/guides/tools/customize-tools) |
-| `search-prices` | Find prices using Stripe's search query language, returning one matching page. | [Tool](/guides/tools/customize-tools) |
-| `search-products` | Find products using Stripe's search query language, returning one page. | [Tool](/guides/tools/customize-tools) |
-| `search-subscriptions` | Find subscriptions matching Stripe Search Query Language, including lifecycle and merchant metadata criteria. | [Tool](/guides/tools/customize-tools) |
-| `send-invoice` | Ask Stripe to email an invoice to its customer for manual payment outside the normal sending schedule. | [Tool](/guides/tools/customize-tools) |
-| `update-balance-settings` | Change the authorized account's daily/manual payout schedule and replace or remove an automatic financial-account transfer rule for a currency. | [Tool](/guides/tools/customize-tools) |
-| `update-charge` | Partially update a charge's description, metadata, fraud report, shipping details, customer association, transfer group, or receipt email. Updating receipt email sends a new receipt. | [Tool](/guides/tools/customize-tools) |
-| `update-checkout-session` | Update Checkout Session metadata, replace its complete line-item selection, or change the offered shipping rates. | [Tool](/guides/tools/customize-tools) |
-| `update-customer` | Partially update a customer's contact information, invoice preferences, tax treatment, or custom attributes. | [Tool](/guides/tools/customize-tools) |
-| `update-customer-balance-transaction` | Update a customer balance transaction's description or custom attributes without changing its financial effect. | [Tool](/guides/tools/customize-tools) |
-| `update-entitlement-feature` | Partially update a feature's internal name, metadata, or active state. Stripe describes deactivation as permanent. | [Tool](/guides/tools/customize-tools) |
-| `update-invoice` | Partially modify an invoice's collection, due-time, presentation, metadata, discount, tax, or Connect allocation settings. | [Tool](/guides/tools/customize-tools) |
-| `update-payment-intent` | Partially update a PaymentIntent's amount, payment reference, receipt address, description, and metadata without initiating confirmation. | [Tool](/guides/tools/customize-tools) |
-| `update-payment-link` | Partially modify a payment link's checkout policies, inactive message, and metadata. | [Tool](/guides/tools/customize-tools) |
-| `update-payment-method` | Partially update a customer-attached payment method's non-secret billing information, saved-method redisplay policy, and metadata. | [Tool](/guides/tools/customize-tools) |
-| `update-price` | Partially modify a price's availability, internal label, metadata, tax behavior, or lookup-key association. | [Tool](/guides/tools/customize-tools) |
-| `update-product` | Partially modify a product's catalog information, default price, or purchase availability. | [Tool](/guides/tools/customize-tools) |
-| `update-setup-intent` | Partially update a SetupIntent's stored payment method, ownership, description, or merchant metadata. | [Tool](/guides/tools/customize-tools) |
-| `update-subscription` | Partially modify subscription items, collection settings, discounts, metadata, and scheduled cancellation, with explicit proration choices. | [Tool](/guides/tools/customize-tools) |
-| `update-tax-settings` | Partially update default tax classification, price tax treatment, and head-office address used in tax calculations. | [Tool](/guides/tools/customize-tools) |
-| `update-verification-session` | Partially update a verification session's check type, matching-selfie requirement, contact prefill, or merchant metadata. | [Tool](/guides/tools/customize-tools) |
-| `upgrade-subscription-billing-mode` | Migrate an existing subscription to flexible billing mode. | [Tool](/guides/tools/customize-tools) |
-| `upload-file` | Upload bounded file content to Stripe for a supported non-secret purpose, optionally creating a file link. | [Tool](/guides/tools/customize-tools) |
-| `verify-recipient` | Create a beneficiary-name verification for an existing recipient and saved payout method before a payment or transfer. | [Tool](/guides/tools/customize-tools) |
-| `void-invoice` | Irreversibly void a finalized invoice while preserving its identity and accounting paper trail. | [Tool](/guides/tools/customize-tools) |
+| `cancel-payment-intent` | Cancel a Stripe PaymentIntent. | [Tool](/guides/tools/customize-tools) |
+| `capture-payment-intent` | Capture an uncaptured Stripe PaymentIntent. | [Tool](/guides/tools/customize-tools) |
+| `create-checkout-session` | Create a checkout session in Stripe. | [Tool](/guides/tools/customize-tools) |
+| `create-credit-note` | Create a credit note in Stripe to adjust or refund a finalized invoice. | [Tool](/guides/tools/customize-tools) |
+| `create-customer` | Create a customer in Stripe. | [Tool](/guides/tools/customize-tools) |
+| `create-invoice-item` | Create an invoice item in Stripe. | [Tool](/guides/tools/customize-tools) |
+| `create-invoice` | Create an invoice in Stripe | [Tool](/guides/tools/customize-tools) |
+| `create-payment-intent` | Create a payment intent in Stripe. | [Tool](/guides/tools/customize-tools) |
+| `create-payment-method` | Create a payment method in Stripe. | [Tool](/guides/tools/customize-tools) |
+| `create-price` | Create a price in Stripe. | [Tool](/guides/tools/customize-tools) |
+| `create-product` | Create a product in Stripe. | [Tool](/guides/tools/customize-tools) |
+| `create-refund` | Create a refund in Stripe. | [Tool](/guides/tools/customize-tools) |
+| `create-setup-intent` | Create a setup intent in Stripe. | [Tool](/guides/tools/customize-tools) |
+| `create-subscription` | Create a subscription in Stripe. | [Tool](/guides/tools/customize-tools) |
+| `delete-customer` | Delete or archive a customer in Stripe. | [Tool](/guides/tools/customize-tools) |
+| `delete-invoice-item` | Delete an invoice item from Stripe. | [Tool](/guides/tools/customize-tools) |
+| `delete-invoice` | Delete or archive a invoice in Stripe. | [Tool](/guides/tools/customize-tools) |
+| `delete-payment-intent` | Cancel a Stripe PaymentIntent. | [Tool](/guides/tools/customize-tools) |
+| `delete-price` | Archive a price in Stripe. | [Tool](/guides/tools/customize-tools) |
+| `delete-product` | Delete or archive a product in Stripe. | [Tool](/guides/tools/customize-tools) |
+| `delete-setup-intent` | Delete or archive a setup intent in Stripe. | [Tool](/guides/tools/customize-tools) |
+| `delete-subscription` | Delete or archive a subscription in Stripe. | [Tool](/guides/tools/customize-tools) |
+| `finalize-invoice` | Finalize a draft Stripe invoice. | [Tool](/guides/tools/customize-tools) |
+| `get-checkout-session` | Retrieve a single checkout session from Stripe. | [Tool](/guides/tools/customize-tools) |
+| `get-credit-note` | Retrieve a single credit note from Stripe. | [Tool](/guides/tools/customize-tools) |
+| `get-customer` | Retrieve a single customer from Stripe. | [Tool](/guides/tools/customize-tools) |
+| `get-invoice-item` | Retrieve a single invoice item from Stripe. | [Tool](/guides/tools/customize-tools) |
+| `get-invoice` | Retrieve a single invoice from Stripe. | [Tool](/guides/tools/customize-tools) |
+| `get-payment-intent` | Retrieve a single payment intent from Stripe. | [Tool](/guides/tools/customize-tools) |
+| `get-payment-method` | Retrieve a single payment method from Stripe. | [Tool](/guides/tools/customize-tools) |
+| `get-price` | Retrieve a single price from Stripe. | [Tool](/guides/tools/customize-tools) |
+| `get-product` | Retrieve a single product from Stripe. | [Tool](/guides/tools/customize-tools) |
+| `get-refund` | Retrieve a single refund from Stripe. | [Tool](/guides/tools/customize-tools) |
+| `get-setup-intent` | Retrieve a single setup intent from Stripe. | [Tool](/guides/tools/customize-tools) |
+| `get-subscription` | Retrieve a single subscription from Stripe. | [Tool](/guides/tools/customize-tools) |
+| `list-checkout-sessions` | List checkout sessions from Stripe. | [Tool](/guides/tools/customize-tools) |
+| `list-credit-notes` | List credit notes from Stripe. | [Tool](/guides/tools/customize-tools) |
+| `list-customers` | List customers from Stripe. | [Tool](/guides/tools/customize-tools) |
+| `list-invoice-items` | List invoice items from Stripe. | [Tool](/guides/tools/customize-tools) |
+| `list-invoices` | List invoices from Stripe. | [Tool](/guides/tools/customize-tools) |
+| `list-payment-intents` | List payment intents from Stripe. | [Tool](/guides/tools/customize-tools) |
+| `list-payment-methods` | List payment methods from Stripe. | [Tool](/guides/tools/customize-tools) |
+| `list-prices` | List prices from Stripe. | [Tool](/guides/tools/customize-tools) |
+| `list-products` | List products from Stripe. | [Tool](/guides/tools/customize-tools) |
+| `list-refunds` | List refunds from Stripe. | [Tool](/guides/tools/customize-tools) |
+| `list-setup-intents` | List setup intents from Stripe. | [Tool](/guides/tools/customize-tools) |
+| `list-subscriptions` | List subscriptions from Stripe. | [Tool](/guides/tools/customize-tools) |
+| `pay-invoice` | Pay a Stripe invoice. | [Tool](/guides/tools/customize-tools) |
+| `update-customer` | Update a customer in Stripe. | [Tool](/guides/tools/customize-tools) |
+| `update-invoice-item` | Update an invoice item in Stripe. | [Tool](/guides/tools/customize-tools) |
+| `update-invoice` | Update an invoice in Stripe. | [Tool](/guides/tools/customize-tools) |
+| `update-payment-intent` | Update a payment intent in Stripe. | [Tool](/guides/tools/customize-tools) |
+| `update-price` | Update a price in Stripe. | [Tool](/guides/tools/customize-tools) |
+| `update-product` | Update a product in Stripe | [Tool](/guides/tools/customize-tools) |
+| `update-refund` | Update a refund in Stripe. | [Tool](/guides/tools/customize-tools) |
+| `update-setup-intent` | Update a setup intent in Stripe. | [Tool](/guides/tools/customize-tools) |
+| `update-subscription` | Update a subscription in Stripe. | [Tool](/guides/tools/customize-tools) |
+| `void-credit-note` | Void a Stripe credit note. | [Tool](/guides/tools/customize-tools) |
+| `void-invoice` | Void a Stripe invoice. | [Tool](/guides/tools/customize-tools) |
+| `checkout-sessions` | Sync checkout sessions from Stripe. | [Sync](/guides/syncs/sync-functions) |
+| `credit-notes` | Sync credit notes from Stripe. | [Sync](/guides/syncs/sync-functions) |
+| `customers` | Sync customers from Stripe. Incrementally fetches newly created customers using a creation-time checkpoint. Updates to existing customers are not captured; use a customer-events sync for update tracking. | [Sync](/guides/syncs/sync-functions) |
+| `invoice-items` | Sync invoice items from Stripe. | [Sync](/guides/syncs/sync-functions) |
+| `invoices` | Sync invoices from Stripe. | [Sync](/guides/syncs/sync-functions) |
+| `payment-intents` | Sync payment intents from Stripe. | [Sync](/guides/syncs/sync-functions) |
+| `payment-methods` | Sync payment methods from Stripe | [Sync](/guides/syncs/sync-functions) |
+| `prices` | Sync prices from Stripe. | [Sync](/guides/syncs/sync-functions) |
+| `products` | Sync products from Stripe. | [Sync](/guides/syncs/sync-functions) |
+| `refunds` | Sync refunds from Stripe. | [Sync](/guides/syncs/sync-functions) |
+| `setup-intents` | Sync setup intents from Stripe. | [Sync](/guides/syncs/sync-functions) |
+| `subscriptions` | Sync subscriptions from Stripe. | [Sync](/guides/syncs/sync-functions) |

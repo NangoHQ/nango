@@ -1,50 +1,5 @@
-### Others
+### Users
 
 | Function name | Description | Type |
 | - | - | - |
-| `sync-company-codes` | Company code and description records for a configured code resource in the connection's payroll entity. | [Sync](/guides/syncs/sync-functions) |
-| `sync-employee-deductions` | Employee-level recurring deduction configurations for the connected company, including dated payroll rules, allocations and support-order or loan references. | [Sync](/guides/syncs/sync-functions) |
-| `sync-employee-direct-deposits` | Employee-level main and additional direct-deposit configurations for the connected payroll entity. Records can contain sensitive bank details exactly as made available by Paylocity. | [Sync](/guides/syncs/sync-functions) |
-| `sync-employee-earnings` | Dated recurring earning configurations for employees in the connected payroll entity, including calculation, allocation and goal settings. | [Sync](/guides/syncs/sync-functions) |
-| `sync-employee-local-taxes` | Local-tax configurations for an explicitly selected employee population in the connected payroll company. | [Sync](/guides/syncs/sync-functions) |
-| `sync-employee-pay-rates` | Employee-scoped collections of historical, current and future pay rates for a selected population. Requires closed-beta access. | [Sync](/guides/syncs/sync-functions) |
-| `sync-employee-pay-statement-details` | Employee-and-year collections of pay-statement earning, deduction and tax lines, preserving duplicate lines and transaction references. | [Sync](/guides/syncs/sync-functions) |
-| `sync-employee-pay-statement-summaries` | Employee-and-year collections of check-level pay-statement totals and metadata, retaining multiple statements on the same check date. | [Sync](/guides/syncs/sync-functions) |
-| `sync-employee-statuses` | Employee-scoped status collections containing historical, current and future records for a selected population. Requires closed-beta access. | [Sync](/guides/syncs/sync-functions) |
-| `sync-employees` | Core employee identity, work status, organizational assignment and primary compensation records for the connected payroll entity. Excludes SSNs, bank details and identity-document numbers. | [Sync](/guides/syncs/sync-functions) |
-| `batch-get-employee-pay-rates` | Retrieve effective-dated pay-rate collections for up to 100 known employees using Paylocity's native closed-beta lookup. | [Tool](/guides/tools/customize-tools) |
-| `batch-get-employee-statuses` | Retrieve effective-dated status collections for up to 100 known employees using the native closed-beta lookup. | [Tool](/guides/tools/customize-tools) |
-| `create-employee` | Create an employee directly in Payroll/HR with identity, contact, employment and initial compensation data. Company new-hire template requirements apply. | [Tool](/guides/tools/customize-tools) |
-| `create-employee-local-tax` | Create a local-tax configuration on an employee's payroll record. | [Tool](/guides/tools/customize-tools) |
-| `create-employee-onboarding` | Create an employee record in Paylocity Onboarding for subsequent completion into Payroll/HR. This does not complete hiring. | [Tool](/guides/tools/customize-tools) |
-| `create-staged-employee` | Create a partial new-hire record in Web Link for a company administrator or authorized service bureau employee to correct and complete. | [Tool](/guides/tools/customize-tools) |
-| `delete-employee-deduction` | Delete one incorrect employee deduction configuration identified by code and payroll start date. Restoration is not documented. | [Tool](/guides/tools/customize-tools) |
-| `delete-employee-earning` | Delete one recurring employee earning configuration selected by earning code and payroll start date. Restoration is not documented. | [Tool](/guides/tools/customize-tools) |
-| `delete-employee-local-tax` | Delete an employee's local-tax configuration by tax code. No undo operation is documented. | [Tool](/guides/tools/customize-tools) |
-| `get-company-schema` | Get the company's OpenAPI document containing company-specific allowed values and required properties. | [Tool](/guides/tools/customize-tools) |
-| `get-employee` | Get an employee's current identity, contact, employment and primary compensation profile, with benefit setup, additional rates and emergency contacts when supplied. | [Tool](/guides/tools/customize-tools) |
-| `get-employee-deduction` | Get the provider's deduction configuration for an employee and known deduction code. | [Tool](/guides/tools/customize-tools) |
-| `get-employee-direct-deposit` | Get an employee's main and additional direct-deposit configuration, including sensitive account details when Paylocity returns them. | [Tool](/guides/tools/customize-tools) |
-| `get-employee-earning` | Get one employee earning configuration by earning code and payroll start date. | [Tool](/guides/tools/customize-tools) |
-| `get-employee-local-tax` | Get one employee's local-tax configuration by its tax code. | [Tool](/guides/tools/customize-tools) |
-| `get-employee-sensitive-data` | Get authorized HR demographic and self-identification data for an employee, including gender, ethnicity, veteran and disability information. | [Tool](/guides/tools/customize-tools) |
-| `list-company-codes` | List the company's configured codes and descriptions for one code resource. | [Tool](/guides/tools/customize-tools) |
-| `list-custom-fields` | List legacy custom field definitions, defaults, required flags and allowed values for a company category. Not for companies using Unlimited Custom Fields. | [Tool](/guides/tools/customize-tools) |
-| `list-employee-deductions` | List recurring payroll deduction configurations for one employee. | [Tool](/guides/tools/customize-tools) |
-| `list-employee-earnings` | List recurring earning configurations for an employee, optionally restricted to a company earning code. | [Tool](/guides/tools/customize-tools) |
-| `list-employee-local-taxes` | List all local-tax configurations for one employee in the connected payroll company. | [Tool](/guides/tools/customize-tools) |
-| `list-employee-pay-rates` | List effective-dated pay rates for one known employee. Requires Paylocity closed-beta enablement. | [Tool](/guides/tools/customize-tools) |
-| `list-employee-pay-statement-details` | Return one page of earning, deduction and tax detail lines for an employee and year, optionally narrowed to a check date and detail type. | [Tool](/guides/tools/customize-tools) |
-| `list-employee-pay-statement-summaries` | Return one page of check-level pay-statement summaries for an employee and year, optionally narrowed to a check date. | [Tool](/guides/tools/customize-tools) |
-| `list-employee-statuses` | List current, historical, future or all status records for one employee. Requires closed-beta access. | [Tool](/guides/tools/customize-tools) |
-| `list-employees` | List one page of company employee identifiers and work-status codes. | [Tool](/guides/tools/customize-tools) |
-| `update-employee` | Partially update employee identity, contact details, employment status, organizational assignments and primary compensation. | [Tool](/guides/tools/customize-tools) |
-| `update-employee-local-tax` | Partially update an existing local-tax configuration for an employee, including Pennsylvania PSD codes, exemptions and filing status. | [Tool](/guides/tools/customize-tools) |
-| `upsert-employee-additional-rate` | Create or update an additional employee pay rate, separate from primary compensation, matched by rate code and effective date. | [Tool](/guides/tools/customize-tools) |
-| `upsert-employee-benefit-setup` | Create or partially update an employee's benefit class, benefits salary and supported ACA setup options. | [Tool](/guides/tools/customize-tools) |
-| `upsert-employee-deduction` | Create or update a recurring employee deduction, including loan and support-order settings, matched by company, employee, deduction code and payroll start date. | [Tool](/guides/tools/customize-tools) |
-| `upsert-employee-earning` | Create or update one recurring employee earning configuration matched by employee, earning code and payroll start date. | [Tool](/guides/tools/customize-tools) |
-| `upsert-employee-emergency-contact` | Create or update one employee emergency contact using the employee, contact name and priority as the provisional match key. | [Tool](/guides/tools/customize-tools) |
-| `upsert-employee-non-primary-state-tax` | Create or partially modify an employee's non-primary state-tax configuration, including reciprocity and state W-4 elections. | [Tool](/guides/tools/customize-tools) |
-| `upsert-employee-primary-state-tax` | Create or partially modify the primary state-tax configuration for an employee, including state W-4 elections. | [Tool](/guides/tools/customize-tools) |
-| `upsert-employee-sensitive-data` | Create or partially modify an employee's sensitive demographic and self-identification data for authorized HR use. | [Tool](/guides/tools/customize-tools) |
+| `users` | Fetch employees from Paylocity. | [Sync](/guides/syncs/sync-functions) |

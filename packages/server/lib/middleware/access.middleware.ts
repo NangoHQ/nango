@@ -78,7 +78,7 @@ const ignoreEnvPaths = [
 ];
 
 export class AccessMiddleware {
-    private async validateApiKey(secret: string, opts: { isScript: boolean }): Promise<Result<ApiKeyContext>> {
+    private async validateApiKey(secret: string, opts: { isScript: boolean; ip: string | undefined }): Promise<Result<ApiKeyContext>> {
         const isSandboxApiKeyToken = isSandboxApiKey(secret);
 
         if (!keyRegex.test(secret) && !isSandboxApiKeyToken) {
@@ -86,7 +86,7 @@ export class AccessMiddleware {
         }
 
         const accountContext = await accountService.getAccountContextByApiKey(
-            isSandboxApiKeyToken || !opts.isScript ? { secretKey: secret } : { internalSecretKey: secret }
+            isSandboxApiKeyToken || !opts.isScript ? { secretKey: secret, ip: opts.ip } : { internalSecretKey: secret }
         );
         if (!accountContext) {
             return Err('unknown_account');
@@ -161,7 +161,7 @@ export class AccessMiddleware {
             }
 
             const isScript = req.get('Nango-Is-Script') === 'true';
-            const result = await this.validateApiKey(secret, { isScript });
+            const result = await this.validateApiKey(secret, { isScript, ip: req.ip });
             if (result.isErr()) {
                 return Err(result.error);
             }
@@ -530,7 +530,7 @@ export class AccessMiddleware {
                     return;
                 }
 
-                const apiKeyResult = await this.validateApiKey(token, { isScript: false });
+                const apiKeyResult = await this.validateApiKey(token, { isScript: false, ip: req.ip });
                 if (apiKeyResult.isErr()) {
                     errorManager.errRes(res, apiKeyResult.error.message);
                     return;
@@ -677,7 +677,7 @@ export class AccessMiddleware {
                 return;
             }
 
-            const result = await this.validateApiKey(secret, { isScript: false });
+            const result = await this.validateApiKey(secret, { isScript: false, ip: req.ip });
             if (result.isErr()) {
                 errorManager.errRes(res, result.error.message);
                 return;

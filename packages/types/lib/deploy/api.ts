@@ -23,6 +23,7 @@ export type PostDeployConfirmation = ApiEndpoint<{
         jsonSchema?: JSONSchema7 | undefined;
         sdkVersion?: string | undefined;
     };
+    Error: ApiError<'custom_code_not_enabled'>;
     Success: ScriptDifferences;
 }>;
 
@@ -55,7 +56,7 @@ export type PostDeploy = ApiEndpoint<{
         source?: FunctionSource | undefined;
     };
     Success: SyncDeploymentResult[];
-    Error: ApiError<'legacy_actions_deprecated' | DeployErrorCode>;
+    Error: ApiError<'legacy_actions_deprecated' | 'custom_code_not_enabled' | DeployErrorCode>;
 }>;
 
 export type PostDeployInternal = ApiEndpoint<{

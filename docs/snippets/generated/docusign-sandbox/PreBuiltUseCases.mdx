@@ -2,334 +2,60 @@
 
 | Function name | Description | Type |
 | - | - | - |
-| `sync-bulk-send-batches` | Make bulk send batch summary identities, submission instants, processing counts and action states available for one configured account. | [Sync](/guides/syncs/sync-functions) |
-| `sync-contacts` | Contact directory records from one account and selected address-book or Rooms source. | [Sync](/guides/syncs/sync-functions) |
-| `sync-envelope-audit-events` | An envelope-scoped history record preserving ordered audit event fields for one configured envelope. | [Sync](/guides/syncs/sync-functions) |
-| `sync-envelope-form-data` | Form values for a configured envelope, preserving envelope-level, prefill and recipient contexts. Requires the account's sender form-data download feature. | [Sync](/guides/syncs/sync-functions) |
-| `sync-envelopes` | Status and message records for explicitly configured envelopes accessible to the connected user. | [Sync](/guides/syncs/sync-functions) |
-| `sync-group-users` | User memberships across all accessible groups in one account, including basic member identity and lifecycle status. Each record represents a group-user association, not an independently retrieved user profile. | [Sync](/guides/syncs/sync-functions) |
-| `sync-groups` | Account user-group identities, names, types, membership counts and SCIM-management indicators. | [Sync](/guides/syncs/sync-functions) |
-| `sync-signing-groups` | Signing groups in a configured DocuSign account, including group identity, type, email, audit metadata and nested membership. | [Sync](/guides/syncs/sync-functions) |
-| `sync-templates` | Accessible template metadata for one configured account, including identity, ownership, default email and modification times. | [Sync](/guides/syncs/sync-functions) |
-| `sync-users` | Account user directory records with identity, membership status and permission-profile references. | [Sync](/guides/syncs/sync-functions) |
-| `add-chunked-upload-part` | Add one binary part to an uncommitted temporary upload. | [Tool](/guides/tools/customize-tools) |
-| `add-group-to-template` | Grant an existing account group sharing access to one template. | [Tool](/guides/tools/customize-tools) |
-| `add-member-to-signing-group` | Add one member to a signing group without requesting removal of existing members. | [Tool](/guides/tools/customize-tools) |
-| `add-template-to-document` | Apply a reusable template to one document in an existing envelope. | [Tool](/guides/tools/customize-tools) |
-| `add-template-to-envelope` | Apply a server-side template to an existing envelope, optionally targeting a document and page range. | [Tool](/guides/tools/customize-tools) |
-| `add-template-to-favorites` | Mark one existing template as an account favorite without creating or changing the template. | [Tool](/guides/tools/customize-tools) |
-| `add-user-to-group` | Add one existing DocuSign user to an existing account group. | [Tool](/guides/tools/customize-tools) |
-| `batch-add-brands-to-group` | Associate up to 50 existing brands with one group using a native request. | [Tool](/guides/tools/customize-tools) |
-| `batch-add-groups-to-template` | Grant up to 20 existing groups sharing access to one template using a native collection request. | [Tool](/guides/tools/customize-tools) |
-| `batch-add-members-to-signing-group` | Add up to 50 members to one signing group in one native request, subject to its total 50-member capacity. | [Tool](/guides/tools/customize-tools) |
-| `batch-add-templates-to-document` | Apply up to 20 template applications to one envelope document in one native request. | [Tool](/guides/tools/customize-tools) |
-| `batch-add-templates-to-envelope` | Apply up to 20 server-side templates to one envelope in one native collection request. | [Tool](/guides/tools/customize-tools) |
-| `batch-add-templates-to-favorites` | Mark up to 50 existing templates as account favorites in one native request, preserving provider-reported item errors and aggregate count. | [Tool](/guides/tools/customize-tools) |
-| `batch-add-users-to-group` | Add up to 50 existing DocuSign users to one account group. | [Tool](/guides/tools/customize-tools) |
-| `batch-close-users` | Close up to 50 account memberships without permanently deleting users. | [Tool](/guides/tools/customize-tools) |
-| `batch-create-contacts` | Create up to 20 contacts using one native request and return provider-reported outcomes. | [Tool](/guides/tools/customize-tools) |
-| `batch-create-document-custom-fields` | Create up to 50 named metadata fields on one document in a native request. | [Tool](/guides/tools/customize-tools) |
-| `batch-create-envelope-custom-fields` | Create up to 50 text/list fields on one editable envelope in a native request. | [Tool](/guides/tools/customize-tools) |
-| `batch-create-groups` | Create up to 50 named account groups through one native request. | [Tool](/guides/tools/customize-tools) |
-| `batch-create-signing-groups` | Create up to 50 shared signing groups in one native request. Requires an account administrator and available account capacity. | [Tool](/guides/tools/customize-tools) |
-| `batch-create-template-custom-fields` | Create up to 25 text and list envelope custom fields on one template in one native request. | [Tool](/guides/tools/customize-tools) |
-| `batch-create-template-document-custom-fields` | Create up to 50 custom metadata fields on one template document in a native request. | [Tool](/guides/tools/customize-tools) |
-| `batch-create-user-signatures` | Create up to 10 generated signature definitions for the connected user in one native request. | [Tool](/guides/tools/customize-tools) |
-| `batch-create-users` | Create up to 50 account user memberships and return provider-reported item outcomes. | [Tool](/guides/tools/customize-tools) |
-| `batch-delete-cloud-storage-provider-authentications` | Delete saved authentication information for up to 20 cloud-storage providers belonging to the connected user. | [Tool](/guides/tools/customize-tools) |
-| `batch-delete-contacts` | Delete up to 100 account contacts in one native call, without a restoration guarantee. | [Tool](/guides/tools/customize-tools) |
-| `batch-delete-document-custom-fields` | Remove up to 50 named metadata fields from one document. | [Tool](/guides/tools/customize-tools) |
-| `batch-delete-envelope-attachments` | Delete up to 12 selected API-only files from one draft envelope. | [Tool](/guides/tools/customize-tools) |
-| `batch-delete-envelope-custom-fields` | Remove up to 50 selected metadata fields and values from one editable envelope. | [Tool](/guides/tools/customize-tools) |
-| `batch-delete-groups` | Delete up to 50 account user groups in a native collection request; restoration is not documented. | [Tool](/guides/tools/customize-tools) |
-| `batch-delete-signing-groups` | Delete up to 50 signing groups in one account with one native request, without deleting member user accounts. No restoration is promised. | [Tool](/guides/tools/customize-tools) |
-| `batch-delete-template-custom-fields` | Delete up to 25 envelope custom-field definitions from one template in a native request. | [Tool](/guides/tools/customize-tools) |
-| `batch-delete-template-document-custom-fields` | Delete up to 50 named metadata fields from one template document in one native request. | [Tool](/guides/tools/customize-tools) |
-| `batch-delete-user-authorizations` | Delete up to 20 shared-access authorizations for one principal using the native batch operation and return its item outcomes. Requires the principal or an administrator. | [Tool](/guides/tools/customize-tools) |
-| `batch-delete-user-custom-settings` | Delete up to 50 named custom settings from one namespace for the connected user. | [Tool](/guides/tools/customize-tools) |
-| `batch-delete-workspace-items` | Submit native deletion of up to 20 sibling files or subfolders in an active workspace. | [Tool](/guides/tools/customize-tools) |
-| `batch-get-bulk-send-batches` | Get one page of summaries for an explicit set of up to 100 bulk send batch IDs. | [Tool](/guides/tools/customize-tools) |
-| `batch-remove-brands-from-group` | Remove up to 50 brand associations from one group without deleting brands. | [Tool](/guides/tools/customize-tools) |
-| `batch-remove-groups-from-template` | Remove up to 20 group sharing associations from one template in a native request. | [Tool](/guides/tools/customize-tools) |
-| `batch-remove-members-from-signing-group` | Remove up to 50 membership associations from one signing group in a single native request without deleting user accounts. | [Tool](/guides/tools/customize-tools) |
-| `batch-remove-templates-from-favorites` | Remove up to 50 favorite template associations in one native request without deleting templates. | [Tool](/guides/tools/customize-tools) |
-| `batch-remove-users-from-group` | Remove up to 50 user memberships from one group without deleting user accounts. | [Tool](/guides/tools/customize-tools) |
-| `batch-resend-bulk-send-envelopes` | Request the native resend action for envelopes from one existing bulk send batch. | [Tool](/guides/tools/customize-tools) |
-| `batch-send-envelopes` | Queue envelopes for native bulk sending from an existing list and a source envelope or template. | [Tool](/guides/tools/customize-tools) |
-| `batch-update-bulk-send-envelope-notifications` | Apply account-default or explicitly supplied reminder and expiration settings to envelopes from one bulk send. | [Tool](/guides/tools/customize-tools) |
-| `batch-update-cloud-storage-provider-redirects` | Update authentication return-route configuration for up to 20 cloud-storage services belonging to the connected user. | [Tool](/guides/tools/customize-tools) |
-| `batch-update-contacts` | Partially modify up to 20 contacts through a native multiple-contact request. | [Tool](/guides/tools/customize-tools) |
-| `batch-update-document-custom-fields` | Replace up to 50 existing document metadata values in a native request. | [Tool](/guides/tools/customize-tools) |
-| `batch-update-envelope-custom-fields` | Partially modify up to 50 existing fields in one envelope. | [Tool](/guides/tools/customize-tools) |
-| `batch-update-groups` | Update names for up to 50 existing groups in one account. | [Tool](/guides/tools/customize-tools) |
-| `batch-update-recipient-document-visibility` | Change up to 50 document-recipient access relationships in one envelope using one native update request. | [Tool](/guides/tools/customize-tools) |
-| `batch-update-signing-group-names` | Rename up to 50 signing groups in one account using a native batch request, without requesting membership changes. | [Tool](/guides/tools/customize-tools) |
-| `batch-update-template-custom-fields` | Partially update up to 25 existing envelope custom fields on one template in one native write. | [Tool](/guides/tools/customize-tools) |
-| `batch-update-template-document-custom-fields` | Replace values of up to 50 existing metadata fields on one template document. | [Tool](/guides/tools/customize-tools) |
-| `batch-update-template-recipient-document-visibility` | Replace visibility and rights for up to 50 document-recipient pairs in one template. | [Tool](/guides/tools/customize-tools) |
-| `batch-update-user-envelope-sharing` | Replace envelope inbox-sharing relationships for up to 10 users in one native request. | [Tool](/guides/tools/customize-tools) |
-| `batch-update-users` | Partially change up to 25 user records through the native multiple-user operation. | [Tool](/guides/tools/customize-tools) |
-| `batch-upload-envelope-attachments` | Upload up to 12 developer attachments to one editable envelope in a native request. | [Tool](/guides/tools/customize-tools) |
-| `batch-upsert-account-stamps` | Create or update up to 20 account stamps in one native multiple-stamp write, matched by exact signature name. | [Tool](/guides/tools/customize-tools) |
-| `batch-upsert-user-authorizations` | Create new shared-access authorizations and update existing authorizations' dates in one native request for one principal, up to 20 entries. Requires the principal or an account administrator. | [Tool](/guides/tools/customize-tools) |
-| `batch-upsert-user-custom-settings` | Create or replace up to 50 named custom settings in one namespace for the connected user. | [Tool](/guides/tools/customize-tools) |
-| `batch-upsert-user-signatures` | Create or partially modify up to 10 signature or stamp definitions matched by exact name in one selected category. | [Tool](/guides/tools/customize-tools) |
-| `batch-void-bulk-send-envelopes` | Request voiding of envelopes from one bulk send, with a reason shown to recipients. | [Tool](/guides/tools/customize-tools) |
-| `close-account` | Close an account as its administrator. Only DocuSign can reopen it. | [Tool](/guides/tools/customize-tools) |
-| `close-user` | Close one account membership, preventing account-feature access without permanently deleting the user. | [Tool](/guides/tools/customize-tools) |
-| `commit-chunked-upload` | Validate and commit received parts for use in document or attachment operations. | [Tool](/guides/tools/customize-tools) |
-| `create-account-custom-field` | Create a text or list custom field for new envelopes, optionally applying it to all account templates. | [Tool](/guides/tools/customize-tools) |
-| `create-account-stamp` | Create a named account stamp, rejecting an exact-name match found before the write. | [Tool](/guides/tools/customize-tools) |
-| `create-bcc-email-archive` | Create an account BCC email archive configuration for DocuSign-generated emails. The address is activated separately through its activation email. | [Tool](/guides/tools/customize-tools) |
-| `create-chunked-upload` | Start a temporary upload with its first binary part. | [Tool](/guides/tools/customize-tools) |
-| `create-contact` | Create one contact, with optional sharing, phone, source and signing-group information. | [Tool](/guides/tools/customize-tools) |
-| `create-document-custom-field` | Create one named metadata value on an existing envelope document. | [Tool](/guides/tools/customize-tools) |
-| `create-envelope` | Create a draft or create and send an envelope from documents, a server template, or ordered template/document overlays. | [Tool](/guides/tools/customize-tools) |
-| `create-envelope-custom-field` | Create a text or list metadata field on an editable envelope. | [Tool](/guides/tools/customize-tools) |
-| `create-envelope-email-settings` | Create envelope-specific Reply-To and archive BCC overrides for future email communications. | [Tool](/guides/tools/customize-tools) |
-| `create-envelope-lock` | Acquire an envelope editing lock that prevents other users and recipients from changing the envelope until release or expiry. | [Tool](/guides/tools/customize-tools) |
-| `create-envelope-responsive-html-preview` | Generate responsive HTML previews of all documents in an envelope before sending, with optional source and display controls. | [Tool](/guides/tools/customize-tools) |
-| `create-envelope-workflow-step` | Create an envelope workflow step that pauses before a routing order, with optional delayed routing and conditional recipients. | [Tool](/guides/tools/customize-tools) |
-| `create-group` | Create an account user group by name. | [Tool](/guides/tools/customize-tools) |
-| `create-notary-jurisdiction` | Create a legacy jurisdiction registration for the connected notary with commission details and a seal type. | [Tool](/guides/tools/customize-tools) |
-| `create-signing-group` | Create a shared signing group with an optional group email and initial members. Requires an account administrator. | [Tool](/guides/tools/customize-tools) |
-| `create-template-custom-field` | Create one text or list envelope custom field on a template. | [Tool](/guides/tools/customize-tools) |
-| `create-template-document-custom-field` | Create one custom name/value metadata field on an existing template document. | [Tool](/guides/tools/customize-tools) |
-| `create-template-document-responsive-html-preview` | Generate responsive HTML preview content for one template document without sending it for signature. | [Tool](/guides/tools/customize-tools) |
-| `create-template-lock` | Acquire an expiring template edit lock to prevent other users or recipients changing the template. | [Tool](/guides/tools/customize-tools) |
-| `create-template-responsive-html-preview` | Generate responsive HTML previews for all documents associated with one template using shared responsive-signing settings. | [Tool](/guides/tools/customize-tools) |
-| `create-template-workflow-step` | Create a template workflow step that pauses before a routing order, with optional timing and conditional recipients. | [Tool](/guides/tools/customize-tools) |
-| `create-user` | Create one account user membership, allowing DocuSign to send its activation email. | [Tool](/guides/tools/customize-tools) |
-| `create-user-authorization` | Grant an agent user permission to act on behalf of a principal user in the same account. The connected user must be the principal or an account administrator. | [Tool](/guides/tools/customize-tools) |
-| `create-user-signature` | Create a generated signature definition for the connected user, optionally supplying signature and initials images. | [Tool](/guides/tools/customize-tools) |
-| `create-workspace` | Create a collaboration workspace with a name, purpose, explicit billing account and optional document commenting. | [Tool](/guides/tools/customize-tools) |
-| `delete-account-custom-field` | Delete an account custom-field definition, optionally applying deletion to templates. Recovery and historical-envelope effects are not documented. | [Tool](/guides/tools/customize-tools) |
-| `delete-account-stamp` | Delete a named account stamp resource by its current ID. No recovery mechanism is documented. | [Tool](/guides/tools/customize-tools) |
-| `delete-account-stamp-image` | Delete one stamp, signature, or initials image slot without requesting deletion of the stamp resource. | [Tool](/guides/tools/customize-tools) |
-| `delete-bcc-email-archive` | Close a BCC email archive configuration so its address is no longer used to archive DocuSign-generated emails. Previously archived emails are not deleted. | [Tool](/guides/tools/customize-tools) |
-| `delete-bulk-send-list` | Delete one bulk send list resource, not envelopes previously created from it. | [Tool](/guides/tools/customize-tools) |
-| `delete-captive-recipient-signature` | Reset one saved captive (embedded) recipient signature so a new signature can be created on next use. | [Tool](/guides/tools/customize-tools) |
-| `delete-chunked-upload` | Discard committed, unconsumed staging content and release quota usage. | [Tool](/guides/tools/customize-tools) |
-| `delete-cloud-storage-provider-authentication` | Delete the connected user's saved authentication information for one cloud-storage provider. The user must authenticate normally on the next access. | [Tool](/guides/tools/customize-tools) |
-| `delete-contact` | Delete one contact from an account; restoration is not documented. | [Tool](/guides/tools/customize-tools) |
-| `delete-custom-tab` | Delete a reusable custom tab definition from an account. Restoration and effects on existing placed copies are not established. | [Tool](/guides/tools/customize-tools) |
-| `delete-document-custom-field` | Remove one named metadata field and value from a document. | [Tool](/guides/tools/customize-tools) |
-| `delete-enote-configuration` | Delete an account's eNote/eOriginal integration configuration. Recovery and downstream effects are not documented. | [Tool](/guides/tools/customize-tools) |
-| `delete-envelope-attachment` | Delete one developer-only file from a draft envelope. | [Tool](/guides/tools/customize-tools) |
-| `delete-envelope-custom-field` | Remove one sender-only metadata field and its value. | [Tool](/guides/tools/customize-tools) |
-| `delete-envelope-delayed-routing` | Delete an unstarted workflow step delay while retaining its pause action and the step itself. | [Tool](/guides/tools/customize-tools) |
-| `delete-envelope-document-page` | Delete one numbered page from an editable envelope document. | [Tool](/guides/tools/customize-tools) |
-| `delete-envelope-email-settings` | Remove all envelope email overrides so future communications use normal account email settings. | [Tool](/guides/tools/customize-tools) |
-| `delete-envelope-lock` | Release an owned envelope editing lock, choosing whether changes made while locked are saved or discarded. | [Tool](/guides/tools/customize-tools) |
-| `delete-envelope-scheduled-sending` | Delete an envelope's initial sending schedule before its countdown begins, retaining the envelope and workflow. | [Tool](/guides/tools/customize-tools) |
-| `delete-envelope-transfer-rule` | Delete an envelope transfer rule. Requires account administrator authority and the Transfer Custody feature. | [Tool](/guides/tools/customize-tools) |
-| `delete-envelope-workflow` | Delete an envelope's workflow definition. If a send was scheduled, cancel it and reset the envelope status to created. | [Tool](/guides/tools/customize-tools) |
-| `delete-envelope-workflow-step` | Delete a workflow step and its configuration without deleting the envelope or its entire workflow. | [Tool](/guides/tools/customize-tools) |
-| `delete-group` | Delete an existing account user group. No restoration mechanism is documented. | [Tool](/guides/tools/customize-tools) |
-| `delete-notary-jurisdiction` | Delete a legacy jurisdiction registration from the connected notary's profile. Recovery of the deleted registration is not documented. | [Tool](/guides/tools/customize-tools) |
-| `delete-powerform` | Delete a PowerForm from an account. Restoration and effects on existing envelopes are not documented. | [Tool](/guides/tools/customize-tools) |
-| `delete-signing-group` | Delete one signing group from an account. This removes the group resource, not its members' user accounts; no restoration is promised. | [Tool](/guides/tools/customize-tools) |
-| `delete-template-custom-field` | Delete one envelope custom-field definition from a template, not its document signing tabs. | [Tool](/guides/tools/customize-tools) |
-| `delete-template-delayed-routing` | Delete the delayed-routing rules from a template workflow step without deleting the template or the step. | [Tool](/guides/tools/customize-tools) |
-| `delete-template-document-custom-field` | Delete one named metadata field from a template document without deleting its content or signing tabs. | [Tool](/guides/tools/customize-tools) |
-| `delete-template-document-page` | Delete one numbered page from a template document. Recovery is not documented. | [Tool](/guides/tools/customize-tools) |
-| `delete-template-lock` | Release an owned template edit lock, explicitly choosing whether edits made while locked are kept or discarded. | [Tool](/guides/tools/customize-tools) |
-| `delete-template-scheduled-sending` | Delete the initial scheduled-sending configuration from a template workflow while retaining the workflow and template. | [Tool](/guides/tools/customize-tools) |
-| `delete-template-workflow` | Delete the template's entire workflow definition, retaining the template itself. No undo operation is documented. | [Tool](/guides/tools/customize-tools) |
-| `delete-user-authorization` | Delete a shared-access authorization, removing that grant for an agent to act for the principal. Requires the principal or an account administrator. | [Tool](/guides/tools/customize-tools) |
-| `delete-user-custom-setting` | Delete one named custom setting from the connected user's selected namespace. | [Tool](/guides/tools/customize-tools) |
-| `delete-user-profile-image` | Remove the connected user's profile picture without deleting their profile or membership. | [Tool](/guides/tools/customize-tools) |
-| `delete-user-signature` | Remove one signature or stamp definition owned by the connected user. | [Tool](/guides/tools/customize-tools) |
-| `delete-user-signature-image` | Delete one signature, initials or stamp artwork slot while retaining the connected user's signature definition. | [Tool](/guides/tools/customize-tools) |
-| `delete-workspace` | Logically delete a workspace without promising physical erasure or an available undo. | [Tool](/guides/tools/customize-tools) |
-| `delete-workspace-item` | Delete one file or subfolder from an active workspace. Recovery and physical-erasure semantics are unspecified. | [Tool](/guides/tools/customize-tools) |
-| `download-account-stamp-image` | Download exact image bytes from a stamp, signature, or initials slot, optionally including signature chrome. | [Tool](/guides/tools/customize-tools) |
-| `download-billing-invoice` | Download an invoice's original PDF, limited to 1,350,000 decoded bytes. Requires account administrator authority. | [Tool](/guides/tools/customize-tools) |
-| `download-billing-payment` | Download the PDF representation associated with a billing payment when available, up to 1,350,000 decoded bytes. Requires account administrator authority. | [Tool](/guides/tools/customize-tools) |
-| `download-envelope-attachment` | Download exact developer-attachment bytes up to 1 MiB. | [Tool](/guides/tools/customize-tools) |
-| `download-envelope-comments-transcript` | Download the original PDF transcript of comments added by senders and recipients to an envelope's documents, up to 1 MiB. | [Tool](/guides/tools/customize-tools) |
-| `download-envelope-document-page-image` | Download a display rendering of one page of an envelope document. | [Tool](/guides/tools/customize-tools) |
-| `download-envelope-documents` | Download a document, combined PDF, ZIP, PDF portfolio or completion certificate up to 1 MiB. | [Tool](/guides/tools/customize-tools) |
-| `download-recipient-initials-image` | Download the initials image associated with one envelope recipient. | [Tool](/guides/tools/customize-tools) |
-| `download-recipient-signature-image` | Download the signature image associated with an envelope recipient. | [Tool](/guides/tools/customize-tools) |
-| `download-template-document` | Download a template document or all its documents combined as PDF, bounded to 1,000,000 decoded bytes. | [Tool](/guides/tools/customize-tools) |
-| `download-template-document-page-image` | Download one template document page rendered as PNG or, when supported and requested, SVG, bounded to 1,000,000 bytes. | [Tool](/guides/tools/customize-tools) |
-| `download-user-signature-image` | Download the connected user's signature, initials or stamp image, optionally with its frame. | [Tool](/guides/tools/customize-tools) |
-| `download-workspace-file` | Download original workspace file bytes or a PDF representation, bounded to 1 MiB decoded content. | [Tool](/guides/tools/customize-tools) |
-| `export-powerform-data` | Export up to one day's recipient-entered PowerForm data as provider-generated CSV or XML. | [Tool](/guides/tools/customize-tools) |
-| `export-templates` | Export up to 10 selected template definitions as a ZIP archive, with a 1,000,000-byte result bound. | [Tool](/guides/tools/customize-tools) |
-| `get-account` | Get an account's identity, subscription plan, seat capacity, and envelope usage. | [Tool](/guides/tools/customize-tools) |
-| `get-account-billing-plan` | Get an account's current billing plan, pricing, renewal state and billing contact information, without exposing payment credentials. | [Tool](/guides/tools/customize-tools) |
-| `get-account-consumer-disclosure` | Get the HTML Electronic Record and Signature Disclosure and customization values for an account and signer language. | [Tool](/guides/tools/customize-tools) |
-| `get-account-custom-field` | Find one account custom-field definition by its known ID. | [Tool](/guides/tools/customize-tools) |
-| `get-account-envelope-purge-configuration` | Get account retention, document-purge and PII-redaction settings. Requires an account administrator. | [Tool](/guides/tools/customize-tools) |
-| `get-account-notification-defaults` | Get default sender and signer envelope email-notification preferences for the account. | [Tool](/guides/tools/customize-tools) |
-| `get-account-password-rules` | Get account password expiration, strength, character requirements, reset-question and lockout policy settings. | [Tool](/guides/tools/customize-tools) |
-| `get-account-provisioning` | Get provisioning defaults associated with the connected user's provisioning context, excluding distributor credentials. | [Tool](/guides/tools/customize-tools) |
-| `get-account-settings` | Inspect account feature and configuration settings with their provider metadata. | [Tool](/guides/tools/customize-tools) |
-| `get-account-stamp` | Get a stamp's presentation settings and user/group access assignments. | [Tool](/guides/tools/customize-tools) |
-| `get-account-tab-settings` | Inspect enabled tab types and tab functionality, with reported editability. | [Tool](/guides/tools/customize-tools) |
-| `get-account-watermark` | Get an account's watermark settings and its image representation when returned. | [Tool](/guides/tools/customize-tools) |
-| `get-account-watermark-preview` | Request a watermark preview from explicit text and presentation settings. The provider documentation also describes this operation as updating the account watermark, so callers must treat it as potentially modifying account state. | [Tool](/guides/tools/customize-tools) |
-| `get-bcc-email-archive` | Get the current configuration of a known BCC email archive in an account. | [Tool](/guides/tools/customize-tools) |
-| `get-billing-credit-card` | Get safe identifying metadata about the card associated with an account's billing, excluding card number, security code and payment tokens. | [Tool](/guides/tools/customize-tools) |
-| `get-billing-invoice` | Get a billing invoice and its charge lines by ID. Requires account administrator authority. | [Tool](/guides/tools/customize-tools) |
-| `get-billing-payment` | Get a specific account billing payment. Requires account administrator authority. | [Tool](/guides/tools/customize-tools) |
-| `get-billing-plan-downgrade` | Get an account's reported billing-plan downgrade information and request state. | [Tool](/guides/tools/customize-tools) |
-| `get-bulk-send-batch` | Get a bulk send batch's processing counts, action state, source references, and reported envelope errors. | [Tool](/guides/tools/customize-tools) |
-| `get-bulk-send-status` | Get account-wide bulk send queue utilization and configured envelope limits. | [Tool](/guides/tools/customize-tools) |
-| `get-chunked-upload` | Get upload metadata, received parts and an optional provider checksum. | [Tool](/guides/tools/customize-tools) |
-| `get-cloud-storage-provider` | Get a specific cloud-storage provider's configuration for the connected user, without initiating authentication. | [Tool](/guides/tools/customize-tools) |
-| `get-contact` | Get a contact from an account address book or connected Rooms source. | [Tool](/guides/tools/customize-tools) |
-| `get-custom-tab` | Get a reusable custom tab definition, including its content, appearance, placement, validation, collaboration, locale, payment, and Salesforce merge settings. | [Tool](/guides/tools/customize-tools) |
-| `get-document-html-definitions` | Get a document's responsive HTML source and display-section definitions using its document GUID. | [Tool](/guides/tools/customize-tools) |
-| `get-enote-configuration` | Inspect nonsecret eNote/eOriginal configuration and reported readiness for an account. | [Tool](/guides/tools/customize-tools) |
-| `get-envelope` | Get envelope status, message, lifecycle timestamps, sender and document summaries. | [Tool](/guides/tools/customize-tools) |
-| `get-envelope-delayed-routing` | Get the timing rule and execution state of one envelope workflow step's delayed routing. | [Tool](/guides/tools/customize-tools) |
-| `get-envelope-email-settings` | Get envelope-specific Reply-To and email-archive BCC overrides, not effective account defaults. | [Tool](/guides/tools/customize-tools) |
-| `get-envelope-form-data` | Get envelope, prefill and recipient tab values with recipient activity times from an accessible envelope. | [Tool](/guides/tools/customize-tools) |
-| `get-envelope-lock` | Get lock information for an envelope locked by the connected user, without exposing its ownership credential. | [Tool](/guides/tools/customize-tools) |
-| `get-envelope-notification-settings` | Get an envelope's reminder and expiration rules and whether account defaults override them. | [Tool](/guides/tools/customize-tools) |
-| `get-envelope-scheduled-sending` | Get the initial sending schedule and its execution state for one envelope. | [Tool](/guides/tools/customize-tools) |
-| `get-envelope-sender-fields` | Get sender-field definitions, current values, selectable options, table-row structure, validation rules and syntax diagnostics for an envelope. | [Tool](/guides/tools/customize-tools) |
-| `get-envelope-workflow` | Get an envelope's workflow state, effective resume time, current step, and step identifiers. | [Tool](/guides/tools/customize-tools) |
-| `get-envelope-workflow-step` | Get one envelope workflow step, including its delay and conditional recipient rules. | [Tool](/guides/tools/customize-tools) |
-| `get-notary-jurisdiction` | Get a legacy jurisdiction registration, commission details, and seal policies for the connected notary. | [Tool](/guides/tools/customize-tools) |
-| `get-notary-settings` | Get the connected notary's legacy notary settings and optionally the supported jurisdiction catalog. The connected user must be a notary. | [Tool](/guides/tools/customize-tools) |
-| `get-permission-profile` | Get a profile's permissions, identity and reported editability metadata. | [Tool](/guides/tools/customize-tools) |
-| `get-recipient-signature` | Get signature or stamp metadata for an envelope signer or in-person recipient. | [Tool](/guides/tools/customize-tools) |
-| `get-signing-group` | Get a signing group's details, audit metadata and members by account and group ID. | [Tool](/guides/tools/customize-tools) |
-| `get-template` | Get a template's metadata, default email, documents and recipient roles. | [Tool](/guides/tools/customize-tools) |
-| `get-template-delayed-routing` | Get the timing rule, state, and effective routing time for one template workflow step. | [Tool](/guides/tools/customize-tools) |
-| `get-template-document-html-definitions` | Get the original responsive HTML source and display configuration for one template document. | [Tool](/guides/tools/customize-tools) |
-| `get-template-lock` | Get edit-lock metadata for a template locked by the connected user, without exposing the ownership token. | [Tool](/guides/tools/customize-tools) |
-| `get-template-notification-settings` | Get a template's envelope reminder and expiration settings, including whether account defaults override them. | [Tool](/guides/tools/customize-tools) |
-| `get-template-scheduled-sending` | Get the initial scheduled-sending rule and returned state of a template workflow. | [Tool](/guides/tools/customize-tools) |
-| `get-template-workflow` | Get a template workflow's state, current step identity, effective resume time, and step summaries. | [Tool](/guides/tools/customize-tools) |
-| `get-user` | Get user identity, membership status and permission-profile information by ID, subject to account access. | [Tool](/guides/tools/customize-tools) |
-| `get-user-authorization` | Get the parties, permission, dates, and audit information for a shared-access authorization. Requires the principal or an account administrator. | [Tool](/guides/tools/customize-tools) |
-| `get-user-profile` | Get the connected user's profile, privacy preferences, contact information and usage counts. | [Tool](/guides/tools/customize-tools) |
-| `get-user-settings` | Get the connected user's account settings, email notification choices and editability metadata. | [Tool](/guides/tools/customize-tools) |
-| `get-user-signature` | Get one signature or stamp definition owned by the connected user. | [Tool](/guides/tools/customize-tools) |
-| `get-workspace` | Get a known workspace's name, purpose, provider state, billing account and document-commenting setting. | [Tool](/guides/tools/customize-tools) |
-| `get-workspace-folder` | Get a workspace folder's identity, name, public visibility and caller permissions without enumerating children. | [Tool](/guides/tools/customize-tools) |
-| `list-account-billing-charges` | Inspect recurring and usage charge structure and quantities for an account. Requires account administrator authority. | [Tool](/guides/tools/customize-tools) |
-| `list-account-custom-fields` | List account-level envelope custom field definitions, combining text and list fields into one usable collection. | [Tool](/guides/tools/customize-tools) |
-| `list-account-seals` | List electronic seals available to apply to documents in an account. | [Tool](/guides/tools/customize-tools) |
-| `list-account-signature-providers` | Discover electronic and digital signature providers available to an account, including option requirements. | [Tool](/guides/tools/customize-tools) |
-| `list-account-stamps` | List the account stamps visible to the connected user, optionally filtered by name, type, or Hanko format. | [Tool](/guides/tools/customize-tools) |
-| `list-account-tabs` | List standard and reusable custom account tab definitions, optionally restricted to custom tabs. | [Tool](/guides/tools/customize-tools) |
-| `list-bcc-email-archive-history` | List one page of changes to a known BCC email archive configuration. | [Tool](/guides/tools/customize-tools) |
-| `list-bcc-email-archives` | List one page of account BCC email archive configurations, including pending or closed configurations when returned. | [Tool](/guides/tools/customize-tools) |
-| `list-billing-invoices` | List one page of account billing invoices and charge details. Requires account administrator authority. | [Tool](/guides/tools/customize-tools) |
-| `list-billing-payments` | List one provider-sized page of account billing payments. Requires account administrator authority. | [Tool](/guides/tools/customize-tools) |
-| `list-billing-plans` | List the billing plans associated with the connection's distributor context, including public pricing and seat discounts. | [Tool](/guides/tools/customize-tools) |
-| `list-bulk-send-batches` | List one page of bulk send batch summaries within a date range, optionally filtered by text, state, and user. | [Tool](/guides/tools/customize-tools) |
-| `list-bulk-send-lists` | List summaries of the connected user's bulk send lists in an account. | [Tool](/guides/tools/customize-tools) |
-| `list-cloud-storage-items` | List one page of the connected user's cloud-storage file and folder metadata, optionally filtered by text or folder scope. | [Tool](/guides/tools/customize-tools) |
-| `list-cloud-storage-providers` | List cloud-storage providers enabled for the account and their configuration for the connected user. | [Tool](/guides/tools/customize-tools) |
-| `list-contacts` | Browse one provider page of contacts from an account address book or Rooms. | [Tool](/guides/tools/customize-tools) |
-| `list-document-custom-fields` | List name/value metadata on one document, distinct from signing tabs. | [Tool](/guides/tools/customize-tools) |
-| `list-envelope-audit-events` | Read envelope audit events and available payment audit events, preserving original field values. | [Tool](/guides/tools/customize-tools) |
-| `list-envelope-custom-fields` | List sender-only text/list metadata with values, choices and configuration. | [Tool](/guides/tools/customize-tools) |
-| `list-envelope-document-pages` | List one page of document page-image descriptions with rendering choices. | [Tool](/guides/tools/customize-tools) |
-| `list-envelope-templates` | List templates applied to an envelope or templates matching its documents. | [Tool](/guides/tools/customize-tools) |
-| `list-envelope-workflow-steps` | List summaries of the steps in one envelope workflow. | [Tool](/guides/tools/customize-tools) |
-| `list-favorite-templates` | List the account's favorite template references and the time each was favorited when available. | [Tool](/guides/tools/customize-tools) |
-| `list-group-brands` | List a group's brand associations and default sender and recipient brand identifiers. | [Tool](/guides/tools/customize-tools) |
-| `list-group-users` | List one page of users belonging to an account group. | [Tool](/guides/tools/customize-tools) |
-| `list-groups` | List one page of account user groups, optionally filtered by group type or provider text matching. | [Tool](/guides/tools/customize-tools) |
-| `list-identity-verification-workflows` | List the identity-verification workflows available to an account, including input-option metadata. Requires administrator or sender authority. | [Tool](/guides/tools/customize-tools) |
-| `list-notary-journals` | List one page of the connected notary's legacy journal entries, optionally matching provider text search. | [Tool](/guides/tools/customize-tools) |
-| `list-notary-jurisdictions` | List one provider page of legacy jurisdiction registrations for the connected notary, including commission details and seal policies. | [Tool](/guides/tools/customize-tools) |
-| `list-past-due-billing-invoices` | List past-due invoices with account balances and API-payment eligibility. Requires account administrator authority. | [Tool](/guides/tools/customize-tools) |
-| `list-payment-gateway-accounts` | List connected payment gateways, enabled states, currencies, and supported payment methods without exposing credentials. | [Tool](/guides/tools/customize-tools) |
-| `list-permission-profiles` | List account permission profiles, optionally including user counts and closed users in those counts. | [Tool](/guides/tools/customize-tools) |
-| `list-powerform-data` | Read recipient-entered data grouped by envelope for one PowerForm and a bounded UTC interval. | [Tool](/guides/tools/customize-tools) |
-| `list-powerform-senders` | List one provider page of account users who have sent PowerForms. | [Tool](/guides/tools/customize-tools) |
-| `list-recipient-document-visibility` | List document visibility and editability settings for one envelope recipient. | [Tool](/guides/tools/customize-tools) |
-| `list-shared-envelopes` | List one page of shared-envelope summaries, filtered by sharing-request dates, subject text, and supported lifecycle statuses. | [Tool](/guides/tools/customize-tools) |
-| `list-signing-groups` | List all signing groups in an account, optionally filtered by type and including their members. | [Tool](/guides/tools/customize-tools) |
-| `list-supported-recipient-languages` | List the languages available for recipients' standard email text and signing experience. Custom email subjects and bodies are not translated. | [Tool](/guides/tools/customize-tools) |
-| `list-template-custom-fields` | List the text and list envelope custom fields defined on one template. | [Tool](/guides/tools/customize-tools) |
-| `list-template-document-custom-fields` | List custom name/value metadata fields on one template document. | [Tool](/guides/tools/customize-tools) |
-| `list-template-document-pages` | List one page of rendering metadata for pages of a template document. | [Tool](/guides/tools/customize-tools) |
-| `list-template-html-definitions` | List original responsive HTML definitions for documents in a template, including typed Smart Section settings. | [Tool](/guides/tools/customize-tools) |
-| `list-template-recipient-document-visibility` | List document visibility and editing rights for one template recipient. | [Tool](/guides/tools/customize-tools) |
-| `list-template-workflow-steps` | List step identities and trigger summaries from a template workflow. | [Tool](/guides/tools/customize-tools) |
-| `list-templates` | List one page of accessible templates with optional ownership, sharing, folder, text, and date filters. | [Tool](/guides/tools/customize-tools) |
-| `list-unsupported-file-types` | List MIME types and file extensions that DocuSign does not support for upload. | [Tool](/guides/tools/customize-tools) |
-| `list-user-authorizations` | List one page of shared-access authorizations for a user as principal or agent, with activity, permission, and user filters. | [Tool](/guides/tools/customize-tools) |
-| `list-user-custom-settings` | List the connected user's custom name/value settings in one namespace or the ungrouped namespace. | [Tool](/guides/tools/customize-tools) |
-| `list-user-signatures` | List the connected user's signature definitions or eHanko/custom stamp definitions. | [Tool](/guides/tools/customize-tools) |
-| `list-users` | List one page of account users with optional identity, group and membership-status filters. | [Tool](/guides/tools/customize-tools) |
-| `list-workspace-file-pages` | List one page of rasterized file-page descriptions with requested image resolution and maximum dimensions. | [Tool](/guides/tools/customize-tools) |
-| `list-workspace-items` | List one page of direct child files and subfolders with metadata and caller permissions. | [Tool](/guides/tools/customize-tools) |
-| `list-workspaces` | List workspace identities, names, purpose, provider state, billing references and commenting settings available in an account. | [Tool](/guides/tools/customize-tools) |
-| `pay-past-due-invoices` | Submit payment for the selected account's full current past-due balance using its existing billing setup. Requires account administrator authority. | [Tool](/guides/tools/customize-tools) |
-| `purge-envelope` | Queue completed-envelope content for purge, optionally including metadata and personal-information redaction. | [Tool](/guides/tools/customize-tools) |
-| `queue-billing-plan-downgrade` | Request a queued downgrade to a selected account billing plan. Acceptance is not an immediate completed plan change. | [Tool](/guides/tools/customize-tools) |
-| `remove-brand-from-group` | Remove an existing group-to-brand association without deleting the account brand. | [Tool](/guides/tools/customize-tools) |
-| `remove-group-from-template` | Remove an existing group's sharing association from a template without deleting either resource. | [Tool](/guides/tools/customize-tools) |
-| `remove-member-from-signing-group` | Remove one membership association from a signing group without deleting the member's user account. | [Tool](/guides/tools/customize-tools) |
-| `remove-template-from-document` | Remove a template from an envelope document without deleting the reusable template definition. | [Tool](/guides/tools/customize-tools) |
-| `remove-user-from-group` | Remove a user's membership from an account group without deleting the user account. | [Tool](/guides/tools/customize-tools) |
-| `resend-envelope` | Request sending an existing envelope again under configured routing. | [Tool](/guides/tools/customize-tools) |
-| `resend-user-activation-email` | Ask DocuSign to resend the activation email for a user who has not activated their membership. | [Tool](/guides/tools/customize-tools) |
-| `restore-user` | Reopen a closed account membership without reconstructing previously removed groups or permissions. | [Tool](/guides/tools/customize-tools) |
-| `resume-envelope-workflow` | Unpause envelope processing under its existing routing. | [Tool](/guides/tools/customize-tools) |
-| `send-envelope` | Send an existing draft to its configured recipients under current routing. | [Tool](/guides/tools/customize-tools) |
-| `test-bulk-send` | Check compatibility of an existing bulk send list with an envelope or template without queuing the send. | [Tool](/guides/tools/customize-tools) |
-| `update-account-billing-plan` | Modify an account's billing plan, seats, support, renewal state, tax identifier or billing contact. Changes may affect charges, schedule downgrade or schedule account closure; billing administration authority is required. | [Tool](/guides/tools/customize-tools) |
-| `update-account-consumer-disclosure` | Modify disclosure customization values or switch irreversibly to custom HTML. Requires account administrator authority. | [Tool](/guides/tools/customize-tools) |
-| `update-account-envelope-purge-configuration` | Partially modify the account's automatic document-retention and purge policy. Requires an account administrator and can cause permanent removal of documents, field data and PII. | [Tool](/guides/tools/customize-tools) |
-| `update-account-notification-defaults` | Partially modify account default sender and signer envelope email preferences without configuring webhooks or external notification subscriptions. | [Tool](/guides/tools/customize-tools) |
-| `update-account-password-rules` | Partially modify an account's password policy as an account administrator. | [Tool](/guides/tools/customize-tools) |
-| `update-account-stamp` | Partially modify an account stamp's presentation and access assignments, optionally closing its current signature. | [Tool](/guides/tools/customize-tools) |
-| `update-account-watermark` | Partially modify account watermark text, enabled state and presentation for documents still in progress. | [Tool](/guides/tools/customize-tools) |
-| `update-bulk-send-batch` | Change one bulk send batch's display name without changing its envelopes. | [Tool](/guides/tools/customize-tools) |
-| `update-cloud-storage-provider-redirect` | Update the configured authentication return-route URL for one cloud-storage provider belonging to the connected user. | [Tool](/guides/tools/customize-tools) |
-| `update-contact` | Partially modify one existing contact's name, email addresses, sharing or organization. | [Tool](/guides/tools/customize-tools) |
-| `update-custom-tab` | Partially modify a reusable custom tab's content, appearance, placement, validation, collaboration, locale, payment-item, or Salesforce merge settings. | [Tool](/guides/tools/customize-tools) |
-| `update-document-custom-field` | Replace one existing document metadata value while retaining other fields. | [Tool](/guides/tools/customize-tools) |
-| `update-enote-configuration` | Partially update eNote/eOriginal username and organization settings without accepting credentials or registering notification delivery. | [Tool](/guides/tools/customize-tools) |
-| `update-envelope` | Partially modify message, branding and recipient-experience settings without sending or purging. | [Tool](/guides/tools/customize-tools) |
-| `update-envelope-attachment` | Partially replace content or metadata on one developer attachment. | [Tool](/guides/tools/customize-tools) |
-| `update-envelope-custom-field` | Partially modify an existing text/list metadata field. | [Tool](/guides/tools/customize-tools) |
-| `update-envelope-delayed-routing` | Add or replace the timing rule for one workflow step. Updating a delay in progress resets its countdown. | [Tool](/guides/tools/customize-tools) |
-| `update-envelope-email-settings` | Partially update or clear envelope email overrides for future communications. | [Tool](/guides/tools/customize-tools) |
-| `update-envelope-lock` | Change the friendly application name on an envelope lock owned by the connected user. | [Tool](/guides/tools/customize-tools) |
-| `update-envelope-notification-settings` | Partially change envelope reminder and expiration rules or select account defaults, without immediately sending email. | [Tool](/guides/tools/customize-tools) |
-| `update-envelope-scheduled-sending` | Replace an envelope's initial scheduled sending timing rule. The envelope must already have a workflow. | [Tool](/guides/tools/customize-tools) |
-| `update-envelope-sender-fields` | Populate a draft envelope's document-generation sender fields, optionally regenerating its documents. | [Tool](/guides/tools/customize-tools) |
-| `update-envelope-workflow-step` | Modify a workflow step's routing-order trigger, timed delay, or conditional recipient configuration while preserving omitted configuration. | [Tool](/guides/tools/customize-tools) |
-| `update-group` | Update an existing account group's name without changing membership. | [Tool](/guides/tools/customize-tools) |
-| `update-notary-jurisdiction` | Partially modify commission details for a legacy jurisdiction registered to the connected notary while preserving unspecified registration values and the jurisdiction's policy definition. | [Tool](/guides/tools/customize-tools) |
-| `update-permission-profile` | Change a permission profile name or individual permission settings, affecting users assigned to it. | [Tool](/guides/tools/customize-tools) |
-| `update-recipient-document-visibility` | Partially change visibility or editability for up to 50 documents for one envelope recipient. | [Tool](/guides/tools/customize-tools) |
-| `update-recipient-initials-image` | Replace an accountless or in-person signer's initials image using the envelope sender's authority. | [Tool](/guides/tools/customize-tools) |
-| `update-recipient-signature-image` | Replace an accountless or in-person signer's signature image using the envelope sender's authority. | [Tool](/guides/tools/customize-tools) |
-| `update-signing-group` | Partially update a signing group's name, group email, or specified member information while preserving omitted details and unlisted members. | [Tool](/guides/tools/customize-tools) |
-| `update-template-custom-field` | Partially modify one existing template envelope custom field while preserving omitted properties. | [Tool](/guides/tools/customize-tools) |
-| `update-template-delayed-routing` | Add or replace the single delayed-routing timing rule for a template workflow step. | [Tool](/guides/tools/customize-tools) |
-| `update-template-document-custom-field` | Replace the nonempty value of one existing custom metadata field on a template document. | [Tool](/guides/tools/customize-tools) |
-| `update-template-lock` | Update the application label on an edit lock owned by the connected user, recovering ownership internally. | [Tool](/guides/tools/customize-tools) |
-| `update-template-recipient-document-visibility` | Replace visibility and editing rights for one document-recipient pair in a template. | [Tool](/guides/tools/customize-tools) |
-| `update-template-scheduled-sending` | Replace a template workflow's initial sending rule with a relative delay or absolute sending instant. | [Tool](/guides/tools/customize-tools) |
-| `update-template-sharing` | Replace the users and groups with whom one template is shared. | [Tool](/guides/tools/customize-tools) |
-| `update-template-workflow` | Partially update a template workflow's state or current-step reference without intentionally changing its steps or sending rules. | [Tool](/guides/tools/customize-tools) |
-| `update-template-workflow-step` | Partially update a template workflow step's trigger, timing, or complete conditional recipient rule set. | [Tool](/guides/tools/customize-tools) |
-| `update-user` | Partially change a user's identity details or permission-profile assignment, subject to account authority. Email and password are not changed. | [Tool](/guides/tools/customize-tools) |
-| `update-user-authorization` | Partially change the start and/or expiration instant of a shared-access authorization, preserving the other date. Requires the principal or an account administrator. | [Tool](/guides/tools/customize-tools) |
-| `update-user-settings` | Partially change the connected user's editable account preferences and email-notification settings. Some administrative settings require Admin or SysAdmin authority. | [Tool](/guides/tools/customize-tools) |
-| `update-user-signature` | Partially modify an existing signature or stamp definition for the connected user. | [Tool](/guides/tools/customize-tools) |
-| `update-workspace` | Partially change a workspace's name, purpose, billing account or document-commenting setting. | [Tool](/guides/tools/customize-tools) |
-| `update-workspace-item` | Partially change a file or folder's display name or public visibility without replacing bytes or moving it. | [Tool](/guides/tools/customize-tools) |
-| `upload-envelope-attachment` | Upload one API-only file to a draft or in-process envelope. | [Tool](/guides/tools/customize-tools) |
-| `upload-user-profile-image` | Upload or replace the connected user's profile picture with a GIF, PNG, JPEG or BMP smaller than 200,000 bytes. | [Tool](/guides/tools/customize-tools) |
-| `upload-user-signature-image` | Upload or replace one signature, initials or stamp image belonging to the connected user. | [Tool](/guides/tools/customize-tools) |
-| `upload-workspace-file` | Upload the exact bytes of a new file into a workspace folder. | [Tool](/guides/tools/customize-tools) |
-| `upsert-account-stamp` | Create or update one account stamp using its exact account-scoped signature name. | [Tool](/guides/tools/customize-tools) |
-| `upsert-user-custom-setting` | Create or replace one named custom setting for the connected user in a selected namespace. | [Tool](/guides/tools/customize-tools) |
-| `upsert-user-signature` | Create or partially modify the connected user's signature or stamp definition matched by exact name within a category. | [Tool](/guides/tools/customize-tools) |
-| `void-envelope` | Invalidate an in-process envelope and record why recipients can no longer access or sign it. | [Tool](/guides/tools/customize-tools) |
+| `add-group-users` | Add users to a group | [Tool](/guides/tools/customize-tools) |
+| `create-connect-configuration` | Create a Connect webhook configuration to receive envelope event notifications. | [Tool](/guides/tools/customize-tools) |
+| `create-document-opened-trigger` | Configure a DocuSign Connect webhook that fires when any recipient opens or views a document, without needing to know the underlying "recipient-delivered" event name. | [Tool](/guides/tools/customize-tools) |
+| `create-envelope-from-template` | Create an envelope using a template, supplying role assignments and pre-fill data. | [Tool](/guides/tools/customize-tools) |
+| `create-envelope` | Create or send an envelope with documents and recipients | [Tool](/guides/tools/customize-tools) |
+| `create-event-subscription` | Create a DocuSign Connect webhook that publishes JSON notifications for any chosen set of envelope, recipient, template or other events. | [Tool](/guides/tools/customize-tools) |
+| `create-group` | Create one or more custom groups. | [Tool](/guides/tools/customize-tools) |
+| `create-recipient-tabs` | Add signature, date, text, checkbox and other tabs to a recipient on a draft envelope. | [Tool](/guides/tools/customize-tools) |
+| `create-recipient-view` | Generate an embedded signing URL for a recipient | [Tool](/guides/tools/customize-tools) |
+| `create-template` | Create a reusable envelope template with documents, roles, and tabs. | [Tool](/guides/tools/customize-tools) |
+| `create-user` | Create a new account user. | [Tool](/guides/tools/customize-tools) |
+| `delete-connect-configuration` | Delete a Connect webhook configuration | [Tool](/guides/tools/customize-tools) |
+| `delete-envelope-recipients` | Remove recipients from a draft envelope. | [Tool](/guides/tools/customize-tools) |
+| `delete-envelope` | Move a draft envelope to the recycle bin (soft delete). | [Tool](/guides/tools/customize-tools) |
+| `delete-groups` | Delete one or more custom groups | [Tool](/guides/tools/customize-tools) |
+| `delete-user` | Close/remove users from the account. | [Tool](/guides/tools/customize-tools) |
+| `get-account-settings` | Retrieve all account-level settings and feature flags. | [Tool](/guides/tools/customize-tools) |
+| `get-brand` | Retrieve a specific brand by ID. Requires Branding feature (enterprise plans). | [Tool](/guides/tools/customize-tools) |
+| `get-envelope-audit-events` | Retrieve the audit trail for an envelope. | [Tool](/guides/tools/customize-tools) |
+| `get-envelope-form-data` | Retrieve form field (tab) data filled in by recipients. | [Tool](/guides/tools/customize-tools) |
+| `get-envelope` | Retrieve a single envelope's metadata. | [Tool](/guides/tools/customize-tools) |
+| `get-template` | Retrieve a template by ID including documents, recipients, and tabs. | [Tool](/guides/tools/customize-tools) |
+| `get-user` | Retrieve a user's detailed profile and settings. | [Tool](/guides/tools/customize-tools) |
+| `list-brands` | List branding profiles for the account. Requires Branding feature (enterprise plans). | [Tool](/guides/tools/customize-tools) |
+| `list-connect-configurations` | List Connect (webhook) configurations for the account. | [Tool](/guides/tools/customize-tools) |
+| `list-envelope-documents` | List document metadata for an envelope (no binary download). | [Tool](/guides/tools/customize-tools) |
+| `list-envelope-recipients` | List all recipients for an envelope. | [Tool](/guides/tools/customize-tools) |
+| `list-envelopes` | Search and list envelopes with filters. | [Tool](/guides/tools/customize-tools) |
+| `list-folder-envelopes` | List envelopes contained in a specific folder. | [Tool](/guides/tools/customize-tools) |
+| `list-folders` | List all envelope folders for the authenticated user. | [Tool](/guides/tools/customize-tools) |
+| `list-group-users` | List users that belong to a specific group. | [Tool](/guides/tools/customize-tools) |
+| `list-groups` | List all account groups. | [Tool](/guides/tools/customize-tools) |
+| `list-permission-profiles` | List all permission profiles for the account. | [Tool](/guides/tools/customize-tools) |
+| `list-recipient-tabs` | Retrieve all tabs for a specific recipient in an envelope. | [Tool](/guides/tools/customize-tools) |
+| `list-signing-groups` | List signing groups (shared signature groups) for the account. | [Tool](/guides/tools/customize-tools) |
+| `list-template-recipients` | List recipient roles defined in a template | [Tool](/guides/tools/customize-tools) |
+| `list-templates` | List account templates with optional search and pagination | [Tool](/guides/tools/customize-tools) |
+| `list-users` | List account users with optional filters. | [Tool](/guides/tools/customize-tools) |
+| `remove-group-users` | Remove users from a group. | [Tool](/guides/tools/customize-tools) |
+| `update-connect-configuration` | Update an existing Connect webhook configuration. | [Tool](/guides/tools/customize-tools) |
+| `update-envelope-recipients` | Update recipients on a draft envelope | [Tool](/guides/tools/customize-tools) |
+| `update-envelope` | Update a draft envelope's fields (subject, email body, expiration, etc.). | [Tool](/guides/tools/customize-tools) |
+| `update-group` | Update a group's name or permission profile. | [Tool](/guides/tools/customize-tools) |
+| `update-recipient-tabs` | Update tabs on a recipient in a draft envelope. | [Tool](/guides/tools/customize-tools) |
+| `update-template` | Update a template's metadata: name, description, emailSubject, or emailBlurb. | [Tool](/guides/tools/customize-tools) |
+| `update-user` | Update a user's profile or settings. | [Tool](/guides/tools/customize-tools) |
+| `void-envelope` | Void a sent envelope that has not yet been completed. | [Tool](/guides/tools/customize-tools) |
+| `brands` | Sync branding profiles. Requires Branding feature (enterprise plans). | [Sync](/guides/syncs/sync-functions) |
+| `connect-configurations` | Sync Connect webhook configurations with full-refresh delete tracking | [Sync](/guides/syncs/sync-functions) |
+| `custom-fields` | Sync account-level custom field definitions (text and list types). | [Sync](/guides/syncs/sync-functions) |
+| `envelopes` | Sync envelope metadata incrementally by last-modified date. | [Sync](/guides/syncs/sync-functions) |
+| `folders` | Sync envelope folder structure with full-refresh delete tracking. | [Sync](/guides/syncs/sync-functions) |
+| `groups` | Sync account groups with full-refresh delete tracking. | [Sync](/guides/syncs/sync-functions) |
+| `permission-profiles` | Sync account permission profiles with full-refresh delete tracking. | [Sync](/guides/syncs/sync-functions) |
+| `signing-groups` | Sync signing groups (shared signature pools) with full-refresh delete tracking. | [Sync](/guides/syncs/sync-functions) |
+| `templates` | Sync template metadata with full-refresh delete tracking. | [Sync](/guides/syncs/sync-functions) |
+| `users` | Sync account users with full-refresh delete tracking. | [Sync](/guides/syncs/sync-functions) |

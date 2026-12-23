@@ -2,62 +2,37 @@
 
 | Function name | Description | Type |
 | - | - | - |
-| `sync-agents` | Configuration and metadata for an explicitly configured set of known conversational agents. | [Sync](/guides/syncs/sync-functions) |
-| `sync-batch-calls` | Workspace batch calls with agent references, lifecycle state and scheduled, dispatched and finished call counts. | [Sync](/guides/syncs/sync-functions) |
-| `sync-conversations` | Conversation history with agent identity, lifecycle state, call timing, transcript turns and core post-call analysis. | [Sync](/guides/syncs/sync-functions) |
-| `sync-knowledge-base-documents` | Knowledge base documents and folders with hierarchy, stored canonical content, timestamps and supported agent usage modes. | [Sync](/guides/syncs/sync-functions) |
-| `sync-models` | Make available models, supported languages, active text limits, speech capabilities, concurrency groups, and relative rates available as records. | [Sync](/guides/syncs/sync-functions) |
-| `sync-phone-numbers` | Imported workspace phone-number inventory with provider identity, label, routing references, and SIP message-storage policy. Credentials are excluded. | [Sync](/guides/syncs/sync-functions) |
-| `sync-speech-history-items` | Generated-audio history metadata, including source text and ordered dialogue lines, excluding music, SFX and audio bytes. | [Sync](/guides/syncs/sync-functions) |
-| `sync-studio-projects` | Accessible Studio project identities, names, lifecycle state, publication metadata and default conversion references. | [Sync](/guides/syncs/sync-functions) |
-| `sync-tools` | Inventory of reusable workspace agent tools with identity, usage description, access role, creator metadata and reported usage statistics. | [Sync](/guides/syncs/sync-functions) |
-| `sync-voices` | Sync voices: a replicated inventory of available voices with descriptive labels, model eligibility, and collection membership. Supports workspaces with at most 500 voices. | [Sync](/guides/syncs/sync-functions) |
-| `add-shared-voice-to-collection` | Add an existing shared library voice to the connection's voice collection with a chosen display name and bookmark preference. | [Tool](/guides/tools/customize-tools) |
-| `cancel-batch-call` | Cancel a running batch call and mark its recipients cancelled. | [Tool](/guides/tools/customize-tools) |
-| `create-agent` | Create a conversational agent from conversation settings, with optional workflow and administrative configuration. | [Tool](/guides/tools/customize-tools) |
-| `create-batch-call` | Schedule an agent to call telephone or WhatsApp recipients. Return the scheduled batch rather than waiting for calls to complete. | [Tool](/guides/tools/customize-tools) |
-| `create-dialogue` | Generate one audio clip from an ordered multi-voice script, preserving each line's voice and continuity controls. | [Tool](/guides/tools/customize-tools) |
-| `create-isolated-audio` | Remove background noise from a short audio clip and return isolated speech or vocals as MP3 bytes. | [Tool](/guides/tools/customize-tools) |
-| `create-knowledge-base-document` | Create a knowledge base document from ordinary text, a webpage, or uploaded file bytes, optionally within a folder. | [Tool](/guides/tools/customize-tools) |
-| `create-sip-trunk-call` | Initiate an outbound agent call through an imported SIP trunk number. Returns initiation status, not call completion or recipient delivery. | [Tool](/guides/tools/customize-tools) |
-| `create-speech` | Generate a short audio clip from ordinary text using a selected voice, with continuity, pronunciation, model settings and optional audio effects. | [Tool](/guides/tools/customize-tools) |
-| `create-studio-project` | Create a blank Studio project or initialize one from a URL, document or structured chapters, with voice, publication and audio settings. | [Tool](/guides/tools/customize-tools) |
-| `create-tool` | Create a reusable client, HTTP, system, or MCP agent-tool definition in the workspace. Does not execute it or register notification delivery. | [Tool](/guides/tools/customize-tools) |
-| `create-voice` | Create an instant cloned voice from audio recordings and descriptive metadata. | [Tool](/guides/tools/customize-tools) |
-| `create-voice-conversion` | Convert a short speech recording into a selected voice while retaining its speech content and expressive delivery, returning generated audio. | [Tool](/guides/tools/customize-tools) |
-| `create-voice-from-preview` | Save a selected generated voice preview as a reusable named voice with a description and optional metadata labels. | [Tool](/guides/tools/customize-tools) |
-| `create-voice-previews` | Generate candidate voice previews from a descriptive prompt and optional reference audio without saving a reusable voice. | [Tool](/guides/tools/customize-tools) |
-| `delete-agent` | Delete an agent, optionally removing its subagent associations from other agents and branches. Recovery is not documented. | [Tool](/guides/tools/customize-tools) |
-| `delete-conversation` | Delete a selected conversation history record. No restore capability is promised. | [Tool](/guides/tools/customize-tools) |
-| `delete-knowledge-base-document` | Delete a knowledge base document or folder, optionally removing dependent-agent references and recursively deleting folder contents. | [Tool](/guides/tools/customize-tools) |
-| `delete-speech-history-item` | Delete one generated-audio history item. An undo operation is not documented. | [Tool](/guides/tools/customize-tools) |
-| `delete-voice` | Delete a voice by ID. No recovery or restoration is promised. | [Tool](/guides/tools/customize-tools) |
-| `download-speech-history-audio` | Download an existing history item's audio, optionally transcoded to WAV, as a bounded inline binary result. | [Tool](/guides/tools/customize-tools) |
-| `get-agent` | Get an agent's configuration, resource associations and metadata, optionally at a branch or version. | [Tool](/guides/tools/customize-tools) |
-| `get-batch-call` | Get a batch call's schedule, lifecycle and dispatch progress, with a bounded preview of recipient outcomes. | [Tool](/guides/tools/customize-tools) |
-| `get-conversation` | Get one conversation's transcript, timing, analysis and optional OpenTelemetry traces. | [Tool](/guides/tools/customize-tools) |
-| `get-knowledge-base-document` | Get metadata and canonical stored content for a knowledge base document, or metadata for a folder. | [Tool](/guides/tools/customize-tools) |
-| `get-phone-number` | Inspect an imported phone number's routing and nonsecret SIP trunk configuration. | [Tool](/guides/tools/customize-tools) |
-| `get-speech-history-item` | Get source text, dialogue, generation settings, accounting and text/audio alignments for a known history item. | [Tool](/guides/tools/customize-tools) |
-| `get-studio-project` | Get a Studio project's configuration, publication metadata, chapter summaries, configured voices and pronunciation dictionary references. | [Tool](/guides/tools/customize-tools) |
-| `get-tool` | Inspect a reusable workspace agent tool's authored configuration, mocks, access metadata and usage statistics without executing it. | [Tool](/guides/tools/customize-tools) |
-| `get-user` | Get the user and workspace associated with the connection, including seat and onboarding information. | [Tool](/guides/tools/customize-tools) |
-| `get-user-subscription` | Get subscription state, usage allowances, voice-cloning eligibility, invoices, and pending billing changes. | [Tool](/guides/tools/customize-tools) |
-| `get-voice` | Get a voice's metadata, sample inventory, model readiness, verification summary, and library provenance. | [Tool](/guides/tools/customize-tools) |
-| `get-voice-settings` | Get saved synthesis settings for one voice. | [Tool](/guides/tools/customize-tools) |
-| `list-batch-calls` | List one page of workspace batch calls, optionally for a specific agent. | [Tool](/guides/tools/customize-tools) |
-| `list-conversations` | List one page of conversation summaries, with transcript search and operational filters. | [Tool](/guides/tools/customize-tools) |
-| `list-knowledge-base-documents` | List one page of knowledge base document and folder summaries with optional name-prefix and hierarchy filters. | [Tool](/guides/tools/customize-tools) |
-| `list-models` | List available models with supported languages, speech capabilities, active text limits, and cost factors. | [Tool](/guides/tools/customize-tools) |
-| `list-phone-numbers` | List imported workspace phone numbers and their agent assignments, optionally filtered by provider, agent, or branch. | [Tool](/guides/tools/customize-tools) |
-| `list-shared-voices` | Browse one page of shared library voices using text, demographic, language, pricing, owner, and moderation filters. | [Tool](/guides/tools/customize-tools) |
-| `list-speech-history-items` | Browse one page of generated audio history and its source text, voices and accounting metadata. Music and SFX generations are excluded. | [Tool](/guides/tools/customize-tools) |
-| `list-studio-projects` | List accessible Studio projects and their core metadata and conversion configuration. | [Tool](/guides/tools/customize-tools) |
-| `list-tools` | List one page of reusable workspace agent tools with name-prefix, creator, type, and agent-use filters. | [Tool](/guides/tools/customize-tools) |
-| `list-voices` | List the voices available to the connection, optionally including legacy premade voices. The inventory endpoint supports workspaces with at most 500 voices. | [Tool](/guides/tools/customize-tools) |
-| `update-agent` | Partially modify agent settings and publish branch configuration, including procedures, workflows and administrative settings. | [Tool](/guides/tools/customize-tools) |
-| `update-knowledge-base-document` | Partially update a knowledge base entry's name or replace an editable document's content. | [Tool](/guides/tools/customize-tools) |
-| `update-phone-number` | Partially update an imported number's label, agent routing, environment, and nonsecret SIP policies while preserving unspecified settings. | [Tool](/guides/tools/customize-tools) |
-| `update-tool` | Partially modify a reusable tool's common controls, authored schemas, subtype settings, or mock responses while retaining identity and unspecified configuration. | [Tool](/guides/tools/customize-tools) |
-| `update-voice` | Partially update an owned voice's metadata and optionally add audio samples without replacing existing samples. | [Tool](/guides/tools/customize-tools) |
-| `update-voice-settings` | Partially update saved voice synthesis settings while preserving omitted settings. | [Tool](/guides/tools/customize-tools) |
+| `add-pronunciation-dictionary-rules` | Add rules to a pronunciation dictionary. | [Tool](/guides/tools/customize-tools) |
+| `create-agent` | Create a Conversational AI agent. | [Tool](/guides/tools/customize-tools) |
+| `delete-agent` | Delete a Conversational AI agent. | [Tool](/guides/tools/customize-tools) |
+| `delete-conversation` | Delete a Conversational AI conversation. | [Tool](/guides/tools/customize-tools) |
+| `delete-dubbing-project` | Delete a dubbing project. | [Tool](/guides/tools/customize-tools) |
+| `delete-history-item` | Delete a history item. | [Tool](/guides/tools/customize-tools) |
+| `delete-knowledge-base-document` | Delete a knowledge base document. | [Tool](/guides/tools/customize-tools) |
+| `edit-voice-settings` | Update voice settings | [Tool](/guides/tools/customize-tools) |
+| `get-agent` | Retrieve a Conversational AI agent | [Tool](/guides/tools/customize-tools) |
+| `get-conversation` | Retrieve a Conversational AI conversation. | [Tool](/guides/tools/customize-tools) |
+| `get-default-voice-settings` | Get the account default voice settings. | [Tool](/guides/tools/customize-tools) |
+| `get-dubbing-project` | Retrieve a dubbing project. | [Tool](/guides/tools/customize-tools) |
+| `get-history-item` | Retrieve history item metadata. | [Tool](/guides/tools/customize-tools) |
+| `get-knowledge-base-document` | Retrieve a knowledge base document. | [Tool](/guides/tools/customize-tools) |
+| `get-pronunciation-dictionary` | Retrieve a pronunciation dictionary. | [Tool](/guides/tools/customize-tools) |
+| `get-user-subscription` | Get subscription details. | [Tool](/guides/tools/customize-tools) |
+| `get-user` | Get user/account details. | [Tool](/guides/tools/customize-tools) |
+| `get-voice-settings` | Get settings for a specific voice. | [Tool](/guides/tools/customize-tools) |
+| `get-voice` | Retrieve a voice. | [Tool](/guides/tools/customize-tools) |
+| `list-agents` | List Conversational AI agents. | [Tool](/guides/tools/customize-tools) |
+| `list-conversations` | List Conversational AI conversations. | [Tool](/guides/tools/customize-tools) |
+| `list-dubbing-projects` | List dubbing projects. | [Tool](/guides/tools/customize-tools) |
+| `list-history` | List generated history items. | [Tool](/guides/tools/customize-tools) |
+| `list-knowledge-base` | List knowledge base documents. | [Tool](/guides/tools/customize-tools) |
+| `list-models` | List models. | [Tool](/guides/tools/customize-tools) |
+| `list-pronunciation-dictionaries` | List pronunciation dictionaries. | [Tool](/guides/tools/customize-tools) |
+| `list-voices` | List voices | [Tool](/guides/tools/customize-tools) |
+| `remove-pronunciation-dictionary-rules` | Remove rules from a pronunciation dictionary. | [Tool](/guides/tools/customize-tools) |
+| `update-agent` | Update a Conversational AI agent | [Tool](/guides/tools/customize-tools) |
+| `agents` | Sync Conversational AI agents | [Sync](/guides/syncs/sync-functions) |
+| `history` | Sync history. | [Sync](/guides/syncs/sync-functions) |
+| `models` | Sync models. | [Sync](/guides/syncs/sync-functions) |
+| `pronunciation-dictionaries` | Sync pronunciation dictionaries | [Sync](/guides/syncs/sync-functions) |
+| `voices` | Sync voices. | [Sync](/guides/syncs/sync-functions) |

@@ -2,62 +2,90 @@
 
 | Function name | Description | Type |
 | - | - | - |
-| `sync-accounts` | A dataset of sending-account identities, ownership, lifecycle, sending limits, tracking configuration and health. | [Sync](/guides/syncs/sync-functions) |
-| `sync-block-list-entries` | Make the workspace's blocked email addresses and domains available as replicated records, including identity, classification, owning organization, and creation time. | [Sync](/guides/syncs/sync-functions) |
-| `sync-campaign-subsequences` | Make workspace subsequence identities, campaign relationships, triggers and lifecycle metadata available as replicated records. | [Sync](/guides/syncs/sync-functions) |
-| `sync-campaigns` | Campaign identities, names, lifecycle codes, ownership, AI Sales Agent references, and creation and modification instants in the connected workspace. | [Sync](/guides/syncs/sync-functions) |
-| `sync-custom-tags` | Make workspace custom-tag metadata available as replicated records. | [Sync](/guides/syncs/sync-functions) |
-| `sync-daily-account-analytics` | Daily campaign activity rows identified by workspace account and calendar date, including sends, bounces, opens, replies and clicks. | [Sync](/guides/syncs/sync-functions) |
-| `sync-emails` | Make Unibox emails available as records with body content, participants, associations, triage state and attachment metadata. | [Sync](/guides/syncs/sync-functions) |
-| `sync-lead-labels` | Replicated custom lead label definitions, generated interest values, AI settings and ownership grants. | [Sync](/guides/syncs/sync-functions) |
-| `sync-lead-lists` | Make lead-list metadata available as replicated records, including ownership and enrichment-on-add settings. Records describe lists, not lead membership or verification summaries. | [Sync](/guides/syncs/sync-functions) |
-| `sync-leads` | Replicated lead profiles, associations, classifications, engagement counts and custom variables. | [Sync](/guides/syncs/sync-functions) |
-| `activate-campaign` | Start or resume sending for an existing campaign according to its configured sequence, recipients, schedule and limits. | [Tool](/guides/tools/customize-tools) |
-| `create-block-list-entry` | Create one workspace block list entry for an email address or domain. | [Tool](/guides/tools/customize-tools) |
-| `create-campaign` | Create a campaign with a local sending schedule, optional email steps, sending accounts and delivery controls. Activation is separate. | [Tool](/guides/tools/customize-tools) |
-| `create-email-verification` | Start verifying an email address and return the current verification result, which may be pending. Verification may consume credits. | [Tool](/guides/tools/customize-tools) |
-| `create-lead` | Create one lead with profile and custom variables in a campaign or list. | [Tool](/guides/tools/customize-tools) |
-| `create-lead-label` | Create a custom lead classification label with sentiment, guidance and AI-use settings. | [Tool](/guides/tools/customize-tools) |
-| `create-lead-list` | Create a lead list, optionally choosing its owner and whether every added lead runs enrichment. | [Tool](/guides/tools/customize-tools) |
-| `delete-block-list-entry` | Delete one block list entry and return its removed record. No restore operation is documented. | [Tool](/guides/tools/customize-tools) |
-| `delete-campaign` | Request deletion of a campaign and associated lead data. Larger lead deletions may continue in a background job; recovery is not documented. | [Tool](/guides/tools/customize-tools) |
-| `delete-lead` | Delete one lead record. Restoration and historical-data retention are not documented. | [Tool](/guides/tools/customize-tools) |
-| `delete-lead-list` | Delete a lead list and initiate the provider's associated lead deletion. Return any background job ID without waiting for it to complete. | [Tool](/guides/tools/customize-tools) |
-| `forward-email` | Forward an existing email to explicit recipients with optional original context, a note and selected original attachments. | [Tool](/guides/tools/customize-tools) |
-| `get-account` | Get a sending account's identity, configuration, ownership and health. | [Tool](/guides/tools/customize-tools) |
-| `get-account-warmup-analytics` | Get aggregate and dated warmup metrics for one account over the provider-selected reporting window. | [Tool](/guides/tools/customize-tools) |
-| `get-campaign` | Get a campaign's schedule, email sequence, sending accounts, ownership and delivery controls. | [Tool](/guides/tools/customize-tools) |
-| `get-campaign-analytics` | Get performance metrics separately for one, several, or all campaigns over an optional time range. | [Tool](/guides/tools/customize-tools) |
-| `get-campaign-analytics-overview` | Get combined campaign performance and CRM opportunity totals for selected campaigns or the workspace, with explicit CRM-event counting behavior. | [Tool](/guides/tools/customize-tools) |
-| `get-campaign-sending-status` | Inspect a campaign's sending health, blockers, account availability, limits and optional AI explanation. | [Tool](/guides/tools/customize-tools) |
-| `get-email` | Get one Unibox email including available full body, participant lists, attachments and triage state. | [Tool](/guides/tools/customize-tools) |
-| `get-email-verification` | Get an address's existing verification status without starting another verification. | [Tool](/guides/tools/customize-tools) |
-| `get-lead` | Get a lead's profile, campaign or list association, engagement and classification. | [Tool](/guides/tools/customize-tools) |
-| `get-lead-list` | Get one lead list's metadata, ownership, and enrichment setting. | [Tool](/guides/tools/customize-tools) |
-| `get-unread-emails-count` | Get the provider's current workspace unread-email count. | [Tool](/guides/tools/customize-tools) |
-| `list-account-campaigns` | List one page of campaigns associated with a sending account. | [Tool](/guides/tools/customize-tools) |
-| `list-accounts` | List one page of sending-account summaries with text, status, provider, tag and ordering restrictions. | [Tool](/guides/tools/customize-tools) |
-| `list-block-list-entries` | List one page of the workspace's blocked email addresses and domains, optionally filtered by value or restricted to domain blocks. | [Tool](/guides/tools/customize-tools) |
-| `list-campaign-step-analytics` | List campaign email-step and variant performance buckets for one or all campaigns, optionally including opportunity outcomes. | [Tool](/guides/tools/customize-tools) |
-| `list-campaigns` | Browse one page of campaign summaries, optionally filtered by name, tags, lifecycle code, or creating AI Sales Agent. | [Tool](/guides/tools/customize-tools) |
-| `list-daily-account-analytics` | Get daily campaign activity for up to 200 accounts across at most 31 calendar days. | [Tool](/guides/tools/customize-tools) |
-| `list-daily-campaign-analytics` | List daily performance buckets for one campaign or all campaigns over an optional time range. | [Tool](/guides/tools/customize-tools) |
-| `list-emails` | List one page of Unibox emails with content, participants, references and triage state. | [Tool](/guides/tools/customize-tools) |
-| `list-lead-labels` | Browse one page of custom lead labels, their sentiment and generated interest values. | [Tool](/guides/tools/customize-tools) |
-| `list-lead-lists` | Return one page of lead-list metadata, optionally filtered by search text or enrichment setting. | [Tool](/guides/tools/customize-tools) |
-| `list-leads` | Browse one filtered page of lead summaries by profile text, associations, saved views and activity. | [Tool](/guides/tools/customize-tools) |
-| `mark-email-thread-as-read` | Mark every email in one Unibox thread as read. | [Tool](/guides/tools/customize-tools) |
-| `move-lead` | Submit relocation of one lead from its campaign or list to a destination campaign or list. | [Tool](/guides/tools/customize-tools) |
-| `pause-account` | Pause one sending account without deleting its connection. | [Tool](/guides/tools/customize-tools) |
-| `pause-campaign` | Stop or pause sending for an existing campaign without deleting its identity or configuration. | [Tool](/guides/tools/customize-tools) |
-| `reply-to-email` | Send a reply to the original email's sender with optional additional recipients, CC, BCC, assignment and reminder. | [Tool](/guides/tools/customize-tools) |
-| `resume-account` | Resume a paused sending account without recreating its connection. | [Tool](/guides/tools/customize-tools) |
-| `search-campaigns-by-lead-email` | Find campaigns through the provider's lead-email search, with caller-selected campaign ordering. | [Tool](/guides/tools/customize-tools) |
-| `start-account-warmup-disable-job` | Submit a background job to disable warmup for explicit accounts or all matching accounts, returning its initial status rather than completed deactivation. | [Tool](/guides/tools/customize-tools) |
-| `start-account-warmup-enable-job` | Submit a background job to enable warmup for explicit accounts or all matching accounts, returning its initial status rather than completed activation. | [Tool](/guides/tools/customize-tools) |
-| `update-account` | Partially modify sender identity, sending limits, tracking and warmup configuration without changing unrelated settings. | [Tool](/guides/tools/customize-tools) |
-| `update-campaign` | Partially modify campaign settings, schedule, email steps, sending accounts, tracking, ownership, limits and routing without changing lifecycle through a generic status field. | [Tool](/guides/tools/customize-tools) |
-| `update-email` | Partially update an email's unread state or reminder without changing its content. | [Tool](/guides/tools/customize-tools) |
-| `update-lead` | Partially modify a lead's profile, owner, stored interest code or custom variables. | [Tool](/guides/tools/customize-tools) |
-| `update-lead-interest-status` | Submit an email-selected lead interest change, including the native opportunity, completion and automation effects. | [Tool](/guides/tools/customize-tools) |
-| `update-lead-list` | Partially update a lead list's name, owner, or enrichment-on-add setting. | [Tool](/guides/tools/customize-tools) |
+| `activate-campaign` | Activate or resume a campaign | [Tool](/guides/tools/customize-tools) |
+| `add-campaign-variables` | Add custom variable names to a campaign | [Tool](/guides/tools/customize-tools) |
+| `add-leads` | Add leads in bulk to a campaign | [Tool](/guides/tools/customize-tools) |
+| `bulk-assign-leads` | Bulk assign leads to organization users. | [Tool](/guides/tools/customize-tools) |
+| `count-unread-emails` | Count unread emails. | [Tool](/guides/tools/customize-tools) |
+| `create-account` | Create an email account | [Tool](/guides/tools/customize-tools) |
+| `create-campaign-from-export` | Create a new campaign by cloning an existing campaign's structure. | [Tool](/guides/tools/customize-tools) |
+| `create-campaign` | Create an Instantly campaign. | [Tool](/guides/tools/customize-tools) |
+| `create-custom-tag` | Create a custom tag. | [Tool](/guides/tools/customize-tools) |
+| `create-lead-list` | Create a lead list. | [Tool](/guides/tools/customize-tools) |
+| `create-lead` | Create a single lead. | [Tool](/guides/tools/customize-tools) |
+| `create-webhook` | Create a webhook. | [Tool](/guides/tools/customize-tools) |
+| `delete-account` | Delete an email account. | [Tool](/guides/tools/customize-tools) |
+| `delete-campaign` | Delete a campaign | [Tool](/guides/tools/customize-tools) |
+| `delete-custom-tag` | Delete a custom tag. | [Tool](/guides/tools/customize-tools) |
+| `delete-email` | Delete an email. | [Tool](/guides/tools/customize-tools) |
+| `delete-lead-list` | Delete a lead list. | [Tool](/guides/tools/customize-tools) |
+| `delete-lead` | Delete a lead by ID. | [Tool](/guides/tools/customize-tools) |
+| `delete-leads-bulk` | Delete leads in bulk. | [Tool](/guides/tools/customize-tools) |
+| `delete-webhook` | Delete a webhook | [Tool](/guides/tools/customize-tools) |
+| `disable-account-warmup` | Disable warmup for accounts. | [Tool](/guides/tools/customize-tools) |
+| `duplicate-campaign` | Duplicate a campaign | [Tool](/guides/tools/customize-tools) |
+| `enable-account-warmup` | Enable warmup for accounts. | [Tool](/guides/tools/customize-tools) |
+| `export-campaign` | Export a campaign to JSON metadata | [Tool](/guides/tools/customize-tools) |
+| `forward-email` | Forward an email | [Tool](/guides/tools/customize-tools) |
+| `get-account` | Retrieve an email account. | [Tool](/guides/tools/customize-tools) |
+| `get-background-job` | Retrieve a background job. | [Tool](/guides/tools/customize-tools) |
+| `get-campaign-analytics-overview` | Get campaign analytics overview. | [Tool](/guides/tools/customize-tools) |
+| `get-campaign-analytics` | Get campaign analytics | [Tool](/guides/tools/customize-tools) |
+| `get-campaign-sending-status` | Get campaign sending status. | [Tool](/guides/tools/customize-tools) |
+| `get-campaign-steps-analytics` | Get per-step analytics for a campaign. | [Tool](/guides/tools/customize-tools) |
+| `get-campaign` | Retrieve a campaign by ID. | [Tool](/guides/tools/customize-tools) |
+| `get-custom-tag` | Retrieve a custom tag. | [Tool](/guides/tools/customize-tools) |
+| `get-custom-tracking-domain-status` | Get custom tracking domain status. | [Tool](/guides/tools/customize-tools) |
+| `get-daily-account-analytics` | Get daily account analytics showing the number of emails sent per day for each email account. Useful for tracking daily sending activity across your accounts. | [Tool](/guides/tools/customize-tools) |
+| `get-daily-campaign-analytics` | Get daily campaign analytics. | [Tool](/guides/tools/customize-tools) |
+| `get-email` | Retrieve an email. | [Tool](/guides/tools/customize-tools) |
+| `get-launched-campaigns-count` | Get launched campaign count. | [Tool](/guides/tools/customize-tools) |
+| `get-lead-list-verification-stats` | Get verification statistics for a lead list | [Tool](/guides/tools/customize-tools) |
+| `get-lead-list` | Retrieve a lead list | [Tool](/guides/tools/customize-tools) |
+| `get-lead` | Retrieve a lead by ID. | [Tool](/guides/tools/customize-tools) |
+| `get-warmup-analytics` | Get warmup analytics for email accounts. | [Tool](/guides/tools/customize-tools) |
+| `get-webhook` | Retrieve a webhook. | [Tool](/guides/tools/customize-tools) |
+| `list-accounts` | List email accounts | [Tool](/guides/tools/customize-tools) |
+| `list-background-jobs` | List background jobs. | [Tool](/guides/tools/customize-tools) |
+| `list-campaigns` | List campaigns. | [Tool](/guides/tools/customize-tools) |
+| `list-custom-tags` | List custom tags. | [Tool](/guides/tools/customize-tools) |
+| `list-emails` | List Unibox emails. | [Tool](/guides/tools/customize-tools) |
+| `list-lead-lists` | List lead lists | [Tool](/guides/tools/customize-tools) |
+| `list-leads` | List leads. | [Tool](/guides/tools/customize-tools) |
+| `list-webhook-event-types` | List available webhook event types | [Tool](/guides/tools/customize-tools) |
+| `list-webhooks` | List webhooks. | [Tool](/guides/tools/customize-tools) |
+| `mark-account-fixed` | Mark an account as fixed. | [Tool](/guides/tools/customize-tools) |
+| `mark-thread-as-read` | Mark all emails in a thread as read | [Tool](/guides/tools/customize-tools) |
+| `merge-leads` | Merge two leads | [Tool](/guides/tools/customize-tools) |
+| `move-lead-to-subsequence` | Move a lead to a subsequence. | [Tool](/guides/tools/customize-tools) |
+| `move-leads` | Move leads to a campaign or list. | [Tool](/guides/tools/customize-tools) |
+| `patch-account` | Patch an email account. | [Tool](/guides/tools/customize-tools) |
+| `patch-campaign` | Patch campaign fields. | [Tool](/guides/tools/customize-tools) |
+| `patch-custom-tag` | Patch a custom tag | [Tool](/guides/tools/customize-tools) |
+| `patch-email` | Patch an email. | [Tool](/guides/tools/customize-tools) |
+| `patch-lead-list` | Patch a lead list. | [Tool](/guides/tools/customize-tools) |
+| `patch-lead` | Patch lead fields. | [Tool](/guides/tools/customize-tools) |
+| `patch-webhook` | Patch a webhook. | [Tool](/guides/tools/customize-tools) |
+| `pause-account` | Pause an account. | [Tool](/guides/tools/customize-tools) |
+| `pause-campaign` | Pause a campaign | [Tool](/guides/tools/customize-tools) |
+| `remove-lead-from-subsequence` | Remove a lead from a subsequence. | [Tool](/guides/tools/customize-tools) |
+| `reply-to-email` | Reply to an email. | [Tool](/guides/tools/customize-tools) |
+| `resume-account` | Resume a paused account | [Tool](/guides/tools/customize-tools) |
+| `resume-webhook` | Resume a paused or errored webhook. | [Tool](/guides/tools/customize-tools) |
+| `search-campaigns-by-contact` | Search campaigns by lead email | [Tool](/guides/tools/customize-tools) |
+| `send-test-email` | Send a test email. | [Tool](/guides/tools/customize-tools) |
+| `share-campaign` | Share a campaign. | [Tool](/guides/tools/customize-tools) |
+| `test-account-vitals` | Test account vitals (SPF, DKIM, DMARC, blacklists). | [Tool](/guides/tools/customize-tools) |
+| `test-webhook` | Send a test delivery to a webhook. | [Tool](/guides/tools/customize-tools) |
+| `toggle-custom-tag-resource` | Assign or unassign a tag to/from a resource. Toggles assignment: assigns if not present, removes if already assigned. | [Tool](/guides/tools/customize-tools) |
+| `update-lead-interest-status` | Update a lead interest status. | [Tool](/guides/tools/customize-tools) |
+| `account-analytics` | Sync account analytics. | [Sync](/guides/syncs/sync-functions) |
+| `accounts` | Sync email sending accounts | [Sync](/guides/syncs/sync-functions) |
+| `background-jobs` | Sync background jobs. | [Sync](/guides/syncs/sync-functions) |
+| `campaign-analytics` | Sync campaign analytics. | [Sync](/guides/syncs/sync-functions) |
+| `campaigns` | Sync campaigns. | [Sync](/guides/syncs/sync-functions) |
+| `custom-tags` | Sync custom tags. | [Sync](/guides/syncs/sync-functions) |
+| `emails` | Sync Unibox emails. | [Sync](/guides/syncs/sync-functions) |
+| `lead-lists` | Sync lead lists. | [Sync](/guides/syncs/sync-functions) |
+| `leads` | Sync leads. | [Sync](/guides/syncs/sync-functions) |
+| `webhooks` | Sync webhook subscription configurations | [Sync](/guides/syncs/sync-functions) |
