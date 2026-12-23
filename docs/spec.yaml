@@ -4014,7 +4014,7 @@ paths:
                   name: Base-Url-Override
                   schema:
                       type: string
-                  description: Provide an API base URL when the base API is not listed in the providers.yaml or it needs to be overridden. Optional
+                  description: Provide an API base URL when the base API is not listed in the providers.yaml or it needs to be overridden. Optional. Rejected for other hosts when base URL overrides are turned off for the environment.
                 - in: header
                   name: Decompress
                   schema:
@@ -4068,7 +4068,7 @@ paths:
                   name: Base-Url-Override
                   schema:
                       type: string
-                  description: Provide an API base URL when the base API is not listed in the providers.yaml or it needs to be overridden. Optional
+                  description: Provide an API base URL when the base API is not listed in the providers.yaml or it needs to be overridden. Optional. Rejected for other hosts when base URL overrides are turned off for the environment.
                 - in: header
                   name: Decompress
                   schema:
@@ -4130,7 +4130,7 @@ paths:
                   name: Base-Url-Override
                   schema:
                       type: string
-                  description: Provide an API base URL when the base API is not listed in the providers.yaml or it needs to be overridden. Optional
+                  description: Provide an API base URL when the base API is not listed in the providers.yaml or it needs to be overridden. Optional. Rejected for other hosts when base URL overrides are turned off for the environment.
                 - in: header
                   name: Decompress
                   schema:
@@ -4192,7 +4192,7 @@ paths:
                   name: Base-Url-Override
                   schema:
                       type: string
-                  description: Provide an API base URL when the base API is not listed in the providers.yaml or it needs to be overridden. Optional
+                  description: Provide an API base URL when the base API is not listed in the providers.yaml or it needs to be overridden. Optional. Rejected for other hosts when base URL overrides are turned off for the environment.
                 - in: header
                   name: Decompress
                   schema:
@@ -4259,7 +4259,7 @@ paths:
                   name: Base-Url-Override
                   schema:
                       type: string
-                  description: Provide an API base URL when the base API is not listed in the providers.yaml or it needs to be overridden. Optional
+                  description: Provide an API base URL when the base API is not listed in the providers.yaml or it needs to be overridden. Optional. Rejected for other hosts when base URL overrides are turned off for the environment.
                 - in: header
                   name: Decompress
                   schema:

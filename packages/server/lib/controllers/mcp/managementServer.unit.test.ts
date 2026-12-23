@@ -1592,6 +1592,7 @@ function fakeEnvironment(): DBEnvironment {
         webhook_receive_url: null,
         otlp_settings: null,
         is_production: false,
+        proxy_base_url_override_enabled: true,
         deleted_at: null,
         deleted: false,
         created_at: now,

@@ -38,6 +38,7 @@ export const General: React.FC = () => {
     const canToggleIsProduction = can('account:environments:set_production');
     const canDeleteEnvironment = can('environment:delete');
 
+    const baseUrlOverrideEnabled = environment?.proxy_base_url_override_enabled !== false;
     const isProdEnv = env === PROD_ENVIRONMENT_NAME;
     const [name, setName] = useState(env);
     const [saving, setSaving] = useState(false);
@@ -90,6 +91,28 @@ export const General: React.FC = () => {
             docs: {
                 title: 'Learn more',
                 url: 'https://nango.dev/docs/guides/platform/environments#production-environments'
+            }
+        });
+
+    const onBaseUrlOverrideChange = (checked: boolean) =>
+        confirm({
+            title: checked ? 'Allow base URL overrides' : 'Disable base URL overrides',
+            description: checked
+                ? 'API keys with proxy access will be able to send connection credentials to any host.'
+                : "Proxy requests that override the base URL with another host will start failing. Overrides on the integration's own host keep working.",
+            onConfirm: async () => {
+                try {
+                    await patchEnvironmentAsync({ proxy_base_url_override_enabled: checked });
+                    toast({ title: `Base URL overrides ${checked ? 'allowed' : 'disabled'}`, variant: 'success' });
+                } catch (err) {
+                    toast({ title: apiErrorMessage(err, 'Failed to update base URL overrides'), variant: 'error' });
+                }
+            },
+            confirmButtonText: checked ? 'Allow' : 'Disable',
+            confirmVariant: 'danger',
+            docs: {
+                title: 'Learn more',
+                url: 'https://nango.dev/docs/guides/platform/environments#proxy-base-url-overrides'
             }
         });
 
@@ -157,6 +180,24 @@ export const General: React.FC = () => {
                         </ConditionalTooltip>
                         <span className="type-text-regular-sm text-text-default" aria-hidden>
                             {environment?.is_production ? 'On' : 'Off'}
+                        </span>
+                    </div>
+                </SettingsRow>
+
+                <SettingsRow label="Proxy base URL override" description="Lets proxy requests replace the integration's base URL with another host.">
+                    <div className="flex items-center gap-2 md:pt-1.5">
+                        <PermissionGate condition={canEditEnvironment}>
+                            {(allowed) => (
+                                <Switch
+                                    aria-label="Proxy base URL override"
+                                    disabled={!allowed}
+                                    checked={baseUrlOverrideEnabled}
+                                    onCheckedChange={onBaseUrlOverrideChange}
+                                />
+                            )}
+                        </PermissionGate>
+                        <span className="type-text-regular-sm text-text-default" aria-hidden>
+                            {baseUrlOverrideEnabled ? 'On' : 'Off'}
                         </span>
                     </div>
                 </SettingsRow>

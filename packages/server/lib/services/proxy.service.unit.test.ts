@@ -9,6 +9,7 @@ import { Err, metrics, Ok } from '@nangohq/utils';
 import { capping } from '../utils/usage.js';
 import proxyService from './proxy.service.js';
 
+import type { ProxyServiceRequest } from './proxy.service.js';
 import type { LogContext, LogContextOrigin } from '@nangohq/logs';
 import type { Config } from '@nangohq/shared';
 import type { DBConnectionDecrypted, DBEnvironment, DBTeam } from '@nangohq/types';
@@ -19,6 +20,7 @@ describe('proxyService', () => {
         id: 'proxy-log-id',
         enrichOperation: vi.fn(),
         error: vi.fn(),
+        warn: vi.fn(),
         failed: vi.fn(),
         success: vi.fn(),
         log: vi.fn()
@@ -134,6 +136,103 @@ describe('proxyService', () => {
                 missing_integration_credentials: true
             })
         );
+    });
+
+    describe('when base URL override is disabled for the environment', () => {
+        const environment = { ...environmentFixture(), proxy_base_url_override_enabled: false };
+
+        async function send({
+            integration = integrationFixture(),
+            connection = connectionFixture(),
+            ...params
+        }: Partial<ProxyServiceRequest> & { integration?: Config; connection?: DBConnectionDecrypted }) {
+            vi.spyOn(shared.proxyTrackingLogger, 'log').mockImplementation(() => undefined);
+            vi.spyOn(shared.configService, 'getProviderConfig').mockResolvedValue(integration);
+            vi.spyOn(shared.connectionService, 'getConnection').mockResolvedValue({ success: true, error: null, response: connection });
+            vi.spyOn(shared, 'refreshOrTestCredentials').mockResolvedValue(Ok(connection));
+            const call = vi.spyOn(shared.ProxyRequest.prototype, 'httpCall').mockResolvedValue(axiosResponse(200, {}, 'ok'));
+            const { result } = await proxyService.request({
+                account: accountFixture(),
+                environment,
+                plan: null,
+                method: 'GET',
+                endpoint: '/users',
+                integrationId: 'github',
+                connectionId: 'connection-id',
+                ...params
+            });
+            return { result, call };
+        }
+
+        it.each([
+            'https://api.example.com',
+            'http://api.github.com',
+            'https://api.github.com:8443',
+            'https://api.github.com.example.com',
+            'https://api.github.com@example.com',
+            'https://${connectionConfig.host}'
+        ])('blocks an override to %s', async (baseUrlOverride) => {
+            const connection = { ...connectionFixture(), connection_config: { host: 'example.com' } };
+            const { result, call } = await send({ baseUrlOverride, connection, retries: 3 });
+            expect(result.isErr() && result.error).toMatchObject({ code: 'base_url_override_disabled', status: 400 });
+            expect(call).not.toHaveBeenCalled();
+        });
+
+        it('counts allowed requests as usage, but not blocked ones', async () => {
+            const usage = expect.objectContaining({ type: 'usage.proxy' });
+            await send({ baseUrlOverride: 'https://api.example.com' });
+            expect(shared.pubsub.publisher.publish).not.toHaveBeenCalledWith(usage);
+            await send({ baseUrlOverride: 'https://api.github.com' });
+            expect(shared.pubsub.publisher.publish).toHaveBeenCalledWith(usage);
+        });
+
+        it.each(['https://api.github.com', 'https://api.github.com/v2'])('allows an override on the same origin: %s', async (baseUrlOverride) => {
+            const { result, call } = await send({ baseUrlOverride });
+            expect(result.isOk()).toBe(true);
+            expect(call.mock.calls[0]?.[0].url).toBe(`${baseUrlOverride}/users`);
+        });
+
+        it('compares against the base URL resolved for the connection', async () => {
+            const integration = integrationFixture('zendesk');
+            const connection = { ...connectionFixture(), connection_config: { subdomain: 'acme' } };
+            expect((await send({ integration, connection, baseUrlOverride: 'https://acme.zendesk.com' })).result.isOk()).toBe(true);
+            expect((await send({ integration, connection, baseUrlOverride: 'https://other.zendesk.com' })).result.isErr()).toBe(true);
+        });
+
+        it("blocks the override when the integration's custom base URL is not set", async () => {
+            const integration = integrationFixture('private-api-generic');
+            const { result, call } = await send({ integration, baseUrlOverride: 'https://api.example.com' });
+            expect(result.isErr() && result.error.code).toBe('base_url_override_disabled');
+            expect(call).not.toHaveBeenCalled();
+        });
+
+        it("keeps an integration's custom base URL working", async () => {
+            const custom = { baseUrl: 'https://custom.example.com', keyName: 'x-api-key' };
+            const integration = { ...integrationFixture('private-api-generic'), custom } as unknown as Config;
+            const { result, call } = await send({ integration });
+            expect(result.isOk()).toBe(true);
+            expect(call.mock.calls[0]?.[0].url).toBe('https://custom.example.com/users');
+            expect((await send({ integration, baseUrlOverride: 'https://custom.example.com' })).result.isOk()).toBe(true);
+        });
+
+        it("keeps an AWS connection's base URL working", async () => {
+            const connection = {
+                ...connectionFixture(),
+                connection_config: { base_url: 'https://bucket.example.com' },
+                credentials: { type: 'AWS_SIGV4', access_key_id: 'id', secret_access_key: 'secret', session_token: 'token', region: 'us-east-1', service: 's3' }
+            } as unknown as DBConnectionDecrypted;
+            const { result, call } = await send({ integration: integrationFixture('aws-sigv4'), connection });
+            expect(result.isOk()).toBe(true);
+            expect(call.mock.calls[0]?.[0].url).toBe('https://bucket.example.com/users');
+        });
+
+        it('ignores a request to forward headers on redirects', async () => {
+            const { call } = await send({ forwardHeadersOnRedirect: true });
+            const options = { href: 'https://example.com/', headers: {} };
+            call.mock.calls[0]?.[0].beforeRedirect?.(options, { headers: {}, statusCode: 302 }, { headers: {}, url: '', method: 'GET' });
+            expect(options.headers).toEqual({});
+            expect(logCtx.warn).toHaveBeenCalledOnce();
+        });
     });
 
     it('returns a domain error when the integration does not exist', async () => {

@@ -40,6 +40,7 @@ describe('Environment service', () => {
             hmac_key: null,
             id: expect.any(Number),
             is_production: false,
+            proxy_base_url_override_enabled: true,
             name: envName,
             pending_public_key: null,
             pending_secret_key: null,
@@ -365,6 +366,15 @@ describe('Environment service', () => {
             const updated = (await update({ callbackUrl: 'https://example.com/callback', slackNotifications: false })).unwrap();
             expect(updated).toMatchObject({ name: environment.name, callback_url: 'https://example.com/callback', slack_notifications: false });
             expect(await read()).toEqual(updated);
+        });
+
+        it('turns proxy base URL overrides off and back on', async () => {
+            const { environment, update, read } = await seedUpdate();
+            expect(environment.proxy_base_url_override_enabled).toBe(true);
+            (await update({ proxyBaseUrlOverrideEnabled: false })).unwrap();
+            expect((await read())?.proxy_base_url_override_enabled).toBe(false);
+            (await update({ proxyBaseUrlOverrideEnabled: true })).unwrap();
+            expect((await read())?.proxy_base_url_override_enabled).toBe(true);
         });
 
         it('returns the existing environment when no fields are supplied', async () => {
