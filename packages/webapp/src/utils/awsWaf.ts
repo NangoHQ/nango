@@ -1,4 +1,4 @@
-const TIMEOUT_MS = 15_000;
+const LOAD_TIMEOUT_MS = 10_000;
 
 export interface AwsWafIntegration {
     getToken: () => Promise<string | null>;
@@ -14,12 +14,18 @@ export function loadAwsWaf(integrationUrl: string): Promise<void> {
         const script = document.createElement('script');
         script.src = `${integrationUrl.replace(/\/$/, '')}/challenge.js`;
         script.async = true;
-        script.onload = () => resolve();
-        script.onerror = () => {
+        const fail = () => {
+            clearTimeout(timer);
             script.remove();
             loading = undefined;
             reject(new Error('Failed to load the AWS WAF script'));
         };
+        const timer = setTimeout(fail, LOAD_TIMEOUT_MS);
+        script.onload = () => {
+            clearTimeout(timer);
+            resolve();
+        };
+        script.onerror = fail;
         document.head.appendChild(script);
     });
     return loading;
@@ -27,14 +33,10 @@ export function loadAwsWaf(integrationUrl: string): Promise<void> {
 
 /** Sets the `aws-waf-token` cookie. Never rejects: the WAF decides whether a request without a token gets through. */
 export async function ensureAwsWafToken(integrationUrl: string): Promise<void> {
-    let timer: ReturnType<typeof setTimeout> | undefined;
-    const timeout = new Promise<void>((resolve) => {
-        timer = setTimeout(resolve, TIMEOUT_MS);
-    });
-    const token = loadAwsWaf(integrationUrl)
-        .then(() => window.AwsWafIntegration?.getToken())
-        .catch(() => undefined);
-
-    await Promise.race([token, timeout]);
-    clearTimeout(timer);
+    try {
+        await loadAwsWaf(integrationUrl);
+        await window.AwsWafIntegration?.getToken();
+    } catch {
+        return;
+    }
 }

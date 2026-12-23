@@ -68,9 +68,15 @@ describe('ensureAwsWafToken', () => {
         await expect(done).resolves.toBeUndefined();
     });
 
-    it('stops waiting when the script never answers', async () => {
-        const done = ensureAwsWafToken(url);
-        await vi.advanceTimersByTimeAsync(15_000);
-        await expect(done).resolves.toBeUndefined();
+    it('gives up on a stalled script, and loads it again on the next call', async () => {
+        const stalled = ensureAwsWafToken(url);
+        await vi.advanceTimersByTimeAsync(10_000);
+        await expect(stalled).resolves.toBeUndefined();
+        expect(scripts()).toHaveLength(0);
+
+        const retry = ensureAwsWafToken(url);
+        finishLoading();
+        await retry;
+        expect(getToken).toHaveBeenCalledTimes(1);
     });
 });
