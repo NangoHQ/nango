@@ -84,6 +84,20 @@ describe('lambdaKeepWarm cron exec', () => {
         expect(await warmedEnvironmentIds()).toContain(envId);
     });
 
+    it('does not keep a new free account without custom code warm when nothing ran recently', async () => {
+        const envId = await seedEnv({ plan: { name: 'free', can_use_custom_code: false }, accountAgeMs: NEW_ACCOUNT_MS });
+        expect(await warmedEnvironmentIds()).not.toContain(envId);
+    });
+
+    it('keeps a free account without custom code warm when a connection in the environment ran recently', async () => {
+        const envId = await seedEnv({
+            plan: { name: 'free', can_use_custom_code: false },
+            accountAgeMs: NEW_ACCOUNT_MS,
+            executionAgesMs: [RECENT_EXECUTION_MS]
+        });
+        expect(await warmedEnvironmentIds()).toContain(envId);
+    });
+
     it('does not keep an old free account warm when nothing ran recently', async () => {
         const noConnections = await seedEnv({ plan: { name: 'free' } });
         const neverExecuted = await seedEnv({ plan: { name: 'free' }, executionAgesMs: [null] });

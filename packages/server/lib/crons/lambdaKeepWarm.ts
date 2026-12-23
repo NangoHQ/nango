@@ -112,7 +112,8 @@ export async function exec({ signal }: { signal?: AbortSignal } = {}): Promise<v
                 return;
             }
 
-            // Free plans are only kept warm while the account is new, or while one of the environment's connections recently ran a function.
+            // Free plans are only kept warm while the account is new and can use custom code, or while one of the environment's connections recently ran a function.
+            // Accounts without custom code can still run catalog templates, so a recent execution keeps them warm too.
             const createdAfter = new Date(Date.now() - envs.LAMBDA_KEEP_WARM_ACCOUNT_AGE_MS);
             const executedAfter = new Date(Date.now() - envs.LAMBDA_KEEP_WARM_EXECUTION_WINDOW_MS);
 
@@ -131,7 +132,9 @@ export async function exec({ signal }: { signal?: AbortSignal } = {}): Promise<v
                 .where((b) => {
                     b.whereNot('plans.name', 'free').orWhere((b2) => {
                         b2.where('plans.name', 'free').where((b3) => {
-                            b3.where('_nango_accounts.created_at', '>', createdAfter).orWhereExists(
+                            b3.where((b4) => {
+                                b4.where('_nango_accounts.created_at', '>', createdAfter).where('plans.can_use_custom_code', true);
+                            }).orWhereExists(
                                 db.readOnly
                                     .select(db.readOnly.raw('1'))
                                     .from('_nango_connections as c')
