@@ -64,6 +64,19 @@ describe(`GET ${route}`, () => {
         expect(res.json.data.gettingStartedDismissed).toBe(false);
     });
 
+    it.each([
+        { can_use_custom_code: true, expected: 'enabled' },
+        { can_use_custom_code: false, expected: 'not_available' }
+    ])('returns customCode $expected when can_use_custom_code is $can_use_custom_code', async ({ can_use_custom_code, expected }) => {
+        const { user } = await seeders.seedAccountEnvAndUser({ plan: { can_use_custom_code } });
+        const session = await authenticateUser(api, user);
+        // @ts-expect-error type declares `env` but the controller rejects any query param
+        const res = await api.fetch(route, { method: 'GET', session });
+
+        isSuccess(res.json);
+        expect(res.json.data.customCode).toBe(expected);
+    });
+
     it('returns the tools-catalog flag for the account', async () => {
         const spy = vi.spyOn(getFlags(), 'hasCatalogTools').mockResolvedValue(true);
         const { account, user } = await seeders.seedAccountEnvAndUser();
