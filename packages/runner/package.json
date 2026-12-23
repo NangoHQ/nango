@@ -33,7 +33,7 @@
         "express": "5.1.0",
         "soap": "1.9.3",
         "superjson": "2.2.3",
-        "undici": "6.29.2",
+        "undici": "7.30.4",
         "unzipper": "0.12.5",
         "zod": "4.6.7"
     },

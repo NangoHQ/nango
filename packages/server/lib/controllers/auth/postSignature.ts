@@ -20,6 +20,7 @@ import { handleValidateConnectionFailure, validateConnection } from '../../hooks
 import {
     connectionCreated as connectionCreatedHook,
     connectionCreationFailed as connectionCreationFailedHook,
+    prepareConnectionCreatedWebhook,
     testConnectionCredentials
 } from '../../hooks/hooks.js';
 import { asyncWrapperWithEnvironment } from '../../utils/asyncWrapper.js';
@@ -179,7 +180,14 @@ export const postPublicSignatureAuthorization = asyncWrapperWithEnvironment<Post
             return;
         }
 
-        const [updatedConnection] = await connectionService.upsertAuthConnection({
+        const queueCreatedWebhook = await prepareConnectionCreatedWebhook({
+            account,
+            environment,
+            providerConfig: config,
+            auth_mode: 'SIGNATURE',
+            endUser: res.locals.endUser
+        });
+        const upsertParams: Parameters<typeof connectionService.upsertAuthConnection>[1] = {
             connectionId,
             providerConfigKey,
             credentials,
@@ -189,6 +197,11 @@ export const postPublicSignatureAuthorization = asyncWrapperWithEnvironment<Post
             config,
             environment,
             tags: connectSession?.tags
+        };
+        const [updatedConnection] = await db.knex.transaction(async (trx) => {
+            const upserted = await connectionService.upsertAuthConnection(trx, upsertParams);
+            await queueCreatedWebhook?.(trx, upserted);
+            return upserted;
         });
         if (!updatedConnection) {
             res.status(500).send({ error: { code: 'server_error', message: 'failed to create connection' } });
@@ -261,7 +274,8 @@ export const postPublicSignatureAuthorization = asyncWrapperWithEnvironment<Post
             },
             account,
             config,
-            logContextGetter
+            logContextGetter,
+            { webhookQueued: Boolean(queueCreatedWebhook) }
         );
 
         metrics.increment(metrics.Types.AUTH_SUCCESS, 1, {
