@@ -2634,6 +2634,8 @@
               "api-integrations/zoom",
               "api-integrations/zoom-cc",
               "api-integrations/zoominfo",
+              "api-integrations/zoominfo-pkce",
+              "api-integrations/zoominfo-pkce/how-to-register-your-own-zoominfo-pkce-api-oauth-app",
               "api-integrations/zorus",
               "api-integrations/zscaler",
               "api-integrations/zuora",

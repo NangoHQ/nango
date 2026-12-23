@@ -13,7 +13,7 @@ Connect to the Canva MCP server with Nango and call MCP tools in minutes. Canva'
         Follow [How to register your own Canva Connect MCP OAuth app](/api-integrations/canva-connect-mcp/how-to-register-your-own-canva-connect-mcp-oauth-app) to get a client ID and client secret.
     </Step>
     <Step id="create-integration" title="Create the integration">
-        In Nango ([free signup](https://app.nango.dev)), go to the _Integrations_ tab -> _Configure New Integration_ -> _Canva Connect (MCP)_, then enter your client ID and client secret.
+        In Nango ([free signup](https://app.nango.dev)), go to the _Integrations_ tab -> _Configure New Integration_ -> _Canva Connect (MCP)_, then enter your client ID and client secret. Add the scopes your tools need to _Scopes_ before you authorize, at least one (for example `profile:read`): Canva refuses a sign-in with no scopes.
     </Step>
     <Step id="authorize-canva" title="Authorize Canva">
         Go to the _Connections_ tab -> _Add Test Connection_ -> _Authorize_, then log in to Canva. Later, you'll let your users do the same directly from your app.
