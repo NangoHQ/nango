@@ -11,6 +11,6 @@
     },
     "author": "",
     "dependencies": {
-        "knex": "^3.1.0"
+        "knex": "^3.2.9"
     }
 }
