@@ -13,5 +13,8 @@
         "@nangohq/database": "file:./packages/database",
         "dotenv": "^16.0.3",
         "knex": "^3.2.9"
+    },
+    "overrides": {
+        "pg-connection-string@<2.13.0": "2.13.0"
     }
 }
