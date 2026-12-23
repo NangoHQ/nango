@@ -1,0 +1,65 @@
+---
+title: 'HollyHR - How do I link my account?'
+sidebarTitle: 'HollyHR'
+---
+
+## Overview
+
+To authenticate with HollyHR, you need:
+
+1. **Environment** — the HollyHR host for your key: live or sandbox.
+2. **API Key** — a HollyHR API key.
+
+This guide will show you how to get them.
+
+### Prerequisites
+
+- A HollyHR account where you are a System Admin. You can [sign up for free](https://app.hollyhr.com/signup): the Standard plan is free for your first 10 active employees with no card, and the API is on every plan.
+
+### Step 1: Choose your environment
+
+Select the host that matches the kind of key you will use:
+
+| Key | Value to select |
+|-----|-----------------|
+| Live key (starts with `hhr_live_`) | `app.hollyhr.com` |
+| Sandbox key (starts with `hhr_test_`) | `sandbox.hollyhr.com` |
+
+Your API key decides which workspace you reach, so there is no per-workspace host to enter.
+
+### Step 2: Create an API key
+
+1. Sign in to HollyHR as a System Admin and open [Settings > Developers > API keys](https://app.hollyhr.com/settings/developers/api-keys).
+2. Click **Create API key**.
+
+<img src="/api-integrations/hollyhr/api_keys_page.png" alt="API keys page in HollyHR settings with the Create API key button"/>
+
+3. Enter a clear key name and select the scopes your integration needs. The **Read-only reporting** preset is enough to connect. Scopes can't be edited later, so you need a new key to add one.
+4. Click **Create API key**.
+
+<img src="/api-integrations/hollyhr/create_api_key_dialog.png" alt="Create API key dialog in HollyHR with the key name and the Read-only reporting scope preset"/>
+
+5. Copy the key right away. It starts with `hhr_live_` and is shown only once. The key is then listed as **Active**.
+
+<img src="/api-integrations/hollyhr/api_key_listed.png" alt="HollyHR API keys page listing the new active key, with the Make a sandbox button in the Sandbox section"/>
+
+To use a sandbox key instead (a test company of made-up people that lasts 7 days):
+
+1. On the same page, under **Sandbox**, click **Make a sandbox**.
+2. Accept the Terms of Service, then click **Make sandbox**.
+
+<img src="/api-integrations/hollyhr/make_sandbox_dialog.png" alt="Make sandbox dialog in HollyHR with the Terms of Service checkbox and the Make sandbox button"/>
+
+3. Copy the key that starts with `hhr_test_`. It is shown only once.
+
+Both live (`hhr_live_`) and sandbox (`hhr_test_`) keys work with this integration.
+
+### Step 3: Enter your credentials in the Connect UI
+
+1. Open the form where you need to authenticate with HollyHR.
+2. Select your **Environment** and enter your **API Key** in the designated fields.
+3. Submit the form, and you should be successfully authenticated.
+
+<img src="/api-integrations/hollyhr/form.png" alt="HollyHR connection form in the Nango Connect UI" style={{maxWidth: "450px" }}/>
+
+You are now connected to HollyHR.

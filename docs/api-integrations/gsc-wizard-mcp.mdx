@@ -1,0 +1,102 @@
+---
+title: 'GSC Wizard (MCP)'
+sidebarTitle: 'GSC Wizard (MCP)'
+description: 'Connect AI tools to GSC Wizard via the Model Context Protocol (MCP) to work with your Google Search Console data'
+---
+
+## 🚀 Quickstart
+
+Connect to the GSC Wizard MCP server with Nango and call MCP tools in minutes. GSC Wizard MCP uses OAuth 2.1 with **dynamic client registration**, so no app registration is required.
+
+<Steps>
+    <Step id="create-integration" title="Create the integration">
+    In Nango ([free signup](https://app.nango.dev)), go to the _Integrations_ tab -> _Configure New Integration_ -> _GSC Wizard (MCP)_.
+    </Step>
+    <Step id="authorize-gsc-wizard" title="Authorize GSC Wizard">
+    Go to the _Connections_ tab -> _Add Test Connection_ -> _Authorize_, then sign in to GSC Wizard with Google and approve. Later, you'll let your users do the same directly from your app.
+    </Step>
+    <Step id="call-gsc-wizard-mcp" title="Call the GSC Wizard MCP server">
+    Make your first MCP request (initialize handshake). Replace the placeholders below with your [Environment API key](/reference/backend/http-api/api-keys), integration ID (_Integrations_ tab), and connection ID (_Connections_ tab):
+    <Tabs>
+        <Tab title="cURL">
+
+            ```bash
+            curl "https://api.nango.dev/proxy/mcp" \
+              -X POST \
+              -H "Authorization: Bearer <NANGO-API-KEY>" \
+              -H "Provider-Config-Key: <INTEGRATION-ID>" \
+              -H "Connection-Id: <CONNECTION-ID>" \
+              -H "Content-Type: application/json" \
+              -d '{
+                "jsonrpc": "2.0",
+                "id": 1,
+                "method": "initialize",
+                "params": {
+                    "protocolVersion": "2024-11-05",
+                    "capabilities": {},
+                    "clientInfo": {
+                        "name": "nango-client",
+                        "version": "1.0.0"
+                    }
+                }
+            }'
+            ```
+
+        </Tab>
+
+        <Tab title="Node">
+
+        Install Nango's backend SDK with `npm i @nangohq/node`. Then run:
+
+        ```typescript
+        import { Nango } from '@nangohq/node';
+
+        const nango = new Nango({ apiKey: '<NANGO-API-KEY>' });
+
+        const res = await nango.post({
+            endpoint: '/mcp',
+            providerConfigKey: '<INTEGRATION-ID>',
+            connectionId: '<CONNECTION-ID>',
+            data: {
+                jsonrpc: '2.0',
+                id: 1,
+                method: 'initialize',
+                params: {
+                    protocolVersion: '2024-11-05',
+                    capabilities: {},
+                    clientInfo: {
+                        name: 'nango-client',
+                        version: '1.0.0'
+                    }
+                }
+            }
+        });
+
+        console.log(res.data);
+        ```
+        </Tab>
+
+    </Tabs>
+    Or fetch credentials with the [Node SDK](/reference/backend/backend-sdk/node#get-a-connection-with-credentials) or [API](/reference/backend/http-api/connections/get).
+
+    ✅ You're connected! Check the _Logs_ tab in Nango to inspect requests.
+    </Step>
+
+    <Step id="implement-nango" title="Implement Nango in your app">
+        Follow our [Auth implementation guide](/guides/auth/overview) to integrate Nango in your app.
+    </Step>
+</Steps>
+
+## 📚 GSC Wizard (MCP) guides
+
+Nango registers its own client with GSC Wizard's MCP OAuth server (dynamic client registration), so you do not need to create an app in GSC Wizard. Nango requests `mcp:read` by default. Write tools need `mcp:write`: add it to the integration's scopes to use them.
+
+Users sign in to GSC Wizard with Google and approve. They need a paid plan or the 7-day free trial, which needs no credit card: MCP access is part of every plan and stops answering when a trial ends without a subscription. The connection acts as the user and reaches only the Search Console properties that user has connected or been granted.
+
+Official resources: [GSC Wizard MCP](https://www.gscwizard.com/docs/mcp-and-chatgpt.html), [GSC Wizard authentication](https://www.gscwizard.com/auth.md)
+
+## API gotchas
+
+- To connect with a GSC Wizard API key (`gscw_live_...`) instead of signing in with Google, use the `gsc-wizard` integration.
+
+---
