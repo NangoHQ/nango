@@ -4,7 +4,8 @@ export type WebhookDeliveryState = 'pending' | 'waiting' | 'sending';
 /** What the event is about. The worker puts it on the log operation of each attempt. */
 export interface WebhookDeliveryEventContext {
     connection: { id: number; name: string };
-    integration: { id: number; name: string; provider: string };
+    /** Not set when the integration was deleted before the event. */
+    integration?: { id: number; name: string; provider: string };
 }
 
 export interface DBWebhookDelivery {

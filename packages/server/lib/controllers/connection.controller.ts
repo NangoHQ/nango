@@ -82,21 +82,24 @@ class ConnectionController {
                 return;
             }
 
-            const preDeletionHook = () =>
-                preConnectionDeletion({
-                    team: account,
-                    environment,
-                    connection,
-                    logContextGetter
-                });
-            await connectionService.deleteConnection({
+            await preConnectionDeletion({
+                team: account,
+                environment,
                 connection,
-                providerConfigKey: integration_key,
-                environmentId: info!.environmentId,
-                orchestrator,
-                slackService,
-                preDeletionHook
+                logContextGetter
             });
+            await db.knex.transaction(async (trx) => {
+                const count = await connectionService.deleteConnection(trx, {
+                    connection,
+                    providerConfigKey: integration_key,
+                    environmentId: info!.environmentId,
+                    deletedAt: new Date()
+                });
+                if (count > 0) {
+                    await connectionService.deleteFunctionsOfConnection(trx, { connection, orchestrator });
+                }
+            });
+            await connectionService.afterConnectionDeleted({ connection, environmentId: info!.environmentId, orchestrator, slackService });
 
             // Kill all notifications associated with this env
             await slackService.closeAllOpenNotificationsForEnv(environment.id);
