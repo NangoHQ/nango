@@ -17816,6 +17816,7 @@ Use these slugs to construct provider-specific docs URLs only when needed.
 | `zoom` | Zoom | OAUTH2 | [docs](https://nango.dev/docs/api-integrations/zoom.md) |  | [setup](https://nango.dev/docs/api-integrations/zoom/how-to-register-your-own-zoom-api-oauth-app.md) | video |
 | `zoom-cc` | Zoom (Server-to-Server OAuth) | OAUTH2_CC | [docs](https://nango.dev/docs/api-integrations/zoom-cc.md) | [connect](https://nango.dev/docs/api-integrations/zoom-cc/connect.md) |  | video |
 | `zoominfo` | ZoomInfo | OAUTH2_CC | [docs](https://nango.dev/docs/api-integrations/zoominfo.md) | [connect](https://nango.dev/docs/api-integrations/zoominfo/connect.md) |  | crm, marketing |
+| `zoominfo-oauth` | ZoomInfo (OAuth) | OAUTH2 | [docs](https://nango.dev/docs/api-integrations/zoominfo-oauth.md) |  | [setup](https://nango.dev/docs/api-integrations/zoominfo-oauth/how-to-register-your-own-zoominfo-oauth-api-oauth-app.md) | crm, marketing |
 | `zorus` | Zorus | API_KEY | [docs](https://nango.dev/docs/api-integrations/zorus.md) | [connect](https://nango.dev/docs/api-integrations/zorus/connect.md) |  | other |
 | `zscaler` | Zscaler (OneAPI) | OAUTH2_CC | [docs](https://nango.dev/docs/api-integrations/zscaler.md) | [connect](https://nango.dev/docs/api-integrations/zscaler/connect.md) |  | iam |
 | `zuora` | Zuora | OAUTH2_CC | [docs](https://nango.dev/docs/api-integrations/zuora.md) | [connect](https://nango.dev/docs/api-integrations/zuora/connect.md) |  | erp |

@@ -1,0 +1,35 @@
+---
+title: 'How to register your own ZoomInfo OAuth app'
+sidebarTitle: 'ZoomInfo (OAuth) setup'
+description: 'Create a ZoomInfo app with the authorization code flow and connect it to Nango'
+---
+
+This guide shows you how to create a ZoomInfo app to obtain your OAuth credentials (client ID and client secret). These are required to let your users grant your app access to their ZoomInfo account.
+
+<Steps>
+  <Step id="check-access" title="Check your access">
+    You need a [GTM.ai](https://gtm.ai) or ZoomInfo Enterprise license with API access. Enterprise customers also need access to the ZoomInfo [Developer Portal](https://developer.zoominfo.com/), which a ZoomInfo admin grants. To build an app for customers in other ZoomInfo organizations, follow ZoomInfo's [Partner App](https://docs.gtm.ai/docs/partner-app) flow instead.
+  </Step>
+  <Step id="create-app" title="Create an app">
+    - **Enterprise customers:** sign in to the [Developer Portal](https://developer.zoominfo.com/) and select **Create App**.
+    - **GTM.ai self-serve customers:** sign in to GTM.ai, open the [Developer](https://gtm-studio.zoominfo.com/#/builder/apps) tab and select **Create**.
+
+    Enter an application name and description.
+  </Step>
+  <Step id="configure-oauth" title="Configure the authorization code flow">
+    1. Choose **Authorization Code Flow (PKCE)** as the authentication method.
+    2. Add `https://api.nango.dev/oauth/callback` (or your own [custom callback URL](/guides/auth/setup#custom-oauth-callback-url-optional)) as a redirect URL.
+    3. Select the scopes your app needs. See [ZoomInfo OAuth scopes](https://docs.gtm.ai/docs/zoominfo-oauth-scopes).
+    4. Select **Create App**.
+  </Step>
+  <Step id="get-credentials" title="Get your credentials">
+    Copy the **Client ID** and **Client Secret** of the app. Enter them, with the scopes you selected, in the integration settings in Nango.
+  </Step>
+  <Step id="next" title="Next">
+    Follow the [_Quickstart_](/getting-started/quickstart) to connect your first account.
+  </Step>
+</Steps>
+
+For more details, see ZoomInfo's [Standard App](https://docs.gtm.ai/docs/standard-app) and [Authorization Code Flow (PKCE)](https://docs.gtm.ai/docs/authorization-code-flow-pkce) guides.
+
+---
