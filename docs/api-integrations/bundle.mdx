@@ -1,0 +1,81 @@
+---
+title: 'Bundle'
+sidebarTitle: 'Bundle'
+description: 'Integrate your application with the Bundle API'
+---
+
+## 🚀 Quickstart
+
+Connect to Bundle with Nango and see data flow in 2 minutes.
+
+<Steps>
+    <Step id="create-integration" title="Create the integration">
+    In Nango ([free signup](https://app.nango.dev)), go to **Integrations** -> _Configure New Integration_ -> _Bundle_.
+    </Step>
+    <Step id="authorize-bundle" title="Authorize Bundle">
+    Go to **Connections** -> _Add Test Connection_ -> _Authorize_, then enter your bot token. Later, you'll let your users do the same directly from your app.
+    </Step>
+    <Step id="call-bundle-api" title="Call the Bundle API">
+    Let's make your first request to the Bundle Web API to check the token and see which workspace and bot it acts as. Replace the placeholders below with your [Environment API key](/reference/backend/http-api/api-keys), integration ID, and connection ID:
+    <Tabs>
+        <Tab title="cURL">
+
+            ```bash
+            curl "https://api.nango.dev/proxy/api/auth.test" \
+              -H "Authorization: Bearer <NANGO-API-KEY>" \
+              -H "Provider-Config-Key: <INTEGRATION-ID>" \
+              -H "Connection-Id: <CONNECTION-ID>"
+            ```
+
+        </Tab>
+
+        <Tab title="Node">
+
+        Install Nango's backend SDK with `npm i @nangohq/node`. Then run:
+
+        ```typescript
+        import { Nango } from '@nangohq/node';
+
+        const nango = new Nango({ apiKey: '<NANGO-API-KEY>' });
+
+        const res = await nango.get({
+            endpoint: '/api/auth.test',
+            providerConfigKey: '<INTEGRATION-ID>',
+            connectionId: '<CONNECTION-ID>'
+        });
+
+        console.log(res.data);
+        ```
+        </Tab>
+    </Tabs>
+
+    Or fetch credentials with the [Node SDK](/reference/backend/backend-sdk/node#get-a-connection-with-credentials) or [API](/reference/backend/http-api/connections/get).
+
+    ✅ You're connected! Check the **Logs** tab in Nango to inspect requests.
+    </Step>
+
+    <Step id="implement-in-app" title="Implement Nango in your app">
+        Follow our [quickstart](/getting-started/quickstart) to integrate Nango in your app.
+    </Step>
+</Steps>
+
+## 📚 Bundle integration guides
+
+- [How do I link my account?](/api-integrations/bundle/connect)  
+Create an app in your Bundle workspace and copy its bot token to connect your account.
+
+Official docs: [Bundle developer docs](https://bundle.direct/developers)
+
+## 🧩 Pre-built syncs & tools for Bundle
+
+Explore Nango-provided tools in your dashboard. Extend and customize them to fit your needs.
+
+import PreBuiltUseCases from "/snippets/generated/bundle/PreBuiltUseCases.mdx"
+
+<PreBuiltUseCases />
+
+## API gotchas
+
+- Nango sends the bot token as `Authorization: Bearer <token>` on every call. Calls that need it another way can read it from the connection's credentials (`credentials.apiKey`) and send it as the `token` field in the POST body (or, for apps created before 18 November 2026, the `token` query parameter) on the request themselves. See [Authentication](https://bundle.direct/developers/authentication).
+
+---

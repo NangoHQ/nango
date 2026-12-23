@@ -49,6 +49,7 @@ import { handleValidateConnectionFailure, validateConnection } from '../hooks/co
 import {
     connectionCreated as connectionCreatedHook,
     connectionCreationFailed as connectionCreationFailedHook,
+    prepareConnectionCreatedWebhook,
     testConnectionCredentials
 } from '../hooks/hooks.js';
 import { getConnectSession } from '../services/connectSession.service.js';
@@ -552,7 +553,14 @@ class OAuthController {
 
             connectionConfig = { ...connectionConfig, ...tokenMetadata };
 
-            const [updatedConnection] = await connectionService.upsertConnection({
+            const queueCreatedWebhook = await prepareConnectionCreatedWebhook({
+                account,
+                environment,
+                providerConfig: config,
+                auth_mode: 'OAUTH2_CC',
+                endUser: res.locals.endUser
+            });
+            const upsertParams: Parameters<typeof connectionService.upsertConnection>[1] = {
                 connectionId,
                 providerConfigKey,
                 parsedRawCredentials: credentials,
@@ -560,6 +568,11 @@ class OAuthController {
                 webhookUrlOverride,
                 environmentId: environment.id,
                 tags: connectSession?.tags
+            };
+            const [updatedConnection] = await db.knex.transaction(async (trx) => {
+                const upserted = await connectionService.upsertConnection(trx, upsertParams);
+                await queueCreatedWebhook?.(trx, upserted);
+                return upserted;
             });
 
             if (!updatedConnection) {
@@ -631,7 +644,8 @@ class OAuthController {
                 },
                 account,
                 config,
-                logContextGetter
+                logContextGetter,
+                { webhookQueued: Boolean(queueCreatedWebhook) }
             );
 
             metrics.increment(metrics.Types.AUTH_SUCCESS, 1, {
@@ -1511,6 +1525,13 @@ class OAuthController {
 
         const tags = connectSession?.connectSession.tags;
 
+        const queueCreatedWebhook = await prepareConnectionCreatedWebhook({
+            account,
+            environment,
+            providerConfig: config,
+            auth_mode: 'APP',
+            endUser: connectSession?.connectSession.endUser ?? undefined
+        });
         const connCreatedHook = (upsertResult: ConnectionUpsertResponse) => {
             noteConnectionUpsert(res.req, {
                 operation: upsertResult.operation,
@@ -1534,29 +1555,41 @@ class OAuthController {
                 account,
                 config,
                 logContextGetter,
-                { initiateSync: true, runPostConnectionScript: false }
+                { initiateSync: true, runPostConnectionScript: false, webhookQueued: Boolean(queueCreatedWebhook) }
             );
         };
 
-        const connectionResponse = await connectionService.getAppCredentialsAndFinishConnection(
-            connectionId,
-            config,
-            provider as unknown as ProviderGithubApp,
-            connectionConfig,
-            logCtx,
-            connCreatedHook,
-            tags,
-            session.webhookUrlOverride
-        );
-
-        if (connectionResponse.isErr()) {
-            void logCtx.error('Failed to finish connection', { error: connectionResponse.error });
+        const credentials = await connectionService.createAppCredentials({
+            integration: config,
+            provider: provider as unknown as ProviderGithubApp,
+            connectionConfig
+        });
+        if (credentials.isErr()) {
+            void logCtx.error('Failed to finish connection', { error: credentials.error });
             await logCtx.failed();
             await publisher.notifyErr(res, channel, providerConfigKey, connectionId, WSErrBuilder.UnknownError('failed to finish connection'));
             return;
         }
 
-        const upsertedConnection = connectionResponse.value;
+        const upsertParams: Parameters<typeof connectionService.upsertConnection>[1] = {
+            connectionId,
+            providerConfigKey: config.unique_key,
+            parsedRawCredentials: credentials.value,
+            connectionConfig,
+            webhookUrlOverride: session.webhookUrlOverride,
+            environmentId: config.environment_id,
+            tags
+        };
+        const [upsertedConnection] = await db.knex.transaction(async (trx) => {
+            const upserted = await connectionService.upsertConnection(trx, upsertParams);
+            await queueCreatedWebhook?.(trx, upserted);
+            return upserted;
+        });
+        if (upsertedConnection) {
+            connCreatedHook(upsertedConnection);
+        }
+        void logCtx.info('App connection was approved and credentials were saved');
+
         if (session.connectSessionId && upsertedConnection?.connection && connectSession) {
             await syncEndUserToConnection(db.knex, {
                 connectSession: connectSession.connectSession,
@@ -2049,7 +2082,14 @@ class OAuthController {
 
             const tags = connectSession?.connectSession.tags;
 
-            const [updatedConnection] = await connectionService.upsertConnection({
+            const queueCreatedWebhook = await prepareConnectionCreatedWebhook({
+                account,
+                environment,
+                providerConfig: config,
+                auth_mode: provider.auth_mode,
+                endUser: connectSession?.connectSession.endUser ?? undefined
+            });
+            const upsertParams: Parameters<typeof connectionService.upsertConnection>[1] = {
                 connectionId,
                 providerConfigKey,
                 parsedRawCredentials,
@@ -2057,6 +2097,11 @@ class OAuthController {
                 webhookUrlOverride: session.webhookUrlOverride,
                 environmentId: session.environmentId,
                 tags
+            };
+            const [updatedConnection] = await db.knex.transaction(async (trx) => {
+                const upserted = await connectionService.upsertConnection(trx, upsertParams);
+                await queueCreatedWebhook?.(trx, upserted);
+                return upserted;
             });
 
             if (!updatedConnection) {
@@ -2135,7 +2180,7 @@ class OAuthController {
                 account,
                 config,
                 logContextGetter,
-                { initiateSync, runPostConnectionScript }
+                { initiateSync, runPostConnectionScript, webhookQueued: Boolean(queueCreatedWebhook) }
             );
 
             if (provider.auth_mode === 'CUSTOM' && installationId) {
@@ -2315,13 +2360,42 @@ class OAuthController {
             return;
         }
 
-        const [updatedConnection] = await connectionService.upsertConnection({
+        let connectSession: ConnectSessionAndEndUser | undefined;
+        if (session.connectSessionId) {
+            const connectSessionRes = await getConnectSession(db.knex, {
+                id: session.connectSessionId,
+                accountId: account.id,
+                environmentId: environment.id
+            });
+            if (connectSessionRes.isErr()) {
+                void logCtx.error('Failed to get session');
+                await logCtx.failed();
+                await publisher.notifyErr(res, channel, providerConfigKey, connectionId, WSErrBuilder.UnknownError('failed to get session'));
+                return;
+            }
+
+            connectSession = connectSessionRes.value;
+        }
+
+        const queueCreatedWebhook = await prepareConnectionCreatedWebhook({
+            account,
+            environment,
+            providerConfig: config,
+            auth_mode: provider.auth_mode,
+            endUser: connectSession?.connectSession.endUser ?? undefined
+        });
+        const upsertParams: Parameters<typeof connectionService.upsertConnection>[1] = {
             connectionId,
             providerConfigKey,
             parsedRawCredentials: credentials,
             connectionConfig,
             webhookUrlOverride: session.webhookUrlOverride,
             environmentId: session.environmentId
+        };
+        const [updatedConnection] = await db.knex.transaction(async (trx) => {
+            const upserted = await connectionService.upsertConnection(trx, upsertParams);
+            await queueCreatedWebhook?.(trx, upserted);
+            return upserted;
         });
 
         if (!updatedConnection) {
@@ -2359,21 +2433,7 @@ class OAuthController {
             return;
         }
 
-        let connectSession: ConnectSessionAndEndUser | undefined;
-        if (session.connectSessionId) {
-            const connectSessionRes = await getConnectSession(db.knex, {
-                id: session.connectSessionId,
-                accountId: account.id,
-                environmentId: environment.id
-            });
-            if (connectSessionRes.isErr()) {
-                void logCtx.error('Failed to get session');
-                await logCtx.failed();
-                await publisher.notifyErr(res, channel, providerConfigKey, connectionId, WSErrBuilder.UnknownError('failed to get session'));
-                return;
-            }
-
-            connectSession = connectSessionRes.value;
+        if (connectSession) {
             await syncEndUserToConnection(db.knex, {
                 connectSession: connectSession.connectSession,
                 connection: updatedConnection.connection,
@@ -2410,7 +2470,7 @@ class OAuthController {
             account,
             config,
             logContextGetter,
-            { initiateSync: true, runPostConnectionScript: true }
+            { initiateSync: true, runPostConnectionScript: true, webhookQueued: Boolean(queueCreatedWebhook) }
         );
 
         await logCtx.success();
@@ -2502,7 +2562,14 @@ class OAuthController {
 
                 const tags = connectSession?.connectSession.tags;
 
-                const [updatedConnection] = await connectionService.upsertConnection({
+                const queueCreatedWebhook = await prepareConnectionCreatedWebhook({
+                    account,
+                    environment,
+                    providerConfig: config,
+                    auth_mode: provider.auth_mode,
+                    endUser: connectSession?.connectSession.endUser ?? undefined
+                });
+                const upsertParams: Parameters<typeof connectionService.upsertConnection>[1] = {
                     connectionId,
                     providerConfigKey,
                     parsedRawCredentials: parsedAccessTokenResult,
@@ -2510,6 +2577,11 @@ class OAuthController {
                     webhookUrlOverride: session.webhookUrlOverride,
                     environmentId: environment.id,
                     tags
+                };
+                const [updatedConnection] = await db.knex.transaction(async (trx) => {
+                    const upserted = await connectionService.upsertConnection(trx, upsertParams);
+                    await queueCreatedWebhook?.(trx, upserted);
+                    return upserted;
                 });
 
                 if (!updatedConnection) {
@@ -2587,7 +2659,7 @@ class OAuthController {
                     account,
                     config,
                     logContextGetter,
-                    { initiateSync, runPostConnectionScript }
+                    { initiateSync, runPostConnectionScript, webhookQueued: Boolean(queueCreatedWebhook) }
                 );
                 await logCtx.success();
 
@@ -2772,7 +2844,14 @@ class OAuthController {
 
             const tags = connectSession?.connectSession.tags;
 
-            const [updatedConnection] = await connectionService.upsertConnection({
+            const queueCreatedWebhook = await prepareConnectionCreatedWebhook({
+                account,
+                environment,
+                providerConfig: config,
+                auth_mode: provider.auth_mode,
+                endUser: connectSession?.connectSession.endUser ?? undefined
+            });
+            const upsertParams: Parameters<typeof connectionService.upsertConnection>[1] = {
                 connectionId,
                 providerConfigKey,
                 parsedRawCredentials,
@@ -2780,6 +2859,11 @@ class OAuthController {
                 webhookUrlOverride: session.webhookUrlOverride,
                 environmentId: session.environmentId,
                 tags
+            };
+            const [updatedConnection] = await db.knex.transaction(async (trx) => {
+                const upserted = await connectionService.upsertConnection(trx, upsertParams);
+                await queueCreatedWebhook?.(trx, upserted);
+                return upserted;
             });
 
             if (!updatedConnection) {
@@ -2820,7 +2904,8 @@ class OAuthController {
                     },
                     account,
                     config,
-                    logContextGetter
+                    logContextGetter,
+                    { webhookQueued: Boolean(queueCreatedWebhook) }
                 );
             }
 

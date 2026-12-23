@@ -103,13 +103,14 @@
         "protobufjs": "7.6.5",
         "qs": "6.17.1",
         "esbuild": "0.28.1",
-        "js-yaml": "4.3.2",
+        "js-yaml": "4.3.3",
         "@apidevtools/swagger-cli": {
-            "js-yaml": "3.15.2"
+            "js-yaml": "3.15.3"
         },
         "dd-trace": "5.134.0",
+        "htmlparser2@<11.0.0": "11.0.0",
         "@elastic/transport": {
-            "undici": "6.29.2"
+            "undici": "7.30.4"
         },
         "jsdom": {
             "undici": "8.12.3"
@@ -128,6 +129,7 @@
         "follow-redirects": "1.16.2",
         "vite": "8.3.8",
         "ws": "8.23.1",
-        "zod": "4.6.7"
+        "zod": "4.6.7",
+        "pg-connection-string@<2.13.0": "2.13.0"
     }
 }

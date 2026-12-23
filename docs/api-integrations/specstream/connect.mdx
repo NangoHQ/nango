@@ -1,0 +1,38 @@
+---
+title: 'SpecStream - How do I link my account?'
+sidebarTitle: 'SpecStream'
+---
+
+## Overview
+
+To authenticate with SpecStream, you need:
+
+1. **API Key** — a key from the API keys page in the SpecStream workspace.
+
+This guide will show you how to get it.
+
+### Prerequisites
+
+- A SpecStream account. A new account starts with $2 of credit and no card. [Sign up](https://specstream.ai/signup) with a one-time code sent to your email, or with Google, GitHub, Microsoft or Apple.
+
+### Step 1: Create an API key
+
+1. Sign in to the [SpecStream workspace](https://specstream.ai/workspace), open **API keys** under **Build** in the left sidebar, and click **New key**.
+
+<img src="/api-integrations/specstream/api_keys_page.png" alt="SpecStream API keys page with the New key button highlighted"/>
+
+2. Enter a name for the key, keep **Call the APIs** selected, and pick the permissions your integration needs. A key that searches or reads pages needs spend access and a spending limit above 0, so if you set a **Total spending limit**, make it more than 0. Click **Create key**.
+
+<img src="/api-integrations/specstream/create_key_dialog.png" alt="SpecStream New API key dialog with a name, Call the APIs selected, permissions and a total spending limit of 1 USD"/>
+
+3. Copy the key from the **Copy your key now** dialog, then click **I have copied it**. The key is shown only once.
+
+### Step 2: Enter your API key in the Connect UI
+
+1. Open the form where you need to authenticate with SpecStream.
+2. Paste the key you copied in Step 1 into the **API Key** field.
+3. Submit the form. Nango checks the key with SpecStream before saving the connection.
+
+<img src="/api-integrations/specstream/form.png" alt="SpecStream Connect UI form with the API Key field" style={{maxWidth: "450px" }}/>
+
+You are now connected to SpecStream.

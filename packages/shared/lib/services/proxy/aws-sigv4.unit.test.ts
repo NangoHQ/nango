@@ -95,4 +95,35 @@ describe('signAwsSigV4Request', () => {
             'AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20250102/us-east-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date;x-amz-security-token, Signature=a5dcabbbf8c402583c348e54fd45d043e2098148cdbdd57a3ff19b81216a9b72'
         );
     });
+
+    it('encodes reserved characters in S3 object keys the way the AWS SDK signs them', () => {
+        // URL.pathname keeps ( ) + = , ! as is, but S3 signs them percent-encoded. The expected signature
+        // was generated with @smithy/signature-v4 for the path /reports/a%281%29%2Bb%3Dc%2Cd%21.txt.
+        const expected =
+            'AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20250102/us-east-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date;x-amz-security-token, Signature=6faa2ef6a77d540fc0eb01312012a4c56d3eca3d9ca8f86909f89ae627b1bbf6';
+        const sign = (url: string) =>
+            signAwsSigV4Request({
+                url,
+                method: 'GET',
+                headers: {},
+                credentials: { ...baseCredentials, region: 'us-east-1', service: 's3' },
+                now: new Date('2025-01-02T03:04:05.000Z')
+            });
+
+        expect(sign('https://bucket.s3.amazonaws.com/reports/a(1)+b=c,d!.txt')['authorization']).toBe(expected);
+        // A caller that already encoded the key gets the same signature: segments are not encoded twice.
+        expect(sign('https://bucket.s3.amazonaws.com/reports/a%281%29%2Bb%3Dc%2Cd%21.txt')['authorization']).toBe(expected);
+    });
+
+    it('keeps a lone % in an S3 object key without throwing', () => {
+        const signed = signAwsSigV4Request({
+            url: 'https://bucket.s3.amazonaws.com/100%-done.txt',
+            method: 'GET',
+            headers: {},
+            credentials: { ...baseCredentials, region: 'us-east-1', service: 's3' },
+            now: new Date('2025-01-02T03:04:05.000Z')
+        });
+
+        expect(signed['authorization']).toMatch(/^AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE\/20250102\/us-east-1\/s3\/aws4_request, /);
+    });
 });

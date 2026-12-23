@@ -124,3 +124,10 @@ export { default as eversignCredentialsVerification } from './providers/eversign
 export { default as ceramicCredentialsVerification } from './providers/ceramic/credentials-verification.js';
 export { default as wandbCredentialsVerification } from './providers/wandb/credentials-verification.js';
 export { default as linkupMcpCredentialsVerification } from './providers/linkup-mcp/credentials-verification.js';
+export { default as bundleCredentialsVerification } from './providers/bundle/credentials-verification.js';
+export { default as shapelessaiCredentialsVerification } from './providers/shapelessai/credentials-verification.js';
+export { default as socialtapCredentialsVerification } from './providers/socialtap/credentials-verification.js';
+export { default as specstreamCredentialsVerification } from './providers/specstream/credentials-verification.js';
+export { default as assetfeedCredentialsVerification } from './providers/assetfeed/credentials-verification.js';
+export { default as contextCredentialsVerification } from './providers/context/credentials-verification.js';
+export { default as buddyPunchCredentialsVerification } from './providers/buddy-punch/credentials-verification.js';

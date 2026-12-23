@@ -342,6 +342,8 @@ const ENVS_SHAPE = z.object({
     AUTH_SIGNUP_BLOCKED_EMAIL_DOMAINS: emailDomainListSchema('AUTH_SIGNUP_BLOCKED_EMAIL_DOMAINS'),
     // Unlike the domain lists above, this also applies to invitations.
     AUTH_SIGNUP_REQUIRE_USER_AGENT: z.stringbool().optional().default(false),
+    // Integration URL of the AWS WAF in front of the API. Password signup gets a WAF token from its script. Nango Cloud only.
+    PUBLIC_AWS_WAF_URL: z.url().optional(),
     DEFAULT_USER_ROLE: z.enum(globalRoles).optional().default('administrator'),
     AUTH_SHADOW_CACHE_TTL_MS: z.coerce.number().int().positive().optional().default(60_000), // 1 minute
     // In-process cache of the persist auth context (persist internal-secret route).
@@ -1215,6 +1217,11 @@ const ENVS_SHAPE = z.object({
     NANGO_WEBHOOK_CIRCUIT_BREAKER_WINDOW_SECS: z.coerce.number().optional().default(10),
     NANGO_WEBHOOK_CIRCUIT_BREAKER_COOLDOWN_DURATION_SECS: z.coerce.number().optional().default(60),
     NANGO_WEBHOOK_CIRCUIT_BREAKER_AUTO_RESET_SECS: z.coerce.number().optional().default(3600),
+
+    // WEBHOOK DELIVERY WORKER
+    WEBHOOK_DELIVERY_MAX_CONCURRENCY: z.coerce.number().int().positive().optional().default(100),
+    WEBHOOK_DELIVERY_ENV_MAX_CONCURRENCY: z.coerce.number().int().positive().optional().default(10),
+    WEBHOOK_DELIVERY_TICK_INTERVAL_MS: z.coerce.number().int().positive().optional().default(1000),
 
     // WEBHOOK INGRESS
     WEBHOOK_INGRESS_USE_DISPATCH_QUEUE: z.stringbool().optional().default(false),

@@ -128,6 +128,8 @@ export async function exec({ signal }: { signal?: AbortSignal } = {}): Promise<v
                 .join('_nango_accounts', '_nango_accounts.id', '_nango_environments.account_id')
                 .where('_nango_environments.deleted', false)
                 .where('plans.lambda_tenant_isolation', true)
+                // Suspended accounts can't run functions, whatever their plan.
+                .whereNull('_nango_accounts.suspended_at')
                 .where((b) => {
                     b.whereNot('plans.name', 'free').orWhere((b2) => {
                         b2.where('plans.name', 'free').where((b3) => {

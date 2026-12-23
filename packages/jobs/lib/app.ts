@@ -18,6 +18,7 @@ import { assertInternalTlsCompatibleWithLambda } from './runner/lambda.js';
 import { getDefaultFleet, startFleets, stopFleets } from './runtime/runtimes.js';
 import { server } from './server.js';
 import { pubsub } from './utils/pubsub.js';
+import { WebhookDeliveryWorker } from './webhook/deliveries/worker.js';
 import { DispatchQueueConsumer } from './webhook/dispatch-queue/consumer.js';
 
 const logger = getLogger('Jobs');
@@ -69,6 +70,12 @@ try {
           })
         : undefined;
 
+    const webhookDeliveryWorker = new WebhookDeliveryWorker({
+        maxConcurrency: envs.WEBHOOK_DELIVERY_MAX_CONCURRENCY,
+        envMaxConcurrency: envs.WEBHOOK_DELIVERY_ENV_MAX_CONCURRENCY,
+        tickIntervalMs: envs.WEBHOOK_DELIVERY_TICK_INTERVAL_MS
+    });
+
     // We are using a setTimeout because we don't want overlapping setInterval if the DB is down
     let healthCheck: NodeJS.Timeout | undefined;
     let healthCheckFailures = 0;
@@ -107,6 +114,7 @@ try {
             if (webhookDispatchConsumer) {
                 await webhookDispatchConsumer.stop();
             }
+            await webhookDeliveryWorker.stop();
             logger.info('Consumers closed');
         })();
         const serverClosed = new Promise<void>((resolve) => {
@@ -157,6 +165,9 @@ try {
 
     invocationsProcessor.start();
     lambdaKeepWarmProcessor.start();
+
+    webhookDeliveryWorker.start();
+    logger.info('webhook delivery worker started');
 
     if (webhookDispatchConsumer) {
         webhookDispatchConsumer.start();

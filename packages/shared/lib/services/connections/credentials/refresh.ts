@@ -521,6 +521,10 @@ export async function refreshCredentialsIfNeeded({
                 }
             }
 
+            if (newCredentials.type === 'APP' && !('jwtToken' in newCredentials) && 'jwtToken' in connectionToRefresh.connection_config) {
+                delete connectionToRefresh.connection_config['jwtToken'];
+            }
+
             if (
                 newCredentials &&
                 'raw' in newCredentials &&
@@ -614,7 +618,8 @@ export async function shouldRefreshCredentials({
     refreshGithubAppJwtToken?: boolean | undefined;
 }): Promise<{ should: boolean; reason: string }> {
     const expirationBufferInSeconds = provider.token_expiration_buffer || REFRESH_MARGIN_MS / 1000;
-    if (refreshGithubAppJwtToken && (providerConfig.provider === 'github-app' || providerConfig.provider === 'github-app-oauth')) {
+    const issuesJwtToken = !providerConfig.shared_credentials_id || (credentials.type === 'APP' && Boolean(credentials.config_override));
+    if (refreshGithubAppJwtToken && issuesJwtToken && (providerConfig.provider === 'github-app' || providerConfig.provider === 'github-app-oauth')) {
         if (connection.connection_config['jwtToken']) {
             const tokenValue = connection.connection_config['jwtToken'];
             const decodedValue = decodeJwt(tokenValue);
