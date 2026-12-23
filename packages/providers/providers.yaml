@@ -8039,6 +8039,31 @@ bubble:
             pattern: '^\S{20,}$'
             doc_section: '#step-2-generate-an-api-token'
 
+buddy-punch:
+    display_name: Buddy Punch
+    categories:
+        - hr
+    auth_mode: API_KEY
+    proxy:
+        base_url: https://api2.buddypunch.com
+        headers:
+            authorization: Bearer ${apiKey}
+        retry:
+            after:
+                - 'retry-after'
+            remaining: 'x-ratelimit-remaining'
+    credentials_verification_script: buddyPunchCredentialsVerification
+    docs: https://nango.dev/docs/api-integrations/buddy-punch
+    docs_connect: https://nango.dev/docs/api-integrations/buddy-punch/connect
+    credentials:
+        apiKey:
+            type: string
+            title: API Key
+            description: Your Buddy Punch API key.
+            pattern: '^bp_live_\S+$'
+            example: bp_live_3e9a****************c71f
+            doc_section: '#step-1-create-an-api-key'
+
 bugbug:
     display_name: BugBug
     categories:
@@ -8998,6 +9023,32 @@ canva:
                 - /rest/v1/users/me
     docs: https://nango.dev/docs/api-integrations/canva
     token_request_auth_method: basic
+
+canva-connect-mcp:
+    display_name: Canva Connect (MCP)
+    categories:
+        - design
+        - mcp
+    auth_mode: MCP_OAUTH2
+    client_registration: static
+    authorization_url: https://www.canva.com/api/oauth/authorize
+    token_url: https://api.canva.com/auth/v1/oauth/token
+    default_scopes:
+        - profile:read
+    authorization_params:
+        response_type: code
+        resource: https://api.canva.com/connect/v1/mcp
+    token_params:
+        grant_type: authorization_code
+    refresh_params:
+        grant_type: refresh_token
+    mcp_endpoint: /connect/v1/mcp
+    proxy:
+        base_url: https://api.canva.com
+        headers:
+            accept: application/json,text/event-stream
+    docs: https://nango.dev/docs/api-integrations/canva-connect-mcp
+    setup_guide_url: https://nango.dev/docs/api-integrations/canva-connect-mcp/how-to-register-your-own-canva-connect-mcp-oauth-app
 
 canva-mcp:
     display_name: Canva (MCP)
@@ -10848,6 +10899,30 @@ clio:
                 - au.app.clio.com
             order: 1
             doc_section: '#step-1-finding-your-hostname'
+
+clockify:
+    display_name: Clockify
+    categories:
+        - productivity
+    auth_mode: API_KEY
+    proxy:
+        base_url: https://api.clockify.me/api
+        headers:
+            x-api-key: ${apiKey}
+        verification:
+            method: GET
+            endpoints:
+                - /v1/user
+    docs: https://nango.dev/docs/api-integrations/clockify
+    docs_connect: https://nango.dev/docs/api-integrations/clockify/connect
+    credentials:
+        apiKey:
+            type: string
+            title: API Key
+            description: Your Clockify API key
+            pattern: '^[A-Za-z0-9]{32,}$'
+            example: Tq7v****************Hm2x
+            doc_section: '#step-1-generate-an-api-key'
 
 cloudability:
     display_name: Cloudability
@@ -19424,6 +19499,31 @@ fidel-api:
             example: sk_test_3f9a****************************c6e1
             doc_section: '#step-1-create-an-api-key'
 
+fieldpulse:
+    display_name: FieldPulse
+    categories:
+        - crm
+    auth_mode: API_KEY
+    proxy:
+        base_url: https://ywe3crmpll.execute-api.us-east-2.amazonaws.com/stage
+        headers:
+            x-api-key: ${apiKey}
+        retry:
+            at:
+                - 'ratelimit-reset'
+        verification:
+            method: GET
+            endpoints:
+                - /users?limit=1
+    docs: https://nango.dev/docs/api-integrations/fieldpulse
+    docs_connect: https://nango.dev/docs/api-integrations/fieldpulse/connect
+    credentials:
+        apiKey:
+            type: string
+            title: API Key
+            description: Your FieldPulse account API key.
+            doc_section: '#step-2-generate-your-api-key'
+
 filepost:
     display_name: FilePost
     categories:
@@ -24937,6 +25037,30 @@ holiday-api:
             pattern: '^[A-Za-z0-9-]{32,40}$'
             example: 7c2e****-****-****-****-********4a13
             doc_section: '#step-1-copy-your-api-key'
+
+homebase:
+    display_name: Homebase
+    categories:
+        - hr
+    auth_mode: API_KEY
+    proxy:
+        base_url: https://app.joinhomebase.com/api/public
+        headers:
+            authorization: Bearer ${apiKey}
+            accept: application/vnd.homebase-v1+json
+        verification:
+            method: GET
+            endpoints:
+                - /company
+    docs: https://nango.dev/docs/api-integrations/homebase
+    docs_connect: https://nango.dev/docs/api-integrations/homebase/connect
+    credentials:
+        apiKey:
+            type: string
+            title: API Key
+            description: The API key from your Homebase API access settings.
+            example: Hb7q****************Xk2m
+            doc_section: '#step-1-request-an-api-key'
 
 homeworks:
     display_name: Homeworks
@@ -40301,6 +40425,35 @@ rudderstack:
             example: 8kWq****************Zt3p
             doc_section: '#step-2-generate-an-access-token'
 
+runearc:
+    display_name: Runearc
+    categories:
+        - communication
+    auth_mode: API_KEY
+    proxy:
+        base_url: https://api.runearc.com
+        headers:
+            authorization: Bearer ${apiKey}
+        retry:
+            after:
+                - 'retry-after'
+                - 'ratelimit-reset'
+            remaining: 'ratelimit-remaining'
+        verification:
+            method: GET
+            endpoints:
+                - /v1/me
+    docs: https://nango.dev/docs/api-integrations/runearc
+    docs_connect: https://nango.dev/docs/api-integrations/runearc/connect
+    credentials:
+        apiKey:
+            type: string
+            title: API Key
+            description: Your Runearc API key.
+            pattern: '^mb_live_[0-9a-f]+$'
+            example: mb_live_4e9b****************c07d
+            doc_section: '#step-1-create-an-api-key'
+
 runpod:
     display_name: Runpod
     categories:
@@ -42974,6 +43127,38 @@ shotstack:
             pattern: '^\S{32,64}$'
             example: Rk7d********************************Qp3W
             doc_section: '#step-1-copy-your-api-key'
+
+shuffle-mcp:
+    display_name: Shuffle MCP
+    categories:
+        - social
+        - marketing
+        - mcp
+    auth_mode: MCP_OAUTH2
+    client_registration: dynamic
+    authorization_url: https://app.addshuffle.com/api/oauth/authorize
+    token_url: https://app.addshuffle.com/api/oauth/token
+    registration_url: https://app.addshuffle.com/api/oauth/register
+    token_request_auth_method: none
+    authorization_params:
+        response_type: code
+        resource: https://app.addshuffle.com/api/v1/mcp
+    registration_params:
+        response_types:
+            - code
+        grant_types:
+            - authorization_code
+            - refresh_token
+    token_params:
+        grant_type: authorization_code
+    refresh_params:
+        grant_type: refresh_token
+    mcp_endpoint: /api/v1/mcp
+    proxy:
+        base_url: https://app.addshuffle.com
+        headers:
+            accept: application/json,text/event-stream
+    docs: https://nango.dev/docs/api-integrations/shuffle-mcp
 
 sigma-computing:
     display_name: Sigma Computing
@@ -50323,6 +50508,47 @@ whatsapp-business:
             title: API Key
             description: The access token to your whatsapp account
             pattern: '^[a-zA-Z0-9]+$'
+
+when-i-work:
+    display_name: When I Work
+    categories:
+        - hr
+    auth_mode: TWO_STEP
+    token_url: https://api.login.wheniwork.com/login
+    token_params:
+        email: ${credentials.email}
+        password: ${credentials.password}
+    token_headers:
+        content-type: application/json
+        w-key: ${credentials.developerKey}
+    token_response:
+        token: token
+    token_expires_in_ms: 604800000
+    proxy:
+        base_url: https://api.wheniwork.com
+    docs: https://nango.dev/docs/api-integrations/when-i-work
+    docs_connect: https://nango.dev/docs/api-integrations/when-i-work/connect
+    credentials:
+        developerKey:
+            type: string
+            title: Developer Key
+            description: Your When I Work developer key (W-Key).
+            secret: true
+            order: 1
+            doc_section: '#step-1-get-your-developer-key'
+        email:
+            type: string
+            title: Email
+            description: Email of the When I Work user to log in as.
+            order: 2
+            doc_section: '#step-2-choose-the-user-to-log-in-as'
+        password:
+            type: string
+            title: Password
+            description: Password of that When I Work user.
+            secret: true
+            order: 3
+            doc_section: '#step-2-choose-the-user-to-log-in-as'
 
 whoisfreaks:
     display_name: WhoisFreaks
