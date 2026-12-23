@@ -28,19 +28,24 @@ describe('ProviderService', () => {
         expect(templatesSpy).not.toHaveBeenCalled();
     });
 
-    it('gets raw provider templates when requested', () => {
+    it('gets raw provider templates and catalog tools when requested', () => {
         const providerTemplates = providerTemplatesFixture()[0];
         if (!providerTemplates) {
             throw new Error('Expected provider template fixture');
         }
         const templatesSpy = vi.spyOn(flowService, 'getProviderTemplates').mockReturnValue(providerTemplates);
 
-        const result = providerService.get({ providerName: 'github', includeTemplates: true });
+        const result = providerService.get({ providerName: 'replicate', includeTemplates: true });
 
         expect(result.isOk()).toBe(true);
-        expect(templatesSpy).toHaveBeenCalledWith('github');
+        expect(templatesSpy).toHaveBeenCalledWith('replicate');
         if (result.isOk()) {
-            expect(result.value.templates).toStrictEqual([...providerTemplates.actions, ...providerTemplates.syncs]);
+            // The catalog's tool, but not its function that runs on webhooks
+            expect(result.value.templates).toStrictEqual([
+                ...providerTemplates.actions,
+                ...providerTemplates.syncs,
+                expect.objectContaining({ name: 'get-model', type: 'tool', provider: 'replicate' })
+            ]);
         }
     });
 

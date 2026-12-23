@@ -136,7 +136,7 @@ beforeEach(() => {
 });
 
 describe('invokeFunction', () => {
-    it.skip('invokes a catalog function', async () => {
+    it('invokes a catalog function', async () => {
         const fn = catalogFunction();
         lookup.mockResolvedValue(Ok(fn));
         const result = await invoke(fn);
@@ -231,7 +231,7 @@ describe('invokeFunction', () => {
     });
 
     for (const kind of ['catalog', 'deployed'] as const) {
-        it.skipIf(kind === 'catalog')(`schedules async invocation: ${kind}`, async () => {
+        it(`schedules async invocation: ${kind}`, async () => {
             const fn = kind === 'catalog' ? catalogFunction() : deployedFunction();
             lookup.mockResolvedValue(Ok(fn));
             schedule.mockResolvedValue(Ok({ id: 'invocation-1', statusUrl: '/status' }));
@@ -242,7 +242,7 @@ describe('invokeFunction', () => {
         });
     }
 
-    it.skip('uses trigger rules for catalog functions', async () => {
+    it('uses trigger rules for catalog functions', async () => {
         const fn = catalogFunction();
         fn.definition = { ...fn.definition, trigger: { kind: 'schedule', frequency: 'every hour' }, input_schema_ref: null };
         lookup.mockResolvedValue(Ok(fn));
@@ -378,7 +378,7 @@ describe('invokeFunction with an inline function', () => {
 });
 
 describe('resolveFunctionConnection', () => {
-    it.skip('returns connection not found', async () => {
+    it('returns connection not found', async () => {
         searchConnections.mockResolvedValue(Ok([]));
         const result = await resolveFunctionConnection({ fn: catalogFunction(), environmentId: 2, connectionId: 'connection-1' });
 
@@ -386,7 +386,7 @@ describe('resolveFunctionConnection', () => {
         expect(result.error.code).toBe('connection_not_found');
     });
 
-    it.skip('rejects an ambiguous connection', async () => {
+    it('rejects an ambiguous connection', async () => {
         searchConnections.mockResolvedValue(Ok([connection, { ...connection, config_id: 10, provider_config_key: 'another-github' }]));
         const result = await resolveFunctionConnection({ fn: catalogFunction(), environmentId: 2, connectionId: 'connection-1' });
 
@@ -394,7 +394,7 @@ describe('resolveFunctionConnection', () => {
         expect(result.error.code).toBe('invalid_invocation');
     });
 
-    it.skip('returns a connection error', async () => {
+    it('returns a connection error', async () => {
         searchConnections.mockResolvedValue(Err(new Error('connection lookup failed')));
         const result = await resolveFunctionConnection({ fn: catalogFunction(), environmentId: 2, connectionId: 'connection-1' });
 

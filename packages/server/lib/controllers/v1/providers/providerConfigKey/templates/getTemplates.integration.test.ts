@@ -42,18 +42,22 @@ describe(`GET ${route}`, () => {
 
         expect(res.res.status).toBe(200);
         isSuccess(res.json);
-        expect(res.json.data.length).toBeGreaterThan(0);
+        expect(res.json.data.map(({ name, type }) => ({ name, type }))).toStrictEqual([
+            { name: 'create-issue', type: 'action' },
+            { name: 'list-issues', type: 'action' },
+            { name: 'issues', type: 'sync' }
+        ]);
 
-        const createOrUpdateFile = res.json.data.find((value) => value.name === 'create-or-update-file');
-        expect(createOrUpdateFile).toMatchObject({
-            name: 'create-or-update-file',
+        const createIssue = res.json.data.find((value) => value.name === 'create-issue');
+        expect(createIssue).toMatchObject({
+            name: 'create-issue',
             type: 'action'
         });
-        expect(createOrUpdateFile).not.toHaveProperty('runs');
-        expect(createOrUpdateFile).not.toHaveProperty('auto_start');
-        expect(createOrUpdateFile).not.toHaveProperty('track_deletes');
-        expect(createOrUpdateFile).not.toHaveProperty('source');
-        expect(createOrUpdateFile).not.toHaveProperty('id');
+        expect(createIssue).not.toHaveProperty('runs');
+        expect(createIssue).not.toHaveProperty('auto_start');
+        expect(createIssue).not.toHaveProperty('track_deletes');
+        expect(createIssue).not.toHaveProperty('source');
+        expect(createIssue).not.toHaveProperty('id');
 
         const issues = res.json.data.find((value) => value.name === 'issues');
         expect(issues).toMatchObject({

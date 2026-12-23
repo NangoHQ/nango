@@ -463,7 +463,7 @@ describe('functionDeploymentService', () => {
         }
     });
 
-    it.skip.each([
+    it.each([
         { enabled: true, function_type: undefined },
         { enabled: false, function_type: undefined },
         { enabled: true, function_type: 'action' },
