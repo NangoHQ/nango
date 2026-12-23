@@ -10,7 +10,7 @@ Connect to the Aggregate MCP server with Nango and call MCP tools in minutes. Ag
 
 <Steps>
     <Step id="create-integration" title="Create the integration">
-    In Nango ([free signup](https://app.nango.dev)), go to the _Integrations_ tab -> _Configure New Integration_ -> _Aggregate (MCP)_.
+    In Nango ([free signup](https://app.nango.dev)), go to the _Integrations_ tab -> _Configure New Integration_ -> _Aggregate (MCP)_. In the integration's settings, add `finance:read` to _Scopes_ (and `records:write` if your tools write records) before you authorize: without `finance:read`, the MCP server answers every request with 403.
     </Step>
     <Step id="authorize-aggregate" title="Authorize Aggregate">
     Go to the _Connections_ tab -> _Add Test Connection_ -> _Authorize_, then sign in to Aggregate, choose what the connection can see and confirm. Later, you'll let your users do the same directly from your app.
