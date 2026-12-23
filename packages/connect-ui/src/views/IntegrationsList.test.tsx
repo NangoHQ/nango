@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
 
 import { APIError, getIntegrations, getProvider, NetworkError } from '@/lib/api';
+import { reportFailure } from '@/lib/sentry';
 import { useGlobal } from '@/lib/store';
 import { expectAccessibleInBothThemes } from '@/test/a11y';
 import { expectFocusRingsContrast, expectIconContrast, inBothThemes } from '@/test/contrast';
@@ -9,6 +10,7 @@ import { integrationsListResponse, providerResponse } from '@/test/fixtures';
 import { renderApp } from '@/test/render';
 
 import type * as ApiModule from '@/lib/api';
+import type { ConnectSessionOutput } from '@nangohq/types';
 
 // `getIntegrations` feeds the suspense query; `getProvider` is hit when a card is activated.
 // Keep `APIError` real so the component's error handling keeps working.
@@ -16,6 +18,7 @@ vi.mock('@/lib/api', async (importActual) => {
     const actual = await importActual<typeof ApiModule>();
     return { ...actual, getIntegrations: vi.fn(), getProvider: vi.fn() };
 });
+vi.mock('@/lib/sentry', () => ({ reportFailure: vi.fn() }));
 
 const TITLE = 'Choose an app to connect';
 
@@ -174,5 +177,48 @@ describe('IntegrationsList', () => {
             await userEvent.tab();
             expect(dialog?.contains(document.activeElement)).toBe(true);
         }
+    });
+
+    it('shows the error screen and reports the load error itself', async () => {
+        const error = new Error('boom');
+        vi.mocked(getIntegrations).mockRejectedValue(error);
+
+        await renderApp({ route: '/integrations' });
+
+        await expect.element(page.getByRole('heading', { name: 'Something went wrong' })).toBeInTheDocument();
+        expect(reportFailure).toHaveBeenCalledTimes(1);
+        expect(reportFailure).toHaveBeenCalledWith(error);
+    });
+
+    it('shows the error screen when the only integration fails to load its provider', async () => {
+        const error = new TypeError('Load failed');
+        vi.mocked(getIntegrations).mockResolvedValue({ data: integrationsListResponse.data.slice(0, 1) });
+        vi.mocked(getProvider).mockRejectedValue(error);
+
+        await renderApp({
+            route: '/integrations',
+            seedStore: { session: { allowed_integrations: ['github'] } as unknown as ConnectSessionOutput }
+        });
+
+        await expect.element(page.getByRole('heading', { name: 'Something went wrong' })).toBeInTheDocument();
+        expect(reportFailure).toHaveBeenCalledWith(error);
+    });
+
+    it('fetches the only integration again from the error screen', async () => {
+        vi.mocked(getIntegrations).mockResolvedValue({ data: integrationsListResponse.data.slice(0, 1) });
+        vi.mocked(getProvider).mockRejectedValueOnce(new TypeError('Load failed'));
+
+        await renderApp({
+            route: '/integrations',
+            seedStore: { session: { allowed_integrations: ['github'] } as unknown as ConnectSessionOutput }
+        });
+        await expect.element(page.getByRole('heading', { name: 'Something went wrong' })).toBeInTheDocument();
+
+        await userEvent.click(page.getByRole('button', { name: 'Try again' }));
+
+        await vi.waitFor(() => {
+            expect(getProvider).toHaveBeenCalledTimes(2);
+            expect(useGlobal.getState().provider).toEqual(providerResponse.data);
+        });
     });
 });

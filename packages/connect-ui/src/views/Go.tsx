@@ -10,7 +10,7 @@ import { useI18n } from '@/lib/i18n';
 import { useNango } from '@/lib/nango';
 import { useGlobal } from '@/lib/store';
 import { telemetry } from '@/lib/telemetry';
-import { getAllowedCallbackOrigin } from '@/lib/utils';
+import { getAllowedCallbackOrigin, randomUUID } from '@/lib/utils';
 import { AuthFormView } from './go/AuthFormView';
 import { FailedView } from './go/FailedView';
 import { useFormDefinition, useIntegrationConfigFallbackFields } from './go/formDefinition';
@@ -20,8 +20,6 @@ import { SuccessView } from './go/SuccessView';
 import type { PopupIssue } from './go/AuthFormView';
 import type { FailureReason } from './go/FailedView';
 import type { AuthResult } from '@nangohq/frontend';
-
-const generateExternalId = (): string => crypto.randomUUID();
 
 export const Go: React.FC = () => {
     const { isPreview, provider, integration, session, detectClosedAuthWindow, setIsDirty } = useGlobal();
@@ -39,7 +37,7 @@ export const Go: React.FC = () => {
     const preconfiguredParams = session && integration ? session.integrations_config_defaults?.[integration.unique_key]?.connection_config || {} : {};
     const initialExternalId = useMemo(() => {
         const value = preconfiguredParams['external_id'] as string | undefined;
-        return value && value.length > 0 ? value : generateExternalId();
+        return value && value.length > 0 ? value : randomUUID();
     }, [preconfiguredParams]);
     const [awsExternalId] = useState(initialExternalId);
 
