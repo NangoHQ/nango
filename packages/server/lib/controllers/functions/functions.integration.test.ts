@@ -361,12 +361,12 @@ describe('functions public API', () => {
         it('still deploys a catalog template', async () => {
             vi.spyOn(remoteFileService, 'copy').mockResolvedValue('_LOCAL_FILE_');
             const { env, apiKey } = await seeders.seedAccountEnvAndUser({ plan: { can_use_custom_code: false } });
-            await seeders.createConfigSeed(env, 'github', 'github');
+            await seeders.createConfigSeed(env, 'airtable', 'airtable');
 
             const res = await api.fetch('/functions/deployments', {
                 method: 'POST',
                 token: apiKey.secret,
-                body: { type: 'template', integration_id: 'github', template: 'issues' }
+                body: { type: 'template', integration_id: 'airtable', template: 'bases' }
             });
 
             expect(res.res.status).toBe(202);
@@ -447,13 +447,13 @@ describe('functions public API', () => {
     it('deploys a template synchronously and returns a matching deployment response (type: template)', async () => {
         vi.spyOn(remoteFileService, 'copy').mockResolvedValue('_LOCAL_FILE_');
         const { env, apiKey } = await seedAccount(['environment:deploy']);
-        await seeders.createConfigSeed(env, 'github', 'github');
+        await seeders.createConfigSeed(env, 'airtable', 'airtable');
 
         const res = await api.fetch('/functions/deployments', {
             method: 'POST',
             token: apiKey.secret,
             // function_type omitted: inferred from the template name
-            body: { type: 'template', integration_id: 'github', template: 'issues' }
+            body: { type: 'template', integration_id: 'airtable', template: 'tables' }
         });
 
         expect(res.res.status).toBe(202);
@@ -474,8 +474,8 @@ describe('functions public API', () => {
         expect(getRes.json).toMatchObject({
             id: res.json.id,
             status: 'success',
-            integration_id: 'github',
-            function_name: 'issues',
+            integration_id: 'airtable',
+            function_name: 'tables',
             function_type: 'sync',
             deployed: true
         });
@@ -500,9 +500,9 @@ describe('functions public API', () => {
     it('returns 409 template_already_deployed when the template is already deployed', async () => {
         vi.spyOn(remoteFileService, 'copy').mockResolvedValue('_LOCAL_FILE_');
         const { env, apiKey } = await seedAccount(['environment:deploy']);
-        await seeders.createConfigSeed(env, 'github', 'github');
+        await seeders.createConfigSeed(env, 'airtable', 'airtable');
 
-        const body = { type: 'template', integration_id: 'github', template: 'issues' } as const;
+        const body = { type: 'template', integration_id: 'airtable', template: 'tables' } as const;
         const first = await api.fetch('/functions/deployments', { method: 'POST', token: apiKey.secret, body });
         expect(first.res.status).toBe(202);
 
@@ -514,12 +514,12 @@ describe('functions public API', () => {
 
     it('returns 404 when the template does not exist for the integration', async () => {
         const { env, apiKey } = await seedAccount(['environment:deploy']);
-        await seeders.createConfigSeed(env, 'github', 'github');
+        await seeders.createConfigSeed(env, 'airtable', 'airtable');
 
         const res = await api.fetch('/functions/deployments', {
             method: 'POST',
             token: apiKey.secret,
-            body: { type: 'template', integration_id: 'github', template: 'does-not-exist' }
+            body: { type: 'template', integration_id: 'airtable', template: 'does-not-exist' }
         });
 
         isError(res.json);

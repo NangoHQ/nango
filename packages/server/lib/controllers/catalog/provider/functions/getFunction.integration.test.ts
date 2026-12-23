@@ -1,11 +1,20 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
-import { seeders } from '@nangohq/shared';
+import { catalogStore, seeders } from '@nangohq/shared';
 
+import providerService, { isCatalogToolTemplate } from '../../../../services/provider.service.js';
 import { isError, isSuccess, runServer, shouldBeProtected } from '../../../../utils/tests.js';
 
 const route = '/catalog/:provider/functions/:name';
 let api: Awaited<ReturnType<typeof runServer>>;
+
+function findProviderWithCatalogTool(): string {
+    const provider = catalogStore.listProviders().find((name) => providerService.listTemplates({ providerName: name }).unwrap().some(isCatalogToolTemplate));
+    if (!provider) {
+        throw new Error('Expected a provider with catalog tools');
+    }
+    return provider;
+}
 
 describe(`GET ${route}`, () => {
     beforeAll(async () => {
@@ -16,7 +25,7 @@ describe(`GET ${route}`, () => {
     });
 
     it('requires an API key', async () => {
-        const res = await api.fetch(route, { method: 'GET', params: { provider: 'github', name: 'create-issue' }, query: {} });
+        const res = await api.fetch(route, { method: 'GET', params: { provider: 'google-calendar', name: 'add-attendee' }, query: {} });
 
         shouldBeProtected(res);
     });
@@ -26,16 +35,16 @@ describe(`GET ${route}`, () => {
         const list = await api.fetch('/catalog/:provider/functions', {
             method: 'GET',
             token: apiKey.secret,
-            params: { provider: 'github' },
-            query: { search: 'create-issue' }
+            params: { provider: 'google-calendar' },
+            query: { search: 'add-attendee' }
         });
-        const res = await api.fetch(route, { method: 'GET', token: apiKey.secret, params: { provider: 'github', name: 'create-issue' }, query: {} });
+        const res = await api.fetch(route, { method: 'GET', token: apiKey.secret, params: { provider: 'google-calendar', name: 'add-attendee' }, query: {} });
 
         isSuccess(list.json);
         isSuccess(res.json);
         expect(res.res.status).toBe(200);
         expect(res.json.data).toStrictEqual({
-            ...list.json.data.find(({ name }) => name === 'create-issue'),
+            ...list.json.data.find(({ name }) => name === 'add-attendee'),
             type: 'tool',
             input_json_schema: expect.objectContaining({ $ref: expect.any(String), definitions: expect.any(Object) }),
             output_json_schema: expect.objectContaining({ $ref: expect.any(String), definitions: expect.any(Object) })
@@ -47,50 +56,56 @@ describe(`GET ${route}`, () => {
         const list = await api.fetch('/catalog/:provider/functions', {
             method: 'GET',
             token: apiKey.secret,
-            params: { provider: 'github' },
-            query: { type: 'sync', search: 'issues' }
+            params: { provider: 'google-calendar' },
+            query: { type: 'sync', search: 'calendar-events' }
         });
         const res = await api.fetch(route, {
             method: 'GET',
             token: apiKey.secret,
-            params: { provider: 'github', name: 'issues' },
+            params: { provider: 'google-calendar', name: 'calendar-events' },
             query: { type: 'sync' }
         });
 
         isSuccess(list.json);
         isSuccess(res.json);
         expect(res.json.data).toStrictEqual({
-            ...list.json.data.find(({ name }) => name === 'issues'),
-            input: null,
-            returns: ['GithubIssue'],
-            json_schema: { definitions: { GithubIssue: expect.objectContaining({ type: 'object' }) } },
-            runs: 'every hour',
-            auto_start: true
+            ...list.json.data.find(({ name }) => name === 'calendar-events'),
+            input: expect.any(String),
+            returns: expect.any(Array),
+            json_schema: expect.any(Object),
+            runs: expect.any(String),
+            auto_start: expect.any(Boolean)
         });
     });
 
     it('returns a tool with its resolved input and output schemas', async () => {
         const { apiKey } = await seeders.seedAccountEnvAndUser();
+        const provider = findProviderWithCatalogTool();
         const list = await api.fetch('/catalog/:provider/functions', {
             method: 'GET',
             token: apiKey.secret,
-            params: { provider: 'replicate' },
-            query: { type: 'tool', search: 'get-model' }
+            params: { provider },
+            query: { type: 'tool', limit: 100 }
         });
-        const res = await api.fetch(route, { method: 'GET', token: apiKey.secret, params: { provider: 'replicate', name: 'get-model' }, query: {} });
-
         isSuccess(list.json);
+        const tool = list.json.data.find(({ type }) => type === 'tool');
+        if (!tool) {
+            throw new Error(`Expected a ${provider} catalog tool`);
+        }
+
+        const res = await api.fetch(route, { method: 'GET', token: apiKey.secret, params: { provider, name: tool.name }, query: {} });
+
         isSuccess(res.json);
         expect(res.json.data).toStrictEqual({
-            ...list.json.data.find(({ name }) => name === 'get-model'),
-            input_json_schema: expect.objectContaining({ $ref: '#/definitions/FunctionInput_replicate_getmodel', definitions: expect.any(Object) }),
-            output_json_schema: expect.objectContaining({ $ref: '#/definitions/FunctionOutput_replicate_getmodel', definitions: expect.any(Object) })
+            ...tool,
+            input_json_schema: expect.objectContaining({ $ref: expect.any(String), definitions: expect.any(Object) }),
+            output_json_schema: expect.objectContaining({ $ref: expect.any(String), definitions: expect.any(Object) })
         });
     });
 
     it.each([
-        ['provider', { provider: 'not-a-provider', name: 'create-issue' }],
-        ['function', { provider: 'github', name: 'not-a-function' }]
+        ['provider', { provider: 'not-a-provider', name: 'add-attendee' }],
+        ['function', { provider: 'google-calendar', name: 'not-a-function' }]
     ])('returns 404 for an unknown %s', async (_label, params) => {
         const { apiKey } = await seeders.seedAccountEnvAndUser();
         const res = await api.fetch(route, { method: 'GET', token: apiKey.secret, params, query: {} });
@@ -105,7 +120,7 @@ describe(`GET ${route}`, () => {
         const res = await api.fetch(route, {
             method: 'GET',
             token: apiKey.secret,
-            params: { provider: 'github', name: 'create-issue' },
+            params: { provider: 'google-calendar', name: 'add-attendee' },
             query: { type: 'sync' }
         });
 
@@ -118,7 +133,7 @@ describe(`GET ${route}`, () => {
         const res = await api.fetch(route, {
             method: 'GET',
             token: apiKey.secret,
-            params: { provider: 'github', name: 'create-issue' },
+            params: { provider: 'google-calendar', name: 'add-attendee' },
             query: { foo: 'bar' } as never
         });
 

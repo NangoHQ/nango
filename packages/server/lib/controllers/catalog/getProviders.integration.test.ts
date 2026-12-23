@@ -85,8 +85,8 @@ describe(`GET ${route}`, () => {
             setup_guide_url: expect.any(String),
             default_scopes: [],
             setup: expect.toBeOneOf([{ type: 'nango-managed-app', scopes: expect.any(Array) }, { type: 'required' }]),
-            // Its catalog action and sync
-            function_counts: { tool: 1, sync: 1 }
+            // Its catalog actions and syncs
+            function_counts: { tool: 3, sync: 2 }
         });
     });
 

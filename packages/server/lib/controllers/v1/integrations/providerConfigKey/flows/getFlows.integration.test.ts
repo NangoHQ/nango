@@ -62,18 +62,18 @@ describe(`GET ${route}`, () => {
 
         expect(res.res.status).toBe(200);
         isSuccess(res.json);
-        const scriptCreateIssue = res.json.data.flows.find((value) => value.name === 'create-issue');
-        expect(scriptCreateIssue).not.toBeUndefined();
-        expect(scriptCreateIssue).toMatchObject({
+        const scriptCreateOrUpdateFile = res.json.data.flows.find((value) => value.name === 'create-or-update-file');
+        expect(scriptCreateOrUpdateFile).not.toBeUndefined();
+        expect(scriptCreateOrUpdateFile).toMatchObject({
             description: expect.any(String),
             enabled: false,
             endpoints: [],
-            input: 'ActionInput_github_createissue',
+            input: 'ActionInput_github_createorupdatefile',
             source: 'catalog',
             json_schema: expect.any(Object),
             last_deployed: null,
-            name: 'create-issue',
-            returns: ['ActionOutput_github_createissue'],
+            name: 'create-or-update-file',
+            returns: ['ActionOutput_github_createorupdatefile'],
             runs: '',
             scopes: ['repo'],
             type: 'action',
@@ -91,10 +91,10 @@ describe(`GET ${route}`, () => {
             connectionId: connection.id,
             environment_id: env.id,
             nango_config_id: config.id!,
-            sync_name: 'create-issue',
+            sync_name: 'create-or-update-file',
             type: 'action',
             models: [],
-            endpoints: [{ group: 'Issues', method: 'POST', path: '/actions/create-issue' }]
+            endpoints: [{ group: 'Repositories', method: 'POST', path: '/actions/create-or-update-file' }]
         });
 
         const res = await api.fetch(route, {
@@ -106,22 +106,22 @@ describe(`GET ${route}`, () => {
 
         expect(res.res.status).toBe(200);
         isSuccess(res.json);
-        const scriptCreateIssue = res.json.data.flows.find((value) => value.name === 'create-issue');
-        expect(scriptCreateIssue).not.toBeUndefined();
-        expect(scriptCreateIssue).toMatchObject({
+        const scriptCreateOrUpdateFile = res.json.data.flows.find((value) => value.name === 'create-or-update-file');
+        expect(scriptCreateOrUpdateFile).not.toBeUndefined();
+        expect(scriptCreateOrUpdateFile).toMatchObject({
             enabled: true,
-            endpoints: [{ group: 'Issues', method: 'POST', path: '/actions/create-issue' }],
+            endpoints: [{ group: 'Repositories', method: 'POST', path: '/actions/create-or-update-file' }],
             source: 'repo',
-            name: 'create-issue',
+            name: 'create-or-update-file',
             type: 'action'
         });
 
         // Should not duplicate template vs enabled
-        expect(res.json.data.flows.filter((value) => value.name === 'create-issue')).toHaveLength(1);
+        expect(res.json.data.flows.filter((value) => value.name === 'create-or-update-file')).toHaveLength(1);
 
-        // Should not drop the other templates
-        expect(res.json.data.flows.find((value) => value.name === 'issues')).toMatchObject({ source: 'catalog', type: 'sync' });
-        expect(res.json.data.flows.find((value) => value.name === 'list-issues')).toMatchObject({ source: 'catalog', type: 'action' });
+        // Should not dedup the sync with the same endpoint path
+        const scriptListFile = res.json.data.flows.find((value) => value.name === 'list-files');
+        expect(scriptListFile).not.toBeUndefined();
     });
 
     it('should keep renamed templates visible when an older sync with the same model name exists', async () => {

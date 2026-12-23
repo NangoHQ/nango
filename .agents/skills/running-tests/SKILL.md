@@ -77,15 +77,6 @@ describe(`GET ${route}`, () => {
 **Seeders** (`@nangohq/shared`):
 - `seeders.seedAccountEnvAndUser()` — creates account, environment, user, secret key
 
-## Template Catalog in Tests
-
-Unit and integration tests read a small fixture catalog (`tests/catalog/providers.ts`), not the `catalog.json` integration-templates writes into `packages/shared`: a global setup (`tests/catalog/setup.ts`) writes it to a temporary directory, and a setup file (`tests/catalog/store.ts`) mocks the catalog store to read it. integration-templates renames and removes real templates, so a test that names one breaks when it does.
-
-- Name fixture templates (`github` `issues` and `create-issue`, `replicate` `get-model`, ...) and assert literal values, not values recomputed from the catalog.
-- Need a template the fixture lacks? Add it to `tests/catalog/providers.ts`, saying why beside it.
-- Testing the store module itself? Call `vi.unmock('./store.js')`, as `store.unit.test.ts` does.
-- Checks of the real catalog go in `packages/shared/lib/services/catalog/published.unit.test.ts`, reading it through `new CatalogStore({ dir: PUBLISHED_CATALOG_DIR, ... })`.
-
 ## Custom Matchers
 
 Available in all tests via `tests/setupFiles.ts`:

@@ -69,25 +69,25 @@ describe(`POST ${endpoint}`, () => {
     it('should deploy a template', async () => {
         const copy = vi.spyOn(remoteFileService, 'copy').mockResolvedValue('_LOCAL_FILE_');
         const { env, apiKey } = await seeders.seedAccountEnvAndUser();
-        const integration = await seeders.createConfigSeed(env, 'github', 'github');
+        const integration = await seeders.createConfigSeed(env, 'airtable', 'airtable');
         const res = await api.fetch(endpoint, {
             method: 'POST',
             query: { env: 'dev' },
             token: apiKey.secret,
-            body: { providerConfigKey: 'github', scriptName: 'issues', type: 'sync' }
+            body: { providerConfigKey: 'airtable', scriptName: 'tables', type: 'sync' }
         });
 
         isSuccess(res.json);
         expect(res.json).toStrictEqual<typeof res.json>({ data: { id: expect.any(Number) } });
 
-        const template = flowService.getFlowByIntegrationAndName({ provider: 'github', type: 'sync', scriptName: 'issues' });
+        const template = flowService.getFlowByIntegrationAndName({ provider: 'airtable', type: 'sync', scriptName: 'tables' });
         if (!template) {
-            throw new Error('Expected GitHub issues template to exist');
+            throw new Error('Expected Airtable tables template to exist');
         }
 
-        const sync = await getSyncConfigRaw({ environmentId: env.id, config_id: integration.id!, name: 'issues', isAction: false });
+        const sync = await getSyncConfigRaw({ environmentId: env.id, config_id: integration.id!, name: 'tables', isAction: false });
         expect(sync).toMatchObject({
-            sync_name: 'issues',
+            sync_name: 'tables',
             type: 'sync',
             models: template.returns,
             active: true,
@@ -120,23 +120,23 @@ describe(`POST ${endpoint}`, () => {
         });
 
         // Copies the versioned files from the sync's catalog entry.
-        const location = catalogStore.getEntry('github')?.syncs.find((sync) => sync.name === 'issues')?.location;
-        expect(location?.js).toMatch(/^templates-zero\/github\/syncs\/issues\/[0-9a-f]{64}\.cjs$/);
+        const location = catalogStore.getEntry('airtable')?.syncs.find((sync) => sync.name === 'tables')?.location;
+        expect(location?.js).toMatch(/^templates-zero\/airtable\/syncs\/tables\/[0-9a-f]{64}\.cjs$/);
         expect(copy.mock.calls.map(([args]) => args.sourcePath)).toStrictEqual([location?.js, location?.ts]);
     });
 
     it("should say which file couldn't be copied from the templates bucket", async () => {
         vi.spyOn(remoteFileService, 'copy').mockResolvedValue(null);
         const { env, apiKey } = await seeders.seedAccountEnvAndUser();
-        await seeders.createConfigSeed(env, 'github', 'github');
+        await seeders.createConfigSeed(env, 'airtable', 'airtable');
         const res = await api.fetch(endpoint, {
             method: 'POST',
             query: { env: 'dev' },
             token: apiKey.secret,
-            body: { providerConfigKey: 'github', scriptName: 'issues', type: 'sync' }
+            body: { providerConfigKey: 'airtable', scriptName: 'tables', type: 'sync' }
         });
 
-        const location = catalogStore.getEntry('github')?.syncs.find((sync) => sync.name === 'issues')?.location;
+        const location = catalogStore.getEntry('airtable')?.syncs.find((sync) => sync.name === 'tables')?.location;
         expect(res.res.status).toBe(503);
         expect(res.json).toStrictEqual({
             error: {
@@ -150,16 +150,16 @@ describe(`POST ${endpoint}`, () => {
     it("should deploy an alias's template from its target's files", async () => {
         const copy = vi.spyOn(remoteFileService, 'copy').mockResolvedValue('_LOCAL_FILE_');
         const { env, apiKey } = await seeders.seedAccountEnvAndUser();
-        await seeders.createConfigSeed(env, 'github-app', 'github-app');
+        await seeders.createConfigSeed(env, 'airtable-pat', 'airtable-pat');
         const res = await api.fetch(endpoint, {
             method: 'POST',
             query: { env: 'dev' },
             token: apiKey.secret,
-            body: { providerConfigKey: 'github-app', scriptName: 'issues', type: 'sync' }
+            body: { providerConfigKey: 'airtable-pat', scriptName: 'tables', type: 'sync' }
         });
 
         isSuccess(res.json);
-        const location = catalogStore.getEntry('github')?.syncs.find((sync) => sync.name === 'issues')?.location;
+        const location = catalogStore.getEntry('airtable')?.syncs.find((sync) => sync.name === 'tables')?.location;
         expect(copy.mock.calls.map(([args]) => args.sourcePath)).toStrictEqual([location?.js, location?.ts]);
     });
 });

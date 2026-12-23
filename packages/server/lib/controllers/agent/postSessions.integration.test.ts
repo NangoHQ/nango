@@ -68,13 +68,13 @@ async function seedTenant() {
     const { account, env, token } = await seedEnvironment();
 
     const notion = await seeders.createConfigSeed(env, 'notion', 'notion');
-    const replicate = await seeders.createConfigSeed(env, 'replicate', 'replicate');
+    const slack = await seeders.createConfigSeed(env, 'slack', 'slack');
     const reddit = await seeders.createConfigSeed(env, 'reddit', 'reddit');
 
     await insertAction({ environmentId: env.id, integration: notion, name: 'read_doc' });
     await insertAction({ environmentId: env.id, integration: notion, name: 'upsert_doc' });
     await insertAction({ environmentId: env.id, integration: notion, name: 'sync_docs', type: 'sync' });
-    await insertAction({ environmentId: env.id, integration: replicate, name: 'create_prediction' });
+    await insertAction({ environmentId: env.id, integration: slack, name: 'send_message' });
     await insertAction({ environmentId: env.id, integration: reddit, name: 'search_posts' });
 
     const notionMarketing = await seeders.createConnectionSeed({
@@ -84,7 +84,7 @@ async function seedTenant() {
         tags: { tenant: 'acme', workspace: 'marketing' }
     });
     await seeders.createConnectionSeed({ env, provider: 'notion', connectionId: 'notion-eng', tags: { tenant: 'acme', workspace: 'eng' } });
-    await seeders.createConnectionSeed({ env, provider: 'replicate', connectionId: 'replicate-acme', tags: { tenant: 'acme', workspace: 'marketing' } });
+    await seeders.createConnectionSeed({ env, provider: 'slack', connectionId: 'slack-acme', tags: { tenant: 'acme', workspace: 'marketing' } });
 
     return { account, env, token, notionMarketing };
 }
@@ -147,10 +147,10 @@ describe(`POST ${endpoint}`, () => {
         });
 
         // The sync on notion is not a tool, and reddit has no connection so the default toolset leaves it out.
-        // replicate has its deployed action, plus the catalog's legacy action and tool, but not its webhook function.
         expect(res.json.data.toolset).toStrictEqual({
             notion: { connected: true, tools_pinned: 0, tools_searchable: 2 },
-            replicate: { connected: true, tools_pinned: 0, tools_searchable: 3 }
+            // Its deployed action, and the catalog's action and tool
+            slack: { connected: true, tools_pinned: 0, tools_searchable: 3 }
         });
 
         const expiresIn = new Date(res.json.data.expires_at).getTime() - Date.now();
@@ -160,7 +160,7 @@ describe(`POST ${endpoint}`, () => {
         const session = (await getAgentSessionByToken(db.knex, res.json.data.session_token)).unwrap();
         expect(session.id).toBe(res.json.data.session_id);
         expect(session.resolvedConnections['notion']?.connectionId).toBe('notion-marketing');
-        expect(session.resolvedConnections['replicate']?.connectionId).toBe('replicate-acme');
+        expect(session.resolvedConnections['slack']?.connectionId).toBe('slack-acme');
     });
 
     it('exposes an integration with no connection when the toolset asks for the whole environment', async () => {
@@ -184,7 +184,7 @@ describe(`POST ${endpoint}`, () => {
             token,
             body: {
                 tenant: { connections: { any: [{ tags: { tenant: 'acme', workspace: 'marketing' } }] } },
-                toolset: { notion: { allow: { tools: ['read_doc', 'upsert_doc'] } }, replicate: '*' },
+                toolset: { notion: { allow: { tools: ['read_doc', 'upsert_doc'] } }, slack: '*' },
                 pinned_tools: { notion: ['read_doc'] },
                 meta_tools: { nango_execute: false, nango_proxy: true }
             }
@@ -193,7 +193,7 @@ describe(`POST ${endpoint}`, () => {
         isSuccess(res.json);
         expect(res.json.data.toolset).toStrictEqual({
             notion: { connected: true, tools_pinned: 1, tools_searchable: 1 },
-            replicate: { connected: true, tools_pinned: 0, tools_searchable: 3 }
+            slack: { connected: true, tools_pinned: 0, tools_searchable: 3 }
         });
         expect(res.json.data.meta_tools).toStrictEqual({
             nango_tool_search: true,
@@ -209,7 +209,7 @@ describe(`POST ${endpoint}`, () => {
         const res = await api.fetch(endpoint, {
             method: 'POST',
             token,
-            body: { tenant: { connections: { any: [{ tags: { tenant: 'acme', workspace: 'marketing' } }] } }, toolset: { replicate: '*' }, expires_in: '2h' }
+            body: { tenant: { connections: { any: [{ tags: { tenant: 'acme', workspace: 'marketing' } }] } }, toolset: { slack: '*' }, expires_in: '2h' }
         });
 
         isSuccess(res.json);
