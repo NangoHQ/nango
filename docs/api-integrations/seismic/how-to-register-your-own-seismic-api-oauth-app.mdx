@@ -1,0 +1,35 @@
+---
+title: 'How to register your own Seismic OAuth app'
+sidebarTitle: 'Seismic setup'
+description: 'Register an app with the authorization code flow in Seismic and connect it to Nango'
+---
+
+This guide shows you how to register your own app with Seismic to obtain your OAuth credentials (client ID and client secret). These are required to let your users grant your app access to their Seismic account.
+
+<Steps>
+  <Step id="sign-in" title="Sign in to the App Registration portal">
+    Sign in to Seismic's [App Registration portal](https://apps.seismic.com/) with your Seismic credentials. Only tenant admins can sign in to it.
+  </Step>
+  <Step id="create-app" title="Create your app">
+    Create a new app and enter its name under **Basic information**. Add a description and the other details your users' Seismic admins will see when they install it.
+  </Step>
+  <Step id="configure-oauth" title="Configure the authorization code flow">
+    1. Select **Authorization Code Flow** as the authentication method.
+    2. Add `https://api.nango.dev/oauth/callback` (or your own [custom callback URL](/guides/auth/setup#custom-oauth-callback-url-optional)) to the **Redirect URIs**.
+    3. Select the scopes your app needs. See [Scopes](https://developer.seismic.com/seismicsoftware/docs/scopes-1).
+    4. Save the app.
+  </Step>
+  <Step id="get-credentials" title="Get your credentials">
+    Copy the app's **Client ID**, then generate a **Client secret** and copy it. Enter them, with the scopes you selected, in the integration settings in Nango.
+  </Step>
+  <Step id="enable-app" title="Enable the app on a tenant">
+    To test, enable the app on your own tenant from **System settings** in Seismic. To let other tenants use it, share the app's **Distribution link** with their Seismic admins so they can install it. See [Distribution, upgrades, versioning](https://developer.seismic.com/seismicsoftware/docs/app-versioning).
+  </Step>
+  <Step id="next" title="Next">
+    Follow the [_Quickstart_](/getting-started/quickstart) to connect your first account.
+  </Step>
+</Steps>
+
+For more details, see Seismic's [App Registration overview](https://developer.seismic.com/seismicsoftware/docs/app-registration) and [authorization code flow](https://developer.seismic.com/seismicsoftware/reference/get-tokens-using-authorization_code-flow) documentation.
+
+---

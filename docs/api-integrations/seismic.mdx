@@ -1,0 +1,91 @@
+---
+title: 'Seismic'
+sidebarTitle: 'Seismic'
+description: 'Integrate your application with the Seismic API'
+---
+
+## 🚀 Quickstart
+
+Connect to Seismic with Nango and see data flow in 2 minutes.
+
+<Steps>
+    <Step id="create-integration" title="Create the integration">
+    In Nango ([free signup](https://app.nango.dev)), go to **Integrations** -> _Configure New Integration_ -> _Seismic_, then enter the client ID and client secret of your Seismic app and the scopes it needs, such as `seismic.library.view`.
+    </Step>
+    <Step id="authorize-seismic" title="Authorize Seismic">
+    Go to **Connections** -> _Add Test Connection_ -> _Authorize_, enter your Seismic tenant, then log in to Seismic. Later, you'll let your users do the same directly from your app.
+    </Step>
+    <Step id="call-seismic-api" title="Call the Seismic API">
+    Let's make your first request to the Seismic API to list the teamsites the connected user can access. Replace the placeholders below with your [Environment API key](/reference/backend/http-api/api-keys), integration ID, and connection ID:
+    <Tabs>
+        <Tab title="cURL">
+
+            ```bash
+            curl "https://api.nango.dev/proxy/integration/v2/teamsites/accessible" \
+              -H "Authorization: Bearer <NANGO-API-KEY>" \
+              -H "Provider-Config-Key: <INTEGRATION-ID>" \
+              -H "Connection-Id: <CONNECTION-ID>"
+            ```
+
+        </Tab>
+
+        <Tab title="Node">
+
+        Install Nango's backend SDK with `npm i @nangohq/node`. Then run:
+
+        ```typescript
+        import { Nango } from '@nangohq/node';
+
+        const nango = new Nango({ apiKey: '<NANGO-API-KEY>' });
+
+        const res = await nango.get({
+            endpoint: '/integration/v2/teamsites/accessible',
+            providerConfigKey: '<INTEGRATION-ID>',
+            connectionId: '<CONNECTION-ID>'
+        });
+
+        console.log(res.data);
+        ```
+        </Tab>
+    </Tabs>
+
+    Or fetch credentials with the [Node SDK](/reference/backend/backend-sdk/node#get-a-connection-with-credentials) or [API](/reference/backend/http-api/connections/get).
+
+    ✅ You're connected! Check the **Logs** tab in Nango to inspect requests.
+    </Step>
+
+    <Step id="implement-in-app" title="Implement Nango in your app">
+        Follow our [quickstart](/getting-started/quickstart) to integrate Nango in your app.
+
+        To obtain your own credentials, follow the setup guide linked below.
+    </Step>
+</Steps>
+
+## 📚 Seismic integration guides
+
+- [How to register your own Seismic OAuth app](/api-integrations/seismic/how-to-register-your-own-seismic-api-oauth-app)  
+Register an app with the authorization code flow in Seismic's App Registration portal and connect it to Nango
+
+- [How do I link my account?](/api-integrations/seismic/connect)  
+Find your Seismic tenant and connect your Seismic account
+
+Official docs: [Seismic developer documentation](https://developer.seismic.com/seismicsoftware/docs)
+
+## API gotchas
+
+- Seismic's authorization server is per tenant (`https://auth.seismic.com/tenants/<tenant>/connect/...`), so each connection asks for the tenant name. API calls go to `https://api.seismic.com` for every tenant.
+- Nango requests `offline_access` by default, which Seismic needs to issue a refresh token. Access tokens last 6 hours; refresh tokens last 6 months and slide on use. See [Login with authorization_code flow](https://developer.seismic.com/seismicsoftware/reference/authorization-code-login).
+- A tenant admin must install or enable your app in their Seismic tenant before its users can authorize it. Share the app's distribution link with other tenants. See [Basic information](https://developer.seismic.com/seismicsoftware/docs/basic-information).
+- Scopes cap what a token can call, but a token never exceeds the permissions of the user who signed in. See [Scopes](https://developer.seismic.com/seismicsoftware/docs/scopes-1).
+- Changing an app's scopes or authentication method issues a new client ID and secret, and tenants that installed the app must upgrade it. See [Authentication](https://developer.seismic.com/seismicsoftware/docs/authentication).
+- A new client ID and secret take about 5 to 10 minutes to activate. Until then, Seismic answers `invalid_client`.
+
+## 🧩 Pre-built syncs & tools for Seismic
+
+Explore Nango-provided tools in your dashboard. Extend and customize them to fit your needs.
+
+import PreBuiltUseCases from "/snippets/generated/seismic/PreBuiltUseCases.mdx"
+
+<PreBuiltUseCases />
+
+---

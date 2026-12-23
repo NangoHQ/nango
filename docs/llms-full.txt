@@ -17448,6 +17448,7 @@ Use these slugs to construct provider-specific docs URLs only when needed.
 | `sedna` | Sedna (OAuth) | OAUTH2_CC | [docs](https://nango.dev/docs/api-integrations/sedna.md) |  |  | communication |
 | `sedna-basic` | Sedna (Basic Auth) | BASIC | [docs](https://nango.dev/docs/api-integrations/sedna-basic.md) |  |  | communication |
 | `segment` | Segment | OAUTH2 | [docs](https://nango.dev/docs/api-integrations/segment.md) |  |  | analytics, marketing |
+| `seismic` | Seismic | OAUTH2 | [docs](https://nango.dev/docs/api-integrations/seismic.md) | [connect](https://nango.dev/docs/api-integrations/seismic/connect.md) | [setup](https://nango.dev/docs/api-integrations/seismic/how-to-register-your-own-seismic-api-oauth-app.md) | marketing |
 | `sellercloud` | Sellercloud | TWO_STEP | [docs](https://nango.dev/docs/api-integrations/sellercloud.md) | [connect](https://nango.dev/docs/api-integrations/sellercloud/connect.md) |  | e-commerce |
 | `sellsy` | Sellsy | OAUTH2 | [docs](https://nango.dev/docs/api-integrations/sellsy.md) |  |  | invoicing, accounting, crm |
 | `sellsy-oauth2-cc` | Sellsy (Client Credentials) | OAUTH2_CC | [docs](https://nango.dev/docs/api-integrations/sellsy-oauth2-cc.md) | [connect](https://nango.dev/docs/api-integrations/sellsy-oauth2-cc/connect.md) |  | invoicing, accounting, crm |
