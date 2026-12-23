@@ -340,6 +340,8 @@ const ENVS_SHAPE = z.object({
     AUTH_SIGNUP_ALLOWED_EMAIL_DOMAINS: emailDomainListSchema('AUTH_SIGNUP_ALLOWED_EMAIL_DOMAINS'),
     // Email domains, and their subdomains, that may not create a team, on top of the public disposable list. Invitations are not affected.
     AUTH_SIGNUP_BLOCKED_EMAIL_DOMAINS: emailDomainListSchema('AUTH_SIGNUP_BLOCKED_EMAIL_DOMAINS'),
+    // Unlike the domain lists above, this also applies to invitations.
+    AUTH_SIGNUP_REQUIRE_USER_AGENT: z.stringbool().optional().default(false),
     // Integration URL of the AWS WAF in front of the API. Password signup gets a WAF token from its script. Nango Cloud only.
     PUBLIC_AWS_WAF_URL: z.url().optional(),
     DEFAULT_USER_ROLE: z.enum(globalRoles).optional().default('administrator'),
