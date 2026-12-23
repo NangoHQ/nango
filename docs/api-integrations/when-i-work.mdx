@@ -1,0 +1,81 @@
+---
+title: 'When I Work'
+sidebarTitle: 'When I Work'
+description: 'Integrate your application with the When I Work API'
+---
+
+## 🚀 Quickstart
+
+Connect to When I Work with Nango and see data flow in 2 minutes.
+
+<Steps>
+    <Step id="create-integration" title="Create the integration">
+    In Nango ([free signup](https://app.nango.dev)), go to **Integrations** -> _Configure New Integration_ -> _When I Work_.
+    </Step>
+    <Step id="authorize-when-i-work" title="Authorize When I Work">
+    Go to **Connections** -> _Add Test Connection_ -> _Authorize_, then enter your When I Work developer key and the email and password of the When I Work user to log in as. Later, you'll let your users do the same directly from your app.
+    </Step>
+    <Step id="call-when-i-work-api" title="Call the When I Work API">
+    Let's make your first request to the When I Work API to get the account of the logged-in user. Replace the placeholders below with your [Environment API key](/reference/backend/http-api/api-keys), integration ID, and connection ID:
+    <Tabs>
+        <Tab title="cURL">
+
+            ```bash
+            curl "https://api.nango.dev/proxy/2/account" \
+              -H "Authorization: Bearer <NANGO-API-KEY>" \
+              -H "Provider-Config-Key: <INTEGRATION-ID>" \
+              -H "Connection-Id: <CONNECTION-ID>"
+            ```
+
+        </Tab>
+
+        <Tab title="Node">
+
+        Install Nango's backend SDK with `npm i @nangohq/node`. Then run:
+
+        ```typescript
+        import { Nango } from '@nangohq/node';
+
+        const nango = new Nango({ apiKey: '<NANGO-API-KEY>' });
+
+        const res = await nango.get({
+            endpoint: '/2/account',
+            providerConfigKey: '<INTEGRATION-ID>',
+            connectionId: '<CONNECTION-ID>'
+        });
+
+        console.log(res.data);
+        ```
+        </Tab>
+    </Tabs>
+
+    Paths are relative to `https://api.wheniwork.com` and start with the API version, such as `/2/account`. Nango logs in with the developer key, email, and password, sends the returned token as a bearer token on every request, and logs in again before the 7-day token expires.
+
+    Or fetch credentials with the [Node SDK](/reference/backend/backend-sdk/node#get-a-connection-with-credentials) or [API](/reference/backend/http-api/connections/get).
+
+    ✅ You're connected! Check the **Logs** tab in Nango to inspect requests.
+    </Step>
+
+    <Step id="implement-nango" title="Implement Nango in your app">
+        Follow our [quickstart](/getting-started/quickstart) to integrate Nango in your app.
+    </Step>
+</Steps>
+
+## 📚 When I Work integration guides
+
+Nango maintained guides for common use cases.
+
+- [How do I link my account?](/api-integrations/when-i-work/connect)  
+Request a When I Work developer key and enter it with a user's login in the Connect UI
+
+Official docs: [When I Work API docs](https://apidocs.wheniwork.com/external/index.html)
+
+## 🧩 Pre-built syncs & tools for When I Work
+
+Explore Nango-provided tools in your dashboard. Extend and customize them to fit your needs.
+
+import PreBuiltUseCases from "/snippets/generated/when-i-work/PreBuiltUseCases.mdx"
+
+<PreBuiltUseCases />
+
+---
