@@ -1,434 +1,48 @@
+### Groups
+
+| Function name | Description | Type |
+| - | - | - |
+| `groups` | Sync support groups from Zendesk. | [Sync](/guides/syncs/sync-functions) |
+
 ### Others
 
 | Function name | Description | Type |
 | - | - | - |
-| `sync-activities` | Ticket activities affecting the connected agent, subject to Zendesk's rolling 30-day source availability. This dataset is not an account-wide audit log. | [Sync](/guides/syncs/sync-functions) |
-| `sync-agent-attribute-values` | Skill attribute value assignments across visible agents and administrators, including skill priority and assignment timestamps. Requires administrator or custom-role skill-management access. | [Sync](/guides/syncs/sync-functions) |
-| `sync-articles-by-locale` | Visible Help Center article content and publication metadata in one configured locale. | [Sync](/guides/syncs/sync-functions) |
-| `sync-assignable-groups` | Make Zendesk's assignable-group collection available as reference records for routing and assignment. | [Sync](/guides/syncs/sync-functions) |
-| `sync-automations` | Account automation definitions, enabled states, default-rule flags, execution positions, and available timestamps. | [Sync](/guides/syncs/sync-functions) |
-| `sync-bookmarks` | The connected agent's ticket bookmarks and compact ticket summaries. Archived tickets are excluded by the source. | [Sync](/guides/syncs/sync-functions) |
-| `sync-brand-agent-memberships` | Account-wide agent-to-brand membership records with opaque membership identities and available creation/update timestamps. Requires administrator authority. | [Sync](/guides/syncs/sync-functions) |
-| `sync-brands` | Brands visible to the connected user, including customer-facing identity, lifecycle, Help Center state, and configuration references. | [Sync](/guides/syncs/sync-functions) |
-| `sync-categories` | Visible Help Center categories and their localized presentation in a configured locale. | [Sync](/guides/syncs/sync-functions) |
-| `sync-custom-object-access-rules` | Record-access rule definitions across the account's custom objects, including typed comparison conditions and descriptions. Requires an administrator connection with the read OAuth scope. | [Sync](/guides/syncs/sync-functions) |
-| `sync-custom-object-fields` | Undeleted field definitions across the account's custom objects, including standard fields, choices, validation, relationships, and field-type settings. Requires agent access; optional administrative field permissions are retained when exposed. | [Sync](/guides/syncs/sync-functions) |
-| `sync-custom-object-permission-policies` | Record-permission policies across the account's custom objects, including custom roles, end-user policies, anonymous access, and optional restricting access rules. Requires an administrator connection. | [Sync](/guides/syncs/sync-functions) |
-| `sync-custom-object-records` | Custom object records across the account's undeleted custom objects, including field values, photos, external references, and authorship. Requires an administrator connection to include objects with cascading parent permissions. | [Sync](/guides/syncs/sync-functions) |
-| `sync-custom-object-triggers` | Business-rule trigger definitions across the account's custom objects, including active and inactive rules, conditions, actions, execution position, and modification metadata. Requires agent access. | [Sync](/guides/syncs/sync-functions) |
-| `sync-custom-objects` | Make account custom object definitions, resolved and dynamic-content titles, visibility, and content capability settings available as records. | [Sync](/guides/syncs/sync-functions) |
-| `sync-custom-ticket-statuses` | Make account custom ticket statuses available with lifecycle categories, rendered labels, original placeholders, and activation/default flags. | [Sync](/guides/syncs/sync-functions) |
-| `sync-deleted-tickets` | Retained deleted-ticket summaries, including original ticket identity, subject, initial content where available, deletion instant, previous state and deletion actor. This dataset reflects Zendesk's limited non-archived deleted-ticket collection, not a complete historical audit log. | [Sync](/guides/syncs/sync-functions) |
-| `sync-deleted-users` | Deleted-user records, including anonymized retained records for permanently deleted users. | [Sync](/guides/syncs/sync-functions) |
-| `sync-deletion-schedules` | Make account automatic deletion policies available with target entities, activation, and logical criteria. Requires administrator authority. | [Sync](/guides/syncs/sync-functions) |
-| `sync-dynamic-content-items` | Make reusable dynamic content items available with generated placeholders, default locales, and localized variants. Requires a qualifying plan and content-management access. | [Sync](/guides/syncs/sync-functions) |
-| `sync-dynamic-content-variants` | Make localized dynamic content variants available as separate records across all accessible items, with parent references, locale IDs, text and translation state. Requires a qualifying plan and content-management access. Requires dynamic_content:read or read OAuth scope. | [Sync](/guides/syncs/sync-functions) |
-| `sync-group-memberships` | Make account agent-to-group membership records and their default-routing flags available as a replicated dataset. | [Sync](/guides/syncs/sync-functions) |
-| `sync-job-statuses` | Agent-visible background job statuses, including progress and provider-reported task results. Zendesk exposes a job's status data for only one day after creation. | [Sync](/guides/syncs/sync-functions) |
-| `sync-locales` | Translation locales available for the connected Zendesk account, including locale identifiers, codes, language names and record timestamps. | [Sync](/guides/syncs/sync-functions) |
-| `sync-macros` | Make macro definitions visible to the connected agent available as replicated records, including actions, access restrictions, ordering, and modification metadata. Administrator visibility includes agents' personal macros. | [Sync](/guides/syncs/sync-functions) |
-| `sync-monitored-x-handles` | Make existing monitored X handle configurations available as records, including brand references and separate reply flags. | [Sync](/guides/syncs/sync-functions) |
-| `sync-organization-fields` | Custom organization field definitions, including keys, configured order, choices, lookup conditions, and original dynamic-content text. | [Sync](/guides/syncs/sync-functions) |
-| `sync-organization-memberships` | Organization memberships visible to the connection, including linked users and organizations, default status, and ticket visibility. | [Sync](/guides/syncs/sync-functions) |
-| `sync-organization-merges` | Merge records associated with accessible organizations, including participant identities and lifecycle states. Requires administrator authority. | [Sync](/guides/syncs/sync-functions) |
-| `sync-organization-subscriptions` | Existing organization-notification subscription records visible to the connection. End-user connections expose only subscriptions created by that user. | [Sync](/guides/syncs/sync-functions) |
-| `sync-organizations` | Organization records available to administrator exports, including domains, routing defaults, visibility settings and configured custom fields. | [Sync](/guides/syncs/sync-functions) |
-| `sync-remote-authentications` | Administrative SSO configuration records, optionally narrowed to a brand, excluding secret and masked-secret material. | [Sync](/guides/syncs/sync-functions) |
-| `sync-request-comments` | Visible comments belonging to the connected user's request collection, with parent context, author, text representations, and attachment metadata. | [Sync](/guides/syncs/sync-functions) |
-| `sync-requests` | Visible requests in the connected user's request collection for the connection's brand, including content summary, lifecycle, participant references, and action capabilities. | [Sync](/guides/syncs/sync-functions) |
-| `sync-resource-collections` | Administrative resource collection identities and metadata for their managed resources across the connected account. Requires an administrator. | [Sync](/guides/syncs/sync-functions) |
-| `sync-routing-attribute-changes` | Administrator-visible changes to routing attributes, the skill types used by skills-based routing. Requires Enterprise or above. | [Sync](/guides/syncs/sync-functions) |
-| `sync-routing-attribute-value-changes` | Administrator-visible changes to routing attribute values, the skills belonging to skill types. Requires Enterprise or above. | [Sync](/guides/syncs/sync-functions) |
-| `sync-routing-instance-value-changes` | Administrator-visible skill association and unassociation changes linking routing attribute values to agents or tickets. Requires Enterprise or above. | [Sync](/guides/syncs/sync-functions) |
-| `sync-satisfaction-ratings` | Account-wide legacy satisfaction-rating history entries, including offered/unoffered states, scores, comments, reasons, ticket references, and assignment at rating time. Requires an administrator. | [Sync](/guides/syncs/sync-functions) |
-| `sync-sections-by-locale` | Visible Help Center section representations for one configured display locale, including localized content, hierarchy, arrangement metadata, and source-locale references. | [Sync](/guides/syncs/sync-functions) |
-| `sync-sessions` | Sessions visible to the connected Zendesk user, including owner and approximate activity times. Administrator connections expose account-wide sessions; other connections expose the connected user's visible sessions. | [Sync](/guides/syncs/sync-functions) |
-| `sync-sharing-agreements` | Ticket sharing agreements with direction, lifecycle status, partner information and record timestamps. Requires agent access. | [Sync](/guides/syncs/sync-functions) |
-| `sync-side-conversation-events` | Account-wide side conversation events with participant references, message content and recorded conversation updates. Requires administrator access. | [Sync](/guides/syncs/sync-functions) |
-| `sync-support-addresses` | Account support addresses with brand/default configuration and active forwarding, SPF, DNS and domain-verification information. Requires administrator or agent access. | [Sync](/guides/syncs/sync-functions) |
-| `sync-suspended-tickets` | Suspended email records with content, causes, author information, attachment metadata and diagnostics. Requires suspended-ticket management access. | [Sync](/guides/syncs/sync-functions) |
-| `sync-tags` | Make the up to 20,000 most popular tags from the last 60 days available as records keyed by tag name. This is not an inventory of every account tag. | [Sync](/guides/syncs/sync-functions) |
-| `sync-targets` | Make supported email notification-target configurations available as inspection records. Retired URL and branded targets are excluded; this dataset does not register notification delivery. | [Sync](/guides/syncs/sync-functions) |
-| `sync-ticket-audits` | Audit records belonging to connection-visible, non-archived tickets across support types, including heterogeneous audit events, author, creation instant, and origin metadata. Requires agent access. | [Sync](/guides/syncs/sync-functions) |
-| `sync-ticket-comments` | Comments on connection-visible, non-archived tickets across support types, including ordinary text and HTML variants, visibility, authorship, source metadata, and attachment references. Requires agent access. | [Sync](/guides/syncs/sync-functions) |
-| `sync-ticket-content-pins` | Make related-content pins associated with connection-visible tickets available as records. | [Sync](/guides/syncs/sync-functions) |
-| `sync-ticket-conversation-log` | Conversation-log events across connection-visible, non-archived tickets and support types, including conversational messages, ticket events, content, authorship, metadata, and attachment references. Requires agent access. | [Sync](/guides/syncs/sync-functions) |
-| `sync-ticket-email-notifications` | Make outbound email notification records and recipient delivery diagnostics for accessible, non-archived tickets available as a replicated dataset. | [Sync](/guides/syncs/sync-functions) |
-| `sync-ticket-events` | Ticket update events and ordered child changes, including available comment content and optional metric-shaped fields returned by the export. | [Sync](/guides/syncs/sync-functions) |
-| `sync-ticket-field-options` | Dropdown option records across the account's ticket fields, including display labels, stored tags, ordering, default selection, and solve permission. Requires agent access. | [Sync](/guides/syncs/sync-functions) |
-| `sync-ticket-fields` | Make connection-visible system and custom ticket field definitions available, including validation, portal settings, lookup configuration, and choices. | [Sync](/guides/syncs/sync-functions) |
-| `sync-ticket-forms` | Ticket-form configurations visible to the connection, including ordered fields, conditional requirements, names, types, and brand availability. Account plan and user visibility constrain the dataset. | [Sync](/guides/syncs/sync-functions) |
-| `sync-ticket-metric-events` | Ticket metric lifecycle and SLA event records with ticket, metric-instance, policy, target, and elapsed-time context. Requires administrator authority. | [Sync](/guides/syncs/sync-functions) |
-| `sync-ticket-metrics` | Metric summaries for accessible non-archived tickets, including counts, milestone instants, and business/calendar durations. Requires agent access; imported-ticket metrics are not reliable. | [Sync](/guides/syncs/sync-functions) |
-| `sync-ticket-skips` | Accessible ticket-skip records with the skipping agent, ticket, reason, timestamps, and compact ticket context. Archived tickets are excluded; account-wide reporting requires Support 'View only' or higher reports permission. | [Sync](/guides/syncs/sync-functions) |
-| `sync-ticket-sla-policy-metrics` | One SLA policy metric snapshot per accessible non-archived ticket, containing that ticket's metric rows. Requires an Enterprise administrator; archived tickets are outside this dataset. | [Sync](/guides/syncs/sync-functions) |
-| `sync-ticket-trigger-categories` | Ticket trigger categories in the connected account, including names, ordering and lifecycle timestamps. | [Sync](/guides/syncs/sync-functions) |
-| `sync-tickets` | Ticket records available to administrator exports, including agent and AI-agent tickets, assignment, custom values, lifecycle, and distinct ticket-event and system update times. | [Sync](/guides/syncs/sync-functions) |
-| `sync-user-field-options` | Dropdown user-field choices across the account, represented as individual records with parent field references. Requires agent access. | [Sync](/guides/syncs/sync-functions) |
-| `sync-user-fields` | Custom user-field definitions for the account, including dynamic-content source text, lookup configuration and embedded choice definitions. Requires agent access. | [Sync](/guides/syncs/sync-functions) |
-| `sync-users` | User profiles available to administrator exports, including roles, contact details, organization references, custom values and account state. | [Sync](/guides/syncs/sync-functions) |
-| `sync-views` | Make shared and personal view definitions visible to the connected agent available as records. | [Sync](/guides/syncs/sync-functions) |
-| `add-ccs-to-request` | Add up to 48 email CC participants to one request without replacing its existing participants. | [Tool](/guides/tools/customize-tools) |
-| `add-collaborator-to-ticket` | Add an existing user to a ticket's collaborators without replacing existing collaborators. | [Tool](/guides/tools/customize-tools) |
-| `add-email-cc-to-ticket` | Add a user to a ticket's email CCs using the CCs and Followers feature. | [Tool](/guides/tools/customize-tools) |
-| `add-follower-to-ticket` | Request that an existing agent follow a ticket without replacing existing followers. | [Tool](/guides/tools/customize-tools) |
-| `add-tags-to-organization` | Add tag associations to one organization without intentionally removing its existing tags. | [Tool](/guides/tools/customize-tools) |
-| `add-tags-to-ticket` | Add tags to one non-closed ticket, optionally checking its last-known update timestamp and setting audit attribution. | [Tool](/guides/tools/customize-tools) |
-| `add-user-to-group` | Add an existing agent to a group, optionally making it the agent's default group. Requires an administrator or a qualifying Enterprise custom role. | [Tool](/guides/tools/customize-tools) |
-| `add-user-to-organization` | Create a user's organization membership. Account settings can remove other memberships and reassign unclosed tickets. | [Tool](/guides/tools/customize-tools) |
-| `batch-add-users-to-organizations` | Submit up to 100 organization assignments to Zendesk's native background job and return the submission's current job state, not a completion guarantee. | [Tool](/guides/tools/customize-tools) |
-| `batch-create-custom-object-records` | Submit a background job to create up to 100 records in one custom object. The result acknowledges submission, not completed record creation. | [Tool](/guides/tools/customize-tools) |
-| `batch-create-dynamic-content-variants` | Submit up to 100 new localized variants of one item for background creation. Returns a job reference, not completed translations. | [Tool](/guides/tools/customize-tools) |
-| `batch-create-ticket-merges` | Submit up to 100 source tickets to merge into one existing target ticket. | [Tool](/guides/tools/customize-tools) |
-| `batch-create-tickets` | Submit up to 100 new tickets for background creation and return a job receipt. | [Tool](/guides/tools/customize-tools) |
-| `batch-create-users` | Submit creation of 1–100 users as a native background job and return its receipt, without waiting for completion. | [Tool](/guides/tools/customize-tools) |
-| `batch-delete-automations` | Request deletion of up to 100 automation rules in one native call. Protected default rules may remain while other rules are deleted. | [Tool](/guides/tools/customize-tools) |
-| `batch-delete-custom-object-records` | Submit a background job to delete up to 100 custom object records by Zendesk IDs, external IDs, or values of one unique field. | [Tool](/guides/tools/customize-tools) |
-| `batch-delete-custom-object-triggers` | Delete up to 25 triggers belonging to one custom object with a native batch request. Requires administrator or manage_triggers authority. | [Tool](/guides/tools/customize-tools) |
-| `batch-delete-macros` | Delete up to 25 macro definitions in one native request, with an honest aggregate acknowledgement. | [Tool](/guides/tools/customize-tools) |
-| `batch-delete-organizations` | Submit deletion of up to 100 organizations by Zendesk or external IDs and return the background job snapshot. | [Tool](/guides/tools/customize-tools) |
-| `batch-delete-sessions-for-users` | Request administrative logout of current login sessions for 1–100 users in one native request. | [Tool](/guides/tools/customize-tools) |
-| `batch-delete-tickets-permanently` | Submit irreversible permanent erasure of up to 100 soft-deleted tickets and return a background job receipt. | [Tool](/guides/tools/customize-tools) |
-| `batch-delete-user-sessions` | Terminate all existing sign-in sessions for one user through Zendesk's native collection deletion. | [Tool](/guides/tools/customize-tools) |
-| `batch-delete-users` | Submit deletion of 1–100 users by Zendesk IDs or external IDs and return a background-job receipt. This is not permanent information erasure. | [Tool](/guides/tools/customize-tools) |
-| `batch-delete-views` | Delete up to 20 saved view definitions in one native request, without deleting their matching tickets. | [Tool](/guides/tools/customize-tools) |
-| `batch-get-dynamic-content-items` | Retrieve dynamic content items for up to 100 item identifiers using the native multiple-item lookup. | [Tool](/guides/tools/customize-tools) |
-| `batch-get-email-notifications` | Get outbound email diagnostics for up to 20 notification, comment or ticket IDs in one native multiple-target request. | [Tool](/guides/tools/customize-tools) |
-| `batch-get-job-statuses` | Inspect available statuses and reported results for up to 50 known jobs in one native multiple-target read. Requires agent authority. | [Tool](/guides/tools/customize-tools) |
-| `batch-get-organizations` | Get up to 100 organizations by Zendesk IDs or external IDs in one native request. | [Tool](/guides/tools/customize-tools) |
-| `batch-get-ticket-fields` | Retrieve up to 100 field definitions by IDs or field keys in one native request. | [Tool](/guides/tools/customize-tools) |
-| `batch-get-ticket-forms` | Get up to 100 known ticket forms through native multiple-ID lookup, with optional availability and brand filters. | [Tool](/guides/tools/customize-tools) |
-| `batch-get-tickets` | Get summaries for up to 100 known tickets using one native request. | [Tool](/guides/tools/customize-tools) |
-| `batch-get-user-fields` | Get up to 100 custom user-field definitions by their unique keys in one task. Requires agent access. | [Tool](/guides/tools/customize-tools) |
-| `batch-get-users` | Retrieve up to 100 users by Zendesk IDs or external IDs, optionally including inactive or deleted users. | [Tool](/guides/tools/customize-tools) |
-| `batch-get-view-ticket-counts` | Get cached ticket-count estimates for up to 20 accessible saved views in one native request. | [Tool](/guides/tools/customize-tools) |
-| `batch-get-views` | Get definitions for up to 20 known view IDs using Zendesk's native multiple-ID lookup. | [Tool](/guides/tools/customize-tools) |
-| `batch-import-tickets` | Submit up to 100 historical tickets for administrative asynchronous import. Returns a job receipt, not completion of the import. | [Tool](/guides/tools/customize-tools) |
-| `batch-remove-users-from-groups` | Remove up to 100 agent/group associations and return the scheduled ticket-unassignment job's initial status. Requires administrator or qualifying Enterprise membership-management authority. | [Tool](/guides/tools/customize-tools) |
-| `batch-remove-users-from-organizations` | Submit removal of up to 100 organization memberships and associated working-ticket organization cleanup, returning the background job's current state. | [Tool](/guides/tools/customize-tools) |
-| `batch-restore-tickets` | Submit up to 100 soft-deleted ticket IDs to the native restoration operation. | [Tool](/guides/tools/customize-tools) |
-| `batch-update-automations` | Update enabled states and execution positions for up to 100 automations in one native request. Does not edit titles or rule definitions. | [Tool](/guides/tools/customize-tools) |
-| `batch-update-custom-object-records` | Submit a background job to partially update up to 100 custom object records by their Zendesk IDs. | [Tool](/guides/tools/customize-tools) |
-| `batch-update-custom-object-triggers` | Update activity or execution position for up to 25 triggers of one custom object. Requires administrator or manage_triggers authority. | [Tool](/guides/tools/customize-tools) |
-| `batch-update-default-custom-ticket-statuses` | Select category defaults for up to five custom ticket statuses in one administrator request. | [Tool](/guides/tools/customize-tools) |
-| `batch-update-dynamic-content-variants` | Submit partial modifications for up to 100 variants of one item as a background job. | [Tool](/guides/tools/customize-tools) |
-| `batch-update-macros` | Update activity or position for up to 25 macros using Zendesk's native batch operation. | [Tool](/guides/tools/customize-tools) |
-| `batch-update-organizations` | Submit shared or per-target partial changes for up to 100 organizations and return a background job snapshot. | [Tool](/guides/tools/customize-tools) |
-| `batch-update-ticket-spam-status` | Submit up to 100 tickets for one-way native spam processing and return its job receipt. | [Tool](/guides/tools/customize-tools) |
-| `batch-update-ticket-trigger-categories` | Update ordering positions for up to 100 ticket trigger categories using the native batch operation. | [Tool](/guides/tools/customize-tools) |
-| `batch-update-ticket-triggers` | Update activation, execution position or category for up to 100 ticket triggers in one native batch request. | [Tool](/guides/tools/customize-tools) |
-| `batch-update-users` | Submit partial profile and administrative changes for up to 100 users as one Zendesk background job. Returns job submission and any provider-reported results, not guaranteed completion. | [Tool](/guides/tools/customize-tools) |
-| `batch-update-views` | Update activity and display positions for up to 20 saved views using Zendesk's native multiple-view update. | [Tool](/guides/tools/customize-tools) |
-| `batch-upsert-custom-object-records` | Submit a background job to create or partially update up to 100 records matched by external ID, unique name, or one unique field. | [Tool](/guides/tools/customize-tools) |
-| `batch-upsert-users` | Submit 1–100 native email- or external-ID-matched user creations or partial updates and return a background-job receipt. | [Tool](/guides/tools/customize-tools) |
-| `create-automation` | Create a time-based ticket automation with a complete condition/action definition and optional execution position or ownership restriction. | [Tool](/guides/tools/customize-tools) |
-| `create-bookmark` | Create a ticket bookmark for the connected agent without changing the ticket. | [Tool](/guides/tools/customize-tools) |
-| `create-custom-object` | Create a custom object definition with display titles and record capability settings. Requires administrator authority. | [Tool](/guides/tools/customize-tools) |
-| `create-custom-object-access-rule` | Create a field-condition rule that can restrict custom object record permissions. Requires administrator authority. | [Tool](/guides/tools/customize-tools) |
-| `create-custom-object-field` | Create a field definition, including choice, relationship, uniqueness, currency, roll-up, and role-access settings. Requires administrator authority. | [Tool](/guides/tools/customize-tools) |
-| `create-custom-object-record` | Create one record using ordinary text and schema-dependent custom field values. | [Tool](/guides/tools/customize-tools) |
-| `create-custom-object-trigger` | Create a business-rule trigger for a custom object. Requires administrator authority or an Enterprise custom-role agent with manage_triggers permission. | [Tool](/guides/tools/customize-tools) |
-| `create-custom-ticket-status` | Create a custom ticket status within an existing lifecycle category. Requires administrator authority and activated custom ticket statuses. | [Tool](/guides/tools/customize-tools) |
-| `create-deletion-schedule` | Create automatic data-deletion configuration as an administrator. An active schedule can subsequently delete matching account data. | [Tool](/guides/tools/customize-tools) |
-| `create-dynamic-content-item` | Create reusable dynamic content with a default locale and localized text variants. | [Tool](/guides/tools/customize-tools) |
-| `create-dynamic-content-variant` | Create a localized variant for a locale not already represented on a dynamic content item. | [Tool](/guides/tools/customize-tools) |
-| `create-end-user-merge` | Submit a merge of one eligible end user into another existing end user, retaining the selected destination identity. Cross-scope merges can continue asynchronously. | [Tool](/guides/tools/customize-tools) |
-| `create-group` | Create a public or private agent group. Requires an administrator or an Enterprise custom role allowed to manage groups. | [Tool](/guides/tools/customize-tools) |
-| `create-organization` | Create an organization with routing defaults, visibility, domains, tags, notes, and custom values. Requires administrator or custom organization-management authority. | [Tool](/guides/tools/customize-tools) |
-| `create-organization-field` | Create a custom organization field definition as an administrator, including dropdown, multiselect, regular-expression, or lookup configuration. | [Tool](/guides/tools/customize-tools) |
-| `create-organization-merge` | Start an irreversible merge, moving users, tickets, and domains to the winning organization and deleting the loser. Requires administrator authority. | [Tool](/guides/tools/customize-tools) |
-| `create-request` | Create a support request for the connected user, optionally following up on a closed ticket. Account configuration determines which end-user fields take effect. | [Tool](/guides/tools/customize-tools) |
-| `create-support-address` | Create a Zendesk-hosted support address or register an existing external address. External addresses require mail-server forwarding and verification before use. | [Tool](/guides/tools/customize-tools) |
-| `create-support-address-verification` | Create a verification request for a support address's forwarding, SPF or DNS setup. Forwarding verification sends a test email; the response does not establish verification success. | [Tool](/guides/tools/customize-tools) |
-| `create-ticket` | Create a ticket with an initial public comment or internal note and optional requester, routing, classification, and custom values. | [Tool](/guides/tools/customize-tools) |
-| `create-ticket-content-pin` | Create a pin linking an article, community post, or external content item to a ticket. | [Tool](/guides/tools/customize-tools) |
-| `create-ticket-field` | Create a custom ticket field, including dropdown, validation, and lookup relationship configuration. Requires administrator authority. | [Tool](/guides/tools/customize-tools) |
-| `create-ticket-follow-up` | Create a new ticket linked to a closed ticket without reopening or modifying that closed conversation. | [Tool](/guides/tools/customize-tools) |
-| `create-ticket-merge` | Submit a merge of one source ticket into an existing target ticket, optionally adding source and target comments. | [Tool](/guides/tools/customize-tools) |
-| `create-ticket-note` | Append an internal, non-public note to an existing ticket. | [Tool](/guides/tools/customize-tools) |
-| `create-ticket-trigger` | Create a ticket business rule with explicit actions, conditions and activation, optionally creating and assigning a category inline. | [Tool](/guides/tools/customize-tools) |
-| `create-ticket-trigger-category` | Create a named category for organizing ticket triggers. | [Tool](/guides/tools/customize-tools) |
-| `create-user` | Create an end user, agent, or administrator with profile, contact, organization, identity, and access settings. | [Tool](/guides/tools/customize-tools) |
-| `create-user-field` | Create a custom user-field definition, including choice-based and lookup fields. Requires administrator access. | [Tool](/guides/tools/customize-tools) |
-| `create-user-identity` | Create an identity on a user's profile, preserving verification, ownership, primary-email and email-suppression choices. Verified end users are restricted to email and phone-number identities. | [Tool](/guides/tools/customize-tools) |
-| `create-view` | Create a saved ticket view with conditions, display settings and optional user or group access restrictions. | [Tool](/guides/tools/customize-tools) |
-| `create-voice-ticket` | Create a Talk Partner Edition inbound-call, outbound-call, or voicemail ticket with optional recording metadata and agent display. | [Tool](/guides/tools/customize-tools) |
-| `delete-automation` | Delete one automation rule rather than merely disabling it. Some default automations cannot be deleted. | [Tool](/guides/tools/customize-tools) |
-| `delete-bookmark` | Delete one of the connected agent's bookmarks without deleting or changing its ticket. | [Tool](/guides/tools/customize-tools) |
-| `delete-custom-object-access-rule` | Permanently delete a custom object's record-access rule. Requires administrator authority. | [Tool](/guides/tools/customize-tools) |
-| `delete-custom-object-field` | Delete a nonstandard field definition from a custom object. Restoration and retention of its stored values are not promised. | [Tool](/guides/tools/customize-tools) |
-| `delete-custom-object-permanently` | Permanently delete a custom object definition by key. Requires administrator authority. | [Tool](/guides/tools/customize-tools) |
-| `delete-custom-object-record` | Delete one record by Zendesk ID, external ID, unique name, or unique field value. Deleting a parent also schedules deletion of its children. | [Tool](/guides/tools/customize-tools) |
-| `delete-custom-object-trigger` | Delete one business-rule trigger from a custom object. Requires administrator or manage_triggers authority; no restoration mechanism is promised. | [Tool](/guides/tools/customize-tools) |
-| `delete-custom-ticket-status` | Delete a custom ticket status after it has been unassigned from every non-closed ticket. Requires administrator authority. | [Tool](/guides/tools/customize-tools) |
-| `delete-deletion-schedule` | Remove automatic deletion configuration as an administrator. Does not restore data already deleted by the policy. | [Tool](/guides/tools/customize-tools) |
-| `delete-dynamic-content-item` | Delete reusable dynamic content configuration, affecting its translations and uses of its placeholder. | [Tool](/guides/tools/customize-tools) |
-| `delete-macro` | Delete one macro definition so it is no longer available for future use. No restoration mechanism is promised. | [Tool](/guides/tools/customize-tools) |
-| `delete-organization` | Delete an organization. Requires administrator or custom organization-management authority. | [Tool](/guides/tools/customize-tools) |
-| `delete-organization-field` | Delete a custom organization field definition as an administrator. Recovery and the fate of stored organization values are not documented. | [Tool](/guides/tools/customize-tools) |
-| `delete-organization-subscription` | Delete an existing user's organization-notification subscription without deleting its user, organization, or membership. | [Tool](/guides/tools/customize-tools) |
-| `delete-resource-collection` | Submit deletion of an administrative resource collection and its managed resources, returning the immediate deletion-job receipt. | [Tool](/guides/tools/customize-tools) |
-| `delete-support-address` | Delete a configured support email address record. Restoration of the same record is not documented. | [Tool](/guides/tools/customize-tools) |
-| `delete-target` | Delete a supported email notification-target configuration as an administrator. This can disrupt rules that reference it, and no undo is promised. | [Tool](/guides/tools/customize-tools) |
-| `delete-ticket` | Soft-delete a ticket using administrator authority or an agent's ticket-deletion permission. | [Tool](/guides/tools/customize-tools) |
-| `delete-ticket-field` | Delete a removable ticket field definition as an administrator. This tool offers no restoration. | [Tool](/guides/tools/customize-tools) |
-| `delete-ticket-field-option` | Delete one dropdown ticket field choice as an administrator. No restore action is provided. | [Tool](/guides/tools/customize-tools) |
-| `delete-ticket-permanently` | Submit irreversible erasure of an already soft-deleted ticket and return its background job receipt. | [Tool](/guides/tools/customize-tools) |
-| `delete-ticket-trigger` | Delete a ticket trigger rule. No restore capability is established, and past ticket actions are not undone. | [Tool](/guides/tools/customize-tools) |
-| `delete-ticket-trigger-category` | Delete a ticket trigger category. Categories containing active ticket triggers cannot be deleted; no restoration capability is established. | [Tool](/guides/tools/customize-tools) |
-| `delete-user` | Delete a user and associated records from the account. Deleted users cannot be recovered; permanent information erasure is a separate step. | [Tool](/guides/tools/customize-tools) |
-| `delete-user-field` | Delete a custom user-field definition. Requires administrator access; this tool provides no restore operation. | [Tool](/guides/tools/customize-tools) |
-| `delete-user-field-option` | Delete one choice from a custom user field. Requires administrator access; no option restore is provided. | [Tool](/guides/tools/customize-tools) |
-| `delete-user-identity` | Delete an identity from a user profile. Requires agent access and can break messaging functionality; deleting a phone identity does not necessarily clear the profile phone attribute. | [Tool](/guides/tools/customize-tools) |
-| `delete-user-permanently` | Permanently delete all information for a user already deleted. The information is not recoverable. | [Tool](/guides/tools/customize-tools) |
-| `delete-view` | Delete one saved view definition without deleting the tickets that matched it. No restoration is promised. | [Tool](/guides/tools/customize-tools) |
-| `export-custom-object-records` | Export one page of custom object records changed since an instant, optionally excluding deleted record representations. | [Tool](/guides/tools/customize-tools) |
-| `export-suspended-tickets` | Request a CSV export of suspended tickets. Zendesk queues file generation and emails the connected requester a download link when ready; this tool returns only the enqueue acknowledgment. | [Tool](/guides/tools/customize-tools) |
-| `get-activity-count` | Get Zendesk's approximate count of activities affecting the connected agent in the last 30 days. | [Tool](/guides/tools/customize-tools) |
-| `get-attachment` | Get ticket attachment metadata, download links, thumbnails, and malware access state without downloading file content. | [Tool](/guides/tools/customize-tools) |
-| `get-automation` | Get one automation's definition, active state, execution position, and available timestamps. | [Tool](/guides/tools/customize-tools) |
-| `get-best-locale` | Ask Zendesk for its best locale selection for the connected request context, without choosing a language locally. | [Tool](/guides/tools/customize-tools) |
-| `get-brand` | Get one brand's configuration and the current user's edit and delete permissions. | [Tool](/guides/tools/customize-tools) |
-| `get-brand-host-mapping-status` | Check the validity of an existing brand's configured host mapping. Requires administrator authority. | [Tool](/guides/tools/customize-tools) |
-| `get-current-locale` | Get the locale of the user performing requests through the connection. | [Tool](/guides/tools/customize-tools) |
-| `get-current-user` | Get the profile and access information of the user represented by the connection. | [Tool](/guides/tools/customize-tools) |
-| `get-current-user-settings` | Get the connected agent's personal Support and Admin Center preferences, including themes and ordered views. | [Tool](/guides/tools/customize-tools) |
-| `get-custom-object` | Get a custom object definition by its key, including available permission and UI metadata. | [Tool](/guides/tools/customize-tools) |
-| `get-custom-object-access-rule` | Get one custom object record-access rule and its conditions. Requires administrator authority. | [Tool](/guides/tools/customize-tools) |
-| `get-custom-object-field-limit` | Get the current count and maximum permitted number of fields for a custom object. | [Tool](/guides/tools/customize-tools) |
-| `get-custom-object-limit` | Get the current account-wide custom object count and allowed limit. Requires administrator authority. | [Tool](/guides/tools/customize-tools) |
-| `get-custom-object-permission-policy` | Get one role's or anonymous users' custom object record-permission policy. Requires administrator authority. | [Tool](/guides/tools/customize-tools) |
-| `get-custom-object-record` | Get one custom object record by object key and Zendesk record ID. | [Tool](/guides/tools/customize-tools) |
-| `get-custom-object-record-count` | Get Zendesk's most recently refreshed total record count for one custom object, together with the refresh instant. | [Tool](/guides/tools/customize-tools) |
-| `get-custom-object-record-limit` | Get the current account-wide custom object record count and allowed limit. | [Tool](/guides/tools/customize-tools) |
-| `get-custom-object-trigger` | Get one custom object trigger's conditions, actions, activity, and execution position. | [Tool](/guides/tools/customize-tools) |
-| `get-custom-ticket-status` | Retrieve one custom ticket status and its rendered and original labels. | [Tool](/guides/tools/customize-tools) |
-| `get-deleted-user` | Get the retained profile of a deleted user that has not yet been permanently deleted. | [Tool](/guides/tools/customize-tools) |
-| `get-deleted-user-count` | Get the approximate count of deleted users, including permanently deleted records. | [Tool](/guides/tools/customize-tools) |
-| `get-deletion-schedule` | Retrieve one automatic deletion schedule, including activation and matching criteria. Requires administrator authority. | [Tool](/guides/tools/customize-tools) |
-| `get-dynamic-content-item` | Retrieve one reusable dynamic content item with its placeholder and localized variants. | [Tool](/guides/tools/customize-tools) |
-| `get-dynamic-content-variant` | Retrieve one localized variant of a dynamic content item. | [Tool](/guides/tools/customize-tools) |
-| `get-email-notification` | Get one outbound email notification and its recipient delivery diagnostics by notification ID. | [Tool](/guides/tools/customize-tools) |
-| `get-group-count` | Get Zendesk's approximate group count for the account or one user, including the count's refresh time when available. | [Tool](/guides/tools/customize-tools) |
-| `get-group-membership` | Get one agent-to-group membership by membership ID, optionally scoped to a particular user. | [Tool](/guides/tools/customize-tools) |
-| `get-incremental-export-sample` | Inspect up to 50 records in the original incremental export format for integration diagnostics. Requires administrator authority. | [Tool](/guides/tools/customize-tools) |
-| `get-job-status` | Inspect a background job's current state, progress and reported results without waiting for completion. Requires agent authority. | [Tool](/guides/tools/customize-tools) |
-| `get-locale` | Get a locale by its opaque identifier or BCP-47 locale code. | [Tool](/guides/tools/customize-tools) |
-| `get-macro` | Get a macro's definition, actions, access restriction, and ordering metadata. | [Tool](/guides/tools/customize-tools) |
-| `get-macro-preview` | Preview the fields a macro would change, or the projected full ticket when a ticket ID is supplied. Does not save changes. | [Tool](/guides/tools/customize-tools) |
-| `get-macro-replica` | Get an unsaved macro representation derived from an existing macro or ticket. | [Tool](/guides/tools/customize-tools) |
-| `get-organization` | Get an organization by its Zendesk ID, including routing, visibility, domains, tags, notes, and custom values. | [Tool](/guides/tools/customize-tools) |
-| `get-organization-count` | Get Zendesk's approximate account-wide organization count and its refresh state. | [Tool](/guides/tools/customize-tools) |
-| `get-organization-field` | Get a custom organization field definition by ID or key, including its options and lookup configuration. | [Tool](/guides/tools/customize-tools) |
-| `get-organization-membership` | Get an organization membership by ID, optionally scoped to its user. | [Tool](/guides/tools/customize-tools) |
-| `get-organization-merge` | Get the current state and participants of an organization merge. Requires administrator authority. | [Tool](/guides/tools/customize-tools) |
-| `get-organization-related-information` | Get provider-reported numbers of users and tickets associated with an organization. | [Tool](/guides/tools/customize-tools) |
-| `get-organization-subscription` | Get an existing user's organization-notification subscription by ID without creating notification registrations. | [Tool](/guides/tools/customize-tools) |
-| `get-organization-ticket-count` | Get an organization's approximate ticket count and its refresh instant. | [Tool](/guides/tools/customize-tools) |
-| `get-request` | Get the visible end-user view of a known request, including lifecycle state, custom fields, participants, and supported actions. | [Tool](/guides/tools/customize-tools) |
-| `get-request-comment` | Get one visible request comment with its available text formats and attachment metadata. | [Tool](/guides/tools/customize-tools) |
-| `get-satisfaction-rating-count` | Get Zendesk's approximate account-wide legacy satisfaction-rating count and its refresh instant. Requires an administrator. | [Tool](/guides/tools/customize-tools) |
-| `get-search-result-count` | Get the provider's matching count for a Zendesk Support search expression without retrieving resource records. Requires an agent. | [Tool](/guides/tools/customize-tools) |
-| `get-security-settings` | Get administrator-only account security settings, optionally scoped to a brand when brand separation is enabled. | [Tool](/guides/tools/customize-tools) |
-| `get-subdomain-availability` | Check whether a proposed Zendesk Support subdomain is available without reserving it or creating an account. | [Tool](/guides/tools/customize-tools) |
-| `get-support-address` | Get a support address's configuration and observed forwarding, SPF, DNS and domain-verification information. | [Tool](/guides/tools/customize-tools) |
-| `get-tag-count` | Get Zendesk's approximate tag count and its refresh timestamp, preserving the background-refresh state. | [Tool](/guides/tools/customize-tools) |
-| `get-target` | Get one supported email notification target's identity, activation state and destination settings. | [Tool](/guides/tools/customize-tools) |
-| `get-ticket` | Get a ticket's initial content, lifecycle, routing, identities, tags, and custom field values. | [Tool](/guides/tools/customize-tools) |
-| `get-ticket-audit` | Get one ticket audit's events, author, source, and metadata. | [Tool](/guides/tools/customize-tools) |
-| `get-ticket-audit-count` | Get Zendesk's approximate, potentially cached audit count for one ticket. | [Tool](/guides/tools/customize-tools) |
-| `get-ticket-comment-count` | Get Zendesk's approximate, potentially cached number of comments on a ticket. | [Tool](/guides/tools/customize-tools) |
-| `get-ticket-count` | Get the account's approximate ticket count and the count's refresh instant. | [Tool](/guides/tools/customize-tools) |
-| `get-ticket-field` | Get one ticket field's definition, portal settings, validation, and choices. | [Tool](/guides/tools/customize-tools) |
-| `get-ticket-field-count` | Get Zendesk's approximate, potentially cached count of system and custom ticket fields. | [Tool](/guides/tools/customize-tools) |
-| `get-ticket-field-option` | Get one dropdown field choice by field and option identity. Requires agent access. | [Tool](/guides/tools/customize-tools) |
-| `get-ticket-form` | Get a ticket form's configuration, ordered fields, brand availability, and conditional requirements. | [Tool](/guides/tools/customize-tools) |
-| `get-ticket-metrics` | Get a ticket's metric summary using either the ticket identifier or its metric-record identifier. Requires agent access. | [Tool](/guides/tools/customize-tools) |
-| `get-ticket-related-information` | Get a ticket's archive indicator, incident count, Jira issue IDs, and follow-up source IDs. | [Tool](/guides/tools/customize-tools) |
-| `get-ticket-trigger` | Get a ticket trigger's actions, conditions, activation, category, ordering and administrative metadata. | [Tool](/guides/tools/customize-tools) |
-| `get-ticket-trigger-category` | Get one ticket trigger category by identifier. | [Tool](/guides/tools/customize-tools) |
-| `get-user` | Get a user's profile, contact information, custom fields, lifecycle state, and access settings. | [Tool](/guides/tools/customize-tools) |
-| `get-user-count` | Get the approximate user count for the account, a group, or an organization, with its refresh instant when available. | [Tool](/guides/tools/customize-tools) |
-| `get-user-entitlements` | Get the user's role name and active entitlement state for Live Chat, Voice, Knowledge, and Explore. | [Tool](/guides/tools/customize-tools) |
-| `get-user-field` | Get a custom user-field definition by its ID or unique key. Requires agent access. | [Tool](/guides/tools/customize-tools) |
-| `get-user-identity` | Get one identity for a known user, selecting the route appropriate to the authenticated role. | [Tool](/guides/tools/customize-tools) |
-| `get-user-organization-count` | Get the approximate number of organizations associated with a Zendesk user. | [Tool](/guides/tools/customize-tools) |
-| `get-user-password-requirements` | Get the password requirements applicable to a specified user. Available to authorized agents and end users; never accepts or returns a password. | [Tool](/guides/tools/customize-tools) |
-| `get-user-related-information` | Get counts of requested, assigned, and collaborated tickets and organization subscriptions related to a user. | [Tool](/guides/tools/customize-tools) |
-| `get-user-ticket-count` | Get an approximate assigned or CC ticket count for a user, together with its reported freshness. | [Tool](/guides/tools/customize-tools) |
-| `get-view` | Get one accessible saved view definition by its Zendesk view ID. | [Tool](/guides/tools/customize-tools) |
-| `get-view-count` | Get Zendesk's approximate number of accessible shared and personal views, including the count refresh instant. | [Tool](/guides/tools/customize-tools) |
-| `get-view-preview` | Preview one page of an unsaved view definition without saving it, optionally based on an existing active view. | [Tool](/guides/tools/customize-tools) |
-| `get-view-preview-ticket-count` | Estimate the ticket count for an unsaved set of view conditions without saving a view. | [Tool](/guides/tools/customize-tools) |
-| `get-view-results` | Read one page of a saved view's rendered ticket table, with column definitions, groups and partial ticket data. | [Tool](/guides/tools/customize-tools) |
-| `get-view-ticket-count` | Get the cached ticket-count estimate for one saved view, preserving freshness and loading state. | [Tool](/guides/tools/customize-tools) |
-| `import-ticket` | Import a historical ticket and conversation with original timestamps. Requires administrator authority; imported tickets do not have reliable Zendesk metrics or SLAs. | [Tool](/guides/tools/customize-tools) |
-| `list-activities` | List one page of ticket activities affecting the connected agent in Zendesk's last 30 days. | [Tool](/guides/tools/customize-tools) |
-| `list-agent-attribute-values` | List one page of skill attribute value assignments for up to 100 specified agents. Requires administrator or custom-role skill-management access. | [Tool](/guides/tools/customize-tools) |
-| `list-articles-by-locale` | List one page of visible Help Center articles in a specified locale, optionally requiring all selected labels. | [Tool](/guides/tools/customize-tools) |
-| `list-assignable-groups` | List one page of groups Zendesk considers assignable for the connected account and user. | [Tool](/guides/tools/customize-tools) |
-| `list-automations` | List one page of account automations, optionally filtering by active state and choosing ordering. | [Tool](/guides/tools/customize-tools) |
-| `list-bookmarks` | List one page of the connected agent's ticket bookmarks, excluding archived tickets. | [Tool](/guides/tools/customize-tools) |
-| `list-brand-agent-memberships` | List one page of brand-agent memberships across the account, for a brand, or for a user. Requires administrator authority. | [Tool](/guides/tools/customize-tools) |
-| `list-brands` | List one page of brands visible to the connected user, with optional deleted-brand and assignability filters. | [Tool](/guides/tools/customize-tools) |
-| `list-categories` | List one page of visible Help Center categories in a selected locale. | [Tool](/guides/tools/customize-tools) |
-| `list-changed-organizations` | Return one administrator-only page of organizations changed since a start instant. | [Tool](/guides/tools/customize-tools) |
-| `list-changed-tickets` | Return one administrator-only page of tickets changed since a start instant, including system changes and a choice of support class. | [Tool](/guides/tools/customize-tools) |
-| `list-changed-users` | Return one administrator-only page of user profiles changed since a start instant. | [Tool](/guides/tools/customize-tools) |
-| `list-compact-views` | Get Zendesk's compact selection of at most 32 accessible shared and personal views for a view picker. | [Tool](/guides/tools/customize-tools) |
-| `list-custom-object-access-rules` | List a page of record-access rules for a custom object. Requires administrator authority. | [Tool](/guides/tools/customize-tools) |
-| `list-custom-object-fields` | List a page of undeleted field definitions, including options, relationship configuration and specialized properties. | [Tool](/guides/tools/customize-tools) |
-| `list-custom-object-permission-policies` | List a page of role and anonymous record-permission policies for a custom object. Requires administrator authority. | [Tool](/guides/tools/customize-tools) |
-| `list-custom-object-record-attachments` | List attachment metadata and malware scan state for one custom object record. | [Tool](/guides/tools/customize-tools) |
-| `list-custom-object-records` | List one page of undeleted records of a custom object, optionally restricted by record IDs or external IDs. | [Tool](/guides/tools/customize-tools) |
-| `list-custom-object-trigger-definitions` | Get supported action and condition definitions for a custom object's business-rule triggers. | [Tool](/guides/tools/customize-tools) |
-| `list-custom-object-triggers` | List one page of business-rule triggers for a specified custom object. | [Tool](/guides/tools/customize-tools) |
-| `list-custom-objects` | List the account's undeleted custom object definitions, including display titles and capability settings. | [Tool](/guides/tools/customize-tools) |
-| `list-custom-ticket-statuses` | List undeleted custom ticket statuses, optionally restricted by category, activation, or default selection. | [Tool](/guides/tools/customize-tools) |
-| `list-deleted-tickets` | Browse one page of retained, non-archived deleted-ticket summaries. | [Tool](/guides/tools/customize-tools) |
-| `list-deleted-users` | Return one page of deleted users, including anonymized records retained after permanent deletion. | [Tool](/guides/tools/customize-tools) |
-| `list-deletion-schedules` | List account data-deletion schedules and their criteria. Requires administrator authority. | [Tool](/guides/tools/customize-tools) |
-| `list-dynamic-content-items` | Browse a page of reusable dynamic content items and their localized variants. Requires a qualifying plan and dynamic-content access. | [Tool](/guides/tools/customize-tools) |
-| `list-dynamic-content-variants` | Browse one page of localized variants belonging to a dynamic content item. | [Tool](/guides/tools/customize-tools) |
-| `list-email-notifications` | List one page of outbound email notifications for a ticket, comment or notification, including recipient delivery diagnostics. | [Tool](/guides/tools/customize-tools) |
-| `list-group-memberships` | List one page of agent-to-group memberships across the account, for one group or for one user; optionally restrict account or group results to assignable memberships. | [Tool](/guides/tools/customize-tools) |
-| `list-job-statuses` | Return one page of agent-visible background job statuses, sorted by completion date and then creation date descending. | [Tool](/guides/tools/customize-tools) |
-| `list-locales` | List translation locales for the account, localized agent interface, or all accounts. | [Tool](/guides/tools/customize-tools) |
-| `list-macro-action-definitions` | List macro action definitions with subjects, types, labels, and possible values. | [Tool](/guides/tools/customize-tools) |
-| `list-macro-attachments` | List the filenames, media types, sizes, and download URLs associated with a macro. | [Tool](/guides/tools/customize-tools) |
-| `list-macro-categories` | List macro category names available to the connected agent. | [Tool](/guides/tools/customize-tools) |
-| `list-macros` | List one page of macro definitions available to the connected agent, with activity, access, category, group, and ordering choices. | [Tool](/guides/tools/customize-tools) |
-| `list-monitored-x-handles` | List the X handles configured for incoming-ticket monitoring, including brand associations and separate reply flags. | [Tool](/guides/tools/customize-tools) |
-| `list-organization-fields` | List one page of custom organization field definitions in configured display order. | [Tool](/guides/tools/customize-tools) |
-| `list-organization-memberships` | List one page of organization memberships account-wide, for one user, or for one organization. | [Tool](/guides/tools/customize-tools) |
-| `list-organization-merges` | Browse one page of ongoing and completed merges associated with an organization. Requires administrator authority. | [Tool](/guides/tools/customize-tools) |
-| `list-organization-subscriptions` | List one page of existing organization-notification subscriptions, account-wide or scoped to a user or organization. | [Tool](/guides/tools/customize-tools) |
-| `list-organization-tags` | List the tags associated with one organization. | [Tool](/guides/tools/customize-tools) |
-| `list-organization-tickets` | Browse one page of non-archived tickets associated with an organization. | [Tool](/guides/tools/customize-tools) |
-| `list-organizations` | Browse one page of organizations accessible to the connected agent. | [Tool](/guides/tools/customize-tools) |
-| `list-recent-tickets` | Get up to five tickets the connected agent recently viewed or created in the agent interface. | [Tool](/guides/tools/customize-tools) |
-| `list-remote-authentications` | List administrative SSO configurations, optionally scoped to a brand, excluding secret and masked-secret material. | [Tool](/guides/tools/customize-tools) |
-| `list-request-comments` | List one page of visible comments and attachment metadata on a request, with optional author-role and time filters. | [Tool](/guides/tools/customize-tools) |
-| `list-requests` | List one page of end-user requests for the connected user, a specified user or organization, or the connected user's CC, open, or solved view. | [Tool](/guides/tools/customize-tools) |
-| `list-resource-collections` | List one page of administrative resource collections and metadata identifying their managed resources. Requires an administrator. | [Tool](/guides/tools/customize-tools) |
-| `list-routing-attribute-changes` | Return one administrator-only page of routing attribute changes. Requires skills-based routing on Enterprise or above. | [Tool](/guides/tools/customize-tools) |
-| `list-routing-attribute-value-changes` | Return one administrator-only page of routing skill changes. Requires skills-based routing on Enterprise or above. | [Tool](/guides/tools/customize-tools) |
-| `list-routing-instance-value-changes` | Return one administrator-only page of skill association and unassociation changes for agents and tickets. Requires Enterprise or above. | [Tool](/guides/tools/customize-tools) |
-| `list-satisfaction-ratings` | List one page of legacy CSAT satisfaction-rating changes and states, optionally filtered by score class and time range. Requires an administrator. | [Tool](/guides/tools/customize-tools) |
-| `list-sections-by-locale` | List one page of Help Center sections displayed in a specified locale, limited to those visible to the connected user. | [Tool](/guides/tools/customize-tools) |
-| `list-sessions` | List one page of visible sign-in sessions, optionally for a specific user. Administrators see account-wide sessions; other users see their own sessions subject to Zendesk access controls. | [Tool](/guides/tools/customize-tools) |
-| `list-sharing-agreements` | List the account's ticket sharing agreements, preserving direction, lifecycle state and remote partner information. Requires agent access. | [Tool](/guides/tools/customize-tools) |
-| `list-side-conversation-events` | Read one page of account-wide side conversation events created since a chosen instant. Requires administrator access. | [Tool](/guides/tools/customize-tools) |
-| `list-support-addresses` | List one page of support email addresses with brand, default selection and verification states. Requires administrator or agent access. | [Tool](/guides/tools/customize-tools) |
-| `list-supported-macro-actions` | List the account's supported macro action descriptors and available operand choices. | [Tool](/guides/tools/customize-tools) |
-| `list-suspended-tickets` | List one page of suspended ticket emails with content, suspension causes, author information, attachments and diagnostics. Requires suspended-ticket management access. | [Tool](/guides/tools/customize-tools) |
-| `list-tags` | Browse one page from the up to 20,000 most popular tags used in the last 60 days, with the provider's popularity counts. | [Tool](/guides/tools/customize-tools) |
-| `list-targets` | List supported email notification targets and their configuration for inspection. Retired URL and branded targets are excluded. | [Tool](/guides/tools/customize-tools) |
-| `list-ticket-audits` | List one page of audits for a ticket, or browse non-archived ticket audits across the account as an administrator. | [Tool](/guides/tools/customize-tools) |
-| `list-ticket-collaborators` | List users associated with a ticket's collaborator or legacy CC functionality. | [Tool](/guides/tools/customize-tools) |
-| `list-ticket-comments` | Get one page of a ticket's comments, including content variants, visibility, authors, source metadata, and attachment references. | [Tool](/guides/tools/customize-tools) |
-| `list-ticket-content-pins` | List the articles, community posts, or external content pinned to one ticket. | [Tool](/guides/tools/customize-tools) |
-| `list-ticket-conversation-log` | List a page of ticket and conversational events, preserving event-specific content, authorship, metadata, and attachments. | [Tool](/guides/tools/customize-tools) |
-| `list-ticket-email-ccs` | List users CC'd on a ticket when CCs and Followers is enabled. | [Tool](/guides/tools/customize-tools) |
-| `list-ticket-events` | Return one administrator-only page of ticket changes, optionally including comment content. | [Tool](/guides/tools/customize-tools) |
-| `list-ticket-field-options` | List one page of choices for a dropdown ticket field. Requires agent access. | [Tool](/guides/tools/customize-tools) |
-| `list-ticket-fields` | List one page of system and custom ticket field definitions, including portal settings, validation, and choice definitions. | [Tool](/guides/tools/customize-tools) |
-| `list-ticket-followers` | List users following a ticket when CCs and Followers is enabled. | [Tool](/guides/tools/customize-tools) |
-| `list-ticket-forms` | List one page of accessible ticket forms with optional visibility, brand, type, and localization filters. | [Tool](/guides/tools/customize-tools) |
-| `list-ticket-incidents` | Browse one page of incident tickets associated with a problem ticket. | [Tool](/guides/tools/customize-tools) |
-| `list-ticket-metric-events` | List one chronological page of ticket metric lifecycle and SLA events occurring on or after a chosen instant. Requires administrator authority. | [Tool](/guides/tools/customize-tools) |
-| `list-ticket-metrics` | List one page of metric summaries for non-archived tickets, newest ticket creation date first by default. Requires agent access. | [Tool](/guides/tools/customize-tools) |
-| `list-ticket-problems` | Browse one page of problem tickets in descending last-update order. | [Tool](/guides/tools/customize-tools) |
-| `list-ticket-skips` | List one page of skip records across the account, for a ticket, or by an agent. Archived tickets are excluded; reading other agents' skips requires Support reporting permission. | [Tool](/guides/tools/customize-tools) |
-| `list-ticket-sla-policy-metrics` | List SLA policy metrics for one ticket. Requires an administrator on an Enterprise account. | [Tool](/guides/tools/customize-tools) |
-| `list-ticket-tags` | List the tags currently associated with one ticket. | [Tool](/guides/tools/customize-tools) |
-| `list-ticket-trigger-categories` | List one page of ticket trigger categories, optionally with active and inactive trigger counts. | [Tool](/guides/tools/customize-tools) |
-| `list-ticket-trigger-definitions` | List the available action and condition definitions for authoring ticket triggers, including choices and comparison operators. | [Tool](/guides/tools/customize-tools) |
-| `list-ticket-triggers` | List one page of ticket trigger rules, optionally filtered by activation and category and ordered by name, timestamps, position or usage. | [Tool](/guides/tools/customize-tools) |
-| `list-tickets` | Browse one page of accessible, non-archived tickets, optionally matching an external reference or support type. | [Tool](/guides/tools/customize-tools) |
-| `list-user-field-options` | List one page of choices for a dropdown user field. Requires agent access. | [Tool](/guides/tools/customize-tools) |
-| `list-user-fields` | List one page of custom user-field definitions in configured order. Requires agent access. | [Tool](/guides/tools/customize-tools) |
-| `list-user-groups` | List one page of group records associated with a user, optionally excluding deleted groups. | [Tool](/guides/tools/customize-tools) |
-| `list-user-identities` | List one page of a user's identities, with optional type filters and ordering. Verified end users are limited to their permitted email and phone identities. | [Tool](/guides/tools/customize-tools) |
-| `list-user-organizations` | Browse one page of organizations associated with a specified Zendesk user. | [Tool](/guides/tools/customize-tools) |
-| `list-user-tags` | List the tags currently associated with one user. | [Tool](/guides/tools/customize-tools) |
-| `list-user-tickets` | List one page of tickets assigned to, requested by, followed by, or CC'ing a specified user. | [Tool](/guides/tools/customize-tools) |
-| `list-users` | Return one page of users in the account, a group, or an organization, optionally filtered by role or external ID. | [Tool](/guides/tools/customize-tools) |
-| `list-view-filter-definitions` | Get the account's condition, output-column, grouping and sorting catalog for constructing view definitions. | [Tool](/guides/tools/customize-tools) |
-| `list-view-tickets` | List one page of tickets matching a saved view, returning useful ticket fields instead of rendered table rows. | [Tool](/guides/tools/customize-tools) |
-| `list-views` | List one page of shared and personal view definitions visible to the connected agent. | [Tool](/guides/tools/customize-tools) |
-| `remove-ccs-from-request` | Remove selected email CC participants from one request while leaving unlisted participants intact. Requires CCs and followers to be enabled. | [Tool](/guides/tools/customize-tools) |
-| `remove-collaborator-from-ticket` | Remove one legacy collaborator association while retaining other collaborator IDs through a collision-protected update. | [Tool](/guides/tools/customize-tools) |
-| `remove-email-cc-from-ticket` | Remove a user from a ticket's email CC associations without deleting the user or ticket. | [Tool](/guides/tools/customize-tools) |
-| `remove-follower-from-ticket` | Remove an agent's follower association from a ticket without deleting the agent or ticket. | [Tool](/guides/tools/customize-tools) |
-| `remove-tags-from-organization` | Remove selected tag associations from one organization while retaining unrelated tags. | [Tool](/guides/tools/customize-tools) |
-| `remove-tags-from-ticket` | Remove selected tags from a non-closed ticket, optionally rejecting the change if the ticket has changed since it was read. | [Tool](/guides/tools/customize-tools) |
-| `remove-tags-from-user` | Remove selected tag associations from one user while keeping unrelated user tags. | [Tool](/guides/tools/customize-tools) |
-| `remove-user-from-group` | Remove a group membership immediately and schedule unassignment of working tickets for that agent/group pair. Requires administrator or qualifying Enterprise membership-management authority. | [Tool](/guides/tools/customize-tools) |
-| `remove-user-from-organization` | Remove one organization membership and schedule cleanup that clears organization assignments on affected working tickets. | [Tool](/guides/tools/customize-tools) |
-| `reply-to-request` | Append a comment to an existing request as the connected user. Zendesk controls comment publicity and notification recipients. | [Tool](/guides/tools/customize-tools) |
-| `reply-to-ticket` | Append a public reply to an existing ticket conversation. | [Tool](/guides/tools/customize-tools) |
-| `restore-ticket` | Restore an eligible previously soft-deleted ticket while retaining its original identifier. | [Tool](/guides/tools/customize-tools) |
-| `search-articles` | Search one page of Help Center articles by text, category, section or labels, with locale, brand, date and ordering controls. At most 1,000 matching results are accessible. | [Tool](/guides/tools/customize-tools) |
-| `search-automations` | Find one page of automations with titles matching a query, optionally filtering active state and ordering matches. | [Tool](/guides/tools/customize-tools) |
-| `search-custom-object-triggers` | Find one page of custom object triggers by title text or structured title/description filters. | [Tool](/guides/tools/customize-tools) |
-| `search-macros` | Find one page of macros with matching titles, optionally narrowed by activity, access, category, or group. | [Tool](/guides/tools/customize-tools) |
-| `search-organization-suggestions` | Find one page of organization name-prefix suggestions, optionally restricted by lookup relationship context. | [Tool](/guides/tools/customize-tools) |
-| `search-organizations` | Find organizations by exact, case-insensitive name or external ID. Requires administrator or suitable custom organization-management authority. | [Tool](/guides/tools/customize-tools) |
-| `search-requests` | Find one page of requests using Zendesk request-search syntax and optional organization, CC, and status filters. | [Tool](/guides/tools/customize-tools) |
-| `search-resources` | Search one page of tickets, users, groups, and organizations with Zendesk Support search syntax. Requires an agent. | [Tool](/guides/tools/customize-tools) |
-| `search-resources-cursor` | Search one cursor-paginated page of a single Support resource type, including queries larger than the ordinary 1,000-result window. Requires an agent. | [Tool](/guides/tools/customize-tools) |
-| `search-tags` | Find popular recent ticket-tag suggestions matching the beginning of a tag or one of its words. This is autocomplete, not an exhaustive search of account tags. | [Tool](/guides/tools/customize-tools) |
-| `search-ticket-problems` | Find problem tickets whose subjects contain supplied text using autocomplete matching. | [Tool](/guides/tools/customize-tools) |
-| `search-ticket-triggers` | Find one page of ticket triggers by title text or structured attribute criteria. | [Tool](/guides/tools/customize-tools) |
-| `search-user-suggestions` | Find a bounded set of user suggestions by name prefix or phone, optionally constrained by eligibility and lookup relationship context. Users with foreign identities are excluded. | [Tool](/guides/tools/customize-tools) |
-| `search-users` | Find users by Zendesk user-search syntax or an exact external identifier, returning one page with explicit brand scope. | [Tool](/guides/tools/customize-tools) |
-| `search-views` | Find accessible view definitions with matching titles, one page at a time. | [Tool](/guides/tools/customize-tools) |
-| `send-user-identity-verification` | Request a verification email containing a link for the recipient to verify ownership of an identity's email address. | [Tool](/guides/tools/customize-tools) |
-| `send-user-profile-to-agent-browser` | Send an instruction to an agent's browser to open a specific user's profile. | [Tool](/guides/tools/customize-tools) |
-| `update-attachment-malware-access` | Allow or restrict agent access to malware-flagged attachment content as an administrator. Does not remove malware or change file bytes. | [Tool](/guides/tools/customize-tools) |
-| `update-automation` | Partially change automation metadata, enabled state, position, or ownership, or replace its entire condition/action definition. | [Tool](/guides/tools/customize-tools) |
-| `update-current-user-settings` | Partially update the connected agent's Support and Admin Center UI preferences while leaving omitted preferences unchanged. | [Tool](/guides/tools/customize-tools) |
-| `update-custom-object` | Partially update a custom object's titles, description, visibility, and record content capabilities. Requires administrator authority. | [Tool](/guides/tools/customize-tools) |
-| `update-custom-object-access-rule` | Partially modify a custom object access rule. Changed conditions can affect every policy referencing the rule. | [Tool](/guides/tools/customize-tools) |
-| `update-custom-object-field` | Partially modify a field definition, including options, supported specialized settings and standard-name autonumbering. Requires administrator authority. | [Tool](/guides/tools/customize-tools) |
-| `update-custom-object-field-order` | Set a preferred display order of fields on a custom object. Requires administrator authority. | [Tool](/guides/tools/customize-tools) |
-| `update-custom-object-record` | Partially update a known custom object record without replacing unspecified values. | [Tool](/guides/tools/customize-tools) |
-| `update-custom-object-trigger` | Partially modify a custom object trigger while preserving omitted settings and the unedited side of its action/condition definition. Requires trigger-management authority. | [Tool](/guides/tools/customize-tools) |
-| `update-custom-ticket-status` | Partially modify a custom ticket status's labels, guidance, or activation as an administrator. | [Tool](/guides/tools/customize-tools) |
-| `update-default-custom-ticket-status` | Make one custom ticket status the default for its category as an administrator. | [Tool](/guides/tools/customize-tools) |
-| `update-default-group-membership` | Make an existing group membership the specified agent's default for tickets assigned directly to that agent. | [Tool](/guides/tools/customize-tools) |
-| `update-deletion-schedule` | Modify deletion policy text, activation, or complete matching criteria as an administrator. Active policies can delete matching data. | [Tool](/guides/tools/customize-tools) |
-| `update-dynamic-content-item` | Rename a dynamic content item while retaining its identity and variants. | [Tool](/guides/tools/customize-tools) |
-| `update-dynamic-content-variant` | Partially modify localized content, usability, or fallback selection for one variant. | [Tool](/guides/tools/customize-tools) |
-| `update-macro` | Partially modify a macro definition without applying it to any ticket. | [Tool](/guides/tools/customize-tools) |
-| `update-organization` | Partially update an organization with documented clearing and list-replacement semantics. Permission and feature restrictions can silently ignore attributes. | [Tool](/guides/tools/customize-tools) |
-| `update-organization-field` | Partially update an organization field definition as an administrator. Replacing its options can remove stored values from organizations. | [Tool](/guides/tools/customize-tools) |
-| `update-organization-field-order` | Change the relative display order of organization field definitions as an administrator. | [Tool](/guides/tools/customize-tools) |
-| `update-organization-tags` | Replace the entire tag set associated with an organization. An empty array clears all organization tags. | [Tool](/guides/tools/customize-tools) |
-| `update-primary-user-identity` | Promote an existing identity to primary using the agent or verified-end-user route. This changes collection-level identity state. | [Tool](/guides/tools/customize-tools) |
-| `update-request` | Change the organization associated with the connected requester's existing request without replacing other request properties. | [Tool](/guides/tools/customize-tools) |
-| `update-request-solved-status` | Mark an eligible request solved as its end-user requester; this is not a reopen or arbitrary status-update tool. | [Tool](/guides/tools/customize-tools) |
-| `update-support-address` | Partially update a support address's display name, brand association or default selection without changing its email. | [Tool](/guides/tools/customize-tools) |
-| `update-ticket` | Partially modify ticket properties, routing, classification, tags, sharing agreements and custom values, optionally guarding against concurrent changes. | [Tool](/guides/tools/customize-tools) |
-| `update-ticket-comment-visibility` | Change a public ticket comment to an internal note using its comment ID or audit ID. This tool does not make private comments public. | [Tool](/guides/tools/customize-tools) |
-| `update-ticket-field` | Partially modify a ticket field definition as an administrator. Providing customFieldOptions replaces the complete choice collection and can remove values from tickets and macros. | [Tool](/guides/tools/customize-tools) |
-| `update-ticket-field-order` | Place specified ticket fields first in the supplied order. Zendesk assigns unlisted fields later positions automatically. | [Tool](/guides/tools/customize-tools) |
-| `update-ticket-spam-status` | Submit spam processing for one ticket through Zendesk's native spam operation; this only marks spam and does not unset spam. | [Tool](/guides/tools/customize-tools) |
-| `update-ticket-trigger` | Partially edit an existing ticket trigger, preserving omitted rule logic through a detail read when conditions or actions change. | [Tool](/guides/tools/customize-tools) |
-| `update-ticket-trigger-category` | Rename or reposition an existing ticket trigger category while preserving omitted properties. | [Tool](/guides/tools/customize-tools) |
-| `update-user` | Partially modify a user's profile and access settings. Email and phone updates follow Zendesk identity rules rather than unconditionally replacing the primary identity. | [Tool](/guides/tools/customize-tools) |
-| `update-user-default-organization` | Make one existing organization membership the user's default, identifying it by organization or membership ID. | [Tool](/guides/tools/customize-tools) |
-| `update-user-field` | Partially modify a custom user-field definition. Supplying choices replaces the entire choice collection and can remove stored selections. Requires administrator access. | [Tool](/guides/tools/customize-tools) |
-| `update-user-field-order` | Change configured ordering of custom user fields. Requires administrator access. | [Tool](/guides/tools/customize-tools) |
-| `update-user-identity` | Partially update an identity's identifier, verification, ownership or email deliverability. Requires agent access and can transfer address ownership or send verification email. | [Tool](/guides/tools/customize-tools) |
-| `update-user-identity-verification` | Mark an identity verified as an agent. This is not recipient proof and can automatically associate a user with an organization by email domain. | [Tool](/guides/tools/customize-tools) |
-| `update-user-tags` | Replace all tags associated with one user. An empty array clears the user's tag set. | [Tool](/guides/tools/customize-tools) |
-| `update-view` | Partially modify a saved view's title, activity, conditions, presentation, access restriction or display position. | [Tool](/guides/tools/customize-tools) |
-| `upload-custom-object-record-attachment` | Upload a file and attach it to a custom object record. Requires agent access and enabled attachments on the object. | [Tool](/guides/tools/customize-tools) |
-| `upload-file` | Upload one file for later attachment to a ticket comment and return its upload token and metadata. Uploading alone does not attach it. | [Tool](/guides/tools/customize-tools) |
-| `upsert-custom-object-record` | Create or partially update one custom object record matched by external ID, unique name, or a unique custom field. | [Tool](/guides/tools/customize-tools) |
-| `upsert-organization` | Create or update by Zendesk ID first, then case-insensitive external ID. Name is never a match key; restricted callers may have attributes ignored and omitted notes cleared. | [Tool](/guides/tools/customize-tools) |
-| `upsert-ticket-field-option` | Create or update a dropdown choice using an explicit option ID, or by matching its stored value when the ID is omitted. Requires administrator authority. | [Tool](/guides/tools/customize-tools) |
-| `upsert-user` | Create a user when no email or external-ID match exists, otherwise partially update the matched user. | [Tool](/guides/tools/customize-tools) |
-| `upsert-user-field-option` | Create a dropdown user-field choice, or update the choice matching an ID within that field. Requires administrator access. | [Tool](/guides/tools/customize-tools) |
+| `create-category` | Create a Zendesk Help Center category | [Tool](/guides/tools/customize-tools) |
+| `create-organization` | Create an organization in Zendesk Support | [Tool](/guides/tools/customize-tools) |
+| `create-section` | Create a Zendesk Help Center section | [Tool](/guides/tools/customize-tools) |
+| `create-ticket` | Create a support ticket in Zendesk | [Tool](/guides/tools/customize-tools) |
+| `create-user` | Create a user in Zendesk Support. | [Tool](/guides/tools/customize-tools) |
+| `delete-user` | Delete a Zendesk user | [Tool](/guides/tools/customize-tools) |
+| `get-article` | Retrieve a Zendesk Help Center article by ID. | [Tool](/guides/tools/customize-tools) |
+| `get-group` | Retrieve a group by ID. | [Tool](/guides/tools/customize-tools) |
+| `get-organization` | Retrieve an organization by ID. | [Tool](/guides/tools/customize-tools) |
+| `get-ticket-comments` | List comments for a ticket. | [Tool](/guides/tools/customize-tools) |
+| `get-ticket-field` | Retrieve a ticket field by ID. | [Tool](/guides/tools/customize-tools) |
+| `get-ticket-form` | Retrieve a ticket form by ID. | [Tool](/guides/tools/customize-tools) |
+| `get-ticket` | Retrieve a ticket by ID. | [Tool](/guides/tools/customize-tools) |
+| `get-user` | Retrieve a user by ID. | [Tool](/guides/tools/customize-tools) |
+| `list-articles` | List Zendesk Help Center articles with pagination | [Tool](/guides/tools/customize-tools) |
+| `list-groups` | List support groups | [Tool](/guides/tools/customize-tools) |
+| `list-macros` | List ticket macros available to the account | [Tool](/guides/tools/customize-tools) |
+| `list-organizations` | List organizations in Zendesk Support. | [Tool](/guides/tools/customize-tools) |
+| `list-ticket-fields` | List ticket fields for the account. | [Tool](/guides/tools/customize-tools) |
+| `list-ticket-forms` | List ticket forms for the account. | [Tool](/guides/tools/customize-tools) |
+| `list-tickets` | List tickets in Zendesk Support | [Tool](/guides/tools/customize-tools) |
+| `list-users` | List users in Zendesk Support. | [Tool](/guides/tools/customize-tools) |
+| `list-views` | List ticket views for the account | [Tool](/guides/tools/customize-tools) |
+| `search-tickets` | Search tickets with Zendesk search syntax. | [Tool](/guides/tools/customize-tools) |
+| `update-organization` | Update an existing organization in Zendesk. | [Tool](/guides/tools/customize-tools) |
+| `update-ticket` | Update an existing ticket and optionally add a comment | [Tool](/guides/tools/customize-tools) |
+| `update-user` | Update an existing user. | [Tool](/guides/tools/customize-tools) |
+| `articles` | Sync Zendesk Help Center articles | [Sync](/guides/syncs/sync-functions) |
+| `categories` | Sync Zendesk Help Center categories | [Sync](/guides/syncs/sync-functions) |
+| `macros` | Sync ticket macros from Zendesk | [Sync](/guides/syncs/sync-functions) |
+| `organizations` | Sync organizations from Zendesk using incremental export | [Sync](/guides/syncs/sync-functions) |
+| `sections` | Sync Zendesk Help Center sections | [Sync](/guides/syncs/sync-functions) |
+| `ticket-comments` | Sync comments for tickets provided in metadata | [Sync](/guides/syncs/sync-functions) |
+| `ticket-fields` | Sync ticket field definitions from Zendesk | [Sync](/guides/syncs/sync-functions) |
+| `ticket-forms` | Sync ticket forms from Zendesk | [Sync](/guides/syncs/sync-functions) |
+| `tickets` | Sync tickets from Zendesk Support | [Sync](/guides/syncs/sync-functions) |
+| `users` | Sync users from Zendesk Support using incremental cursor-based exports | [Sync](/guides/syncs/sync-functions) |
+| `views` | Sync ticket views from Zendesk | [Sync](/guides/syncs/sync-functions) |

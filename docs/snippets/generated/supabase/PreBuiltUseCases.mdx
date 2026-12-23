@@ -2,51 +2,34 @@
 
 | Function name | Description | Type |
 | - | - | - |
-| `sync-audit-events` | Authentication audit events for the connected project, with actor information and structured event traits. Requires project Auth administrative access. | [Sync](/guides/syncs/sync-functions) |
-| `sync-buckets` | Make bucket identities, ownership, visibility, upload restrictions, and versioning states available as replicated records. | [Sync](/guides/syncs/sync-functions) |
-| `sync-objects` | Make object metadata for a selected bucket and optional key prefix available as records, optionally including historical versions and delete markers. File bytes and grouped folder placeholders are not records. | [Sync](/guides/syncs/sync-functions) |
-| `sync-user-mfa-factors` | Project Auth users' MFA enrollment records with owner references, labels, statuses, and challenge timestamps, excluding credential material. | [Sync](/guides/syncs/sync-functions) |
-| `sync-users` | Project Auth accounts, contact and lifecycle details, structured user/application metadata, and linked sign-in identities. Requires project Auth administrative access; MFA enrollments are a separate dataset. | [Sync](/guides/syncs/sync-functions) |
-| `sync-vector-buckets` | Make the connected project's vector bucket inventory available as records identified by bucket name. | [Sync](/guides/syncs/sync-functions) |
-| `sync-vector-indexes` | Make vector index identities and embedding configurations across the connected project's vector buckets available as records. | [Sync](/guides/syncs/sync-functions) |
-| `sync-vectors` | Make stored vector embeddings and metadata across the connected project's vector buckets and indexes available as records. | [Sync](/guides/syncs/sync-functions) |
-| `copy-object` | Copy an object or selected version to another key in the same or a different bucket, preserving the source and exposing destination metadata and overwrite choices. | [Tool](/guides/tools/customize-tools) |
-| `create-authentication-link` | Generate an email authentication action link and verification material for custom email delivery. Does not send email or create a browser session. | [Tool](/guides/tools/customize-tools) |
-| `create-bucket` | Create a storage bucket with visibility, upload restrictions, and optional versioning. | [Tool](/guides/tools/customize-tools) |
-| `create-object-download-url` | Create a shareable time-limited download URL for one object or selected version, optionally binding an image transformation. | [Tool](/guides/tools/customize-tools) |
-| `create-object-upload-url` | Create a signed upload URL for one destination object, optionally authorizing replacement of a file already at that path. This delegates upload authority without uploading content. | [Tool](/guides/tools/customize-tools) |
-| `create-vector-bucket` | Create a named vector bucket in the connected project. | [Tool](/guides/tools/customize-tools) |
-| `create-vector-index` | Create an index with fixed embedding dimensions, distance metric and metadata filtering exclusions. | [Tool](/guides/tools/customize-tools) |
-| `delete-bucket` | Delete an empty storage bucket. This does not empty it first, and no recovery of the deleted bucket is promised. | [Tool](/guides/tools/customize-tools) |
-| `delete-object` | Delete one object by exact key, optionally selecting a version. Ordinary deletion permanently removes the file and is not recoverable. | [Tool](/guides/tools/customize-tools) |
-| `delete-user` | Delete an Auth account from the connected project. Existing issued access tokens can remain valid until expiry. | [Tool](/guides/tools/customize-tools) |
-| `delete-user-mfa-factor` | Remove one MFA enrollment from an Auth account using administrative access. | [Tool](/guides/tools/customize-tools) |
-| `delete-vector` | Remove one vector and its metadata while retaining its index and bucket. | [Tool](/guides/tools/customize-tools) |
-| `download-object` | Download an object's exact bytes or decode its UTF-8 text, with a 1 MiB content bound. Connection, public, and internally signed retrieval are available. | [Tool](/guides/tools/customize-tools) |
-| `download-transformed-image` | Download a small rendered image using connection-authorized or public access, with optional resizing, cropping, quality and format choices. The source object is not replaced. | [Tool](/guides/tools/customize-tools) |
-| `get-bucket` | Get one bucket's identity, access configuration, upload restrictions, ownership, and versioning state. | [Tool](/guides/tools/customize-tools) |
-| `get-object` | Get an object's metadata without returning its file content, optionally selecting a version or inspecting an image transformation. | [Tool](/guides/tools/customize-tools) |
-| `get-user` | Get a project's Auth account, contact and lifecycle details, structured metadata, linked identities, and MFA summaries. | [Tool](/guides/tools/customize-tools) |
-| `get-vector` | Get one vector by exact key, including its embedding components and metadata. | [Tool](/guides/tools/customize-tools) |
-| `list-buckets` | List one page of storage buckets and their access, upload, ownership, and versioning configuration. | [Tool](/guides/tools/customize-tools) |
-| `list-objects` | List one page of object metadata under a bucket prefix, optionally grouping folders and including historical versions or delete markers. | [Tool](/guides/tools/customize-tools) |
-| `list-user-mfa-factors` | List all MFA enrollments for one Auth account without exposing credential material. | [Tool](/guides/tools/customize-tools) |
-| `list-users` | List one page of project Auth user accounts using administrative access. | [Tool](/guides/tools/customize-tools) |
-| `list-vector-buckets` | Return one page of vector buckets, optionally restricted by name prefix. | [Tool](/guides/tools/customize-tools) |
-| `list-vector-indexes` | Return one page of indexes in a vector bucket, optionally filtered by index-name prefix. | [Tool](/guides/tools/customize-tools) |
-| `list-vectors` | Return one page of stored vector keys and metadata, optionally including embeddings. | [Tool](/guides/tools/customize-tools) |
-| `move-object` | Relocate an object or selected version to another key in the same or another bucket, removing the original location according to Storage's native move behavior. | [Tool](/guides/tools/customize-tools) |
-| `search-objects` | Find one page of entries matching Storage's object-name search within a bucket prefix, optionally including historical versions or delete markers. | [Tool](/guides/tools/customize-tools) |
-| `search-vectors` | Find nearest vectors to an embedding with optional structured metadata criteria, returning one ranked page. | [Tool](/guides/tools/customize-tools) |
-| `send-broadcast-message` | Send one Realtime Broadcast message to a topic and event, with JSON content or exact binary bytes and optional private-channel targeting. | [Tool](/guides/tools/customize-tools) |
-| `send-graphql-operation` | Execute one GraphQL query or mutation against the connected project's database-derived schema, preserving structured data and GraphQL errors. | [Tool](/guides/tools/customize-tools) |
-| `send-magic-link` | Request a magic sign-in email for the connected project. This noninteractive tool supports projects that do not require a caller-supplied CAPTCHA proof. | [Tool](/guides/tools/customize-tools) |
-| `send-one-time-password` | Request passwordless authentication by email, SMS, or WhatsApp, with explicit control over creating a missing user. Does not verify the code or create an application session for the caller. | [Tool](/guides/tools/customize-tools) |
-| `send-password-recovery-email` | Request password recovery instructions by email without changing the user's password. Supports a noninteractive request for projects that do not require a caller-supplied CAPTCHA proof. | [Tool](/guides/tools/customize-tools) |
-| `send-user-invitation` | Invite a user to the connected project's Auth service by email, optionally attaching user metadata and a post-acceptance destination. Requires a project secret key with Auth administrative authority. | [Tool](/guides/tools/customize-tools) |
-| `send-verification-message` | Resend an existing signup, email-change, SMS, or phone-change verification message without accepting or redeeming a code. | [Tool](/guides/tools/customize-tools) |
-| `update-bucket` | Partially change bucket visibility, upload restrictions, or versioning state without renaming the bucket. | [Tool](/guides/tools/customize-tools) |
-| `update-object` | Replace the complete file content at an existing object key while retaining its bucket and path. | [Tool](/guides/tools/customize-tools) |
-| `update-user` | Partially update an Auth user's contact information, role, or structured profile and application metadata without accepting passwords or tokens. | [Tool](/guides/tools/customize-tools) |
-| `upload-object` | Upload a small file from ordinary UTF-8 text or exact binary bytes. Optionally create or replace the object at the same bucket and exact path. | [Tool](/guides/tools/customize-tools) |
-| `upsert-vector` | Create or replace one vector matched by exact key within an index. | [Tool](/guides/tools/customize-tools) |
+| `copy-storage-object` | Copy a storage object within or between buckets in Supabase. | [Tool](/guides/tools/customize-tools) |
+| `create-auth-user` | Create an auth user in Supabase. | [Tool](/guides/tools/customize-tools) |
+| `create-signed-upload-url` | Generate a signed URL that allows a client to upload a file directly to Supabase Storage without exposing the service role key. | [Tool](/guides/tools/customize-tools) |
+| `create-signed-url` | Generate a time-limited signed URL for accessing a private storage object. | [Tool](/guides/tools/customize-tools) |
+| `create-storage-bucket` | Create a storage bucket in Supabase. | [Tool](/guides/tools/customize-tools) |
+| `create-storage-object` | Upload a storage object to Supabase Storage. | [Tool](/guides/tools/customize-tools) |
+| `delete-auth-factor` | Delete an MFA factor for a user in Supabase. | [Tool](/guides/tools/customize-tools) |
+| `delete-auth-user` | Delete or archive a auth user in Supabase. | [Tool](/guides/tools/customize-tools) |
+| `delete-storage-bucket` | Delete or archive a storage bucket in Supabase. | [Tool](/guides/tools/customize-tools) |
+| `delete-storage-object` | Delete or archive a storage object in Supabase. | [Tool](/guides/tools/customize-tools) |
+| `delete-table-rows` | Delete rows from a Supabase table. | [Tool](/guides/tools/customize-tools) |
+| `generate-auth-link` | Generate a magic link, OTP, invite, signup, or recovery link for a user. | [Tool](/guides/tools/customize-tools) |
+| `get-auth-user` | Retrieve a single auth user from Supabase. | [Tool](/guides/tools/customize-tools) |
+| `get-storage-bucket` | Retrieve a single storage bucket from Supabase. | [Tool](/guides/tools/customize-tools) |
+| `get-storage-object` | Retrieve metadata for a single storage object from Supabase. | [Tool](/guides/tools/customize-tools) |
+| `insert-table-row` | Insert a row into a Supabase table. | [Tool](/guides/tools/customize-tools) |
+| `invoke-rpc` | Call a Supabase Postgres function via PostgREST. | [Tool](/guides/tools/customize-tools) |
+| `list-auth-factors` | List MFA factors enrolled for a specific user in Supabase. | [Tool](/guides/tools/customize-tools) |
+| `list-auth-users` | List auth users from Supabase. | [Tool](/guides/tools/customize-tools) |
+| `list-storage-buckets` | List storage buckets from Supabase. | [Tool](/guides/tools/customize-tools) |
+| `list-storage-objects` | List storage objects from Supabase. | [Tool](/guides/tools/customize-tools) |
+| `query-table-rows` | Query rows from a Supabase table through PostgREST. | [Tool](/guides/tools/customize-tools) |
+| `update-auth-user` | Update an auth user in Supabase. | [Tool](/guides/tools/customize-tools) |
+| `update-storage-bucket` | Update a storage bucket in Supabase. | [Tool](/guides/tools/customize-tools) |
+| `update-storage-object` | Update a storage object in Supabase. | [Tool](/guides/tools/customize-tools) |
+| `update-table-rows` | Update rows in a Supabase table. | [Tool](/guides/tools/customize-tools) |
+| `upsert-table-row` | Insert or update a row in a Supabase table, merging on conflict. | [Tool](/guides/tools/customize-tools) |
+| `auth-users` | Sync auth users from Supabase. | [Sync](/guides/syncs/sync-functions) |
+| `storage-buckets` | Sync storage buckets from Supabase | [Sync](/guides/syncs/sync-functions) |
+| `storage-objects` | Sync storage objects from Supabase. | [Sync](/guides/syncs/sync-functions) |
+| `table-rows` | Sync rows from a configured Supabase table. | [Sync](/guides/syncs/sync-functions) |

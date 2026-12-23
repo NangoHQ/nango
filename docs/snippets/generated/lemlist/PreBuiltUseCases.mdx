@@ -2,61 +2,26 @@
 
 | Function name | Description | Type |
 | - | - | - |
-| `sync-activities` | Make recorded activities available as replicated records, retaining historical lead snapshots and stable sequence-step references when supplied. | [Sync](/guides/syncs/sync-functions) |
-| `sync-campaign-leads` | Make lead membership records available for selected campaigns, including contact references, state and when each lead was added. | [Sync](/guides/syncs/sync-functions) |
-| `sync-campaigns` | Replicated campaign identities, status, creator and sender references, creation instants and schedule references. | [Sync](/guides/syncs/sync-functions) |
-| `sync-companies` | Team companies with standard/custom attributes, ownership, CRM linkage and stored field-rejection diagnostics. | [Sync](/guides/syncs/sync-functions) |
-| `sync-contact-lists` | A dataset of the team's contact lists, including names, static/dynamic type, and creation instants. | [Sync](/guides/syncs/sync-functions) |
-| `sync-contacts` | A dataset of team contacts with full profile values, outreach opt-out state, campaign associations, and CRM diagnostics. | [Sync](/guides/syncs/sync-functions) |
-| `sync-inbox-messages` | Make inbox messages for the team's contacts available as records without changing conversation read state. | [Sync](/guides/syncs/sync-functions) |
-| `sync-tasks` | Make tasks available across lifecycle states with their subjects, assignment, instruction, due and completion instants, and campaign context. | [Sync](/guides/syncs/sync-functions) |
-| `sync-unsubscribed-variables` | Make cross-channel suppression entries available with stored values, origins, and creation instants. | [Sync](/guides/syncs/sync-functions) |
-| `sync-users` | Make current team member identities, names, email addresses, and roles available as records. | [Sync](/guides/syncs/sync-functions) |
-| `add-contact-to-list` | Add one existing contact to a static list without duplicating membership. | [Tool](/guides/tools/customize-tools) |
-| `archive-campaign` | Archive a campaign, first pausing it if running. Archived campaigns cannot be started until restored. | [Tool](/guides/tools/customize-tools) |
-| `create-campaign` | Create a named campaign with a schedule timezone and optional automatic lead-launch eligibility. | [Tool](/guides/tools/customize-tools) |
-| `create-campaign-lead` | Create a lead in a campaign, optionally requesting enrichment and choosing how supplied values affect an existing matched contact and company. This is not an upsert of an existing campaign lead. | [Tool](/guides/tools/customize-tools) |
-| `create-contact-note` | Write a plain-text contact note as the API-key user, also logging team activity and propagating it to a connected CRM like an in-app note. | [Tool](/guides/tools/customize-tools) |
-| `create-sequence-step` | Create an outreach, manual, API, transfer or conditional step in a sequence. | [Tool](/guides/tools/customize-tools) |
-| `create-task` | Create assigned manual work for a contact, company, or lead, optionally preparing a message draft and LinkedIn media. This does not send the draft. | [Tool](/guides/tools/customize-tools) |
-| `delete-contact` | Delete a contact and its lemlist leads, opportunities, list associations, inbox conversations, and activities without deleting its CRM-side record. | [Tool](/guides/tools/customize-tools) |
-| `delete-sequence-step` | Delete a step from its sequence; the provider refuses deletion while the campaign is running. | [Tool](/guides/tools/customize-tools) |
-| `enrich-person` | Start credit-consuming enrichment for one person and return the job ID without waiting for results. | [Tool](/guides/tools/customize-tools) |
-| `get-campaign` | Retrieve one campaign's identity, status, creator, sender references and schedule references. | [Tool](/guides/tools/customize-tools) |
-| `get-campaign-stats` | Retrieve detailed campaign metrics for an interval, optionally filtered by sender, A/B variant and channel, including per-step and per-channel statistics. | [Tool](/guides/tools/customize-tools) |
-| `get-company` | Retrieve one company by its lemlist ID, including attributes, ownership, CRM diagnostics and rejected values. | [Tool](/guides/tools/customize-tools) |
-| `get-contact` | Retrieve a contact by lemlist ID or email, including profile values, campaign associations, and CRM diagnostics. | [Tool](/guides/tools/customize-tools) |
-| `get-enrichment` | Get one enrichment's current state and any contact-data results, including partial workflow failures. | [Tool](/guides/tools/customize-tools) |
-| `get-lead` | Get one campaign lead by its ID, including lifecycle state, variables, campaign and enrichment information. | [Tool](/guides/tools/customize-tools) |
-| `import-database-person` | Import one People Database person into contacts, updating an existing contact matched by LinkedIn profile instead of duplicating it. Optionally add the contact to a static list and request paid enrichment. | [Tool](/guides/tools/customize-tools) |
-| `list-activities` | List one page of recorded activities, optionally filtered by campaign, lead, activity type, first occurrence, and occurrence time. | [Tool](/guides/tools/customize-tools) |
-| `list-campaign-leads` | List one page of lead memberships in a campaign, newest additions first, optionally filtered by state. | [Tool](/guides/tools/customize-tools) |
-| `list-campaign-sequences` | List a campaign's main and nested sequences with step content, A/B state, and branch routing. | [Tool](/guides/tools/customize-tools) |
-| `list-campaigns` | List one page of campaigns, optionally filtered by status or creator and ordered by creation time. | [Tool](/guides/tools/customize-tools) |
-| `list-companies` | Browse one page of team companies, optionally filtered by name, company list, CRM state, or rejected field values. | [Tool](/guides/tools/customize-tools) |
-| `list-contact-lists` | List all static and dynamic contact lists, optionally matching part of their name. | [Tool](/guides/tools/customize-tools) |
-| `list-inbox-conversations` | List one page of a team user's inbox conversations, including their embedded message summaries. | [Tool](/guides/tools/customize-tools) |
-| `list-inbox-messages` | List one page of messages in a contact's conversation without marking it read. | [Tool](/guides/tools/customize-tools) |
-| `list-unsubscribed-variables` | List suppressed email addresses, domains, LinkedIn URLs, and phone numbers with their origins and creation instants. | [Tool](/guides/tools/customize-tools) |
-| `list-users` | List current team members with their names, email addresses, and team roles. | [Tool](/guides/tools/customize-tools) |
-| `mark-lead-interested` | Mark a lead as interested in one specified campaign or across all campaigns. | [Tool](/guides/tools/customize-tools) |
-| `mark-lead-not-interested` | Mark a lead as not interested in one specified campaign or across all campaigns. | [Tool](/guides/tools/customize-tools) |
-| `pause-campaign` | Pause campaign execution without deleting its content or identity. | [Tool](/guides/tools/customize-tools) |
-| `pause-lead` | Pause a lead, optionally restricting the pause to one campaign. | [Tool](/guides/tools/customize-tools) |
-| `reply-to-inbox-email` | Send a threaded email reply through an explicit sender mailbox, inheriting thread subject and CC unless overridden. The provider's latest selector can fall back to a standalone email. | [Tool](/guides/tools/customize-tools) |
-| `resume-lead` | Resume a paused lead using the provider's lead-level start action. | [Tool](/guides/tools/customize-tools) |
-| `search-contacts` | Find one page of matching contact summaries using text, identities, company criteria, CRM diagnostics, or a structured filter tree. | [Tool](/guides/tools/customize-tools) |
-| `search-database-people` | Find one page of people by text and structured criteria, or replay a previous team people search. Each call consumes daily search allowance. | [Tool](/guides/tools/customize-tools) |
-| `search-tasks` | Find one page of tasks using text, record associations, assignment, lifecycle, timing, and structured advanced criteria. | [Tool](/guides/tools/customize-tools) |
-| `send-inbox-email` | Send a new standalone HTML email to a contact, or the contact resolved from a lead, using an explicit sender mailbox. | [Tool](/guides/tools/customize-tools) |
-| `start-campaign` | Request that a campaign start or resume execution under its configured schedule. | [Tool](/guides/tools/customize-tools) |
-| `unsubscribe-campaign-lead` | Unsubscribe one lead from a specified campaign without requesting force deletion. | [Tool](/guides/tools/customize-tools) |
-| `unsubscribe-contact` | Mark a contact as do-not-contact without deleting the contact. | [Tool](/guides/tools/customize-tools) |
-| `unsubscribe-variable` | Suppress an email, domain, LinkedIn URL, or phone value, returning the existing entry if already suppressed. | [Tool](/guides/tools/customize-tools) |
-| `update-campaign` | Partially update a campaign's name, sender pool, automatic launch and legacy behavioral controls. Use the dedicated settings tool for modern structured settings. | [Tool](/guides/tools/customize-tools) |
-| `update-campaign-lead` | Partially update an existing campaign lead and its linked contact and company. Company-name changes rename the shared company, not merely this lead's display value. | [Tool](/guides/tools/customize-tools) |
-| `update-lead-variables` | Replace selected existing variable values on a lead. Default contact and company variables can also modify shared records, including renaming the linked company. | [Tool](/guides/tools/customize-tools) |
-| `update-sequence-step` | Partially edit a sequence step, resolving its unchanged type from the campaign rather than requiring it to be repeated. | [Tool](/guides/tools/customize-tools) |
-| `update-task` | Partially update task assignment, due instant, instruction, priority, completion flag, or LinkedIn media. | [Tool](/guides/tools/customize-tools) |
-| `upsert-company` | Create a company or update the team company matching its domain, LinkedIn URL or Sales Navigator URL, with optional ownership, registered attributes and beta CRM remapping. | [Tool](/guides/tools/customize-tools) |
-| `upsert-contact` | Create a contact or update the team contact matching its email, LinkedIn profile, or Sales Navigator identity. | [Tool](/guides/tools/customize-tools) |
+| `add-campaign-lead` | Add a lead (by email) to a campaign with optional profile fields and custom variables. | [Tool](/guides/tools/customize-tools) |
+| `create-campaign` | Create a new, empty campaign (sequence and schedule are auto-generated; add leads and configure steps afterward). | [Tool](/guides/tools/customize-tools) |
+| `enroll-lead-in-campaigns` | Enroll one lead (by email, with optional basic fields and custom variables) into a list of lemlist campaigns in a single call, returning a consolidated per-campaign success/failure result | [Tool](/guides/tools/customize-tools) |
+| `get-campaign-stats` | Get aggregate send/open/click/reply/bounce counts for a campaign over a date range | [Tool](/guides/tools/customize-tools) |
+| `get-lead-full-status` | Get a consolidated 'where does this lead stand' view across every campaign it is enrolled in, combining lead state/status with per-campaign engagement activity (opens/clicks/replies/bounces) in one call | [Tool](/guides/tools/customize-tools) |
+| `get-lead` | Retrieve a single lead by email, account-wide (not campaign-scoped). | [Tool](/guides/tools/customize-tools) |
+| `get-team-credits` | Get the team's remaining enrichment/email-finding credit balance. | [Tool](/guides/tools/customize-tools) |
+| `get-team` | Get the current team's info (name, member user IDs, beta flags, etc.). | [Tool](/guides/tools/customize-tools) |
+| `get-user` | Get a single team member/user's info by user ID. | [Tool](/guides/tools/customize-tools) |
+| `list-campaign-activities` | List granular activity events (opens, clicks, replies, bounces, sends, etc.) for a campaign and/or a specific lead. | [Tool](/guides/tools/customize-tools) |
+| `list-campaigns` | List campaigns in the lemlist team, to discover campaign IDs for lead actions. | [Tool](/guides/tools/customize-tools) |
+| `list-unsubscribes` | List every account-wide unsubscribed/suppressed value (email, domain, phone, or LinkedIn URL). | [Tool](/guides/tools/customize-tools) |
+| `pause-campaign` | Pause a running campaign (stops sending/sequencing for all its leads). | [Tool](/guides/tools/customize-tools) |
+| `remove-campaign-lead` | Remove a lead from a campaign (stops it in the campaign sequence). | [Tool](/guides/tools/customize-tools) |
+| `remove-lead-everywhere` | Remove a lead from every campaign it is currently enrolled in and unsubscribe it account-wide, for full-removal compliance requests. | [Tool](/guides/tools/customize-tools) |
+| `resubscribe-contact` | Removes an email address, domain, phone number, or LinkedIn URL from the account-wide unsubscribe list, undoing a prior unsubscribe. | [Tool](/guides/tools/customize-tools) |
+| `resume-campaign` | Resume or start a paused or draft campaign so it starts sequencing its leads again. | [Tool](/guides/tools/customize-tools) |
+| `unsubscribe-contact` | Adds an email, domain, phone number, or LinkedIn URL to the account-wide unsubscribe suppression list. Idempotent: returns the existing record if the value is already unsubscribed. | [Tool](/guides/tools/customize-tools) |
+| `update-campaign-lead` | Update a lead's fields within a campaign (partial merge). | [Tool](/guides/tools/customize-tools) |
+| `update-campaign` | Update a campaign's fields (e.g. rename it). Partial merge: only the fields you send are changed. | [Tool](/guides/tools/customize-tools) |
+| `verify-email` | Kick off asynchronous email-address verification (deliverability check) for a given email. | [Tool](/guides/tools/customize-tools) |
+| `campaign-leads` | Sync every lead enrolled in every campaign | [Sync](/guides/syncs/sync-functions) |
+| `campaigns` | Full refresh of every lemlist campaign in the team (name, status, sequence id, creator). Note: lemlist has no campaign-deletion API, so a record flagged as deleted only means the campaign no longer appears in GET /api/campaigns (e.g. excluded by a filter the endpoint does not expose), not that it was actually destroyed. | [Sync](/guides/syncs/sync-functions) |

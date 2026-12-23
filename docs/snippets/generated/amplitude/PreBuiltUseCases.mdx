@@ -2,92 +2,76 @@
 
 | Function name | Description | Type |
 | - | - | - |
-| `sync-annotations` | Project-wide and chart-specific annotations, including titles, details, start/end instants, category associations, and chart scope. | [Sync](/guides/syncs/sync-functions) |
-| `sync-cohorts` | Make discoverable cohort metadata, ownership, internal definitions and lifecycle flags available as records, without member data. | [Sync](/guides/syncs/sync-functions) |
-| `sync-event-categories` | Make the connected project's event category IDs and names available as taxonomy records. | [Sync](/guides/syncs/sync-functions) |
-| `sync-event-properties` | Shared event-property definitions and event-specific definitions available through visible event types, including validation rules and governance classifications. | [Sync](/guides/syncs/sync-functions) |
-| `sync-event-type-usage` | Visible event types with their current-week occurrence totals, display names, and visibility flags. Records represent event types, not occurrences. | [Sync](/guides/syncs/sync-functions) |
-| `sync-event-types` | Visible event-type taxonomy definitions, including documentation, category, ownership, tags, and visibility settings. This is not a complete inventory of hidden events. | [Sync](/guides/syncs/sync-functions) |
-| `sync-events` | The connected project's exported analytics events, with stable event identity, normalized instants, exact numeric identifiers and structured event, user and group properties. | [Sync](/guides/syncs/sync-functions) |
-| `sync-group-properties` | Shared group-property tracking-plan definitions, or definitions associated with one configured group type. | [Sync](/guides/syncs/sync-functions) |
-| `sync-user-deletion-jobs` | Scheduled privacy-deletion jobs for the connected project, including lifecycle state and per-user request audit details. | [Sync](/guides/syncs/sync-functions) |
-| `sync-user-properties` | Visible user-property taxonomy definitions with validation, classification, and deletion metadata. These are schemas, not individual user values. | [Sync](/guides/syncs/sync-functions) |
-| `add-cohort-member` | Add one user or group identity to an existing cohort without replacing other members. | [Tool](/guides/tools/customize-tools) |
-| `batch-create-user-deletion-jobs` | Schedule privacy erasure for up to 100 user identities in one project or across the organization. | [Tool](/guides/tools/customize-tools) |
-| `batch-get-user-mappings` | Retrieve incoming and outgoing mappings for up to 100 external user IDs in one native lookup. | [Tool](/guides/tools/customize-tools) |
-| `batch-remove-user-mappings` | Submit removal of current identity mappings for up to 100 external source user IDs in one native request. | [Tool](/guides/tools/customize-tools) |
-| `batch-update-annotation-categories` | Assign one category to multiple annotations, replacing their existing category associations through a native batch operation. | [Tool](/guides/tools/customize-tools) |
-| `batch-update-cohort-members` | Incrementally add and remove multiple identities in one cohort with the native membership operation. | [Tool](/guides/tools/customize-tools) |
-| `create-annotation` | Create a chart-specific or project-wide annotation for an instant or time range. | [Tool](/guides/tools/customize-tools) |
-| `create-annotation-category` | Create a named project annotation category. | [Tool](/guides/tools/customize-tools) |
-| `create-channel-classifier` | Create a named classifier using an ordered structured rule table and evaluation configuration. | [Tool](/guides/tools/customize-tools) |
-| `create-cohort-export` | Start an asynchronous export of a discoverable cohort's members and selected user properties. | [Tool](/guides/tools/customize-tools) |
-| `create-event-category` | Create an event category in the connected project's taxonomy. | [Tool](/guides/tools/customize-tools) |
-| `create-event-property` | Create a shared event property or an event-specific definition or override with validation and governance metadata. | [Tool](/guides/tools/customize-tools) |
-| `create-event-type` | Plan an event type and its governance metadata in the connected project's taxonomy. | [Tool](/guides/tools/customize-tools) |
-| `create-release` | Record a product release, optionally displaying it as an annotation on charts. | [Tool](/guides/tools/customize-tools) |
-| `create-user-deletion-job` | Schedule deletion of one user's events and properties from one project or the organization. The deletion runs later and cannot be stopped once locked. | [Tool](/guides/tools/customize-tools) |
-| `delete-annotation` | Delete an annotation from its chart or project scope. The API does not document restoration. | [Tool](/guides/tools/customize-tools) |
-| `delete-annotation-category` | Delete a project annotation category. Restoration and effects on annotations currently using it are not documented. | [Tool](/guides/tools/customize-tools) |
-| `delete-event-category` | Delete a taxonomy event category by ID. Recovery is not documented. | [Tool](/guides/tools/customize-tools) |
-| `delete-event-property` | Delete a shared event-property definition according to its current tracking-plan lifecycle state. | [Tool](/guides/tools/customize-tools) |
-| `delete-event-type` | Delete an event-type taxonomy definition according to its lifecycle state. | [Tool](/guides/tools/customize-tools) |
-| `delete-user-property` | Delete a named user-property taxonomy definition according to its tracking-plan state. This marks ingested definitions deleted or removes planned definitions from the plan; it does not erase an individual's data. | [Tool](/guides/tools/customize-tools) |
-| `download-cohort-export` | Download a completed cohort export's original file bytes, up to 1 MiB, without interpreting its serialization. | [Tool](/guides/tools/customize-tools) |
-| `get-agent-resource-catalog` | Retrieve the public Agentic Resource Discovery catalog of Amplitude MCP servers, skills, and APIs as structured JSON. | [Tool](/guides/tools/customize-tools) |
-| `get-annotation` | Get one chart-specific or project-wide annotation by identifier. | [Tool](/guides/tools/customize-tools) |
-| `get-annotation-category` | Get one annotation category by its project-scoped identifier. | [Tool](/guides/tools/customize-tools) |
-| `get-api-specification` | Retrieve the public OpenAPI document for integration discovery and schema inspection. | [Tool](/guides/tools/customize-tools) |
-| `get-average-session-length` | Get daily average session durations in seconds over an inclusive project-calendar date range. | [Tool](/guides/tools/customize-tools) |
-| `get-average-sessions-per-user` | Retrieve daily average sessions per user for an inclusive date range in the project's time zone. | [Tool](/guides/tools/customize-tools) |
-| `get-channel-classifier` | Get a classifier's complete reusable rule table by its stable name. | [Tool](/guides/tools/customize-tools) |
-| `get-chart-results` | Get parsed results from an existing saved chart using its definition at call time, including Data Table charts. | [Tool](/guides/tools/customize-tools) |
-| `get-cohort` | Get one discoverable cohort's metadata and definition by its cohort ID, without exporting members. | [Tool](/guides/tools/customize-tools) |
-| `get-cohort-download-usage` | Get current monthly cohort-download usage, limit and reset instant for the connected project. | [Tool](/guides/tools/customize-tools) |
-| `get-cohort-export` | Get the current status of a previously requested cohort export. | [Tool](/guides/tools/customize-tools) |
-| `get-event-category` | Get an event category's ID and name using its exact category name. | [Tool](/guides/tools/customize-tools) |
-| `get-event-property` | Retrieve one event-property definition by exact name in shared or event-specific scope. | [Tool](/guides/tools/customize-tools) |
-| `get-event-segmentation` | Get event metrics over time with filters, comparison segments, grouping, formulas, and rolling calculations. | [Tool](/guides/tools/customize-tools) |
-| `get-event-type` | Retrieve a taxonomy event-type definition by its exact name. | [Tool](/guides/tools/customize-tools) |
-| `get-funnel-analysis` | Get funnel conversion, drop-off, transition durations, daily results, and available histograms for a sequence of events. | [Tool](/guides/tools/customize-tools) |
-| `get-group-property` | Get a shared or group-type-specific group-property definition by name. | [Tool](/guides/tools/customize-tools) |
-| `get-realtime-active-users` | Get today's and yesterday's active-user comparisons at five-minute granularity in the project's timezone. | [Tool](/guides/tools/customize-tools) |
-| `get-retention-analysis` | Get N-day, unbounded, or bracket retention for starting and returning actions, preserving cohort completeness and deduplicated aggregates. | [Tool](/guides/tools/customize-tools) |
-| `get-revenue-lifetime-value` | Get lifetime revenue metrics for new-user cohorts, including daily-age values, user counts, paid-user counts, and amounts. | [Tool](/guides/tools/customize-tools) |
-| `get-site-index` | Retrieve the concise or expanded public site index for page discovery. | [Tool](/guides/tools/customize-tools) |
-| `get-user` | Get a known Amplitude user's profile, identity aliases, and lifetime activity statistics. | [Tool](/guides/tools/customize-tools) |
-| `get-user-composition` | Get unique-user counts across values of a user property for an inclusive project-calendar date range. | [Tool](/guides/tools/customize-tools) |
-| `get-user-counts` | Get active or new user counts over time, optionally filtered into comparison segments and grouped by user properties. | [Tool](/guides/tools/customize-tools) |
-| `get-user-mappings` | Retrieve incoming and outgoing identity mappings involving one external user ID. | [Tool](/guides/tools/customize-tools) |
-| `get-user-profile` | Retrieve selected user properties, tracked cohort IDs, recommendations, computations, and prediction propensities for a known user or device. Requires Enterprise and is unavailable in the EU region. | [Tool](/guides/tools/customize-tools) |
-| `get-user-property` | Get a user-property taxonomy definition by name, optionally including a deleted definition. This reads schema metadata, not a particular user's property values. | [Tool](/guides/tools/customize-tools) |
-| `import-cohort` | Create a cohort from supplied identifiers, or validate the proposed import without saving. | [Tool](/guides/tools/customize-tools) |
-| `list-annotation-categories` | List the project's annotation categories, optionally matching one category name. | [Tool](/guides/tools/customize-tools) |
-| `list-annotations` | List project annotations with optional chart, category-name, and time-boundary filters. | [Tool](/guides/tools/customize-tools) |
-| `list-channel-classifiers` | List every channel classifier and its complete rule definition in the connected project. | [Tool](/guides/tools/customize-tools) |
-| `list-cohorts` | List discoverable project cohorts with their definitions, ownership, size and lifecycle flags. | [Tool](/guides/tools/customize-tools) |
-| `list-event-categories` | List the connected project's event category IDs and names. | [Tool](/guides/tools/customize-tools) |
-| `list-event-properties` | List shared event properties or properties associated with one exact event type. | [Tool](/guides/tools/customize-tools) |
-| `list-event-type-usage` | List visible event types with current-week totals and visibility settings, not individual event occurrences. | [Tool](/guides/tools/customize-tools) |
-| `list-event-types` | List visible taxonomy event types, optionally including deleted definitions. Hidden events are excluded by Amplitude. | [Tool](/guides/tools/customize-tools) |
-| `list-group-properties` | List shared group-property definitions or definitions associated with a chosen group type. | [Tool](/guides/tools/customize-tools) |
-| `list-user-activity` | Read one page of a user's event occurrences with opaque continuation and provider-preserved event content. | [Tool](/guides/tools/customize-tools) |
-| `list-user-deletion-jobs` | List privacy deletion jobs scheduled within a date range of at most six calendar months for the connected project. | [Tool](/guides/tools/customize-tools) |
-| `list-user-properties` | List visible user-property taxonomy definitions, optionally including deleted definitions. This does not retrieve individual users' values. | [Tool](/guides/tools/customize-tools) |
-| `remove-cohort-member` | Remove one user or group association from a cohort without deleting the user or group. | [Tool](/guides/tools/customize-tools) |
-| `remove-event-property-from-event-type` | Remove a property from one event type without requesting deletion of its shared definition. | [Tool](/guides/tools/customize-tools) |
-| `remove-user-from-deletion-job` | Remove an Amplitude ID from an editable scheduled privacy-deletion job, revoking that user's pending erasure. | [Tool](/guides/tools/customize-tools) |
-| `restore-event-property` | Restore a deleted shared event property or a deleted property for a specified event type. | [Tool](/guides/tools/customize-tools) |
-| `restore-event-type` | Restore an existing deleted event type in the connected project's tracking plan. | [Tool](/guides/tools/customize-tools) |
-| `restore-user-property` | Restore a user-property taxonomy definition marked deleted. This recovers its taxonomy lifecycle state, not previously erased individual-user data. | [Tool](/guides/tools/customize-tools) |
-| `search-users` | Find users by Amplitude ID, device ID, user ID, or user-ID prefix. | [Tool](/guides/tools/customize-tools) |
-| `update-annotation` | Partially update an annotation's title, details, times, category, or chart scope. Null endAt removes the range end; null chartId makes it project-wide. | [Tool](/guides/tools/customize-tools) |
-| `update-annotation-category` | Rename an annotation category while preserving its identifier. | [Tool](/guides/tools/customize-tools) |
-| `update-channel-classifier` | Replace an existing classifier's complete rule definition and optionally replace its label and description. | [Tool](/guides/tools/customize-tools) |
-| `update-event-category` | Replace an event category's name while retaining its category ID. | [Tool](/guides/tools/customize-tools) |
-| `update-event-property` | Partially update or rename an event-property definition and control shared versus event-specific overrides. | [Tool](/guides/tools/customize-tools) |
-| `update-event-type` | Partially modify an event type's name, category, documentation, activity, visibility, tags, or owner. | [Tool](/guides/tools/customize-tools) |
-| `update-group` | Set, initialize, increment, append, prepend or remove properties on one group instance. | [Tool](/guides/tools/customize-tools) |
-| `update-user-profile` | Associate a user ID with a device or modify one user's default and custom profile properties without sending an event. Supports setting, clearing, arithmetic, and list operations; changes apply to future events, not historical ones. | [Tool](/guides/tools/customize-tools) |
-| `update-user-property` | Partially update a user-property taxonomy definition's name, validation rules, description, chart visibility, or data-access classifications. This does not change property values on individual users. | [Tool](/guides/tools/customize-tools) |
-| `upload-event` | Upload one analytics event with ordinary JSON properties, identity, event time and optional session, revenue and device context. | [Tool](/guides/tools/customize-tools) |
+| `batch-events` | Send batched events to Amplitude in bulk. | [Tool](/guides/tools/customize-tools) |
+| `bulk-update-annotation-categories` | Assign an annotation category to multiple annotations. | [Tool](/guides/tools/customize-tools) |
+| `create-annotation-category` | Create an annotation category. | [Tool](/guides/tools/customize-tools) |
+| `create-annotation` | Create a chart annotation. | [Tool](/guides/tools/customize-tools) |
+| `create-event-category` | Create an event category in Amplitude taxonomy. | [Tool](/guides/tools/customize-tools) |
+| `create-event-property` | Create an event property in taxonomy. | [Tool](/guides/tools/customize-tools) |
+| `create-event-type` | Create a taxonomy event type. | [Tool](/guides/tools/customize-tools) |
+| `create-release` | Create a release marker in Amplitude. | [Tool](/guides/tools/customize-tools) |
+| `create-user-deletion-job` | Create a user privacy deletion job. | [Tool](/guides/tools/customize-tools) |
+| `create-user-property` | Create a user property in taxonomy. | [Tool](/guides/tools/customize-tools) |
+| `delete-annotation-category` | Delete an annotation category | [Tool](/guides/tools/customize-tools) |
+| `delete-annotation` | Delete a chart annotation | [Tool](/guides/tools/customize-tools) |
+| `delete-event-category` | Delete an event category | [Tool](/guides/tools/customize-tools) |
+| `delete-event-property` | Delete an event property in taxonomy. | [Tool](/guides/tools/customize-tools) |
+| `delete-event-type` | Delete a taxonomy event type. | [Tool](/guides/tools/customize-tools) |
+| `delete-user-from-deletion-job` | Remove an Amplitude ID from a deletion job | [Tool](/guides/tools/customize-tools) |
+| `delete-user-property` | Delete a user property in taxonomy. | [Tool](/guides/tools/customize-tools) |
+| `download-cohort` | Download cohort members | [Tool](/guides/tools/customize-tools) |
+| `export-events` | Start or retrieve bounded event export | [Tool](/guides/tools/customize-tools) |
+| `get-active-user-counts` | Get active or new user counts over a date range. | [Tool](/guides/tools/customize-tools) |
+| `get-annotation-category` | Retrieve an annotation category. | [Tool](/guides/tools/customize-tools) |
+| `get-annotation` | Retrieve a chart annotation. | [Tool](/guides/tools/customize-tools) |
+| `get-average-session-length` | Get average session length in seconds per day. | [Tool](/guides/tools/customize-tools) |
+| `get-cohort` | Retrieve cohort metadata. | [Tool](/guides/tools/customize-tools) |
+| `get-event-category` | Retrieve an event category from Amplitude taxonomy. | [Tool](/guides/tools/customize-tools) |
+| `get-event-property` | Retrieve an event property in taxonomy. | [Tool](/guides/tools/customize-tools) |
+| `get-event-segmentation` | Query event metrics with segmentation, optionally comparing up to two events. | [Tool](/guides/tools/customize-tools) |
+| `get-event-type` | Retrieve a taxonomy event type. | [Tool](/guides/tools/customize-tools) |
+| `get-events-summary` | Get the current week's tracked events with totals, uniques, and %DAU. | [Tool](/guides/tools/customize-tools) |
+| `get-funnel-analysis` | Get funnel drop-off and conversion rates across a sequence of events. | [Tool](/guides/tools/customize-tools) |
+| `get-group-property` | Retrieve a group property in taxonomy. | [Tool](/guides/tools/customize-tools) |
+| `get-realtime-active-users` | Get active user counts at 5-minute granularity for the last two days. | [Tool](/guides/tools/customize-tools) |
+| `get-retention-analysis` | Get user retention between a starting action and a returning action. | [Tool](/guides/tools/customize-tools) |
+| `get-revenue-ltv` | Get lifetime value metrics for new users over a date range. | [Tool](/guides/tools/customize-tools) |
+| `get-session-length-distribution` | Get session counts bucketed by predefined length periods. | [Tool](/guides/tools/customize-tools) |
+| `get-sessions-per-user` | Get average number of sessions per user per day. | [Tool](/guides/tools/customize-tools) |
+| `get-user-activity` | Get a user's event history and summary by Amplitude ID. | [Tool](/guides/tools/customize-tools) |
+| `get-user-composition` | Get the distribution of users across the values of a user or group property. | [Tool](/guides/tools/customize-tools) |
+| `get-user-deletion-jobs` | List user privacy deletion jobs in a date range. | [Tool](/guides/tools/customize-tools) |
+| `get-user-property` | Retrieve a user property in taxonomy. | [Tool](/guides/tools/customize-tools) |
+| `group-identify` | Update group properties | [Tool](/guides/tools/customize-tools) |
+| `identify-user` | Update user properties | [Tool](/guides/tools/customize-tools) |
+| `list-annotation-categories` | List annotation categories. | [Tool](/guides/tools/customize-tools) |
+| `list-annotations` | List chart annotations. | [Tool](/guides/tools/customize-tools) |
+| `list-cohorts` | List cohorts. | [Tool](/guides/tools/customize-tools) |
+| `list-event-categories` | List event categories from Amplitude taxonomy | [Tool](/guides/tools/customize-tools) |
+| `list-event-properties` | List event properties in taxonomy. | [Tool](/guides/tools/customize-tools) |
+| `list-event-types` | List taxonomy event types | [Tool](/guides/tools/customize-tools) |
+| `list-group-properties` | List group properties in taxonomy. | [Tool](/guides/tools/customize-tools) |
+| `list-user-properties` | List user properties in taxonomy | [Tool](/guides/tools/customize-tools) |
+| `query-chart` | Query a chart result by ID. | [Tool](/guides/tools/customize-tools) |
+| `restore-event-property` | Restore a deleted event property in taxonomy. | [Tool](/guides/tools/customize-tools) |
+| `restore-event-type` | Restore a deleted taxonomy event type. | [Tool](/guides/tools/customize-tools) |
+| `restore-user-property` | Restore a deleted user property in taxonomy. | [Tool](/guides/tools/customize-tools) |
+| `search-users` | Search for users by Amplitude ID, device ID, user ID, or user ID prefix. | [Tool](/guides/tools/customize-tools) |
+| `track-event` | Send an event to Amplitude. | [Tool](/guides/tools/customize-tools) |
+| `update-annotation-category` | Update an annotation category | [Tool](/guides/tools/customize-tools) |
+| `update-annotation` | Update a chart annotation. | [Tool](/guides/tools/customize-tools) |
+| `update-event-category` | Update an event category. | [Tool](/guides/tools/customize-tools) |
+| `update-event-property` | Update an event property in taxonomy. | [Tool](/guides/tools/customize-tools) |
+| `update-event-type` | Update a taxonomy event type. | [Tool](/guides/tools/customize-tools) |
+| `update-group-property` | Update a group property in taxonomy. | [Tool](/guides/tools/customize-tools) |
+| `update-user-property` | Update a user property in taxonomy. | [Tool](/guides/tools/customize-tools) |
+| `annotation-categories` | Sync Amplitude annotation categories. | [Sync](/guides/syncs/sync-functions) |
+| `annotations` | Sync Amplitude chart annotations. | [Sync](/guides/syncs/sync-functions) |
+| `cohort-members` | Sync cohort members. | [Sync](/guides/syncs/sync-functions) |
+| `cohorts` | Sync cohorts. | [Sync](/guides/syncs/sync-functions) |
+| `event-categories` | Sync Amplitude taxonomy event categories | [Sync](/guides/syncs/sync-functions) |
+| `event-properties` | Sync Amplitude taxonomy event properties | [Sync](/guides/syncs/sync-functions) |
+| `event-types` | Sync Amplitude taxonomy event types | [Sync](/guides/syncs/sync-functions) |
+| `events-export` | Sync events export. | [Sync](/guides/syncs/sync-functions) |
+| `group-properties` | Sync Amplitude taxonomy group properties | [Sync](/guides/syncs/sync-functions) |
+| `user-properties` | Sync Amplitude taxonomy user properties. | [Sync](/guides/syncs/sync-functions) |

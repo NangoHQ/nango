@@ -2,63 +2,45 @@
 
 | Function name | Description | Type |
 | - | - | - |
-| `sync-branches` | Make a configured repository's branch records available with target commits and merge-strategy metadata. | [Sync](/guides/syncs/sync-functions) |
-| `sync-commits` | Make a configured repository's commits available as records, preserving messages, Git authorship, commit dates, and parent identities across its branches and tags. | [Sync](/guides/syncs/sync-functions) |
-| `sync-deployments` | Deployments across repositories in a configured workspace, with environment and release context. | [Sync](/guides/syncs/sync-functions) |
-| `sync-pipelines` | Pipeline run records for a configured repository, including source revision, progress, result and build usage. | [Sync](/guides/syncs/sync-functions) |
-| `sync-projects` | Make all accessible projects in a configured workspace available as normalized records, including identity, visibility, descriptive metadata, and signed-commit enforcement. | [Sync](/guides/syncs/sync-functions) |
-| `sync-pull-request-comments` | Pull request comments and replies across all accessible repositories in a configured workspace, with original text, code anchors and resolution metadata. | [Sync](/guides/syncs/sync-functions) |
-| `sync-pull-requests` | Pull requests across all accessible repositories in a configured workspace, including lifecycle, branches, original text and review participants. | [Sync](/guides/syncs/sync-functions) |
-| `sync-repositories` | Repository metadata owned by a configured workspace, including identity, access settings, project, parent fork and clone locations. | [Sync](/guides/syncs/sync-functions) |
-| `sync-workspace-memberships` | Make a selected workspace's memberships and available workspace roles available as relationship records. | [Sync](/guides/syncs/sync-functions) |
-| `sync-workspaces` | Make accessible workspaces available as identity and policy records, including the connected user's administrator status when supplied. | [Sync](/guides/syncs/sync-functions) |
-| `add-pull-request-approval` | Record the connected user's approval of a pull request without merging it. | [Tool](/guides/tools/customize-tools) |
-| `add-pull-request-change-request` | Mark the connected user's pull request review as requesting changes. | [Tool](/guides/tools/customize-tools) |
-| `cancel-pipeline` | Signal a pipeline and all of its unfinished steps to stop. | [Tool](/guides/tools/customize-tools) |
-| `create-branch` | Create a branch pointing to an existing repository commit or branch target. | [Tool](/guides/tools/customize-tools) |
-| `create-commit` | Create one commit containing file additions, full replacements or deletions, optionally on a new branch. Rename a file by deleting its old path and writing its content at the new path in the same commit. | [Tool](/guides/tools/customize-tools) |
-| `create-pipeline` | Start a repository pipeline for a reference, a pinned revision, or a commit, and return the accepted run without waiting for completion. | [Tool](/guides/tools/customize-tools) |
-| `create-project` | Create a workspace project with its name, key, visibility, description, avatar, and optional signed-commit requirement. | [Tool](/guides/tools/customize-tools) |
-| `create-pull-request` | Create a pull request as the connected user, with source, destination, reviewer and draft choices. | [Tool](/guides/tools/customize-tools) |
-| `create-pull-request-comment` | Create a global, file-level, single-line or multiline pull request comment as the connected user. | [Tool](/guides/tools/customize-tools) |
-| `create-pull-request-merge` | Start merging a pull request, or add it to its destination's merge queue. Return promptly with a merge task identifier when completion is asynchronous. | [Tool](/guides/tools/customize-tools) |
-| `create-repository` | Create a Git repository in a workspace with explicit privacy and optional project and feature settings. | [Tool](/guides/tools/customize-tools) |
-| `create-tag` | Create an annotated repository tag for an existing commit, with an optional annotation message. | [Tool](/guides/tools/customize-tools) |
-| `delete-branch` | Delete a repository branch reference. Bitbucket does not allow deleting the main branch. | [Tool](/guides/tools/customize-tools) |
-| `get-branch` | Get a branch by its short name, including its target commit and available merge strategies. | [Tool](/guides/tools/customize-tools) |
-| `get-commit` | Get a repository commit with its message, authorship, parents, and review participants when available. | [Tool](/guides/tools/customize-tools) |
-| `get-commit-diff` | Get bounded original Git-style diff bytes for one commit against its first parent, or for a source/destination comparison. | [Tool](/guides/tools/customize-tools) |
-| `get-current-user` | Get the Bitbucket user profile associated with the connection. | [Tool](/guides/tools/customize-tools) |
-| `get-pipeline` | Get one repository pipeline execution, including progress, target, timing, configuration sources and visible variables. | [Tool](/guides/tools/customize-tools) |
-| `get-pipeline-step-log` | Read a bounded UTF-8 text segment of a pipeline step's build log or a selected service-container log. | [Tool](/guides/tools/customize-tools) |
-| `get-project` | Get a workspace project's identity, descriptive metadata, visibility, and signed-commit setting by key. | [Tool](/guides/tools/customize-tools) |
-| `get-pull-request` | Get a pull request's original text, lifecycle, branch context, reviewers and review participation. | [Tool](/guides/tools/customize-tools) |
-| `get-pull-request-diff` | Get a bounded Git-style diff preserving original repository file bytes and encoding. | [Tool](/guides/tools/customize-tools) |
-| `get-repository` | Get one repository's metadata, feature settings and clone locations. | [Tool](/guides/tools/customize-tools) |
-| `get-repository-file` | Get a file's metadata and optionally UTF-8 text or provider-rendered markup at a revision. | [Tool](/guides/tools/customize-tools) |
-| `get-user` | Get a known personal user's public profile while respecting profile privacy. | [Tool](/guides/tools/customize-tools) |
-| `get-workspace` | Get a workspace's identity, visibility and forking policies, and available timestamps. | [Tool](/guides/tools/customize-tools) |
-| `list-branches` | List one page of open repository branches and their target commit and merge-strategy metadata. | [Tool](/guides/tools/customize-tools) |
-| `list-commit-statuses` | List one page of status records for a commit, optionally constrained by ref name, a Bitbucket query, and ordering. | [Tool](/guides/tools/customize-tools) |
-| `list-commits` | List one page of repository history, optionally selecting revision histories, excluding reachable commits, or restricting changes to a file or directory. | [Tool](/guides/tools/customize-tools) |
-| `list-deployments` | List one page of repository deployments with environment, progress-state discriminator and release context. | [Tool](/guides/tools/customize-tools) |
-| `list-pipeline-steps` | List one page of a pipeline execution's steps with progress, image, commands and timing. | [Tool](/guides/tools/customize-tools) |
-| `list-pipelines` | List one page of repository pipeline runs with source, creator, trigger and status filters. | [Tool](/guides/tools/customize-tools) |
-| `list-projects` | List one page of a workspace's projects, including identity, visibility and descriptive metadata. | [Tool](/guides/tools/customize-tools) |
-| `list-pull-request-activity` | List one page of pull request comments, updates, approvals and change-request activity. | [Tool](/guides/tools/customize-tools) |
-| `list-pull-request-comments` | List one page of global comments, code comments and replies with original text and thread context. | [Tool](/guides/tools/customize-tools) |
-| `list-pull-request-commits` | List one page of commits proposed for merging into a pull request's destination branch. | [Tool](/guides/tools/customize-tools) |
-| `list-pull-request-file-changes` | List one page of changed files, change types and added/removed line counts for a pull request. | [Tool](/guides/tools/customize-tools) |
-| `list-pull-requests` | List one page of repository pull requests, with optional lifecycle filters and provider query and sorting expressions. | [Tool](/guides/tools/customize-tools) |
-| `list-repositories` | List one page of repositories owned by a workspace, optionally filtered by attributes or the connected user's role. | [Tool](/guides/tools/customize-tools) |
-| `list-repository-directory` | List one page of files and directories at a revision, or browse the main branch without first resolving its name. | [Tool](/guides/tools/customize-tools) |
-| `list-tags` | List one page of repository tags with target commits and available annotation metadata. | [Tool](/guides/tools/customize-tools) |
-| `list-workspace-memberships` | List one page of workspace memberships, optionally matching up to 90 email addresses. Email matching requires workspace administrator authority. | [Tool](/guides/tools/customize-tools) |
-| `list-workspace-user-pull-requests` | List one page of pull requests authored by a user across a workspace, defaulting to open requests. | [Tool](/guides/tools/customize-tools) |
-| `list-workspaces` | List one page of workspaces accessible to the connected user, including their administrator status. | [Tool](/guides/tools/customize-tools) |
-| `remove-pull-request-approval` | Retract the connected user's approval without changing other reviewers' decisions. | [Tool](/guides/tools/customize-tools) |
-| `reply-pull-request-comment` | Reply in an existing pull request comment thread as the connected user. | [Tool](/guides/tools/customize-tools) |
-| `update-pull-request` | Partially modify an open pull request's title, description, branches, reviewers, draft or source-branch setting. | [Tool](/guides/tools/customize-tools) |
-| `update-pull-request-state-to-declined` | Decline a pull request without merging its changes. | [Tool](/guides/tools/customize-tools) |
-| `update-repository` | Partially modify an existing repository's metadata, privacy, project, main branch and feature settings. Renaming can change its URL. | [Tool](/guides/tools/customize-tools) |
-| `upsert-commit-status` | Publish a build status for a commit, creating a new key or overwriting the existing status with that key. | [Tool](/guides/tools/customize-tools) |
+| `create-branch` | Create a branch in a repository | [Tool](/guides/tools/customize-tools) |
+| `create-pr-comment` | Add a comment to a pull request | [Tool](/guides/tools/customize-tools) |
+| `create-project` | Create a project in a workspace | [Tool](/guides/tools/customize-tools) |
+| `create-pull-request` | Create a pull request. | [Tool](/guides/tools/customize-tools) |
+| `create-repository` | Create a repository in a workspace. | [Tool](/guides/tools/customize-tools) |
+| `create-webhook` | Create a webhook on a repository | [Tool](/guides/tools/customize-tools) |
+| `decline-pull-request` | Decline (reject) a pull request. | [Tool](/guides/tools/customize-tools) |
+| `delete-branch` | Delete a branch from a repository | [Tool](/guides/tools/customize-tools) |
+| `delete-repository` | Delete a repository. | [Tool](/guides/tools/customize-tools) |
+| `delete-webhook` | Delete a repository webhook | [Tool](/guides/tools/customize-tools) |
+| `get-commit` | Retrieve a single commit. | [Tool](/guides/tools/customize-tools) |
+| `get-current-user` | Retrieve the authenticated user's profile | [Tool](/guides/tools/customize-tools) |
+| `get-project` | Retrieve a project in a workspace. | [Tool](/guides/tools/customize-tools) |
+| `get-repository` | Retrieve a repository. | [Tool](/guides/tools/customize-tools) |
+| `get-workspace` | Retrieve a Bitbucket workspace. | [Tool](/guides/tools/customize-tools) |
+| `list-branches` | List branches for a repository | [Tool](/guides/tools/customize-tools) |
+| `list-commits` | List commits for a repository. | [Tool](/guides/tools/customize-tools) |
+| `list-deployment-environments` | List deployment environments for a repository | [Tool](/guides/tools/customize-tools) |
+| `list-pipelines` | List pipelines for a repository | [Tool](/guides/tools/customize-tools) |
+| `list-pr-activity` | List the activity log for all pull requests in a repository | [Tool](/guides/tools/customize-tools) |
+| `list-pr-comments` | List comments on a pull request | [Tool](/guides/tools/customize-tools) |
+| `list-projects` | List projects in a workspace | [Tool](/guides/tools/customize-tools) |
+| `list-pull-requests` | List pull requests for a repository | [Tool](/guides/tools/customize-tools) |
+| `list-repositories` | List repositories in a workspace | [Tool](/guides/tools/customize-tools) |
+| `list-tags` | List tags for a repository | [Tool](/guides/tools/customize-tools) |
+| `list-watchers` | List users watching a repository | [Tool](/guides/tools/customize-tools) |
+| `list-webhooks` | List webhooks on a repository. | [Tool](/guides/tools/customize-tools) |
+| `list-workspace-members` | List all members of a workspace. | [Tool](/guides/tools/customize-tools) |
+| `list-workspaces` | List workspaces the authenticated user belongs to. | [Tool](/guides/tools/customize-tools) |
+| `merge-pull-request` | Merge a pull request | [Tool](/guides/tools/customize-tools) |
+| `update-project` | Update a workspace project. | [Tool](/guides/tools/customize-tools) |
+| `update-pull-request` | Update a pull request. | [Tool](/guides/tools/customize-tools) |
+| `update-repository` | Update repository metadata. | [Tool](/guides/tools/customize-tools) |
+| `update-webhook` | Update a repository webhook. | [Tool](/guides/tools/customize-tools) |
+| `branches` | Sync branches per repository | [Sync](/guides/syncs/sync-functions) |
+| `commits` | Sync commits per repository | [Sync](/guides/syncs/sync-functions) |
+| `pipelines` | Sync pipeline runs per repository | [Sync](/guides/syncs/sync-functions) |
+| `pull-requests` | Sync pull requests per repository | [Sync](/guides/syncs/sync-functions) |
+| `repositories` | Sync repositories in a workspace | [Sync](/guides/syncs/sync-functions) |
+| `tags` | Sync tags per repository. | [Sync](/guides/syncs/sync-functions) |
+| `workspace-members` | Sync members of a workspace | [Sync](/guides/syncs/sync-functions) |
+| `workspaces` | Sync workspaces the authenticated user belongs to. | [Sync](/guides/syncs/sync-functions) |

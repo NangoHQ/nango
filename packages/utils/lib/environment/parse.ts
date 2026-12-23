@@ -142,6 +142,40 @@ const auditTrailDataPlaneScopesSchema = z
         return [...scopes];
     });
 
+// The email check signup applies, so a listed domain is valid exactly when a signup email can use it.
+const signupEmailSchema = z.string().email();
+
+// A comma-separated list of email domains, lowercased, for the signup allow and block lists. Unset or blank gives an empty list.
+// Anything else must be valid domains: an allow list that parsed to nothing would let every domain in.
+function emailDomainListSchema(name: string) {
+    return z
+        .string()
+        .optional()
+        .transform((s, ctx): string[] => {
+            const value = s?.trim() ?? '';
+            if (value === '') {
+                return [];
+            }
+            const domains = new Set<string>();
+            for (const part of value.split(',')) {
+                const domain = part.trim().toLowerCase();
+                if (domain === '') {
+                    continue;
+                }
+                if (!signupEmailSchema.safeParse(`user@${domain}`).success) {
+                    ctx.addIssue(`Invalid domain in ${name}: ${part}`);
+                    return z.NEVER;
+                }
+                domains.add(domain);
+            }
+            if (domains.size === 0) {
+                ctx.addIssue(`${name} must include at least one domain, or be left unset`);
+                return z.NEVER;
+            }
+            return [...domains];
+        });
+}
+
 const runnerEgressNangoPodSelectorSchema = z
     .string()
     .optional()
@@ -302,24 +336,10 @@ const ENVS_SHAPE = z.object({
     NANGO_DASHBOARD_PASSWORD: z.string().optional(),
     LOCAL_NANGO_USER_ID: z.coerce.number().int().nonnegative().optional(),
     AUTH_ALLOW_SIGNUP: z.stringbool().optional().default(true),
-    AUTH_SIGNUP_BLOCKED_EMAIL_DOMAINS: z
-        .string()
-        .optional()
-        .transform((s, ctx) => {
-            const domains: string[] = [];
-            for (const part of (s ?? '').split(',')) {
-                const domain = part.trim().toLowerCase();
-                if (domain === '') {
-                    continue;
-                }
-                if (!/^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(domain)) {
-                    ctx.addIssue(`Invalid domain in AUTH_SIGNUP_BLOCKED_EMAIL_DOMAINS: ${part.trim()}`);
-                    return z.NEVER;
-                }
-                domains.push(domain);
-            }
-            return domains;
-        }),
+    // Email domains that may create a team when AUTH_ALLOW_SIGNUP is on. Empty allows every domain. Invitations are not affected.
+    AUTH_SIGNUP_ALLOWED_EMAIL_DOMAINS: emailDomainListSchema('AUTH_SIGNUP_ALLOWED_EMAIL_DOMAINS'),
+    // Email domains, and their subdomains, that may not create a team, on top of the public disposable list. Invitations are not affected.
+    AUTH_SIGNUP_BLOCKED_EMAIL_DOMAINS: emailDomainListSchema('AUTH_SIGNUP_BLOCKED_EMAIL_DOMAINS'),
     DEFAULT_USER_ROLE: z.enum(globalRoles).optional().default('administrator'),
     AUTH_SHADOW_CACHE_TTL_MS: z.coerce.number().int().positive().optional().default(60_000), // 1 minute
     // In-process cache of the persist auth context (persist internal-secret route).

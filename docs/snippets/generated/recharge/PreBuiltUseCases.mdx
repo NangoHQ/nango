@@ -1,62 +1,11 @@
+### Customers
+
+| Function name | Description | Type |
+| - | - | - |
+| `customers` | Incrementally fetch all Recharge customers and their subscription details. | [Sync](/guides/syncs/sync-functions) |
+
 ### Others
 
 | Function name | Description | Type |
 | - | - | - |
-| `sync-addresses` | Make customer shipping addresses and their associated order, currency, discount, and shipping-rate settings available as records. | [Sync](/guides/syncs/sync-functions) |
-| `sync-charges` | Make API-accessible Recharge charges available as financial records with amounts, dates, purchase items and discounts. Recharge excludes successful and refunded charges processed more than 90 days ago from API responses. | [Sync](/guides/syncs/sync-functions) |
-| `sync-customers` | Replicated Recharge customer profiles, external identifiers, subscription counts, payment-status flags and credit preference. | [Sync](/guides/syncs/sync-functions) |
-| `sync-discounts` | Make Recharge discount codes, values, availability, restrictions, and timing available as records. | [Sync](/guides/syncs/sync-functions) |
-| `sync-onetimes` | Make Recharge's non-recurring onetime line items, including cancellation flags, product properties, and schedules, available as records. | [Sync](/guides/syncs/sync-functions) |
-| `sync-orders` | Make Recharge order identities, lifecycle states, references, schedules, and transaction totals available as replicated records. | [Sync](/guides/syncs/sync-functions) |
-| `sync-payment-methods` | Make masked Recharge payment method identities, customer ownership, defaults, and validation states available as replicated records. | [Sync](/guides/syncs/sync-functions) |
-| `sync-plans` | Make product selling plans, purchase types, discounts, interval frequencies, and applicability available as replicated records. | [Sync](/guides/syncs/sync-functions) |
-| `sync-products` | Make a Custom store's Recharge product catalog identities, metadata, shipping defaults, and external catalog timestamps available as replicated records. | [Sync](/guides/syncs/sync-functions) |
-| `sync-subscriptions` | Make subscription records available with identity, lifecycle, pricing, interval and schedule data. | [Sync](/guides/syncs/sync-functions) |
-| `add-discount-to-charge` | Apply a discount to a queued charge that does not already have a charge-level or address-level discount. | [Tool](/guides/tools/customize-tools) |
-| `cancel-subscription` | Cancel an active subscription while retaining its record and cancellation reason. | [Tool](/guides/tools/customize-tools) |
-| `create-address` | Create a customer shipping address, with optional order attributes, payment-method association, currency, and shipping-rate overrides. | [Tool](/guides/tools/customize-tools) |
-| `create-credit-adjustment` | Create a credit or debit ledger entry increasing or decreasing an account balance. | [Tool](/guides/tools/customize-tools) |
-| `create-customer` | Create a Recharge customer without payment credentials; this does not create a customer on the ecommerce platform. | [Tool](/guides/tools/customize-tools) |
-| `create-discount` | Create a reusable discount code with its value, availability, application restrictions, and channel settings. | [Tool](/guides/tools/customize-tools) |
-| `create-onetime` | Add a non-recurring product line item to an address's next queued charge or a specified charge schedule. | [Tool](/guides/tools/customize-tools) |
-| `create-subscription` | Create a recurring product subscription for an existing Recharge address. | [Tool](/guides/tools/customize-tools) |
-| `delay-order` | Delay the next queued prepaid order by one subscription interval and shift subsequent orders and charges by the same amount. | [Tool](/guides/tools/customize-tools) |
-| `delete-onetime` | Delete a non-recurring onetime line item without deleting its customer, address, or recurring subscriptions. | [Tool](/guides/tools/customize-tools) |
-| `get-address` | Get a customer's shipping address and its order, payment-method, and shipping-rate settings. | [Tool](/guides/tools/customize-tools) |
-| `get-charge` | Get a financial charge, its current status, amounts, selected purchase items, and discounts. Processed charges older than 90 days are unavailable through this API. | [Tool](/guides/tools/customize-tools) |
-| `get-customer` | Retrieve a customer's profile, subscription counts, payment-status flags and next-charge credit preference. | [Tool](/guides/tools/customize-tools) |
-| `get-customer-credit-summary` | Retrieve a customer's total available credit and currency. | [Tool](/guides/tools/customize-tools) |
-| `get-customer-delivery-schedule` | Retrieve projected customer deliveries with projected orders and line items within a future window of up to 365 days. | [Tool](/guides/tools/customize-tools) |
-| `get-discount` | Get a discount's value, availability, restrictions, and channel settings by ID. | [Tool](/guides/tools/customize-tools) |
-| `get-order` | Retrieve an order with its line items, addresses, schedule, and financial totals. | [Tool](/guides/tools/customize-tools) |
-| `get-payment-method` | Retrieve a payment method's masked payment details, billing address, and validation state. | [Tool](/guides/tools/customize-tools) |
-| `get-plan` | Retrieve one plan's purchase, discount, availability, and subscription configuration. | [Tool](/guides/tools/customize-tools) |
-| `get-product` | Retrieve one product from a Custom Recharge catalog, including options, variants, prices, and images. | [Tool](/guides/tools/customize-tools) |
-| `get-subscription` | Get a subscription's lifecycle, product, pricing, interval, and charge-schedule information. | [Tool](/guides/tools/customize-tools) |
-| `list-addresses` | List one page of customer shipping addresses, optionally filtered by customer, discount, activity, or modification time. | [Tool](/guides/tools/customize-tools) |
-| `list-charges` | List one page of charges with customer, purchase-item, discount, status, and date filters. Processed-charge history is limited to 90 days. | [Tool](/guides/tools/customize-tools) |
-| `list-credit-accounts` | List one page of credit accounts, optionally by customer and inclusive expiration range. | [Tool](/guides/tools/customize-tools) |
-| `list-customers` | List one page of customers, with optional exact email, external ID, ID-list or timestamp-range filters. | [Tool](/guides/tools/customize-tools) |
-| `list-discounts` | Browse one page of discounts, optionally finding a code or filtering by availability, type, IDs, or date bounds. | [Tool](/guides/tools/customize-tools) |
-| `list-onetimes` | Browse a page of non-recurring line items, with customer, address, variant, cancellation, ID, and time filters. | [Tool](/guides/tools/customize-tools) |
-| `list-orders` | List one page of orders, optionally narrowed by customer, charge, address, lifecycle, or time range. | [Tool](/guides/tools/customize-tools) |
-| `list-payment-methods` | List one page of payment methods, optionally for a customer or address, without exposing processor tokens. | [Tool](/guides/tools/customize-tools) |
-| `list-plans` | List one page of selling plans with purchase type, discount, product, and interval settings. | [Tool](/guides/tools/customize-tools) |
-| `list-products` | List one page of a Custom store's Recharge product catalog. | [Tool](/guides/tools/customize-tools) |
-| `list-subscriptions` | Browse one filtered page of subscriptions by customer, address, product variant, status, or date bounds. | [Tool](/guides/tools/customize-tools) |
-| `move-subscription-to-address` | Associate an existing subscription with another Recharge address, optionally changing its next charge schedule. | [Tool](/guides/tools/customize-tools) |
-| `process-charge` | Process a queued or error charge using its existing payment setup. Requires Recharge Plus and processing API enablement. | [Tool](/guides/tools/customize-tools) |
-| `refund-charge` | Refund a charge fully or partially, optionally returning a fully refunded charge to dunning after remote order-submission failure. Supported for Recharge-hosted BigCommerce, Custom and Shopify integrations, not Shopify-hosted checkout. | [Tool](/guides/tools/customize-tools) |
-| `remove-discount-from-charge` | Remove a charge-level discount association without deleting the discount resource or changing an address-level discount. | [Tool](/guides/tools/customize-tools) |
-| `restore-subscription` | Reactivate a cancelled subscription and clear its cancellation metadata. | [Tool](/guides/tools/customize-tools) |
-| `skip-charge` | Skip an upcoming charge, optionally selecting the purchase items within it to skip. | [Tool](/guides/tools/customize-tools) |
-| `skip-subscription-future-charge` | Skip a future subscription schedule date for which no containing charge exists yet. | [Tool](/guides/tools/customize-tools) |
-| `unskip-charge` | Return skipped charge items to the charge's processing lifecycle when eligible. | [Tool](/guides/tools/customize-tools) |
-| `update-address` | Partially update an existing shipping address, its order settings, associated payment method, discount, or shipping-rate override. | [Tool](/guides/tools/customize-tools) |
-| `update-customer` | Partially update profile details, platform identifiers, tax status, or next-charge credit preference. | [Tool](/guides/tools/customize-tools) |
-| `update-discount` | Partially update a discount's value, availability, timing, or redemption restrictions. | [Tool](/guides/tools/customize-tools) |
-| `update-onetime` | Partially update an onetime's product details, quantity, price, properties, address association, or scheduled execution. | [Tool](/guides/tools/customize-tools) |
-| `update-order` | Partially update an order's status, schedule, addresses, customer details, external reference, or existing prepaid line properties. | [Tool](/guides/tools/customize-tools) |
-| `update-payment-method` | Update a payment method's customer-default flag, billing address, payment type, or stored processor reference. | [Tool](/guides/tools/customize-tools) |
-| `update-subscription` | Partially modify subscription quantity, price, product variant, fulfillment, custom properties, or recurring intervals. | [Tool](/guides/tools/customize-tools) |
-| `update-subscription-next-charge-date` | Change a subscription's next charge calendar date, optionally recording that change as a pause and attaching event attributes. | [Tool](/guides/tools/customize-tools) |
+| `upsert-customers` | Upsert a customer in Recharge | [Tool](/guides/tools/customize-tools) |

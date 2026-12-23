@@ -4,7 +4,7 @@ import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 
 import db from '@nangohq/database';
 import { sandboxApiKeyService } from '@nangohq/sandbox';
-import { catalogStore, customerKeyService, remoteFileService, seeders } from '@nangohq/shared';
+import { customerKeyService, remoteFileService, seeders, updatePlanByTeam } from '@nangohq/shared';
 
 import { isError, isSuccess, runServer, shouldBeProtected } from '../../utils/tests.js';
 
@@ -274,6 +274,105 @@ describe('functions public API', () => {
         expect(res.json.error.code).toBe('invalid_body');
     });
 
+    describe('without custom code access', () => {
+        const code = 'export default {}';
+        const gatedRoutes = [
+            // Empty code stops at validation once the gate opens, so the test never reaches the compiler.
+            { path: '/functions/compile', body: { code: '' } },
+            { path: '/functions/dryruns', body: { integration_id: 'github', function_type: 'sync', code, connection_id: 'conn' } },
+            { path: '/functions/deployments', body: { type: 'function', integration_id: 'github', function_name: 'syncIssues', function_type: 'sync', code } },
+            { path: '/functions/deployments/bundle/preview', body: {} },
+            { path: '/functions/deployments/bundle', body: {} },
+            { path: '/sync/deploy/confirmation', body: {} },
+            { path: '/sync/deploy', body: {} }
+        ];
+
+        it.each(gatedRoutes)('opens POST $path as soon as access is given', async ({ path, body }) => {
+            const { account, apiKey } = await seeders.seedAccountEnvAndUser({ plan: { can_use_custom_code: false } });
+            const send = () => api.fetch(path as '/functions/compile', { method: 'POST', token: apiKey.secret, body: body as { code: string } });
+
+            const blocked = await send();
+            isError(blocked.json);
+            expect(blocked.json.error.code).toBe('custom_code_not_enabled');
+
+            await updatePlanByTeam(db.knex, { account_id: account.id, can_use_custom_code: true });
+
+            const allowed = await send();
+            isError(allowed.json);
+            expect(['invalid_body', 'integration_not_found']).toContain(allowed.json.error.code);
+        });
+
+        it.each(gatedRoutes)('reports a missing scope before missing access on POST $path', async ({ path, body }) => {
+            const seed = await seeders.seedAccountEnvAndUser({ plan: { can_use_custom_code: false } });
+            const { secret } = await createApiKeyWithScopes(seed, ['environment:mcp']);
+
+            const res = await api.fetch(path as '/functions/compile', { method: 'POST', token: secret, body: body as { code: string } });
+
+            expect(res.res.status).toBe(403);
+            isError(res.json);
+            expect(res.json.error.code).toBe('forbidden');
+        });
+
+        it('starts no job for a blocked dry run or deployment', async () => {
+            const { env, apiKey } = await seeders.seedAccountEnvAndUser({ plan: { can_use_custom_code: false } });
+            await seeders.createConfigSeed(env, 'github', 'github');
+
+            for (const { path, body } of gatedRoutes) {
+                await api.fetch(path as '/functions/compile', { method: 'POST', token: apiKey.secret, body: body as { code: string } });
+            }
+
+            expect(await db.knex(asyncJobsTableName).where({ environment_id: env.id })).toStrictEqual([]);
+        });
+
+        it('still lists functions and reads an earlier dry run', async () => {
+            const { env, apiKey } = await seeders.seedAccountEnvAndUser({ plan: { can_use_custom_code: false } });
+            const config = await seeders.createConfigSeed(env, 'github', 'github');
+            await createExistingFunctionConfig({ environmentId: env.id, configId: config.id!, functionName: 'syncIssues' });
+            const dryrun = await createDryrunSeed({ environmentId: env.id });
+
+            const list = await api.fetch('/integrations/:uniqueKey/functions', {
+                method: 'GET',
+                token: apiKey.secret,
+                params: { uniqueKey: 'github' },
+                query: {}
+            });
+            expect(list.res.status).toBe(200);
+            expect(JSON.stringify(list.json)).toContain('syncIssues');
+
+            const read = await api.fetch('/functions/dryruns/:id', { method: 'GET', token: apiKey.secret, params: { id: dryrun.id } });
+            expect(read.res.status).toBe(200);
+        });
+
+        it.each(gatedRoutes)('blocks POST $path and says how to get access', async ({ path, body }) => {
+            const { apiKey } = await seeders.seedAccountEnvAndUser({ plan: { can_use_custom_code: false } });
+
+            const res = await api.fetch(path as '/functions/compile', { method: 'POST', token: apiKey.secret, body: body as { code: string } });
+
+            expect(res.res.status).toBe(403);
+            expect(res.json).toStrictEqual({
+                error: {
+                    code: 'custom_code_not_enabled',
+                    message:
+                        'Custom functions are not enabled for this account. Upgrade to a paid plan or contact support@nango.dev to get access. Catalog templates still work.'
+                }
+            });
+        });
+
+        it('still deploys a catalog template', async () => {
+            vi.spyOn(remoteFileService, 'copy').mockResolvedValue('_LOCAL_FILE_');
+            const { env, apiKey } = await seeders.seedAccountEnvAndUser({ plan: { can_use_custom_code: false } });
+            await seeders.createConfigSeed(env, 'airtable', 'airtable');
+
+            const res = await api.fetch('/functions/deployments', {
+                method: 'POST',
+                token: apiKey.secret,
+                body: { type: 'template', integration_id: 'airtable', template: 'bases' }
+            });
+
+            expect(res.res.status).toBe(202);
+        });
+    });
+
     it('returns connection_not_found on POST /functions/dryruns', async () => {
         const { env, apiKey } = await seedAccount();
         await seeders.createConfigSeed(env, 'github', 'github');
@@ -354,7 +453,7 @@ describe('functions public API', () => {
             method: 'POST',
             token: apiKey.secret,
             // function_type omitted: inferred from the template name
-            body: { type: 'template', integration_id: 'airtable', template: 'sync-table-schemas' }
+            body: { type: 'template', integration_id: 'airtable', template: 'tables' }
         });
 
         expect(res.res.status).toBe(202);
@@ -376,7 +475,7 @@ describe('functions public API', () => {
             id: res.json.id,
             status: 'success',
             integration_id: 'airtable',
-            function_name: 'sync-table-schemas',
+            function_name: 'tables',
             function_type: 'sync',
             deployed: true
         });
@@ -384,30 +483,18 @@ describe('functions public API', () => {
 
     it('returns 409 ambiguous_function when a sync and an action share the template name', async () => {
         const { env, apiKey } = await seedAccount(['environment:deploy']);
-        await seeders.createConfigSeed(env, 'anthropic', 'anthropic');
-        // No published provider has a sync and an action sharing a name, so give anthropic an action named after its `models` sync.
-        const anthropic = catalogStore.getEntry('anthropic');
-        const action = anthropic?.actions[0];
-        if (!anthropic || !action) {
-            throw new Error('Expected anthropic catalog actions');
-        }
-        const withSharedName = { ...anthropic, actions: [...anthropic.actions, { ...action, name: 'models' }] };
-        const getEntry = catalogStore.getEntry.bind(catalogStore);
-        const spy = vi.spyOn(catalogStore, 'getEntry').mockImplementation((provider) => (provider === 'anthropic' ? withSharedName : getEntry(provider)));
+        // google-calendar has both a sync and an action named 'settings' in the catalog.
+        await seeders.createConfigSeed(env, 'google-calendar', 'google-calendar');
 
-        try {
-            const res = await api.fetch('/functions/deployments', {
-                method: 'POST',
-                token: apiKey.secret,
-                body: { type: 'template', integration_id: 'anthropic', template: 'models' }
-            });
+        const res = await api.fetch('/functions/deployments', {
+            method: 'POST',
+            token: apiKey.secret,
+            body: { type: 'template', integration_id: 'google-calendar', template: 'settings' }
+        });
 
-            isError(res.json);
-            expect(res.res.status).toBe(409);
-            expect(res.json.error.code).toBe('ambiguous_function');
-        } finally {
-            spy.mockRestore();
-        }
+        isError(res.json);
+        expect(res.res.status).toBe(409);
+        expect(res.json.error.code).toBe('ambiguous_function');
     });
 
     it('returns 409 template_already_deployed when the template is already deployed', async () => {
@@ -415,7 +502,7 @@ describe('functions public API', () => {
         const { env, apiKey } = await seedAccount(['environment:deploy']);
         await seeders.createConfigSeed(env, 'airtable', 'airtable');
 
-        const body = { type: 'template', integration_id: 'airtable', template: 'sync-table-schemas' } as const;
+        const body = { type: 'template', integration_id: 'airtable', template: 'tables' } as const;
         const first = await api.fetch('/functions/deployments', { method: 'POST', token: apiKey.secret, body });
         expect(first.res.status).toBe(202);
 

@@ -1320,6 +1320,86 @@
         },
         {
             "type": "tool",
+            "name": "create-work-analytics-token",
+            "integrationId": "8x8",
+            "description": "Generate a bearer token for Work Analytics using the credentials configured on the connection.",
+            "trigger": {
+                "kind": "http"
+            },
+            "requires": {
+                "connection": true,
+                "outbound": true,
+                "invoke": false
+            },
+            "capabilities": {
+                "usesRecords": false,
+                "usesCheckpoints": false,
+                "usesMetadata": false,
+                "usesOutbound": true,
+                "usesInvoke": false
+            },
+            "limits": {
+                "concurrency": {
+                    "perConnection": "max"
+                }
+            },
+            "input_schema_ref": "#/definitions/FunctionInput_8x8_createworkanalyticstoken",
+            "output_schema_ref": "#/definitions/FunctionOutput_8x8_createworkanalyticstoken",
+            "model_schema_refs": [],
+            "metadata_schema_ref": null,
+            "checkpoint_schema_ref": null,
+            "json_schema": {
+                "definitions": {
+                    "FunctionInput_8x8_createworkanalyticstoken": {
+                        "type": "object",
+                        "properties": {},
+                        "additionalProperties": false,
+                        "description": "No arguments; uses the Work Analytics secrets configured on the connection."
+                    },
+                    "FunctionOutput_8x8_createworkanalyticstoken": {
+                        "type": "object",
+                        "properties": {
+                            "tokenType": {
+                                "type": "string",
+                                "description": "Provider token type, normally bearer; use it when constructing authorization."
+                            },
+                            "accessToken": {
+                                "type": "string",
+                                "minLength": 1,
+                                "description": "Sensitive opaque access token for subsequent authorized Work Analytics requests."
+                            },
+                            "expiresInSeconds": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 9007199254740991,
+                                "description": "Provider token lifetime in seconds, not an absolute expiry instant; zero is preserved rather than interpreted as unlimited."
+                            }
+                        },
+                        "required": [
+                            "tokenType",
+                            "accessToken",
+                            "expiresInSeconds"
+                        ],
+                        "additionalProperties": false,
+                        "description": "The sensitive Work Analytics bearer token and its provider-supplied type and lifetime."
+                    }
+                }
+            },
+            "tags": {
+                "read_only_hint": "false",
+                "destructive_hint": "false",
+                "idempotent_hint": "false",
+                "instructions": "Use this only when an application explicitly needs a Work Analytics bearer token for its own authorized API calls. Normal connected tools should handle authentication internally. The result is a secret: do not publish it, log it or treat it as a report identifier. Configure the Work username, password and API key on the connection before calling. Repeating the call may issue another token."
+            },
+            "filePath": "./8x8/tools/create-work-analytics-token.ts",
+            "version": "865a57efc6357a2b68531da98c1c375de8f6fa229bb1d9cedcda17d39fa73f5f",
+            "location": {
+                "js": "templates-zero/8x8/tools/create-work-analytics-token/865a57efc6357a2b68531da98c1c375de8f6fa229bb1d9cedcda17d39fa73f5f.cjs",
+                "ts": "templates-zero/8x8/tools/create-work-analytics-token/865a57efc6357a2b68531da98c1c375de8f6fa229bb1d9cedcda17d39fa73f5f.ts"
+            }
+        },
+        {
+            "type": "tool",
             "name": "delete-object",
             "integrationId": "8x8",
             "description": "Delete one us-west storage object's metadata and associated content. No recovery operation is documented.",

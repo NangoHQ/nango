@@ -2,62 +2,54 @@
 
 | Function name | Description | Type |
 | - | - | - |
-| `sync-bookings` | Booking records visible to the connection, including appointment timing, lifecycle state, revisions, customers and service assignments. Seller-only information is included only when authorized. | [Sync](/guides/syncs/sync-functions) |
-| `sync-catalog-objects` | Catalog object records across the seller's catalog types, retaining type-specific business data, location presence, custom values and deletion state when returned. | [Sync](/guides/syncs/sync-functions) |
-| `sync-customers` | Customer Directory profiles with public information, including contact details, revisions, memberships, preferences and regional tax identifiers when returned. | [Sync](/guides/syncs/sync-functions) |
-| `sync-inventory-counts` | Current calculated inventory quantity records by catalog object, location, and inventory state. | [Sync](/guides/syncs/sync-functions) |
-| `sync-invoices` | Invoices with current lifecycle state, version, recipient, payment schedule, amount due, and location-specific calendar-date meaning. | [Sync](/guides/syncs/sync-functions) |
-| `sync-locations` | Seller location records, including inactive locations and their contact, business, address, timezone, local-hours, and receipt settings. | [Sync](/guides/syncs/sync-functions) |
-| `sync-orders` | Orders for selected seller locations, with lifecycle, itemization, customer references, exact money totals, and server-side timestamps. | [Sync](/guides/syncs/sync-functions) |
-| `sync-payments` | Payments for one selected seller location, including state, exact monetary amounts, customer/order references, receipt, and server-side timestamps. | [Sync](/guides/syncs/sync-functions) |
-| `sync-refunds` | Make Square refund records available with exact amounts, payment references, status, and creation/update timestamps. | [Sync](/guides/syncs/sync-functions) |
-| `sync-team-members` | Make team-member identity, profile, activation state, and assigned locations available as records. | [Sync](/guides/syncs/sync-functions) |
-| `cancel-booking` | Cancel an existing appointment booking while retaining its booking identity and returned lifecycle status. | [Tool](/guides/tools/customize-tools) |
-| `cancel-invoice` | Cancel a published, nonterminal invoice so the seller cannot collect further payments through it. | [Tool](/guides/tools/customize-tools) |
-| `cancel-payment` | Void an APPROVED payment without capturing it. This is not a refund of a completed payment. | [Tool](/guides/tools/customize-tools) |
-| `cancel-subscription` | Schedule cancellation of an active subscription at the end of its active billing period. | [Tool](/guides/tools/customize-tools) |
-| `create-booking` | Create an appointment booking for a customer using an available slot and its service assignments. | [Tool](/guides/tools/customize-tools) |
-| `create-customer` | Create a business customer profile with at least one name, company, email address or phone number. | [Tool](/guides/tools/customize-tools) |
-| `create-invoice` | Create a draft invoice for an eligible open Square order, with a payment schedule and customer payment methods. It is not sent or charged until published. | [Tool](/guides/tools/customize-tools) |
-| `create-order` | Create a Square order with catalog or ad hoc line items, customer and external references, and optional order-level taxes and discounts. Creation alone does not collect payment. | [Tool](/guides/tools/customize-tools) |
-| `create-payment` | Charge a stored card reference, or record cash or an external payment already received, with exact amounts and optional delayed capture and application fees. | [Tool](/guides/tools/customize-tools) |
-| `create-payment-link` | Create a Square-hosted checkout page for an ad hoc purchase or itemized order, optionally with tipping, buyer prefill, subscription checkout, and an application fee. | [Tool](/guides/tools/customize-tools) |
-| `create-refund` | Refund all or part of a Square payment, issue an unlinked refund to a stored card, or record an unlinked cash or external refund. | [Tool](/guides/tools/customize-tools) |
-| `delete-catalog-object` | Delete a catalog object and its dependent children, returning the identifiers Square reports as deleted. | [Tool](/guides/tools/customize-tools) |
-| `delete-customer` | Delete a customer profile from the business, optionally checking its current revision. | [Tool](/guides/tools/customize-tools) |
-| `get-booking` | Get a booking by its identifier, including its revision, service assignments and available private seller information. | [Tool](/guides/tools/customize-tools) |
-| `get-catalog-object` | Get a catalog object of any type by ID, optionally including directly referenced objects, category ancestry and a historical version. | [Tool](/guides/tools/customize-tools) |
-| `get-customer` | Get one customer profile and its current revision by ID. | [Tool](/guides/tools/customize-tools) |
-| `get-gift-card` | Get the balance, state, and linked customers of a gift card by its Square ID. | [Tool](/guides/tools/customize-tools) |
-| `get-invoice` | Get an invoice's current version, lifecycle state, payment schedule, recipient, and hosted payment link. | [Tool](/guides/tools/customize-tools) |
-| `get-location` | Get a location's business configuration by ID, including the special main location. | [Tool](/guides/tools/customize-tools) |
-| `get-merchant` | Get the connected seller's merchant profile or retrieve an accessible merchant by ID. | [Tool](/guides/tools/customize-tools) |
-| `get-order` | Get an order's identity, lifecycle, itemization, totals, references, and update version. | [Tool](/guides/tools/customize-tools) |
-| `get-payment` | Get a payment's status, exact amounts, business references, receipt, capabilities, and capture concurrency version. | [Tool](/guides/tools/customize-tools) |
-| `get-refund` | Get a refund's amount, references, and current processing status. | [Tool](/guides/tools/customize-tools) |
-| `get-subscription` | Get one subscription's customer, billing configuration, lifecycle dates, and optional scheduled actions. | [Tool](/guides/tools/customize-tools) |
-| `list-bookings` | Browse one page of bookings, optionally filtered by customer, staff member, location and starting-time window. | [Tool](/guides/tools/customize-tools) |
-| `list-catalog-objects` | Browse one page of non-deleted catalog objects of selected types, optionally at a historical catalog version. | [Tool](/guides/tools/customize-tools) |
-| `list-customers` | Browse one page of customer profiles with public information, with optional sorting and total count. | [Tool](/guides/tools/customize-tools) |
-| `list-disputes` | Browse one page of payment disputes, optionally filtered by dispute state and location. | [Tool](/guides/tools/customize-tools) |
-| `list-gift-cards` | Browse one page of gift cards, optionally filtered by type, state, or linked customer. | [Tool](/guides/tools/customize-tools) |
-| `list-inventory-counts` | Browse current inventory counts with optional object, location, state, and changed-since filters. | [Tool](/guides/tools/customize-tools) |
-| `list-invoices` | Browse one page of invoice summaries for a location. | [Tool](/guides/tools/customize-tools) |
-| `list-locations` | List all seller locations, including inactive locations, alphabetically by name. | [Tool](/guides/tools/customize-tools) |
-| `list-payment-links` | List one page of hosted payment links with shareable URLs, order references and update versions. | [Tool](/guides/tools/customize-tools) |
-| `list-payments` | List one page of payments for a seller location with creation/update/offline time filters, exact total, and card-summary filters. Results are eventually consistent. | [Tool](/guides/tools/customize-tools) |
-| `list-payouts` | List one page of payouts for a selected location, optionally filtered by state and creation time. | [Tool](/guides/tools/customize-tools) |
-| `list-refunds` | List one page of refunds, optionally filtered by creation/update time, location, status, or payment source. | [Tool](/guides/tools/customize-tools) |
-| `list-subscriptions` | List one page of subscriptions, optionally filtered by customer, location, or origination name. | [Tool](/guides/tools/customize-tools) |
-| `list-team-members` | List one page of team members, optionally filtered by assigned location, active status, or account ownership. | [Tool](/guides/tools/customize-tools) |
-| `search-booking-availability` | Find available appointment slots for services at a location within a time range. | [Tool](/guides/tools/customize-tools) |
-| `search-catalog-objects` | Search one page of catalog objects by searchable attributes, relationship filters or modification time, including optional deleted objects and direct references. | [Tool](/guides/tools/customize-tools) |
-| `search-customers` | Find one page of customer profiles using contact, reference, membership and modification-time criteria. | [Tool](/guides/tools/customize-tools) |
-| `search-orders` | Search or browse one page of orders across up to ten seller locations, with lifecycle, customer, source, time, and sort criteria. | [Tool](/guides/tools/customize-tools) |
-| `update-booking` | Partially modify an existing booking's start time, customer, notes or service segments using its revision. | [Tool](/guides/tools/customize-tools) |
-| `update-customer` | Partially update a customer profile, preserving omitted fields and removing fields explicitly set to null. | [Tool](/guides/tools/customize-tools) |
-| `update-inventory` | Record one physical inventory count or state adjustment for a catalog item variation. | [Tool](/guides/tools/customize-tools) |
-| `update-invoice-to-published` | Publish a draft invoice and let Square process delivery and payments according to its stored configuration. | [Tool](/guides/tools/customize-tools) |
-| `update-order` | Partially modify an open API-created order's references and line items, or remove line items and item notes, using its current version. | [Tool](/guides/tools/customize-tools) |
-| `update-payment-to-completed` | Capture an APPROVED payment, optionally only if its concurrency version still matches. | [Tool](/guides/tools/customize-tools) |
-| `upsert-catalog-object` | Create a catalog object or replace an existing active object by its ID, including its complete type-specific business data and inlined children. | [Tool](/guides/tools/customize-tools) |
+| `batch-retrieve-catalog-objects` | Retrieve multiple catalog objects by ID in one call. | [Tool](/guides/tools/customize-tools) |
+| `cancel-invoice` | Cancel a published, unpaid invoice. | [Tool](/guides/tools/customize-tools) |
+| `cancel-payment` | Cancel (void) a payment that has not yet been captured. Only works on payments in APPROVED status. | [Tool](/guides/tools/customize-tools) |
+| `cancel-subscription` | Cancel a subscription. | [Tool](/guides/tools/customize-tools) |
+| `create-customer` | Create a customer. | [Tool](/guides/tools/customize-tools) |
+| `create-invoice` | Create an invoice. | [Tool](/guides/tools/customize-tools) |
+| `create-order` | Create an order. | [Tool](/guides/tools/customize-tools) |
+| `create-payment` | Create a payment. | [Tool](/guides/tools/customize-tools) |
+| `create-subscription` | Create a subscription. | [Tool](/guides/tools/customize-tools) |
+| `create-team-member` | Create a team member. | [Tool](/guides/tools/customize-tools) |
+| `delete-catalog-object` | Delete a catalog object (and its child objects, e.g. variations). | [Tool](/guides/tools/customize-tools) |
+| `delete-customer` | Delete a customer. | [Tool](/guides/tools/customize-tools) |
+| `delete-invoice` | Delete a draft invoice. | [Tool](/guides/tools/customize-tools) |
+| `get-customer` | Retrieve a customer. | [Tool](/guides/tools/customize-tools) |
+| `get-invoice` | Retrieve an invoice. | [Tool](/guides/tools/customize-tools) |
+| `get-order` | Retrieve one or more orders by ID. | [Tool](/guides/tools/customize-tools) |
+| `get-payment` | Retrieve a payment. | [Tool](/guides/tools/customize-tools) |
+| `get-refund` | Retrieve a refund. | [Tool](/guides/tools/customize-tools) |
+| `get-subscription` | Retrieve a subscription. | [Tool](/guides/tools/customize-tools) |
+| `get-team-member` | Retrieve a team member. | [Tool](/guides/tools/customize-tools) |
+| `list-customers` | List customers. | [Tool](/guides/tools/customize-tools) |
+| `list-invoices` | List invoices. | [Tool](/guides/tools/customize-tools) |
+| `list-locations` | List locations. | [Tool](/guides/tools/customize-tools) |
+| `list-orders` | Search orders. | [Tool](/guides/tools/customize-tools) |
+| `list-payments` | List payments. | [Tool](/guides/tools/customize-tools) |
+| `list-refunds` | List refunds. | [Tool](/guides/tools/customize-tools) |
+| `pause-subscription` | Pause an active subscription. | [Tool](/guides/tools/customize-tools) |
+| `pay-order` | Pay an order. | [Tool](/guides/tools/customize-tools) |
+| `publish-invoice` | Publish a draft invoice, moving it out of DRAFT status and sending it to the recipient. | [Tool](/guides/tools/customize-tools) |
+| `refund-payment` | Refund a payment. | [Tool](/guides/tools/customize-tools) |
+| `resume-subscription` | Resume a paused or deactivated subscription. | [Tool](/guides/tools/customize-tools) |
+| `retrieve-catalog-object` | Retrieve a single catalog object by ID. | [Tool](/guides/tools/customize-tools) |
+| `search-catalog-objects` | Search catalog objects. | [Tool](/guides/tools/customize-tools) |
+| `search-customers` | Search customers by filters (email, phone, name, etc). | [Tool](/guides/tools/customize-tools) |
+| `search-subscriptions` | Search subscriptions. | [Tool](/guides/tools/customize-tools) |
+| `search-team-members` | List/search team members. | [Tool](/guides/tools/customize-tools) |
+| `update-customer` | Update a customer. | [Tool](/guides/tools/customize-tools) |
+| `update-invoice` | Update a draft or unpaid invoice. | [Tool](/guides/tools/customize-tools) |
+| `update-order` | Update an order (e.g. add line items, discounts, service charges). | [Tool](/guides/tools/customize-tools) |
+| `update-subscription` | Update a subscription (e.g. swap card_id). | [Tool](/guides/tools/customize-tools) |
+| `update-team-member` | Update a team member (e.g. name, status, assigned locations). | [Tool](/guides/tools/customize-tools) |
+| `upsert-catalog-object` | Create/update catalog object. | [Tool](/guides/tools/customize-tools) |
+| `catalog-objects` | Sync catalog objects | [Sync](/guides/syncs/sync-functions) |
+| `customers` | Sync customers. | [Sync](/guides/syncs/sync-functions) |
+| `invoices` | Sync invoices. | [Sync](/guides/syncs/sync-functions) |
+| `locations` | Sync locations. | [Sync](/guides/syncs/sync-functions) |
+| `orders` | Sync orders. | [Sync](/guides/syncs/sync-functions) |
+| `payments` | Sync payments | [Sync](/guides/syncs/sync-functions) |
+| `refunds` | Sync refunds. | [Sync](/guides/syncs/sync-functions) |
+| `subscriptions` | Sync subscriptions. | [Sync](/guides/syncs/sync-functions) |
+| `team-members` | Sync team members. | [Sync](/guides/syncs/sync-functions) |

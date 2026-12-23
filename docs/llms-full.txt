@@ -4173,6 +4173,11 @@ There are three ways to use or develop Nango functions. Start with the path that
 | [Option 2: Build locally with the CLI](#build-locally-with-the-cli) | Serious production use cases where you want reviewable diffs, tests, CI/CD, and source control. | Write TypeScript functions in your repo, dry run them against real connections, and deploy with the Nango CLI. |
 | [Option 3: Build with the Functions API](#build-with-the-functions-api) | Prototypes, provider operations not covered by templates, and just-in-time integrations where an agent creates behavior dynamically. | Send generated TypeScript source to Nango, compile it, dry run it, and deploy it without a local functions project. |
 
+<a id="custom-function-access"></a>
+<Note>
+  Custom functions (options 2 and 3) aren't enabled on free accounts by default. This includes templates you pull and deploy yourself. To get access, upgrade to a paid plan or contact support@nango.dev. Catalog tools and sync templates you enable in Nango work on every plan.
+</Note>
+
 <a id="build-with-a-coding-agent"></a>
 <Tip>
   **Building with a coding agent?** Nango's [skills](https://github.com/NangoHQ/skills) teach your agent how to write, test, and deploy functions. Options 2 and 3 below each link the skill for that workflow. If you haven't picked a workflow yet, install the general skill:
@@ -6777,7 +6782,7 @@ For compliance requirements such as GDPR, contact Nango support to request an im
 | Connect session token | One end user's auth flow, in one environment | 30 minutes |
 | Session cookie | Dashboard access | Session-based |
 
-See the [API keys reference](/reference/backend/http-api/api-keys) for key types, capabilities, scopes, and management.
+See the [API keys reference](/reference/backend/http-api/api-keys) for key types, capabilities, scopes, and management. You can restrict an API key to your own IP addresses with an [IP allowlist](/reference/backend/http-api/api-keys#ip-allowlist).
 
 ### Environment isolation
 
@@ -8056,6 +8061,12 @@ Nango reads the token file on every connection and reconnection, so a rotated to
 The runner boundary has the same set of variables prefixed with `NANGO_CUSTOMER_REDIS_` (for example `NANGO_CUSTOMER_REDIS_AUTH_TOKEN_FILE`); it falls back to the system Redis when unset.
 
 ### Securing your instance
+
+#### Client IP addresses
+
+Nango reads the address of the caller from the last entry of the `X-Forwarded-For` header, which is the one your reverse proxy or load balancer adds. Run exactly one such proxy in front of the Nango server. With none, a caller can send its own `X-Forwarded-For` header and choose the address Nango sees. With more than one, Nango sees the address of a proxy rather than the caller.
+
+Two features rely on this address: [API key IP allowlists](/reference/backend/http-api/api-keys#ip-allowlist) and the originating IP recorded in the [audit trail](#audit-trail).
 
 #### Proxy base URL override hardening
 
@@ -9611,7 +9622,8 @@ Each environment comes with a **Default - Full access** key that grants access t
 2. Click **Create API Key**
 3. Enter a display name (e.g., "CI Deploy Key", "Backend service")
 4. Choose **Full access** or **Custom** permissions — custom lets you pick individual scopes
-5. The key is created immediately and can be revealed and copied from the key list
+5. Optionally, list the [IP addresses](#ip-allowlist) the key can be used from
+6. The key is created immediately and can be revealed and copied from the key list
 
 ### Rotating an Environment API key
 
@@ -9621,6 +9633,22 @@ To rotate a key:
 2. Update your application to use the new key
 3. Monitor the **Last used** column on the old key to confirm it's no longer in use
 4. Delete the old key
+
+### IP allowlist
+
+If your backend calls Nango from fixed IP addresses, you can restrict an API key to them. A leaked key is then rejected when it is used from anywhere else.
+
+Under **Allowed IP addresses**, click **Add IP address** and enter an IPv4 address or CIDR range, such as `203.0.113.7` or `10.0.0.0/8`. A key can have up to 100 entries. IPv6 is not supported. A key with no entries can be used from any address.
+
+A request from another address gets the same `401` response as an invalid key.
+
+The allowlist applies to requests authenticated with the key itself. It does not apply to [Connect sessions](/reference/backend/http-api/connect/sessions/create) created with the key, which your users open from their own browsers.
+
+You can also set `allowed_ips` when you [create](/reference/backend/http-api/environments/create-api-key) or [update](/reference/backend/http-api/environments/update-api-key) a key through the API.
+
+<Info>
+    IP allowlists are available on [Growth and Enterprise plans](https://nango.dev/pricing), and with the Growth add-on. If your account moves to a plan without them, saved allowlists are kept but no longer applied, and the keys can be used from any address.
+</Info>
 
 ### Using an Environment API key
 
@@ -9857,6 +9885,8 @@ Account API keys authenticate requests against account-level APIs. They do not g
 They always have full account access and can only be managed by account administrators.
 
 Manage Account API keys from [Account API keys](https://app.nango.dev/api-keys) in the Nango dashboard (also available from the profile menu).
+
+An Account API key can have an [IP allowlist](#ip-allowlist) too. Set it when you create the key; to change it, create a new key.
 
 ### Using an Account API key
 
@@ -10683,6 +10713,8 @@ Source: https://nango.dev/docs/reference/backend/http-api/functions/compile.md
 
 Compiles TypeScript function source code and returns the bundled JavaScript.
 
+Free accounts get a `403` with the code `custom_code_not_enabled` until [custom functions are enabled](/guides/platform/functions/functions-guide#custom-function-access).
+
 ## Dry run a function
 
 Source: https://nango.dev/docs/reference/backend/http-api/functions/dryruns-create.md
@@ -10692,6 +10724,8 @@ Source: https://nango.dev/docs/reference/backend/http-api/functions/dryruns-crea
 </Info>
 
 Starts an asynchronous dry run for TypeScript function source code against a connection without deploying it.
+
+Free accounts get a `403` with the code `custom_code_not_enabled` until [custom functions are enabled](/guides/platform/functions/functions-guide#custom-function-access).
 
 ## Get dry run results
 
@@ -10712,6 +10746,8 @@ Source: https://nango.dev/docs/reference/backend/http-api/functions/deployments-
 </Info>
 
 Deploys a function to an existing integration: either submitted TypeScript source code (`type: function`) or a template from the provider catalog (`type: template`).
+
+With `type: function`, free accounts get a `403` with the code `custom_code_not_enabled` until [custom functions are enabled](/guides/platform/functions/functions-guide#custom-function-access).
 
 ## Get a function deployment
 
@@ -14076,6 +14112,8 @@ The CLI writes the function file and adds its import to `index.ts`. Review and c
 See [Take ownership of a function](/guides/platform/functions/functions-guide#take-ownership-of-a-deployed-function) for more details.
 
 ## Deploy
+
+On free accounts, `nango deploy` fails until [custom functions are enabled](/guides/platform/functions/functions-guide#custom-function-access). `nango dryrun` runs on your machine, so it isn't affected.
 
 `nango deploy <environment>` without selectors reconciles all repo-managed functions in the target environment: it deploys functions present locally and removes remote ones that aren't, even when the project no longer contains any. Projects can contain sync functions, tools, event functions, and deprecated actions together. The CLI previews the selected functions, shows one combined plan, and asks for confirmation at most once before deploying.
 

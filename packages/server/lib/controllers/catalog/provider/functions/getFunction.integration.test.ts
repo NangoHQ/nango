@@ -25,7 +25,7 @@ describe(`GET ${route}`, () => {
     });
 
     it('requires an API key', async () => {
-        const res = await api.fetch(route, { method: 'GET', params: { provider: 'anthropic', name: 'create-message' }, query: {} });
+        const res = await api.fetch(route, { method: 'GET', params: { provider: 'google-calendar', name: 'add-attendee' }, query: {} });
 
         shouldBeProtected(res);
     });
@@ -35,16 +35,16 @@ describe(`GET ${route}`, () => {
         const list = await api.fetch('/catalog/:provider/functions', {
             method: 'GET',
             token: apiKey.secret,
-            params: { provider: 'anthropic' },
-            query: { search: 'create-message' }
+            params: { provider: 'google-calendar' },
+            query: { search: 'add-attendee' }
         });
-        const res = await api.fetch(route, { method: 'GET', token: apiKey.secret, params: { provider: 'anthropic', name: 'create-message' }, query: {} });
+        const res = await api.fetch(route, { method: 'GET', token: apiKey.secret, params: { provider: 'google-calendar', name: 'add-attendee' }, query: {} });
 
         isSuccess(list.json);
         isSuccess(res.json);
         expect(res.res.status).toBe(200);
         expect(res.json.data).toStrictEqual({
-            ...list.json.data.find(({ name }) => name === 'create-message'),
+            ...list.json.data.find(({ name }) => name === 'add-attendee'),
             type: 'tool',
             input_json_schema: expect.objectContaining({ $ref: expect.any(String), definitions: expect.any(Object) }),
             output_json_schema: expect.objectContaining({ $ref: expect.any(String), definitions: expect.any(Object) })
@@ -57,19 +57,19 @@ describe(`GET ${route}`, () => {
             method: 'GET',
             token: apiKey.secret,
             params: { provider: 'google-calendar' },
-            query: { type: 'sync', search: 'sync-events' }
+            query: { type: 'sync', search: 'calendar-events' }
         });
         const res = await api.fetch(route, {
             method: 'GET',
             token: apiKey.secret,
-            params: { provider: 'google-calendar', name: 'sync-events' },
+            params: { provider: 'google-calendar', name: 'calendar-events' },
             query: { type: 'sync' }
         });
 
         isSuccess(list.json);
         isSuccess(res.json);
         expect(res.json.data).toStrictEqual({
-            ...list.json.data.find(({ name }) => name === 'sync-events'),
+            ...list.json.data.find(({ name }) => name === 'calendar-events'),
             input: expect.any(String),
             returns: expect.any(Array),
             json_schema: expect.any(Object),
@@ -104,7 +104,7 @@ describe(`GET ${route}`, () => {
     });
 
     it.each([
-        ['provider', { provider: 'not-a-provider', name: 'create-message' }],
+        ['provider', { provider: 'not-a-provider', name: 'add-attendee' }],
         ['function', { provider: 'google-calendar', name: 'not-a-function' }]
     ])('returns 404 for an unknown %s', async (_label, params) => {
         const { apiKey } = await seeders.seedAccountEnvAndUser();
@@ -120,7 +120,7 @@ describe(`GET ${route}`, () => {
         const res = await api.fetch(route, {
             method: 'GET',
             token: apiKey.secret,
-            params: { provider: 'anthropic', name: 'create-message' },
+            params: { provider: 'google-calendar', name: 'add-attendee' },
             query: { type: 'sync' }
         });
 
@@ -133,7 +133,7 @@ describe(`GET ${route}`, () => {
         const res = await api.fetch(route, {
             method: 'GET',
             token: apiKey.secret,
-            params: { provider: 'anthropic', name: 'create-message' },
+            params: { provider: 'google-calendar', name: 'add-attendee' },
             query: { foo: 'bar' } as never
         });
 

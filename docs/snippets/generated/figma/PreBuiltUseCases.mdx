@@ -2,62 +2,49 @@
 
 | Function name | Description | Type |
 | - | - | - |
-| `sync-comments` | Comments and replies for a configured file or branch, including text, authors, placement, resolution time, and embedded reactions. | [Sync](/guides/syncs/sync-functions) |
-| `sync-component-sets` | Published variant-group metadata from a configured main file library, with author, timestamps, thumbnails, and frame context. | [Sync](/guides/syncs/sync-functions) |
-| `sync-components` | Published component metadata from a configured main file library, including author, timestamps, thumbnail, and containing frame. | [Sync](/guides/syncs/sync-functions) |
-| `sync-dev-resources` | Developer resource links and node attachments for a configured main file. | [Sync](/guides/syncs/sync-functions) |
-| `sync-file-versions` | Make available saved version records for configured files or branches, including labels, descriptions, authors, and creation times. | [Sync](/guides/syncs/sync-functions) |
-| `sync-files` | Make available file summaries for configured folders, including branch relationships and modification times. Requires a private OAuth app with access to those folders. | [Sync](/guides/syncs/sync-functions) |
-| `sync-folders` | Make available visible folders belonging to configured teams, preserving parent relationships and sharing audiences when supplied. Requires a private OAuth app. | [Sync](/guides/syncs/sync-functions) |
-| `sync-styles` | Published style metadata from a configured team library, including source-file references, publisher metadata, and ordering. | [Sync](/guides/syncs/sync-functions) |
-| `sync-variable-collections` | Published collection metadata from a configured main library file, with stable identity and publication-specific subscriber identity. Requires Enterprise variable-API eligibility. | [Sync](/guides/syncs/sync-functions) |
-| `sync-variables` | Published variable metadata from a configured main library file, retaining stable authoring IDs, library keys, and version-specific subscriber IDs. Requires Enterprise variable-API eligibility. | [Sync](/guides/syncs/sync-functions) |
-| `add-comment-reaction` | Add the connected user's emoji reaction to a comment or reply. | [Tool](/guides/tools/customize-tools) |
-| `batch-export-file-nodes` | Render up to 20 nodes from one file or branch with shared export settings and return a URL or null for each. | [Tool](/guides/tools/customize-tools) |
-| `batch-get-file-nodes` | Get up to 20 node subtrees from one file or branch with correlated unavailable-node results. | [Tool](/guides/tools/customize-tools) |
-| `copy-file` | Copy a main file or branch into a destination folder as a new standalone file using an Enterprise private OAuth app. | [Tool](/guides/tools/customize-tools) |
-| `create-comment` | Create a root comment on a file or branch, optionally pinned to a canvas point, frame, or region. | [Tool](/guides/tools/customize-tools) |
-| `create-dev-resource` | Create an external resource link attached to one node in a main file. | [Tool](/guides/tools/customize-tools) |
-| `create-variable` | Create a local design variable in an ordinary collection with a fixed type and optional authoring metadata. | [Tool](/guides/tools/customize-tools) |
-| `create-variable-collection` | Create an ordinary variable collection or extend a local parent collection in a file or branch. | [Tool](/guides/tools/customize-tools) |
-| `create-variable-mode` | Create a mode in an ordinary local variable collection. | [Tool](/guides/tools/customize-tools) |
-| `delete-comment` | Delete a comment or reply authored by the connected user. No restore operation is available through this integration. | [Tool](/guides/tools/customize-tools) |
-| `delete-dev-resource` | Delete a developer resource link from a node without deleting the node or its external destination. | [Tool](/guides/tools/customize-tools) |
-| `delete-variable` | Delete one local authoring variable from a design file or branch. | [Tool](/guides/tools/customize-tools) |
-| `delete-variable-collection` | Delete one local authoring variable collection from a file or branch. | [Tool](/guides/tools/customize-tools) |
-| `delete-variable-mode` | Delete one mode from an authoring variable collection. | [Tool](/guides/tools/customize-tools) |
-| `export-file-node` | Render a node as PNG, JPG, SVG, or PDF and return its temporary asset URL. | [Tool](/guides/tools/customize-tools) |
-| `get-comment` | Get one known comment or reply from its file or branch. | [Tool](/guides/tools/customize-tools) |
-| `get-component` | Get published component metadata by its component key. | [Tool](/guides/tools/customize-tools) |
-| `get-component-set` | Get published metadata for a component set, the group containing component variants. | [Tool](/guides/tools/customize-tools) |
-| `get-current-user` | Get the stable identity and profile of the user associated with the connection. | [Tool](/guides/tools/customize-tools) |
-| `get-dev-resource` | Get one developer resource link by main file key and resource ID. | [Tool](/guides/tools/customize-tools) |
-| `get-embed` | Get embedding HTML and preview metadata for a Figma file or published Make site. | [Tool](/guides/tools/customize-tools) |
-| `get-file` | Get a file or branch's structured design document and supporting component and style metadata, optionally at a saved version. | [Tool](/guides/tools/customize-tools) |
-| `get-file-metadata` | Get a file or branch's name, editor, people, access policy, version, and content-modification time without its document tree. | [Tool](/guides/tools/customize-tools) |
-| `get-file-node` | Get one node's structured subtree and supporting component and style metadata from a file or branch. | [Tool](/guides/tools/customize-tools) |
-| `get-folder` | Get a folder's name, file count, thumbnail, and timestamps without listing its files. | [Tool](/guides/tools/customize-tools) |
-| `get-style` | Get published style metadata by its stable style key. | [Tool](/guides/tools/customize-tools) |
-| `get-team` | Get metadata for an accessible team, including its audience, workspace, and owner. | [Tool](/guides/tools/customize-tools) |
-| `list-comment-reactions` | List one page of reactions on a comment or reply in a file or branch. | [Tool](/guides/tools/customize-tools) |
-| `list-comments` | List comments and replies in a file or branch, including placement, authors, resolution time, and reactions. | [Tool](/guides/tools/customize-tools) |
-| `list-dev-resources` | List developer resource links attached to nodes in a main file, optionally restricted to selected nodes. | [Tool](/guides/tools/customize-tools) |
-| `list-file-component-sets` | List published component sets in a main file library. | [Tool](/guides/tools/customize-tools) |
-| `list-file-components` | List published components in a main file library. | [Tool](/guides/tools/customize-tools) |
-| `list-file-styles` | List the published style metadata in one main-file library. | [Tool](/guides/tools/customize-tools) |
-| `list-file-versions` | List one page of saved versions of a file or branch, including authors, labels, descriptions, and creation times. | [Tool](/guides/tools/customize-tools) |
-| `list-files` | List visible files directly in a folder, optionally including branch summaries. | [Tool](/guides/tools/customize-tools) |
-| `list-folders` | List a team's top-level folders or a folder's direct subfolders visible to the connected user. | [Tool](/guides/tools/customize-tools) |
-| `list-image-fills` | List temporary download URLs for all user-supplied image fills in a file or branch. | [Tool](/guides/tools/customize-tools) |
-| `list-team-component-sets` | List one page of published component sets in a team library. | [Tool](/guides/tools/customize-tools) |
-| `list-team-components` | List one page of published components in a team library. | [Tool](/guides/tools/customize-tools) |
-| `list-team-styles` | List one page of published style metadata in a team library. | [Tool](/guides/tools/customize-tools) |
-| `list-variable-collections` | List a file's authoring collections, modes, extension relationships and overrides, or published collection metadata. | [Tool](/guides/tools/customize-tools) |
-| `list-variables` | List a file's local and referenced variable values or its published variable metadata. Requires Enterprise variable-API eligibility and view access. | [Tool](/guides/tools/customize-tools) |
-| `remove-comment-reaction` | Remove the connected user's selected emoji reaction without deleting the comment. | [Tool](/guides/tools/customize-tools) |
-| `reply-to-comment` | Post a reply to a root comment in a file or branch as the connected user. | [Tool](/guides/tools/customize-tools) |
-| `update-dev-resource` | Partially update the display name or destination URL of one existing developer resource while preserving its identity and node attachment. | [Tool](/guides/tools/customize-tools) |
-| `update-variable` | Partially update a local variable's authoring metadata while preserving its fixed type and owning collection. | [Tool](/guides/tools/customize-tools) |
-| `update-variable-collection` | Partially update a local variable collection's name or publishing visibility without changing its identity or parent. | [Tool](/guides/tools/customize-tools) |
-| `update-variable-mode` | Rename a mode in an ordinary local variable collection without changing its identity or values. | [Tool](/guides/tools/customize-tools) |
-| `update-variable-value` | Assign a typed literal or alias to one variable in one mode, or remove an extended-collection override. | [Tool](/guides/tools/customize-tools) |
+| `create-comment-reaction` | Add a reaction emoji to a comment in Figma. | [Tool](/guides/tools/customize-tools) |
+| `create-comment` | Create a comment in Figma. | [Tool](/guides/tools/customize-tools) |
+| `create-dev-resources` | Create dev resources linked to Figma nodes | [Tool](/guides/tools/customize-tools) |
+| `delete-comment-reaction` | Remove a reaction from a comment in Figma. | [Tool](/guides/tools/customize-tools) |
+| `delete-comment` | Delete a specific comment from a Figma file. Only the author of the comment can delete it. | [Tool](/guides/tools/customize-tools) |
+| `delete-dev-resource` | Delete a dev resource in Figma | [Tool](/guides/tools/customize-tools) |
+| `delete-webhook` | Delete or archive a webhook in Figma. | [Tool](/guides/tools/customize-tools) |
+| `get-comment` | Retrieve a single comment from Figma. | [Tool](/guides/tools/customize-tools) |
+| `get-component` | Retrieve a single component from Figma. | [Tool](/guides/tools/customize-tools) |
+| `get-component-set` | Retrieve a single component set from Figma. | [Tool](/guides/tools/customize-tools) |
+| `get-current-user` | Fetch the current Figma user. | [Tool](/guides/tools/customize-tools) |
+| `get-file-component-sets` | Retrieve all component sets defined within a Figma file. | [Tool](/guides/tools/customize-tools) |
+| `get-file-components` | Retrieve all components defined within a Figma file. | [Tool](/guides/tools/customize-tools) |
+| `get-file-node` | Retrieve a single file node from Figma | [Tool](/guides/tools/customize-tools) |
+| `get-file-styles` | Retrieve all styles defined within a Figma file. | [Tool](/guides/tools/customize-tools) |
+| `get-local-variables` | Retrieve all local variables defined in a Figma file. | [Tool](/guides/tools/customize-tools) |
+| `get-project` | Retrieve a single project from Figma. | [Tool](/guides/tools/customize-tools) |
+| `get-published-variables` | Retrieve all published variables for a Figma file. | [Tool](/guides/tools/customize-tools) |
+| `get-style` | Retrieve a single style from Figma. | [Tool](/guides/tools/customize-tools) |
+| `get-version` | Retrieve a single version from Figma. | [Tool](/guides/tools/customize-tools) |
+| `get-webhook` | Retrieve a single webhook from Figma. | [Tool](/guides/tools/customize-tools) |
+| `list-comment-reactions` | List reactions on a Figma comment. | [Tool](/guides/tools/customize-tools) |
+| `list-comments` | List comments from Figma. | [Tool](/guides/tools/customize-tools) |
+| `list-component-sets` | List component sets for a Figma team. | [Tool](/guides/tools/customize-tools) |
+| `list-components` | List components from Figma. | [Tool](/guides/tools/customize-tools) |
+| `list-dev-resources` | List dev resources linked to nodes in a Figma file. | [Tool](/guides/tools/customize-tools) |
+| `list-file-nodes` | List file nodes from Figma. | [Tool](/guides/tools/customize-tools) |
+| `list-files` | List files from Figma. | [Tool](/guides/tools/customize-tools) |
+| `list-projects` | List projects from Figma. | [Tool](/guides/tools/customize-tools) |
+| `list-styles` | List styles from Figma. | [Tool](/guides/tools/customize-tools) |
+| `list-versions` | List versions from Figma. | [Tool](/guides/tools/customize-tools) |
+| `list-webhooks` | List webhooks from Figma | [Tool](/guides/tools/customize-tools) |
+| `render-images` | Render images for Figma file nodes. | [Tool](/guides/tools/customize-tools) |
+| `update-dev-resources` | Update dev resources linked to Figma nodes. | [Tool](/guides/tools/customize-tools) |
+| `update-variables` | Create, update, or delete variables and variable collections in a Figma file | [Tool](/guides/tools/customize-tools) |
+| `update-webhook` | Update a webhook in Figma | [Tool](/guides/tools/customize-tools) |
+| `comments` | Sync comments from Figma | [Sync](/guides/syncs/sync-functions) |
+| `component-sets` | Sync component sets from Figma | [Sync](/guides/syncs/sync-functions) |
+| `components` | Sync components from Figma. | [Sync](/guides/syncs/sync-functions) |
+| `file-nodes` | Sync file nodes from Figma. | [Sync](/guides/syncs/sync-functions) |
+| `files` | Sync files from Figma. | [Sync](/guides/syncs/sync-functions) |
+| `projects` | Sync projects from Figma. | [Sync](/guides/syncs/sync-functions) |
+| `styles` | Sync styles from Figma | [Sync](/guides/syncs/sync-functions) |
+| `variables` | Sync published variables from Figma | [Sync](/guides/syncs/sync-functions) |
+| `versions` | Sync versions from Figma. | [Sync](/guides/syncs/sync-functions) |
+| `webhooks` | Sync webhooks from Figma | [Sync](/guides/syncs/sync-functions) |

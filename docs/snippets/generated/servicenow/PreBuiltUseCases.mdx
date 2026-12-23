@@ -2,138 +2,53 @@
 
 | Function name | Description | Type |
 | - | - | - |
-| `sync-activities` | Activity records for one configured activity context and context instance, including titles, subject references, and configured content and subheader fields. | [Sync](/guides/syncs/sync-functions) |
-| `sync-attachments` | Metadata for attachments accessible to the connection, including parent-record references, file characteristics, download URLs, and provenance. File bytes are not part of this dataset. | [Sync](/guides/syncs/sync-functions) |
-| `sync-catalog-categories` | Make catalog category membership, descriptions, images, and included subcategory references available as records. | [Sync](/guides/syncs/sync-functions) |
-| `sync-catalog-items` | Make accessible service catalog item descriptions, prices, and catalog/category references available as records. | [Sync](/guides/syncs/sync-functions) |
-| `sync-catalogs` | Make accessible service catalog identities, descriptions, image sources, and content-presence flags available as records. | [Sync](/guides/syncs/sync-functions) |
-| `sync-change-models` | Sync change models: identities, names, availability flags, and preset expressions. Requires a Change Management read role (change_manager, itil, sn_change_read, or admin). | [Sync](/guides/syncs/sync-functions) |
-| `sync-change-requests` | Make accessible change request records and their extensible stored/display field values available as a dataset. The connected user needs a Change Management read role. | [Sync](/guides/syncs/sync-functions) |
-| `sync-change-tasks` | Make change task records for explicitly selected change requests available as a replicated dataset, including instance-specific fields and display labels. | [Sync](/guides/syncs/sync-functions) |
-| `sync-cloud-catalog-items` | Make cloud provisioning and lifecycle catalog item definitions available as a replicated dataset. | [Sync](/guides/syncs/sync-functions) |
-| `sync-data-classifications` | Make classifications available in the current domain available as records, including their parent relationships. | [Sync](/guides/syncs/sync-functions) |
-| `sync-emergency-change-requests` | Make accessible emergency change requests available as records, preserving internal and display values for instance-specific fields. | [Sync](/guides/syncs/sync-functions) |
-| `sync-normal-change-requests` | Make normal change-request records available with opaque IDs, stored field values, and display values. The connecting user needs change_manager, itil, sn_change_read, or admin authority. | [Sync](/guides/syncs/sync-functions) |
-| `sync-scorecards` | Make Performance Analytics scorecard summaries available with indicator identity, latest value, and parameter-dependent summary attributes. Requires pa_viewer and indicator data access. | [Sync](/guides/syncs/sync-functions) |
-| `sync-standard-change-requests` | Make standard change requests available with stable IDs and stored and display field values. Requires change_manager, itil, sn_change_read, or admin authority. | [Sync](/guides/syncs/sync-functions) |
-| `sync-standard-change-templates` | Make reusable standard change-template records available with distinct record IDs, stored values, and display values. Requires change_manager, itil, sn_change_read, or admin authority. | [Sync](/guides/syncs/sync-functions) |
-| `sync-table-records` | Make accessible records from one configured standard or custom table available as a replicated dataset, retaining table-specific fields and stable record identities. | [Sync](/guides/syncs/sync-functions) |
-| `sync-wishlist-items` | Make the connected user's saved Service Catalog wish-list entries available as records with cart-entry identity, catalog references, saved variables, quantities, and pricing when visible. | [Sync](/guides/syncs/sync-functions) |
-| `add-action-to-ci` | Associate a lifecycle action with one configuration item for a requestor, optionally with a lease and prior-action conditions. | [Tool](/guides/tools/customize-tools) |
-| `add-catalog-item-to-cart` | Add a catalog item with variables and quantity to the connected user's cart, optionally requesting it for other users. | [Tool](/guides/tools/customize-tools) |
-| `add-ci-to-change-request` | Start asynchronous association of one affected CI, impacted service, or service offering with a change request. | [Tool](/guides/tools/customize-tools) |
-| `add-data-classifications-to-dictionary-entry` | Assign one or more existing data classifications to an existing dictionary entry. | [Tool](/guides/tools/customize-tools) |
-| `batch-add-ci-actions` | Add the same lifecycle action to up to 50 CIs for one requestor in a native multiple-target request. | [Tool](/guides/tools/customize-tools) |
-| `batch-add-cis-to-change-request` | Submit up to 100 CI, service, or offering associations for one change request through the native asynchronous multiple-target operation. | [Tool](/guides/tools/customize-tools) |
-| `batch-add-data-classifications-to-dictionary-entries` | Assign the same set of data classifications to multiple existing dictionary entries in one native request. | [Tool](/guides/tools/customize-tools) |
-| `batch-create-package-installations` | Start one asynchronous installation plan containing two to twenty application or plugin packages, with versions, optional customizations and demo-data choices. | [Tool](/guides/tools/customize-tools) |
-| `batch-get-ci-reconciliation-previews` | Simulate standard or Enhanced IRE for a bounded graph of CIs, lookup and related records without database commits. | [Tool](/guides/tools/customize-tools) |
-| `batch-import-records` | Submit up to 100 records to an import staging table and trigger its configured transformations, returning import-set identifiers without waiting for asynchronous completion. | [Tool](/guides/tools/customize-tools) |
-| `batch-remove-all-data-classifications-from-dictionary-entries` | Remove all data-classification associations from up to 50 dictionary entries in one native request. | [Tool](/guides/tools/customize-tools) |
-| `batch-remove-ci-actions` | Remove the same requestor-owned action from up to 50 CIs using the native multiple-target operation. | [Tool](/guides/tools/customize-tools) |
-| `batch-update-ci-operational-states` | Request the same operational state for up to 50 configuration items in a native multiple-target call. | [Tool](/guides/tools/customize-tools) |
-| `batch-upsert-cis` | Submit up to 25 configuration items and their lookup, related and relationship records to standard or Enhanced IRE for rule-based insertion or update. | [Tool](/guides/tools/customize-tools) |
-| `cancel-change-request-conflict-check` | Cancel the running conflict-checking process for a change request without deleting the change request. | [Tool](/guides/tools/customize-tools) |
-| `create-application-installation` | Start an asynchronous repository application or customization installation on the connected instance, returning its initial progress information. | [Tool](/guides/tools/customize-tools) |
-| `create-application-service-relationship` | Create one upstream relationship between a child application service and a parent application service, business application or service offering. | [Tool](/guides/tools/customize-tools) |
-| `create-cart-checkout` | Process checkout for the connected user's current cart. One-step checkout creates a request; two-step checkout returns the information needed to continue instead. | [Tool](/guides/tools/customize-tools) |
-| `create-catalog-item-order` | Place an order for a catalog item with its quantity, form variables and requested-for users. | [Tool](/guides/tools/customize-tools) |
-| `create-change-request` | Create one change request using an explicit model or type, a default normal/emergency record, or a standard change template. Return the created record and any ignored field names. | [Tool](/guides/tools/customize-tools) |
-| `create-change-request-conflict-check` | Start a conflict-checking process for one change request and return the process identifier. | [Tool](/guides/tools/customize-tools) |
-| `create-change-request-schedule-search` | Start an asynchronous available-slot calculation for a change request and return the worker reference. | [Tool](/guides/tools/customize-tools) |
-| `create-change-task` | Create one task and associate it with a change request. | [Tool](/guides/tools/customize-tools) |
-| `create-ci-operator` | Register a non-workflow CI lifecycle operator and obtain its requestor ID for action and state operations. | [Tool](/guides/tools/customize-tools) |
-| `create-ci-schedule-search` | Start asynchronous discovery of available change time slots for a configuration item and duration, returning the worker reference rather than waiting for completion. | [Tool](/guides/tools/customize-tools) |
-| `create-instance-scan` | Start an asynchronous scan of all active instance checks and return progress information immediately. | [Tool](/guides/tools/customize-tools) |
-| `create-instance-scan-rerun` | Start a new run of an existing suite and scoped-application or update-set scan combination. | [Tool](/guides/tools/customize-tools) |
-| `create-order-guide-checkout` | Submit up to 25 selected order-guide items for checkout, returning either cart contents or a created request according to instance checkout configuration. | [Tool](/guides/tools/customize-tools) |
-| `create-record-from-producer` | Submit nonsecret record-producer variable answers to create a record and return its identifiers and access links. | [Tool](/guides/tools/customize-tools) |
-| `create-service-category` | Create a service category with optional model-category, service-candidate, and external-system associations. | [Tool](/guides/tools/customize-tools) |
-| `create-table-record` | Create one record in an existing standard or custom table using its writable fields. | [Tool](/guides/tools/customize-tools) |
-| `create-test-suite-run` | Start an automated test suite on the connected instance and return its initial execution state and tracking identifiers without waiting for completion. | [Tool](/guides/tools/customize-tools) |
-| `delete-attachment` | Delete one attachment from its parent record. The API does not document an undo operation. | [Tool](/guides/tools/customize-tools) |
-| `delete-cart-item` | Delete one item from the connected user's current service catalog cart. | [Tool](/guides/tools/customize-tools) |
-| `delete-change-request` | Delete one change request and return its last returned record data. This deletes the record rather than cancelling its lifecycle. | [Tool](/guides/tools/customize-tools) |
-| `delete-change-task` | Delete a task associated with a change request, not merely its parent association. | [Tool](/guides/tools/customize-tools) |
-| `delete-ci-operator` | Unregister a non-workflow lifecycle operator identified by its requestor ID. | [Tool](/guides/tools/customize-tools) |
-| `delete-emergency-change-request` | Delete an emergency change request and return the provider's pre-deletion field values. Recovery is not offered by this tool. | [Tool](/guides/tools/customize-tools) |
-| `delete-normal-change-request` | Delete one normal change-request record and return its pre-deletion field values. | [Tool](/guides/tools/customize-tools) |
-| `delete-standard-change-request` | Delete one standard change-request record and return the provider's pre-deletion field snapshot. | [Tool](/guides/tools/customize-tools) |
-| `delete-table-record` | Delete one identified record from an existing table. Recovery is not guaranteed by this API. | [Tool](/guides/tools/customize-tools) |
-| `disable-push-installations` | Deactivate existing mobile push-notification tokens for an application and platform in the connected user's scope. | [Tool](/guides/tools/customize-tools) |
-| `download-attachment` | Download the exact content of an attachment up to 1 MiB as base64, with file metadata and an authenticated download URL. | [Tool](/guides/tools/customize-tools) |
-| `enable-plugin` | Start activation of an instance plugin and return its asynchronous operation status. | [Tool](/guides/tools/customize-tools) |
-| `get-attachment` | Get metadata for one attachment without downloading its content. | [Tool](/guides/tools/customize-tools) |
-| `get-cart` | Get the connected user's current service catalog cart, its items, and recurring-charge group totals. | [Tool](/guides/tools/customize-tools) |
-| `get-catalog` | Get one accessible service catalog and its returned category summaries. | [Tool](/guides/tools/customize-tools) |
-| `get-catalog-category` | Get a service catalog category, its descriptions, images, and included child categories. | [Tool](/guides/tools/customize-tools) |
-| `get-catalog-item` | Get one catalog item, including pricing, category membership, available variables, client scripts, policies, and data lookups. | [Tool](/guides/tools/customize-tools) |
-| `get-catalog-item-acquisition-rights` | Check whether a specified delegated user has acquisition rights to a catalog item. | [Tool](/guides/tools/customize-tools) |
-| `get-change-model` | Get a change model by identifier, including its availability flags and record preset expression. | [Tool](/guides/tools/customize-tools) |
-| `get-change-request` | Retrieve a change request, including its field values and human-readable labels. | [Tool](/guides/tools/customize-tools) |
-| `get-change-request-conflicts` | Get current conflict-check status or the last completed conflict results for a change request. | [Tool](/guides/tools/customize-tools) |
-| `get-change-task` | Retrieve a known task within its parent change request. | [Tool](/guides/tools/customize-tools) |
-| `get-ci-action-compatibility` | Determine whether two configured CI lifecycle actions are compatible. | [Tool](/guides/tools/customize-tools) |
-| `get-ci-action-lease-expiration-status` | Check whether a particular requestor's CI action lease has expired. | [Tool](/guides/tools/customize-tools) |
-| `get-ci-operational-state` | Get the current operational-state label for a configuration item. | [Tool](/guides/tools/customize-tools) |
-| `get-ci-operational-state-transition-restrictions` | Check whether an operational-state transition is restricted for a CI class. | [Tool](/guides/tools/customize-tools) |
-| `get-ci-reconciliation-preview` | Simulate identification and reconciliation of one CI without committing database operations. | [Tool](/guides/tools/customize-tools) |
-| `get-ci-requestor-validity` | Check whether a workflow context or registered lifecycle operator is a valid requestor. | [Tool](/guides/tools/customize-tools) |
-| `get-cicd-progress` | Get the current execution status and completion percentage of one asynchronous CI/CD operation. | [Tool](/guides/tools/customize-tools) |
-| `get-cmdb-class-metadata` | Get a CMDB class's attributes, hierarchy, identification rules and relationship rules. | [Tool](/guides/tools/customize-tools) |
-| `get-delivery-address` | Get the formatted shipping address of a specified ServiceNow user, subject to requested-for access settings. | [Tool](/guides/tools/customize-tools) |
-| `get-email` | Get an email record's recipients, ordinary text and HTML bodies, headers, and processing states. | [Tool](/guides/tools/customize-tools) |
-| `get-emergency-change-request` | Get an emergency change request by its sys_id, preserving internal and display values for its fields. | [Tool](/guides/tools/customize-tools) |
-| `get-field-prediction` | Use one trained Predictive Intelligence solution to predict a field value from ordinary input text fields without modifying a record. | [Tool](/guides/tools/customize-tools) |
-| `get-import-record-results` | Get the transformation outcomes associated with a known import staging record. | [Tool](/guides/tools/customize-tools) |
-| `get-instance-scan-progress` | Get the current execution state and available findings/results links for one instance scan. | [Tool](/guides/tools/customize-tools) |
-| `get-normal-change-request` | Get a normal change request by its record ID, including stored and display field values. | [Tool](/guides/tools/customize-tools) |
-| `get-package-installation-results` | Get current aggregate and per-package results for one asynchronous batch installation. | [Tool](/guides/tools/customize-tools) |
-| `get-scorecard` | Get a selected Performance Analytics scorecard, optionally with bounded score history, forecasts, trendlines, notes, real-time values, breakdowns, aggregates, and target colors. | [Tool](/guides/tools/customize-tools) |
-| `get-shared-library-upload-status` | Get one shared-library upload request's status, error text, and changeset information without waiting for the upload to finish. | [Tool](/guides/tools/customize-tools) |
-| `get-standard-change-request` | Get a standard change request by ID with stored and display field values. | [Tool](/guides/tools/customize-tools) |
-| `get-standard-change-template` | Get one reusable standard change template by its template-record ID. | [Tool](/guides/tools/customize-tools) |
-| `get-table-record` | Get an accessible record from any existing table by its stored sys_id, including selected custom fields. | [Tool](/guides/tools/customize-tools) |
-| `get-table-statistics` | Compute counts, averages, sums, minima and maxima for accessible table records, optionally grouped and filtered. | [Tool](/guides/tools/customize-tools) |
-| `get-test-suite-result` | Get the current execution state and available results of one test suite run, resolving a progress ID to its result when necessary. | [Tool](/guides/tools/customize-tools) |
-| `get-user` | Get a user's SCIM identity, contact details, memberships, and available organizational references by their User-table sys_id. | [Tool](/guides/tools/customize-tools) |
-| `import-update-set` | Start retrieving an update set from a configured remote instance into the connected instance, optionally previewing it or removing an existing retrieved copy. | [Tool](/guides/tools/customize-tools) |
-| `list-activities` | List one page of activities for an activity context and its initiating record, optionally filtered by facets and creation time. | [Tool](/guides/tools/customize-tools) |
-| `list-activity-facets` | List configured activity facets and optionally their activity data and counts for a context instance. | [Tool](/guides/tools/customize-tools) |
-| `list-attachments` | List a page of attachment metadata, optionally scoped to a record or filtered by a native query. | [Tool](/guides/tools/customize-tools) |
-| `list-catalog-categories` | List one page of accessible categories in a catalog, optionally limited to top-level categories. | [Tool](/guides/tools/customize-tools) |
-| `list-catalog-items` | Browse one page of catalog items using catalog, category, text, item-type, and UI-view filters. | [Tool](/guides/tools/customize-tools) |
-| `list-catalogs` | List one page of service catalogs accessible to the connected user, optionally matching a title keyword and device view. | [Tool](/guides/tools/customize-tools) |
-| `list-change-models` | List one page of change models with optional field equality filters, full-text matching, and sort selection. | [Tool](/guides/tools/customize-tools) |
-| `list-change-request-cis` | List one page of configuration items, impacted services, or service offerings associated with a change request. | [Tool](/guides/tools/customize-tools) |
-| `list-change-request-states` | List available change request states, including the current state, and any transition conditions. | [Tool](/guides/tools/customize-tools) |
-| `list-change-requests` | List one page of change requests with optional equality filters, full-text matching, and sorting. | [Tool](/guides/tools/customize-tools) |
-| `list-change-tasks` | List one page of tasks associated with a change request, optionally filtered or full-text matched. | [Tool](/guides/tools/customize-tools) |
-| `list-ci-actions` | List the active lifecycle action names for a specified configuration item. | [Tool](/guides/tools/customize-tools) |
-| `list-cloud-catalog-items` | List provisioning and lifecycle cloud catalog items, optionally filtered by blueprint name, with optional variable definitions. | [Tool](/guides/tools/customize-tools) |
-| `list-data-classifications` | List the data classifications available in the connection's current domain, including parent classifications. | [Tool](/guides/tools/customize-tools) |
-| `list-emergency-change-requests` | List one page of emergency change requests, optionally filtered by fields or full-text terms. | [Tool](/guides/tools/customize-tools) |
-| `list-normal-change-requests` | List one page of normal change requests, optionally filtered or searched. | [Tool](/guides/tools/customize-tools) |
-| `list-order-guide-items` | Evaluate an order guide's nonsecret variable answers and return the matching catalog items and their form information. | [Tool](/guides/tools/customize-tools) |
-| `list-scorecards` | List one page of Performance Analytics scorecards with optional indicator filters and ordering. | [Tool](/guides/tools/customize-tools) |
-| `list-standard-change-requests` | List one page of standard change requests with optional field filters, advanced criteria, and full-text search. | [Tool](/guides/tools/customize-tools) |
-| `list-standard-change-templates` | List one page of reusable standard change templates and their template references. | [Tool](/guides/tools/customize-tools) |
-| `list-table-records` | List one page of records from an accessible ServiceNow table, including custom tables, with optional filtering and field selection. | [Tool](/guides/tools/customize-tools) |
-| `list-wishlist-items` | List the connected user's Service Catalog wish-list entries, including saved variables, quantities, and available pricing. | [Tool](/guides/tools/customize-tools) |
-| `remove-action-from-ci` | Remove a requestor's lifecycle action association from one CI without deleting the CI. | [Tool](/guides/tools/customize-tools) |
-| `remove-agent-from-conversation` | Drop an agent from a third-party interaction conversation so the agent is no longer an active participant. | [Tool](/guides/tools/customize-tools) |
-| `remove-all-cart-items` | Administratively remove all contents of a specified cart. ServiceNow also deletes the cart itself when the connected user's role permits. | [Tool](/guides/tools/customize-tools) |
-| `remove-all-data-classifications-from-dictionary-entry` | Remove every data-classification association from one dictionary entry without deleting the entry or classification definitions. | [Tool](/guides/tools/customize-tools) |
-| `update-cart-item` | Update the quantity and supplied catalog variables of an existing item in the connected user's cart. | [Tool](/guides/tools/customize-tools) |
-| `update-change-request` | Partially update business fields on a change request, using stored values or explicitly selected display values. | [Tool](/guides/tools/customize-tools) |
-| `update-change-request-impacted-services` | Start asynchronous population of a change request's impacted services and CIs based on its primary CI. | [Tool](/guides/tools/customize-tools) |
-| `update-change-request-schedule-to-first-available` | Submit an asynchronous request to update a change request's planned times to its first available slot. | [Tool](/guides/tools/customize-tools) |
-| `update-change-task` | Partially modify an existing task associated with a change request. | [Tool](/guides/tools/customize-tools) |
-| `update-ci-operational-state` | Request a new operational state for one configuration item under lifecycle restrictions. | [Tool](/guides/tools/customize-tools) |
-| `update-emergency-change-request` | Partially update fields of an existing emergency change, returning its resulting values and any fields the provider ignored. | [Tool](/guides/tools/customize-tools) |
-| `update-normal-change-request` | Partially update the text, state, assignment, plans, or journal entries of a normal change request. | [Tool](/guides/tools/customize-tools) |
-| `update-standard-change-request` | Partially modify a standard change request's text, state, assignment, plans, or journal entries. | [Tool](/guides/tools/customize-tools) |
-| `update-table-record` | Partially update writable fields of one existing table record without replacing unspecified fields. | [Tool](/guides/tools/customize-tools) |
-| `update-voice-interaction` | Update an existing voice interaction, set its CCaaS context, and optionally create associated phone logs or supply related-record associations. | [Tool](/guides/tools/customize-tools) |
-| `upload-attachment` | Attach one file to an existing record, optionally retaining an original creation time and choosing an encryption context. | [Tool](/guides/tools/customize-tools) |
-| `upsert-ci` | Create or update one CMDB configuration item using the instance's identification and reconciliation rules, optionally using Enhanced IRE. | [Tool](/guides/tools/customize-tools) |
+| `create-change-request` | Create a change request. | [Tool](/guides/tools/customize-tools) |
+| `create-change-task` | Create a change task under a change request. | [Tool](/guides/tools/customize-tools) |
+| `create-group` | Create a group | [Tool](/guides/tools/customize-tools) |
+| `create-incident` | Create an incident | [Tool](/guides/tools/customize-tools) |
+| `create-problem` | Create a problem | [Tool](/guides/tools/customize-tools) |
+| `create-user` | Create a user. | [Tool](/guides/tools/customize-tools) |
+| `delete-change-request` | Delete a change request. | [Tool](/guides/tools/customize-tools) |
+| `delete-group` | Delete a group. | [Tool](/guides/tools/customize-tools) |
+| `delete-incident` | Delete an incident | [Tool](/guides/tools/customize-tools) |
+| `delete-problem` | Delete a problem | [Tool](/guides/tools/customize-tools) |
+| `get-catalog-item` | Retrieve a service catalog item. | [Tool](/guides/tools/customize-tools) |
+| `get-catalog-request` | Retrieve a catalog request (sc_request). | [Tool](/guides/tools/customize-tools) |
+| `get-change-request` | Retrieve a change request. | [Tool](/guides/tools/customize-tools) |
+| `get-change-task` | Retrieve a change task. | [Tool](/guides/tools/customize-tools) |
+| `get-group` | Retrieve a group. | [Tool](/guides/tools/customize-tools) |
+| `get-incident` | Retrieve an incident. | [Tool](/guides/tools/customize-tools) |
+| `get-knowledge-article` | Retrieve a knowledge base article. | [Tool](/guides/tools/customize-tools) |
+| `get-problem` | Retrieve a problem. | [Tool](/guides/tools/customize-tools) |
+| `get-table-record` | Retrieve an allowed table record. | [Tool](/guides/tools/customize-tools) |
+| `get-user` | Retrieve a user. | [Tool](/guides/tools/customize-tools) |
+| `list-approvals` | List approval records (sysapproval_approver). | [Tool](/guides/tools/customize-tools) |
+| `list-attachments` | List attachment metadata for a table record | [Tool](/guides/tools/customize-tools) |
+| `list-catalog-items` | List service catalog items. | [Tool](/guides/tools/customize-tools) |
+| `list-catalog-request-items` | List request items (sc_req_item) for a catalog request. | [Tool](/guides/tools/customize-tools) |
+| `list-change-requests` | List change requests. | [Tool](/guides/tools/customize-tools) |
+| `list-change-tasks` | List change tasks. | [Tool](/guides/tools/customize-tools) |
+| `list-groups` | List sys_user_group records. | [Tool](/guides/tools/customize-tools) |
+| `list-incidents` | List incidents. | [Tool](/guides/tools/customize-tools) |
+| `list-knowledge-articles` | List knowledge base articles. | [Tool](/guides/tools/customize-tools) |
+| `list-problems` | List problems. | [Tool](/guides/tools/customize-tools) |
+| `list-table-records` | List records from an allowed table. | [Tool](/guides/tools/customize-tools) |
+| `list-users` | List sys_user records. | [Tool](/guides/tools/customize-tools) |
+| `order-catalog-item` | Order a service catalog item, creating a request and request item. | [Tool](/guides/tools/customize-tools) |
+| `update-approval` | Approve or reject a pending approval. | [Tool](/guides/tools/customize-tools) |
+| `update-change-request` | Update change request fields. | [Tool](/guides/tools/customize-tools) |
+| `update-change-task` | Update change task fields (e.g. state, work notes). | [Tool](/guides/tools/customize-tools) |
+| `update-group` | Update group fields. | [Tool](/guides/tools/customize-tools) |
+| `update-incident` | Update an incident. | [Tool](/guides/tools/customize-tools) |
+| `update-problem` | Update problem fields | [Tool](/guides/tools/customize-tools) |
+| `update-user` | Update user fields. | [Tool](/guides/tools/customize-tools) |
+| `approvals` | Sync approval records (sysapproval_approver) | [Sync](/guides/syncs/sync-functions) |
+| `catalog-requests` | Sync service catalog requests (sc_request) | [Sync](/guides/syncs/sync-functions) |
+| `change-requests` | Sync change requests. | [Sync](/guides/syncs/sync-functions) |
+| `change-tasks` | Sync change tasks | [Sync](/guides/syncs/sync-functions) |
+| `cmdb-ci` | Sync CMDB configuration items from ServiceNow | [Sync](/guides/syncs/sync-functions) |
+| `groups` | Sync groups. | [Sync](/guides/syncs/sync-functions) |
+| `incidents` | Sync incidents | [Sync](/guides/syncs/sync-functions) |
+| `knowledge-articles` | Sync knowledge base articles (kb_knowledge). | [Sync](/guides/syncs/sync-functions) |
+| `problems` | Sync problems. | [Sync](/guides/syncs/sync-functions) |
+| `users` | Sync users. | [Sync](/guides/syncs/sync-functions) |
