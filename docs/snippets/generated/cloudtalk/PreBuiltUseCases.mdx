@@ -1,3 +1,152 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-activities` | Make contact activity records, classifications and external business-record links available as a replicated dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-agents` | Company agent identity, calling settings, assigned numbers and availability records, excluding credentials. | [Sync](/guides/syncs/sync-functions) |
+| `sync-blacklist-entries` | Make the account's blacklisted numbers and call-direction restrictions available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-call-scripts` | Make call-script content and archive metadata available as replicated records, including archived scripts. | [Sync](/guides/syncs/sync-functions) |
+| `sync-calls` | Call-history records with references,timings,notes,tags,ratings,billing price and recording-page links. | [Sync](/guides/syncs/sync-functions) |
+| `sync-campaign-contacts` | Make campaign membership snapshots available, keeping membership identity distinct from referenced contact identity. | [Sync](/guides/syncs/sync-functions) |
+| `sync-campaigns` | Original-dialer campaign configuration and association-ID records, separate from newer sales-dialer campaigns. | [Sync](/guides/syncs/sync-functions) |
+| `sync-contact-attributes` | Make assignable contact attribute definitions available as a replicated reference dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-contact-tags` | Reusable account contact-tag definition records, distinct from call tags and assignments. | [Sync](/guides/syncs/sync-functions) |
+| `sync-contacts` | Make full CloudTalk contact records and their phone numbers, emails, tags, attributes and external links available as a replicated dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-countries` | Make CloudTalk's country reference directory available with provider country IDs, display names, ISO codes, and calling codes. | [Sync](/guides/syncs/sync-functions) |
+| `sync-dialer-campaigns` | Make campaign identity, lifecycle, links, timestamps, and full typed policy configuration available as replicated records, including terminal soft-deleted campaigns. | [Sync](/guides/syncs/sync-functions) |
+| `sync-disposition-tags` | Make the active disposition-tag catalogue available as replicated records for campaign-button configuration. | [Sync](/guides/syncs/sync-functions) |
+| `sync-group-call-statistics` | One current metrics record per group,with provider-today aggregates and current queue values,not historical observations. | [Sync](/guides/syncs/sync-functions) |
+| `sync-groups` | Make the account's agent-group directory available as records with group IDs and internal names. | [Sync](/guides/syncs/sync-functions) |
+| `sync-knowledge-bases` | Make the company's knowledge-base metadata, ingestion states, source details, and voice-agent associations available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-notes` | Make contact note text, contact assignment and agent attribution available as a replicated dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-numbers` | Make account phone numbers available with their labels, dialing codes, and routing destinations. | [Sync](/guides/syncs/sync-functions) |
+| `sync-survey-summaries` | Make survey summary metadata, question counts and archive state available as replicated records; this dataset does not contain question definitions or collected answers. | [Sync](/guides/syncs/sync-functions) |
+| `sync-voice-agents` | Make the company's voice-agent identities, operational states, primary languages, and configured voices available as summary records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-webhook-deliveries` | Make delivery-summary records for the company's existing webhook endpoints available, including event identity, current state, and scheduled-attempt time, without payloads. | [Sync](/guides/syncs/sync-functions) |
+| `sync-webhook-endpoints` | Make existing webhook endpoint inventory, subscription choices, and operational states available as records, excluding secrets. | [Sync](/guides/syncs/sync-functions) |
+| `add-agent-to-group` | Add an existing agent to an existing group without creating either resource. | [Tool](/guides/tools/customize-tools) |
+| `add-knowledge-base-to-voice-agent` | Associate an existing knowledge base with an existing voice agent without replacing other knowledge-base associations. | [Tool](/guides/tools/customize-tools) |
+| `add-number-to-blacklist` | Add a phone number to the blacklist for incoming, outgoing, or all calls. | [Tool](/guides/tools/customize-tools) |
+| `add-tags-to-contact` | Assign named tags to one contact without replacing its other tags. | [Tool](/guides/tools/customize-tools) |
+| `archive-call-script` | Soft-archive a script without breaking campaigns already referencing it. | [Tool](/guides/tools/customize-tools) |
+| `archive-dialer-campaign` | Move a campaign into its nondialable review and analytics state without deleting it. | [Tool](/guides/tools/customize-tools) |
+| `archive-survey` | Soft-archive a survey while preserving its collected answers. | [Tool](/guides/tools/customize-tools) |
+| `batch-create-activities` | Create up to 10 contact activities in one native batch. | [Tool](/guides/tools/customize-tools) |
+| `batch-create-contacts` | Create up to 10 contacts in one native batch with correlated outcomes. | [Tool](/guides/tools/customize-tools) |
+| `batch-create-notes` | Create up to 10 ordinary-text contact notes with optional agent assignment. | [Tool](/guides/tools/customize-tools) |
+| `batch-delete-activities` | Delete up to 10 contact activities;restoration undocumented. | [Tool](/guides/tools/customize-tools) |
+| `batch-delete-contacts` | Delete up to 10 contacts with correlated outcomes;recovery and cascades undocumented. | [Tool](/guides/tools/customize-tools) |
+| `batch-delete-notes` | Delete up to 10 contact notes;restoration undocumented. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-activities` | Partially modify up to 10 existing contact activities. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-contacts` | Partially modify up to 10 contacts; supplied phone,email,tag and attribute arrays replace complete collections. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-notes` | Partially modify up to 10 contact notes,including content and associations. | [Tool](/guides/tools/customize-tools) |
+| `create-activity` | Create an activity for an existing contact, optionally linking it to an external business record. | [Tool](/guides/tools/customize-tools) |
+| `create-agent` | Provision a company agent with credentials and optional calling settings. | [Tool](/guides/tools/customize-tools) |
+| `create-call` | Ring an agent first, then dial the destination after the agent answers. | [Tool](/guides/tools/customize-tools) |
+| `create-call-script` | Create a reusable call script from ordinary text, including optional merge placeholders. | [Tool](/guides/tools/customize-tools) |
+| `create-campaign` | Create an original-dialer campaign with dispositions, participants, scheduling and dialing configuration, distinct from the newer sales dialer. | [Tool](/guides/tools/customize-tools) |
+| `create-campaign-export-job` | Queue an export of campaign call history or survey responses as CSV or XLSX and return its job handle immediately. | [Tool](/guides/tools/customize-tools) |
+| `create-contact` | Create a contact with phone numbers, emails, tags, custom attributes and external-system links. | [Tool](/guides/tools/customize-tools) |
+| `create-contact-tag` | Create a reusable account contact-tag definition, not an assignment or call tag. | [Tool](/guides/tools/customize-tools) |
+| `create-cuecard` | Create and push guidance to the agent handling an active call as a CueCard, using HTML or structured fields. | [Tool](/guides/tools/customize-tools) |
+| `create-dialer-campaign` | Create an initializing campaign with dialing, allocation, retry, schedule, expiry, and agent-permission settings. | [Tool](/guides/tools/customize-tools) |
+| `create-knowledge-base` | Create a knowledge base from ordinary text or a source URL for use by voice agents. | [Tool](/guides/tools/customize-tools) |
+| `create-note` | Create a text note assigned to an existing contact, optionally attributed to an agent. | [Tool](/guides/tools/customize-tools) |
+| `create-survey` | Create a post-call survey with an optional initial ordered question and option set. | [Tool](/guides/tools/customize-tools) |
+| `create-voice-agent` | Create a voice agent with its goal, voice, language, call limits, behavior, and optional skills. | [Tool](/guides/tools/customize-tools) |
+| `create-voice-agent-call` | Request a new voice-agent call to one phone number, optionally supplying prompt variables and analysis-output variables. | [Tool](/guides/tools/customize-tools) |
+| `delete-activity` | Delete an activity record without executing or cancelling its linked external business record. | [Tool](/guides/tools/customize-tools) |
+| `delete-agent` | Delete a company agent; restoration and historical-record effects are undocumented. | [Tool](/guides/tools/customize-tools) |
+| `delete-call-recording-permanently` | Permanently remove one call's recording from all CloudTalk systems without requesting call-history deletion. | [Tool](/guides/tools/customize-tools) |
+| `delete-campaign` | Delete an original-dialer campaign, distinct from making it inactive. Restoration is undocumented. | [Tool](/guides/tools/customize-tools) |
+| `delete-contact` | Delete a contact by ID. Recovery and effects on related records are not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-contact-tag` | Delete a reusable account contact-tag definition, not merely unassign it from one contact. Restoration is undocumented. | [Tool](/guides/tools/customize-tools) |
+| `delete-dialer-campaign` | Terminally soft-delete a campaign while retaining historical statistics and exports. | [Tool](/guides/tools/customize-tools) |
+| `delete-knowledge-base` | Delete an unattached knowledge base. Detach it from every voice agent before deleting it. | [Tool](/guides/tools/customize-tools) |
+| `delete-note` | Delete a note by its identifier without deleting its contact. | [Tool](/guides/tools/customize-tools) |
+| `delete-voice-agent` | Delete a voice agent and unlink its knowledge bases and tools without deleting those associated resources. | [Tool](/guides/tools/customize-tools) |
+| `delete-webhook-endpoint` | Permanently delete an existing webhook endpoint, its signing secret, and delivery history, stopping delivery to it. | [Tool](/guides/tools/customize-tools) |
+| `disable-dialer-campaign` | Pause an active campaign by moving it to inactive while existing dialing sessions drain. | [Tool](/guides/tools/customize-tools) |
+| `disable-outbound-voice-agent-calls` | Stop outbound voice-agent dialing for one agent or the entire company for a bounded duration, canceling queued calls and ending active calls. | [Tool](/guides/tools/customize-tools) |
+| `download-call-recording` | Download exact WAV recording bytes for one call as base64. | [Tool](/guides/tools/customize-tools) |
+| `enable-dialer-campaign` | Make an initializing or inactive campaign active and eligible to dial. | [Tool](/guides/tools/customize-tools) |
+| `enable-outbound-voice-agent-calls` | Lift an existing outbound VoiceAgent stop for the same single-agent or company-wide scope. | [Tool](/guides/tools/customize-tools) |
+| `get-agent` | Look up an agent's identity, calling settings and availability by ID, excluding credentials. | [Tool](/guides/tools/customize-tools) |
+| `get-blacklist-entry` | Get a blacklisted number's restriction by its known blacklist-entry identifier. | [Tool](/guides/tools/customize-tools) |
+| `get-call` | Get call analytics including participants, outcomes, durations, notes, tags and typed flow steps. | [Tool](/guides/tools/customize-tools) |
+| `get-call-details-link` | Get the analytics detail-page link for a known call. | [Tool](/guides/tools/customize-tools) |
+| `get-call-script` | Get one call script by ID, whether archived or unarchived. | [Tool](/guides/tools/customize-tools) |
+| `get-call-sentiment` | Get the overall sentiment scored across a completed call. | [Tool](/guides/tools/customize-tools) |
+| `get-call-smart-notes` | Get structured AI notes for a completed call, including participants, action items, decisions, questions, feedback and deadlines. | [Tool](/guides/tools/customize-tools) |
+| `get-call-summary` | Get the AI-generated narrative summary of a completed call. | [Tool](/guides/tools/customize-tools) |
+| `get-call-talk-listen-ratio` | Get each participant's talk-listen percentage and talking duration for a completed call. | [Tool](/guides/tools/customize-tools) |
+| `get-campaign` | Get original-dialer campaign configuration by ID. | [Tool](/guides/tools/customize-tools) |
+| `get-campaign-associations` | Get the campaign's target tags, queue groups, and individually assigned agents. | [Tool](/guides/tools/customize-tools) |
+| `get-campaign-contact` | Get one campaign membership and best-effort current contact-tag names. | [Tool](/guides/tools/customize-tools) |
+| `get-campaign-disposition-buttons` | Get one campaign's complete disposition-button configuration with resolved tag presentation. | [Tool](/guides/tools/customize-tools) |
+| `get-campaign-export-download-link` | Get a fresh temporary download URL for a completed campaign export. | [Tool](/guides/tools/customize-tools) |
+| `get-campaign-export-job` | Get one export job's current state and coarse progress. | [Tool](/guides/tools/customize-tools) |
+| `get-campaign-statistics` | Get lifetime or ranged performance statistics, including clearly distinguished current membership counts and optional duration aggregates. | [Tool](/guides/tools/customize-tools) |
+| `get-contact` | Get a contact's full details, associations and external-system links by ID. | [Tool](/guides/tools/customize-tools) |
+| `get-contact-tag` | Get one account contact-tag definition by ID. | [Tool](/guides/tools/customize-tools) |
+| `get-dialer-campaign` | Get one campaign's full configuration and lifecycle state. | [Tool](/guides/tools/customize-tools) |
+| `get-number` | Get an account phone number by its known identifier, including its current label and routing destination. | [Tool](/guides/tools/customize-tools) |
+| `get-survey` | Get a survey, including its ordered questions, choices, and archive state. | [Tool](/guides/tools/customize-tools) |
+| `get-voice-agent` | Get one voice agent's configuration, skills, speech tuning, and available optimization changes. | [Tool](/guides/tools/customize-tools) |
+| `get-webhook-delivery` | Get one endpoint delivery's payload and every recorded attempt, including receiver response diagnostics. | [Tool](/guides/tools/customize-tools) |
+| `get-webhook-endpoint` | Inspect one webhook endpoint's stored URL, event subscriptions, and operational state without exposing its signing secret. | [Tool](/guides/tools/customize-tools) |
+| `get-webhook-signing-secret` | Read an existing endpoint's current sensitive signing secret for webhook signature verification. | [Tool](/guides/tools/customize-tools) |
+| `list-activities` | List one page of contact activity records, optionally filtered by contact and activity type. | [Tool](/guides/tools/customize-tools) |
+| `list-agents` | Browse one page of company agents without credentials. | [Tool](/guides/tools/customize-tools) |
+| `list-blacklist-entries` | List one page of blacklisted numbers and their call-direction restrictions, optionally filtered by ID, number, calling code, or restriction type. | [Tool](/guides/tools/customize-tools) |
+| `list-call-scripts` | Browse one page of call scripts, including their text and archive state. | [Tool](/guides/tools/customize-tools) |
+| `list-call-topics` | List one page of detected topics from a completed call, including weights and supporting transcript spans. | [Tool](/guides/tools/customize-tools) |
+| `list-call-transcription-segments` | Read one page of a completed call's transcript segments with speaker references, time offsets and detected language. | [Tool](/guides/tools/customize-tools) |
+| `list-calls` | Browse one filtered page of call history, with participant references, timings, notes, ratings and recording-page links. | [Tool](/guides/tools/customize-tools) |
+| `list-campaign-contacts` | Browse one page of campaign memberships in dialing-eligibility order, with optional queue-position and text filters. | [Tool](/guides/tools/customize-tools) |
+| `list-campaigns` | Browse one page of original-dialer campaign configuration and association IDs. | [Tool](/guides/tools/customize-tools) |
+| `list-contact-attributes` | List the custom attribute definitions that can be assigned to contacts. | [Tool](/guides/tools/customize-tools) |
+| `list-contact-tags` | Browse one page of account contact-tag definitions, distinct from call tags. | [Tool](/guides/tools/customize-tools) |
+| `list-contacts` | List one page of contact summaries, optionally filtered by keyword, country, tag or industry. | [Tool](/guides/tools/customize-tools) |
+| `list-countries` | List CloudTalk's complete country reference directory, including country IDs used by contacts and ISO and calling codes. | [Tool](/guides/tools/customize-tools) |
+| `list-dialer-campaigns` | Browse one page of campaign summaries, optionally restricted by lifecycle status or dialing mode. | [Tool](/guides/tools/customize-tools) |
+| `list-disposition-tags` | List the complete active disposition-tag catalogue usable for campaign buttons. | [Tool](/guides/tools/customize-tools) |
+| `list-group-call-statistics` | Read today's call aggregates and current queues for every group in one unpaginated result. | [Tool](/guides/tools/customize-tools) |
+| `list-groups` | List one page of the account's agent groups. | [Tool](/guides/tools/customize-tools) |
+| `list-knowledge-bases` | Return one identifier-ordered page of the company's knowledge bases and their ingestion readiness. | [Tool](/guides/tools/customize-tools) |
+| `list-next-campaign-contacts` | Preview the allocator's next potential picks without reserving, locking, or dialing them. | [Tool](/guides/tools/customize-tools) |
+| `list-notes` | List one page of contact notes, optionally filtering by contact, assigned agent or content keyword. | [Tool](/guides/tools/customize-tools) |
+| `list-numbers` | List one page of the account's phone numbers, optionally filtered by identifier, calling code, area code, routing type, or routing availability. | [Tool](/guides/tools/customize-tools) |
+| `list-surveys` | Browse one page of survey summaries, including question counts and archive state. | [Tool](/guides/tools/customize-tools) |
+| `list-voice-agents` | Return one creation-ordered page of voice-agent summaries. | [Tool](/guides/tools/customize-tools) |
+| `list-webhook-deliveries` | Return one newest-first page of delivery summaries for one endpoint, optionally filtered by final outcome, event types, and creation interval. | [Tool](/guides/tools/customize-tools) |
+| `list-webhook-endpoints` | Inspect one newest-first page of existing webhook endpoints, including Dashboard-created endpoints, without returning signing secrets. | [Tool](/guides/tools/customize-tools) |
+| `list-webhook-event-types` | List available public webhook event types, optionally including full-body JSON Schemas for every version. | [Tool](/guides/tools/customize-tools) |
+| `remove-agent-from-group` | Remove one agent's membership in one group without deleting the agent or group. | [Tool](/guides/tools/customize-tools) |
+| `remove-knowledge-base-from-voice-agent` | Unlink one knowledge base from a voice agent while keeping both resources. | [Tool](/guides/tools/customize-tools) |
+| `remove-number-from-blacklist` | Remove a blacklist entry and its call restriction without deleting the phone number. | [Tool](/guides/tools/customize-tools) |
+| `remove-number-routing` | Clear a number's current routing settings and mark it free, without representing this as deletion of the phone number. | [Tool](/guides/tools/customize-tools) |
+| `remove-tags-from-contact` | Unassign named tags from one contact without deleting the tags themselves. | [Tool](/guides/tools/customize-tools) |
+| `restore-call-script` | Unarchive a script so it appears in default script lists again. | [Tool](/guides/tools/customize-tools) |
+| `restore-dialer-campaign` | Return an archived campaign to inactive, without resuming dialing. | [Tool](/guides/tools/customize-tools) |
+| `restore-survey` | Unarchive a survey without replacing its questions or collected answers. | [Tool](/guides/tools/customize-tools) |
+| `send-message` | Send one SMS, MMS, or WhatsApp message to one recipient, using ordinary text and optional media URLs or exact binary content. | [Tool](/guides/tools/customize-tools) |
+| `send-webhook-delivery-again` | Queue another attempt of an existing delivery to the same endpoint. | [Tool](/guides/tools/customize-tools) |
+| `send-webhook-test-event` | Send an asynchronous sample event with placeholder values to an enabled existing endpoint. | [Tool](/guides/tools/customize-tools) |
+| `update-activity` | Update an activity's fields and explicitly set its contact assignment. | [Tool](/guides/tools/customize-tools) |
+| `update-agent` | Partially modify agent identity and calling settings while preserving omitted values; cannot change password or extension. | [Tool](/guides/tools/customize-tools) |
+| `update-blacklist-entry` | Replace the phone number and call-direction restriction stored in an existing blacklist entry. | [Tool](/guides/tools/customize-tools) |
+| `update-call-script` | Partially update a call script's name or content without changing its archive state. | [Tool](/guides/tools/customize-tools) |
+| `update-campaign` | Partially modify original-dialer campaign configuration, preserving omitted settings; supplied arrays replace their collections. | [Tool](/guides/tools/customize-tools) |
+| `update-campaign-associations` | Replace the complete association configuration for one campaign, including membership tags and agent sources. | [Tool](/guides/tools/customize-tools) |
+| `update-campaign-disposition-buttons` | Replace the whole disposition-button configuration for one campaign; an empty list clears it. | [Tool](/guides/tools/customize-tools) |
+| `update-contact` | Partially update a contact. Supplied phone numbers, emails, tags and attributes replace their respective collections. | [Tool](/guides/tools/customize-tools) |
+| `update-contact-tag` | Rename an existing reusable contact tag while retaining its identity. | [Tool](/guides/tools/customize-tools) |
+| `update-dialer-campaign` | Partially update campaign configuration. A supplied policy bundle replaces that entire bundle, not just its named settings. | [Tool](/guides/tools/customize-tools) |
+| `update-note` | Replace an existing note's text and set its contact assignment, optionally changing agent attribution. | [Tool](/guides/tools/customize-tools) |
+| `update-number` | Partially update an account phone number's internal label or routing destination. | [Tool](/guides/tools/customize-tools) |
+| `update-survey` | Rename a survey without changing questions or archive state. | [Tool](/guides/tools/customize-tools) |
+| `update-survey-questions` | Replace a survey's complete question set. Existing question and option identities are replaced; collected answer snapshots remain unchanged. | [Tool](/guides/tools/customize-tools) |
+| `update-voice-agent` | Modify selected voice-agent settings while preserving omitted configuration through a read-modify-replace operation. | [Tool](/guides/tools/customize-tools) |
+| `update-webhook-signing-secret` | Replace an existing endpoint's signing secret and return the new secret plus the previous secret's 24-hour overlap expiry. | [Tool](/guides/tools/customize-tools) |
+| `upload-knowledge-base-file` | Upload one file to create a knowledge base whose name is derived from its filename. | [Tool](/guides/tools/customize-tools) |

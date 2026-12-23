@@ -4,9 +4,10 @@ import { Readable } from 'node:stream';
 import { Client, StreamableHTTPClientTransport } from '@modelcontextprotocol/client';
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 
+import db from '@nangohq/database';
 import { getFlags } from '@nangohq/feature-flags';
 import { logContextGetter } from '@nangohq/logs';
-import { getGlobalWebhookReceiveUrl, productTracking, ProxyRequest, remoteFileService, seeders, syncManager } from '@nangohq/shared';
+import { getGlobalWebhookReceiveUrl, productTracking, ProxyRequest, remoteFileService, seeders, syncManager, updatePlanByTeam } from '@nangohq/shared';
 import { Ok } from '@nangohq/utils';
 
 import { audit } from '../../audit.js';
@@ -813,6 +814,29 @@ describe('POST /mcp management server', () => {
         });
         expect(missingStatus.json.result).toStrictEqual({
             content: [{ type: 'text', text: "Deployment '3c66291f-6247-47a6-a100-f4d621d751f7' was not found" }],
+            isError: true
+        });
+    });
+
+    it('refuses deploy_function without custom code access and says how to get it', async () => {
+        const { secret, account } = await createKeyWithScopes(['environment:deploy']);
+        await updatePlanByTeam(db.knex, { account_id: account.id, can_use_custom_code: false });
+
+        const res = await mcpPost({
+            token: secret,
+            body: {
+                jsonrpc: '2.0',
+                id: 1,
+                method: 'tools/call',
+                params: {
+                    name: 'deploy_function',
+                    arguments: { integration_id: 'github', function_name: 'sync-issues', function_type: 'sync', code: 'export default {}' }
+                }
+            }
+        });
+
+        expect(res.json.result).toStrictEqual({
+            content: [{ type: 'text', text: expect.stringContaining('contact support@nango.dev to get access') }],
             isError: true
         });
     });

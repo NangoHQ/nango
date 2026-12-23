@@ -1638,7 +1638,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/dynamic-mockups/syncs/catalogs/bc07a738e21f978ae2bc7cef6e52bafaaff98b51037a204d53c82fd1aa60e11c.cjs",
+                "ts": "templates-zero/dynamic-mockups/syncs/catalogs/bc07a738e21f978ae2bc7cef6e52bafaaff98b51037a204d53c82fd1aa60e11c.ts"
+            }
         },
         {
             "type": "sync",
@@ -1687,7 +1691,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/dynamic-mockups/syncs/collections/04afd48e6b8115238b5929509fa7d267d0a9f4fce237684a08750e98d036f87b.cjs",
+                "ts": "templates-zero/dynamic-mockups/syncs/collections/04afd48e6b8115238b5929509fa7d267d0a9f4fce237684a08750e98d036f87b.ts"
+            }
         },
         {
             "type": "sync",
@@ -1764,7 +1772,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/dynamic-mockups/syncs/mockups/7453a672bd5d09ff6f08399a645cf9c381c4ade53693ebd34cc4bc3b4b6cd30c.cjs",
+                "ts": "templates-zero/dynamic-mockups/syncs/mockups/7453a672bd5d09ff6f08399a645cf9c381c4ade53693ebd34cc4bc3b4b6cd30c.ts"
+            }
         }
     ],
     "onEventScripts": {

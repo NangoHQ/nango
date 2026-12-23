@@ -1,0 +1,83 @@
+---
+title: 'Recruitee'
+sidebarTitle: 'Recruitee'
+description: 'Access the Recruitee API in 2 minutes 💨'
+---
+
+<Tabs>
+  <Tab title="🚀 Quickstart">
+    <Steps>
+      <Step title="Create an integration">
+        In Nango ([free signup](https://app.nango.dev)), go to [Integrations](https://app.nango.dev/dev/integrations) -> _Configure New Integration_ -> _Recruitee_.
+      </Step>
+      <Step title="Authorize Recruitee">
+        Go to [Connections](https://app.nango.dev/dev/connections) -> _Add Test Connection_ -> _Authorize_, then enter your credentials. Later, you'll let your users do the same directly from your app.
+      </Step>
+      <Step title="Call the Recruitee API">
+        Let's make your first request to the Recruitee API (fetch a list of all departments in an organization). Replace the placeholders below with your [Environment API key](/reference/backend/http-api/api-keys), [integration ID](https://app.nango.dev/dev/integrations), and [connection ID](https://app.nango.dev/dev/connections):
+        <Tabs>
+            <Tab title="cURL">
+
+                ```bash
+                curl -X GET "https://api.nango.dev/proxy/departments" \
+                  -H "Authorization: Bearer <NANGO-API-KEY>" \
+                  -H "Provider-Config-Key: <INTEGRATION-ID>" \
+                  -H "Connection-Id: <CONNECTION-ID>"
+                ```
+            </Tab>
+
+            <Tab title="Node">
+
+            Install Nango's backend SDK with `npm i @nangohq/node`. Then run:
+
+            ```typescript
+            import { Nango } from '@nangohq/node';
+
+            const nango = new Nango({ apiKey: '<NANGO-API-KEY>' });
+
+            // Lists all departments in an organization.
+            const res = await nango.get({
+              endpoint: '/departments',
+              providerConfigKey: '<INTEGRATION-ID>',
+              connectionId: '<CONNECTION-ID>'
+            });
+
+            console.log(res.data.references);
+            ```
+            </Tab>
+
+        </Tabs>
+
+        Or fetch credentials dynamically via the [Node SDK](/reference/backend/backend-sdk/node#get-a-connection-with-credentials) or [API](/reference/backend/http-api/connections/get).
+
+      </Step>
+    </Steps>
+
+    ✅ You're connected! Check the [Logs](https://app.nango.dev/dev/logs) tab in Nango to inspect requests.
+
+    <Tip>
+    Next step: [Embed the auth flow](/guides/auth/overview) in your app to let your users connect their Recruitee accounts.
+    </Tip>
+  </Tab>
+  <Tab title="🔗 Useful links">
+    | Topic | Links | 
+    | - | - | 
+    | Authorization | [Guide to connect to Recruitee using Connect UI](/api-integrations/recruitee/connect) |
+    | General | [Recruitee Website](https://recruitee.com/) |
+    | | [Recruitee Dashboard](https://app.recruitee.com/) |
+    | Developer | [Generate a Personal API Token](https://app.recruitee.com/settings/api_tokens) |
+    | | [Recruitee API docs](https://docs.recruitee.com/reference) |
+    | | [API Authentication](https://docs.recruitee.com/reference/getting-started#using-the-api-token) |
+
+    <Note>Contribute useful links by [editing this page](https://github.com/nangohq/nango/tree/master/docs/api-integrations/recruitee.mdx)</Note>
+  </Tab>
+  <Tab title="🚨 API gotchas">
+      _None yet, add yours!_
+
+    <Note>Contribute API gotchas by [editing this page](https://github.com/nangohq/nango/tree/master/docs/api-integrations/recruitee.mdx)</Note>
+  </Tab>
+</Tabs>
+
+<Info>
+    Questions? Join us in the [Slack community](https://nango.dev/slack).
+</Info>

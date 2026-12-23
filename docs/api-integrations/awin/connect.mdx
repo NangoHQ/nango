@@ -1,0 +1,46 @@
+---
+title: 'Awin - How do I link my account?'
+sidebarTitle: 'Awin'
+---
+
+## Overview
+
+To authenticate with Awin, you need:
+
+1. **API Token** - Your Awin Classic Token or a Personal Access Token (PAT).
+
+This guide will show you how to get it.
+
+### Prerequisites
+
+- An Awin publisher or advertiser account. Advertiser APIs are available only to Awin Accelerate and Advanced customers.
+
+### Step 1: Get your API token
+
+Either kind of token works. The Classic Token does not expire; a Personal Access Token expires on the date you choose when you create it.
+
+**Classic Token**
+
+1. Sign in to [Awin](https://app.awin.com) and click the **Settings** icon in the top-right navigation.
+2. Go to **User settings** > **API credentials**.
+3. Open the **Classic Token** tab and click **Show token**.
+4. Copy the token.
+
+**Personal Access Token**
+
+1. Sign in to [Awin](https://app.awin.com) and click the **Settings** icon in the top-right navigation.
+2. Go to **User settings** > **API credentials**.
+3. Open the **Personal Access Token** tab and click **Create token**, then follow the instructions shown.
+4. Copy the token. It is shown only once: if you lose it, revoke it and create a new one.
+
+See [API authentication](https://help.awin.com/apidocs/api-authentication) for details.
+
+### Step 2: Enter your API token in the Connect UI
+
+1. Open the form where you need to authenticate with Awin.
+2. Enter your **API Token** in the designated field.
+3. Submit the form, and you should be successfully authenticated.
+
+<img src="/api-integrations/awin/form.png" alt="Awin connection form in Nango's Connect UI" style={{maxWidth: "450px" }}/>
+
+You are now connected to Awin.

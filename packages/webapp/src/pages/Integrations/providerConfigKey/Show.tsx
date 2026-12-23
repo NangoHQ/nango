@@ -19,6 +19,7 @@ import { TryInPlaygroundButton } from '@/pages/AgentPlayground/components/TryInP
 import { CatalogLogo } from '@/pages/Catalog/components/CatalogLogo';
 import { useStore } from '@/store';
 import { openPlaygroundWithContext, useCanRunFunctions } from '@/utils/playground';
+import { cn } from '@/utils/utils';
 import { FunctionsTab } from './Functions/Tab';
 import { SettingsTab } from './Settings/Tab';
 
@@ -71,7 +72,7 @@ export const ShowIntegration: React.FC = () => {
     const displayName = integration.integration.display_name || integration.template.display_name;
 
     return (
-        <DashboardLayout hasPageHeading className="flex flex-col gap-6">
+        <DashboardLayout hasPageHeading className={cn('flex flex-col gap-6', activeTab === 'functions' && 'h-full')}>
             <Helmet>
                 <title>Integration - Nango</title>
             </Helmet>
@@ -92,7 +93,7 @@ export const ShowIntegration: React.FC = () => {
                 </div>
             </header>
 
-            <Tabs value={activeTab} onValueChange={setActiveTab} className="gap-4">
+            <Tabs value={activeTab} onValueChange={setActiveTab} className={cn('gap-4', activeTab === 'functions' && 'min-h-0 flex-1')}>
                 <div className="flex items-center justify-between gap-4">
                     <TabsList className="w-fit gap-3">
                         <TabsTrigger value="functions" className={integrationTabClassName}>
@@ -139,7 +140,7 @@ export const ShowIntegration: React.FC = () => {
                         </div>
                     </div>
                 </div>
-                <TabsContent value="functions">
+                <TabsContent value="functions" className="flex min-h-0 flex-1 flex-col">
                     <FunctionsTab integration={integration.integration} onFunctionOpenChange={setFunctionOpen} />
                 </TabsContent>
                 <TabsContent value="settings">

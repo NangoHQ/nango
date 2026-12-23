@@ -47,6 +47,7 @@ import { LocalStorageKeys } from '@/utils/local-storage';
 import { cn } from '@/utils/utils';
 import { deriveAgentProgress } from './agentProgress';
 import { getInstallPrompt, pickPromptApiKey } from './agentPrompt';
+import { returnToGettingStartedState } from './returnToGettingStarted';
 
 import type { AgentProgress } from './agentProgress';
 import type { AnalyticsEventProperties } from '@nangohq/types';
@@ -358,7 +359,7 @@ const ExploreIntegrationsPanel: React.FC<{ env: string }> = ({ env }) => {
                             <Link
                                 key={provider}
                                 to={`/${env}/playground/agent`}
-                                state={playgroundDraftState(prompt, env, provider)}
+                                state={{ ...playgroundDraftState(prompt, env, provider), ...returnToGettingStartedState() }}
                                 title={prompt}
                                 className={cn(TILE_CLASS, 'bg-surface-panel hover:bg-surface-panel-muted')}
                                 onClick={() =>
@@ -376,6 +377,7 @@ const ExploreIntegrationsPanel: React.FC<{ env: string }> = ({ env }) => {
                         ))}
                     <Link
                         to={`/${env}/catalog`}
+                        state={returnToGettingStartedState()}
                         className={cn(TILE_CLASS, 'border-dashed hover:bg-surface-panel')}
                         onClick={() => track('onboarding:catalog_link_click')}
                     >

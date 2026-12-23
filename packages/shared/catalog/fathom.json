@@ -62,7 +62,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/fathom/syncs/sync-meeting-types/83c9c702d24e552fa0a18e6bca16327637c9d042d5238e7b2fd410b87d84ddfe.cjs",
+                "ts": "templates-zero/fathom/syncs/sync-meeting-types/83c9c702d24e552fa0a18e6bca16327637c9d042d5238e7b2fd410b87d84ddfe.ts"
+            }
         },
         {
             "type": "sync",
@@ -375,7 +379,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/fathom/syncs/sync-meetings/e232d1f004a0cdc6dcf8f8d6c93f605ca66fec3e3be25f9a50357f520e305e00.cjs",
+                "ts": "templates-zero/fathom/syncs/sync-meetings/e232d1f004a0cdc6dcf8f8d6c93f605ca66fec3e3be25f9a50357f520e305e00.ts"
+            }
         },
         {
             "type": "sync",
@@ -435,7 +443,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/fathom/syncs/sync-team-members/5d2ba3ec8eab4300d7a7121029e2482a6359f3d089e58b759b017f3fe69c3764.cjs",
+                "ts": "templates-zero/fathom/syncs/sync-team-members/5d2ba3ec8eab4300d7a7121029e2482a6359f3d089e58b759b017f3fe69c3764.ts"
+            }
         },
         {
             "type": "sync",
@@ -488,7 +500,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/fathom/syncs/sync-teams/cc6c57ad684b7b0f74a5f2892a934e3506561d42bf70cee0800a2c2587bca25a.cjs",
+                "ts": "templates-zero/fathom/syncs/sync-teams/cc6c57ad684b7b0f74a5f2892a934e3506561d42bf70cee0800a2c2587bca25a.ts"
+            }
         },
         {
             "type": "sync",
@@ -629,7 +645,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/fathom/syncs/sync-users/43304d7086b8ecd94082ba75bd39d02dc591f7d48a7de45d3536b5b5cd86ac92.cjs",
+                "ts": "templates-zero/fathom/syncs/sync-users/43304d7086b8ecd94082ba75bd39d02dc591f7d48a7de45d3536b5b5cd86ac92.ts"
+            }
         }
     ],
     "onEventScripts": {

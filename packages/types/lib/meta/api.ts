@@ -12,6 +12,12 @@ export type AccountGroupProperties = SignupAcquisition & {
     discovery_source?: string;
 };
 
+export type AgentPlaygroundAvailability = 'enabled' | 'not_available' | 'not_set_up';
+
+export type EnvironmentRolesAvailability = 'enabled' | 'not_available';
+
+export type ApiKeyIpAllowlistAvailability = 'enabled' | 'not_available';
+
 export type GetMeta = ApiEndpoint<{
     Audit: { kind: 'no-audit'; reason: 'non-auditable' };
     Method: 'GET';
@@ -24,7 +30,6 @@ export type GetMeta = ApiEndpoint<{
             version: string;
             baseUrl: string;
             debugMode: boolean;
-            gettingStartedClosed: boolean;
             /** Getting started was hidden for the whole account */
             gettingStartedDismissed: boolean;
             // Whether this account can reach its own trail; gates the dashboard UI.
@@ -32,7 +37,9 @@ export type GetMeta = ApiEndpoint<{
             // Whether actions are always enabled. Gates the actions status column.
             toolsCatalog: boolean;
             accountGroup: AccountGroupProperties;
-            agentPlayground: boolean;
+            agentPlayground: AgentPlaygroundAvailability;
+            environmentRoles: EnvironmentRolesAvailability;
+            apiKeyIpAllowlist: ApiKeyIpAllowlistAvailability;
             hasBaa: boolean;
         };
     };

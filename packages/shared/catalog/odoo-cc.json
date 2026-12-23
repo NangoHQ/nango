@@ -455,7 +455,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/odoo-cc/syncs/crm-leads/b2e3f8d603c9db78d59f89afd5d52334b22b46b67abaa7837c400de0bb0158cc.cjs",
+                "ts": "templates-zero/odoo-cc/syncs/crm-leads/b2e3f8d603c9db78d59f89afd5d52334b22b46b67abaa7837c400de0bb0158cc.ts"
+            }
         },
         {
             "type": "sync",
@@ -514,7 +518,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/odoo-cc/syncs/invoices/703d58aa427e8abd2a01bfc4f2c0e643617a965cc2f23017bba8c14c11bb9fdf.cjs",
+                "ts": "templates-zero/odoo-cc/syncs/invoices/703d58aa427e8abd2a01bfc4f2c0e643617a965cc2f23017bba8c14c11bb9fdf.ts"
+            }
         },
         {
             "type": "sync",
@@ -570,7 +578,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/odoo-cc/syncs/products/b78ceaa6db72bd66a7ec5a210d7e5d1f3b3ddf66babcdef6dec9b2ad461b386d.cjs",
+                "ts": "templates-zero/odoo-cc/syncs/products/b78ceaa6db72bd66a7ec5a210d7e5d1f3b3ddf66babcdef6dec9b2ad461b386d.ts"
+            }
         },
         {
             "type": "sync",
@@ -633,7 +645,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/odoo-cc/syncs/project-tasks/fefa46cea2b27d6877e7c5b152f45a2cc67a04a0c3ef73d431a7875fdaa9072d.cjs",
+                "ts": "templates-zero/odoo-cc/syncs/project-tasks/fefa46cea2b27d6877e7c5b152f45a2cc67a04a0c3ef73d431a7875fdaa9072d.ts"
+            }
         },
         {
             "type": "sync",
@@ -695,7 +711,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/odoo-cc/syncs/sale-orders/0014e40ed5a2783813f30ef4b48f4d61b8aa4b8a3488960ea6610aef2b081569.cjs",
+                "ts": "templates-zero/odoo-cc/syncs/sale-orders/0014e40ed5a2783813f30ef4b48f4d61b8aa4b8a3488960ea6610aef2b081569.ts"
+            }
         }
     ],
     "onEventScripts": {

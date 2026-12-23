@@ -46,6 +46,16 @@ export function loadProvidersYaml(): Record<string, Provider> | undefined {
             throw new Error('provider_template_loading_failed');
         }
 
+        // `nango_managed_app` only feeds the docs and the website. Whether a provider has a Nango-managed app at runtime comes from the database.
+        for (const key in fileEntries) {
+            const entry = fileEntries[key] as ((Provider | ProviderAlias) & { nango_managed_app?: boolean }) | null | undefined;
+            if (!entry) {
+                continue;
+            }
+            const { nango_managed_app: _, ...withoutFlag } = entry;
+            fileEntries[key] = withoutFlag;
+        }
+
         for (const key in fileEntries) {
             const entry = fileEntries[key];
 

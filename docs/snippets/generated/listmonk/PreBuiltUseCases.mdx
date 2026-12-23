@@ -1,3 +1,85 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-bounces` | Make bounce records available with their reporting source, metadata, subscriber references and campaign references. | [Sync](/guides/syncs/sync-functions) |
+| `sync-campaigns` | Make campaign source content, targeting, lifecycle state and accumulated counts available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-lists` | Make mailing-list records available with their identities, policies, tags, descriptions, and server-reported subscriber counts. | [Sync](/guides/syncs/sync-functions) |
+| `sync-media` | Make uploaded media identities, filenames, MIME types, storage metadata, and available URLs accessible as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-subscribers` | Make subscriber profiles, custom attributes, and list memberships available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-templates` | Make reusable email templates, HTML source, visual-builder documents, and default status available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `add-subscriber-to-lists` | Add one existing subscriber to selected lists with an explicit membership status. | [Tool](/guides/tools/customize-tools) |
+| `batch-add-subscribers-to-lists` | Add up to 100 subscribers to up to 20 lists with an explicit membership status, using IDs or a bounded SQL selection. | [Tool](/guides/tools/customize-tools) |
+| `batch-blocklist-subscribers` | Globally blocklist up to 100 subscribers selected by IDs or an SQL expression, retaining their profiles. | [Tool](/guides/tools/customize-tools) |
+| `batch-delete-bounces` | Delete an explicit set of up to 100 bounce records using the native multiple-target operation. | [Tool](/guides/tools/customize-tools) |
+| `batch-delete-subscribers` | Delete up to 100 subscribers selected by identifiers or a bounded SQL-filter match set, returning the provider's aggregate acknowledgment. | [Tool](/guides/tools/customize-tools) |
+| `batch-get-running-campaign-stats` | Get current sending progress for an explicit set of up to 100 campaigns using the native multiple-ID query. | [Tool](/guides/tools/customize-tools) |
+| `batch-remove-subscribers-from-lists` | Remove selected list associations for up to 100 subscribers across up to 20 lists, without deleting subscriber profiles. | [Tool](/guides/tools/customize-tools) |
+| `batch-unsubscribe-subscribers-from-lists` | Mark selected list memberships unsubscribed for up to 100 subscribers across up to 20 lists. | [Tool](/guides/tools/customize-tools) |
+| `blocklist-subscriber` | Globally blocklist one subscriber while retaining its profile. | [Tool](/guides/tools/customize-tools) |
+| `cancel-campaign` | Cancel pending or ongoing campaign delivery according to the provider's lifecycle rules, without deleting the campaign. | [Tool](/guides/tools/customize-tools) |
+| `cancel-subscriber-import` | Request that the instance-wide subscriber importer stop. Already imported data is not promised to be rolled back. | [Tool](/guides/tools/customize-tools) |
+| `convert-campaign-content` | Convert campaign source content between provider-supported content formats without saving the result. | [Tool](/guides/tools/customize-tools) |
+| `create-campaign` | Create a campaign with source content and target mailing lists, without starting delivery. | [Tool](/guides/tools/customize-tools) |
+| `create-list` | Create a public or private mailing list with its opt-in policy, tags, and description. | [Tool](/guides/tools/customize-tools) |
+| `create-subscriber` | Create a subscriber with custom attributes and optional list subscriptions, explicitly controlling whether subscriptions are preconfirmed. | [Tool](/guides/tools/customize-tools) |
+| `create-template` | Create a campaign, visual campaign, or transactional email template from ordinary HTML and optional structured builder source. | [Tool](/guides/tools/customize-tools) |
+| `delete-all-bounces` | Clear all stored bounce records in the connected instance. Recovery is not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-bounce` | Delete one stored bounce record. Recovery is not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-campaign` | Delete one campaign. No recovery mechanism is documented; previously delivered messages are not recalled. | [Tool](/guides/tools/customize-tools) |
+| `delete-campaign-analytics` | Administratively delete campaign analytics of a selected server-defined type before a calendar-date cutoff. | [Tool](/guides/tools/customize-tools) |
+| `delete-list` | Delete one mailing list. No restore operation is documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-media` | Delete one uploaded media item; existing content using its URLs may be affected. | [Tool](/guides/tools/customize-tools) |
+| `delete-subscriber` | Delete one subscriber record rather than merely removing a list membership. No recovery operation is documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-subscriber-bounces` | Delete all bounce records for one subscriber without deleting the subscriber itself. No bounce-history recovery operation is documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-subscribers-by-category` | Administratively delete the server's orphaned or blocklisted subscriber category and return its reported count. | [Tool](/guides/tools/customize-tools) |
+| `delete-template` | Delete a reusable email template. No template recovery operation is documented. | [Tool](/guides/tools/customize-tools) |
+| `export-subscriber-data` | Export one subscriber's portable profile, subscriptions, campaign views, and link clicks as structured JSON. | [Tool](/guides/tools/customize-tools) |
+| `get-bounce` | Retrieve one bounce record and its subscriber and campaign references. | [Tool](/guides/tools/customize-tools) |
+| `get-campaign` | Get a campaign's content, targeting, lifecycle state and accumulated counts. | [Tool](/guides/tools/customize-tools) |
+| `get-campaign-analytics` | Get dated counts for a selected campaign analytics type and up to 100 campaigns over a bounded date range. | [Tool](/guides/tools/customize-tools) |
+| `get-dashboard-charts` | Get the server's dashboard series for link clicks and campaign views. | [Tool](/guides/tools/customize-tools) |
+| `get-dashboard-counts` | Get the server's subscriber, list, campaign, and message summary counts. | [Tool](/guides/tools/customize-tools) |
+| `get-health` | Get the health boolean reported by the Listmonk server. | [Tool](/guides/tools/customize-tools) |
+| `get-language-pack` | Get the localized translation dictionary for a server-supported language code. | [Tool](/guides/tools/customize-tools) |
+| `get-list` | Get one mailing list, including its subscription policy and server-reported subscriber count. | [Tool](/guides/tools/customize-tools) |
+| `get-media` | Get the stored metadata and URLs for one uploaded media file. | [Tool](/guides/tools/customize-tools) |
+| `get-running-campaign-stats` | Get the provider's current delivery progress and rate values for one campaign. | [Tool](/guides/tools/customize-tools) |
+| `get-server-config` | Get general server configuration, version, supported languages and messengers, and restart status. | [Tool](/guides/tools/customize-tools) |
+| `get-settings` | Get stored application, privacy, storage, SMTP, bounce-processing and appearance settings for administrative inspection. | [Tool](/guides/tools/customize-tools) |
+| `get-subscriber` | Get a subscriber's profile, custom attributes, and list memberships by identifier. | [Tool](/guides/tools/customize-tools) |
+| `get-subscriber-import` | Get the connected instance's current subscriber importer state and reported progress. | [Tool](/guides/tools/customize-tools) |
+| `get-subscriber-import-logs` | Get the diagnostic text currently exposed by the instance-wide subscriber importer. | [Tool](/guides/tools/customize-tools) |
+| `get-template` | Get an email template with HTML content, template type, and structured visual-builder source when available. | [Tool](/guides/tools/customize-tools) |
+| `import-subscribers` | Start an asynchronous subscriber import from CSV text files with explicit import options. Returns importer status, not completed-import results. | [Tool](/guides/tools/customize-tools) |
+| `list-bounces` | Browse one page of bounce records, optionally restricted to a campaign or reporting source. | [Tool](/guides/tools/customize-tools) |
+| `list-campaigns` | Browse one page of campaigns using status, tag or advanced expression filters. | [Tool](/guides/tools/customize-tools) |
+| `list-lists` | Return one page of mailing lists, optionally filtered by name and tags and ordered by a supported field. | [Tool](/guides/tools/customize-tools) |
+| `list-logs` | Return the log entries currently retained in the server's log buffer. | [Tool](/guides/tools/customize-tools) |
+| `list-media` | List the media records returned by the server, including filenames, storage metadata and available URLs. | [Tool](/guides/tools/customize-tools) |
+| `list-public-lists` | List the minimal public mailing-list choices available to the public subscription interface. | [Tool](/guides/tools/customize-tools) |
+| `list-subscriber-bounces` | List the bounce records returned for one subscriber, including diagnostic metadata and campaign references. | [Tool](/guides/tools/customize-tools) |
+| `list-subscribers` | List one page of subscribers, optionally filtered by list membership, subscription status, or an SQL expression. | [Tool](/guides/tools/customize-tools) |
+| `list-templates` | List the provider's template collection, with an option to include HTML and visual-builder content. | [Tool](/guides/tools/customize-tools) |
+| `pause-campaign` | Request a pause in campaign delivery without deleting its content or recalling sent messages. | [Tool](/guides/tools/customize-tools) |
+| `preview-campaign` | Render a saved campaign or a supplied template body as HTML without sending or saving it. | [Tool](/guides/tools/customize-tools) |
+| `preview-template` | Render an HTML preview of a saved template or unsaved template source without saving or sending email. | [Tool](/guides/tools/customize-tools) |
+| `remove-subscriber-from-lists` | Remove selected list associations for one subscriber while retaining its profile and other memberships. | [Tool](/guides/tools/customize-tools) |
+| `remove-unconfirmed-subscriptions` | Administratively remove unconfirmed mailing-list subscriptions before a calendar-date cutoff. | [Tool](/guides/tools/customize-tools) |
+| `restart-app` | Request an administrative restart of the Listmonk application. | [Tool](/guides/tools/customize-tools) |
+| `schedule-campaign` | Set a campaign's scheduled send instant and request scheduled delivery to its saved target audience. | [Tool](/guides/tools/customize-tools) |
+| `send-campaign` | Start or resume delivery of a saved campaign to its configured target audience. | [Tool](/guides/tools/customize-tools) |
+| `send-campaign-test` | Send a saved campaign as a test to specified subscriber email addresses, without starting the full campaign. | [Tool](/guides/tools/customize-tools) |
+| `send-subscriber-optin` | Request an opt-in confirmation email to an existing subscriber's stored email address. | [Tool](/guides/tools/customize-tools) |
+| `send-transactional-message` | Send a template-based transactional message to one subscriber, using template data and optional delivery settings. A successful response does not establish recipient delivery. | [Tool](/guides/tools/customize-tools) |
+| `subscribe-to-public-lists` | Submit a person's signup request to selected public mailing lists, respecting the server's opt-in flow. | [Tool](/guides/tools/customize-tools) |
+| `test-smtp-settings` | Test an SMTP configuration using a recipient address; the test may send email without saving the configuration. | [Tool](/guides/tools/customize-tools) |
+| `unsubscribe-subscriber-from-lists` | Mark selected memberships unsubscribed for one subscriber without deleting its profile. | [Tool](/guides/tools/customize-tools) |
+| `update-campaign` | Partially modify a campaign's authoring fields while preserving omitted values. Does not request delivery or change scheduling. | [Tool](/guides/tools/customize-tools) |
+| `update-campaign-archive-settings` | Replace a campaign's archive flag, archive template and archive metadata. This is archive configuration, not a delivery lifecycle transition. | [Tool](/guides/tools/customize-tools) |
+| `update-default-template` | Select an existing template as the provider's default template. | [Tool](/guides/tools/customize-tools) |
+| `update-list` | Partially modify a mailing list's name, visibility, opt-in policy, tags, or description while preserving omitted editable fields. | [Tool](/guides/tools/customize-tools) |
+| `update-settings` | Partially change stored application, privacy, storage, SMTP, bounce and appearance settings while preserving omitted settings. | [Tool](/guides/tools/customize-tools) |
+| `update-subscriber` | Partially update a subscriber's profile or replace its custom attributes without intentionally changing unrelated profile fields. | [Tool](/guides/tools/customize-tools) |
+| `update-template` | Partially update an existing email template while preserving omitted source and metadata fields. | [Tool](/guides/tools/customize-tools) |
+| `upload-media` | Upload a binary media file and return its stored media record and available URLs. | [Tool](/guides/tools/customize-tools) |

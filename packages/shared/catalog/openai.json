@@ -3813,7 +3813,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/openai/syncs/batches/4b2184de4bd4ea49f9b28d166ef29930ae2fa5ee8dd83b9b8f91d6fb9de4b498.cjs",
+                "ts": "templates-zero/openai/syncs/batches/4b2184de4bd4ea49f9b28d166ef29930ae2fa5ee8dd83b9b8f91d6fb9de4b498.ts"
+            }
         },
         {
             "type": "sync",
@@ -3881,7 +3885,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/openai/syncs/files/38f6ce8336241388efb02f3315db33368eed8f4255fe1d4737384e07badf65fc.cjs",
+                "ts": "templates-zero/openai/syncs/files/38f6ce8336241388efb02f3315db33368eed8f4255fe1d4737384e07badf65fc.ts"
+            }
         },
         {
             "type": "sync",
@@ -4008,7 +4016,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/openai/syncs/fine-tuning-jobs/9da1e0d344a231d93a976947130a6b81747010f8f6295cd4b121da615935a015.cjs",
+                "ts": "templates-zero/openai/syncs/fine-tuning-jobs/9da1e0d344a231d93a976947130a6b81747010f8f6295cd4b121da615935a015.ts"
+            }
         },
         {
             "type": "sync",
@@ -4059,7 +4071,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/openai/syncs/models/1c8b4084f31652524ad363628bae0ab5a058bfeedb21efdf2f8430dbd17a7dfa.cjs",
+                "ts": "templates-zero/openai/syncs/models/1c8b4084f31652524ad363628bae0ab5a058bfeedb21efdf2f8430dbd17a7dfa.ts"
+            }
         },
         {
             "type": "sync",
@@ -4202,7 +4218,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/openai/syncs/vector-stores/ad855200cfa28e156a15ab284a009f41f217595ceec02bdaec1abb3c89a9d103.cjs",
+                "ts": "templates-zero/openai/syncs/vector-stores/ad855200cfa28e156a15ab284a009f41f217595ceec02bdaec1abb3c89a9d103.ts"
+            }
         }
     ],
     "onEventScripts": {

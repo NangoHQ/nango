@@ -1,3 +1,24 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-teams` | Domain-team provisioning identities, display names and available member user IDs, including private teams. | [Sync](/guides/syncs/sync-functions) |
+| `sync-users` | Domain-user identities, account activity, profile, licensing, roles and enterprise metadata, excluding guests. | [Sync](/guides/syncs/sync-functions) |
+| `add-member-to-team` | Add one existing domain user to a team without replacing its other members. | [Tool](/guides/tools/customize-tools) |
+| `create-enum-option` | Create a selectable enum option on a custom field, optionally placing it before or after an existing option. | [Tool](/guides/tools/customize-tools) |
+| `create-team` | Create a domain team with an optional initial set of member user IDs. | [Tool](/guides/tools/customize-tools) |
+| `deprovision-user` | Deprovision (zombify) a domain user in Asana. This is account deprovisioning, not a promise of permanent content deletion. | [Tool](/guides/tools/customize-tools) |
+| `get-service-provider-config` | Get the SCIM service's advertised protocol features, limits and authentication scheme metadata. | [Tool](/guides/tools/customize-tools) |
+| `get-team` | Get a domain team's provisioning name and membership by ID, including private teams accessible through SCIM. | [Tool](/guides/tools/customize-tools) |
+| `get-team-details` | Get a team's descriptions, visibility, administrative policies and custom-field settings through the standard Asana team API. | [Tool](/guides/tools/customize-tools) |
+| `get-user` | Get a domain user's identity, profile, licensing and enterprise attributes by ID. Guests are not included. | [Tool](/guides/tools/customize-tools) |
+| `list-resource-types` | List the SCIM resource types and their endpoint/schema declarations for provisioning discovery. | [Tool](/guides/tools/customize-tools) |
+| `list-schemas` | List SCIM schema definitions and their typed attribute constraints for provisioning discovery. | [Tool](/guides/tools/customize-tools) |
+| `list-teams` | List one page of all domain teams, including private teams, optionally matching an exact team name. | [Tool](/guides/tools/customize-tools) |
+| `list-users` | List one page of domain users, excluding guests, optionally matching an exact login email. | [Tool](/guides/tools/customize-tools) |
+| `remove-member-from-team` | Remove one user's association with a team while preserving the team and its other members. | [Tool](/guides/tools/customize-tools) |
+| `reorder-enum-option` | Reposition an existing enum option before or after another option in the same custom field's ordered list. | [Tool](/guides/tools/customize-tools) |
+| `replace-team` | Replace a team's SCIM-managed name and complete membership using explicit desired values. | [Tool](/guides/tools/customize-tools) |
+| `update-enum-option` | Partially update an enum option's label, color or selectability. Disabling prevents new selection but retains values already set on tasks. | [Tool](/guides/tools/customize-tools) |
+| `update-team` | Partially update a team's name or replace its member set while preserving omitted attributes. | [Tool](/guides/tools/customize-tools) |
+| `update-user` | Partially update a domain user's profile and administrative assignments, including explicit attribute clearing and account activity changes. | [Tool](/guides/tools/customize-tools) |

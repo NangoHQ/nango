@@ -10,7 +10,7 @@ import connectionService from '../connection.service.js';
 import * as functionLookupService from './lookup/index.js';
 import { validateFunctionInput } from './models/validate.js';
 
-import type { Orchestrator } from '../../clients/orchestrator.js';
+import type { CallerDebounce, DebouncedExecution, Orchestrator } from '../../clients/orchestrator.js';
 import type { ResolvedFunction, ResolvedInlineFunction } from './lookup/service.js';
 import type { FunctionInputValidationError } from './models/validate.js';
 import type { LogContextOrigin } from '@nangohq/logs';
@@ -53,7 +53,7 @@ export class FunctionInvokeError extends Error {
     }
 }
 
-export type FunctionInvocationResult = AsyncFunctionResponse | { data: JsonValue };
+export type FunctionInvocationResult = AsyncFunctionResponse | { data: JsonValue } | { debounced: DebouncedExecution };
 
 export interface FunctionInvocation {
     /** Created once the invocation is known to be valid, so callers can enrich the operation afterwards. */
@@ -74,6 +74,7 @@ export async function invokeFunction({
     orchestrator,
     actor,
     logMeta,
+    debounce,
     operation = { type: 'function', action: 'invoke' }
 }: {
     account: DBTeam;
@@ -90,6 +91,8 @@ export async function invokeFunction({
     actor?: OperationActor | undefined;
     /** Added to the operation's meta, next to the input. */
     logMeta?: Record<string, unknown> | undefined;
+    /** Only for `invocationType: 'wait'`. Within the TTL, a call with the same key does not run the function and gets the outcome of the first call. */
+    debounce?: CallerDebounce | undefined;
     operation?: OperationFunction | OperationTool;
 }): Promise<FunctionInvocation> {
     let logCtx: LogContextOrigin | undefined;
@@ -163,6 +166,7 @@ export async function invokeFunction({
                 meta: {
                     ...logMeta,
                     invocation_type: invocationType,
+                    ...(debounce && { dedup_key: debounce.key }),
                     ...(options ? { options } : {}),
                     ...(input !== undefined ? truncateJson({ input: envs.NANGO_LOG_FUNCTION_INPUT ? input : 'REDACTED' }) : {})
                 }
@@ -181,6 +185,7 @@ export async function invokeFunction({
             async: invocationType === 'no_wait',
             retryMax: 0,
             maxConcurrency,
+            debounce,
             logCtx
         });
 
@@ -196,7 +201,12 @@ export async function invokeFunction({
             );
         }
 
-        if (invocationType === 'wait') {
+        if ('debounced' in invocation.value) {
+            void logCtx.warn('The function did not run because its dedup key was already used', { status: invocation.value.debounced.status });
+        }
+        if ('debounced' in invocation.value && invocation.value.debounced.status !== 'succeeded') {
+            void logCtx.failed();
+        } else if (invocationType === 'wait') {
             void logCtx.success();
         }
         return Ok(invocation.value);

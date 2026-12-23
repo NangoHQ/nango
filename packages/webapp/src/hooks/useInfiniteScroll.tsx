@@ -1,8 +1,6 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 import { findScrollParent } from '@/utils/scroll';
-
-import type { MutableRefObject } from 'react';
 
 interface UseInfiniteScrollArgs {
     hasNextPage: boolean;
@@ -16,8 +14,9 @@ export function useInfiniteScroll({
     isFetchingNextPage,
     fetchNextPage,
     threshold = 200
-}: UseInfiniteScrollArgs): MutableRefObject<HTMLDivElement | null> {
-    const sentinelRef = useRef<HTMLDivElement | null>(null);
+}: UseInfiniteScrollArgs): (node: HTMLDivElement | null) => void {
+    // State, not useRef: a plain ref leaves the observer on a sentinel that has since remounted.
+    const [node, setNode] = useState<HTMLDivElement | null>(null);
 
     // Keep the latest fetchNextPage callback in a ref so the observer effect doesn't tear down on every render.
     const fetchNextPageRef = useRef(fetchNextPage);
@@ -26,7 +25,6 @@ export function useInfiniteScroll({
     }, [fetchNextPage]);
 
     useEffect(() => {
-        const node = sentinelRef.current;
         if (!node || !hasNextPage || isFetchingNextPage) {
             return;
         }
@@ -45,7 +43,7 @@ export function useInfiniteScroll({
         return () => {
             observer.disconnect();
         };
-    }, [hasNextPage, isFetchingNextPage, threshold]);
+    }, [node, hasNextPage, isFetchingNextPage, threshold]);
 
-    return sentinelRef;
+    return setNode;
 }

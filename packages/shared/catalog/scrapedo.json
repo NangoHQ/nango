@@ -163,7 +163,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/scrapedo/syncs/sync-hotels/e2c9880d36c6214786a8e930d59642b2eb132bf800971d96e98db91502b75929.cjs",
+                "ts": "templates-zero/scrapedo/syncs/sync-hotels/e2c9880d36c6214786a8e930d59642b2eb132bf800971d96e98db91502b75929.ts"
+            }
         },
         {
             "type": "sync",
@@ -320,7 +324,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/scrapedo/syncs/sync-maps-places/e95c0f595a92d9393a6b2afe1e59ef45978a3c80a239de28d8f509ceaa0c4059.cjs",
+                "ts": "templates-zero/scrapedo/syncs/sync-maps-places/e95c0f595a92d9393a6b2afe1e59ef45978a3c80a239de28d8f509ceaa0c4059.ts"
+            }
         },
         {
             "type": "sync",
@@ -491,7 +499,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/scrapedo/syncs/sync-maps-reviews/edf4b23d8b7d97bbc20354124836129ab26e3c7d79b7e12ff45c1527f4ae4aef.cjs",
+                "ts": "templates-zero/scrapedo/syncs/sync-maps-reviews/edf4b23d8b7d97bbc20354124836129ab26e3c7d79b7e12ff45c1527f4ae4aef.ts"
+            }
         },
         {
             "type": "sync",
@@ -616,7 +628,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/scrapedo/syncs/sync-news-articles/ed2f2a06dc11b865eb61f61663d35de33277711013795db8e1eba2b4fc63d66b.cjs",
+                "ts": "templates-zero/scrapedo/syncs/sync-news-articles/ed2f2a06dc11b865eb61f61663d35de33277711013795db8e1eba2b4fc63d66b.ts"
+            }
         },
         {
             "type": "sync",
@@ -778,7 +794,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/scrapedo/syncs/sync-play-store-apps/ba176fd4f45580d679481822173ea66e3e57b69fa052f574dc9e9d61c513bb0f.cjs",
+                "ts": "templates-zero/scrapedo/syncs/sync-play-store-apps/ba176fd4f45580d679481822173ea66e3e57b69fa052f574dc9e9d61c513bb0f.ts"
+            }
         },
         {
             "type": "sync",
@@ -901,7 +921,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/scrapedo/syncs/sync-play-store-reviews/5789c785ef048818dec34e5a7cae7662b749082d5952b2daf561d427090f460d.cjs",
+                "ts": "templates-zero/scrapedo/syncs/sync-play-store-reviews/5789c785ef048818dec34e5a7cae7662b749082d5952b2daf561d427090f460d.ts"
+            }
         },
         {
             "type": "sync",
@@ -1100,7 +1124,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/scrapedo/syncs/sync-walmart-products/5e12933373c9192899a4d8f6b73336b9722cee25f2aa42c9420b675b30faefe8.cjs",
+                "ts": "templates-zero/scrapedo/syncs/sync-walmart-products/5e12933373c9192899a4d8f6b73336b9722cee25f2aa42c9420b675b30faefe8.ts"
+            }
         },
         {
             "type": "sync",
@@ -1211,7 +1239,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/scrapedo/syncs/sync-youtube-comments/fee2c2a4ea9adf593cf507d99bfda6308647e5ebc34148c5e25c006066f36531.cjs",
+                "ts": "templates-zero/scrapedo/syncs/sync-youtube-comments/fee2c2a4ea9adf593cf507d99bfda6308647e5ebc34148c5e25c006066f36531.ts"
+            }
         },
         {
             "type": "sync",
@@ -1362,7 +1394,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/scrapedo/syncs/sync-youtube-videos/8737c62b883503fc9386b5b6a04ba12922def6506faa4421f5af44f34946fd55.cjs",
+                "ts": "templates-zero/scrapedo/syncs/sync-youtube-videos/8737c62b883503fc9386b5b6a04ba12922def6506faa4421f5af44f34946fd55.ts"
+            }
         }
     ],
     "onEventScripts": {

@@ -197,7 +197,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/luma/syncs/list-events/2370ef60ce86bb5f7ff84436813cf94c95f28cd37e9f78d94db59acf5cfea14e.cjs",
+                "ts": "templates-zero/luma/syncs/list-events/2370ef60ce86bb5f7ff84436813cf94c95f28cd37e9f78d94db59acf5cfea14e.ts"
+            }
         }
     ],
     "onEventScripts": {

@@ -1,3 +1,94 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-contacts` | Make contact identity, communication details, ownership, opt-out, tags and account-defined values available as a replicated collection. | [Sync](/guides/syncs/sync-functions) |
+| `sync-emails` | Make CRM email metadata, tags and record relationships available as a replicated collection, without message bodies or inferred delivery state. | [Sync](/guides/syncs/sync-functions) |
+| `sync-events` | Make CRM event schedules, details, ownership, reminder state and custom values available as a replicated collection. | [Sync](/guides/syncs/sync-functions) |
+| `sync-leads` | Make lead communication, qualification, ownership, conversion state, tags and custom values available as a replicated collection. | [Sync](/guides/syncs/sync-functions) |
+| `sync-notes` | Make note content, ownership, timestamps and record relationships available as a replicated dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-opportunities` | Make opportunities with commercial terms, ownership, progression and custom values available as a replicated dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-organisations` | Make organisation profiles, contact details, addresses, ownership and custom values available as a replicated dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-pipeline-stages` | Make configured pipeline stage definitions, parent pipelines, order and activity-set references available as a replicated dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-pipelines` | Make configured pipeline identities, names, applicability and ownership available as a replicated reference dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-products` | Make the connected account's accessible catalog products available as records with exact prices, availability, custom fields, and audit information. | [Sync](/guides/syncs/sync-functions) |
+| `sync-projects` | Make accessible projects available with status, ownership, dates, pipeline context, custom fields, tags, and relationship records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-quotes` | Make accessible quote headers available with commercial totals, references, contact details, addresses, synchronization flags, custom fields, and audit information. Individual line items are not part of this dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-tasks` | Make accessible tasks available with completion, scheduling, recurrence, assignment, visibility, references, custom fields, relationships, and audit information. | [Sync](/guides/syncs/sync-functions) |
+| `sync-tickets` | Make ticket records available with their core details, related record IDs, custom fields, tags and lifecycle timestamps. This dataset does not contain a complete ticket comment history. | [Sync](/guides/syncs/sync-functions) |
+| `sync-users` | Make instance user profiles available, including assignment IDs, contact references, administrative and active flags, role/profile IDs, preferences and lifecycle timestamps. | [Sync](/guides/syncs/sync-functions) |
+| `create-contact` | Create a contact with communication details, ownership, organisation association and account-defined values. | [Tool](/guides/tools/customize-tools) |
+| `create-contact-note` | Create a new note attached to an existing contact, optionally preserving source creation and update instants. | [Tool](/guides/tools/customize-tools) |
+| `create-event` | Create a CRM event with an explicit start and end instant, optional all-day flag, reminder settings, ownership and custom values. Does not promise invitation delivery. | [Tool](/guides/tools/customize-tools) |
+| `create-lead` | Create a lead with account-specific source/status, communication details, qualification, ownership and custom values. | [Tool](/guides/tools/customize-tools) |
+| `create-lead-note` | Create a new note attached to a lead, optionally preserving source creation and update instants. | [Tool](/guides/tools/customize-tools) |
+| `create-opportunity` | Create an opportunity with commercial details, ownership and optional organisation association. | [Tool](/guides/tools/customize-tools) |
+| `create-opportunity-note` | Create a new note attached to an opportunity. | [Tool](/guides/tools/customize-tools) |
+| `create-organisation` | Create an organisation with contact information, billing/shipping addresses, social values and custom fields. | [Tool](/guides/tools/customize-tools) |
+| `create-organisation-note` | Create a new note attached to an organisation. | [Tool](/guides/tools/customize-tools) |
+| `create-product` | Create a catalog product with its price, availability, descriptive information, and custom fields. | [Tool](/guides/tools/customize-tools) |
+| `create-project` | Create a project with its status, ownership, responsible user, dates, description, and custom fields. | [Tool](/guides/tools/customize-tools) |
+| `create-quote` | Create a quote for an existing opportunity, including contact details, addresses, status, charges, and custom fields. This does not send the quote or create line items. | [Tool](/guides/tools/customize-tools) |
+| `create-task` | Create a task with completion state, ownership, scheduling, assignment, related-record references, recurrence, reminders, and custom fields. | [Tool](/guides/tools/customize-tools) |
+| `create-ticket` | Create a ticket for a contact, with optional assignment, classification, custom fields and initial HTML comment. | [Tool](/guides/tools/customize-tools) |
+| `create-ticket-comment` | Create a public or private HTML comment on an existing ticket with a caller-selected channel and optional author attribution. This does not promise email sending or recipient delivery. | [Tool](/guides/tools/customize-tools) |
+| `delete-contact` | Delete a contact record. The documentation does not establish recoverability or the fate of related records. | [Tool](/guides/tools/customize-tools) |
+| `delete-event` | Delete an event record. Recoverability, related-record effects and external calendar cancellation are not established by the documentation. | [Tool](/guides/tools/customize-tools) |
+| `delete-lead` | Delete a lead record. Recoverability and effects on any converted or related records are not established by the documentation. | [Tool](/guides/tools/customize-tools) |
+| `delete-note` | Delete a note record, not just its association with another record. Recovery is not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-opportunity` | Delete an opportunity record. Recovery and cascade behavior are not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-organisation` | Delete an organisation record. Reversibility and effects on related records are not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-product` | Delete a catalog product by ID. Recovery and effects on existing references are not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-project` | Delete a project by ID. Recovery and effects on tasks or linked records are not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-quote` | Delete a quote by ID. Recovery and effects on line items, synchronization, or its opportunity are not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-task` | Delete a task by ID. Recovery and effects on subtasks, recurrence, reminders, or linked records are not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-ticket` | Delete an existing ticket. The documentation does not establish recoverability or effects on related comments; do not assume it can be restored. | [Tool](/guides/tools/customize-tools) |
+| `get-contact` | Get a contact's identity, communication details, ownership and custom values by ID. | [Tool](/guides/tools/customize-tools) |
+| `get-current-user` | Get the profile and stored preferences of the user authenticated by the current connection. | [Tool](/guides/tools/customize-tools) |
+| `get-email` | Get a CRM email record's metadata, tags and relationships by its identifier. Does not return the message body. | [Tool](/guides/tools/customize-tools) |
+| `get-event` | Get an event's stored schedule, details, ownership, reminder state and custom values. | [Tool](/guides/tools/customize-tools) |
+| `get-lead` | Get a lead's communication, qualification, ownership, conversion state and custom values by ID. | [Tool](/guides/tools/customize-tools) |
+| `get-note` | Get a note's content, ownership, timestamps, and record relationships. | [Tool](/guides/tools/customize-tools) |
+| `get-opportunity` | Get an opportunity's commercial details, ownership, progression, custom fields and tags. | [Tool](/guides/tools/customize-tools) |
+| `get-organisation` | Get an organisation's contact, address, social, ownership, custom-field and tag details. | [Tool](/guides/tools/customize-tools) |
+| `get-pipeline` | Get a configured pipeline and its stage graph. | [Tool](/guides/tools/customize-tools) |
+| `get-pipeline-stage` | Get one pipeline stage definition, its parent pipeline, order and activity-set association. | [Tool](/guides/tools/customize-tools) |
+| `get-product` | Get a product's catalog details, exact price, custom fields, and audit information. | [Tool](/guides/tools/customize-tools) |
+| `get-project` | Get a project's status, dates, ownership, pipeline context, relationships, custom fields, and audit information. | [Tool](/guides/tools/customize-tools) |
+| `get-quote` | Get a quote header with addresses, contact references, commercial totals, synchronization state, custom fields, and audit information. | [Tool](/guides/tools/customize-tools) |
+| `get-task` | Get a task's completion, schedule, assignment, recurrence, references, custom fields, relationships, and audit information. | [Tool](/guides/tools/customize-tools) |
+| `get-ticket` | Get a ticket's details, relationships, custom fields, tags, and lifecycle timestamps. | [Tool](/guides/tools/customize-tools) |
+| `get-user` | Get a user's profile, access-role flags and stored preferences by user ID. | [Tool](/guides/tools/customize-tools) |
+| `list-contacts` | Browse one page of contacts, optionally matching a contact field or selecting contacts updated since an instant. | [Tool](/guides/tools/customize-tools) |
+| `list-emails` | Browse one page of CRM email records, optionally filtered by a stored field or earliest update instant. Returns metadata, not message bodies or delivery verification. | [Tool](/guides/tools/customize-tools) |
+| `list-events` | Browse one page of CRM events, optionally filtered by a stored field or earliest update instant. | [Tool](/guides/tools/customize-tools) |
+| `list-leads` | Browse one page of leads, optionally matching a stored field or selecting records updated since an instant. | [Tool](/guides/tools/customize-tools) |
+| `list-notes` | Browse one page of notes visible to the connected user. | [Tool](/guides/tools/customize-tools) |
+| `list-opportunities` | Browse one page of opportunities with commercial value, ownership and progression details. | [Tool](/guides/tools/customize-tools) |
+| `list-organisations` | Browse one page of organisations with contact details and ownership. | [Tool](/guides/tools/customize-tools) |
+| `list-pipeline-stages` | Browse one page of pipeline stage definitions, including parent pipeline, order and activity-set association. | [Tool](/guides/tools/customize-tools) |
+| `list-pipelines` | Browse one page of configured pipelines and whether they apply to projects or opportunities. | [Tool](/guides/tools/customize-tools) |
+| `list-products` | List one page of products, optionally matching a field value or an earliest update instant. | [Tool](/guides/tools/customize-tools) |
+| `list-projects` | Browse one page of projects, optionally matching a field value or an earliest update instant. | [Tool](/guides/tools/customize-tools) |
+| `list-quotes` | Browse one page of quote summaries, optionally matching a field value or an earliest update instant. | [Tool](/guides/tools/customize-tools) |
+| `list-tasks` | Browse one page of tasks, optionally matching a field value or an earliest update instant. | [Tool](/guides/tools/customize-tools) |
+| `list-tickets` | Browse one page of tickets with full documented ticket fields. | [Tool](/guides/tools/customize-tools) |
+| `list-users` | Browse one page of user profiles, including valid assignment IDs, active flags, administrative flags and stored preferences. | [Tool](/guides/tools/customize-tools) |
+| `search-notes` | Find one page of notes by a field value, last-update threshold, or both. | [Tool](/guides/tools/customize-tools) |
+| `search-opportunities` | Find a page of opportunities using a field/value criterion, last-update threshold, or both. | [Tool](/guides/tools/customize-tools) |
+| `search-organisations` | Find one page of organisations by a field value, last-update threshold, or both. | [Tool](/guides/tools/customize-tools) |
+| `search-tickets` | Find one page of tickets by a field value, earliest update instant, or both. | [Tool](/guides/tools/customize-tools) |
+| `search-users` | Find one page of users by a standard user field and value, or by an earliest update instant. | [Tool](/guides/tools/customize-tools) |
+| `update-contact` | Partially modify a contact while preserving omitted fields. Update communication details, ownership, organisation association, opt-out and individual custom values. | [Tool](/guides/tools/customize-tools) |
+| `update-event` | Partially modify an event's schedule, details, reminder state, ownership or custom values while preserving omitted fields. | [Tool](/guides/tools/customize-tools) |
+| `update-lead` | Partially modify a lead's qualification, communication, ownership, responsibility and custom values while preserving omitted fields. | [Tool](/guides/tools/customize-tools) |
+| `update-note` | Partially edit a note's title or body while retaining omitted content. | [Tool](/guides/tools/customize-tools) |
+| `update-opportunity` | Partially edit opportunity details, commercial terms, assignments and custom fields. | [Tool](/guides/tools/customize-tools) |
+| `update-opportunity-pipeline-stage` | Change an opportunity's pipeline stage, optionally assigning an activity set and its activities. | [Tool](/guides/tools/customize-tools) |
+| `update-opportunity-state` | Change an opportunity's lifecycle state with an optional configured reason, explanatory text and change instant. | [Tool](/guides/tools/customize-tools) |
+| `update-organisation` | Partially edit an organisation profile, addresses, owner and custom values while preserving omitted data. | [Tool](/guides/tools/customize-tools) |
+| `update-product` | Partially modify a product's catalog fields, including active state, exact default price, and custom fields. | [Tool](/guides/tools/customize-tools) |
+| `update-project` | Partially modify a project's status, descriptive fields, dates, ownership, responsibility, category, or custom fields. | [Tool](/guides/tools/customize-tools) |
+| `update-quote` | Partially modify a quote header, references, addresses, status, synchronization flag, charges, or custom fields without constructing a full provider record. | [Tool](/guides/tools/customize-tools) |
+| `update-task` | Partially modify task completion, status, scheduling, ownership, responsibility, recurrence, visibility, related references, or custom fields. | [Tool](/guides/tools/customize-tools) |
+| `update-ticket` | Partially modify a ticket's fields, assignment, associations and custom fields while preserving omitted values. | [Tool](/guides/tools/customize-tools) |

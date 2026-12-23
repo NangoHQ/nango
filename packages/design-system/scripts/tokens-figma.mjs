@@ -63,6 +63,14 @@ export function parseDimension(value) {
     return match[2] === 'em' || match[2] === 'rem' ? round(n * EM_PX) : n;
 }
 
+const FIGMA_TEXT_CASES = { none: 'ORIGINAL', uppercase: 'UPPER', lowercase: 'LOWER', capitalize: 'TITLE' };
+
+export function figmaTextCase(value = 'none') {
+    const textCase = FIGMA_TEXT_CASES[value];
+    if (!textCase) throw new Error(`Unsupported textCase: ${value}`);
+    return textCase;
+}
+
 // Figma TIMING variables hold seconds.
 export function parseDuration(value) {
     const match = /^(-?[\d.]+)(ms|s)$/.exec(String(value).trim());
@@ -326,7 +334,8 @@ export function buildDesiredState(tokens) {
                 fontWeight: { value: Number(fontWeight.value), alias: fontWeight.alias },
                 fontSize: { value: parseDimension(fontSize.value), alias: fontSize.alias },
                 lineHeightPercent: round(Number(field('lineHeight').value) * 100),
-                letterSpacing: { value: parseDimension(letterSpacing.value), alias: letterSpacing.alias }
+                letterSpacing: { value: parseDimension(letterSpacing.value), alias: letterSpacing.alias },
+                textCase: figmaTextCase(token.value.textCase)
             });
         } catch (err) {
             errors.push(`Typography ${token.path}: ${err.message}`);
@@ -374,6 +383,7 @@ export function canonicalStyle(s) {
         s: num(s.fontSize.value),
         lh: num(s.lineHeightPercent),
         ls: num(s.letterSpacing.value),
+        tc: s.textCase,
         b: [s.fontFamily.alias ?? '', s.fontWeight.alias ?? '', s.fontSize.alias ?? '', s.letterSpacing.alias ?? '']
     };
 }

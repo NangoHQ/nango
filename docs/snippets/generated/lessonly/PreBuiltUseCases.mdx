@@ -1,3 +1,57 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-assignments` | Make learner assignment records available with lesson or path references, lifecycle instants, scores, and nested path-content progress. | [Sync](/guides/syncs/sync-functions) |
+| `sync-group-assignments` | Make direct group-to-lesson and group-to-path assignment associations available, including associations to archived learning content. | [Sync](/guides/syncs/sync-functions) |
+| `sync-groups` | Make group identity, archive metadata, and member and manager associations available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-lessons` | Make lesson metadata available, including description, archive state, visibility, retake settings, tags and navigation links. | [Sync](/guides/syncs/sync-functions) |
+| `sync-path-assignments` | Make company path assignments available as records with path and assignee references, status, score, and distinct assignment lifecycle timestamps. | [Sync](/guides/syncs/sync-functions) |
+| `sync-paths` | Make the company's path catalog available as records with lifecycle, certification, publication, tag, and browser-link metadata. Nested step trees are available on demand through Get path. | [Sync](/guides/syncs/sync-functions) |
+| `sync-tags` | Make the company's tag identifiers and display names available as a tag dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-user-learning-library-statistics` | Make per-user Learning Library view and completion counters available as a replicated dataset. Requires a company plan that includes Learning Library. | [Sync](/guides/syncs/sync-functions) |
+| `sync-users` | Make user profiles, custom-field values, archive state, and group membership and management associations available as a replicated user dataset. | [Sync](/guides/syncs/sync-functions) |
+| `add-user-to-group` | Add a user to one group as a member or manager without replacing their other associations. Group-association writes may be restricted during transition. | [Tool](/guides/tools/customize-tools) |
+| `archive-group` | Archive one group without deleting its identity. Archived groups can be restored; write availability is limited during transition to Seismic. | [Tool](/guides/tools/customize-tools) |
+| `archive-lesson` | Archive one lesson while retaining its identity. It can be restored; lesson-write availability is limited on transitioning accounts. | [Tool](/guides/tools/customize-tools) |
+| `archive-path` | Archive one company path without deleting its identity. This can be reversed by restoring the path, subject to the company's availability of legacy path-write endpoints. | [Tool](/guides/tools/customize-tools) |
+| `archive-user` | Archive one user while retaining its identity for the documented restore operation. User writes may be restricted during the Seismic transition. | [Tool](/guides/tools/customize-tools) |
+| `batch-create-lesson-assignments` | Assign the same lesson to up to 50 existing users in one native request, with per-user due instants and email controls. Completed existing assignments may be reassigned. | [Tool](/guides/tools/customize-tools) |
+| `batch-create-path-assignments` | Assign one path to up to 100 users with per-user due times and email choices, reassigning existing completed assignments where applicable. | [Tool](/guides/tools/customize-tools) |
+| `batch-create-user-assignments` | Assign up to 50 lessons and paths to one user in a native request, with per-target due dates and notification choices. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-user-group-associations` | Add and remove up to 50 membership and management associations for one user in a native request, preserving unrelated associations. | [Tool](/guides/tools/customize-tools) |
+| `create-group` | Create a group with an optional initial set of members and managers. Availability is limited for customers transitioning to Seismic. | [Tool](/guides/tools/customize-tools) |
+| `create-user` | Create a company user with a standard or custom role, profile attributes, custom-field values, and optional account-creation email. User writes may be restricted during the Seismic platform transition. | [Tool](/guides/tools/customize-tools) |
+| `create-user-assignment` | Assign one lesson or path to one user, optionally with a due calendar date and assignee notification. Returns the assignment records Lessonly reports for that request. | [Tool](/guides/tools/customize-tools) |
+| `delete-group` | Delete one group. Recovery of deleted groups is not documented; use archiving when reversible lifecycle management is intended. | [Tool](/guides/tools/customize-tools) |
+| `delete-user` | Delete one user from Lessonly. Deletion recovery and related-data retention are not documented; use archival for the documented restorable lifecycle instead. User writes may be restricted during platform transition. | [Tool](/guides/tools/customize-tools) |
+| `get-group` | Get one group's name, archive metadata, members and managers. | [Tool](/guides/tools/customize-tools) |
+| `get-lesson` | Get one lesson's metadata and optionally its assignment and completed-assignment summary counts. | [Tool](/guides/tools/customize-tools) |
+| `get-lesson-completion-statistics` | Get a lesson's completed-assignment count, total completion count, and completion-source breakdown without conflating those distinct measures. | [Tool](/guides/tools/customize-tools) |
+| `get-path` | Get a path's metadata and ordered, possibly nested contents, including lessons, wait steps, nested paths, and placeholders. | [Tool](/guides/tools/customize-tools) |
+| `get-path-completed-assignment-count` | Get the provider's count of completed assignments for one path, without enumerating assignment records. | [Tool](/guides/tools/customize-tools) |
+| `get-path-completion-count` | Get Lessonly's total-completions metric for one path. | [Tool](/guides/tools/customize-tools) |
+| `get-tag` | Get a company's tag by its identifier. | [Tool](/guides/tools/customize-tools) |
+| `get-user` | Get one user's profile, custom-field values, archive state, and group membership and management associations. | [Tool](/guides/tools/customize-tools) |
+| `get-user-learning-library-statistics` | Get one user's Learning Library view and completion counters. The connected company's plan must include Learning Library. | [Tool](/guides/tools/customize-tools) |
+| `list-assignments` | Browse one page of learner assignments, optionally including nested path progress, filtering by recent activity or current group membership, or selecting an assignment status. | [Tool](/guides/tools/customize-tools) |
+| `list-group-assignments` | List the lessons and paths assigned directly to a group, including archived learning content. | [Tool](/guides/tools/customize-tools) |
+| `list-groups` | List all groups returned by Lessonly, including their archive metadata. | [Tool](/guides/tools/customize-tools) |
+| `list-lesson-assignments` | Browse one page of learner assignments for a specific lesson, with progress, score and lifecycle instants. | [Tool](/guides/tools/customize-tools) |
+| `list-lessons` | List all lesson summaries, optionally including retake settings, public visibility, tags and links. | [Tool](/guides/tools/customize-tools) |
+| `list-path-assignments` | List one page of a path's assignments, including assignee, status, score, due time, and available lifecycle timestamps. | [Tool](/guides/tools/customize-tools) |
+| `list-paths` | List the company's paths, including archive state, certification status, and available publication metadata, tags, and links. | [Tool](/guides/tools/customize-tools) |
+| `list-tag-lessons` | List lessons bearing one company tag, including lesson metadata, available counts, archive state, tags, and browser links. | [Tool](/guides/tools/customize-tools) |
+| `list-tag-paths` | List paths bearing a company tag, including available path metadata and their nested contents. | [Tool](/guides/tools/customize-tools) |
+| `list-tags` | List the company's tags with their identifiers and display names. | [Tool](/guides/tools/customize-tools) |
+| `list-user-assignments` | List the lesson and path assignments returned for one user, including provider status, scores, deadlines, and activity timestamps. | [Tool](/guides/tools/customize-tools) |
+| `list-user-groups` | List the groups a user belongs to and manages, retaining each relationship separately. | [Tool](/guides/tools/customize-tools) |
+| `list-users` | List one page of users, including custom fields and group associations, optionally filtered by identity, creation date, or active status. | [Tool](/guides/tools/customize-tools) |
+| `remove-user-from-group` | Remove one user's membership or management association with a group, without deleting either resource or intentionally changing other relationships. | [Tool](/guides/tools/customize-tools) |
+| `restore-group` | Restore an archived group to an unarchived state, retaining its identity. Availability is limited on transitioning accounts. | [Tool](/guides/tools/customize-tools) |
+| `restore-lesson` | Restore an archived lesson to an unarchived state with the same identity. Availability is limited on transitioning accounts. | [Tool](/guides/tools/customize-tools) |
+| `restore-path` | Restore one archived path to a non-archived lifecycle state, preserving its identity. Legacy path-write availability varies for transitioning companies. | [Tool](/guides/tools/customize-tools) |
+| `restore-user` | Restore one archived user to a nonarchived state using the same user identity. This is not a recovery tool for deleted users, and user writes may be restricted during transition. | [Tool](/guides/tools/customize-tools) |
+| `update-group` | Partially modify a group's name and explicitly add or remove member and manager associations without replacing unrelated membership. Availability is limited on transitioning accounts. | [Tool](/guides/tools/customize-tools) |
+| `update-lesson` | Partially modify a lesson's title, retake score setting or public visibility. Lesson writes may be unavailable during transition to Seismic. | [Tool](/guides/tools/customize-tools) |
+| `update-user` | Partially update a user's profile, role, and selected custom-field values while preserving omitted attributes. User-write availability may be restricted during the Seismic transition. | [Tool](/guides/tools/customize-tools) |

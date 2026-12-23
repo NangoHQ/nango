@@ -47,7 +47,7 @@ This guide shows you how to register your own app with Amazon to obtain your OAu
 
 ## Connection configuration in Nango
 
-Amazon uses different domain extensions for different regions (e.g., `amazon.com` for the US, `amazon.co.uk` for the UK, or `amazon.de` for Germany). When creating a connection in Nango, you can specify the region-specific domain using connection configuration parameters.
+Amazon uses a different domain for each region. When creating a connection, set the `extension` connection config field to your region's domain suffix, without `amazon.` (for example `com` for the US, `co.uk` for the UK or `de` for Germany). Supported values: `com`, `ca`, `com.mx`, `com.br`, `co.uk`, `de`, `fr`, `it`, `es`, `nl`, `in`, `co.jp`, `com.au`, `cn`.
 
 For more details on Amazon's OAuth implementation, see [Amazon's OAuth documentation](https://developer.amazon.com/docs/login-with-amazon/authorization-code-grant.html).
 

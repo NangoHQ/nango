@@ -1,0 +1,45 @@
+---
+title: 'Seqera - How do I link my account?'
+sidebarTitle: 'Seqera'
+---
+
+## Overview
+
+To authenticate with Seqera, you need:
+
+1. **Access Token** - A Seqera personal access token that lets Nango call the Seqera Platform API on behalf of your account.
+
+This guide will show you how to create one.
+
+### Prerequisites
+
+- A Seqera Cloud account. You can [sign up for free](https://cloud.seqera.io/login).
+
+### Step 1: Create an access token
+
+1. Log in to [Seqera](https://cloud.seqera.io/login).
+2. Open the user menu (your avatar, top right) and select **Access tokens**.
+
+<img src="/api-integrations/seqera/user_menu_access_tokens.png" alt="Access tokens item in the Seqera user menu"/>
+
+3. On the **User access tokens** page, click **Add token**.
+
+<img src="/api-integrations/seqera/add_token.png" alt="Add token button on the Seqera User access tokens page"/>
+
+4. Enter a unique name for your token (for example, `nango`), then click **Add**.
+
+<img src="/api-integrations/seqera/name_token.png" alt="Token name field in the Seqera Add token dialog"/>
+
+5. Copy the token with the copy button. It is displayed only once, so store it in a safe place.
+
+<img src="/api-integrations/seqera/token_created.png" alt="Copy button in the Seqera Personal Access Token dialog"/>
+
+### Step 2: Enter your access token in the Connect UI
+
+1. Open the form where you need to authenticate with Seqera.
+2. Enter your **Access Token** in the designated field.
+3. Submit the form, and you should be successfully authenticated.
+
+<img src="/api-integrations/seqera/form.png" alt="Seqera connection form in Nango's Connect UI" style={{maxWidth: "450px" }}/>
+
+You are now connected to Seqera.

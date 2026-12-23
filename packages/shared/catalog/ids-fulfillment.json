@@ -101,7 +101,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/ids-fulfillment/syncs/sync-inventory-receipt-confirmations/79c3adbeeeb6245f46464f5346188878466323fe7a882c692ed5067f87000709.cjs",
+                "ts": "templates-zero/ids-fulfillment/syncs/sync-inventory-receipt-confirmations/79c3adbeeeb6245f46464f5346188878466323fe7a882c692ed5067f87000709.ts"
+            }
         },
         {
             "type": "sync",
@@ -209,7 +213,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/ids-fulfillment/syncs/sync-items/2c1eeb212c4dfe668b734ad4cf64313614ad8ad85f512f15c36c70dc5e222fc4.cjs",
+                "ts": "templates-zero/ids-fulfillment/syncs/sync-items/2c1eeb212c4dfe668b734ad4cf64313614ad8ad85f512f15c36c70dc5e222fc4.ts"
+            }
         },
         {
             "type": "sync",
@@ -304,7 +312,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/ids-fulfillment/syncs/sync-order-statuses/ea37bb28e02f93de26c7af5d3edcc9559a8249e6f468ce0f25eca632a8a6e627.cjs",
+                "ts": "templates-zero/ids-fulfillment/syncs/sync-order-statuses/ea37bb28e02f93de26c7af5d3edcc9559a8249e6f468ce0f25eca632a8a6e627.ts"
+            }
         },
         {
             "type": "sync",
@@ -450,7 +462,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/ids-fulfillment/syncs/sync-shipment-confirmations/80446e0c16b9846ed92cbcfdf97acddc381d06d951dfd9b6dab7687df7c95bff.cjs",
+                "ts": "templates-zero/ids-fulfillment/syncs/sync-shipment-confirmations/80446e0c16b9846ed92cbcfdf97acddc381d06d951dfd9b6dab7687df7c95bff.ts"
+            }
         },
         {
             "type": "sync",
@@ -618,7 +634,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/ids-fulfillment/syncs/sync-stock-adjustments/f52bcb0e8ad10acb141ca7e2c7daa361d7489bd291c66c2d3e82a886dd60b008.cjs",
+                "ts": "templates-zero/ids-fulfillment/syncs/sync-stock-adjustments/f52bcb0e8ad10acb141ca7e2c7daa361d7489bd291c66c2d3e82a886dd60b008.ts"
+            }
         },
         {
             "type": "sync",
@@ -780,7 +800,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/ids-fulfillment/syncs/sync-storer-inventory/32846ecc998b62e3ccf56b9dd73927776fcfc89bc179b61edb980c1b618bffde.cjs",
+                "ts": "templates-zero/ids-fulfillment/syncs/sync-storer-inventory/32846ecc998b62e3ccf56b9dd73927776fcfc89bc179b61edb980c1b618bffde.ts"
+            }
         }
     ],
     "onEventScripts": {

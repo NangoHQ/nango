@@ -69,7 +69,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/candis/syncs/sync-exports/43a8226267e61f003475bc9da621ef009ce4e41ece1b3c55995045f69ae5424b.cjs",
+                "ts": "templates-zero/candis/syncs/sync-exports/43a8226267e61f003475bc9da621ef009ce4e41ece1b3c55995045f69ae5424b.ts"
+            }
         },
         {
             "type": "sync",
@@ -408,7 +412,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/candis/syncs/sync-invoices/d5d2977fcc4dca343f0deacb331748ae3951ff41ce4b91c8b58d480d76f7841f.cjs",
+                "ts": "templates-zero/candis/syncs/sync-invoices/d5d2977fcc4dca343f0deacb331748ae3951ff41ce4b91c8b58d480d76f7841f.ts"
+            }
         },
         {
             "type": "sync",
@@ -452,7 +460,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/candis/syncs/sync-organizations/9dfabbfc640b9ef3a762926f8ce43636402c68263e79b45568e952e8cd0b31a1.cjs",
+                "ts": "templates-zero/candis/syncs/sync-organizations/9dfabbfc640b9ef3a762926f8ce43636402c68263e79b45568e952e8cd0b31a1.ts"
+            }
         },
         {
             "type": "sync",
@@ -720,7 +732,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/candis/syncs/sync-purchase-requests/744d19ca7463f7779e4f7d697feac4e9e5f491bfe69f49ff83bd17069122e5f1.cjs",
+                "ts": "templates-zero/candis/syncs/sync-purchase-requests/744d19ca7463f7779e4f7d697feac4e9e5f491bfe69f49ff83bd17069122e5f1.ts"
+            }
         },
         {
             "type": "sync",
@@ -1832,7 +1848,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/candis/syncs/sync-reimbursement-items/1190e421340fc0b627872ff52c3508b2fd3af140a2f9aadb58cea223037dcb2c.cjs",
+                "ts": "templates-zero/candis/syncs/sync-reimbursement-items/1190e421340fc0b627872ff52c3508b2fd3af140a2f9aadb58cea223037dcb2c.ts"
+            }
         }
     ],
     "onEventScripts": {

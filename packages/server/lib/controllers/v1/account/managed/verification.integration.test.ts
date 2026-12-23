@@ -5,6 +5,7 @@ import db from '@nangohq/database';
 import { mfaService, seeders, userService } from '@nangohq/shared';
 import { nanoid, normalizeEmail } from '@nangohq/utils';
 
+import type { envs as envsType } from '../../../../env.js';
 import type { runServer as runServerType } from '../../../../utils/tests.js';
 
 const workosMocks = vi.hoisted(() => {
@@ -42,11 +43,14 @@ type RunServer = typeof runServerType;
 
 let api: Awaited<ReturnType<RunServer>>;
 let runServer: RunServer;
+// Loaded with the server, after vi.resetModules, so tests change the instance it reads.
+let envs: typeof envsType;
 
 describe(`POST ${route}`, () => {
     beforeAll(async () => {
         vi.resetModules();
         ({ runServer } = await import('../../../../utils/tests.js'));
+        ({ envs } = await import('../../../../env.js'));
         api = await runServer();
     });
 
@@ -103,8 +107,30 @@ describe(`POST ${route}`, () => {
         });
 
         expect(callbackRes.status).toBe(302);
-        expect(callbackRes.headers.get('location')).toBe('http://localhost:3003/signin?error=disposable_email');
+        expect(callbackRes.headers.get('location')).toBe('http://localhost:3003/signin?error=email_domain_not_allowed');
         expect(await userService.getUserByEmail(email)).toBeNull();
+    });
+
+    it('should not create an account for an email outside AUTH_SIGNUP_ALLOWED_EMAIL_DOMAINS', async () => {
+        const email = `${nanoid()}@other.example`;
+        envs.AUTH_SIGNUP_ALLOWED_EMAIL_DOMAINS = ['example.com'];
+
+        workosMocks.authenticateWithCode.mockResolvedValue({
+            user: { email, firstName: 'Managed', lastName: 'User' },
+            organizationId: undefined
+        });
+
+        try {
+            const callbackRes = await fetch(`${api.url}/api/v1/login/callback?code=oauth_code_123`, {
+                redirect: 'manual'
+            });
+
+            expect(callbackRes.status).toBe(302);
+            expect(callbackRes.headers.get('location')).toBe('http://localhost:3003/signin?error=email_domain_not_allowed');
+            expect(await userService.getUserByEmail(email)).toBeNull();
+        } finally {
+            envs.AUTH_SIGNUP_ALLOWED_EMAIL_DOMAINS = [];
+        }
     });
 
     it('should let an existing managed user resume OAuth consent', async () => {
@@ -370,6 +396,7 @@ describe(`POST ${route}`, () => {
             lgpd: false,
             ccpa: true,
             observedAt: now,
+            google: { clickType: 'wbraid', clickId: 'synthetic_google', clickAt: now - 1000 },
             opprefAt: now - 60_000,
             oppref: 'synthetic_google_flow'
         };
@@ -383,6 +410,8 @@ describe(`POST ${route}`, () => {
                 expect.objectContaining({
                     name: 'auth:account_create',
                     eventProperties: expect.objectContaining({
+                        advertising_google_click_type: 'wbraid',
+                        advertising_google_click_id: 'synthetic_google',
                         advertising_oppref: 'synthetic_google_flow',
                         advertising_consent_method: 'implied'
                     })

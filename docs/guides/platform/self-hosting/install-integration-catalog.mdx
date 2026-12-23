@@ -70,20 +70,32 @@ Set `NANGO_FLAG_PROVIDER=env` and `NANGO_FEATURE_FLAG_TOOLS_CATALOG=true` on the
                                          └──────────── Nango commit SHA ────────────┘
     ```
 
-    Check out that commit and read the `integration-templates` commit from the last update to the bundled catalog metadata:
+    Check out that commit and read the `integration-templates` commit the bundled catalog metadata comes from:
 
     ```bash
     git clone https://github.com/NangoHQ/nango
     cd nango
     git checkout <NANGO-COMMIT-SHA>
-    git log -1 --format=%s -- packages/shared/flows.zero.json
+    cat packages/shared/catalog-commit.txt
     ```
 
-    The SHA at the end of the output is the `integration-templates` commit to use in the next step:
+    The output is the `integration-templates` commit to use in the next step.
+
+    If `catalog-commit.txt` doesn't exist, your image is older. Read the commit from the last update to the bundled catalog metadata instead:
+
+    ```bash
+    git log -1 --format=%s -- packages/shared/catalog.json
+    ```
+
+    The SHA at the end of the output is the commit to use:
 
     ```
     chore(integration-templates): automatic update from https://github.com/NangoHQ/integration-templates/commit/<COMMIT-SHA>
     ```
+
+    <Note>
+    Older images read their catalog from `packages/shared/flows.zero.json`. If that file exists in your checkout, use `flows.zero.json` in place of `catalog.json` in this step and in [Verify the build](#verify-the-build).
+    </Note>
   </Step>
 
   <Step id="build-the-catalog" title="Build the catalog at that commit">
@@ -106,26 +118,28 @@ Set `NANGO_FLAG_PROVIDER=env` and `NANGO_FEATURE_FLAG_TOOLS_CATALOG=true` on the
 
     ```bash
     # from the integration-templates directory
-    shasum -a 256 internal/flows.zero.json
-    shasum -a 256 ../nango/packages/shared/flows.zero.json
+    shasum -a 256 internal/catalog.json
+    shasum -a 256 ../nango/packages/shared/catalog.json
     ```
 
     The two hashes must match. If they differ, return to step 1, confirm you checked out the Nango commit from your image tag, and rebuild.
   </Step>
 
   <Step id="upload-the-catalog" title="Upload to your bucket">
-    Upload each provider's folder to the `templates-zero/` prefix in your bucket, so that `integrations/github/...` ends up at `templates-zero/github/...`.
+    Write the files to upload into a `templates-zero/` folder, laid out like your bucket:
+
+    ```bash
+    npm run deploy:templates:prepare
+    ```
+
+    It holds every provider's folder and the versioned files of every tool and sync, which your image's catalog points at. Upload the folder to the `templates-zero/` prefix of your bucket:
 
     <Tabs>
       <Tab title="AWS (S3)">
         ```bash
         BUCKET=<your-bucket>
 
-        for dir in integrations/*/; do
-          [ -d "$dir/build" ] || continue
-          integration=$(basename "$dir")
-          aws s3 sync "$dir" "s3://$BUCKET/templates-zero/$integration"
-        done
+        aws s3 sync templates-zero "s3://$BUCKET/templates-zero"
         ```
 
         `aws s3 sync` uploads in parallel. Add `--delete` to also remove files that no longer exist in the catalog.
@@ -134,11 +148,7 @@ Set `NANGO_FLAG_PROVIDER=env` and `NANGO_FEATURE_FLAG_TOOLS_CATALOG=true` on the
         ```bash
         BUCKET=<your-bucket>
 
-        for dir in integrations/*/; do
-          [ -d "$dir/build" ] || continue
-          integration=$(basename "$dir")
-          gsutil -m rsync -r "$dir" "gs://$BUCKET/templates-zero/$integration"
-        done
+        gsutil -m rsync -r templates-zero "gs://$BUCKET/templates-zero"
         ```
 
         `-m` uploads in parallel. Add `-d` to also remove files that no longer exist in the catalog.
@@ -150,12 +160,7 @@ Set `NANGO_FLAG_PROVIDER=env` and `NANGO_FEATURE_FLAG_TOOLS_CATALOG=true` on the
         # Reuse your existing `az login` session
         export AZCOPY_AUTO_LOGIN_TYPE=AZCLI
 
-        for dir in integrations/*/; do
-          [ -d "$dir/build" ] || continue
-          azcopy copy "$dir" \
-            "https://<ACCOUNT>.blob.core.windows.net/<CONTAINER>/templates-zero/" \
-            --recursive
-        done
+        azcopy copy templates-zero "https://<ACCOUNT>.blob.core.windows.net/<CONTAINER>/" --recursive
         ```
 
         Authenticating through Microsoft Entra instead of an account key also works when shared key access is disabled on the storage account.
@@ -165,29 +170,41 @@ Set `NANGO_FLAG_PROVIDER=env` and `NANGO_FEATURE_FLAG_TOOLS_CATALOG=true` on the
     </Tabs>
 
     Uploads overwrite existing files, so it's safe to run them again.
+
+    <Note>
+    If your checkout has no `deploy:templates:prepare` script, your image predates it. Upgrade your image to use the catalog's tools, then follow these steps again. To install the rest of the catalog on your current image in the meantime, upload each provider's folder, for example on AWS:
+
+    ```bash
+    for dir in integrations/*/; do
+      [ -d "$dir/build" ] || continue
+      aws s3 sync "$dir" "s3://$BUCKET/templates-zero/$(basename "$dir")"
+    done
+    ```
+    </Note>
   </Step>
 
   <Step id="verify-the-catalog" title="Verify the install">
-    First, check that a known file exists in your bucket:
+    First, check that the versioned files of a known sync are in your bucket. Each version of a sync has its own `.cjs` and `.ts` file, named after a hash of its code:
 
     <Tabs>
       <Tab title="AWS (S3)">
         ```bash
-        aws s3 ls "s3://$BUCKET/templates-zero/github/build/github_actions_create-issue.cjs"
+        aws s3 ls "s3://$BUCKET/templates-zero/github/syncs/issues/"
         ```
       </Tab>
       <Tab title="GCP (GCS)">
         ```bash
-        gsutil ls "gs://$BUCKET/templates-zero/github/build/github_actions_create-issue.cjs"
+        gsutil ls "gs://$BUCKET/templates-zero/github/syncs/issues/"
         ```
       </Tab>
       <Tab title="Azure (Blob Storage)">
         ```bash
-        az storage blob exists \
+        az storage blob list \
           --account-name <ACCOUNT> \
           --container-name <CONTAINER> \
           --auth-mode login \
-          --name "templates-zero/github/build/github_actions_create-issue.cjs"
+          --prefix "templates-zero/github/syncs/issues/" \
+          --output table
         ```
       </Tab>
     </Tabs>
@@ -209,6 +226,7 @@ When you upgrade your image, repeat the [install steps](#install-the-catalog) wi
 | Symptom | Likely cause |
 | --- | --- |
 | A template appears in the dashboard but the function stays `in progress` | The files aren't in the bucket, or they came from a different commit than the one your image expects. Redo steps 1 to 4. |
+| Deploying a template fails with `Couldn't copy templates-zero/... from the templates bucket` | That file of the template isn't in your bucket: the catalog was uploaded from another commit, or without `npm run deploy:templates:prepare`. Redo steps 1 to 4. |
 | Template deploys fail on every attempt, even with files uploaded | Your image is older than `managed-1.6.18`. Upgrade first. |
 
 ## Related guides

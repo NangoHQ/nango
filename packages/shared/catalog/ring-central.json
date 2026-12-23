@@ -572,7 +572,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/ring-central/syncs/contacts/4358d51ef8f5da558ef9b84aff96299d968e1dfc4ae45cea30e55e25aff02c2a.cjs",
+                "ts": "templates-zero/ring-central/syncs/contacts/4358d51ef8f5da558ef9b84aff96299d968e1dfc4ae45cea30e55e25aff02c2a.ts"
+            }
         },
         {
             "type": "sync",
@@ -635,7 +639,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/ring-central/syncs/users/074fad404de19592335ab52cfce91b7ba5d3fdef5a93036287ef77f08d142875.cjs",
+                "ts": "templates-zero/ring-central/syncs/users/074fad404de19592335ab52cfce91b7ba5d3fdef5a93036287ef77f08d142875.ts"
+            }
         }
     ],
     "onEventScripts": {

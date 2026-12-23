@@ -2798,7 +2798,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/github-app/syncs/commits/655a8926140eaea478b1f490b5a90c6f500934a647cf55d02f70c54487ced90b.cjs",
+                "ts": "templates-zero/github-app/syncs/commits/655a8926140eaea478b1f490b5a90c6f500934a647cf55d02f70c54487ced90b.ts"
+            }
         },
         {
             "type": "sync",
@@ -2997,7 +3001,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/github-app/syncs/pull-requests/701f9f94d59488d645b6d6f58241f5c2052dad0a73704a5376153f6430e8cc7b.cjs",
+                "ts": "templates-zero/github-app/syncs/pull-requests/701f9f94d59488d645b6d6f58241f5c2052dad0a73704a5376153f6430e8cc7b.ts"
+            }
         }
     ],
     "onEventScripts": {

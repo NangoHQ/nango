@@ -6,7 +6,7 @@ import { listInstallationKeys } from './installation-key.service.js';
 import { getActiveLicense } from './installation-license.service.js';
 
 import type { RegistryDb } from './db.js';
-import type { DBSelfHostingInstallation, DBSelfHostingInstallationKey, DBSelfHostingInstallationLicense } from '@nangohq/types';
+import type { DBSelfHostingInstallation, DBSelfHostingInstallationKey, DBSelfHostingInstallationLicense, LicenseBillableConnections } from '@nangohq/types';
 import type { Result } from '@nangohq/utils';
 
 const installations = (db: RegistryDb) => table<DBSelfHostingInstallation>(db, INSTALLATIONS_TABLE);
@@ -26,6 +26,41 @@ function alertsAllowed(mode: DBSelfHostingInstallation['mode'], alerts: DBSelfHo
         : Ok(undefined);
 }
 
+type BillableConnectionsColumns = Pick<
+    DBSelfHostingInstallation,
+    'billable_connections_tag' | 'billable_connections_skip_tag' | 'billable_connections_skip_values'
+>;
+
+// The rules of a connection tag, copied from `connectionTagsSchema` in @nangohq/shared, which this package cannot import.
+const TAG_KEY = /^[a-z][a-z0-9_\-./]{0,63}$/;
+const TAG_VALUE_MAX_LENGTH = 255;
+
+/** Tag keys are stored in lowercase, as Nango stores them on a connection. */
+function billableConnectionsColumns(billableConnections: LicenseBillableConnections | null): Result<BillableConnectionsColumns> {
+    if (!billableConnections) {
+        return Ok({ billable_connections_tag: null, billable_connections_skip_tag: null, billable_connections_skip_values: [] });
+    }
+    const tag = billableConnections.tag.toLowerCase();
+    const skipTag = billableConnections.skip?.tag.toLowerCase() ?? null;
+    const skipValues = billableConnections.skip?.values ?? [];
+    const skipIsValid =
+        skipTag === null || (TAG_KEY.test(skipTag) && skipValues.length > 0 && skipValues.every((v) => v.length > 0 && v.length <= TAG_VALUE_MAX_LENGTH));
+    if (!TAG_KEY.test(tag) || !skipIsValid) {
+        return Err(
+            new Error('billable connections need a tag key, and a skip needs a tag key and at least one tag value, each as a connection tag accepts it')
+        );
+    }
+    return Ok({ billable_connections_tag: tag, billable_connections_skip_tag: skipTag, billable_connections_skip_values: skipValues });
+}
+
+export function billableConnectionsOf(installation: BillableConnectionsColumns): LicenseBillableConnections | null {
+    const { billable_connections_tag: tag, billable_connections_skip_tag: skipTag, billable_connections_skip_values: values } = installation;
+    if (!tag) {
+        return null;
+    }
+    return { tag, ...(skipTag && { skip: { tag: skipTag, values } }) };
+}
+
 export async function createInstallation(
     db: RegistryDb,
     {
@@ -34,7 +69,8 @@ export async function createInstallation(
         mode,
         stage,
         telemetry,
-        alerts
+        alerts,
+        billableConnections
     }: {
         customerId: number;
         name: string;
@@ -42,15 +78,20 @@ export async function createInstallation(
         stage: DBSelfHostingInstallation['stage'];
         telemetry?: boolean;
         alerts?: DBSelfHostingInstallation['alerts'];
+        billableConnections?: LicenseBillableConnections | null | undefined;
     }
 ): Promise<Result<DBSelfHostingInstallation>> {
     const allowed = alertsAllowed(mode, alerts ?? 'off');
     if (allowed.isErr()) {
         return Err(allowed.error);
     }
+    const billable = billableConnectionsColumns(billableConnections ?? null);
+    if (billable.isErr()) {
+        return Err(billable.error);
+    }
     try {
         const row = await installations(db)
-            .insert({ customer_id: customerId, name, mode, stage, ...(telemetry !== undefined && { telemetry }), ...(alerts && { alerts }) })
+            .insert({ customer_id: customerId, name, mode, stage, ...(telemetry !== undefined && { telemetry }), ...(alerts && { alerts }), ...billable.value })
             .returning('*');
         return Ok(inserted(row));
     } catch (err) {
@@ -152,7 +193,8 @@ export async function updateInstallation(
         mode,
         stage,
         telemetry,
-        alerts
+        alerts,
+        billableConnections
     }: {
         id: number;
         name?: string;
@@ -160,11 +202,19 @@ export async function updateInstallation(
         stage?: DBSelfHostingInstallation['stage'];
         telemetry?: boolean;
         alerts?: DBSelfHostingInstallation['alerts'];
+        /** Replaces the three columns as a whole; null turns the billing off. */
+        billableConnections?: LicenseBillableConnections | null | undefined;
     }
 ): Promise<Result<DBSelfHostingInstallation>> {
-    if ([name, mode, stage, telemetry, alerts].every((v) => v === undefined)) {
+    if ([name, mode, stage, telemetry, alerts, billableConnections].every((v) => v === undefined)) {
         return Err(new Error('nothing to update'));
     }
+    const billable: Result<BillableConnectionsColumns | undefined> =
+        billableConnections === undefined ? Ok(undefined) : billableConnectionsColumns(billableConnections);
+    if (billable.isErr()) {
+        return Err(billable.error);
+    }
+    const billableColumns = billable.value;
     try {
         return Ok(
             await db.knex.transaction(async (trx) => {
@@ -185,7 +235,8 @@ export async function updateInstallation(
                         ...(mode && { mode }),
                         ...(stage && { stage }),
                         ...(telemetry !== undefined && { telemetry }),
-                        ...(alerts && { alerts })
+                        ...(alerts && { alerts }),
+                        ...billableColumns
                     })
                     .returning('*');
                 if (!row) {

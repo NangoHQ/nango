@@ -1,3 +1,86 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-broadcasts` | Make broadcast identity, lifecycle status, routing references, and recorded timing available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-call-history` | Make account call-history records available with call identity, phone endpoints, status, timing, and recording references where supplied. | [Sync](/guides/syncs/sync-functions) |
+| `sync-contacts` | Make contact identity, ownership, consent flags, tags, notes, and custom values available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-conversations` | Make conversations visible to the connection available as records with identity, participants, assignment, and lifecycle dates. | [Sync](/guides/syncs/sync-functions) |
+| `sync-keywords` | Make keyword rules available as records with trigger text, response message, active state, ownership, and lifecycle dates. | [Sync](/guides/syncs/sync-functions) |
+| `sync-messages` | Make messages in visible conversations available as records, including scheduled, sent, received, delivery/failure details, and media references. Requires conversations:read and messages:read API permissions. | [Sync](/guides/syncs/sync-functions) |
+| `sync-numbers` | Make visible Salesmsg number resources available as records with dialable numbers, geography, capabilities, and disabled state. | [Sync](/guides/syncs/sync-functions) |
+| `sync-saved-replies` | Make available the saved replies visible to the connected user, including ordinary text, visibility, ownership, shortcut, and media metadata. | [Sync](/guides/syncs/sync-functions) |
+| `sync-tags` | Make repository tag definitions available with labels, provider classifications, and ownership. These records are not contact-tag memberships. | [Sync](/guides/syncs/sync-functions) |
+| `sync-teams` | Make accessible team (inbox) records available with ownership, routing, membership references, number references, and counts. | [Sync](/guides/syncs/sync-functions) |
+| `sync-triggers` | Make messaging trigger definitions available with their text, active state, references, conversion tracking, media URLs, and lifecycle instants. Requires the triggers:read API permission. | [Sync](/guides/syncs/sync-functions) |
+| `sync-users` | Make accessible user account records available, including profiles, role and permission facts, disabled/security states, and team-access request status. Requires the users:read API permission. | [Sync](/guides/syncs/sync-functions) |
+| `add-tags-to-contact` | Attach one or more existing tags to one contact without intentionally removing its other tags. | [Tool](/guides/tools/customize-tools) |
+| `assign-conversation` | Assign an existing conversation to a specific Salesmsg user. | [Tool](/guides/tools/customize-tools) |
+| `batch-delete-contacts` | Remove up to 50 contacts from the user's contact block using the provider's documented multiple-contact deletion capability. | [Tool](/guides/tools/customize-tools) |
+| `batch-get-numbers` | Get up to 50 known number resources through Salesmsg's native ID-array filter. | [Tool](/guides/tools/customize-tools) |
+| `batch-upload-message-files` | Upload up to five files in one native multiple-file request and return the provider's attachment URLs. | [Tool](/guides/tools/customize-tools) |
+| `close-conversation` | Close a conversation for all participants of its current team, retaining its messages in Closed Conversations. | [Tool](/guides/tools/customize-tools) |
+| `create-broadcast` | Create a draft, immediate, or scheduled broadcast with audience selection, content, and sending controls. An immediate non-draft broadcast may start outbound messaging. | [Tool](/guides/tools/customize-tools) |
+| `create-contact` | Create a contact with a phone number and optional identity, ownership, and external integration references. | [Tool](/guides/tools/customize-tools) |
+| `create-contact-note` | Create a note attached to an existing contact. | [Tool](/guides/tools/customize-tools) |
+| `create-conversation` | Start a conversation with a contact, optionally in a shared inbox or with a chosen sending number. | [Tool](/guides/tools/customize-tools) |
+| `create-keyword` | Create a keyword rule with its response message, optional title, number associations, and active state. | [Tool](/guides/tools/customize-tools) |
+| `create-saved-reply` | Create a reusable text or media reply with explicit private or shared visibility. This creates a template, not an outgoing message. | [Tool](/guides/tools/customize-tools) |
+| `create-tag` | Create a repository tag with a label of up to 15 characters. | [Tool](/guides/tools/customize-tools) |
+| `create-trigger` | Create a messaging automation trigger with ordinary message content and a chosen number, Smart Inbox, or RCS sender. | [Tool](/guides/tools/customize-tools) |
+| `delete-broadcast` | Delete a broadcast resource. Recovery and the effect on queued sending are not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-contact` | Remove a contact from the user's contact block. The contact can reappear when it interacts with the user again. | [Tool](/guides/tools/customize-tools) |
+| `delete-keyword` | Delete a keyword rule. Recoverability is not documented; no restore operation is exposed. | [Tool](/guides/tools/customize-tools) |
+| `delete-saved-reply` | Remove a saved reply and its template properties. No restoration behavior is documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-scheduled-message` | Delete a pending scheduled message so it is no longer scheduled to send, where provider state allows. | [Tool](/guides/tools/customize-tools) |
+| `delete-tag` | Delete a repository tag and remove it from every contact carrying it. Restoration is not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-trigger` | Remove a messaging trigger definition. Recoverability and the disposition of already queued automation work are not documented. | [Tool](/guides/tools/customize-tools) |
+| `download-message-media` | Download the provider's media archive for one message as exact binary content. | [Tool](/guides/tools/customize-tools) |
+| `get-broadcast` | Get a broadcast's identity, lifecycle status, routing references, and recorded timing. | [Tool](/guides/tools/customize-tools) |
+| `get-contact` | Get a contact's identity, phone number, consent state, tags, notes, and custom field values. | [Tool](/guides/tools/customize-tools) |
+| `get-conversation` | Get an existing conversation's identity, assignment, lifecycle, and participants. | [Tool](/guides/tools/customize-tools) |
+| `get-conversation-by-contact` | Get the conversation associated with a known contact, including routing and activity references. | [Tool](/guides/tools/customize-tools) |
+| `get-current-user` | Get information about the user represented by the connection, including the documented unread count and profile fields when returned. | [Tool](/guides/tools/customize-tools) |
+| `get-keyword` | Get a keyword rule's response text, activation state, ownership, and lifecycle dates. | [Tool](/guides/tools/customize-tools) |
+| `get-message` | Get a known message using its message ID and parent conversation. | [Tool](/guides/tools/customize-tools) |
+| `get-number` | Get a Salesmsg number resource by its known number ID. | [Tool](/guides/tools/customize-tools) |
+| `get-saved-reply` | Get a saved reply's text, visibility, ownership, shortcut, and media metadata by ID. | [Tool](/guides/tools/customize-tools) |
+| `get-tag` | Get a tag's label, provider name and classification, and ownership by ID. | [Tool](/guides/tools/customize-tools) |
+| `get-team` | Get an inbox team's identity, routing, membership, and counts, optionally including calculated sending options. | [Tool](/guides/tools/customize-tools) |
+| `get-trigger` | Get one messaging trigger's definition, state, content, relationships, and lifecycle timestamps. | [Tool](/guides/tools/customize-tools) |
+| `get-user` | Get a user's profile, role, permissions, security state, and team-access request status by ID. | [Tool](/guides/tools/customize-tools) |
+| `list-broadcast-contacts` | Browse one page of contacts associated with a broadcast, optionally using a provider audience filter. | [Tool](/guides/tools/customize-tools) |
+| `list-broadcasts` | Browse one page of broadcasts with optional text filtering and sorting. | [Tool](/guides/tools/customize-tools) |
+| `list-call-history` | Browse one page of call history with optional team, group, text, field filters, and sorting. | [Tool](/guides/tools/customize-tools) |
+| `list-contacts` | Browse one page of contacts, optionally filtered by text and sorted. | [Tool](/guides/tools/customize-tools) |
+| `list-conversations` | List one page of conversations visible to the connected user, filtered by lifecycle, assignment, contact details, and last-message dates. | [Tool](/guides/tools/customize-tools) |
+| `list-keywords` | List one page of keyword rules, including response text and activation state. | [Tool](/guides/tools/customize-tools) |
+| `list-messages` | Return one page of messages in a conversation, optionally including activity logs or only scheduled messages. | [Tool](/guides/tools/customize-tools) |
+| `list-numbers` | List one page of Salesmsg number resources, optionally filtered by number text or known IDs. | [Tool](/guides/tools/customize-tools) |
+| `list-saved-replies` | Browse saved replies available to the connected user, optionally filtering their title, message, integration, or contact context. | [Tool](/guides/tools/customize-tools) |
+| `list-scheduled-messages` | List one provider-sized page of scheduled messages, optionally matching search text. | [Tool](/guides/tools/customize-tools) |
+| `list-tags` | Browse tags with optional label matching, inclusion/exclusion IDs, and ordering. | [Tool](/guides/tools/customize-tools) |
+| `list-team-members` | Browse members of a particular team, including team roles, access-request states, and removal constraints. | [Tool](/guides/tools/customize-tools) |
+| `list-team-numbers` | List the phone numbers associated with a team, including messaging/calling capabilities and verification state. | [Tool](/guides/tools/customize-tools) |
+| `list-teams` | List accessible teams (inboxes), optionally restricted to the current user's memberships or eligible numbers. | [Tool](/guides/tools/customize-tools) |
+| `list-triggers` | List messaging trigger definitions and their active state, content, resource references, and conversion-tracking configuration. | [Tool](/guides/tools/customize-tools) |
+| `list-users` | List accessible users and their account, role, permission, security, and team-access status. | [Tool](/guides/tools/customize-tools) |
+| `mark-conversation-read` | Mark a conversation's incoming messages read by the connected user and update the last-read instant. | [Tool](/guides/tools/customize-tools) |
+| `open-conversation` | Return a closed conversation to the open lifecycle state without creating a new conversation. | [Tool](/guides/tools/customize-tools) |
+| `opt-in-contact` | Enable outbound communication with a contact where Salesmsg permits opt-in. Hard opt-outs cannot be overridden by this operation. | [Tool](/guides/tools/customize-tools) |
+| `opt-out-contact` | Disable outbound communication with a contact while still allowing the contact to write to the user. | [Tool](/guides/tools/customize-tools) |
+| `reply-to-conversation` | Submit an SMS or MMS reply in an existing conversation, optionally scheduled and with a quiet-hours check. | [Tool](/guides/tools/customize-tools) |
+| `search-active-conversations` | Return one page of active conversations matching optional contact and team IDs. | [Tool](/guides/tools/customize-tools) |
+| `search-contacts` | Find contacts matching a term in one bounded result set. | [Tool](/guides/tools/customize-tools) |
+| `send-message` | Submit an SMS or MMS to a phone number through a team, immediately or at a specified instant. | [Tool](/guides/tools/customize-tools) |
+| `unassign-conversation` | Remove a conversation's current user assignment, leaving it unassigned. | [Tool](/guides/tools/customize-tools) |
+| `update-broadcast` | Modify a broadcast's content, audience, schedule, sending controls, or reply handling. Explicit sending choices can initiate outbound activity. | [Tool](/guides/tools/customize-tools) |
+| `update-broadcast-status` | Request a provider-defined lifecycle status for a broadcast. Depending on the status, this may affect sending. | [Tool](/guides/tools/customize-tools) |
+| `update-contact` | Partially update a contact's identity, number, integration references, or custom field values. | [Tool](/guides/tools/customize-tools) |
+| `update-conversation` | Change an existing conversation's name without changing its assignment or lifecycle. | [Tool](/guides/tools/customize-tools) |
+| `update-keyword` | Partially change a keyword rule, including its trigger, response message, number associations, title, or active state. | [Tool](/guides/tools/customize-tools) |
+| `update-message` | Partially modify a message's body, MMS media URL, scheduling time, or stop-on-response setting where its current state allows. | [Tool](/guides/tools/customize-tools) |
+| `update-saved-reply` | Update an existing saved reply's title and visibility, with optional changes to message, media, or associations. | [Tool](/guides/tools/customize-tools) |
+| `update-tag` | Replace an existing tag's label while retaining its identity. | [Tool](/guides/tools/customize-tools) |
+| `update-trigger` | Replace the editable name, message, and sending-number fields of an existing messaging trigger. | [Tool](/guides/tools/customize-tools) |
+| `upload-message-file` | Upload one binary file and obtain a URL usable as a message attachment. | [Tool](/guides/tools/customize-tools) |

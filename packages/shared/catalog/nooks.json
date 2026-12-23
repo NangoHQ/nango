@@ -141,7 +141,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/nooks/syncs/sync-accounts/d3a6b2b395ba477a37733a518fba68baaf93949e8ae05eb575409274df051139.cjs",
+                "ts": "templates-zero/nooks/syncs/sync-accounts/d3a6b2b395ba477a37733a518fba68baaf93949e8ae05eb575409274df051139.ts"
+            }
         },
         {
             "type": "sync",
@@ -222,7 +226,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/nooks/syncs/sync-call-dispositions/83cb4fc156b3326d688746f58d7eae15506be4adfdf44e9ac76927cbe0652ade.cjs",
+                "ts": "templates-zero/nooks/syncs/sync-call-dispositions/83cb4fc156b3326d688746f58d7eae15506be4adfdf44e9ac76927cbe0652ade.ts"
+            }
         },
         {
             "type": "sync",
@@ -368,7 +376,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/nooks/syncs/sync-calls/45791def5e93a92a1b9c62a7428b559907bd340f0cab8731b52c7bb9864dc573.cjs",
+                "ts": "templates-zero/nooks/syncs/sync-calls/45791def5e93a92a1b9c62a7428b559907bd340f0cab8731b52c7bb9864dc573.ts"
+            }
         },
         {
             "type": "sync",
@@ -484,7 +496,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/nooks/syncs/sync-email-templates/de0eeead201a80305558cb240df344aee244d37c71dc51012875d28b567cd74e.cjs",
+                "ts": "templates-zero/nooks/syncs/sync-email-templates/de0eeead201a80305558cb240df344aee244d37c71dc51012875d28b567cd74e.ts"
+            }
         },
         {
             "type": "sync",
@@ -741,7 +757,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/nooks/syncs/sync-emails/01c2410319f89e33375f99bedb8ec0467d5fca5c6060190106c79c343767a882.cjs",
+                "ts": "templates-zero/nooks/syncs/sync-emails/01c2410319f89e33375f99bedb8ec0467d5fca5c6060190106c79c343767a882.ts"
+            }
         },
         {
             "type": "sync",
@@ -815,7 +835,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/nooks/syncs/sync-mailboxes/0dab5c5c815d0c1cdd92013b7da32a78d571b7288316b116bcc69c436b64d3e3.cjs",
+                "ts": "templates-zero/nooks/syncs/sync-mailboxes/0dab5c5c815d0c1cdd92013b7da32a78d571b7288316b116bcc69c436b64d3e3.ts"
+            }
         },
         {
             "type": "sync",
@@ -985,7 +1009,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/nooks/syncs/sync-prospects/89c8c614cb47e90fb2a6b4ec294ea2442ff9baad915905be0738cf3732d9230f.cjs",
+                "ts": "templates-zero/nooks/syncs/sync-prospects/89c8c614cb47e90fb2a6b4ec294ea2442ff9baad915905be0738cf3732d9230f.ts"
+            }
         },
         {
             "type": "sync",
@@ -1088,7 +1116,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/nooks/syncs/sync-sequence-enrollments/68f6f2bebbb058553e5943558dd9b843ea4bc78b37f4b7336f86ec8449d7223f.cjs",
+                "ts": "templates-zero/nooks/syncs/sync-sequence-enrollments/68f6f2bebbb058553e5943558dd9b843ea4bc78b37f4b7336f86ec8449d7223f.ts"
+            }
         },
         {
             "type": "sync",
@@ -1304,7 +1336,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/nooks/syncs/sync-sequence-steps/f7a5dce01f320bdf61faaabe23988b48c5e6c55482b68dfbb2eeffe170b018d6.cjs",
+                "ts": "templates-zero/nooks/syncs/sync-sequence-steps/f7a5dce01f320bdf61faaabe23988b48c5e6c55482b68dfbb2eeffe170b018d6.ts"
+            }
         },
         {
             "type": "sync",
@@ -1617,7 +1653,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/nooks/syncs/sync-sequences/aab56525e741d53b7145e22a4a447dc3478d2986f181fdcdbe6a3a533209fe9e.cjs",
+                "ts": "templates-zero/nooks/syncs/sync-sequences/aab56525e741d53b7145e22a4a447dc3478d2986f181fdcdbe6a3a533209fe9e.ts"
+            }
         },
         {
             "type": "sync",
@@ -1677,7 +1717,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/nooks/syncs/sync-tags/3e5c98544992fbc52367ab23149af6abb36fb7503ebe6df64506071cc6cf363c.cjs",
+                "ts": "templates-zero/nooks/syncs/sync-tags/3e5c98544992fbc52367ab23149af6abb36fb7503ebe6df64506071cc6cf363c.ts"
+            }
         },
         {
             "type": "sync",
@@ -1812,7 +1856,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/nooks/syncs/sync-tasks/2d90fb7959bec28eab7f84d0a9b0dddea787f5a6ed9244181614b012e7541286.cjs",
+                "ts": "templates-zero/nooks/syncs/sync-tasks/2d90fb7959bec28eab7f84d0a9b0dddea787f5a6ed9244181614b012e7541286.ts"
+            }
         },
         {
             "type": "sync",
@@ -1889,7 +1937,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/nooks/syncs/sync-users/f9ef5783028879429285cfcf03610544d39a292845a4e33017c0e708e69f5ae3.cjs",
+                "ts": "templates-zero/nooks/syncs/sync-users/f9ef5783028879429285cfcf03610544d39a292845a4e33017c0e708e69f5ae3.ts"
+            }
         }
     ],
     "onEventScripts": {

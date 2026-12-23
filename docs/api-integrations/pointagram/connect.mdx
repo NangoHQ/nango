@@ -1,0 +1,45 @@
+---
+title: 'Pointagram - How do I link my account?'
+sidebarTitle: 'Pointagram'
+---
+
+## Overview
+
+To authenticate with Pointagram, you need:
+
+1. **API Key** — the Authentication key of a Pointagram Custom integration.
+2. **Pointagram Login Email** — the email address you log in to Pointagram with.
+
+This guide will show you how to find them.
+
+### Prerequisites
+
+- A Pointagram account. You can [sign up](https://app.pointagram.com/v_login?registernew=1) online.
+
+### Step 1: Create a Custom integration key
+
+1. Log in to [Pointagram](https://app.pointagram.com/v_login).
+2. Click the **Settings** (gear) icon at the bottom of the left sidebar, then click **Integration**.
+3. Under **Other integrations**, click **Install** on the **Custom** integration.
+
+<img src="/api-integrations/pointagram/integrations_custom.png" alt="Pointagram Integration settings with the Install link of the Custom integration highlighted"/>
+
+4. Enter an **Instance name**, then click **Add key**.
+5. Click **Show key** to reveal the **Authentication key** and copy it. Keep it in a safe place.
+6. Click **OK** to save the integration.
+
+<img src="/api-integrations/pointagram/custom_integration_key.png" alt="Pointagram Custom integration settings with the Authentication key field highlighted"/>
+
+### Step 2: Find your login email
+
+Use the email address you log in to Pointagram with. Pointagram uses it together with the key from Step 1 to authenticate API requests.
+
+### Step 3: Enter your credentials in the Connect UI
+
+1. Open the form where you need to authenticate with Pointagram.
+2. Enter your key in the **API Key** field and your email address in the **Pointagram Login Email** field.
+3. Submit the form. Nango checks the key and email with Pointagram before saving the connection.
+
+<img src="/api-integrations/pointagram/form.png" alt="Pointagram Connect UI form with the API Key and Pointagram Login Email fields" style={{maxWidth: "450px" }}/>
+
+You are now connected to Pointagram.

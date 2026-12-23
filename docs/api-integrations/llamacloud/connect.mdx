@@ -1,0 +1,54 @@
+---
+title: 'LlamaCloud - How do I link my account?'
+sidebarTitle: 'LlamaCloud'
+---
+
+## Overview
+
+To authenticate with LlamaCloud, you need:
+
+1. **Region** — the LlamaCloud API host your account uses.
+2. **API Key** — a LlamaCloud API key.
+
+This guide will show you how to get them.
+
+### Prerequisites
+
+- A LlamaCloud account. You can sign up for free at [LlamaCloud](https://cloud.llamaindex.ai).
+
+### Step 1: Find your region
+
+Check the URL of the LlamaCloud dashboard you sign in to. It tells you your region:
+
+| Dashboard URL | Region | Value to select |
+|---------------|--------|-----------------|
+| `https://cloud.llamaindex.ai` | North America | `api.cloud.llamaindex.ai` |
+| `https://cloud.eu.llamaindex.ai` | Europe | `api.cloud.eu.llamaindex.ai` |
+
+A key created in one region does not work against the other region's API. See [Regions](https://developers.llamaindex.ai/llamaparse/general/regions/) for details.
+
+### Step 2: Create an API key
+
+1. Sign in to [LlamaCloud](https://cloud.llamaindex.ai) (EU accounts: [cloud.eu.llamaindex.ai](https://cloud.eu.llamaindex.ai)) and click **API Keys** in the left sidebar.
+
+<img src="/api-integrations/llamacloud/api_keys_sidebar.png" alt="LlamaCloud dashboard with API Keys highlighted in the left sidebar"/>
+
+2. Click **Generate New Key**, enter a name for the key and click **Create secret key**.
+
+<img src="/api-integrations/llamacloud/create_api_key_dialog.png" alt="Generate Project API Key dialog in LlamaCloud with the Name and Expiration fields"/>
+
+3. Click **Copy** to copy the new key. It starts with `llx-` and won't be shown again.
+
+<img src="/api-integrations/llamacloud/api_key_created.png" alt="Save Your New Key dialog in LlamaCloud with the Copy button"/>
+
+API keys are tied to the project they were created in and cannot be used across projects.
+
+### Step 3: Enter your credentials in the Connect UI
+
+1. Open the form where you need to authenticate with LlamaCloud.
+2. Select your **Region** and enter your **API Key** in the designated fields.
+3. Submit the form, and you should be successfully authenticated.
+
+<img src="/api-integrations/llamacloud/form.png" alt="LlamaCloud connection form in the Nango Connect UI with the Region and API Key fields" style={{maxWidth: "450px" }}/>
+
+You are now connected to LlamaCloud.

@@ -203,7 +203,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/statista/syncs/sync-infographics/7e539e76e69ebb60fc6cca26ecbaab010a453b592deb1390f49309773e35381f.cjs",
+                "ts": "templates-zero/statista/syncs/sync-infographics/7e539e76e69ebb60fc6cca26ecbaab010a453b592deb1390f49309773e35381f.ts"
+            }
         },
         {
             "type": "sync",
@@ -408,7 +412,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/statista/syncs/sync-market-insights/ffa817c1f2c0cc9099b0a87fa46b761bba58930ec8a5798a042699512b592e20.cjs",
+                "ts": "templates-zero/statista/syncs/sync-market-insights/ffa817c1f2c0cc9099b0a87fa46b761bba58930ec8a5798a042699512b592e20.ts"
+            }
         },
         {
             "type": "sync",
@@ -638,7 +646,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/statista/syncs/sync-statistics/f25618818cdd9b91ab104cd302d3466eb0f36ac7c4c9536390975bc6e7599b63.cjs",
+                "ts": "templates-zero/statista/syncs/sync-statistics/f25618818cdd9b91ab104cd302d3466eb0f36ac7c4c9536390975bc6e7599b63.ts"
+            }
         },
         {
             "type": "sync",
@@ -870,7 +882,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/statista/syncs/sync-studies/994e1ccfca9ccbd8a6fead8526ea4e34d17815762b447ad29701044abc1c781a.cjs",
+                "ts": "templates-zero/statista/syncs/sync-studies/994e1ccfca9ccbd8a6fead8526ea4e34d17815762b447ad29701044abc1c781a.ts"
+            }
         }
     ],
     "onEventScripts": {

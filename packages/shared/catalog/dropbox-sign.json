@@ -82,7 +82,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/dropbox-sign/syncs/sync-api-apps/fb3456d716327f2d67d8aed2dfd1942f0355216bc7693c4a8105d31d11f32c26.cjs",
+                "ts": "templates-zero/dropbox-sign/syncs/sync-api-apps/fb3456d716327f2d67d8aed2dfd1942f0355216bc7693c4a8105d31d11f32c26.ts"
+            }
         },
         {
             "type": "sync",
@@ -139,7 +143,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/dropbox-sign/syncs/sync-bulk-send-jobs/5cb5ab65b960be48de0e8aa542cbbc393f7184e69862becfdb4dbf78e174db58.cjs",
+                "ts": "templates-zero/dropbox-sign/syncs/sync-bulk-send-jobs/5cb5ab65b960be48de0e8aa542cbbc393f7184e69862becfdb4dbf78e174db58.ts"
+            }
         },
         {
             "type": "sync",
@@ -276,7 +284,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/dropbox-sign/syncs/sync-fax-lines/63ebbe4f5af3385c86cdce20ae67ed772db9aa355c212000a7e33a71534bb0e1.cjs",
+                "ts": "templates-zero/dropbox-sign/syncs/sync-fax-lines/63ebbe4f5af3385c86cdce20ae67ed772db9aa355c212000a7e33a71534bb0e1.ts"
+            }
         },
         {
             "type": "sync",
@@ -417,7 +429,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/dropbox-sign/syncs/sync-faxes/608f64aef50e05e0a1bfe68c0b3f84301691be714dacacb2762175bbcf0dedd3.cjs",
+                "ts": "templates-zero/dropbox-sign/syncs/sync-faxes/608f64aef50e05e0a1bfe68c0b3f84301691be714dacacb2762175bbcf0dedd3.ts"
+            }
         },
         {
             "type": "sync",
@@ -674,7 +690,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/dropbox-sign/syncs/sync-signature-requests/51395f19949699c38db8177a275b094790b205a00158451fd72f4f9abe574cab.cjs",
+                "ts": "templates-zero/dropbox-sign/syncs/sync-signature-requests/51395f19949699c38db8177a275b094790b205a00158451fd72f4f9abe574cab.ts"
+            }
         },
         {
             "type": "sync",
@@ -733,7 +753,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/dropbox-sign/syncs/sync-team-members/703e7e0ebd9bbfa40ee73d31e54bd81aaa72b39ab7a15118a2bb784d846f6625.cjs",
+                "ts": "templates-zero/dropbox-sign/syncs/sync-team-members/703e7e0ebd9bbfa40ee73d31e54bd81aaa72b39ab7a15118a2bb784d846f6625.ts"
+            }
         },
         {
             "type": "sync",
@@ -797,7 +821,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/dropbox-sign/syncs/sync-teams/334283e11566ecf657942627d010886adc4c0c11edf39da413b7cda334b34b69.cjs",
+                "ts": "templates-zero/dropbox-sign/syncs/sync-teams/334283e11566ecf657942627d010886adc4c0c11edf39da413b7cda334b34b69.ts"
+            }
         },
         {
             "type": "sync",
@@ -971,7 +999,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/dropbox-sign/syncs/sync-templates/e58b126b3da74ccad2e7957a95841d6deaf03b4608918c8306ae198e544acde6.cjs",
+                "ts": "templates-zero/dropbox-sign/syncs/sync-templates/e58b126b3da74ccad2e7957a95841d6deaf03b4608918c8306ae198e544acde6.ts"
+            }
         }
     ],
     "onEventScripts": {

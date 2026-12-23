@@ -7,13 +7,15 @@ import { Err } from '@nangohq/utils';
 import { externalWebhookService } from '../index.js';
 import { createAccount } from '../seeders/account.seeder.js';
 import { createEnvironmentSeed } from '../seeders/environment.seeder.js';
+import { seedUser } from '../seeders/user.seeder.js';
 import { getEncryptionManager } from '../utils/encryption.manager.js';
 import customerKeyService from './customerKey.service.js';
 import environmentService from './environment.service.js';
+import { inviteEmail } from './invitations.js';
+import userService from './user.service.js';
 
-import type { Orchestrator } from '../clients/orchestrator.js';
 import type { CreateEnvironmentSettings, UpdateEnvironmentSettings } from './environment.service.js';
-import type { DBCustomerKey, DBEnvironment } from '@nangohq/types';
+import type { DBCustomerKey, DBEnvironment, DBInvitation } from '@nangohq/types';
 
 describe('Environment service', () => {
     beforeAll(async () => {
@@ -157,7 +159,7 @@ describe('Environment service', () => {
             const webhookSigningKey = uuid();
 
             const deleted = (await environmentService.createEnvironment(db.knex, { accountId: account.id, name: uuid(), webhookSigningKey })).unwrap();
-            await environmentService.softDelete({ environmentId: deleted.environment.id, orchestrator: {} as Orchestrator });
+            await environmentService.softDelete(db.knex, { environmentId: deleted.environment.id });
 
             const deletedEnvironment = await db.knex<DBEnvironment>('_nango_environments').where({ id: deleted.environment.id }).first();
             expect(deletedEnvironment).toMatchObject({ deleted: true, deleted_at: expect.toBeIsoDate() });
@@ -472,6 +474,36 @@ describe('Environment service', () => {
             const retrieved = await environmentService.getEnvironmentVariables(env.id);
             expect(retrieved).toHaveLength(2);
             expect(retrieved.map((v) => ({ name: v.name, value: v.value }))).toEqual(expect.arrayContaining(variables));
+        });
+    });
+
+    describe('softDelete', () => {
+        it('removes the environment from environment roles in its account only', async () => {
+            const account = await createAccount();
+            const kept = await createEnvironmentSeed(account.id, uuid());
+            const removed = await createEnvironmentSeed(account.id, uuid());
+            const member = await seedUser(account.id);
+            const lastOne = await seedUser(account.id);
+            const onGroup = await seedUser(account.id);
+            await userService.update({ id: member.id, role: [{ role: 'environment_admin', environments: [kept.id, removed.id] }] });
+            await userService.update({ id: lastOne.id, role: [{ role: 'environment_viewer', environments: [removed.id] }] });
+            await userService.update({ id: onGroup.id, role: [{ role: 'environment_reader', environments: 'production' }] });
+            const invitation = await inviteEmail({
+                email: `${uuid()}@example.com`,
+                name: 'Invitee',
+                accountId: account.id,
+                invitedByUserId: member.id,
+                role: [{ role: 'environment_viewer', environments: [removed.id, kept.id] }],
+                trx: db.knex
+            });
+
+            await environmentService.softDelete(db.knex, { environmentId: removed.id });
+
+            expect((await userService.getUserById(member.id))?.environment_roles).toStrictEqual([{ role: 'environment_admin', environments: [kept.id] }]);
+            expect((await userService.getUserById(lastOne.id))?.environment_roles).toStrictEqual([{ role: 'environment_viewer', environments: [] }]);
+            expect((await userService.getUserById(onGroup.id))?.environment_roles).toStrictEqual([{ role: 'environment_reader', environments: 'production' }]);
+            const storedInvitation = await db.knex<DBInvitation>('_nango_invited_users').where({ id: invitation!.id }).first();
+            expect(storedInvitation?.environment_roles).toStrictEqual([{ role: 'environment_viewer', environments: [kept.id] }]);
         });
     });
 });

@@ -1,3 +1,56 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-activities` | Make notes and todos, their contact associations, and activity business fields available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-baskets` | Make basket definitions, entity types, and owners available as replicated records; does not model basket memberships. | [Sync](/guides/syncs/sync-functions) |
+| `sync-candidates` | Make candidate identity, contact details, and normal/custom business fields available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-clients` | Make client contact records, company associations, and normal/custom business fields available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-companies` | Make company identity, contact details, and normal/custom business fields available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-contracts` | Make contract identities, resource associations, and business fields available as replicated records without inventing financial or temporal units. | [Sync](/guides/syncs/sync-functions) |
+| `sync-deleted-entities` | Make the provider's reported deleted-entity references and associated report fields available as a dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-requirements` | Make requirement identities, job titles and default-view business fields available as a replicated dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-users` | Make Chameleon-i user identities, names and returned business attributes available as a replicated dataset. | [Sync](/guides/syncs/sync-functions) |
+| `add-candidate-to-shortlist` | Add one candidate to a requirement's shortlist. | [Tool](/guides/tools/customize-tools) |
+| `batch-add-candidates-to-shortlist` | Request adding 2–100 candidates to one requirement shortlist in a native multi-candidate call. | [Tool](/guides/tools/customize-tools) |
+| `batch-add-entities-to-basket` | Add up to 500 existing same-type entities to one basket using the native multiple-target operation. | [Tool](/guides/tools/customize-tools) |
+| `batch-remove-candidates-from-shortlist` | Request removing 2–100 candidates from one requirement shortlist in a native multi-candidate call. | [Tool](/guides/tools/customize-tools) |
+| `batch-remove-entities-from-basket` | Remove up to 500 same-type entity associations from a basket without deleting records. | [Tool](/guides/tools/customize-tools) |
+| `create-activity` | Create a note or todo, optionally connected to candidates, clients, requirements, contracts and users, with an optional alarm. | [Tool](/guides/tools/customize-tools) |
+| `create-basket` | Create an empty basket for one supported entity type, optionally owned by a chosen user. | [Tool](/guides/tools/customize-tools) |
+| `create-candidate` | Create a candidate with contact details, eligibility, an optional note, and CV or attachment bytes. | [Tool](/guides/tools/customize-tools) |
+| `create-client` | Create a client contact associated with a company name, with optional note and attachments. | [Tool](/guides/tools/customize-tools) |
+| `create-company` | Create a company with optional contact details, classification, owner, and attachments. | [Tool](/guides/tools/customize-tools) |
+| `create-requirement` | Create a recruitment requirement for a client contact with a job title, job type, sector, subsector and optional user. | [Tool](/guides/tools/customize-tools) |
+| `delete-activity` | Delete an activity record. Recovery and cascading effects are not specified. | [Tool](/guides/tools/customize-tools) |
+| `delete-candidate` | Delete an existing candidate. Recovery and cascading effects are not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-client` | Delete a client contact, not its company. Recoverability and cascading effects are unspecified. | [Tool](/guides/tools/customize-tools) |
+| `delete-company` | Delete a company record. Reversibility and effects on linked records are not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-contract` | Delete one existing contract. Recovery and effects on related records are not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-requirement` | Delete one existing requirement. Restoration and effects on related recruitment records are not documented. | [Tool](/guides/tools/customize-tools) |
+| `get-activity-connections` | Get the entities connected to one known activity. | [Tool](/guides/tools/customize-tools) |
+| `get-candidate` | Get a candidate by ID, choosing the full record or basic profile containing CV, email, name, and location. | [Tool](/guides/tools/customize-tools) |
+| `get-candidate-lookups` | Get candidate field definitions, custom-field types, dropdown options, tags, and saved-search/view metadata when supplied. | [Tool](/guides/tools/customize-tools) |
+| `get-client` | Get a client contact record by its identifier. | [Tool](/guides/tools/customize-tools) |
+| `get-client-lookups` | Get normal/custom client field definitions and dropdown/reference options. | [Tool](/guides/tools/customize-tools) |
+| `get-company` | Get a company record by ID. | [Tool](/guides/tools/customize-tools) |
+| `get-company-lookups` | Get company normal/custom field types and dropdown/reference options. | [Tool](/guides/tools/customize-tools) |
+| `get-contract` | Get a contract record by its identifier. | [Tool](/guides/tools/customize-tools) |
+| `get-requirement` | Get one requirement by its known identifier, including available title, reference, calendar dates and other business fields. | [Tool](/guides/tools/customize-tools) |
+| `get-requirement-lookups` | Get requirement field/type definitions and choice lists, including normal and custom fields. | [Tool](/guides/tools/customize-tools) |
+| `list-baskets` | List all baskets visible to the connection, including their entity type and owner when available. | [Tool](/guides/tools/customize-tools) |
+| `list-candidates` | List one page of candidates, optionally restricted to a saved search or basket and a last-updated interval. | [Tool](/guides/tools/customize-tools) |
+| `list-clients` | List one page of client contacts, optionally selected by a saved search, basket or update interval. | [Tool](/guides/tools/customize-tools) |
+| `list-companies` | List one page of companies, with optional saved-search, basket, custom-view and last-updated selections. | [Tool](/guides/tools/customize-tools) |
+| `list-contracts` | List one page of contracts, optionally using saved-search criteria, basket membership, a custom view or a last-updated interval. | [Tool](/guides/tools/customize-tools) |
+| `list-deleted-entities` | List one page of deleted-entity references within a provider deletion-report interval. | [Tool](/guides/tools/customize-tools) |
+| `list-requirements` | List one page of recruitment requirements with optional saved-search, basket, view and last-updated filters. | [Tool](/guides/tools/customize-tools) |
+| `list-users` | List the users returned by Chameleon-i for choosing activity and requirement user associations. | [Tool](/guides/tools/customize-tools) |
+| `remove-candidate-from-shortlist` | Remove one candidate's membership from a requirement shortlist without deleting the candidate. | [Tool](/guides/tools/customize-tools) |
+| `remove-entity-from-basket` | Remove one entity's basket membership without deleting the entity. | [Tool](/guides/tools/customize-tools) |
+| `search-activities` | Find one page of notes or todos by text, contact, company, date range, user, team, or task type. | [Tool](/guides/tools/customize-tools) |
+| `search-entities-by-phone` | Find the entities returned by Chameleon-i's phone-number lookup. | [Tool](/guides/tools/customize-tools) |
+| `update-candidate` | Partially update candidate names, email, title, owner, tag assignments, and optional note or documents. | [Tool](/guides/tools/customize-tools) |
+| `update-client` | Partially update a client contact, company-name association, tag memberships, and optional new note or attachments. | [Tool](/guides/tools/customize-tools) |
+| `update-company` | Partially update company details, classifications, tag memberships, owner, or new attachments. | [Tool](/guides/tools/customize-tools) |
+| `update-requirement` | Partially update a requirement's title, reference, calendar dates or explicit tag assignments. | [Tool](/guides/tools/customize-tools) |

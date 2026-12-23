@@ -13,7 +13,8 @@ export const isProd = process.env['NODE_ENV'] === NodeEnv.Prod;
 export const isCloud = process.env['NANGO_CLOUD']?.toLowerCase() === 'true';
 export const isEnterprise = process.env['NANGO_ENTERPRISE']?.toLowerCase() === 'true';
 export const isLocal = !isCloud && !isEnterprise && !isDocker && (process.env['NODE_ENV'] === NodeEnv.Dev || !process.env['NODE_ENV']);
-export const isTest = Boolean(process.env['CI'] !== undefined || process.env['VITEST']);
+// Unlocks the dashboard auth bypass (testAuth), so it must never follow an ambient variable such as CI.
+export const isTest = process.env['VITEST'] === 'true';
 export const isBasicAuthEnabled = !isCloud && process.env['NANGO_DASHBOARD_USERNAME'] && process.env['NANGO_DASHBOARD_PASSWORD'];
 export const isHosted = !isCloud && !isLocal && !isEnterprise;
 export const useLambda = isCloud && process.env['LAMBDA_ENABLED']?.toLowerCase() === 'true';
@@ -45,7 +46,10 @@ export const flags = {
     hasAuthRoles: process.env['FLAG_AUTH_ROLES_ENABLED'] === 'true',
     hasAuditTrail: process.env['FLAG_AUDIT_TRAIL_ENABLED'] === 'true',
     hasMFA: !isHosted || isTest,
+    hasPaidFeaturesWithoutPlan: !isHosted || isTest,
     hasHostedTelemetry: !isCloud && (z.stringbool().safeParse(process.env['FLAG_HOSTED_TELEMETRY_ENABLED']).data ?? true),
     hasHostedTelemetryUpload: !isCloud && (z.stringbool().safeParse(process.env['FLAG_HOSTED_TELEMETRY_UPLOAD_ENABLED']).data ?? false),
-    hasHostedTelemetryConnections: !isCloud && (z.stringbool().safeParse(process.env['FLAG_HOSTED_TELEMETRY_CONNECTIONS_ENABLED']).data ?? true)
+    hasHostedTelemetryConnections: !isCloud && (z.stringbool().safeParse(process.env['FLAG_HOSTED_TELEMETRY_CONNECTIONS_ENABLED']).data ?? true),
+    hasHostedTelemetryBillableConnections:
+        !isCloud && (z.stringbool().safeParse(process.env['FLAG_HOSTED_TELEMETRY_BILLABLE_CONNECTIONS_ENABLED']).data ?? true)
 };

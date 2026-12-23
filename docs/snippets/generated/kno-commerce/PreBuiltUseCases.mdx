@@ -1,3 +1,14 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-benchmark-questions` | Make benchmark question definitions and their provider metadata available as catalog records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-survey-responses` | Make survey response records available with survey references, typed answers, and additional source metadata. | [Sync](/guides/syncs/sync-functions) |
+| `sync-surveys` | Make the connected account's accessible survey configurations available as records, including questions, logic, and display settings. Status selection is optional; omission retains the provider's live-survey default. | [Sync](/guides/syncs/sync-functions) |
+| `delete-webhook-subscription` | Delete an existing webhook subscription by ID, removing that notification-delivery registration. This does not delete survey or response data. | [Tool](/guides/tools/customize-tools) |
+| `get-attribution-analytics` | Retrieve the provider's default attribution analytics report. This provider resource is deprecated and scheduled for removal; no replacement is documented. | [Tool](/guides/tools/customize-tools) |
+| `get-survey-response-count` | Get the provider-reported survey response count for the connected account's accessible response collection. | [Tool](/guides/tools/customize-tools) |
+| `list-benchmark-questions` | List benchmark question definitions and their metadata. | [Tool](/guides/tools/customize-tools) |
+| `list-survey-responses` | Retrieve one cursor-paginated page of survey responses, with survey references and structured answers. | [Tool](/guides/tools/customize-tools) |
+| `list-surveys` | List one page of surveys, including their questions, logic, and display settings, with optional status, text, and date filters. | [Tool](/guides/tools/customize-tools) |
+| `list-webhook-subscriptions` | Inspect existing webhook subscriptions, including their destination and subscribed survey event types, without registering notification delivery. | [Tool](/guides/tools/customize-tools) |

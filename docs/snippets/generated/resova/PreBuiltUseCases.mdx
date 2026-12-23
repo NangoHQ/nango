@@ -1,3 +1,66 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-availability-instances` | Make availability instances within a configured calendar-date range available as records keyed by opaque instance ID, with item context, local schedule and capacity counts. | [Sync](/guides/syncs/sync-functions) |
+| `sync-gift-vouchers` | Make gift voucher catalog offerings available as records, including their provider type, amounts, status and description. These are voucher offerings, not issued redemption codes. | [Sync](/guides/syncs/sync-functions) |
+| `sync-item-booking-questions` | Make booking question definitions for catalog items available, retaining parent item, prompt, answer type, required state and selectable choices. | [Sync](/guides/syncs/sync-functions) |
+| `sync-item-categories` | Make catalog item categories available as normalized category records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-item-extras` | Make available extras and their parent item relationships available as records, with descriptions and configured prices when supplied. | [Sync](/guides/syncs/sync-functions) |
+| `sync-item-reviews` | Make item review content available as records with parent item references, titles and public author labels when supplied. | [Sync](/guides/syncs/sync-functions) |
+| `sync-items` | Make bookable item catalog records available, including descriptions, location, booking restrictions and configured pricing categories. | [Sync](/guides/syncs/sync-functions) |
+| `sync-transaction-bookings` | Make bookings for a selected transaction available with their local schedule and team metadata. | [Sync](/guides/syncs/sync-functions) |
+| `sync-transaction-payments` | Make payment reconciliation records for a selected transaction available as a dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-transaction-purchases` | Make purchases for a selected transaction available with their identifiers and display values. | [Sync](/guides/syncs/sync-functions) |
+| `sync-transactions` | Make transaction financial summaries and customer associations available as records. | [Sync](/guides/syncs/sync-functions) |
+| `add-booking-to-basket` | Add a selected availability instance and participant quantities to a shopping basket. This creates a basket entry, not a finalized transaction booking. | [Tool](/guides/tools/customize-tools) |
+| `add-purchase-to-basket` | Add a gift-voucher purchase selection to a shopping basket. This does not issue a redeemable gift code, collect payment or finalize a transaction. | [Tool](/guides/tools/customize-tools) |
+| `create-basket` | Create a shopping basket, optionally associated with a primary customer and an expiration calendar date. Creating a basket does not finalize a transaction. | [Tool](/guides/tools/customize-tools) |
+| `create-block` | Create a capacity block for a selected availability instance, optionally with an internal message. | [Tool](/guides/tools/customize-tools) |
+| `create-customer` | Create a customer with contact details and optional account credentials and custom field values. | [Tool](/guides/tools/customize-tools) |
+| `create-transaction` | Convert a basket into a transaction with a selected payment method and optional customer association. | [Tool](/guides/tools/customize-tools) |
+| `create-transaction-payment` | Record a new payment against an existing transaction. This provisional contract covers recording a payment, not collecting new raw card credentials. | [Tool](/guides/tools/customize-tools) |
+| `delete-basket` | Delete a shopping basket. No recovery operation is documented, and this is not a cancellation of a finalized transaction. | [Tool](/guides/tools/customize-tools) |
+| `delete-block` | Delete a capacity block and return whether Resova also deleted its associated timeslot. No restore operation is documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-webhook` | Delete an existing webhook registration, stopping future delivery through that registration. | [Tool](/guides/tools/customize-tools) |
+| `disable-webhook` | Turn off an existing webhook registration without changing its destination or event subscriptions. | [Tool](/guides/tools/customize-tools) |
+| `get-availability-instance` | Retrieve current capacity, bookability, scheduling and pricing-category settings for one availability instance. | [Tool](/guides/tools/customize-tools) |
+| `get-availability-instance-pricing` | Retrieve Resova's separate pricing response for one availability instance without inventing undocumented price components or currency units. | [Tool](/guides/tools/customize-tools) |
+| `get-basket` | Retrieve a shopping basket's totals, expiration state and provider content references. | [Tool](/guides/tools/customize-tools) |
+| `get-basket-booking` | Retrieve a basket booking's display information, catalog item and participant quantities without treating it as a finalized booking. | [Tool](/guides/tools/customize-tools) |
+| `get-basket-purchase` | Retrieve one basket purchase's display value and associated gift-voucher type information. | [Tool](/guides/tools/customize-tools) |
+| `get-block` | Retrieve a capacity block's item, local schedule, blocked quantity and message. | [Tool](/guides/tools/customize-tools) |
+| `get-bookings-report` | Retrieve the provider's current booking report as text. The documented report has no caller-selected filters or format choices. | [Tool](/guides/tools/customize-tools) |
+| `get-customer` | Retrieve a customer's contact details, balances and booking and waiver summary by ID. | [Tool](/guides/tools/customize-tools) |
+| `get-gift-voucher` | Retrieve one gift voucher catalog offering by ID, not an issued voucher's redemption balance. | [Tool](/guides/tools/customize-tools) |
+| `get-item` | Retrieve a bookable item's descriptions, location, restrictions and catalog pricing categories by ID. | [Tool](/guides/tools/customize-tools) |
+| `get-transaction` | Retrieve a known transaction's financial totals, status, customer association, and child-record identifiers. | [Tool](/guides/tools/customize-tools) |
+| `get-transaction-booking` | Retrieve one booking in its transaction context, including its price and provider-supplied display and action references. | [Tool](/guides/tools/customize-tools) |
+| `get-transaction-purchase` | Retrieve a purchase in transaction context and its provider-formatted display value. | [Tool](/guides/tools/customize-tools) |
+| `get-transactions-report` | Retrieve the provider's current transaction report as text. No caller-selected report filters or format choices are documented. | [Tool](/guides/tools/customize-tools) |
+| `list-availability-instances` | List scheduled availability instances across a calendar-date range, optionally restricted to items on a single day. | [Tool](/guides/tools/customize-tools) |
+| `list-basket-bookings` | List the booking entries currently associated with a shopping basket. | [Tool](/guides/tools/customize-tools) |
+| `list-basket-promotions` | List promotion associations currently applied to a shopping basket. | [Tool](/guides/tools/customize-tools) |
+| `list-basket-purchases` | List purchase entries currently in a shopping basket, including gift-voucher selections where available. | [Tool](/guides/tools/customize-tools) |
+| `list-gift-vouchers` | List one page of gift voucher catalog offerings, including their value, type, description and provider status. These are purchasable voucher types, not issued redemption codes. | [Tool](/guides/tools/customize-tools) |
+| `list-item-booking-questions` | List one page of booking questions configured for an item, including answer type, required state and choices when available. | [Tool](/guides/tools/customize-tools) |
+| `list-item-categories` | List one page of catalog item categories using a normalized category record. | [Tool](/guides/tools/customize-tools) |
+| `list-item-extras` | List one page of extras available for an item, including labels, descriptions and configured prices when supplied. | [Tool](/guides/tools/customize-tools) |
+| `list-item-reviews` | List one page of reviews for a bookable item, including review text and author label when available. | [Tool](/guides/tools/customize-tools) |
+| `list-items` | List one page of bookable items with descriptions, location, booking restrictions and pricing categories. | [Tool](/guides/tools/customize-tools) |
+| `list-transaction-bookings` | List the bookings belonging to one transaction, including local schedule, price, and team information when available. | [Tool](/guides/tools/customize-tools) |
+| `list-transaction-payments` | List payment records on one transaction for reconciliation. | [Tool](/guides/tools/customize-tools) |
+| `list-transaction-promotions` | List promotions applied to one transaction. | [Tool](/guides/tools/customize-tools) |
+| `list-transaction-purchases` | List purchase records within one transaction. | [Tool](/guides/tools/customize-tools) |
+| `list-transaction-taxes-fees` | List the tax and fee entries attached to a transaction. | [Tool](/guides/tools/customize-tools) |
+| `list-webhooks` | Inspect existing webhook registrations without creating or renewing notification delivery. | [Tool](/guides/tools/customize-tools) |
+| `remove-booking-from-basket` | Remove one booking entry from a shopping basket, without cancelling a finalized transaction booking. | [Tool](/guides/tools/customize-tools) |
+| `remove-promotion-from-basket` | Remove one applied promotion association from a shopping basket without deleting the underlying promotion definition. | [Tool](/guides/tools/customize-tools) |
+| `remove-purchase-from-basket` | Remove one purchase selection from a shopping basket without revoking an issued voucher or refunding a finalized transaction. | [Tool](/guides/tools/customize-tools) |
+| `update-basket` | Partially modify a basket's primary customer or expiration calendar date without deliberately replacing its contents. | [Tool](/guides/tools/customize-tools) |
+| `update-basket-booking` | Replace the selected participant quantities on a basket booking while retaining its scheduled instance and other entry data. | [Tool](/guides/tools/customize-tools) |
+| `update-block` | Partially modify a capacity block's blocked-space count or internal message while preserving its scheduled instance. | [Tool](/guides/tools/customize-tools) |
+| `update-customer` | Change selected contact details, account password or custom field values for an existing customer while leaving omitted fields unchanged. | [Tool](/guides/tools/customize-tools) |
+| `update-transaction` | Partially update a transaction's provider status flag or associated customer. | [Tool](/guides/tools/customize-tools) |
+| `update-transaction-payment` | Correct the recorded amount or provider status of a transaction payment. This is not a refund or a new charge command. | [Tool](/guides/tools/customize-tools) |
+| `update-transaction-purchase` | Change the recorded quantity of a purchase within a transaction. Quantity writability is provisional because the provider omits the update request schema. | [Tool](/guides/tools/customize-tools) |

@@ -1,3 +1,119 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-allowances` | Make time-off allowance policy configurations available, including entitlement, accrual, carryover and tenure rules, rather than employee balances. | [Sync](/guides/syncs/sync-functions) |
+| `sync-applications` | Recruitment applications visible to the connection, including job and candidate relationships, phase, qualification, source, evaluation, and CV metadata. | [Sync](/guides/syncs/sync-functions) |
+| `sync-candidates` | Visible ATS candidates with identity, contact, acquisition, consent and job relationships. Administrator credentials provide company-wide visibility; other credentials are limited to hiring-manager jobs. | [Sync](/guides/syncs/sync-functions) |
+| `sync-company-holidays` | Make workplace-specific company holidays available as calendar-date records with optional half-day portions. | [Sync](/guides/syncs/sync-functions) |
+| `sync-compensations` | Maintain compensation-component records with contract-version references, payment amounts, recurrence and payroll conditions. | [Sync](/guides/syncs/sync-functions) |
+| `sync-contract-versions` | Maintain employee contract-version records for configured job-catalog level nodes, including dates, salary, working-time rules and materialized country-specific terms. | [Sync](/guides/syncs/sync-functions) |
+| `sync-documents` | Maintain document metadata for a configured pending-assignment and trash selection, including placement, visibility and signature state; original file bytes are not included. | [Sync](/guides/syncs/sync-functions) |
+| `sync-employees` | Make visible employee directory, organizational, lifecycle, and contact records available as a replicated dataset. Complete employee information requires administrator visibility. | [Sync](/guides/syncs/sync-functions) |
+| `sync-expenses` | Make expense detail records available for expense reporting and accounting joins, preserving payment/review states, financial values, documents, and file metadata. | [Sync](/guides/syncs/sync-functions) |
+| `sync-folders` | Maintain document-folder metadata, including names, spaces, active status, company ownership and parent relationships. | [Sync](/guides/syncs/sync-functions) |
+| `sync-job-catalog-levels` | Make job catalog levels available with parent-role references, seniority order, and archive/default flags. | [Sync](/guides/syncs/sync-functions) |
+| `sync-job-catalog-roles` | Make job catalog role records available with legal entity, supervisor, competency, and archive information. | [Sync](/guides/syncs/sync-functions) |
+| `sync-job-postings` | Visible recruitment job postings with content, lifecycle, employment terms, compensation, publication information and applicant requirements. | [Sync](/guides/syncs/sync-functions) |
+| `sync-leave-types` | Make the accessible leave-type catalog available as records, including active and retired types, request rules, company ownership, and allowance associations. These records describe catalog configuration rather than employee-specific eligibility or remaining balances. | [Sync](/guides/syncs/sync-functions) |
+| `sync-leaves` | Make employee leave records available with calendar dates, approval state, employee/type references, lifecycle instants and available duration information. | [Sync](/guides/syncs/sync-functions) |
+| `sync-legal-entities` | Maintain legal-entity registration records, including jurisdiction, currency, tax identifiers and address. | [Sync](/guides/syncs/sync-functions) |
+| `sync-locations` | Make company workplace records available with address, timezone, main-location flag, and geographic settings. | [Sync](/guides/syncs/sync-functions) |
+| `sync-projects` | Make visible project records available with lifecycle, client/legal entity joins, employee access mode, tracked minutes, and financial totals. Project management must be enabled. | [Sync](/guides/syncs/sync-functions) |
+| `sync-shifts` | Attendance shift and break records with employee attribution, business dates, local clock readings, duration, provenance and location metadata. | [Sync](/guides/syncs/sync-functions) |
+| `sync-team-memberships` | Make employee-to-team membership rows and leadership flags available, preserving unknown directness and ambiguous source attribution. | [Sync](/guides/syncs/sync-functions) |
+| `sync-teams` | Make teams available with names, descriptions, member and lead references, avatar URLs, and available hierarchy fields. | [Sync](/guides/syncs/sync-functions) |
+| `sync-time-records` | Make project time allocation records available with worker, project, employee, task, shift and duration references. | [Sync](/guides/syncs/sync-functions) |
+| `sync-worked-times` | Daily employee worked-time totals and classified attendance blocks, preserving approval, schedule, pool, overtime, break and time-range category information. | [Sync](/guides/syncs/sync-functions) |
+| `approve-leave` | Approve an employee time-off request, acting on its corresponding approval flow when one exists. | [Tool](/guides/tools/customize-tools) |
+| `clock-in-shift` | Start an open attendance shift for an employee, with optional location, notes, break configuration and project attribution. | [Tool](/guides/tools/customize-tools) |
+| `clock-out-shift` | Complete an employee's open shift that was started through clock-in, optionally recording clock-out location and notes. | [Tool](/guides/tools/customize-tools) |
+| `create-allowance` | Create a time-off policy allowance with explicit entitlement, accrual, carryover and tenure settings. This configures a policy, not an individual employee balance adjustment. | [Tool](/guides/tools/customize-tools) |
+| `create-application` | Create a recruitment application for a job posting, optionally linking an existing candidate and supplying questionnaire answers. | [Tool](/guides/tools/customize-tools) |
+| `create-candidate` | Create a company candidate with contact, acquisition and optional talent-pool information. | [Tool](/guides/tools/customize-tools) |
+| `create-compensation` | Create a compensation component on a contract version, including payment amount, recurrence and payroll conditions. | [Tool](/guides/tools/customize-tools) |
+| `create-contract-version` | Create an employee contract version with effective dates, salary, work schedule, legal limits and country-specific field inputs. | [Tool](/guides/tools/customize-tools) |
+| `create-employee-with-contract` | Create an employee together with their employment contract, including optional organizational, personal, payroll, and working-time details. | [Tool](/guides/tools/customize-tools) |
+| `create-job-posting` | Create a job posting with explicit lifecycle state, application requirements, content and optional employment and compensation details. | [Tool](/guides/tools/customize-tools) |
+| `create-leave` | Create an employee leave, including optional hourly, half-day, medical, relapse, accident and paternity details. | [Tool](/guides/tools/customize-tools) |
+| `create-legal-entity` | Create a company's legal entity, including its jurisdiction, currency, tax number and address. | [Tool](/guides/tools/customize-tools) |
+| `create-location` | Create a company workplace with its country, named timezone, and optional address, main-workplace, and geographic settings. | [Tool](/guides/tools/customize-tools) |
+| `create-project` | Create a project with optional lifecycle status, employee access mode, project administrators/managers/viewers, client, legal entity, dates, fees, costs, and a time or money budget. | [Tool](/guides/tools/customize-tools) |
+| `create-shift` | Record an attendance shift with optional explicit clock times, half-day and break information, workplace and project attribution. | [Tool](/guides/tools/customize-tools) |
+| `create-team` | Create a root team or a sub-team under an existing parent, subject to nested-team feature, authority and depth constraints. | [Tool](/guides/tools/customize-tools) |
+| `create-time-record` | Record time against an assigned project worker on an active project, using an attendance shift or a date and minutes. | [Tool](/guides/tools/customize-tools) |
+| `delete-candidate` | Delete a candidate from the ATS. Recovery and effects on related applications are not documented; do not assume the deletion can be undone. | [Tool](/guides/tools/customize-tools) |
+| `delete-compensation` | Delete one compensation component from a contract version. Recovery and payroll cascade behavior are not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-contract-version` | Delete one employee contract version. The provider does not document recovery or effects on related payroll history. | [Tool](/guides/tools/customize-tools) |
+| `delete-document` | Delete one document using Factorial's document deletion operation. Trash behavior, permanence and recovery are not established. | [Tool](/guides/tools/customize-tools) |
+| `delete-leave` | Delete an employee leave. Deleted records may be included in list reads, but restoration is not established. | [Tool](/guides/tools/customize-tools) |
+| `delete-location` | Delete an existing company workplace. Recoverability and effects on associated records are not documented; do not assume it can be undone. | [Tool](/guides/tools/customize-tools) |
+| `delete-shift` | Delete an attendance shift. Recoverability and effects on related project time records are not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-team` | Delete a team and its memberships. Teams with sub-teams cannot be deleted, and deletion never cascades to sub-teams. | [Tool](/guides/tools/customize-tools) |
+| `delete-time-record` | Delete one project time allocation. No restoration capability is established. | [Tool](/guides/tools/customize-tools) |
+| `get-allowance` | Get a time-off allowance's policy configuration, including accrual, carryover and tenure rules. | [Tool](/guides/tools/customize-tools) |
+| `get-application` | Get one recruitment application by its identifier. | [Tool](/guides/tools/customize-tools) |
+| `get-candidate` | Get a visible candidate and their contact, consent and job relationship data. | [Tool](/guides/tools/customize-tools) |
+| `get-company-holiday` | Get one company holiday, including its calendar date, workplace, and optional half-day portion. | [Tool](/guides/tools/customize-tools) |
+| `get-compensation` | Get one contract compensation component, its amount, recurrence and payroll conditions. | [Tool](/guides/tools/customize-tools) |
+| `get-contract-version` | Get one employee contract version's dates, salary, schedule, legal limits and country-specific terms. | [Tool](/guides/tools/customize-tools) |
+| `get-document` | Get a document's metadata, placement, visibility and electronic-signature status. This does not download file content. | [Tool](/guides/tools/customize-tools) |
+| `get-employee` | Get an employee's visible HR, organizational, contact, payroll, and termination information by employee ID. | [Tool](/guides/tools/customize-tools) |
+| `get-expense` | Get one expense detail record, including financial, lifecycle, merchant, tax, document, and attachment information. | [Tool](/guides/tools/customize-tools) |
+| `get-folder` | Get a document folder's name, placement, company and active status. | [Tool](/guides/tools/customize-tools) |
+| `get-job-catalog-level` | Get a job catalog level and its parent role, seniority rank, and archive/default flags. | [Tool](/guides/tools/customize-tools) |
+| `get-job-catalog-role` | Get one job catalog role, including its legal entity, supervisor, competency, and archive information. | [Tool](/guides/tools/customize-tools) |
+| `get-job-posting` | Get a job posting's content, lifecycle, compensation and application requirements. | [Tool](/guides/tools/customize-tools) |
+| `get-leave` | Get a leave's dates, employee, decision status and available duration information. | [Tool](/guides/tools/customize-tools) |
+| `get-leave-type` | Get a leave type by ID, including its request requirements, duration limits, visibility, payment status, and allowance associations. | [Tool](/guides/tools/customize-tools) |
+| `get-legal-entity` | Get one legal entity's registration, currency, tax identifiers and address. | [Tool](/guides/tools/customize-tools) |
+| `get-location` | Get a company workplace's address, timezone, main-location flag, and geographic settings. | [Tool](/guides/tools/customize-tools) |
+| `get-project` | Get one visible project's identity, dates, lifecycle, client, legal entity, access mode, and stored fixed cost. | [Tool](/guides/tools/customize-tools) |
+| `get-shift` | Get one attendance shift, including business date, local clock readings, duration, break status and location data. | [Tool](/guides/tools/customize-tools) |
+| `get-team` | Get one team with member references and available hierarchy information. | [Tool](/guides/tools/customize-tools) |
+| `get-team-membership` | Get a membership row by ID, including its employee, team and leadership flag. | [Tool](/guides/tools/customize-tools) |
+| `get-time-record` | Get one project time allocation by its identifier. | [Tool](/guides/tools/customize-tools) |
+| `get-worked-time` | Get daily worked-time totals and classified blocks for an employee and calendar date, or by a known worked-time identifier. | [Tool](/guides/tools/customize-tools) |
+| `invite-employee` | Send an email invitation for an existing unconfirmed employee to join Factorial. | [Tool](/guides/tools/customize-tools) |
+| `list-allowances` | Browse one page of allowance configurations, optionally restricted to one policy or overtime-funded allowances. | [Tool](/guides/tools/customize-tools) |
+| `list-applications` | List one page of recruitment applications using job, candidate, phase, qualification, tag, rejection-reason, or text filters. | [Tool](/guides/tools/customize-tools) |
+| `list-candidates` | List one page of candidates with identity, contact, talent-pool, consent and job relationship data. Non-admin visibility is limited to candidates applying to jobs the user manages. | [Tool](/guides/tools/customize-tools) |
+| `list-company-holidays` | List one page of company holidays by date, workplace, or the default workplaces of employees and teams. | [Tool](/guides/tools/customize-tools) |
+| `list-compensations` | List one page of compensation components, optionally filtered by component IDs or contract versions. | [Tool](/guides/tools/customize-tools) |
+| `list-contract-versions` | List one page of contract versions for selected job-catalog level nodes, with optional employee, identity, effective-date and modification-time filters. | [Tool](/guides/tools/customize-tools) |
+| `list-documents` | List one page of document metadata, with employee, folder, leave, pending-assignment, trash and bookkeeper filters. | [Tool](/guides/tools/customize-tools) |
+| `list-employees` | List one page of employees visible to the connection, optionally filtered by identity, organization, name, or active status. | [Tool](/guides/tools/customize-tools) |
+| `list-expenses` | List one page of expense detail records, optionally filtered by employee, expensable header, payment references, or expense-date window. | [Tool](/guides/tools/customize-tools) |
+| `list-folders` | List one page of document folders, optionally filtered by activity, employee, identifiers or name. | [Tool](/guides/tools/customize-tools) |
+| `list-job-catalog-levels` | List one page of job catalog levels, optionally restricted to particular levels or roles. | [Tool](/guides/tools/customize-tools) |
+| `list-job-catalog-roles` | List one page of job catalog roles with legal entity, supervisor, competency, and archive information. | [Tool](/guides/tools/customize-tools) |
+| `list-job-postings` | List one page of job postings, optionally by status, team, location, legal entity or known identifiers. | [Tool](/guides/tools/customize-tools) |
+| `list-leave-types` | List one page of leave types, including active, retired, paid, unpaid, and employee-policy-specific options. Return their request rules and allowance associations. | [Tool](/guides/tools/customize-tools) |
+| `list-leaves` | Browse one page of employee leaves with overlap-window, decision, payability and workability filters, and optional duration calculations. | [Tool](/guides/tools/customize-tools) |
+| `list-legal-entities` | List one page of legal entities, optionally restricted by entity, employee, company or country. | [Tool](/guides/tools/customize-tools) |
+| `list-locations` | List one page of company workplaces, optionally filtered by IDs, assigned employees, or main-workplace status. | [Tool](/guides/tools/customize-tools) |
+| `list-projects` | List one page of visible projects, optionally matching names/codes, clients, legal entity, update date, and currency, with optional tracked-time and cost calculations. | [Tool](/guides/tools/customize-tools) |
+| `list-shifts` | List one page of attendance shifts or breaks, with employee, reference-date, latest-shift, half-day and update filters. | [Tool](/guides/tools/customize-tools) |
+| `list-team-memberships` | Browse one page of employee-to-team memberships, including optional nested-team source attribution for one employee. | [Tool](/guides/tools/customize-tools) |
+| `list-teams` | Browse one page of teams, including membership references and available nested-team hierarchy. | [Tool](/guides/tools/customize-tools) |
+| `list-time-records` | Browse one page of project time allocations, optionally filtered by worker, employee, task, shift, month, or update date. | [Tool](/guides/tools/customize-tools) |
+| `list-worked-times` | List one page of daily worked-time records and classified blocks, by known IDs or an inclusive date range and optional employee filter. | [Tool](/guides/tools/customize-tools) |
+| `move-application-to-phase` | Move an application to another phase of the same job posting and execute configured phase-change automations and emails. | [Tool](/guides/tools/customize-tools) |
+| `reject-leave` | Reject an employee time-off request, optionally giving a rejection reason. | [Tool](/guides/tools/customize-tools) |
+| `remove-employee-from-team` | Remove membership by row ID. Removing an inherited row removes the employee's direct memberships from every originating sub-team, not just the named team. | [Tool](/guides/tools/customize-tools) |
+| `terminate-employee` | Terminate an employee on a specified calendar date, optionally recording the reason and responsible manager and opening a replacement position. | [Tool](/guides/tools/customize-tools) |
+| `update-allowance` | Partially change a time-off allowance's supported settings and add, edit or remove tenure rules. | [Tool](/guides/tools/customize-tools) |
+| `update-application` | Partially modify an application's qualification, rejection details, contact information, source, author, or phase. | [Tool](/guides/tools/customize-tools) |
+| `update-candidate` | Partially update a candidate's name, contact details, talent-pool membership or consent instant. | [Tool](/guides/tools/customize-tools) |
+| `update-compensation` | Partially modify an existing compensation component while preserving omitted values. | [Tool](/guides/tools/customize-tools) |
+| `update-contract-version` | Partially modify an existing contract version's dates, salary, work schedule and supported country-specific terms. | [Tool](/guides/tools/customize-tools) |
+| `update-document` | Update document visibility and electronic-signature configuration, and optionally change its folder or associated employee without replacing the file. | [Tool](/guides/tools/customize-tools) |
+| `update-employee` | Partially modify an employee's profile, organizational assignments, identity, and payroll details. This does not terminate the employee or change the login email. | [Tool](/guides/tools/customize-tools) |
+| `update-job-posting` | Partially update job content, employment terms, applicant requirements or the provider's explicit posting lifecycle state. | [Tool](/guides/tools/customize-tools) |
+| `update-leave` | Partially update leave dates, content, employee/type association or decision flag, with explicit administrative validation, medical-processing and notification choices. | [Tool](/guides/tools/customize-tools) |
+| `update-location` | Partially modify an existing workplace's name, address, named timezone, main flag, or geographic configuration. | [Tool](/guides/tools/customize-tools) |
+| `update-project` | Partially modify a project's name, code, description, dates, client, or legal entity while preserving omitted fields. Requires project management and an authorized role in the project. | [Tool](/guides/tools/customize-tools) |
+| `update-shift` | Partially correct a shift's clock instants, dates, notes, workplace or break configuration. | [Tool](/guides/tools/customize-tools) |
+| `update-team` | Partially update a team's name, description or avatar without changing its hierarchy or memberships. | [Tool](/guides/tools/customize-tools) |
+| `update-team-membership` | Assign or remove team leadership on an existing membership. Promoting inherited membership also makes it direct. | [Tool](/guides/tools/customize-tools) |
+| `upload-document` | Upload an original file as a Factorial document, choose its visibility and destination, and optionally request electronic signatures. | [Tool](/guides/tools/customize-tools) |

@@ -66,6 +66,7 @@ export async function runnerAuth(taskId: string, props: NangoProps): Promise<{ n
         const { taskAuthToken: _stale, ...withoutToken } = props;
         return { nangoProps: props.taskAuthToken ? withoutToken : props, internalAuthToken: mintTaskAuthToken(taskId, props) };
     }
+    const sessionId = props.agentSession?.id;
     const token = await mint(signer, {
         sub: taskSubject(taskId),
         aud: TASK_CAPABILITY_AUDIENCES,
@@ -73,7 +74,8 @@ export async function runnerAuth(taskId: string, props: NangoProps): Promise<{ n
         res: {
             environmentId: props.environmentId,
             connectionId: props.nangoConnectionId,
-            ...(props.syncId ? { syncId: props.syncId } : {})
+            ...(props.syncId ? { syncId: props.syncId } : {}),
+            ...(sessionId ? { sessionId } : {})
         },
         scopes: taskScopesForScriptType(props.scriptType)
     });

@@ -4031,7 +4031,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/servicenow/syncs/approvals/9c641bf530f23c240804f62ec882f5e60dbee0c6f506c6ae67dec392eb290ac6.cjs",
+                "ts": "templates-zero/servicenow/syncs/approvals/9c641bf530f23c240804f62ec882f5e60dbee0c6f506c6ae67dec392eb290ac6.ts"
+            }
         },
         {
             "type": "sync",
@@ -4113,7 +4117,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/servicenow/syncs/catalog-requests/ee2118bedf99281986ffdcff6f641e55e2c14ffc7da7541b819211fbfb8a4f5b.cjs",
+                "ts": "templates-zero/servicenow/syncs/catalog-requests/ee2118bedf99281986ffdcff6f641e55e2c14ffc7da7541b819211fbfb8a4f5b.ts"
+            }
         },
         {
             "type": "sync",
@@ -4197,7 +4205,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/servicenow/syncs/change-requests/cd76555d6ada66d41416ea56c0ad339e5b660950a3ed6ce356c3b15ea25137fc.cjs",
+                "ts": "templates-zero/servicenow/syncs/change-requests/cd76555d6ada66d41416ea56c0ad339e5b660950a3ed6ce356c3b15ea25137fc.ts"
+            }
         },
         {
             "type": "sync",
@@ -4266,7 +4278,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/servicenow/syncs/change-tasks/4846fd3e8b046230ee70584772336b0b0ad8ebef3762d63c6bed3a1c1d197c25.cjs",
+                "ts": "templates-zero/servicenow/syncs/change-tasks/4846fd3e8b046230ee70584772336b0b0ad8ebef3762d63c6bed3a1c1d197c25.ts"
+            }
         },
         {
             "type": "sync",
@@ -4322,7 +4338,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/servicenow/syncs/cmdb-ci/c33a49c2e3d6a5b169a01ac9f1e88a2a7d655b46ec9bb12cf63447a5519a72b9.cjs",
+                "ts": "templates-zero/servicenow/syncs/cmdb-ci/c33a49c2e3d6a5b169a01ac9f1e88a2a7d655b46ec9bb12cf63447a5519a72b9.ts"
+            }
         },
         {
             "type": "sync",
@@ -4374,7 +4394,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/servicenow/syncs/groups/649b0b5b43054afe1986201924c498155d60be079b060b80f89deae71760c6a4.cjs",
+                "ts": "templates-zero/servicenow/syncs/groups/649b0b5b43054afe1986201924c498155d60be079b060b80f89deae71760c6a4.ts"
+            }
         },
         {
             "type": "sync",
@@ -4475,7 +4499,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/servicenow/syncs/incidents/c41a6220930606fa72ef831396561d46f2e872609e11bfdd2872508468901ff9.cjs",
+                "ts": "templates-zero/servicenow/syncs/incidents/c41a6220930606fa72ef831396561d46f2e872609e11bfdd2872508468901ff9.ts"
+            }
         },
         {
             "type": "sync",
@@ -4551,7 +4579,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/servicenow/syncs/knowledge-articles/fcb1eaa5c46f7878bb355a9b266af83a521642560e7e29d28157c6aff3b051e2.cjs",
+                "ts": "templates-zero/servicenow/syncs/knowledge-articles/fcb1eaa5c46f7878bb355a9b266af83a521642560e7e29d28157c6aff3b051e2.ts"
+            }
         },
         {
             "type": "sync",
@@ -4636,7 +4668,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/servicenow/syncs/problems/a5c0573e6be82e13880642353c4ec429e9309433323b2133753f172d0e33801a.cjs",
+                "ts": "templates-zero/servicenow/syncs/problems/a5c0573e6be82e13880642353c4ec429e9309433323b2133753f172d0e33801a.ts"
+            }
         },
         {
             "type": "sync",
@@ -4704,7 +4740,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/servicenow/syncs/users/d7ba583755ebd05d90f48894d22b0788ef94f28dff41a58d7274bd720763f43e.cjs",
+                "ts": "templates-zero/servicenow/syncs/users/d7ba583755ebd05d90f48894d22b0788ef94f28dff41a58d7274bd720763f43e.ts"
+            }
         }
     ],
     "onEventScripts": {

@@ -56,7 +56,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/callrail/syncs/sync-accounts/e3243fac10a50d8da247d18531801f5eae40833a9a54f60d0c0b55807f309ffb.cjs",
+                "ts": "templates-zero/callrail/syncs/sync-accounts/e3243fac10a50d8da247d18531801f5eae40833a9a54f60d0c0b55807f309ffb.ts"
+            }
         },
         {
             "type": "sync",
@@ -222,7 +226,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/callrail/syncs/sync-calls/f583dfa1363c88fdd1eada0c633d0935878dcfe1cd33c77147ed4a9b31cc824d.cjs",
+                "ts": "templates-zero/callrail/syncs/sync-calls/f583dfa1363c88fdd1eada0c633d0935878dcfe1cd33c77147ed4a9b31cc824d.ts"
+            }
         },
         {
             "type": "sync",
@@ -370,7 +378,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/callrail/syncs/sync-companies/f5f2d172898a5fbf308cf77e2025ebde4246679a4f5aabc999701e23ef15b104.cjs",
+                "ts": "templates-zero/callrail/syncs/sync-companies/f5f2d172898a5fbf308cf77e2025ebde4246679a4f5aabc999701e23ef15b104.ts"
+            }
         },
         {
             "type": "sync",
@@ -560,7 +572,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/callrail/syncs/sync-form-submissions/79614893a3feb436c28060c9c56ff6d67149b62002d6bd1aab91170d4c4e15b9.cjs",
+                "ts": "templates-zero/callrail/syncs/sync-form-submissions/79614893a3feb436c28060c9c56ff6d67149b62002d6bd1aab91170d4c4e15b9.ts"
+            }
         },
         {
             "type": "sync",
@@ -690,7 +706,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/callrail/syncs/sync-integration-filters/c49b87809931c85d2ab9b48569dc89ba98f36890429b86ba00182af076527d87.cjs",
+                "ts": "templates-zero/callrail/syncs/sync-integration-filters/c49b87809931c85d2ab9b48569dc89ba98f36890429b86ba00182af076527d87.ts"
+            }
         },
         {
             "type": "sync",
@@ -784,7 +804,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/callrail/syncs/sync-integrations/65c8ef8ea013cfa08043b06d56f5fad60c0eac181219bb1d24fbecbcd38b94ed.cjs",
+                "ts": "templates-zero/callrail/syncs/sync-integrations/65c8ef8ea013cfa08043b06d56f5fad60c0eac181219bb1d24fbecbcd38b94ed.ts"
+            }
         },
         {
             "type": "sync",
@@ -889,7 +913,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/callrail/syncs/sync-leads/86584b4a031fc2658be785e83cefd677e9b4d1fdf8c7d76576287b4bb70d98ae.cjs",
+                "ts": "templates-zero/callrail/syncs/sync-leads/86584b4a031fc2658be785e83cefd677e9b4d1fdf8c7d76576287b4bb70d98ae.ts"
+            }
         },
         {
             "type": "sync",
@@ -976,7 +1004,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/callrail/syncs/sync-message-flows/06080d9c2839133d5171eb9e2d24caf8335e3ebbc1722ac57e46fa1a1b0af3d9.cjs",
+                "ts": "templates-zero/callrail/syncs/sync-message-flows/06080d9c2839133d5171eb9e2d24caf8335e3ebbc1722ac57e46fa1a1b0af3d9.ts"
+            }
         },
         {
             "type": "sync",
@@ -1094,7 +1126,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/callrail/syncs/sync-notifications/b3284a45fade2b4f0248f100aa5785ee39dbafc3c3717ea64205f296178d2f28.cjs",
+                "ts": "templates-zero/callrail/syncs/sync-notifications/b3284a45fade2b4f0248f100aa5785ee39dbafc3c3717ea64205f296178d2f28.ts"
+            }
         },
         {
             "type": "sync",
@@ -1189,7 +1225,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/callrail/syncs/sync-outbound-caller-ids/c8e8d27f7877c730acd94c10f6f927af75b4368e594c5d4ec27090f317d521f8.cjs",
+                "ts": "templates-zero/callrail/syncs/sync-outbound-caller-ids/c8e8d27f7877c730acd94c10f6f927af75b4368e594c5d4ec27090f317d521f8.ts"
+            }
         },
         {
             "type": "sync",
@@ -1330,7 +1370,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/callrail/syncs/sync-sms-threads/182cb8a0b2f13361b48324ea750626c4a6b0aeff04e24b3db6f1175fc0b3051c.cjs",
+                "ts": "templates-zero/callrail/syncs/sync-sms-threads/182cb8a0b2f13361b48324ea750626c4a6b0aeff04e24b3db6f1175fc0b3051c.ts"
+            }
         },
         {
             "type": "sync",
@@ -1439,7 +1483,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/callrail/syncs/sync-summary-email-subscriptions/5b12e5203eafe8cd805c865144c3e3373c64b5f294c13319c84ebf2ec1177acb.cjs",
+                "ts": "templates-zero/callrail/syncs/sync-summary-email-subscriptions/5b12e5203eafe8cd805c865144c3e3373c64b5f294c13319c84ebf2ec1177acb.ts"
+            }
         },
         {
             "type": "sync",
@@ -1521,7 +1569,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/callrail/syncs/sync-tags/b1ad8beed9877d5c7d89de7b46b3b49b644879bbe7098a457e3e8790c26f3f69.cjs",
+                "ts": "templates-zero/callrail/syncs/sync-tags/b1ad8beed9877d5c7d89de7b46b3b49b644879bbe7098a457e3e8790c26f3f69.ts"
+            }
         },
         {
             "type": "sync",
@@ -1624,7 +1676,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/callrail/syncs/sync-text-messages/336a53b11192a9930bf87dd23875583ace49709b2905e005a7ebe8bd010c49ae.cjs",
+                "ts": "templates-zero/callrail/syncs/sync-text-messages/336a53b11192a9930bf87dd23875583ace49709b2905e005a7ebe8bd010c49ae.ts"
+            }
         },
         {
             "type": "sync",
@@ -1847,7 +1903,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/callrail/syncs/sync-trackers/939112f78955f7c7665a5d596c67ee71433fae8f85cdcd68e3c4a405f096b377.cjs",
+                "ts": "templates-zero/callrail/syncs/sync-trackers/939112f78955f7c7665a5d596c67ee71433fae8f85cdcd68e3c4a405f096b377.ts"
+            }
         },
         {
             "type": "sync",
@@ -1937,7 +1997,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/callrail/syncs/sync-users/57bac2265c6c4292bfbcee9bf3cf0a165ba38ec09c9f712c90975f4fef0c2349.cjs",
+                "ts": "templates-zero/callrail/syncs/sync-users/57bac2265c6c4292bfbcee9bf3cf0a165ba38ec09c9f712c90975f4fef0c2349.ts"
+            }
         }
     ],
     "onEventScripts": {

@@ -2,12 +2,17 @@ import { setTimeout } from 'node:timers/promises';
 
 import tracer from 'dd-trace';
 
+import { highCardinalityDimensionsSchema, resolveHighCardinalityDimensions } from './highCardinalityDimensions.js';
+
 export enum Types {
     ACCOUNT_CREATED = 'nango.account.created',
 
     ACTION_INCOMING_PAYLOAD_SIZE_BYTES = 'nango.action.incoming.payloadSizeBytes',
 
     CATALOG_CODE_RATE_LIMITED = 'nango.catalog.code.rateLimited',
+
+    AGENT_SIGNUP_CREATED = 'nango.agentSignup.created',
+    AGENT_SIGNUP_RATE_LIMITED = 'nango.agentSignup.rateLimited',
 
     AUTH_SECRET_KEY_HASH_CACHE = 'nango.auth.secretKeyHashCache',
     AUTH_SHADOW_CACHE = 'nango.auth.shadowCache',
@@ -16,6 +21,7 @@ export enum Types {
     AUTH_GET_ENV_BY_CONNECT_SESSION = 'nango.auth.getEnvByConnectSession',
     AUTH_GET_ENV_BY_SECRET_KEY = 'nango.auth.getEnvBySecretKey',
     AUTH_GET_ENV_BY_SECRET_KEY_SOURCE = 'nango.auth.getEnvBySecretKey.source',
+    AUTH_API_KEY_IP_NOT_ALLOWED = 'nango.auth.apiKey.ipNotAllowed',
     AUTH_GET_ENV_BY_CONNECT_SESSION_OR_SECRET_KEY = 'nango.auth.getEnvByConnectSessionOrSecretKey',
     AUTH_GET_ENV_BY_CONNECT_SESSION_OR_PUBLIC_KEY = 'nango.auth.getEnvByConnectSessionOrPublicKey',
     AUTH_WITH_PUBLIC_KEY = 'nango.auth.withPublicKey',
@@ -70,6 +76,7 @@ export enum Types {
     RUNNER_INVALID_SYNCS_RECORDS = 'nango.runner.invalidSyncsRecords',
     RUNNER_MEMORY_USAGE = 'nango.runner.memoryUsage',
     RUNNER_INLINE_FUNCTION_DURATION_MS = 'nango.runner.inlineFunction.duration_ms',
+    PROVIDERS_FETCH_DURATION_MS = 'nango.providers.fetch.duration_ms',
 
     FUNCTION_EXECUTIONS = 'nango.jobs.function.executions',
     FUNCTION_DURATION_MS = 'nango.jobs.function.duration_ms',
@@ -104,6 +111,7 @@ export enum Types {
     WEBHOOK_DISPATCH_THROTTLE_MS = 'nango.webhook.dispatch_queue.throttle_ms',
 
     ORCH_TASKS_CREATED = 'nango.orch.tasks.created',
+    ORCH_TASKS_DEBOUNCED = 'nango.orch.tasks.debounced',
     ORCH_TASKS_DROPPED = 'nango.orch.tasks.dropped',
     ORCH_TASKS_REJECTED = 'nango.orch.tasks.rejected',
     ORCH_TASKS_STARTED = 'nango.orch.tasks.started',
@@ -163,6 +171,9 @@ export enum Types {
 
     AGENT_PLAYGROUND_MODEL_ERROR = 'nango.agentPlayground.modelError',
 
+    AGENT_SESSION_RESULTS_STORED = 'nango.agentSession.results.stored',
+    AGENT_SESSION_RESULT_SIZE_BYTES = 'nango.agentSession.results.size_bytes',
+
     BILLING_USAGE_CACHE = 'nango.billing.usage.cache',
     BILLING_USAGE_ORB_MS = 'nango.billing.usage.orb.ms',
     BILLING_USAGE_ORB_ERRORS = 'nango.billing.usage.orb.errors',
@@ -185,6 +196,7 @@ export enum Types {
     PUBSUB_PUBLISH = 'nango.pubsub.publish',
 
     AUTH_CALLBACK_STATE_COOKIE = 'nango.server.auth.callback.state_cookie',
+    AUTH_CONNECT_SESSION_BROWSER_BINDING = 'nango.server.auth.connect_session.browser_binding',
 
     AUDIT_EVENT_ENRICHMENT_FAILED = 'nango.audit.event.enrichment.failed',
     AUDIT_EVENT_RECORDED = 'nango.audit.event.recorded',
@@ -194,6 +206,7 @@ export enum Types {
     AUDIT_CONSUMER_REJECTED = 'nango.audit.consumer.rejected',
 
     SELF_HOSTING_CLICKHOUSE_INSERT_ROWS = 'nango.self_hosting.clickhouse.insert.rows',
+    SELF_HOSTING_CLICKHOUSE_INSERT_RESULT = 'nango.self_hosting.clickhouse.insert.result',
     SELF_HOSTING_INSTALLATIONS = 'nango.self_hosting.installations',
     SELF_HOSTING_INSTALLATION_LAST_SEEN_HOURS = 'nango.self_hosting.installation.last_seen_hours',
     SELF_HOSTING_LICENSE_EXPIRES_IN_DAYS = 'nango.self_hosting.license.expires_in_days',
@@ -203,65 +216,71 @@ export enum Types {
     FEATURE_FLAGS_EVALUATED = 'nango.feature_flags.evaluated'
 }
 
-type Dimensions = Record<string, string | number> | undefined;
+class AlwaysSent {
+    constructor(readonly value: string | number) {}
+}
 
-const CARDINALITY_GATED_PROVIDER_CONFIG_KEY_METRICS = new Set<Types>([
-    Types.REFRESH_CONNECTIONS_FAILED,
-    Types.REFRESH_CONNECTIONS_FRESH,
-    Types.REFRESH_CONNECTIONS_SUCCESS,
-    Types.REFRESH_CONNECTIONS_UNKNOWN,
-    Types.AUTH_SUCCESS,
-    Types.AUTH_FAILURE,
-    Types.POST_CONNECTION_SUCCESS,
-    Types.POST_CONNECTION_FAILURE,
-    Types.PRE_CONNECTION_DELETION_SUCCESS,
-    Types.PRE_CONNECTION_DELETION_FAILURE,
-    Types.WEBHOOK_INCOMING_RECEIVED,
-    Types.WEBHOOK_DIRECT_TRIGGER_SUCCESS,
-    Types.WEBHOOK_DISPATCH_LARGE_FANOUT,
-    Types.WEBHOOK_DISPATCH_BYPASS_OVERSIZE,
-    Types.WEBHOOK_DISPATCH_PUBLISH_SUCCESS,
-    Types.WEBHOOK_DISPATCH_PUBLISH_FAILURE,
-    Types.WEBHOOK_DISPATCH_DWELL_MS,
-    Types.WEBHOOK_DISPATCH_CONSUME,
-    Types.WEBHOOK_DISPATCH_DROPPED,
-    Types.MCP_CLIENT_ID_METHOD,
-    Types.PROXY,
-    Types.PROXY_FAILURE,
-    Types.PROXY_SUCCESS,
-    Types.PROXY_BASE_URL_OVERRIDE_DENIED
-]);
+/**
+ * Sends a high-cardinality dimension on this metric whatever NANGO_METRICS_HIGH_CARDINALITY_DIMENSIONS says.
+ */
+export function alwaysSend(value: string | number): AlwaysSent {
+    return new AlwaysSent(value);
+}
 
-export function applyDimensionPolicy(metricName: Types, dimensions?: Dimensions): Dimensions {
+type Dimensions = Record<string, string | number | AlwaysSent> | undefined;
+
+let highCardinalityConfig: ReadonlyMap<string, boolean> | undefined;
+
+/**
+ * The high-cardinality dimensions and whether each is sent, read from the env vars on first use.
+ * An invalid value falls back to the defaults, which send none of them; startup validation reports it.
+ */
+function highCardinalityDimensions(): ReadonlyMap<string, boolean> {
+    if (!highCardinalityConfig) {
+        const parsed = highCardinalityDimensionsSchema.safeParse(process.env['NANGO_METRICS_HIGH_CARDINALITY_DIMENSIONS']);
+        highCardinalityConfig = resolveHighCardinalityDimensions({
+            overrides: parsed.success ? parsed.data : {},
+            includeProviderConfigKey: process.env['NANGO_METRICS_INCLUDE_PROVIDER_CONFIG_KEY']?.toLowerCase() === 'true'
+        });
+    }
+    return highCardinalityConfig;
+}
+
+/**
+ * Drops each high-cardinality dimension that is switched off, unless the caller wrapped it in alwaysSend().
+ */
+export function applyDimensionPolicy(dimensions?: Dimensions): Record<string, string | number> {
+    const out: Record<string, string | number> = {};
     if (!dimensions) {
-        return dimensions;
+        return out;
     }
-    if (!CARDINALITY_GATED_PROVIDER_CONFIG_KEY_METRICS.has(metricName)) {
-        return dimensions;
+    const config = highCardinalityDimensions();
+    for (const [key, value] of Object.entries(dimensions)) {
+        if (value instanceof AlwaysSent) {
+            out[key] = value.value;
+        } else if (config.get(key) !== false) {
+            out[key] = value;
+        }
     }
-    if (process.env['NANGO_METRICS_INCLUDE_PROVIDER_CONFIG_KEY']?.toLowerCase() === 'true') {
-        return dimensions;
-    }
-    const { providerConfigKey: _providerConfigKey, ...rest } = dimensions;
-    return rest;
+    return out;
 }
 
 export function increment(metricName: Types, value = 1, dimensions?: Dimensions): void {
     if (value === 0) {
         return;
     }
-    tracer.dogstatsd.increment(metricName, value, applyDimensionPolicy(metricName, dimensions) ?? {});
+    tracer.dogstatsd.increment(metricName, value, applyDimensionPolicy(dimensions));
 }
 
 export function decrement(metricName: Types, value = 1, dimensions?: Dimensions): void {
     if (value === 0) {
         return;
     }
-    tracer.dogstatsd.decrement(metricName, value, applyDimensionPolicy(metricName, dimensions) ?? {});
+    tracer.dogstatsd.decrement(metricName, value, applyDimensionPolicy(dimensions));
 }
 
 export function gauge(metricName: Types, value?: number, dimensions?: Dimensions): void {
-    tracer.dogstatsd.gauge(metricName, value ?? 1, applyDimensionPolicy(metricName, dimensions) ?? {});
+    tracer.dogstatsd.gauge(metricName, value ?? 1, applyDimensionPolicy(dimensions));
 }
 
 export function histogram(metricName: Types, value: number): void {
@@ -269,11 +288,11 @@ export function histogram(metricName: Types, value: number): void {
 }
 
 export function duration(metricName: Types, value: number, dimensions?: Dimensions): void {
-    tracer.dogstatsd.distribution(metricName, value, applyDimensionPolicy(metricName, dimensions) ?? {});
+    tracer.dogstatsd.distribution(metricName, value, applyDimensionPolicy(dimensions));
 }
 
 export function distribution(metricName: Types, value: number, dimensions?: Dimensions): void {
-    tracer.dogstatsd.distribution(metricName, value, applyDimensionPolicy(metricName, dimensions) ?? {});
+    tracer.dogstatsd.distribution(metricName, value, applyDimensionPolicy(dimensions));
 }
 
 const FLUSH_SETTLE_MS = 100;

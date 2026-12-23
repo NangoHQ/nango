@@ -23,7 +23,7 @@ export function useAccountApiKeys(enabled = true) {
 
 export function useCreateAccountApiKey() {
     const queryClient = useQueryClient();
-    return useMutation<CreateAccountApiKey['Success'], APIError, { display_name: string }>({
+    return useMutation<CreateAccountApiKey['Success'], APIError, CreateAccountApiKey['Body']>({
         mutationFn: async (body) => {
             const res = await apiFetch('/api/v1/account/api-keys', {
                 method: 'POST',

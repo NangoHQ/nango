@@ -1,3 +1,86 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-accounts` | Make account identities, contact information, custom fields and account ownership available as a replicated collection. | [Sync](/guides/syncs/sync-functions) |
+| `sync-canned-responses` | Make reusable canned response names and content available as a replicated collection. | [Sync](/guides/syncs/sync-functions) |
+| `sync-conversation-messages` | Make conversation messages, author references, delivery states and attachment links available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-conversations` | Make support conversations, lifecycle state, ownership, tags and satisfaction summaries available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-csat-surveys` | Make requested satisfaction surveys and their optional customer responses available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-custom-events` | Make current-model custom event identities, associated objects, payloads and processing states available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-custom-fields` | Make Atlas custom-field definitions available as records, including type, ownership, rules, and editing configuration. | [Sync](/guides/syncs/sync-functions) |
+| `sync-customers` | Make Atlas customer profiles, account relationships, custom-field values, and sender defaults available as customer records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-helpcenter-articles` | Make HelpCenter articles available with HTML content, category references, audience settings, and publication metadata, including drafts available to the connection. | [Sync](/guides/syncs/sync-functions) |
+| `sync-helpcenter-categories` | Make HelpCenter categories available as records with parent category references, titles, descriptions, and icons. | [Sync](/guides/syncs/sync-functions) |
+| `sync-session-recordings` | Make Atlas session recording metadata available as records with customer references, session instants, environment information, visited pages, and error counts. | [Sync](/guides/syncs/sync-functions) |
+| `sync-sidebars` | Make a configured Atlas conversation's email sidebars available as records with their messages and attachment references. | [Sync](/guides/syncs/sync-functions) |
+| `sync-sla-rules` | Make SLA rule configurations available as records, including response targets, applicability, ranking, and business alerts. | [Sync](/guides/syncs/sync-functions) |
+| `sync-tag-groups` | Make tag-group labels, colors and archive states available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-tags` | Make tag labels, tag-group associations, archive states and provider usage values available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-users` | Make Atlas user profiles and access levels available as records. Customer records and volatile presence are separate concepts. | [Sync](/guides/syncs/sync-functions) |
+| `sync-webhook-execution-logs` | Make webhook execution diagnostics available as records, including recorded requests, responses and retry state, excluding the standalone signing secret. | [Sync](/guides/syncs/sync-functions) |
+| `sync-webhooks` | Make webhook event definitions and their existing subscription configurations available as records, excluding subscription credentials. | [Sync](/guides/syncs/sync-functions) |
+| `sync-whatsapp-templates` | Make WhatsApp template content, review status and lifecycle timestamps available as records. | [Sync](/guides/syncs/sync-functions) |
+| `add-tags-to-conversation` | Associate one or more tags with one conversation without removing existing tags. New labels create tags when no existing label matches. | [Tool](/guides/tools/customize-tools) |
+| `create-canned-response` | Create a named reusable response without sending it to customers. | [Tool](/guides/tools/customize-tools) |
+| `create-conversation` | Create a customer-support conversation with initial messages, assignment, tags and priority. | [Tool](/guides/tools/customize-tools) |
+| `create-csat-response` | Record a customer's satisfaction response for a previously sent conversation survey. | [Tool](/guides/tools/customize-tools) |
+| `create-csat-survey-request` | Request scheduling of a CSAT survey for a closed conversation using company CSAT settings. | [Tool](/guides/tools/customize-tools) |
+| `create-custom-event` | Log a named custom event against an Atlas object with structured data and optional description and icon. | [Tool](/guides/tools/customize-tools) |
+| `create-custom-field` | Create a custom-field definition for customers, accounts, or tickets, including optional conditional rules and editing permissions. | [Tool](/guides/tools/customize-tools) |
+| `create-customer` | Create a customer profile with optional contact details, external identity, custom-field values, and default senders. | [Tool](/guides/tools/customize-tools) |
+| `create-customer-message` | Append an inbound customer-authored message to an existing support conversation. | [Tool](/guides/tools/customize-tools) |
+| `create-helpcenter-article` | Create a HelpCenter article as a draft from ordinary HTML content. | [Tool](/guides/tools/customize-tools) |
+| `create-sidebar` | Create a conversation's email sidebar with an initial message sent on behalf of an Atlas agent to explicit recipients. | [Tool](/guides/tools/customize-tools) |
+| `create-sla-rule` | Create an SLA rule with response targets, applicability criteria, and business notifications. | [Tool](/guides/tools/customize-tools) |
+| `create-tag` | Create a tag, optionally associating it with a tag group and choosing its initial archive state. | [Tool](/guides/tools/customize-tools) |
+| `create-tag-group` | Create a group for organizing tags, with a label, color and initial archive state. | [Tool](/guides/tools/customize-tools) |
+| `create-user` | Create an Atlas user with profile details and optional access levels. Access-level assignment may require administrative authority. | [Tool](/guides/tools/customize-tools) |
+| `delete-helpcenter-article` | Soft-delete a HelpCenter article. This is not documented as permanent deletion, and no restore operation is exposed here. | [Tool](/guides/tools/customize-tools) |
+| `get-account` | Retrieve an account by its Atlas identifier. | [Tool](/guides/tools/customize-tools) |
+| `get-canned-response` | Retrieve a reusable response by ID without sending it. | [Tool](/guides/tools/customize-tools) |
+| `get-conversation` | Retrieve a support conversation's state, assignment, tags and CSAT summary. | [Tool](/guides/tools/customize-tools) |
+| `get-custom-field` | Get a custom-field definition by its Atlas ID. | [Tool](/guides/tools/customize-tools) |
+| `get-customer` | Get one customer by Atlas customer ID. | [Tool](/guides/tools/customize-tools) |
+| `get-customer-by-identity` | Find one Atlas customer using an email address, phone number, or external user ID. | [Tool](/guides/tools/customize-tools) |
+| `get-helpcenter-article` | Get a HelpCenter article by Atlas ID or slug, including readable HTML content and publication metadata. | [Tool](/guides/tools/customize-tools) |
+| `get-session-recording-video` | Get a temporary video URL and expiration for a session recording, or report that no video is currently available. | [Tool](/guides/tools/customize-tools) |
+| `get-sla-rule` | Retrieve an SLA rule by its identifier, including its applicability and business alert settings. | [Tool](/guides/tools/customize-tools) |
+| `get-user` | Retrieve an Atlas user's profile and access levels by identifier. | [Tool](/guides/tools/customize-tools) |
+| `get-user-status` | Check whether an Atlas user is currently reported online. | [Tool](/guides/tools/customize-tools) |
+| `get-whatsapp-template-requirement` | Check whether a WhatsApp message to a customer currently requires a template, using Atlas's sending-window determination. | [Tool](/guides/tools/customize-tools) |
+| `list-accounts` | Browse one page of accounts and their contact and ownership fields. | [Tool](/guides/tools/customize-tools) |
+| `list-canned-responses` | Browse one page of reusable canned responses. | [Tool](/guides/tools/customize-tools) |
+| `list-conversation-activities` | Browse one page of state changes and other activities for a conversation. | [Tool](/guides/tools/customize-tools) |
+| `list-conversation-messages` | Browse one page of messages in a known conversation. | [Tool](/guides/tools/customize-tools) |
+| `list-conversations` | Browse one page of support conversations, optionally filtered by customer, assignment, state, subject and time. | [Tool](/guides/tools/customize-tools) |
+| `list-csat-surveys` | Browse one page of requested CSAT surveys with optional responses, filtered by customer, conversation, request time or response presence. | [Tool](/guides/tools/customize-tools) |
+| `list-custom-fields` | List one page of custom-field definitions, including validation rules and editing permissions. | [Tool](/guides/tools/customize-tools) |
+| `list-customer-messages` | Browse one page of messages across a customer's conversations, optionally filtered by sender side and time. | [Tool](/guides/tools/customize-tools) |
+| `list-customers` | List one page of Atlas customers with profile, account, and custom-field values. | [Tool](/guides/tools/customize-tools) |
+| `list-helpcenter-articles` | List one page of HelpCenter article summaries, optionally narrowed by category, status, or tags. Drafts are included by default. | [Tool](/guides/tools/customize-tools) |
+| `list-helpcenter-categories` | List one page of HelpCenter categories with parent references preserving their hierarchy. | [Tool](/guides/tools/customize-tools) |
+| `list-session-recordings` | List one page of session recordings, optionally filtered by customer identity, visited page, or start-time range. | [Tool](/guides/tools/customize-tools) |
+| `list-sidebars` | List a conversation's email sidebars and their messages, including sender, recipients, body, and attachment references. | [Tool](/guides/tools/customize-tools) |
+| `list-sla-rules` | Browse one page of configured SLA rules with their criteria and business alerts. | [Tool](/guides/tools/customize-tools) |
+| `list-tag-groups` | Return one page of tag groups and their color and archive settings. | [Tool](/guides/tools/customize-tools) |
+| `list-tags` | Browse one page of tags, including group associations, archive states and provider usage values. | [Tool](/guides/tools/customize-tools) |
+| `list-users` | Browse one page of Atlas users, optionally restricted by the provider's email filter. | [Tool](/guides/tools/customize-tools) |
+| `list-webhook-execution-logs` | Inspect one page of webhook execution attempts, requests, responses and retry state for delivery diagnostics. | [Tool](/guides/tools/customize-tools) |
+| `list-webhooks` | Inspect one page of webhook event definitions and their existing subscriptions without creating, renewing or changing delivery registrations. | [Tool](/guides/tools/customize-tools) |
+| `list-whatsapp-templates` | Browse one page of WhatsApp templates, including content, review status and lifecycle timestamps. | [Tool](/guides/tools/customize-tools) |
+| `remove-tag-from-conversation` | Remove one tag association from a conversation without deleting the tag itself. | [Tool](/guides/tools/customize-tools) |
+| `reply-conversation` | Send an agent-authored reply in an existing customer conversation, with optional CC recipients, attachments and channel context. | [Tool](/guides/tools/customize-tools) |
+| `search-helpcenter-articles` | Find one page of HelpCenter article summaries matching an Atlas keyword query, with optional category, tag, and publication filters. | [Tool](/guides/tools/customize-tools) |
+| `send-sidebar-message` | Send a new email message in an existing conversation sidebar on behalf of an Atlas agent. | [Tool](/guides/tools/customize-tools) |
+| `update-canned-response` | Partially modify a reusable response's name or content. | [Tool](/guides/tools/customize-tools) |
+| `update-conversation` | Partially modify conversation state, priority, assignment, subject, tags, snooze expiry or custom fields. | [Tool](/guides/tools/customize-tools) |
+| `update-custom-field` | Partially modify a custom-field definition, including rules, value type, activation, and editing permissions. | [Tool](/guides/tools/customize-tools) |
+| `update-customer` | Partially modify an existing customer's profile, custom-field values, or sender defaults. | [Tool](/guides/tools/customize-tools) |
+| `update-helpcenter-article` | Partially edit an article's title, category, HTML body, description, tags, or slug. | [Tool](/guides/tools/customize-tools) |
+| `update-sla-rule` | Partially modify an SLA rule while preserving omitted settings, including replacing its business alert collection when supplied. | [Tool](/guides/tools/customize-tools) |
+| `update-tag` | Replace a tag's label, group association and archive state while retaining its identity. | [Tool](/guides/tools/customize-tools) |
+| `update-tag-group` | Replace a tag group's editable label, color and archive state without changing its identity. | [Tool](/guides/tools/customize-tools) |
+| `update-user` | Partially update an Atlas user's profile or access levels, preserving omitted fields. Permission changes may require administrative authority. | [Tool](/guides/tools/customize-tools) |
+| `upsert-account` | Create or update an account matched by its external account key within the connected company. | [Tool](/guides/tools/customize-tools) |
+| `upsert-customer` | Create or update a customer using an explicit email, phone, or external-user match key, with optional account profile and alternate contact identities. | [Tool](/guides/tools/customize-tools) |

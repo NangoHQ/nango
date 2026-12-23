@@ -101,7 +101,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/bing-webmasters/syncs/sync-blocked-urls/f4ed10f2830ce0280019bddf4f081a64f098468c736356f63aa51ee443885d56.cjs",
+                "ts": "templates-zero/bing-webmasters/syncs/sync-blocked-urls/f4ed10f2830ce0280019bddf4f081a64f098468c736356f63aa51ee443885d56.ts"
+            }
         },
         {
             "type": "sync",
@@ -219,7 +223,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/bing-webmasters/syncs/sync-crawl-issues/7bf9c011c5b2b193eb9e63f8b8cecf6019574473d60f5774d03d61d6660e4a97.cjs",
+                "ts": "templates-zero/bing-webmasters/syncs/sync-crawl-issues/7bf9c011c5b2b193eb9e63f8b8cecf6019574473d60f5774d03d61d6660e4a97.ts"
+            }
         },
         {
             "type": "sync",
@@ -468,7 +476,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/bing-webmasters/syncs/sync-crawl-statistics/10ba71782c6f2882c2c42815b0cdb6342458f47ce37f5e225ab21e598323aa8d.cjs",
+                "ts": "templates-zero/bing-webmasters/syncs/sync-crawl-statistics/10ba71782c6f2882c2c42815b0cdb6342458f47ce37f5e225ab21e598323aa8d.ts"
+            }
         },
         {
             "type": "sync",
@@ -624,7 +636,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/bing-webmasters/syncs/sync-directory-url-info/3dc1623f2a24e8c4d815bca379139627e757907c8777772f3e9e9129e5408427.cjs",
+                "ts": "templates-zero/bing-webmasters/syncs/sync-directory-url-info/3dc1623f2a24e8c4d815bca379139627e757907c8777772f3e9e9129e5408427.ts"
+            }
         },
         {
             "type": "sync",
@@ -714,7 +730,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/bing-webmasters/syncs/sync-directory-url-traffic/e4100860015410cd68be725aa79066005ad393651571e7d733263fde1e65acb0.cjs",
+                "ts": "templates-zero/bing-webmasters/syncs/sync-directory-url-traffic/e4100860015410cd68be725aa79066005ad393651571e7d733263fde1e65acb0.ts"
+            }
         },
         {
             "type": "sync",
@@ -836,7 +856,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/bing-webmasters/syncs/sync-feeds/6a30d783a47db3c930cef6239e77200f9ad0e475e7e7746049fcc5018dbfff3a.cjs",
+                "ts": "templates-zero/bing-webmasters/syncs/sync-feeds/6a30d783a47db3c930cef6239e77200f9ad0e475e7e7746049fcc5018dbfff3a.ts"
+            }
         },
         {
             "type": "sync",
@@ -927,7 +951,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/bing-webmasters/syncs/sync-legacy-deep-link-algorithm-urls/0a48a4100bbb4ebf3917401afbcf922fd08aa6b31c775ca30a39d1b37cd94dd7.cjs",
+                "ts": "templates-zero/bing-webmasters/syncs/sync-legacy-deep-link-algorithm-urls/0a48a4100bbb4ebf3917401afbcf922fd08aa6b31c775ca30a39d1b37cd94dd7.ts"
+            }
         },
         {
             "type": "sync",
@@ -1030,7 +1058,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/bing-webmasters/syncs/sync-legacy-deep-links/2c2a4b622c34a644c1315313fd6530bf0cc4ec6bf475598b61fbbecd80fb4630.cjs",
+                "ts": "templates-zero/bing-webmasters/syncs/sync-legacy-deep-links/2c2a4b622c34a644c1315313fd6530bf0cc4ec6bf475598b61fbbecd80fb4630.ts"
+            }
         },
         {
             "type": "sync",
@@ -1105,7 +1137,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/bing-webmasters/syncs/sync-link-counts/e22afff9d5a6c8603c03b287450bf381e9abf9bf92e340a1e3f5acf36f2ad1fb.cjs",
+                "ts": "templates-zero/bing-webmasters/syncs/sync-link-counts/e22afff9d5a6c8603c03b287450bf381e9abf9bf92e340a1e3f5acf36f2ad1fb.ts"
+            }
         },
         {
             "type": "sync",
@@ -1214,7 +1250,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/bing-webmasters/syncs/sync-page-query-statistics/4b56093dec9164ce4b8c8fcf78b215105ee09d7de1d486dd83c2eb82144c8ebf.cjs",
+                "ts": "templates-zero/bing-webmasters/syncs/sync-page-query-statistics/4b56093dec9164ce4b8c8fcf78b215105ee09d7de1d486dd83c2eb82144c8ebf.ts"
+            }
         },
         {
             "type": "sync",
@@ -1311,7 +1351,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/bing-webmasters/syncs/sync-page-statistics/e3307198ebd37433664646293cf431865b40e690fc0a7caec8d9904f16dbd974.cjs",
+                "ts": "templates-zero/bing-webmasters/syncs/sync-page-statistics/e3307198ebd37433664646293cf431865b40e690fc0a7caec8d9904f16dbd974.ts"
+            }
         },
         {
             "type": "sync",
@@ -1423,7 +1467,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/bing-webmasters/syncs/sync-query-page-detail-statistics/792a4899315a6d223a9ab9294aa820856985a9c72eebafd7658fc4c7cbbb8db9.cjs",
+                "ts": "templates-zero/bing-webmasters/syncs/sync-query-page-detail-statistics/792a4899315a6d223a9ab9294aa820856985a9c72eebafd7658fc4c7cbbb8db9.ts"
+            }
         },
         {
             "type": "sync",
@@ -1533,7 +1581,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/bing-webmasters/syncs/sync-query-page-statistics/9ef350e987ac56df6a2b7a800581746a921663ca0d0e26e42bdd376920ae6621.cjs",
+                "ts": "templates-zero/bing-webmasters/syncs/sync-query-page-statistics/9ef350e987ac56df6a2b7a800581746a921663ca0d0e26e42bdd376920ae6621.ts"
+            }
         },
         {
             "type": "sync",
@@ -1623,7 +1675,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/bing-webmasters/syncs/sync-query-parameters/a21b0721956af00559f84055287c7f609811a586b5a1eb5a06e4bb4028a052a9.cjs",
+                "ts": "templates-zero/bing-webmasters/syncs/sync-query-parameters/a21b0721956af00559f84055287c7f609811a586b5a1eb5a06e4bb4028a052a9.ts"
+            }
         },
         {
             "type": "sync",
@@ -1718,7 +1774,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/bing-webmasters/syncs/sync-query-statistics/ca793e9be08a543c225ace50c7a727f05ea9c3ec0595dc821f6bbe3b7407f5e2.cjs",
+                "ts": "templates-zero/bing-webmasters/syncs/sync-query-statistics/ca793e9be08a543c225ace50c7a727f05ea9c3ec0595dc821f6bbe3b7407f5e2.ts"
+            }
         },
         {
             "type": "sync",
@@ -1811,7 +1871,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/bing-webmasters/syncs/sync-query-traffic-statistics/ddc9d854d8b0d7ac9b403d970eca956b7b31c156b80e3f01dbf3886600a31efd.cjs",
+                "ts": "templates-zero/bing-webmasters/syncs/sync-query-traffic-statistics/ddc9d854d8b0d7ac9b403d970eca956b7b31c156b80e3f01dbf3886600a31efd.ts"
+            }
         },
         {
             "type": "sync",
@@ -1929,7 +1993,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/bing-webmasters/syncs/sync-site-roles/6c4366bd86f71d195d277e19fe532c4396ada87b1d962a913f61c195b37de54f.cjs",
+                "ts": "templates-zero/bing-webmasters/syncs/sync-site-roles/6c4366bd86f71d195d277e19fe532c4396ada87b1d962a913f61c195b37de54f.ts"
+            }
         },
         {
             "type": "sync",
@@ -2011,7 +2079,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/bing-webmasters/syncs/sync-site-traffic-statistics/5a91b7dbbba8370adb0546b2a72df6dd549308973f105a7a73dcdfbe66376519.cjs",
+                "ts": "templates-zero/bing-webmasters/syncs/sync-site-traffic-statistics/5a91b7dbbba8370adb0546b2a72df6dd549308973f105a7a73dcdfbe66376519.ts"
+            }
         },
         {
             "type": "sync",
@@ -2069,7 +2141,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/bing-webmasters/syncs/sync-sites/0593d1d2a53700e4a929928b00edba0639160fb159338e24a230e8dd68ca7565.cjs",
+                "ts": "templates-zero/bing-webmasters/syncs/sync-sites/0593d1d2a53700e4a929928b00edba0639160fb159338e24a230e8dd68ca7565.ts"
+            }
         },
         {
             "type": "sync",
@@ -2156,7 +2232,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/bing-webmasters/syncs/sync-url-links/4f2931f9bbd1ddced12e0cb1446a015a85d9a62efe9d922a3a86b26d70c8de59.cjs",
+                "ts": "templates-zero/bing-webmasters/syncs/sync-url-links/4f2931f9bbd1ddced12e0cb1446a015a85d9a62efe9d922a3a86b26d70c8de59.ts"
+            }
         }
     ],
     "onEventScripts": {

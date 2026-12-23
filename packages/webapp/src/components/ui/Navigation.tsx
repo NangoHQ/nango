@@ -17,23 +17,47 @@ export const NavigationList: React.FC<React.ComponentProps<typeof TabsPrimitive.
     );
 };
 
-export const NavigationTrigger: React.FC<React.ComponentProps<typeof TabsPrimitive.Trigger>> = (props) => {
-    return (
-        <TabsPrimitive.Trigger
-            className={cn(
-                'w-full p-2.5 cursor-pointer text-text-secondary !text-body-medium-medium text-start rounded transition-colors hover:bg-state-hover hover:text-text-strong data-[state=active]:bg-state-hover data-[state=active]:text-text-strong focus-default',
-                // Horizontal
-                'data-[orientation=horizontal]:w-fit data-[orientation=horizontal]:h-full data-[orientation=horizontal]:px-3 data-[orientation=horizontal]:py-0.5',
-                // Disabled
-                'disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-transparent disabled:hover:text-text-secondary'
-            )}
-            {...props}
-        />
-    );
-};
+function blockWhenDisabled<E extends React.SyntheticEvent>(
+    disabled: boolean | undefined,
+    handler: ((event: E) => void) | undefined,
+    shouldBlock = (_event: E) => true
+) {
+    return (event: E) => {
+        handler?.(event);
+        if (disabled && shouldBlock(event)) {
+            event.preventDefault();
+        }
+    };
+}
+
+const isActivationKey = (event: React.KeyboardEvent) => event.key === 'Enter' || event.key === ' ';
+
+export const NavigationTrigger = React.forwardRef<HTMLButtonElement, React.ComponentProps<typeof TabsPrimitive.Trigger>>(
+    ({ disabled, onMouseDown, onKeyDown, onFocus, ...props }, ref) => {
+        return (
+            <TabsPrimitive.Trigger
+                ref={ref}
+                className={cn(
+                    'w-full p-2.5 cursor-pointer text-text-secondary !text-body-medium-medium text-start rounded transition-colors hover:bg-state-hover hover:text-text-strong data-[state=active]:bg-state-hover data-[state=active]:text-text-strong focus-default',
+                    // Horizontal
+                    'data-[orientation=horizontal]:w-fit data-[orientation=horizontal]:h-full data-[orientation=horizontal]:px-3 data-[orientation=horizontal]:py-0.5',
+                    // Disabled
+                    'aria-disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:hover:bg-transparent aria-disabled:hover:text-text-secondary'
+                )}
+                // A disabled tab stays focusable so keyboard users can reach it and its tooltip. Radix skips its own handlers once these prevent default.
+                aria-disabled={disabled || undefined}
+                onMouseDown={blockWhenDisabled(disabled, onMouseDown)}
+                onKeyDown={blockWhenDisabled(disabled, onKeyDown, isActivationKey)}
+                onFocus={blockWhenDisabled(disabled, onFocus)}
+                {...props}
+            />
+        );
+    }
+);
+NavigationTrigger.displayName = 'NavigationTrigger';
 
 export const NavigationContent: React.FC<React.ComponentProps<typeof TabsPrimitive.Content>> = (props) => {
-    return <TabsPrimitive.Content {...props} className={cn('focus:outline-none', props.className)} />;
+    return <TabsPrimitive.Content tabIndex={-1} {...props} className={cn('focus:outline-none', props.className)} />;
 };
 
 export interface NavigationProps extends Omit<React.ComponentProps<typeof TabsPrimitive.Root>, 'value' | 'onValueChange'> {

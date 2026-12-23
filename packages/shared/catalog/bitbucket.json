@@ -4230,7 +4230,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/bitbucket/syncs/branches/48752eb554dae3233e0bdf9a6f15f2bcf2c86c3258d6a1f3dc386c1c3d8d626b.cjs",
+                "ts": "templates-zero/bitbucket/syncs/branches/48752eb554dae3233e0bdf9a6f15f2bcf2c86c3258d6a1f3dc386c1c3d8d626b.ts"
+            }
         },
         {
             "type": "sync",
@@ -4307,7 +4311,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/bitbucket/syncs/commits/a26341e615b687efab3f2818ee12a7360138b81598401e343b289be175d93fdf.cjs",
+                "ts": "templates-zero/bitbucket/syncs/commits/a26341e615b687efab3f2818ee12a7360138b81598401e343b289be175d93fdf.ts"
+            }
         },
         {
             "type": "sync",
@@ -4445,7 +4453,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/bitbucket/syncs/pipelines/1d2d7654b25d4c1cc242997f577039fcc1bf91bc3b919b279923989e4b88bab7.cjs",
+                "ts": "templates-zero/bitbucket/syncs/pipelines/1d2d7654b25d4c1cc242997f577039fcc1bf91bc3b919b279923989e4b88bab7.ts"
+            }
         },
         {
             "type": "sync",
@@ -4521,7 +4533,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/bitbucket/syncs/pull-requests/2eada94af81928c30c590a6959d9e5625b1f671cd93cd8f0145eb0258119a904.cjs",
+                "ts": "templates-zero/bitbucket/syncs/pull-requests/2eada94af81928c30c590a6959d9e5625b1f671cd93cd8f0145eb0258119a904.ts"
+            }
         },
         {
             "type": "sync",
@@ -4615,7 +4631,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/bitbucket/syncs/repositories/d585cfcceba2e89f2082acd86a1c49df7a995174c43d2d4b409da5eff501c9d8.cjs",
+                "ts": "templates-zero/bitbucket/syncs/repositories/d585cfcceba2e89f2082acd86a1c49df7a995174c43d2d4b409da5eff501c9d8.ts"
+            }
         },
         {
             "type": "sync",
@@ -4682,7 +4702,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/bitbucket/syncs/tags/375ff677cfeb7c8a4f2c225b7512f78cb617c944276c6de229e4850fef7418ec.cjs",
+                "ts": "templates-zero/bitbucket/syncs/tags/375ff677cfeb7c8a4f2c225b7512f78cb617c944276c6de229e4850fef7418ec.ts"
+            }
         },
         {
             "type": "sync",
@@ -4750,7 +4774,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/bitbucket/syncs/workspace-members/e87a4de4d59187d89a93ee008f502de07c0bddd226a25f64df1334d2efd9b7e0.cjs",
+                "ts": "templates-zero/bitbucket/syncs/workspace-members/e87a4de4d59187d89a93ee008f502de07c0bddd226a25f64df1334d2efd9b7e0.ts"
+            }
         },
         {
             "type": "sync",
@@ -4809,7 +4837,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/bitbucket/syncs/workspaces/0c70329b596a53c49a7af4b176f3f3aba994bf66d74cfdedd5ead3918dd9c462.cjs",
+                "ts": "templates-zero/bitbucket/syncs/workspaces/0c70329b596a53c49a7af4b176f3f3aba994bf66d74cfdedd5ead3918dd9c462.ts"
+            }
         }
     ],
     "onEventScripts": {

@@ -3178,7 +3178,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/ninety-io/syncs/issues/e68452b255f3a4fbc317dd2c4d53d42f2310f642f8ef5e6104faabe54f645b79.cjs",
+                "ts": "templates-zero/ninety-io/syncs/issues/e68452b255f3a4fbc317dd2c4d53d42f2310f642f8ef5e6104faabe54f645b79.ts"
+            }
         },
         {
             "type": "sync",
@@ -3308,7 +3312,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/ninety-io/syncs/rocks/f7b58d5c987c8a953ac3056c1b7afb7d10ddbeb99946061faf56e2256bb9d552.cjs",
+                "ts": "templates-zero/ninety-io/syncs/rocks/f7b58d5c987c8a953ac3056c1b7afb7d10ddbeb99946061faf56e2256bb9d552.ts"
+            }
         },
         {
             "type": "sync",
@@ -3374,7 +3382,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/ninety-io/syncs/scorecard-kpis/dd290fd9e06a093c43ccde84e936b15771af1b229b77f735a0d52aa2a077aea4.cjs",
+                "ts": "templates-zero/ninety-io/syncs/scorecard-kpis/dd290fd9e06a093c43ccde84e936b15771af1b229b77f735a0d52aa2a077aea4.ts"
+            }
         },
         {
             "type": "sync",
@@ -3423,7 +3435,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/ninety-io/syncs/teams/ed0c7e4c95a65e631f021c5d25e915bbf30db73cf2e1076c8e56f58732d121fe.cjs",
+                "ts": "templates-zero/ninety-io/syncs/teams/ed0c7e4c95a65e631f021c5d25e915bbf30db73cf2e1076c8e56f58732d121fe.ts"
+            }
         },
         {
             "type": "sync",
@@ -3541,7 +3557,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/ninety-io/syncs/todos/49688f7d7dc6fc65ec9f3542b4070d9d79aa9b43ea6e35b1a4f64c6141658da5.cjs",
+                "ts": "templates-zero/ninety-io/syncs/todos/49688f7d7dc6fc65ec9f3542b4070d9d79aa9b43ea6e35b1a4f64c6141658da5.ts"
+            }
         }
     ],
     "onEventScripts": {

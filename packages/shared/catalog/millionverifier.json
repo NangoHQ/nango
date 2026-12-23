@@ -706,7 +706,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/millionverifier/syncs/bulk-files/98654ca769bc63cf26666607cd543561753598d6fa7b1a38865a16f3d5bde718.cjs",
+                "ts": "templates-zero/millionverifier/syncs/bulk-files/98654ca769bc63cf26666607cd543561753598d6fa7b1a38865a16f3d5bde718.ts"
+            }
         }
     ],
     "onEventScripts": {

@@ -1,3 +1,102 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-active-alerts` | Make active alert and triggered-condition records available with device and activity-series associations. | [Sync](/guides/syncs/sync-functions) |
+| `sync-activities` | Make NinjaOne activity log entries available as records, including device, system, user, and alert-related activity. | [Sync](/guides/syncs/sync-functions) |
+| `sync-antivirus-statuses` | Make reported antivirus product states available as device-linked records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-automation-scripts` | Make available automation-script catalog metadata accessible as records; script execution and source content are not implied. | [Sync](/guides/syncs/sync-functions) |
+| `sync-billing-accounts` | Make billing account identifiers, accounting codes, names and system-account flags available as a replicated dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-billing-agreements` | Make billing agreement identities, client associations and lifecycle states available as a replicated agreement catalog. | [Sync](/guides/syncs/sync-functions) |
+| `sync-billing-invoices` | Make invoice identities, client and agreement references, amounts, due dates and processing states available as a replicated invoice summary dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-computer-systems` | Make device-linked computer-system inventory available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-contacts` | Make NinjaOne contacts and their organization associations available as records, separate from user accounts. | [Sync](/guides/syncs/sync-functions) |
+| `sync-device-health` | Make device health summaries available as device-linked records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-devices` | Make device inventory available with identity, organization/location association, lifecycle, network addresses, and available OS and system details. | [Sync](/guides/syncs/sync-functions) |
+| `sync-groups` | Make saved-search groups available as records, without implying directory membership. | [Sync](/guides/syncs/sync-functions) |
+| `sync-knowledge-base-articles` | Sync knowledge base articles, including global and organization content, folder references, archive states and attachment metadata. | [Sync](/guides/syncs/sync-functions) |
+| `sync-last-logged-on-users` | Make device-reported last usernames and logon instants available as records, separate from NinjaOne accounts. | [Sync](/guides/syncs/sync-functions) |
+| `sync-locations` | Make locations across visible organizations available with their organization associations. | [Sync](/guides/syncs/sync-functions) |
+| `sync-organization-devices` | Make device summary records belonging to a configured organization available as a replicated dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-organization-documents` | Make visible organization documents and their template-defined field values available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-organization-end-users` | Make a configured organization's end-user identities, access states, roles, and device assignments available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-organization-locations` | Make locations belonging to a configured organization available as replicated records, including addresses and custom attributes. | [Sync](/guides/syncs/sync-functions) |
+| `sync-organizations` | Make organizations available with their supplied locations and policy mappings. | [Sync](/guides/syncs/sync-functions) |
+| `sync-os-patches` | Make device-associated OS patch report records available, limited to the source report rather than installed patch history. | [Sync](/guides/syncs/sync-functions) |
+| `sync-software` | Make device-installed software inventory available as device-associated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-ticket-boards` | Make available ticket board identities, display information, and any supplied column metadata available as reference records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-ticket-log-entries` | Make the log entries for a configured ticket available as records, including comments, event categories, tracked time, and structured event details. | [Sync](/guides/syncs/sync-functions) |
+| `sync-ticket-statuses` | Make ticket status identifiers and display names available as a reference dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-tickets` | Make tickets matching a configured ticket board available as a dataset, including their current fields, relationships, assignments, and form attributes. | [Sync](/guides/syncs/sync-functions) |
+| `sync-users` | Make NinjaOne user accounts available with subtype, security flags, role names when available, and technician/end-user device-access metadata. | [Sync](/guides/syncs/sync-functions) |
+| `batch-create-knowledge-base-articles` | Create up to 20 knowledge base articles in a single native multi-article request. | [Tool](/guides/tools/customize-tools) |
+| `batch-create-organization-documents` | Create up to 20 organization documents in one native batch and return the documents the provider reports as created. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-knowledge-base-articles` | Partially modify names and content for up to 20 existing knowledge base articles with a native multi-article update. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-organization-documents` | Partially update up to 20 organization documents in one native batch and return the updated records reported by the provider. | [Tool](/guides/tools/customize-tools) |
+| `create-contact` | Create a contact, optionally associated with an organization and a manager. | [Tool](/guides/tools/customize-tools) |
+| `create-device-maintenance-window` | Schedule a device maintenance window and explicitly choose which monitoring or automation features are disabled during it. | [Tool](/guides/tools/customize-tools) |
+| `create-end-user` | Create an end-user account with optional organization, manager, portal access, and invitation email. | [Tool](/guides/tools/customize-tools) |
+| `create-knowledge-base-article` | Create one knowledge base article from ordinary text and/or HTML in a chosen organization and folder. | [Tool](/guides/tools/customize-tools) |
+| `create-location` | Create a new location within an existing organization. | [Tool](/guides/tools/customize-tools) |
+| `create-organization` | Create an organization with optional initial locations, device approval mode, custom attributes, policy mappings, and settings copied from a template organization. | [Tool](/guides/tools/customize-tools) |
+| `create-organization-document` | Create one document for an organization using a document template and structured field values. | [Tool](/guides/tools/customize-tools) |
+| `create-ticket` | Create a ticket with its organization, form, status, optional initial description, assignments, relationships, and custom attributes. | [Tool](/guides/tools/customize-tools) |
+| `create-ticket-comment` | Create a public or internal ticket comment with text, HTML, tracked time, incident duplication, and optional file attachments. | [Tool](/guides/tools/customize-tools) |
+| `delete-contact` | Delete a contact record. Recovery and effects on other records are not documented; treat this as irreversible through these tools. | [Tool](/guides/tools/customize-tools) |
+| `delete-end-user` | Delete an end-user account. Recovery and related-record effects are undocumented; no restore is provided by these tools. | [Tool](/guides/tools/customize-tools) |
+| `get-billing-account` | Retrieve one billing account by its identifier. | [Tool](/guides/tools/customize-tools) |
+| `get-billing-agreement` | Retrieve a billing agreement's status, client, billing recipients, payment terms, schedule and associated products. | [Tool](/guides/tools/customize-tools) |
+| `get-billing-invoice` | Retrieve an invoice's totals, dates, lifecycle state and separately classified line items. | [Tool](/guides/tools/customize-tools) |
+| `get-contact` | Get one contact's identity, organization association, and contact details. | [Tool](/guides/tools/customize-tools) |
+| `get-device` | Retrieve a device's identity, organization, lifecycle, connectivity and available hardware or monitoring details. | [Tool](/guides/tools/customize-tools) |
+| `get-device-custom-fields` | Retrieve a device's custom-field values, optionally resolved through the definition scope hierarchy. | [Tool](/guides/tools/customize-tools) |
+| `get-end-user` | Get an end user's identity, contact information, organization, device access, invitation state, and security settings. | [Tool](/guides/tools/customize-tools) |
+| `get-knowledge-base-article` | Retrieve a knowledge base article's text, HTML, location, archive state and attachment metadata. | [Tool](/guides/tools/customize-tools) |
+| `get-organization` | Get one organization's information, including locations and node-role policy mappings. | [Tool](/guides/tools/customize-tools) |
+| `get-technician` | Get a technician's identity, contact details, administrator status, device assignments, invitation state, and security settings. | [Tool](/guides/tools/customize-tools) |
+| `get-ticket` | Get a ticket's current fields, assignments, relationships, description, and form attribute values by its identifier. | [Tool](/guides/tools/customize-tools) |
+| `list-active-alerts` | List currently active alerts and triggered conditions visible to the connection. | [Tool](/guides/tools/customize-tools) |
+| `list-activities` | List activity log entries in reverse chronological order, including device, user, alert-series, and script-specific activity. | [Tool](/guides/tools/customize-tools) |
+| `list-antivirus-statuses` | List antivirus product statuses reported by managed devices. | [Tool](/guides/tools/customize-tools) |
+| `list-automation-scripts` | List available automation scripts and their catalog metadata without executing them. | [Tool](/guides/tools/customize-tools) |
+| `list-billing-accounts` | List the billing accounts available to the connection. | [Tool](/guides/tools/customize-tools) |
+| `list-billing-agreements` | List billing agreements, optionally restricted by client, exact name, default status or catalog product. | [Tool](/guides/tools/customize-tools) |
+| `list-billing-invoices` | List billing invoices with optional client, agreement, creation-date and billing-period filters. | [Tool](/guides/tools/customize-tools) |
+| `list-board-tickets` | Read one page of tickets matching a board's conditions, with optional text criteria, additional filters, sorting, and selected columns. | [Tool](/guides/tools/customize-tools) |
+| `list-computer-systems` | List computer chassis and system inventory reported by devices. | [Tool](/guides/tools/customize-tools) |
+| `list-contacts` | List contacts and their organization associations and communication details. | [Tool](/guides/tools/customize-tools) |
+| `list-device-activities` | Read one page of a device's activity log with optional type, status, alert-series and time-window filters. | [Tool](/guides/tools/customize-tools) |
+| `list-device-alerts` | List a device's active alerts representing currently triggered conditions. | [Tool](/guides/tools/customize-tools) |
+| `list-device-health` | List device health summary records with optional health and device filters. | [Tool](/guides/tools/customize-tools) |
+| `list-device-os-patches` | List operating-system patches in the device's patch-management collection, optionally filtered by status, type and severity. | [Tool](/guides/tools/customize-tools) |
+| `list-device-software` | List software reported as installed on one device. | [Tool](/guides/tools/customize-tools) |
+| `list-device-software-patches` | List third-party software patch records for a device, with optional status, product, type and impact filters. | [Tool](/guides/tools/customize-tools) |
+| `list-devices` | List device inventory in brief or detailed form, including device identity, ownership, network information, and available system details. | [Tool](/guides/tools/customize-tools) |
+| `list-group-device-ids` | List device identifiers that currently match a NinjaOne group's criteria. | [Tool](/guides/tools/customize-tools) |
+| `list-groups` | List NinjaOne groups, which represent saved searches rather than user-membership groups. | [Tool](/guides/tools/customize-tools) |
+| `list-knowledge-base-articles` | List global or organization knowledge base articles with optional name filtering and archive inclusion. | [Tool](/guides/tools/customize-tools) |
+| `list-locations` | List a flat collection of locations across all organizations visible to the connection. | [Tool](/guides/tools/customize-tools) |
+| `list-organization-devices` | Return one page of devices belonging to an organization. | [Tool](/guides/tools/customize-tools) |
+| `list-organization-documents` | List organization documents and their field values, optionally filtered by organizations, templates, or document and template names. | [Tool](/guides/tools/customize-tools) |
+| `list-organization-end-users` | List end users belonging to one organization, including their roles. | [Tool](/guides/tools/customize-tools) |
+| `list-organization-locations` | List locations belonging to a known organization. | [Tool](/guides/tools/customize-tools) |
+| `list-organizations` | List organizations in brief or detailed form, including available locations and policy mappings. | [Tool](/guides/tools/customize-tools) |
+| `list-os-patches` | List the OS patch report described by NinjaOne as pending, failed, and rejected patches. This does not enumerate installed patch history. | [Tool](/guides/tools/customize-tools) |
+| `list-software` | List installed software inventory associated with devices, optionally restricted by installation date. | [Tool](/guides/tools/customize-tools) |
+| `list-ticket-boards` | List the ticketing boards available to the connection so a caller can select a board for ticket browsing. | [Tool](/guides/tools/customize-tools) |
+| `list-ticket-statuses` | List the ticket statuses available to the connection, including their identifiers and display names. | [Tool](/guides/tools/customize-tools) |
+| `list-users` | List NinjaOne users, optionally restricted to technicians or end users, with account-security, device-access, and role information when available. | [Tool](/guides/tools/customize-tools) |
+| `search-devices` | Find devices matching a name, logged-on username, IP address, or other NinjaOne-supported search term. | [Tool](/guides/tools/customize-tools) |
+| `send-alert-reset` | Reset a triggered alert or condition by its UID. This is an operational reset, not deletion of the monitored device. | [Tool](/guides/tools/customize-tools) |
+| `send-device-action` | Submit a built-in action for execution on one device. | [Tool](/guides/tools/customize-tools) |
+| `send-device-automation-script` | Submit an available automation script for execution on one device with optional parameters and execution credentials. | [Tool](/guides/tools/customize-tools) |
+| `send-device-reboot` | Send a normal or forced restart command to a device. The result establishes command acceptance, not restart completion. | [Tool](/guides/tools/customize-tools) |
+| `update-contact` | Partially update a contact's names, contact information, job title, or organization association. | [Tool](/guides/tools/customize-tools) |
+| `update-device` | Partially update device information, custom attributes, organization/location assignment, role, policy override, or warranty information. | [Tool](/guides/tools/customize-tools) |
+| `update-device-custom-fields` | Partially modify custom-field values on one device without replacing unspecified fields. | [Tool](/guides/tools/customize-tools) |
+| `update-end-user` | Partially update an end user's name, organization, manager, or full portal access. | [Tool](/guides/tools/customize-tools) |
+| `update-knowledge-base-article` | Partially modify an existing knowledge base article's name and/or content while preserving unspecified values. | [Tool](/guides/tools/customize-tools) |
+| `update-location` | Partially update an organization's location name, address, description, or custom attributes. | [Tool](/guides/tools/customize-tools) |
+| `update-organization` | Partially update an organization's name, description, custom attributes, or device approval mode. | [Tool](/guides/tools/customize-tools) |
+| `update-organization-document` | Partially update one organization document's name, description, or selected template field values. | [Tool](/guides/tools/customize-tools) |
+| `update-ticket` | Partially modify a ticket's fields, assignments, relationships, recipients, and custom attributes while preserving omitted fields. This does not add a comment. | [Tool](/guides/tools/customize-tools) |

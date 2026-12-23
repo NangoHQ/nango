@@ -1,3 +1,76 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-active-calls` | Make visible active calls available as records with parties, status and PBX observation timestamps. | [Sync](/guides/syncs/sync-functions) |
+| `sync-call-history` | Make historical call segments available with party references, answer state, duration and segment timing. | [Sync](/guides/syncs/sync-functions) |
+| `sync-chat-history` | Make chat-history view rows available with conversation, channel, participant and message context. | [Sync](/guides/syncs/sync-functions) |
+| `sync-chat-messages` | Make historical chat messages available with message identity, conversation references, sender information and text. | [Sync](/guides/syncs/sync-functions) |
+| `sync-contacts` | Make contacts visible to the connection available with names, organization, source and all documented phone fields. | [Sync](/guides/syncs/sync-functions) |
+| `sync-did-numbers` | Make the inbound DID inventory available with trunk references and key routing destinations. | [Sync](/guides/syncs/sync-functions) |
+| `sync-group-members` | Make group-member associations available across visible groups, retaining role rights and member directory references. | [Sync](/guides/syncs/sync-functions) |
+| `sync-groups` | Make PBX group inventory available with identity, local timezone, visibility and current hours state. | [Sync](/guides/syncs/sync-functions) |
+| `sync-queue-agents` | Make configured queue-to-agent assignments available as records, distinct from real-time login or presence. | [Sync](/guides/syncs/sync-functions) |
+| `sync-queues` | Make queue identities and principal routing settings available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-receptionists` | Make digital receptionist identities, prompt selections and keypad routing rules available as replicated configuration records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-recordings` | Make recording metadata, available transcripts, summaries and transcription states available as replicated records, without audio content. | [Sync](/guides/syncs/sync-functions) |
+| `sync-ring-groups` | Make ring-group directory records available with extension, name, strategy and registration state. | [Sync](/guides/syncs/sync-functions) |
+| `sync-users` | Make PBX user directory records available with identity, contact details, account availability and reported registration/profile state. Excludes authentication secrets. | [Sync](/guides/syncs/sync-functions) |
+| `batch-create-recording-transcriptions` | Request transcription for up to 20 recordings using one native action. Returns aggregate acknowledgment only, not per-recording processing outcomes. | [Tool](/guides/tools/customize-tools) |
+| `cancel-call` | Request termination of one active call. This interrupts the conversation and cannot resume that same call. | [Tool](/guides/tools/customize-tools) |
+| `create-call` | Ask the PBX to initiate a call from a user extension to a dialable destination, optionally selecting a contact/device or requesting 3CX test-call mode. Returns the PBX's call-control result, not a promise that either party answered. | [Tool](/guides/tools/customize-tools) |
+| `create-contact` | Create a PBX contact with names, organization details and phone numbers, subject to the connection's address-book authority. | [Tool](/guides/tools/customize-tools) |
+| `create-group` | Create a PBX group with directory identity and optional language, timezone, visibility and transcription settings. Administrative authority may be required. | [Tool](/guides/tools/customize-tools) |
+| `create-queue` | Create a call queue with its extension number, agent assignments, and initial routing settings. Requires authority to administer call routing. | [Tool](/guides/tools/customize-tools) |
+| `create-receptionist` | Create a digital receptionist (IVR) with a dialable number, prompt, and keypad forwarding rules. Requires call-routing administration rights. | [Tool](/guides/tools/customize-tools) |
+| `create-recording-transcription` | Request provider transcription processing for one recording. Returns request acknowledgment, not a completed transcript. | [Tool](/guides/tools/customize-tools) |
+| `create-ring-group` | Create a ring group with an extension number, ordered membership, ringing strategy, and optional voicemail, paging and routing settings. Requires PBX provisioning authority. | [Tool](/guides/tools/customize-tools) |
+| `create-user` | Provision a PBX user with an extension number, directory details and optional voicemail, recording, security and group settings. Requires user-provisioning authority. | [Tool](/guides/tools/customize-tools) |
+| `delete-contact` | Delete one PBX contact. The API does not document recovery or restoration. | [Tool](/guides/tools/customize-tools) |
+| `delete-group` | Delete one PBX group. Recovery and effects on member associations are not documented; administrative authority may be required. | [Tool](/guides/tools/customize-tools) |
+| `delete-queue` | Delete a queue configuration from the PBX. This removes its call-routing resource, not the agent user accounts; recovery is not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-receptionist` | Delete a digital receptionist and its IVR configuration. Recovery is not documented; this is not deletion of a human user. | [Tool](/guides/tools/customize-tools) |
+| `delete-ring-group` | Delete a ring-group entity from the PBX. Recovery and effects on references are not documented; treat this as non-recoverable through these tools. | [Tool](/guides/tools/customize-tools) |
+| `delete-user` | Delete a user entity from the PBX. Restoration and retention of associated data are not documented; treat this as non-recoverable through these tools. | [Tool](/guides/tools/customize-tools) |
+| `download-recording` | Download the original audio content for one recording as exact bytes encoded in base64. | [Tool](/guides/tools/customize-tools) |
+| `get-call-quality-report` | Get call-quality diagnostics for a known CDR and its source/destination context. | [Tool](/guides/tools/customize-tools) |
+| `get-contact` | Get one contact by its PBX identifier. | [Tool](/guides/tools/customize-tools) |
+| `get-group` | Get a PBX group's identity, schedule, call-handling configuration and administrative properties. | [Tool](/guides/tools/customize-tools) |
+| `get-my-user` | Get the PBX user associated with the connection and its profile, presence, queue, voicemail and recording settings. | [Tool](/guides/tools/customize-tools) |
+| `get-queue` | Get a queue's identity, member assignments, and principal routing settings. | [Tool](/guides/tools/customize-tools) |
+| `get-receptionist` | Get a digital receptionist's identity, prompts, mode and keypad forwarding rules. | [Tool](/guides/tools/customize-tools) |
+| `get-recording` | Get one recording's metadata and available transcription by its known identifier. | [Tool](/guides/tools/customize-tools) |
+| `get-ring-group` | Get a ring group's identity, ringing, voicemail, paging, and routing configuration. | [Tool](/guides/tools/customize-tools) |
+| `get-user` | Get a user's directory identity and operational configuration by ID or exact extension number, without returning authentication secrets. | [Tool](/guides/tools/customize-tools) |
+| `list-abandoned-queue-calls` | Retrieve one page of abandoned queue-call report rows for a period and selected queue numbers. | [Tool](/guides/tools/customize-tools) |
+| `list-active-calls` | List one page of calls currently visible to the connection. | [Tool](/guides/tools/customize-tools) |
+| `list-call-history` | List one page of historical call segments, with source, destination, timing and answer information. | [Tool](/guides/tools/customize-tools) |
+| `list-call-logs` | Retrieve one page of call-log report rows with source, destination, outcome and call-time selection controls. | [Tool](/guides/tools/customize-tools) |
+| `list-chat-history` | List one page of chat-history view records, including conversation, channel and participant information. | [Tool](/guides/tools/customize-tools) |
+| `list-chat-messages` | List one page of historical chat messages with sender and conversation references. | [Tool](/guides/tools/customize-tools) |
+| `list-contacts` | List one page of contacts visible to the connection, optionally using a provider phrase search. | [Tool](/guides/tools/customize-tools) |
+| `list-did-numbers` | List one page of direct inward dialing numbers with trunk references and inbound routing destinations. | [Tool](/guides/tools/customize-tools) |
+| `list-extension-statistics` | Retrieve one page of extension call statistics for a period, extension selector and call-area code. | [Tool](/guides/tools/customize-tools) |
+| `list-group-members` | List one page of group membership records with member identities, role rights and transcription settings. | [Tool](/guides/tools/customize-tools) |
+| `list-groups` | List one page of PBX groups with directory numbers and basic configuration state. | [Tool](/guides/tools/customize-tools) |
+| `list-inbound-calls` | Retrieve one page of inbound-call report rows for a period and selected trunks. | [Tool](/guides/tools/customize-tools) |
+| `list-outbound-calls` | Retrieve one page of outbound-call report rows for a period and selected trunks, including outcome and provider cost. | [Tool](/guides/tools/customize-tools) |
+| `list-queue-agent-statistics` | Retrieve one page of per-agent queue statistics for selected queues and a reporting period. | [Tool](/guides/tools/customize-tools) |
+| `list-queue-agents` | Browse one page of agent assignments in a queue. | [Tool](/guides/tools/customize-tools) |
+| `list-queue-performance-overview` | Retrieve one page of queue performance overview rows with queue and extension call counts. | [Tool](/guides/tools/customize-tools) |
+| `list-queues` | Browse one page of queues, optionally matching a search phrase or exact extension number. | [Tool](/guides/tools/customize-tools) |
+| `list-receptionists` | Browse one page of digital receptionists, optionally matching a phrase or exact extension number. | [Tool](/guides/tools/customize-tools) |
+| `list-recordings` | Browse one page of recording metadata and available transcription text. | [Tool](/guides/tools/customize-tools) |
+| `list-ring-group-members` | List one page of directory members belonging to a ring group. | [Tool](/guides/tools/customize-tools) |
+| `list-ring-groups` | List one page of ring groups, optionally matching a search phrase. | [Tool](/guides/tools/customize-tools) |
+| `list-user-activity` | Retrieve one page of user-activity interval counts for a reporting timezone, group and extensions. | [Tool](/guides/tools/customize-tools) |
+| `list-user-groups` | List one page of a user's departmental group memberships, including membership and group rights. These groups are not ring groups. | [Tool](/guides/tools/customize-tools) |
+| `list-users` | List one page of PBX users, optionally matching a provider search phrase. | [Tool](/guides/tools/customize-tools) |
+| `search-contacts-by-number` | Find one page of contacts using the PBX's native number-matching function. | [Tool](/guides/tools/customize-tools) |
+| `update-contact` | Partially modify an existing contact without intentionally replacing unspecified details. | [Tool](/guides/tools/customize-tools) |
+| `update-group` | Partially update PBX group settings, including local hours, call-handling modes, routing destinations, role rights, holidays and tenant administration properties. Sensitive settings require appropriate PBX authority. | [Tool](/guides/tools/customize-tools) |
+| `update-my-user` | Partially update the connection-associated PBX user's profile, queue state, voicemail, recording, security and integration preferences, subject to PBX permissions. | [Tool](/guides/tools/customize-tools) |
+| `update-queue` | Partially modify a queue's live routing, agent and manager assignments, recording policy, or prompts. Requires call-routing administration rights. | [Tool](/guides/tools/customize-tools) |
+| `update-receptionist` | Partially change an existing digital receptionist's prompts, mode and forwarding rules. Changes affect live call routing and require administration rights. | [Tool](/guides/tools/customize-tools) |
+| `update-ring-group` | Partially update an existing ring group's identity, ordered membership, strategy, routing, voicemail, or paging settings. Requires PBX provisioning authority. | [Tool](/guides/tools/customize-tools) |
+| `update-user` | Partially update directory, account, presence/queue, voicemail, recording, security and integration settings for an existing PBX user. Administrative settings require appropriate PBX authority. | [Tool](/guides/tools/customize-tools) |

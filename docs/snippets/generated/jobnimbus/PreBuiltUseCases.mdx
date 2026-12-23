@@ -1,3 +1,105 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-activities` | Make account activity records available with note content, category names, record relationships, lifecycle state and creation/update instants. | [Sync](/guides/syncs/sync-functions) |
+| `sync-activity-types` | Make visible activity categories available as records, preserving system and archived classifications. | [Sync](/guides/syncs/sync-functions) |
+| `sync-budgets` | Make account budget records available using a provisional identity, job-reference and lifecycle model, without guessing undocumented financial units. | [Sync](/guides/syncs/sync-functions) |
+| `sync-companies` | Make the connected user's company memberships and company-context metadata available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-contacts` | Make account contact records available with names, workflow, contact channels, addresses, and audit instants. | [Sync](/guides/syncs/sync-functions) |
+| `sync-conversations` | Make the caller's accessible text-messaging conversations available with endpoints, assignment, record association, preview, and read metadata. | [Sync](/guides/syncs/sync-functions) |
+| `sync-estimates` | Make legacy estimate identities, status, amounts, line items and relationships available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-file-attachments` | Make attachment metadata, privacy, category and related-record associations available as replicated records, without copying file bytes. | [Sync](/guides/syncs/sync-functions) |
+| `sync-invoices` | Make invoice identities, statuses, dates, financial balances, line items and relationships available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-jobs` | Make JobNimbus job identity, workflow, status, address and geographic information available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-material-orders` | Make material order records available with their line items, assignments, relationships, status, and totals. | [Sync](/guides/syncs/sync-functions) |
+| `sync-messages` | Make messages and system events from the caller's accessible conversations available with text, media metadata, origin, schedule, and delivery state. | [Sync](/guides/syncs/sync-functions) |
+| `sync-payments` | Make recorded payment records available with amounts, payment references, relationships, notes, and available payment/record dates. | [Sync](/guides/syncs/sync-functions) |
+| `sync-products` | Make catalog products available as replicated records with pricing units, supplier links, availability, and audit fields. | [Sync](/guides/syncs/sync-functions) |
+| `sync-sending-phone-numbers` | Make the company's active texting-line records available in the connected user's context, including user and company default flags. | [Sync](/guides/syncs/sync-functions) |
+| `sync-tasks` | Make task records available with schedule, completion, type, ownership, relationships, and lifecycle state. | [Sync](/guides/syncs/sync-functions) |
+| `sync-users` | Make the account's user directory available as records keyed by each user's contact jnid, retaining active and disabled state. | [Sync](/guides/syncs/sync-functions) |
+| `sync-work-orders` | Make work order records available with line items, assignments, status, totals, and distinct timed and all-day schedules. | [Sync](/guides/syncs/sync-functions) |
+| `archive-conversation` | Move a conversation into its archived lifecycle state without deleting its messages. | [Tool](/guides/tools/customize-tools) |
+| `batch-create-activities` | Create up to 50 activities in one native all-or-nothing request, with optional historical timestamps and creator names. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-conversation-read-states` | Mark up to 100 conversations read or unread for the caller with individual provider outcomes. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-conversations` | Update assignment, primary record, or archived state for up to 100 conversations, returning each provider-reported outcome. | [Tool](/guides/tools/customize-tools) |
+| `cancel-multipart-upload` | Abort an unfinished multipart upload using its session reference; this is not deletion of an existing completed attachment. | [Tool](/guides/tools/customize-tools) |
+| `cancel-scheduled-message` | Cancel an unsent scheduled message before it sends. This does not recall a sent message. | [Tool](/guides/tools/customize-tools) |
+| `create-activity` | Log an activity on a primary record, with optional related records and privacy controls. | [Tool](/guides/tools/customize-tools) |
+| `create-activity-note` | Log a name-based activity note on a known primary record, optionally with a historical creation instant. | [Tool](/guides/tools/customize-tools) |
+| `create-activity-type` | Create an account activity type, or return the existing type when its name already exists. Requires access to account settings. | [Tool](/guides/tools/customize-tools) |
+| `create-contact` | Create a contact in a configured workflow and status with ordinary contact and address fields. | [Tool](/guides/tools/customize-tools) |
+| `create-conversation` | Get the conversation for an agent/contact phone-number pair, creating it if none exists, without sending a message. | [Tool](/guides/tools/customize-tools) |
+| `create-custom-field` | Create a custom field in account settings, returning the existing configuration if the name already exists. | [Tool](/guides/tools/customize-tools) |
+| `create-estimate` | Create a legacy estimate with line items, related records, status and optional source-system timestamps. | [Tool](/guides/tools/customize-tools) |
+| `create-file-type` | Create an account file category or return the existing category with that name. Requires account-settings access. | [Tool](/guides/tools/customize-tools) |
+| `create-invoice` | Create an invoice with typed line items, relationships, status and optional source timestamps. | [Tool](/guides/tools/customize-tools) |
+| `create-job` | Create a job in an existing account workflow and status, optionally associating a primary contact and geographic coordinates. | [Tool](/guides/tools/customize-tools) |
+| `create-lead-source` | Create a lead source in account settings for attributing incoming business. | [Tool](/guides/tools/customize-tools) |
+| `create-location` | Create an account business location or return an existing location with that name. Requires account-settings access. | [Tool](/guides/tools/customize-tools) |
+| `create-material-order` | Create a material order with line items, related records, owners, and an optional initial status. Creation does not establish supplier transmission or delivery. | [Tool](/guides/tools/customize-tools) |
+| `create-multipart-upload` | Create a multipart upload session for externally transferred file content and return the ordered part upload URLs. This does not upload or finalize the file. | [Tool](/guides/tools/customize-tools) |
+| `create-payment` | Create a recorded payment associated with existing business records. This is not a card-charge or funds-transfer tool. | [Tool](/guides/tools/customize-tools) |
+| `create-product` | Create a named catalog product with units of measure and supplier links. | [Tool](/guides/tools/customize-tools) |
+| `create-product-replacement` | Hide an existing product and create its replacement under a new ID in one provider transaction. Requires settings authority. | [Tool](/guides/tools/customize-tools) |
+| `create-task` | Create a scheduled task using an account-defined task type, with optional description, owners, completion state, and related contacts or jobs. | [Tool](/guides/tools/customize-tools) |
+| `create-task-type` | Create an account task type or return an existing type with that name. Requires account-settings access. | [Tool](/guides/tools/customize-tools) |
+| `create-work-order` | Create a work order with line items, related contacts or jobs, owners, status, and optional timed or all-day scheduling. | [Tool](/guides/tools/customize-tools) |
+| `create-workflow` | Create an account workflow for a record type, or return an existing workflow according to JobNimbus matching. Requires account-settings access. | [Tool](/guides/tools/customize-tools) |
+| `create-workflow-status` | Create a status within an existing account workflow. Requires account-settings access. | [Tool](/guides/tools/customize-tools) |
+| `delete-activity` | Delete one editable activity. No restoration mechanism or recoverability guarantee is documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-product` | Delete an editable catalog product. The documentation does not establish whether deletion is recoverable. | [Tool](/guides/tools/customize-tools) |
+| `export-products` | Obtain the provider's product catalog CSV for use outside JobNimbus. | [Tool](/guides/tools/customize-tools) |
+| `get-account-settings` | Retrieve the account's workflow, status, file type, task type, activity type and lead source configuration. | [Tool](/guides/tools/customize-tools) |
+| `get-activity` | Retrieve one activity by its identifier, including content, category, relationships and editing restrictions. | [Tool](/guides/tools/customize-tools) |
+| `get-contact` | Get a contact's identity, workflow, contact details, address, and geographic position. | [Tool](/guides/tools/customize-tools) |
+| `get-conversation` | Get one text-messaging conversation, including assignment, preview, record association, and read state. | [Tool](/guides/tools/customize-tools) |
+| `get-conversation-counts` | Get the provider's per-tab unread counts for the caller, without inventing total conversation counts. | [Tool](/guides/tools/customize-tools) |
+| `get-estimate` | Get a legacy estimate's line items, related records, status and financial amounts. | [Tool](/guides/tools/customize-tools) |
+| `get-file-attachment` | Get an attachment's metadata and any content-access or thumbnail URL the provider returns. | [Tool](/guides/tools/customize-tools) |
+| `get-invoice` | Get an invoice's line items, related records, dates, status and financial balances. | [Tool](/guides/tools/customize-tools) |
+| `get-job` | Get a job's identity, workflow, contact, location and lifecycle details. | [Tool](/guides/tools/customize-tools) |
+| `get-material-order` | Retrieve a material order, including its line items, assignments, relationships, status, and totals. | [Tool](/guides/tools/customize-tools) |
+| `get-message` | Get one message or system event from a known conversation, including media and delivery status. | [Tool](/guides/tools/customize-tools) |
+| `get-product` | Get a catalog product including unit pricing, supplier links, editability, and audit information. | [Tool](/guides/tools/customize-tools) |
+| `get-task` | Retrieve a task's title, description, schedule, completion state, type, owners, and related records. | [Tool](/guides/tools/customize-tools) |
+| `get-work-order` | Retrieve a work order with line items, status, owners, relationships, totals, and timed or all-day scheduling. | [Tool](/guides/tools/customize-tools) |
+| `import-file-from-url` | Create an attachment from an existing publicly accessible image URL using JobNimbus's deprecated URL-import facility. | [Tool](/guides/tools/customize-tools) |
+| `list-account-activities` | Read one page of the account-wide activity feed, optionally restricted to a creation-time interval. | [Tool](/guides/tools/customize-tools) |
+| `list-activities` | Retrieve one page of activities filtered by primary record, creator, or both, with category and relationship-depth choices. | [Tool](/guides/tools/customize-tools) |
+| `list-activity-types` | List activity categories visible to the connection, including their system and archived flags. | [Tool](/guides/tools/customize-tools) |
+| `list-budgets` | Retrieve the account budget collection as one provider response, using a provisional budget record model pending legacy response validation. | [Tool](/guides/tools/customize-tools) |
+| `list-companies` | List companies available to the connected user, including primary/current indicators and branding. | [Tool](/guides/tools/customize-tools) |
+| `list-contacts` | List one page of account contacts, optionally constrained by creation-time range. | [Tool](/guides/tools/customize-tools) |
+| `list-conversations` | List the caller's text-messaging conversations for one tab with optional assignment, record, and phone filters. | [Tool](/guides/tools/customize-tools) |
+| `list-estimates` | List one page of legacy estimates with status and financial summaries. | [Tool](/guides/tools/customize-tools) |
+| `list-file-attachments` | List file attachment metadata for the account. | [Tool](/guides/tools/customize-tools) |
+| `list-invoices` | List one page of invoices with status and balance information. | [Tool](/guides/tools/customize-tools) |
+| `list-jobs` | List one page of jobs, optionally restricted by creation time. | [Tool](/guides/tools/customize-tools) |
+| `list-material-orders` | Browse one provider page of material orders with their statuses and line items. | [Tool](/guides/tools/customize-tools) |
+| `list-messages` | List one conversation's messages and optional system events, including scheduling and delivery status. | [Tool](/guides/tools/customize-tools) |
+| `list-payments` | Browse one provider page of recorded payments, including amounts and related business record references when available. | [Tool](/guides/tools/customize-tools) |
+| `list-products` | Browse one page of catalog products with optional catalog filters. | [Tool](/guides/tools/customize-tools) |
+| `list-sending-phone-numbers` | List the company's active texting lines for the connected user and return the effective default sending number. | [Tool](/guides/tools/customize-tools) |
+| `list-tasks` | Browse one provider page of tasks with schedule, completion, ownership, and related record references. | [Tool](/guides/tools/customize-tools) |
+| `list-units-of-measurement` | List measurement codes available for account product and quantity configuration. | [Tool](/guides/tools/customize-tools) |
+| `list-users` | List the account's team members, including their contact identifiers and active or disabled status. | [Tool](/guides/tools/customize-tools) |
+| `list-work-orders` | Browse one page of work orders with scheduling, assignments, status, line items, and an account total. | [Tool](/guides/tools/customize-tools) |
+| `reply-conversation` | Send or schedule a response in an existing conversation using its existing business and contact phone endpoints. | [Tool](/guides/tools/customize-tools) |
+| `restore-conversation` | Return an archived conversation to the provider's active lifecycle state. | [Tool](/guides/tools/customize-tools) |
+| `send-message` | Send or schedule a new text message to a contact phone number from a business number, resolving its conversation automatically. | [Tool](/guides/tools/customize-tools) |
+| `update-activity` | Partially update an editable activity's content, category, action, privacy or complete related-record collection without moving its primary record. | [Tool](/guides/tools/customize-tools) |
+| `update-contact` | Partially modify an existing contact's name and address, preserving omitted fields. | [Tool](/guides/tools/customize-tools) |
+| `update-conversation` | Partially change conversation assignment or its primary business-record association. | [Tool](/guides/tools/customize-tools) |
+| `update-conversation-read-state` | Mark one conversation read or unread for the connected caller. | [Tool](/guides/tools/customize-tools) |
+| `update-estimate` | Partially modify a legacy estimate, replacing supplied line-item and relationship collections while preserving omitted fields. | [Tool](/guides/tools/customize-tools) |
+| `update-file-upload-status` | Explicitly complete a single-part file upload and optionally request its thumbnail URL immediately. | [Tool](/guides/tools/customize-tools) |
+| `update-invoice` | Partially modify an invoice, replacing supplied line-item and relationship collections while preserving omitted data. | [Tool](/guides/tools/customize-tools) |
+| `update-job` | Partially modify a job's name, workflow, status, primary contact or geographic coordinates while preserving fields not supplied. | [Tool](/guides/tools/customize-tools) |
+| `update-material-order` | Partially modify a material order's lines, assignments, status, or notes while preserving omitted fields. | [Tool](/guides/tools/customize-tools) |
+| `update-product` | Modify selected product details, pricing units, supplier links, or availability while preserving omitted fields. | [Tool](/guides/tools/customize-tools) |
+| `update-scheduled-message` | Change an unsent scheduled message's text or scheduled-send instant without recreating it. | [Tool](/guides/tools/customize-tools) |
+| `update-task` | Partially modify a task's content, schedule, type, completion, priority, or assignments while preserving omitted values. | [Tool](/guides/tools/customize-tools) |
+| `update-work-order` | Partially modify work order line items, assignments, status, or scheduling while preserving omitted fields. | [Tool](/guides/tools/customize-tools) |
+| `upload-file` | Upload a small file and associate it with jobs or contacts, accepting ordinary text or exact binary bytes. | [Tool](/guides/tools/customize-tools) |

@@ -87,7 +87,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/salescaptain/syncs/sync-accounts/34f7b781dcbda6096e92febc74c41bc93737fde90fb6a832c786325c85284520.cjs",
+                "ts": "templates-zero/salescaptain/syncs/sync-accounts/34f7b781dcbda6096e92febc74c41bc93737fde90fb6a832c786325c85284520.ts"
+            }
         },
         {
             "type": "sync",
@@ -150,7 +154,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/salescaptain/syncs/sync-companies/6c127491769c3beaf9a752ef91ca5e62b43c04031d9b1ccda3bf6e8d792ed97e.cjs",
+                "ts": "templates-zero/salescaptain/syncs/sync-companies/6c127491769c3beaf9a752ef91ca5e62b43c04031d9b1ccda3bf6e8d792ed97e.ts"
+            }
         },
         {
             "type": "sync",
@@ -271,7 +279,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/salescaptain/syncs/sync-contacts/a808109a8bac52db57dae69d9ee82a6f49ab0160e404f8b043b6e908730a55f6.cjs",
+                "ts": "templates-zero/salescaptain/syncs/sync-contacts/a808109a8bac52db57dae69d9ee82a6f49ab0160e404f8b043b6e908730a55f6.ts"
+            }
         },
         {
             "type": "sync",
@@ -339,7 +351,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/salescaptain/syncs/sync-conversation-profiles/df6729f3e9b2c9b8e82c962577df4c11877b29398d9e13eaa2cb46857c74d1b1.cjs",
+                "ts": "templates-zero/salescaptain/syncs/sync-conversation-profiles/df6729f3e9b2c9b8e82c962577df4c11877b29398d9e13eaa2cb46857c74d1b1.ts"
+            }
         },
         {
             "type": "sync",
@@ -485,7 +501,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/salescaptain/syncs/sync-conversations/f997a0d61f00a92ad0eccdd10fe658b2d7c99077cec635262e8bfd847bea87ec.cjs",
+                "ts": "templates-zero/salescaptain/syncs/sync-conversations/f997a0d61f00a92ad0eccdd10fe658b2d7c99077cec635262e8bfd847bea87ec.ts"
+            }
         },
         {
             "type": "sync",
@@ -580,7 +600,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/salescaptain/syncs/sync-custom-fields/34f81e906a5cdfdb6f8ef74557630009c0a05a9a892957f89df59390652b31c3.cjs",
+                "ts": "templates-zero/salescaptain/syncs/sync-custom-fields/34f81e906a5cdfdb6f8ef74557630009c0a05a9a892957f89df59390652b31c3.ts"
+            }
         },
         {
             "type": "sync",
@@ -771,7 +795,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/salescaptain/syncs/sync-messages/67ef965618c0664becbb28665d737b156b49fde4a9a6c70b7fe7e8f998d81a06.cjs",
+                "ts": "templates-zero/salescaptain/syncs/sync-messages/67ef965618c0664becbb28665d737b156b49fde4a9a6c70b7fe7e8f998d81a06.ts"
+            }
         },
         {
             "type": "sync",
@@ -864,7 +892,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/salescaptain/syncs/sync-sms-templates/db773d370b68e83b0a96442236d977705253d3839e0db787e329556c2508a67f.cjs",
+                "ts": "templates-zero/salescaptain/syncs/sync-sms-templates/db773d370b68e83b0a96442236d977705253d3839e0db787e329556c2508a67f.ts"
+            }
         },
         {
             "type": "sync",
@@ -935,7 +967,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/salescaptain/syncs/sync-tags/ff3024986823b77e0abcb26268e6c9cdea3f39f3a24504cc3ef8a8a7bb7efd4c.cjs",
+                "ts": "templates-zero/salescaptain/syncs/sync-tags/ff3024986823b77e0abcb26268e6c9cdea3f39f3a24504cc3ef8a8a7bb7efd4c.ts"
+            }
         }
     ],
     "onEventScripts": {

@@ -23,8 +23,19 @@ export type PostDeployConfirmation = ApiEndpoint<{
         jsonSchema?: JSONSchema7 | undefined;
         sdkVersion?: string | undefined;
     };
+    Error: ApiError<'custom_code_not_enabled'>;
     Success: ScriptDifferences;
 }>;
+
+export type DeployErrorCode =
+    | 'concurrent_deployment'
+    | 'unknown_provider_config'
+    | 'invalid_previous_sync_version'
+    | 'deploy_script_security_rejected'
+    | 'deploy_missing_json_schema_model'
+    | 'file_upload_error'
+    | 'error_creating_sync_config'
+    | 'error_updating_sync_schedule_frequency';
 
 export type PostDeploy = ApiEndpoint<{
     Audit: AuditPolicy<'function', 'deployed', 'environment'>;
@@ -45,7 +56,7 @@ export type PostDeploy = ApiEndpoint<{
         source?: FunctionSource | undefined;
     };
     Success: SyncDeploymentResult[];
-    Error: ApiError<'legacy_actions_deprecated'>;
+    Error: ApiError<'legacy_actions_deprecated' | 'custom_code_not_enabled' | DeployErrorCode>;
 }>;
 
 export type PostDeployInternal = ApiEndpoint<{
@@ -68,7 +79,7 @@ export type PostDeployInternal = ApiEndpoint<{
         jsonSchema?: JSONSchema7 | undefined;
         sdkVersion?: string | undefined;
     };
-    Error: ApiError<'forbidden'> | ApiError<'environment_creation_error'>;
+    Error: ApiError<'forbidden' | 'environment_creation_error' | DeployErrorCode>;
     Success: SyncDeploymentResult[];
 }>;
 

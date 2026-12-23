@@ -1,3 +1,24 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `cancel-audio-cleanup-request` | Attempt to cancel a pending audio cleanup request without deleting the original recording or completed media. | [Tool](/guides/tools/customize-tools) |
+| `cancel-avatar-video-request` | Attempt to cancel a pending audio- or text-driven preset-avatar video request. Cancellation is not deletion of a completed video. | [Tool](/guides/tools/customize-tools) |
+| `cancel-talking-video-request` | Attempt to cancel a pending standard or fast image-and-audio talking-video request. | [Tool](/guides/tools/customize-tools) |
+| `cancel-video-audio-cleanup-request` | Attempt to cancel pending video audio cleanup without deleting source video or completed output. | [Tool](/guides/tools/customize-tools) |
+| `cancel-video-processing-request` | Attempt to cancel a known Fabric text, lip-sync, subtitle, or background-removal request. Reports the provider's cancellation outcome without promising cancellation of work that has already advanced too far. | [Tool](/guides/tools/customize-tools) |
+| `create-audio-cleanup-request` | Submit an audio or video recording for denoising into a 48 kHz mono 16-bit audio file, with optional loudness normalization. | [Tool](/guides/tools/customize-tools) |
+| `create-avatar-video-request-from-audio` | Submit recorded speech and a preset avatar for asynchronous video generation. Returns a request identifier, not a finished video. | [Tool](/guides/tools/customize-tools) |
+| `create-avatar-video-request-from-text` | Submit a script and a preset avatar for asynchronous video generation. Returns a request identifier rather than waiting for a finished video. | [Tool](/guides/tools/customize-tools) |
+| `create-background-removal-request` | Submit a video for standard, fast, or green-screen background removal, preserving output codec and applicable extraction controls. Returns a processing request rather than waiting for the processed files. | [Tool](/guides/tools/customize-tools) |
+| `create-lipsync-request` | Submit a source video and a new audio track for lip-syncing. Returns a processing request, not a finished video. | [Tool](/guides/tools/customize-tools) |
+| `create-subtitle-request` | Submit a video for styled subtitle rendering, using automatic transcription or supplied SRT subtitles, with optional translation and style overrides. Returns a processing request rather than waiting for the rendered video. | [Tool](/guides/tools/customize-tools) |
+| `create-talking-video-request-from-audio` | Submit a still image and speech audio for asynchronous talking-video generation with standard or fast processing. | [Tool](/guides/tools/customize-tools) |
+| `create-talking-video-request-from-text` | Submit an image and script for asynchronous talking-video generation, optionally supplementing the image-derived voice with written voice direction. | [Tool](/guides/tools/customize-tools) |
+| `create-video-audio-cleanup-request` | Submit a video for audio denoising while copying its picture unchanged. The generated video contains cleaned mono audio. | [Tool](/guides/tools/customize-tools) |
+| `get-audio-cleanup-request` | Inspect an audio cleanup request and retrieve its cleaned audio file and input duration when completed. | [Tool](/guides/tools/customize-tools) |
+| `get-avatar-video-request` | Get the current state of an audio- or text-driven preset-avatar request, including the generated video when completed. | [Tool](/guides/tools/customize-tools) |
+| `get-talking-video-request` | Inspect an image-and-audio talking-video request, returning its generated video when completed. Supports standard and fast generation handles. | [Tool](/guides/tools/customize-tools) |
+| `get-video-audio-cleanup-request` | Inspect video audio cleanup state and retrieve the completed video and input audio duration. | [Tool](/guides/tools/customize-tools) |
+| `get-video-processing-request` | Get the current state, queue position, and optional diagnostics for a known video-processing request. Supports Fabric text, lip-sync, subtitles, and all three background-removal routes. | [Tool](/guides/tools/customize-tools) |
+| `get-video-processing-result` | Get downloadable output-file metadata for a completed Fabric text, lip-sync, subtitle, or background-removal request. Retains every background-removal output file, including separate RGB and alpha outputs. | [Tool](/guides/tools/customize-tools) |

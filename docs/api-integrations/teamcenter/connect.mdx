@@ -1,0 +1,39 @@
+---
+title: 'Siemens Teamcenter - How do I link my account?'
+sidebarTitle: 'Siemens Teamcenter'
+---
+
+## Overview
+
+To connect with Siemens Teamcenter, you need:
+1. **Teamcenter Host** - The host of your Teamcenter web tier, with its port if it is not 443.
+2. **Username** - The Teamcenter username the integration acts as.
+3. **Password** - That user's Teamcenter password.
+
+## Prerequisites
+
+- Access to a Teamcenter deployment whose users log in with a username and password. Teamcenter SSO and Teamcenter X SSO logins are not supported by this connection.
+
+## Instructions
+
+### Step 1: Find your Teamcenter host
+
+1. Find the URL of your Teamcenter web tier. It typically ends with `/tc`, for example `https://teamcenter.example.com/tc`. Ask your Teamcenter administrator if you don't know it.
+2. Copy the host part only, for example `teamcenter.example.com`. Leave out `https://` and the `/tc` path. If the URL has a port, keep it: `teamcenter.example.com:7001`.
+3. Use the Teamcenter web tier (the `/tc` application), not the Active Workspace gateway URL. Calls through the Active Workspace gateway need an extra XSRF token that this connection does not send.
+4. To check the host, open `https://<host>/tc/JsonRestServices` in a browser. The web tier answers with an error page about a bad request, not a 404.
+
+### Step 2: Get your Teamcenter username and password
+
+1. Decide which Teamcenter user the integration should act as.
+2. Note that user's **Username** and **Password**, the ones used to log in to Teamcenter.
+
+### Step 3: Enter your credentials in the Connect UI
+
+1. Open the form where you need to authenticate with Siemens Teamcenter.
+2. Enter your **Teamcenter Host**, **Username**, and **Password**.
+3. Click **Connect**. Nango logs in to Teamcenter with these credentials, so a wrong username or password is rejected.
+
+<img src="/api-integrations/teamcenter/form.png" alt="Nango Connect UI form for entering a Siemens Teamcenter host, username, and password" style={{maxWidth: "450px" }}/>
+
+You are now connected to Siemens Teamcenter.

@@ -1,3 +1,83 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-api-keys` | Make active workspace API-key metadata available as audit records, including creator status and provider-default recent usage. Secret key values are excluded. | [Sync](/guides/syncs/sync-functions) |
+| `sync-companies` | Make company profiles available as records, including firmographics, funding, keyword signals and durable matching references. Provider company retrieval consumes credits. | [Sync](/guides/syncs/sync-functions) |
+| `sync-company-list-memberships` | Make team company-list memberships available as records with list and company references, membership and reveal dates, and a compact company identity profile. | [Sync](/guides/syncs/sync-functions) |
+| `sync-company-lists` | Make the connected team's company-list metadata available as records, including ownership, list type, counts and linked automation references. | [Sync](/guides/syncs/sync-functions) |
+| `sync-datasets` | Maintain dataset-option metadata, including group classification, formats, versions, storage locations, update times and plan accessibility. Records describe options, not the contents of dataset files. | [Sync](/guides/syncs/sync-functions) |
+| `sync-industries` | Make industry taxonomy entries and associated company and job counts available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-jobs` | Make matching job postings available as replicated records, including employer identity, Markdown description, posting date and discovery or closure instants. Source retrieval consumes API credits. | [Sync](/guides/syncs/sync-functions) |
+| `sync-keyword-categories` | Make main keyword categories and their aggregate technology and company counts available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-keyword-subcategories` | Make keyword subcategories available as records with parent-category references, aggregate counts, and provider technology samples. | [Sync](/guides/syncs/sync-functions) |
+| `sync-keywords` | Make the tracked technology and buying-intent keyword catalog available as records, including taxonomy, descriptions and usage counts. | [Sync](/guides/syncs/sync-functions) |
+| `sync-requests` | Make the team's individual API and app request records available with request time, latency, credits, outcomes and available audit bodies. | [Sync](/guides/syncs/sync-functions) |
+| `sync-saved-searches` | Make the team's visible active manual saved searches available with complete persisted criteria, ownership, timestamps and read-only alert or webhook metadata. The source listing excludes archived and signal-owned searches. | [Sync](/guides/syncs/sync-functions) |
+| `sync-webhook-events` | Make available event history for the team's existing webhooks, including archived webhooks, with delivery status, receiver responses, timestamps and original structured business payloads. | [Sync](/guides/syncs/sync-functions) |
+| `sync-webhooks` | Make the team's webhook configurations, including archived configurations, available as records for integration inventory and historical attribution. This dataset does not create or activate webhooks. | [Sync](/guides/syncs/sync-functions) |
+| `add-company-to-list` | Add one existing company to a team company list without moving it out of other lists. | [Tool](/guides/tools/customize-tools) |
+| `archive-saved-search` | Hide a manual saved search from the active list and stop its associated webhooks from triggering, while retaining the search's identity and references. | [Tool](/guides/tools/customize-tools) |
+| `archive-webhook` | Permanently stop an existing webhook's event delivery and remove it from the active list while retaining its configuration and event history. | [Tool](/guides/tools/customize-tools) |
+| `batch-add-companies-to-list` | Add up to 100 existing companies to one team company list in one native request. | [Tool](/guides/tools/customize-tools) |
+| `batch-add-companies-to-lists` | Add the same set of up to 100 companies to up to 10 team company lists in one native request. | [Tool](/guides/tools/customize-tools) |
+| `batch-get-jobs` | Retrieve up to 50 known job postings in one native ID-selection request, at one API credit per returned job. | [Tool](/guides/tools/customize-tools) |
+| `batch-get-requests` | Retrieve up to 50 known team request records in one native ID-selection query. | [Tool](/guides/tools/customize-tools) |
+| `batch-remove-companies-from-list` | Remove up to 100 companies from one list without deleting company records or affecting other lists. | [Tool](/guides/tools/customize-tools) |
+| `batch-send-failed-webhook-events` | Submit up to 25 failed webhook event IDs in one native retry request, without claiming per-event delivery success. | [Tool](/guides/tools/customize-tools) |
+| `copy-company-list` | Copy a team company list with all its companies into a new list owned by the caller and named with ' (copy)' appended. | [Tool](/guides/tools/customize-tools) |
+| `create-company-list` | Create an empty company list in the connected team. | [Tool](/guides/tools/customize-tools) |
+| `create-dataset-credentials` | Issue temporary read-only credentials and storage settings for the team's available datasets. | [Tool](/guides/tools/customize-tools) |
+| `create-saved-search` | Save job or company matching criteria for reuse without executing the search or spending search credits. | [Tool](/guides/tools/customize-tools) |
+| `delete-company-list` | Permanently delete a company list owned by the caller. Companies and other lists are unaffected; the 'Companies seen' list cannot be deleted. | [Tool](/guides/tools/customize-tools) |
+| `disable-email-preference` | Disable one optional-email preference for the recipient authorized by a signed unsubscribe token. | [Tool](/guides/tools/customize-tools) |
+| `disable-saved-search-alert` | Turn off the saved-search email alert authorized by a signed unsubscribe token. | [Tool](/guides/tools/customize-tools) |
+| `disable-webhook` | Disable delivery from an existing webhook without archiving its configuration or history. | [Tool](/guides/tools/customize-tools) |
+| `export-company-list-companies` | Generate a downloadable CSV or XLSX report for a bounded slice of a company list. The provider marks this export endpoint deprecated. | [Tool](/guides/tools/customize-tools) |
+| `get-app-url` | Generate an application link to a company list, saved search, webhook, or prefilled company or job search. | [Tool](/guides/tools/customize-tools) |
+| `get-company` | Get a company profile by its known TheirStack company ID using an exact company search. A returned company costs 3 API credits. | [Tool](/guides/tools/customize-tools) |
+| `get-company-list` | Get a known team company list's metadata without expanding its member companies. | [Tool](/guides/tools/customize-tools) |
+| `get-credit-balance` | Get the team's available UI and API credits, current-cycle usage, and earliest remaining-credit expiration. | [Tool](/guides/tools/customize-tools) |
+| `get-daily-credit-usage` | Report the team's daily API and Company credit consumption by charge date, optionally broken down by search pattern, endpoint, or origin. | [Tool](/guides/tools/customize-tools) |
+| `get-daily-request-analytics` | Report daily request counts and ledger credits attributed to requests that ran in the selected window, optionally with one breakdown. | [Tool](/guides/tools/customize-tools) |
+| `get-daily-request-counts` | Count team requests by request date, optionally selecting requests through an independent charge-date window. | [Tool](/guides/tools/customize-tools) |
+| `get-daily-webhook-event-counts` | Get daily event counts and actual ledger credit consumption for the team or one webhook, optionally split by delivery status, webhook and event type. | [Tool](/guides/tools/customize-tools) |
+| `get-email-preferences` | Read which optional emails the current connected user receives. Transactional messages such as invitations and failed-payment emails are not controlled here. | [Tool](/guides/tools/customize-tools) |
+| `get-email-unsubscribe-page` | Retrieve the recipient-facing confirmation document for a signed optional-email unsubscribe link without disabling email. | [Tool](/guides/tools/customize-tools) |
+| `get-job` | Look up a job posting by its known identifier. A returned job costs one API credit. | [Tool](/guides/tools/customize-tools) |
+| `get-request` | Look up a team request by its identifier without knowing when it ran. | [Tool](/guides/tools/customize-tools) |
+| `get-request-filter-usage` | Report request and credit usage per observed filter value and discover named search patterns in the selected window. | [Tool](/guides/tools/customize-tools) |
+| `get-saved-search` | Read a known team saved search, including stored criteria, alert settings and lifecycle metadata. | [Tool](/guides/tools/customize-tools) |
+| `get-saved-search-alert-unsubscribe-page` | Retrieve the original confirmation page for a signed saved-search alert unsubscribe link without disabling the alert. | [Tool](/guides/tools/customize-tools) |
+| `get-saved-search-daily-volume-estimate` | Estimate the average daily matching-record volume and credit cost for an existing saved search, preserving unavailable estimates distinctly from zero matches. | [Tool](/guides/tools/customize-tools) |
+| `get-webhook` | Inspect one existing webhook's configuration, saved search and delivery state without changing it. | [Tool](/guides/tools/customize-tools) |
+| `get-webhook-event-count` | Get the number of events recorded for one existing webhook, optionally restricted to a delivery status. | [Tool](/guides/tools/customize-tools) |
+| `list-api-keys` | List active workspace API keys with their creators and recent usage, optionally restricted to one member. Secret token values are never returned. | [Tool](/guides/tools/customize-tools) |
+| `list-company-buying-intents` | List buying-intent topics detected in one company's jobs, including confidence and dated mention evidence. A company lookup costs 3 API credits. | [Tool](/guides/tools/customize-tools) |
+| `list-company-counts-by-country` | List counts of companies headquartered in each country, optionally selecting a country by its English name. This catalog read consumes no credits. | [Tool](/guides/tools/customize-tools) |
+| `list-company-list-companies` | List one page of a company list's members, including company profiles and the dates they were added and revealed. | [Tool](/guides/tools/customize-tools) |
+| `list-company-lists` | List all company lists in the connected team with ownership, counts and creation dates. | [Tool](/guides/tools/customize-tools) |
+| `list-company-technologies` | List technology detections for one company, with confidence, mention counts, and first and last detection dates. A company lookup costs 3 API credits regardless of returned technology count. | [Tool](/guides/tools/customize-tools) |
+| `list-credit-usage-sources` | List endpoints and origins that charged credits to the current team in a time window. | [Tool](/guides/tools/customize-tools) |
+| `list-datasets` | Discover dataset groups and available file or folder options, formats, sizes, access eligibility and download locations. | [Tool](/guides/tools/customize-tools) |
+| `list-industries` | List industries with taxonomy IDs, hierarchy, and job and company counts; optionally filter by matching text. No credits are consumed. | [Tool](/guides/tools/customize-tools) |
+| `list-job-counts-by-country` | List job counts and hiring-company counts by job-location country. This catalog read consumes no credits. | [Tool](/guides/tools/customize-tools) |
+| `list-keyword-categories` | List main keyword categories and their technology and company counts, optionally selecting an exact category slug. | [Tool](/guides/tools/customize-tools) |
+| `list-keyword-subcategories` | List keyword subcategories, their parent categories and counts, and a bounded sample of technologies. | [Tool](/guides/tools/customize-tools) |
+| `list-keywords` | Browse or find tracked technology and buying-intent keywords, with category metadata and usage counts. This catalog read consumes no credits. | [Tool](/guides/tools/customize-tools) |
+| `list-locations` | Find standardized cities, regions, countries, and continents by name or GeoNames IDs for use in job filters. | [Tool](/guides/tools/customize-tools) |
+| `list-request-filter-values` | Discover observed origins, paths, HTTP statuses and API-key identifiers for the team's request filters. | [Tool](/guides/tools/customize-tools) |
+| `list-request-search-patterns` | Inspect named usage summaries of requests sharing stable search filters, including credits, records, company-domain sends and deduplication coverage. | [Tool](/guides/tools/customize-tools) |
+| `list-requests` | Inspect one page of the team's API and app request log with latency, credits, outcomes and submitted bodies. | [Tool](/guides/tools/customize-tools) |
+| `list-saved-searches` | List the team's active manual saved searches with their filters, ownership and alert settings. Archived and signal-owned searches are excluded. | [Tool](/guides/tools/customize-tools) |
+| `list-webhook-event-types` | List supported event types with human-readable explanations, per-event credit costs and example delivery payloads. | [Tool](/guides/tools/customize-tools) |
+| `list-webhook-events` | Browse one page of events for an existing webhook, including delivery status, exact structured payload, receiver response and timestamps. | [Tool](/guides/tools/customize-tools) |
+| `list-webhooks` | List the team's webhook configurations and delivery states, optionally including archived webhooks. | [Tool](/guides/tools/customize-tools) |
+| `remove-company-from-list` | Remove one company's membership in one list without deleting the company or changing other lists. | [Tool](/guides/tools/customize-tools) |
+| `search-companies` | Find companies matching a target profile, returning one page of company profiles. Searches consume 3 API credits per returned company. | [Tool](/guides/tools/customize-tools) |
+| `search-jobs` | Find one page of job postings using title, description, company, location, technology, salary and date criteria. Each returned job consumes one API credit. | [Tool](/guides/tools/customize-tools) |
+| `send-failed-webhook-event` | Ask TheirStack to send one previously failed webhook event again to its configured receiving endpoint. | [Tool](/guides/tools/customize-tools) |
+| `send-webhook-test-event` | Send one simulated event to a receiving URL or an existing webhook's stored endpoint to diagnose connectivity and payload handling. No webhook is created or reconfigured. | [Tool](/guides/tools/customize-tools) |
+| `update-company-list` | Replace an existing company list's name without changing its membership. The 'Companies seen' list cannot be renamed. | [Tool](/guides/tools/customize-tools) |
+| `update-email-preferences` | Turn selected optional emails on or off for the current user while preserving unspecified preferences. | [Tool](/guides/tools/customize-tools) |
+| `update-saved-search` | Change a manual saved search's name, search category or matching criteria, preserving omitted top-level fields. Changes also affect any already-associated webhook's future matches. | [Tool](/guides/tools/customize-tools) |

@@ -1,3 +1,102 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-absence-periods` | Make absence period records available with person/type references, local calendar boundaries, timezone, approval state, comments, and audit instants. | [Sync](/guides/syncs/sync-functions) |
+| `sync-absence-types` | Make absence classifications available with their names, categories, and DAY/HOUR units. | [Sync](/guides/syncs/sync-functions) |
+| `sync-applications` | Make recruiting applications available with candidate and job summaries, pipeline stage, source channel, hiring team, submission date, and audit instants. Custom attributes and tags are not available. | [Sync](/guides/syncs/sync-functions) |
+| `sync-attendance-periods` | Make work and break attendance records available with effective minute durations, local boundaries, attributed dates, approval states, and project associations. | [Sync](/guides/syncs/sync-functions) |
+| `sync-candidates` | Make recruiting candidate profiles and application references available. Custom attributes and tags are not returned by the source API. | [Sync](/guides/syncs/sync-functions) |
+| `sync-compensation-types` | Make company compensation type identifiers, names, and payout categories available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-compensations` | Make payroll compensation records for a configured date range of at most one month available as a dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-cost-centers` | Make the company's cost center identifiers and names available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-documents` | Make person-owned document metadata, classifications, sizes, and safety/signature states available as records. File content is not part of this dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-employments` | Make person employments, organizational assignments, weekly hours, lifecycle dates, and termination details available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-job-categories` | Make recruiting job categories available with company identity, names, and ordered pipeline-stage definitions. | [Sync](/guides/syncs/sync-functions) |
+| `sync-jobs` | Make job architecture definitions and their level, track, family, grade and salary band associations available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-legal-entities` | Make legal entity administrative, registered/mailing address, bank, contact and assigned-employee information available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-org-units` | Make organizational unit details and lead relationships available as records for a configured unit type. | [Sync](/guides/syncs/sync-functions) |
+| `sync-persons` | Make person identities, profile data, derived status, employment references, and custom attributes available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-project-members` | Make explicit project-to-person membership relationships available as replicated records; all-employee eligibility is not expanded into memberships. | [Sync](/guides/syncs/sync-functions) |
+| `sync-projects` | Make project definitions, hierarchy, lifecycle, billing and assignment settings available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-recruiting-jobs` | Make recruiting vacancies, company/classification references, hiring teams and timestamps available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-report-attributes` | Make reportable attribute definitions and their filtering and segmentation capabilities available as replicated records in a chosen locale. | [Sync](/guides/syncs/sync-functions) |
+| `sync-reports` | Make available company report metadata, creators, chart types and sharing status as replicated records. Result rows are not part of this dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-salary-bands` | Make salary band monetary ranges and applicable workplace references available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-webhooks` | Make an inventory of existing webhook registration destinations, statuses and enabled events available as replicated records, excluding authentication credentials. | [Sync](/guides/syncs/sync-functions) |
+| `sync-workplaces` | Make the company's workplace IDs and names available as replicated reference records. | [Sync](/guides/syncs/sync-functions) |
+| `add-project-member` | Add a person to a top-level project. If the project was assigned to all employees, switch it to explicit membership. | [Tool](/guides/tools/customize-tools) |
+| `batch-add-project-members` | Add up to 100 people to one top-level project using the native multiple-member operation. | [Tool](/guides/tools/customize-tools) |
+| `batch-remove-project-members` | Remove up to 100 specified person associations from one top-level project. | [Tool](/guides/tools/customize-tools) |
+| `create-absence-period` | Request an absence for a person, optionally selecting a substitute and bypassing approval where authorized. | [Tool](/guides/tools/customize-tools) |
+| `create-access-token` | Issue a sensitive OAuth access token using the connected client's credentials, optionally requesting a narrower set of scopes. Intended for explicit credential-administration workflows, not ordinary business-resource calls. | [Tool](/guides/tools/customize-tools) |
+| `create-application` | Submit a candidate's application for a recruiting job position, with optional uploaded documents, attributes, tags, and initial phase. | [Tool](/guides/tools/customize-tools) |
+| `create-attendance-period` | Record a work or break period and return the identity and all periods Personio reports as affected. | [Tool](/guides/tools/customize-tools) |
+| `create-compensation` | Create a one-time, recurring, fixed, or hourly compensation for a person. The legacy bonus category is not supported. | [Tool](/guides/tools/customize-tools) |
+| `create-compensation-type` | Create a one-time or recurring compensation type for salary workers. | [Tool](/guides/tools/customize-tools) |
+| `create-person` | Create a person and optionally provide associated employments in the same Personio request. | [Tool](/guides/tools/customize-tools) |
+| `create-project` | Create a project or a single-level subproject for attendance tracking. | [Tool](/guides/tools/customize-tools) |
+| `delete-absence-period` | Request deletion of an absence period. Deletion may participate in the absence approval lifecycle; no restore capability is promised. | [Tool](/guides/tools/customize-tools) |
+| `delete-access-token` | Revoke an explicitly supplied bearer access token. Revocation can interrupt every consumer using that token. | [Tool](/guides/tools/customize-tools) |
+| `delete-attendance-period` | Delete a work or break attendance period by ID. No restore capability or permanent-erasure guarantee is established. | [Tool](/guides/tools/customize-tools) |
+| `delete-document` | Delete a document by its identifier. Recovery or retention after deletion is not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-person` | Delete a Personio person. Associated-data cascades and recovery are not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-project` | Delete a project and all its subprojects, provided none has attendance periods. | [Tool](/guides/tools/customize-tools) |
+| `delete-webhook` | Delete an existing webhook registration so it is no longer configured for future notification delivery. | [Tool](/guides/tools/customize-tools) |
+| `download-document` | Download a document's exact file bytes, represented as base64 in the JSON result. | [Tool](/guides/tools/customize-tools) |
+| `get-absence-period` | Retrieve an absence period, including its local calendar boundaries, timezone, and approval state. | [Tool](/guides/tools/customize-tools) |
+| `get-absence-type` | Retrieve the name, category, and unit governing an absence type. | [Tool](/guides/tools/customize-tools) |
+| `get-application` | Retrieve a recruiting application, its candidate summary, job, current stage, source, hiring team, and audit instants. | [Tool](/guides/tools/customize-tools) |
+| `get-attendance-period` | Retrieve one work or break period, including approval, attributed date, and effective duration. | [Tool](/guides/tools/customize-tools) |
+| `get-candidate` | Retrieve a recruiting candidate's profile and associated application references. | [Tool](/guides/tools/customize-tools) |
+| `get-employment` | Get one person's employment, including assignments, hours, lifecycle dates, and termination information. | [Tool](/guides/tools/customize-tools) |
+| `get-job` | Get one job architecture definition and its classification and salary band references. | [Tool](/guides/tools/customize-tools) |
+| `get-job-category` | Retrieve a recruiting job category and its ordered pipeline stages. | [Tool](/guides/tools/customize-tools) |
+| `get-legal-entity` | Get one legal entity's administrative, address, banking, contact and employee-count information. | [Tool](/guides/tools/customize-tools) |
+| `get-org-unit` | Get an organizational unit, its leads, and optionally its detailed ancestor chain. | [Tool](/guides/tools/customize-tools) |
+| `get-person` | Get a person's identity, profile, custom attributes, and employment references by identifier. | [Tool](/guides/tools/customize-tools) |
+| `get-project` | Retrieve a project, its hierarchy and assignment settings, optionally including tracking statistics. | [Tool](/guides/tools/customize-tools) |
+| `get-recruiting-job` | Get a recruiting vacancy's title, company, classification, hiring team and timestamps. | [Tool](/guides/tools/customize-tools) |
+| `get-report` | Retrieve saved report identity and one page of typed result rows with column metadata. | [Tool](/guides/tools/customize-tools) |
+| `get-salary-band` | Retrieve one compensation range and its applicable workplace IDs. | [Tool](/guides/tools/customize-tools) |
+| `get-webhook` | Inspect an existing webhook's destination, events, authentication configuration and signing-secret metadata without changing registration. | [Tool](/guides/tools/customize-tools) |
+| `list-absence-period-breakdowns` | Retrieve one chronological page of daily balance consumption for an absence period. | [Tool](/guides/tools/customize-tools) |
+| `list-absence-periods` | Browse one page of absence periods, optionally filtered by people, absence types, identifiers, and time bounds. | [Tool](/guides/tools/customize-tools) |
+| `list-absence-types` | Browse one page of defined absence types. | [Tool](/guides/tools/customize-tools) |
+| `list-application-stage-transitions` | Retrieve the provider's complete single-response stage history for one application, latest first. | [Tool](/guides/tools/customize-tools) |
+| `list-applications` | Browse one page of recruiting applications, newest-updated first, optionally filtered by candidate email or one modification-time bound. | [Tool](/guides/tools/customize-tools) |
+| `list-attendance-periods` | Browse one filtered, sorted page of work and break periods. | [Tool](/guides/tools/customize-tools) |
+| `list-candidates` | Browse one page of recruiting candidates, newest-updated first, optionally filtered by email or one modification bound. | [Tool](/guides/tools/customize-tools) |
+| `list-compensation-types` | List the company's compensation types and their payout categories. | [Tool](/guides/tools/customize-tools) |
+| `list-cost-centers` | List company cost centers with optional identifier and name filters and sorting. | [Tool](/guides/tools/customize-tools) |
+| `list-documents` | List metadata for a person's documents, with optional category and creation-date filters. | [Tool](/guides/tools/customize-tools) |
+| `list-employments` | List a person's employments, newest first, with optional identifier and update-time filters. | [Tool](/guides/tools/customize-tools) |
+| `list-job-categories` | Retrieve the authorized company's recruiting job categories and their ordered pipeline stages in one response. | [Tool](/guides/tools/customize-tools) |
+| `list-jobs` | List job architecture definitions and their level, track, family, grade, and salary band associations. | [Tool](/guides/tools/customize-tools) |
+| `list-legal-entities` | List legal entities newest-created first, optionally filtered by legal entity identifiers and entity country. | [Tool](/guides/tools/customize-tools) |
+| `list-org-units` | List organizational units of a given type, optionally including their ancestor identifiers. | [Tool](/guides/tools/customize-tools) |
+| `list-persons` | List one page of persons using combined identity, name, status, creation-time, and update-time filters. | [Tool](/guides/tools/customize-tools) |
+| `list-project-members` | List one page of explicit person assignments to a project. | [Tool](/guides/tools/customize-tools) |
+| `list-projects` | List one page of projects with exact-value filters and optional tracking statistics. | [Tool](/guides/tools/customize-tools) |
+| `list-recruiting-jobs` | List recruiting vacancies newest-updated first, optionally filtered before or after an update instant. | [Tool](/guides/tools/customize-tools) |
+| `list-report-attributes` | List the reportable attribute catalog, localized labels, data types and filtering and segmentation support. | [Tool](/guides/tools/customize-tools) |
+| `list-reports` | List one page of available company reports, most recent first, optionally filtered by report name. | [Tool](/guides/tools/customize-tools) |
+| `list-salary-bands` | List one page of compensation ranges and applicable workplace references, optionally by salary band IDs. | [Tool](/guides/tools/customize-tools) |
+| `list-webhook-activity` | List one page of delivery activity for an existing webhook, limited to the provider's last 30 days. | [Tool](/guides/tools/customize-tools) |
+| `list-webhook-events` | List one page of retained events for an existing webhook, including structured event payloads, within the last 30 days. | [Tool](/guides/tools/customize-tools) |
+| `list-webhooks` | List one page of existing webhook registration summaries, optionally by enabled event or status. | [Tool](/guides/tools/customize-tools) |
+| `list-workplaces` | List one page of workplace IDs and names with optional ID/name filters and sorting. | [Tool](/guides/tools/customize-tools) |
+| `remove-all-project-members` | Clear every explicit membership from one top-level project without deleting its people or project. | [Tool](/guides/tools/customize-tools) |
+| `remove-project-member` | Remove one person's explicit project membership without deleting the person or project. | [Tool](/guides/tools/customize-tools) |
+| `send-webhook-events` | Request redelivery of up to 100 retained events selected by occurrence bounds and optional event name, returning an operation ID rather than waiting for delivery. | [Tool](/guides/tools/customize-tools) |
+| `send-webhook-ping` | Send a diagnostic ping to an existing webhook destination and return its delivery-attempt result. | [Tool](/guides/tools/customize-tools) |
+| `send-webhook-test-event` | Send an enabled event type with custom structured string-leaf payload data to an existing webhook destination. | [Tool](/guides/tools/customize-tools) |
+| `update-absence-period` | Partially change an absence period's local boundaries or comment, optionally bypassing approval. | [Tool](/guides/tools/customize-tools) |
+| `update-attendance-period` | Partially modify an attendance period's local boundaries, comment, or project association. | [Tool](/guides/tools/customize-tools) |
+| `update-document` | Partially update a document's name, ordering date, comment, or category without replacing its file or owner. | [Tool](/guides/tools/customize-tools) |
+| `update-employment` | Partially update employment status, assignments, dates, probation, and weekly hours. | [Tool](/guides/tools/customize-tools) |
+| `update-person` | Partially update person identity, language, gender, and selected custom attributes. | [Tool](/guides/tools/customize-tools) |
+| `update-project` | Partially update a project, including archiving or reactivating it. Assigning it to all employees removes its explicit members. | [Tool](/guides/tools/customize-tools) |
+| `update-webhook-signing-secret` | Install a generated or caller-supplied signing secret on an existing webhook, returning the secret once and retiring the previous active secret for seven days. | [Tool](/guides/tools/customize-tools) |
+| `upload-application-document` | Upload original document bytes and return the reference needed to attach the document during application submission. | [Tool](/guides/tools/customize-tools) |
+| `validate-application` | Check an application submission using Personio's dry-run validation without creating the application. | [Tool](/guides/tools/customize-tools) |

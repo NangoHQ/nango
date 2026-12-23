@@ -7,8 +7,8 @@ import { redactSensitiveProperties, redactSensitiveText } from './sensitive-url'
 import { sentryIgnoreErrors } from './sentry-ignore-errors';
 
 /**
- * Auth routes carry tokens in the URL path (NAN-6506). `sendDefaultPii: false` does not cover
- * urls, and `httpContextIntegration` attaches `request.url` to errors and transactions alike.
+ * Auth routes carry tokens in the URL path (NAN-6506). `dataCollection` does not cover url paths,
+ * and `httpContextIntegration` attaches `request.url` to errors and transactions alike.
  * Stack frame filenames are left alone: those are script urls, not the document url.
  */
 function redactSensitiveEvent<TEvent extends Sentry.Event>(event: TEvent): TEvent {
@@ -55,7 +55,9 @@ Sentry.init({
     enabled: !import.meta.env.DEV,
     environment: globalEnv.environment,
     ignoreErrors: sentryIgnoreErrors,
-    integrations: [
+    integrations: (defaults) => [
+        // CultureContext sends the user's timezone, which places them in a region.
+        ...defaults.filter((integration) => integration.name !== 'CultureContext'),
         Sentry.reactRouterV6BrowserTracingIntegration({
             useEffect,
             useLocation,
@@ -66,8 +68,18 @@ Sentry.init({
     ],
     tracePropagationTargets: [/^https:\/\/api.nango\.dev/],
     tracesSampleRate: 0.1,
+    // beforeSendTransaction, which redacts auth tokens, only runs with static traces.
+    traceLifecycle: 'static',
     maxBreadcrumbs: 50,
-    sendDefaultPii: false,
+    // Every category defaults to on. Sentry derives the browser and OS from User-Agent, so that header stays.
+    dataCollection: {
+        userInfo: false,
+        cookies: false,
+        httpHeaders: { request: { allow: ['User-Agent', 'Referer'] }, response: false },
+        httpBodies: []
+    },
+    // sentryIgnoreErrors and existing issue grouping match the browser's exact fetch error text.
+    enhanceFetchErrorMessages: false,
     beforeSend(event) {
         if (event.extra) {
             delete event.extra['__serialized__'];

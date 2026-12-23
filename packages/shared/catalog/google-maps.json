@@ -183,7 +183,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/google-maps/syncs/sync-air-quality-history/1fcb3d84ded57a30a36b0c35c1115ce2d986e1a26328801e0b0d760f0ec64004.cjs",
+                "ts": "templates-zero/google-maps/syncs/sync-air-quality-history/1fcb3d84ded57a30a36b0c35c1115ce2d986e1a26328801e0b0d760f0ec64004.ts"
+            }
         },
         {
             "type": "sync",
@@ -345,7 +349,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/google-maps/syncs/sync-weather-alerts/167b741b9248a1cea7e7229951f78dd97a34f927b0bfb6d5ed447156bfc07dca.cjs",
+                "ts": "templates-zero/google-maps/syncs/sync-weather-alerts/167b741b9248a1cea7e7229951f78dd97a34f927b0bfb6d5ed447156bfc07dca.ts"
+            }
         },
         {
             "type": "sync",
@@ -581,7 +589,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/google-maps/syncs/sync-weather-history/d8c8915d47f4f4a69304334fa7aaad2423805966e8ad6ad8e9367c71a4c9c379.cjs",
+                "ts": "templates-zero/google-maps/syncs/sync-weather-history/d8c8915d47f4f4a69304334fa7aaad2423805966e8ad6ad8e9367c71a4c9c379.ts"
+            }
         }
     ],
     "onEventScripts": {

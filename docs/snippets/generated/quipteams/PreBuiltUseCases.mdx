@@ -1,3 +1,38 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-device-actions` | Make company device lifecycle requests available with device, holder, status, wipe, tracking, notes, and discussion data. | [Sync](/guides/syncs/sync-functions) |
+| `sync-employees` | Make company HRIS employee records available with source identifiers, employment dates and organizational attributes. | [Sync](/guides/syncs/sync-functions) |
+| `sync-kits` | Make company kit templates available with tags, regions, departments and constituent device specifications. | [Sync](/guides/syncs/sync-functions) |
+| `sync-offices` | Make saved company office addresses and office contact details available for procurement integrations. | [Sync](/guides/syncs/sync-functions) |
+| `sync-products` | Make the global hardware product catalog and its configurations available, including product activity state. | [Sync](/guides/syncs/sync-functions) |
+| `sync-quotes` | Make company procurement quotes available with item specifications, recipient fulfillment, sourcing alternatives and lifecycle history. | [Sync](/guides/syncs/sync-functions) |
+| `sync-scheduling-links` | Make company delivery scheduling requests available with recipient URLs, access codes, source references and notification/submission times. Company self-managed scheduling enablement is required. | [Sync](/guides/syncs/sync-functions) |
+| `sync-webhook-endpoints` | Make the company's webhook endpoint configurations available as records, including callback URLs, event subscriptions, descriptions, active status, and configuration timestamps. Signing secrets and delivery history are not part of this dataset. | [Sync](/guides/syncs/sync-functions) |
+| `accept-quote-item` | Accept a quote item or one of its sourcing alternatives, optionally replacing all recipients for that item. Acceptance can trigger an email and downstream order. | [Tool](/guides/tools/customize-tools) |
+| `batch-create-assets` | Register up to 25 devices in company inventory using the provider's native array request. | [Tool](/guides/tools/customize-tools) |
+| `create-asset` | Register one device in company inventory, optionally identifying its holder and physical condition. | [Tool](/guides/tools/customize-tools) |
+| `create-device-action` | Request a lifecycle action for a device already in inventory, including storage, assignment, reassignment, sale, or support. | [Tool](/guides/tools/customize-tools) |
+| `create-external-device-action` | Request a lifecycle action for hardware outside the company's inventory, supplying its model, location and current holder. | [Tool](/guides/tools/customize-tools) |
+| `delete-webhook-endpoint` | Permanently delete a webhook endpoint and all of its delivery history. | [Tool](/guides/tools/customize-tools) |
+| `disable-webhook-endpoint` | Disable an existing webhook endpoint so it stops receiving new event notifications, without deleting its configuration or delivery history. | [Tool](/guides/tools/customize-tools) |
+| `get-device-action` | Get one device lifecycle request, including notes, comments, status history, tracking, and optionally its holding asset. | [Tool](/guides/tools/customize-tools) |
+| `get-employee` | Get one read-only employee record by its Quipteams employee ID. | [Tool](/guides/tools/customize-tools) |
+| `get-kit` | Get a company kit template with all device specifications. | [Tool](/guides/tools/customize-tools) |
+| `get-product` | Get one global catalog product and its active configurations for procurement. | [Tool](/guides/tools/customize-tools) |
+| `get-quote` | Get a procurement quote with its items, recipients, alternatives, fulfillment tracking and status history. | [Tool](/guides/tools/customize-tools) |
+| `get-scheduling-link` | Get one company delivery scheduling request and its recipient-ready URL. Self-managed scheduling must be enabled. | [Tool](/guides/tools/customize-tools) |
+| `get-webhook-endpoint` | Get a company's webhook endpoint configuration and its last 20 deliveries. | [Tool](/guides/tools/customize-tools) |
+| `list-assets` | List one page of the company's stored or assigned hardware assets, with inventory and purchase information. | [Tool](/guides/tools/customize-tools) |
+| `list-device-actions` | List one page of device lifecycle actions with status, device, holder, wipe, and tracking information. | [Tool](/guides/tools/customize-tools) |
+| `list-employees` | List one page of read-only HRIS employee records, optionally filtering employment status or matching text. | [Tool](/guides/tools/customize-tools) |
+| `list-kits` | List one page of company kit templates, optionally matching name, tag or region. | [Tool](/guides/tools/customize-tools) |
+| `list-offices` | List one page of saved company office addresses and their contact information for procurement recipients. | [Tool](/guides/tools/customize-tools) |
+| `list-products` | Browse the global product catalog with configuration filters and discover available filter values. | [Tool](/guides/tools/customize-tools) |
+| `list-quotes` | List one page of company procurement quote summaries by status, country or creation-time range. | [Tool](/guides/tools/customize-tools) |
+| `list-scheduling-links` | List one page of company delivery scheduling requests, recipient URLs and notification/submission state. Company self-managed scheduling must be enabled. | [Tool](/guides/tools/customize-tools) |
+| `list-webhook-endpoints` | List the webhook endpoints configured for the connected company, including their subscriptions and active status. | [Tool](/guides/tools/customize-tools) |
+| `reject-quote-item` | Reject a procurement quote item or sourcing alternative using its existing UUID. | [Tool](/guides/tools/customize-tools) |
+| `test-webhook-endpoint` | Send a signed test event to an existing webhook endpoint and report the provider's observed response status and latency. | [Tool](/guides/tools/customize-tools) |
+| `update-webhook-endpoint-description` | Replace only the descriptive text on an existing webhook endpoint, without altering notification routing, subscriptions, or active status. | [Tool](/guides/tools/customize-tools) |

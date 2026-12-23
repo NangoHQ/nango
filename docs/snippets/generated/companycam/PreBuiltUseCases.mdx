@@ -1,3 +1,79 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-checklist-templates` | Make company checklist template metadata available as records, including names, descriptions, and ownership. | [Sync](/guides/syncs/sync-functions) |
+| `sync-checklists` | Make company checklist records available with their sections, task completion, subtask answers, and associated photo identifiers. | [Sync](/guides/syncs/sync-functions) |
+| `sync-groups` | Make company groups available with their lifecycle metadata and user membership identifiers. | [Sync](/guides/syncs/sync-functions) |
+| `sync-photo-comments` | Make comments associated with company photos available as records with photo references, authorship, and ordinary text. | [Sync](/guides/syncs/sync-functions) |
+| `sync-photo-tags` | Make photo-tag associations available as records, retaining each tag's display and normalized values and company reference. | [Sync](/guides/syncs/sync-functions) |
+| `sync-photos` | Make company photo metadata available, including image variants, capture location, internal-use designation, and lifecycle and processing states. | [Sync](/guides/syncs/sync-functions) |
+| `sync-project-assigned-users` | Make project-to-user assignment relationships and assigned-user contact details available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-project-checklists` | Make project checklists available with sections, task requirements, recorded answers, completion information, and photo references. | [Sync](/guides/syncs/sync-functions) |
+| `sync-project-collaborators` | Make project collaborating-company relationships and their invitation/acceptance references available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-project-comments` | Make project comment collections available as text records retaining creator and actual target context. | [Sync](/guides/syncs/sync-functions) |
+| `sync-project-documents` | Make project document metadata and provider download/view URLs available as replicated records without copying binary document content. | [Sync](/guides/syncs/sync-functions) |
+| `sync-project-invitations` | Make project collaboration invitations available with acceptance links, provider lifecycle states, and accepting-company references. | [Sync](/guides/syncs/sync-functions) |
+| `sync-project-labels` | Make project-to-label associations available with both display and normalized label values. | [Sync](/guides/syncs/sync-functions) |
+| `sync-projects` | Make CompanyCam project identity, lifecycle, location, notes, and contact information available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-tags` | Make the company's reusable tag records available, including display text, lowercase values, and ownership. | [Sync](/guides/syncs/sync-functions) |
+| `sync-users` | Make company user profiles available as records, including contact details, profile images, ownership and supplied status. | [Sync](/guides/syncs/sync-functions) |
+| `sync-videos` | Make visible video metadata available as records, including project references, capture information, processing state and media URLs. | [Sync](/guides/syncs/sync-functions) |
+| `add-label-to-project` | Associate one label value with a project, allowing CompanyCam to resolve or create the label as supported. | [Tool](/guides/tools/customize-tools) |
+| `add-tag-to-photo` | Associate a tag label with a photo without replacing its existing tags. | [Tool](/guides/tools/customize-tools) |
+| `add-user-to-project` | Assign an existing CompanyCam user to an existing project, optionally attributing the assignment to another CompanyCam user. | [Tool](/guides/tools/customize-tools) |
+| `archive-project` | Archive an existing project without representing it as deleted. | [Tool](/guides/tools/customize-tools) |
+| `batch-add-labels-to-project` | Associate 1–25 label values with one project in a native multiple-label request. | [Tool](/guides/tools/customize-tools) |
+| `batch-add-tags-to-photo` | Associate up to 20 tag labels with one photo in a native multiple-label request, without replacing existing tags. | [Tool](/guides/tools/customize-tools) |
+| `create-group` | Create a company group with a name and optional initial user membership, optionally attributing creation to a CompanyCam user. | [Tool](/guides/tools/customize-tools) |
+| `create-photo-comment` | Create a comment on a photo using ordinary text, optionally attributing it to a CompanyCam user. | [Tool](/guides/tools/customize-tools) |
+| `create-project` | Create a project with a name and optional address, location, geofence, and primary contact. | [Tool](/guides/tools/customize-tools) |
+| `create-project-checklist` | Create a checklist on a project from an existing checklist template. | [Tool](/guides/tools/customize-tools) |
+| `create-project-comment` | Create a new text comment on a project, optionally attributed to a CompanyCam user. | [Tool](/guides/tools/customize-tools) |
+| `create-project-invitation` | Create a project's collaboration invitation and return its acceptance link and lifecycle details. | [Tool](/guides/tools/customize-tools) |
+| `create-tag` | Create a reusable company tag with a caller-supplied display value. | [Tool](/guides/tools/customize-tools) |
+| `create-user` | Create a company user with contact details and a standard or restricted role. Sufficient company user-management authority may be required. | [Tool](/guides/tools/customize-tools) |
+| `delete-group` | Delete an existing company group. Recovery and retention behavior are not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-photo` | Delete a photo, optionally attributing the edit to a CompanyCam user. Retention and recovery are not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-project` | Delete a project using CompanyCam's project-deletion lifecycle. Do not treat this as guaranteed permanent erasure. | [Tool](/guides/tools/customize-tools) |
+| `delete-tag` | Delete a shared tag resource. This is not removal of a tag from a single photo; recovery is not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-user` | Delete a company user, subject to company user-management authority. Recovery and effects on existing content are not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-webhook` | Remove an existing webhook registration to stop its configured future event delivery. This does not create or renew notification subscriptions. | [Tool](/guides/tools/customize-tools) |
+| `get-company` | Get the company associated with the connection, including its status, address, and logo variants. | [Tool](/guides/tools/customize-tools) |
+| `get-current-user` | Get the profile of the user associated with the current connection. | [Tool](/guides/tools/customize-tools) |
+| `get-group` | Get a known company group and its member details. | [Tool](/guides/tools/customize-tools) |
+| `get-photo` | Get a photo's metadata, capture location, lifecycle and processing state, and available image variants. | [Tool](/guides/tools/customize-tools) |
+| `get-project` | Get a project's identity, lifecycle, location, notes, primary contact, and public links. | [Tool](/guides/tools/customize-tools) |
+| `get-project-checklist` | Get a project checklist with ordered sections, sectionless tasks, completion state, sub-task answers, and task photo references. | [Tool](/guides/tools/customize-tools) |
+| `get-project-notepad` | Get the current text of a project's singleton notepad. | [Tool](/guides/tools/customize-tools) |
+| `get-tag` | Get a company's tag by its opaque ID. | [Tool](/guides/tools/customize-tools) |
+| `get-user` | Get a company user's profile by ID. | [Tool](/guides/tools/customize-tools) |
+| `get-video` | Get a video's metadata, processing state, and available media URLs. | [Tool](/guides/tools/customize-tools) |
+| `get-webhook` | Inspect an existing webhook registration's destination, event scopes and enabled state without changing delivery. | [Tool](/guides/tools/customize-tools) |
+| `import-project-photo` | Create a project photo from an external image URI with capture time, optional coordinates, tags, description, and creator attribution. | [Tool](/guides/tools/customize-tools) |
+| `list-checklist-templates` | List the company's checklist template catalog with names and descriptions. | [Tool](/guides/tools/customize-tools) |
+| `list-checklists` | List one page of company checklists, including sections, tasks, answers, and associated photos, optionally filtered by completion. | [Tool](/guides/tools/customize-tools) |
+| `list-groups` | List one page of company groups with their member details. | [Tool](/guides/tools/customize-tools) |
+| `list-photo-comments` | List one page of comments on a photo, retaining text, authorship, and timestamps. | [Tool](/guides/tools/customize-tools) |
+| `list-photo-tags` | List one page of tags associated with a photo, including display and normalized values. | [Tool](/guides/tools/customize-tools) |
+| `list-photos` | List one page of photos, optionally filtered by capture interval, projects, users, groups, or tags. | [Tool](/guides/tools/customize-tools) |
+| `list-project-assigned-users` | List one page of CompanyCam users assigned to a project. | [Tool](/guides/tools/customize-tools) |
+| `list-project-checklists` | List the checklists returned for one project, including completion and population state. | [Tool](/guides/tools/customize-tools) |
+| `list-project-collaborators` | List one page of collaborating-company relationships on a project. | [Tool](/guides/tools/customize-tools) |
+| `list-project-comments` | List one page of comments returned in a project's comment collection, preserving their actual target context. | [Tool](/guides/tools/customize-tools) |
+| `list-project-documents` | List one page of document metadata and download/view links for a project. | [Tool](/guides/tools/customize-tools) |
+| `list-project-photos` | List one page of photos captured at a project, optionally filtered by capture time, creator, group, or tag. | [Tool](/guides/tools/customize-tools) |
+| `list-projects` | List one page of projects, optionally matching a name or street address, lifecycle status, or modification time. | [Tool](/guides/tools/customize-tools) |
+| `list-videos` | List one page of visible videos, optionally scoped to a project or filtered by projects, capture time, creators, groups, and tags. | [Tool](/guides/tools/customize-tools) |
+| `list-webhooks` | Inspect one page of existing company webhook registrations without creating, renewing or reconfiguring delivery. | [Tool](/guides/tools/customize-tools) |
+| `remove-assigned-user-from-project` | Remove a user's assignment to a project without deleting the user or project. | [Tool](/guides/tools/customize-tools) |
+| `remove-label-from-project` | Remove a label's association with a selected project; global label deletion is not promised. | [Tool](/guides/tools/customize-tools) |
+| `restore-project` | Request CompanyCam's restoration of an existing project and return its resulting lifecycle state. | [Tool](/guides/tools/customize-tools) |
+| `update-group` | Partially update a group's name or replace its user membership while preserving fields the caller omits. | [Tool](/guides/tools/customize-tools) |
+| `update-photo` | Update whether a photo is restricted to internal use. Description changes use a separate tool. | [Tool](/guides/tools/customize-tools) |
+| `update-photo-description` | Replace a photo's description with ordinary text, including an empty description to clear it. | [Tool](/guides/tools/customize-tools) |
+| `update-project` | Partially modify a project's name, address components, location, or geofence without intentionally replacing unrelated fields. | [Tool](/guides/tools/customize-tools) |
+| `update-project-notepad` | Replace a project's entire notepad text; an empty string requests clearing the notepad. | [Tool](/guides/tools/customize-tools) |
+| `update-tag` | Replace a tag's display value while retaining its identity. | [Tool](/guides/tools/customize-tools) |
+| `update-user` | Partially update a company user's contact details or password. Sufficient authority to edit that user is required. | [Tool](/guides/tools/customize-tools) |
+| `upload-project-document` | Upload exact document bytes to a project and return document metadata and a download/view URL. | [Tool](/guides/tools/customize-tools) |

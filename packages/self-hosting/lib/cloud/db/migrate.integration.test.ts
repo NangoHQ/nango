@@ -95,7 +95,10 @@ describe('self-hosting registry', () => {
             alerts: 'off',
             deleted_at: null,
             last_seen_at: null,
-            managed_version: null
+            managed_version: null,
+            billable_connections_tag: null,
+            billable_connections_skip_tag: null,
+            billable_connections_skip_values: []
         });
         expect(row?.id).toEqual(expect.any(Number));
         expect(row?.uuid).toBeUUID();
@@ -124,6 +127,20 @@ describe('self-hosting registry', () => {
             code: PG_CHECK_VIOLATION
         });
         await expect(installations().insert(installation(customerId, { alerts: 'pager' as 'oncall' }))).rejects.toMatchObject({ code: PG_CHECK_VIOLATION });
+    });
+
+    it('rejects a skip tag without an organization tag, and a skip tag and its values set apart', async () => {
+        const customerId = await createCustomer();
+        const skip = { billable_connections_skip_tag: 'billing_status', billable_connections_skip_values: ['dev'] };
+
+        await expect(installations().insert(installation(customerId, skip))).rejects.toMatchObject({ code: PG_CHECK_VIOLATION });
+        await expect(
+            installations().insert(installation(customerId, { billable_connections_tag: 'organization_id', billable_connections_skip_tag: 'billing_status' }))
+        ).rejects.toMatchObject({ code: PG_CHECK_VIOLATION });
+        await expect(
+            installations().insert(installation(customerId, { billable_connections_tag: 'organization_id', billable_connections_skip_values: ['dev'] }))
+        ).rejects.toMatchObject({ code: PG_CHECK_VIOLATION });
+        await expect(installations().insert(installation(customerId, { billable_connections_tag: 'organization_id', ...skip }))).resolves.toBeDefined();
     });
 
     it('keeps key ids unique across installations', async () => {

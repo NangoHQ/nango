@@ -4,6 +4,7 @@ import { productTracking, withProductTrackingContext } from '@nangohq/shared';
 
 import { PLAYGROUND_USER_TAG_KEY } from './agentPlayground/tags.js';
 import {
+    measureAgentSessionStoredResult,
     measureAgentSessionToolCall,
     trackAgentSessionCreated,
     trackAgentSessionProxyRequest,
@@ -303,8 +304,32 @@ describe('trackAgentSessionToolCall', () => {
 
         const { properties } = onlyEvent();
         expect(properties).not.toHaveProperty('integration_id');
+        expect(properties).not.toHaveProperty('provider');
         expect(properties).not.toHaveProperty('log_operation_id');
         expect(properties).toMatchObject({ tool_name: 'made_up', error_code: 'tool_not_in_session' });
+    });
+
+    it('reports the provider behind the integration, whatever the customer named it', () => {
+        const named = { ...session, compiledToolset: { 'crm-apollo-prod': { provider: 'apollo', pinned: [], searchable: [] } } };
+        inRequest(() => trackAgentSessionToolCall({ metaTool: 'nango_execute', session: named, integrationId: 'crm-apollo-prod', toolName: 'list-contacts' }));
+
+        expect(onlyEvent().properties).toMatchObject({ integration_id: 'crm-apollo-prod', provider: 'apollo' });
+    });
+
+    it('leaves the provider out for an integration the session does not have', () => {
+        inRequest(() =>
+            trackAgentSessionToolCall({
+                metaTool: 'nango_execute',
+                session,
+                integrationId: 'github',
+                toolName: 'list-issues',
+                errorCode: 'unknown_integration'
+            })
+        );
+
+        const { properties } = onlyEvent();
+        expect(properties).toMatchObject({ integration_id: 'github', error_code: 'unknown_integration' });
+        expect(properties).not.toHaveProperty('provider');
     });
 
     it.each([true, false])('separates a pinned tool from a searchable one called by its own name (pinned: %s)', (pinned) => {
@@ -333,6 +358,20 @@ describe('trackAgentSessionToolCall', () => {
         inRequest(() => trackAgentSessionToolCall({ session, integrationId: 'notion', toolName: 'read_doc', functionSource }));
 
         expect(onlyEvent().properties).toMatchObject({ function_source: expected });
+    });
+
+    it('reports the version of the function that ran', () => {
+        inRequest(() =>
+            trackAgentSessionToolCall({ session, integrationId: 'notion', toolName: 'read_doc', functionSource: 'catalog', functionVersion: '1.0.1' })
+        );
+
+        expect(onlyEvent().properties).toMatchObject({ function_source: 'catalog', function_version: '1.0.1' });
+    });
+
+    it('leaves the version out when the call failed before the function resolved', () => {
+        inRequest(() => trackAgentSessionToolCall({ metaTool: 'nango_execute', session, toolName: 'made_up', errorCode: 'tool_not_in_session' }));
+
+        expect(onlyEvent().properties).not.toHaveProperty('function_version');
     });
 
     it('leaves the function source off for an MCP tool', () => {
@@ -593,6 +632,63 @@ describe('measureAgentSessionToolCall', () => {
         expect(event).toBe('agents:proxy_request_complete');
         expect(properties).toMatchObject({ result_size_bytes: 2, result_token_estimate: 1 });
         expect(properties).toHaveProperty('call_duration_ms');
+    });
+
+    it('sends what was stored', async () => {
+        await measured({ content: [{ type: 'text', text: 'a'.repeat(100) }] }, () => {
+            measureAgentSessionStoredResult({ resultId: 'result-1', isTruncated: true, fullSizeBytes: 5_000 });
+            trackAgentSessionToolCall({ metaTool: 'nango_execute', session, integrationId: 'notion', toolName: 'read_doc' });
+        });
+
+        expect(onlyEvent().properties).toMatchObject({
+            result_id: 'result-1',
+            is_result_truncated: true,
+            full_result_size_bytes: 5_000,
+            result_size_bytes: 100
+        });
+    });
+
+    it('reports a result that could not be stored without an id', async () => {
+        await measured({ content: [{ type: 'text', text: 'a'.repeat(120) }] }, () => {
+            measureAgentSessionStoredResult({ isTruncated: false, fullSizeBytes: 100 });
+            trackAgentSessionProxyRequest({ session, integrationId: 'notion', method: 'GET', status: 200 });
+        });
+
+        const { properties } = onlyEvent();
+        expect(properties).toMatchObject({ is_result_truncated: false, full_result_size_bytes: 100 });
+        expect(properties).not.toHaveProperty('result_id');
+    });
+
+    it('sends what a nango_query_result call ran over, without its code', async () => {
+        await measured({ content: [{ type: 'text', text: '{}' }] }, () =>
+            trackAgentSessionToolCall({
+                metaTool: 'nango_query_result',
+                session,
+                integrationId: 'notion',
+                queriedResultId: 'result-1',
+                queriedResultSizes: { fullSizeBytes: 5_000, returnedSizeBytes: 400 },
+                codeLength: 42,
+                runDurationMs: 300
+            })
+        );
+
+        const { properties } = onlyEvent();
+        expect(properties).toMatchObject({
+            queried_result_id: 'result-1',
+            queried_result_full_size_bytes: 5_000,
+            queried_result_returned_size_bytes: 400,
+            code_length: 42,
+            run_duration_ms: 300
+        });
+        expect(properties).not.toHaveProperty('code');
+    });
+
+    it('leaves the stored result properties off a call that stored nothing', async () => {
+        await measured({ content: [{ type: 'text', text: '{}' }] }, () =>
+            trackAgentSessionToolCall({ session, integrationId: 'notion', toolName: 'read_doc' })
+        );
+
+        expect(onlyEvent().properties).not.toHaveProperty('full_result_size_bytes');
     });
 
     it('still sends the duration when the call throws', async () => {

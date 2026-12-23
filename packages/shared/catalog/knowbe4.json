@@ -70,7 +70,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/knowbe4/syncs/sync-groups/90573eabdc80dab1e48abf7973270a783144eb7d3a0ac08db57589fc70cb6185.cjs",
+                "ts": "templates-zero/knowbe4/syncs/sync-groups/90573eabdc80dab1e48abf7973270a783144eb7d3a0ac08db57589fc70cb6185.ts"
+            }
         },
         {
             "type": "sync",
@@ -190,7 +194,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/knowbe4/syncs/sync-phishing-campaigns/46355e16f327eb0b34dc912f01ee8bb3a3753da8b2c2b44a97f16194e750c053.cjs",
+                "ts": "templates-zero/knowbe4/syncs/sync-phishing-campaigns/46355e16f327eb0b34dc912f01ee8bb3a3753da8b2c2b44a97f16194e750c053.ts"
+            }
         },
         {
             "type": "sync",
@@ -440,7 +448,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/knowbe4/syncs/sync-phishing-recipient-results/0446dff5b926f7a11489dae6bd160652d2c2e8998babad905e983a8c5be5422a.cjs",
+                "ts": "templates-zero/knowbe4/syncs/sync-phishing-recipient-results/0446dff5b926f7a11489dae6bd160652d2c2e8998babad905e983a8c5be5422a.ts"
+            }
         },
         {
             "type": "sync",
@@ -642,7 +654,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/knowbe4/syncs/sync-phishing-security-tests/0a213f02969c0fa9e91f55c8a5dea85ae6d851980933fd20d1886acbf32eb898.cjs",
+                "ts": "templates-zero/knowbe4/syncs/sync-phishing-security-tests/0a213f02969c0fa9e91f55c8a5dea85ae6d851980933fd20d1886acbf32eb898.ts"
+            }
         },
         {
             "type": "sync",
@@ -705,7 +721,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/knowbe4/syncs/sync-policies/94173ba4492e8ac864f19d11acfd3378e4e411fabe6dbbeab11c5ad69a8b49c8.cjs",
+                "ts": "templates-zero/knowbe4/syncs/sync-policies/94173ba4492e8ac864f19d11acfd3378e4e411fabe6dbbeab11c5ad69a8b49c8.ts"
+            }
         },
         {
             "type": "sync",
@@ -806,7 +826,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/knowbe4/syncs/sync-store-purchases/c0298ad62d8849c127e10bb018328ab96ca92463b4bf21d3029239507570261c.cjs",
+                "ts": "templates-zero/knowbe4/syncs/sync-store-purchases/c0298ad62d8849c127e10bb018328ab96ca92463b4bf21d3029239507570261c.ts"
+            }
         },
         {
             "type": "sync",
@@ -943,7 +967,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/knowbe4/syncs/sync-training-campaigns/53cae1f5f7d53e3b888365404e25dbdde7a4d0dbf752201963648d81b2fd2237.cjs",
+                "ts": "templates-zero/knowbe4/syncs/sync-training-campaigns/53cae1f5f7d53e3b888365404e25dbdde7a4d0dbf752201963648d81b2fd2237.ts"
+            }
         },
         {
             "type": "sync",
@@ -1072,7 +1100,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/knowbe4/syncs/sync-training-enrollments/3f82fcea39e5c54e4b234b3a08f3ad2c62a287f32ae4dc1d857de08797f44844.cjs",
+                "ts": "templates-zero/knowbe4/syncs/sync-training-enrollments/3f82fcea39e5c54e4b234b3a08f3ad2c62a287f32ae4dc1d857de08797f44844.ts"
+            }
         }
     ],
     "onEventScripts": {

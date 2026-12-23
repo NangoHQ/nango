@@ -1,4 +1,48 @@
-import type { ApiEndpoint } from '../api.js';
+import type { ApiEndpoint, ApiError } from '../api.js';
+
+export type ActionFailureCode =
+    | 'action_failure'
+    | 'action_script_failure'
+    | 'action_script_runtime_error'
+    | 'function_runtime_error'
+    | 'invalid_action_input'
+    | 'invalid_action_output'
+    | 'execution_timeout'
+    | 'script_aborted'
+    | 'script_internal_error'
+    | 'script_invalid_error'
+    | 'script_network_error'
+    | 'script_output_too_large'
+    | 'function_runtime_out_of_memory'
+    | 'function_runtime_timed_out'
+    | 'function_runtime_other'
+    | 'function_runtime_event_age_exceeded'
+    | `unhandled_${string}`;
+
+export type ActionFailureError = ApiError<ActionFailureCode, undefined, unknown> & {
+    error: { additional_properties?: unknown };
+};
+
+export interface ActionUpstreamResponse {
+    status: number;
+    headers: Record<string, string>;
+    body: unknown;
+}
+
+/**
+ * An HTTP call made by the action function failed. `upstream` is the external API's response.
+ */
+export type ActionHttpError = ApiError<'script_http_error', undefined, unknown> & {
+    error: { upstream?: ActionUpstreamResponse };
+};
+
+export type ActionApiRateLimitError = ApiError<'script_api_rate_limit_error', undefined, unknown> & {
+    error: { additional_properties?: { upstream_response?: ActionUpstreamResponse } };
+};
+
+export type ActionExecutionError = ActionFailureError | ActionHttpError | ActionApiRateLimitError;
+
+export type PostPublicTriggerActionError = ApiError<'unknown_connection' | 'unknown_provider' | 'internal_server_error'> | ActionExecutionError;
 
 export interface AsyncFunctionResponse {
     id: string;
@@ -21,6 +65,7 @@ export type GetAsyncActionResult = ApiEndpoint<{
     // but ApiEndpoint definition is not flexible enough to support that.
     // TODO: fix ApiEndpoint definition to support any json value
     Success: Record<string, any>;
+    Error: ActionExecutionError;
 }>;
 
 export type PostPublicTriggerAction = ApiEndpoint<{
@@ -38,6 +83,7 @@ export type PostPublicTriggerAction = ApiEndpoint<{
         'x-max-retries'?: number;
     };
     Success: any;
+    Error: PostPublicTriggerActionError;
 }>;
 
 export type PostInternalInvokeFunction = ApiEndpoint<{
@@ -68,4 +114,5 @@ export type GetPublicV1 = ApiEndpoint<{
         'connection-id': string;
     };
     Success: any;
+    Error: PostPublicTriggerActionError;
 }>;

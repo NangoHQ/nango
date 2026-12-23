@@ -69,7 +69,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/autosana/syncs/sync-app-builds/527eec59d074a5cfb99b859ade80f23803b94743bc5164395f1d335a8bfe1f8a.cjs",
+                "ts": "templates-zero/autosana/syncs/sync-app-builds/527eec59d074a5cfb99b859ade80f23803b94743bc5164395f1d335a8bfe1f8a.ts"
+            }
         },
         {
             "type": "sync",
@@ -128,7 +132,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/autosana/syncs/sync-app-dependencies/a1eeab9c36004b91ed9a692911842ac7c8d761e5a49394271c75c89932bc5360.cjs",
+                "ts": "templates-zero/autosana/syncs/sync-app-dependencies/a1eeab9c36004b91ed9a692911842ac7c8d761e5a49394271c75c89932bc5360.ts"
+            }
         },
         {
             "type": "sync",
@@ -206,7 +214,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/autosana/syncs/sync-apps/be78146d03af8cffa06d0e9b835570598439e7524b1e67d24a799821fb7e2dbd.cjs",
+                "ts": "templates-zero/autosana/syncs/sync-apps/be78146d03af8cffa06d0e9b835570598439e7524b1e67d24a799821fb7e2dbd.ts"
+            }
         },
         {
             "type": "sync",
@@ -275,7 +287,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/autosana/syncs/sync-devices/d9c51c30a9096c35289f6ab8a5c8b04448740d23d5b989ae956c1ba4f7f5046f.cjs",
+                "ts": "templates-zero/autosana/syncs/sync-devices/d9c51c30a9096c35289f6ab8a5c8b04448740d23d5b989ae956c1ba4f7f5046f.ts"
+            }
         },
         {
             "type": "sync",
@@ -361,7 +377,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/autosana/syncs/sync-environment-variables/8438f8262c96bf13fddacc3aecdafa4da016c7d29cc1f9fc04d006a2bf6e9129.cjs",
+                "ts": "templates-zero/autosana/syncs/sync-environment-variables/8438f8262c96bf13fddacc3aecdafa4da016c7d29cc1f9fc04d006a2bf6e9129.ts"
+            }
         },
         {
             "type": "sync",
@@ -405,7 +425,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/autosana/syncs/sync-environments/fd84cef5806213b08f125c2c9955f92010d1f0f9d816b2ce0e34f2c25951dac8.cjs",
+                "ts": "templates-zero/autosana/syncs/sync-environments/fd84cef5806213b08f125c2c9955f92010d1f0f9d816b2ce0e34f2c25951dac8.ts"
+            }
         },
         {
             "type": "sync",
@@ -520,7 +544,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/autosana/syncs/sync-flows/0dcefa1ef7f6729eab45a7814dd728919da5d2ba1ef39e3517bff70cc0e7fb4e.cjs",
+                "ts": "templates-zero/autosana/syncs/sync-flows/0dcefa1ef7f6729eab45a7814dd728919da5d2ba1ef39e3517bff70cc0e7fb4e.ts"
+            }
         },
         {
             "type": "sync",
@@ -610,7 +638,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/autosana/syncs/sync-hooks/2bd7110529baf062b40ce9c4328607f4cf192112014d935c6a77d2e57a3eb28f.cjs",
+                "ts": "templates-zero/autosana/syncs/sync-hooks/2bd7110529baf062b40ce9c4328607f4cf192112014d935c6a77d2e57a3eb28f.ts"
+            }
         },
         {
             "type": "sync",
@@ -680,7 +712,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/autosana/syncs/sync-labels/760c96e1a6d216f124eeca1334f4265335a122e8361cdc4e9c6698bf2b3f24cf.cjs",
+                "ts": "templates-zero/autosana/syncs/sync-labels/760c96e1a6d216f124eeca1334f4265335a122e8361cdc4e9c6698bf2b3f24cf.ts"
+            }
         },
         {
             "type": "sync",
@@ -749,7 +785,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/autosana/syncs/sync-members/146861531564cb947d4e29f48e4da45739c57adbf92b032d06c341e1e596a6ab.cjs",
+                "ts": "templates-zero/autosana/syncs/sync-members/146861531564cb947d4e29f48e4da45739c57adbf92b032d06c341e1e596a6ab.ts"
+            }
         },
         {
             "type": "sync",
@@ -913,7 +953,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/autosana/syncs/sync-run-usage/8f27e2a487d4c8f6a67020fd60aa451e0bca55b2635f13738cd810a53f49a7c6.cjs",
+                "ts": "templates-zero/autosana/syncs/sync-run-usage/8f27e2a487d4c8f6a67020fd60aa451e0bca55b2635f13738cd810a53f49a7c6.ts"
+            }
         },
         {
             "type": "sync",
@@ -1207,7 +1251,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/autosana/syncs/sync-runs/3a73bb496b0e46e9e319a26ca41a2b25a961f8efb5d5db87e1713a188d2df227.cjs",
+                "ts": "templates-zero/autosana/syncs/sync-runs/3a73bb496b0e46e9e319a26ca41a2b25a961f8efb5d5db87e1713a188d2df227.ts"
+            }
         },
         {
             "type": "sync",
@@ -1318,7 +1366,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/autosana/syncs/sync-suites/d4ac7a784879ea05865b8aad1dfb64805f81a3807892eb7a713c9b2965fd6f61.cjs",
+                "ts": "templates-zero/autosana/syncs/sync-suites/d4ac7a784879ea05865b8aad1dfb64805f81a3807892eb7a713c9b2965fd6f61.ts"
+            }
         }
     ],
     "onEventScripts": {

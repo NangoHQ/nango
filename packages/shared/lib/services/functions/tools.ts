@@ -10,7 +10,7 @@ import type { FunctionSource, IntegrationConfig } from '@nangohq/types';
 import type { Result } from '@nangohq/utils';
 
 export type ResolvedTool =
-    | { kind: 'function'; uuid: string; source: FunctionSource; inputSchemaRef: string | null }
+    | { kind: 'function'; uuid: string; source: FunctionSource; version: string; inputSchemaRef: string | null }
     | { kind: 'missing'; source?: FunctionSource }
     | Exclude<ResolvedLegacyAction, { kind: 'missing' }>;
 
@@ -45,7 +45,13 @@ export async function resolveTool({
         const { config, currentVersion } = fn;
         return Ok(
             config.enabled
-                ? { kind: 'function', uuid: config.uuid, source: currentVersion.source, inputSchemaRef: currentVersion.input_schema_ref }
+                ? {
+                      kind: 'function',
+                      uuid: config.uuid,
+                      source: currentVersion.source,
+                      version: currentVersion.version,
+                      inputSchemaRef: currentVersion.input_schema_ref
+                  }
                 : { kind: 'missing', source: currentVersion.source }
         );
     }
@@ -63,7 +69,13 @@ export async function resolveTool({
         if (!definition || !('trigger' in definition) || !isTool(definition)) {
             return Ok({ kind: 'missing' });
         }
-        return Ok({ kind: 'function', uuid: definition.uuid, source: definition.source, inputSchemaRef: definition.input_schema_ref });
+        return Ok({
+            kind: 'function',
+            uuid: definition.uuid,
+            source: definition.source,
+            version: definition.version,
+            inputSchemaRef: definition.input_schema_ref
+        });
     } catch (err) {
         return Err(new Error('failed_to_resolve_tool', { cause: err }));
     }

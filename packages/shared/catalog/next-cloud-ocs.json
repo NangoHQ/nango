@@ -254,7 +254,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/next-cloud-ocs/syncs/users/77283e8c37ec8b099910eaabefc405ee98e8a35d9e6a19188ba1bf14aa26cbaa.cjs",
+                "ts": "templates-zero/next-cloud-ocs/syncs/users/77283e8c37ec8b099910eaabefc405ee98e8a35d9e6a19188ba1bf14aa26cbaa.ts"
+            }
         }
     ],
     "onEventScripts": {

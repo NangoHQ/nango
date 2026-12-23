@@ -74,7 +74,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/slack-app-configuration/syncs/sync-app-manifests/1f29c12724890c0cc6321d6d20fd86f6f5ce725408e6c6bec40d5a949ee44ae5.cjs",
+                "ts": "templates-zero/slack-app-configuration/syncs/sync-app-manifests/1f29c12724890c0cc6321d6d20fd86f6f5ce725408e6c6bec40d5a949ee44ae5.ts"
+            }
         },
         {
             "type": "sync",
@@ -273,7 +277,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/slack-app-configuration/syncs/sync-function-permissions/c7e5e0271e935ce22929e0b32b79b67ea9ba16ebaa75a4a9ceb636be24c1bdcc.cjs",
+                "ts": "templates-zero/slack-app-configuration/syncs/sync-function-permissions/c7e5e0271e935ce22929e0b32b79b67ea9ba16ebaa75a4a9ceb636be24c1bdcc.ts"
+            }
         }
     ],
     "onEventScripts": {

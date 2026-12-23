@@ -1,5 +1,5 @@
 import type { SerializedAuditEvent } from '../audit-trail/event.js';
-import type { FunctionRuntime } from '../runner/sdk.js';
+import type { FunctionRuntime } from '../runner/runtime.js';
 import type { DBTeam } from '../team/db.js';
 import type { DBUser } from '../user/db.js';
 
@@ -24,6 +24,7 @@ export type LambdaKeepWarmInvokeEvent = EventBase<
         accountId: number;
         environmentId: number;
         provisionedConcurrency: number;
+        agentSessionId?: string | undefined;
     }
 >;
 
@@ -155,6 +156,16 @@ export type UsageWebhookForwardEvent = UsageEventBase<
     }
 >;
 
+export type UsageToolCallsEvent = UsageEventBase<
+    'usage.tool_calls',
+    {
+        value: number;
+        properties: {
+            toolName: 'nango_tool_search' | 'nango_create_connection';
+        };
+    }
+>;
+
 export type DataTransferCallsite =
     | 'credential_test_hook'
     | 'credential_verification_hook'
@@ -198,4 +209,5 @@ export type UsageEvent = EnforceUsageEventBase<
     | UsageProxyEvent
     | UsageWebhookForwardEvent
     | UsageDataTransferEvent
+    | UsageToolCallsEvent
 >;
