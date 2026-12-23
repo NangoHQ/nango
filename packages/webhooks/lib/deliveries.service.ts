@@ -18,8 +18,9 @@ export type ClaimedWebhookDelivery = DBWebhookDelivery & { lag_ms: number } & (
     );
 
 /**
- * Queues one event for delivery, to be sent now and retried for 24 hours.
+ * Queues one event for delivery, to be retried for 24 hours.
  * It writes one row per URL the event goes to. Each row is sent and retried on its own.
+ * A `waiting` event is sent now. A `pending` one is sent once `releasePending` is called, or after 10 minutes when it never is.
  */
 export async function create(
     trx: Knex,
@@ -29,7 +30,8 @@ export async function create(
         environmentId,
         targets,
         payload,
-        eventContext
+        eventContext,
+        state
     }: {
         eventType: WebhookDeliveryEventType;
         accountId: number;
@@ -37,6 +39,7 @@ export async function create(
         targets: DBWebhookDelivery['target'][];
         payload: DBWebhookDelivery['payload'];
         eventContext: WebhookDeliveryEventContext;
+        state: 'pending' | 'waiting';
     }
 ): Promise<Result<void>> {
     try {
@@ -50,8 +53,8 @@ export async function create(
                 target,
                 payload,
                 event_context: eventContext,
-                state: 'waiting' as const,
-                next_attempt_at: trx.fn.now(),
+                state,
+                next_attempt_at: state === 'pending' ? trx.raw(`now() + interval '10 minutes'`) : trx.fn.now(),
                 expires_at: trx.raw(`now() + interval '24 hours'`)
             }))
         );
@@ -127,6 +130,32 @@ export async function claim(
         return Ok(res.rows);
     } catch (err) {
         return Err(new Error('failed_to_claim_webhook_deliveries', { cause: err }));
+    }
+}
+
+function pendingOfConnection(db: Knex, { environmentId, connectionId }: { environmentId: number; connectionId: number }) {
+    return db
+        .from<DBWebhookDelivery>(TABLE)
+        .where({ environment_id: environmentId, state: 'pending' })
+        .whereRaw(`(event_context->'connection'->>'id')::int = ?`, [connectionId]);
+}
+
+/** Makes the pending deliveries of a connection due now. */
+export async function releasePending(db: Knex, props: { environmentId: number; connectionId: number }): Promise<Result<void>> {
+    try {
+        await pendingOfConnection(db, props).update({ state: 'waiting', next_attempt_at: db.fn.now(), updated_at: db.fn.now() });
+        return Ok(undefined);
+    } catch (err) {
+        return Err(new Error('failed_to_release_pending_webhook_deliveries', { cause: err }));
+    }
+}
+
+export async function removePending(db: Knex, props: { environmentId: number; connectionId: number }): Promise<Result<void>> {
+    try {
+        await pendingOfConnection(db, props).delete();
+        return Ok(undefined);
+    } catch (err) {
+        return Err(new Error('failed_to_delete_pending_webhook_deliveries', { cause: err }));
     }
 }
 

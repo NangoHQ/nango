@@ -57,7 +57,7 @@ export interface NangoAuthWebhookBodyBase extends NangoWebhookBase {
     provider: string;
     environment: string;
     operation: AuthOperationType;
-    /** When the connection was deleted, the same on every retry. Only set on webhooks that are retried. */
+    /** When the connection was created or deleted, the same on every retry. Only set on webhooks that are retried. */
     occurredAt?: string | undefined;
     tags?: Record<string, string> | undefined;
     /**

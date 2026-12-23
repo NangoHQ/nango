@@ -29,8 +29,8 @@ interface ValidationRule {
 }
 
 class ConfigService {
-    async getIdByProviderConfigKey(environment_id: number, providerConfigKey: string): Promise<number | null> {
-        const result = await db.knex
+    async getIdByProviderConfigKey(environment_id: number, providerConfigKey: string, trx: Knex = db.knex): Promise<number | null> {
+        const result = await trx
             .select('id')
             .from<ProviderConfig>(`_nango_configs`)
             .where({ unique_key: providerConfigKey, environment_id, deleted: false })
