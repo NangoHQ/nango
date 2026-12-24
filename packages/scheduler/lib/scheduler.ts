@@ -236,6 +236,7 @@ export class Scheduler {
         if (!('scheduleName' in props)) {
             const { result, events } = await this.db.transaction((trx) => this.insertTask(trx, { ...props, startsAfter: new Date(), scheduleId: null }, opts));
             events.forEach((event) => this.onEvent(event));
+            this.onInserted(result);
             return result;
         }
         if (opts?.debounce) {
@@ -271,6 +272,7 @@ export class Scheduler {
             return inserted.result;
         });
         events.forEach((event) => this.onEvent(event));
+        this.onInserted(result);
         return result;
     }
 
@@ -286,6 +288,7 @@ export class Scheduler {
     public async at(props: AtProps): Promise<Result<CreatedTask>> {
         const { result, events } = await this.db.transaction((trx) => this.insertTask(trx, { ...props, scheduleId: null }));
         events.forEach((event) => this.onEvent(event));
+        this.onInserted(result);
         return result;
     }
 
@@ -324,8 +327,17 @@ export class Scheduler {
                 };
             }
         }
-        this.onCallbacks[task.state](task);
         return { result: Ok({ task, debounced: false }), events: [] };
+    }
+
+    /**
+     * Fire the state callback for a task created by `insertTask`, once its transaction has committed.
+     */
+    private onInserted(result: Result<CreatedTask>): void {
+        if (result.isOk() && !result.value.debounced) {
+            const task = result.value.task;
+            this.onCallbacks[task.state](task);
+        }
     }
 
     /**
@@ -540,7 +552,9 @@ export class Scheduler {
         nextExecutionInMs?: number | undefined;
     }): Promise<Result<Task>> {
         const newState: TaskState = 'FAILED';
-        return await this.db.transaction(async (trx) => {
+        const events: SchedulerEvent[] = [];
+        let retry: Result<CreatedTask> | undefined;
+        const result: Result<Task> = await this.db.transaction(async (trx) => {
             const task = await tasks.get(trx, taskId);
             if (task.isErr()) {
                 return Err(`fail: Error fetching task '${taskId}': ${stringifyError(task.error)}`);
@@ -565,7 +579,6 @@ export class Scheduler {
                     }
                 }
                 const task = failed.value;
-                this.onCallbacks[task.state](task);
                 // Create a new task if the task is retryable
                 if (task.retryMax > task.retryCount) {
                     const taskProps: ImmediateProps = {
@@ -581,14 +594,33 @@ export class Scheduler {
                         ownerKey: task.ownerKey,
                         retryKey: task.retryKey
                     };
-                    const res = await this.immediate(taskProps);
-                    if (res.isErr()) {
-                        logger.error(`Error retrying task '${taskId}': ${stringifyError(res.error)}`);
+                    // created in the same transaction so the retry only exists if FAILED commits,
+                    // inside a savepoint so a failed insert doesn't abort the FAILED transition
+                    try {
+                        retry = await trx.transaction(async (savepoint) => {
+                            const inserted = await this.insertTask(savepoint, { ...taskProps, startsAfter: new Date(), scheduleId: null });
+                            events.push(...inserted.events);
+                            if (inserted.result.isErr()) {
+                                throw inserted.result.error;
+                            }
+                            return inserted.result;
+                        });
+                    } catch (err) {
+                        logger.error(`Error retrying task '${taskId}': ${stringifyError(err)}`);
                     }
                 }
             }
             return failed;
         });
+        events.forEach((event) => this.onEvent(event));
+        if (result.isOk()) {
+            if (retry) {
+                this.onInserted(retry);
+            }
+            const task = result.value;
+            this.onCallbacks[task.state](task);
+        }
+        return result;
     }
 
     /**

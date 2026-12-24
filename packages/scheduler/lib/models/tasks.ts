@@ -176,6 +176,16 @@ export async function createOne(
     }
     const { candidates, discarded } = capped.value;
     const [candidate] = candidates;
+    if (debounce && !candidate) {
+        // A full group must not hide the task that still holds the key
+        const holder = await getDebounceHolder(db, debounce);
+        if (holder.isErr()) {
+            return Err(holder.error);
+        }
+        if (holder.value) {
+            return Ok({ task: holder.value, debounced: true, discarded: [] });
+        }
+    }
     if (debounce && candidate) {
         const claim = await claimDebounceKey(db, { debounce, taskId: candidate.task.id });
         if (claim.isErr()) {
@@ -338,6 +348,20 @@ async function claimDebounceKey(
     }
 }
 
+async function getDebounceHolder(db: knex.Knex, debounce: TaskDebounceOptions): Promise<Result<Task | null>> {
+    try {
+        const [holder] = await db
+            .from<DBTask>(TASKS_TABLE)
+            .join(DEBOUNCE_KEYS_TABLE, `${DEBOUNCE_KEYS_TABLE}.task_id`, `${TASKS_TABLE}.id`)
+            .where(`${DEBOUNCE_KEYS_TABLE}.key`, debounce.key)
+            .where(`${DEBOUNCE_KEYS_TABLE}.expires_at`, '>=', db.raw('NOW()'))
+            .select<DBTask[]>(`${TASKS_TABLE}.*`);
+        return Ok(holder ? DbTask.from(holder) : null);
+    } catch (err) {
+        return Err(new Error(`Error getting holder of debounce key '${debounce.key}': ${stringifyError(err)}`));
+    }
+}
+
 function isTasksUniqueNameViolation(err: unknown): boolean {
     if (!err || typeof err !== 'object') {
         return false;
@@ -480,6 +504,8 @@ export async function transitionState(
     const updated = await db
         .from<DBTask>(TASKS_TABLE)
         .where('id', props.taskId)
+        // only update if the state hasn't changed since it was validated (ex: concurrently expired or cancelled)
+        .where('state', task.value.state)
         .update({
             state: transition.value.to,
             last_state_transition_at: new Date(),
@@ -488,7 +514,7 @@ export async function transitionState(
         })
         .returning('*');
     if (!updated?.[0]) {
-        return Err(new Error(`Task with id '${props.taskId}' not found`));
+        return Err(new Error(`Task with id '${props.taskId}' not found or no longer in state '${task.value.state}'`));
     }
 
     return Ok(DbTask.from(updated[0]));

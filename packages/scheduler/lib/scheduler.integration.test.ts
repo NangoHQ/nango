@@ -114,6 +114,66 @@ describe('Scheduler', () => {
         (await scheduler.fail({ taskId: task.id, error: { message: 'failure happened' } })).unwrap();
         expect(callbacks.FAILED).toHaveBeenCalledOnce();
     });
+    it('should call failed callback only once the FAILED state is visible to other connections', async () => {
+        let stateRead: Promise<string | undefined> | undefined;
+        const localScheduler = new Scheduler({
+            db: dbClient.db,
+            on: {
+                CREATED: () => {},
+                STARTED: () => {},
+                SUCCEEDED: () => {},
+                FAILED: (task: Task) => {
+                    stateRead = dbClient.db
+                        .from(TASKS_TABLE)
+                        .where('id', task.id)
+                        .first('state')
+                        .then((row: { state: string } | undefined) => row?.state);
+                },
+                EXPIRED: () => {},
+                CANCELLED: () => {}
+            },
+            onError: () => {}
+        });
+        try {
+            const task = await immediate(localScheduler, { taskProps: { retryMax: 1, retryCount: 0 } });
+            (await localScheduler.dequeue({ groupKeyPattern: task.groupKey, limit: 1 })).unwrap();
+            (await localScheduler.fail({ taskId: task.id, error: { message: 'failure happened' } })).unwrap();
+            expect(await stateRead).toBe('FAILED');
+        } finally {
+            await localScheduler.stop();
+        }
+    });
+    it('should not create a retry if the FAILED transition does not commit', async () => {
+        let crashNextTransaction = false;
+        // the next transaction rolls back after its work is done, as if the process died before commit
+        const crashingDb = new Proxy(dbClient.db, {
+            get(target, prop, receiver) {
+                if (prop === 'transaction' && crashNextTransaction) {
+                    crashNextTransaction = false;
+                    return (cb: (trx: typeof target) => Promise<unknown>) =>
+                        target.transaction(async (trx) => {
+                            await cb(trx);
+                            throw new Error('crash before commit');
+                        });
+                }
+                return Reflect.get(target, prop, receiver);
+            }
+        });
+        const localScheduler = new Scheduler({ db: crashingDb, on: callbacks, onError: () => {} });
+        try {
+            const task = await immediate(localScheduler, { taskProps: { retryMax: 1, retryCount: 0 } });
+            (await localScheduler.dequeue({ groupKeyPattern: task.groupKey, limit: 1 })).unwrap();
+            crashNextTransaction = true;
+            await expect(localScheduler.fail({ taskId: task.id, error: { message: 'failure happened' } })).rejects.toThrow('crash before commit');
+
+            const [taskAfter] = (await localScheduler.searchTasks({ ids: [task.id] })).unwrap();
+            expect(taskAfter?.state).toBe('STARTED');
+            const retries = await dbClient.db.from(TASKS_TABLE).where('name', `${task.name}:1`);
+            expect(retries.length).toBe(0);
+        } finally {
+            await localScheduler.stop();
+        }
+    });
     it('should call callback when task is succeeded', async () => {
         const task = await immediate(scheduler);
         (await scheduler.dequeue({ groupKeyPattern: task.groupKey, limit: 1 })).unwrap();
@@ -664,6 +724,28 @@ describe('Scheduler', () => {
 
                 expect(result.isErr() && isTaskCapExceededError(result.error)).toBe(true);
                 expect(await debounceKey(key)).toBeUndefined();
+            } finally {
+                await localScheduler.stop();
+            }
+        });
+
+        it('should return the task that holds the key when the group is at its task cap', async () => {
+            const localScheduler = new Scheduler({
+                db: dbClient.db,
+                on: callbacks,
+                onError: () => {},
+                config: { ...defaultSchedulerConfig, limits: { ...defaultSchedulerConfig.limits, groupTaskCap: 1 } }
+            });
+            try {
+                const key = nanoid();
+                const groupKey = nanoid();
+                const first = (await localScheduler.immediate(batchProps({ groupKey }), { debounce: { key, ttlMs } })).unwrap();
+
+                const second = (await localScheduler.immediate(batchProps({ groupKey }), { debounce: { key, ttlMs } })).unwrap();
+
+                expect(second.debounced).toBe(true);
+                expect(second.task).toMatchObject({ id: first.task.id, retryKey: first.task.retryKey });
+                expect(await tasksInGroup(groupKey)).toHaveLength(1);
             } finally {
                 await localScheduler.stop();
             }
