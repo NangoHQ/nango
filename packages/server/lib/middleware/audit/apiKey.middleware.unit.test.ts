@@ -73,7 +73,15 @@ describe('apiKey audit middleware (unit)', () => {
         const req = fakeReq({ params: { environmentUuid: '00000000-0000-4000-8000-000000000012' }, body: { display_name: 'ci-key' } });
         const res = fakeRes(secretKeyLocals);
         await new Promise<void>((resolve) => auditPublicApiKeyCreated(req, res, () => resolve()));
-        res.json({ data: { id: 2551, uuid: '00000000-0000-4000-8000-000000002551', display_name: 'ci-key', scopes: ['environment:*'] } });
+        res.json({
+            data: {
+                id: 2551,
+                uuid: '00000000-0000-4000-8000-000000002551',
+                display_name: 'ci-key',
+                scopes: ['environment:*'],
+                expires_at: '2027-06-30T00:00:00.000Z'
+            }
+        });
         res.emit('finish');
         await vi.waitFor(() => expect(recordMock).toHaveBeenCalled());
         const event = recordMock.mock.calls[0]?.[0];
@@ -84,7 +92,7 @@ describe('apiKey audit middleware (unit)', () => {
             accountId: 42,
             environment: { id: '00000000-0000-4000-8000-000000000012', display: 'prod' },
             targets: [{ type: 'api_key', id: '00000000-0000-4000-8000-000000002551', display: 'ci-key' }],
-            metadata: { displayName: 'ci-key', scopes: ['environment:*'] }
+            metadata: { displayName: 'ci-key', scopes: ['environment:*'], expiresAt: '2027-06-30T00:00:00.000Z' }
         });
         expect(event?.metadata).not.toHaveProperty('environmentId');
     });

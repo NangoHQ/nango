@@ -3656,6 +3656,11 @@ paths:
                                     example:
                                         - 203.0.113.7
                                         - 10.0.0.0/8
+                                expires_at:
+                                    type: string
+                                    format: date-time
+                                    description: When the key stops working, as a UTC timestamp in the future. It cannot be changed later. Omit for a key that never expires.
+                                    example: '2027-06-30T00:00:00Z'
             responses:
                 '200':
                     description: Successfully created an Environment API key
@@ -3675,6 +3680,7 @@ paths:
                                             - scopes
                                             - secret
                                             - allowed_ips
+                                            - expires_at
                                             - created_at
                                         properties:
                                             id:
@@ -3708,6 +3714,10 @@ paths:
                                                 example:
                                                     - 203.0.113.7
                                                     - 10.0.0.0/8
+                                            expires_at:
+                                                type: [string, 'null']
+                                                format: date-time
+                                                description: When the key stops working. `null` if the key never expires.
                                             created_at:
                                                 type: string
                                                 format: date-time

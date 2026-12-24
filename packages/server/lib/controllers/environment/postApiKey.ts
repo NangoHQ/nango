@@ -5,6 +5,7 @@ import { requireEmptyQuery, zodErrorToHTTP } from '@nangohq/utils';
 
 import { asyncWrapper } from '../../utils/asyncWrapper.js';
 import { apiKeyAllowedIpsDisabledError, apiKeyAllowedIpsSchema, canSetApiKeyAllowedIps } from '../shared/environments/apiKeyAllowedIps.js';
+import { apiKeyExpiresAtSchema } from '../shared/environments/apiKeyExpiresAt.js';
 import { apiKeyScopeSchema, renameDeprecatedScopes } from '../shared/environments/apiKeyScopes.js';
 import { handleCreateApiKey } from '../shared/environments/postApiKey.js';
 
@@ -14,7 +15,8 @@ const validationBody = z
     .object({
         display_name: z.string().min(1).max(255),
         scopes: z.array(apiKeyScopeSchema).nonempty('At least one scope is required when scopes are provided').optional(),
-        allowed_ips: apiKeyAllowedIpsSchema.optional()
+        allowed_ips: apiKeyAllowedIpsSchema.optional(),
+        expires_at: apiKeyExpiresAtSchema.optional()
     })
     .strict();
 
@@ -40,7 +42,7 @@ export const postPublicEnvironmentApiKey = asyncWrapper<PostPublicApiKey>(async 
     }
 
     const { environmentUuid } = valParams.data;
-    const { display_name: displayName, scopes, allowed_ips: allowedIps } = valBody.data;
+    const { display_name: displayName, scopes, allowed_ips: allowedIps, expires_at: expiresAt } = valBody.data;
 
     if (!canSetApiKeyAllowedIps(allowedIps, res.locals.plan)) {
         res.status(403).send({ error: apiKeyAllowedIpsDisabledError });
@@ -65,6 +67,7 @@ export const postPublicEnvironmentApiKey = asyncWrapper<PostPublicApiKey>(async 
         environmentId: environment.id,
         displayName,
         scopes: scopes && renameDeprecatedScopes(scopes, account.id),
-        allowedIps
+        allowedIps,
+        expiresAt
     });
 });
