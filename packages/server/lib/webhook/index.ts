@@ -66,4 +66,5 @@ export { default as pylonWebhookRouting } from './pylon-webhook-routing.js';
 export { default as elevenLabsWebhookRouting } from './elevenlabs-webhook-routing.js';
 export { default as workOSWebhookRouting } from './workos-webhook-routing.js';
 export { default as zendeskWebhookRouting } from './zendesk-webhook-routing.js';
+export { default as twitterV2WebhookRouting } from './twitter-v2-webhook-routing.js';
 export type * from './types.js';
