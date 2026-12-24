@@ -17737,6 +17737,7 @@ Use these slugs to construct provider-specific docs URLs only when needed.
 | `visions-awards` | Visions Awards | TWO_STEP | [docs](https://nango.dev/docs/api-integrations/visions-awards.md) | [connect](https://nango.dev/docs/api-integrations/visions-awards/connect.md) |  | erp |
 | `vlm-run` | VLM Run | API_KEY | [docs](https://nango.dev/docs/api-integrations/vlm-run.md) | [connect](https://nango.dev/docs/api-integrations/vlm-run/connect.md) |  | dev-tools |
 | `voiceflow` | Voiceflow | API_KEY | [docs](https://nango.dev/docs/api-integrations/voiceflow.md) | [connect](https://nango.dev/docs/api-integrations/voiceflow/connect.md) |  | dev-tools |
+| `vpndetection` | VPNDetection | API_KEY | [docs](https://nango.dev/docs/api-integrations/vpndetection.md) | [connect](https://nango.dev/docs/api-integrations/vpndetection/connect.md) |  | other |
 | `vtex` | VTEX | API_KEY | [docs](https://nango.dev/docs/api-integrations/vtex.md) | [connect](https://nango.dev/docs/api-integrations/vtex/connect.md) |  | e-commerce |
 | `vwo` | Wingify (VWO) | API_KEY | [docs](https://nango.dev/docs/api-integrations/vwo.md) | [connect](https://nango.dev/docs/api-integrations/vwo/connect.md) |  | marketing, analytics |
 | `wakatime` | Wakatime | OAUTH2 | [docs](https://nango.dev/docs/api-integrations/wakatime.md) |  |  | analytics, dev-tools |
