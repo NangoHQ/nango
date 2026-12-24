@@ -40520,6 +40520,69 @@ replicate:
             title: API Key
             description: The API key for your Replicate account
 
+replier:
+    display_name: Replier
+    categories:
+        - marketing
+        - social
+    auth_mode: API_KEY
+    proxy:
+        base_url: https://api.usereplier.com
+        headers:
+            authorization: Bearer ${apiKey}
+        retry:
+            after:
+                - 'retry-after'
+        verification:
+            method: GET
+            endpoints:
+                - /v1/workspaces
+    docs: https://nango.dev/docs/api-integrations/replier
+    docs_connect: https://nango.dev/docs/api-integrations/replier/connect
+    credentials:
+        apiKey:
+            type: string
+            title: API Key
+            description: Your Replier API key.
+            pattern: '^rpl_[A-Za-z]{64}$'
+            example: 'rpl_AbC*************************************************************XyZ'
+            doc_section: '#step-1-creating-an-api-key'
+
+replier-mcp:
+    display_name: Replier (MCP)
+    categories:
+        - mcp
+        - marketing
+        - social
+    auth_mode: MCP_OAUTH2
+    client_registration: dynamic
+    authorization_url: https://api.usereplier.com/api/auth/oauth2/authorize
+    token_url: https://api.usereplier.com/api/auth/oauth2/token
+    registration_url: https://api.usereplier.com/api/auth/oauth2/register
+    default_scopes:
+        - offline_access
+        - replier:read
+        - replier:write
+    authorization_params:
+        response_type: code
+        resource: https://api.usereplier.com/mcp
+    registration_params:
+        response_types:
+            - code
+        grant_types:
+            - authorization_code
+            - refresh_token
+    token_params:
+        grant_type: authorization_code
+    refresh_params:
+        grant_type: refresh_token
+    mcp_endpoint: /mcp
+    proxy:
+        base_url: https://api.usereplier.com
+        headers:
+            accept: application/json,text/event-stream
+    docs: https://nango.dev/docs/api-integrations/replier-mcp
+
 reply-io:
     display_name: Reply.io
     categories:
