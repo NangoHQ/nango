@@ -16790,6 +16790,7 @@ Use these slugs to construct provider-specific docs URLs only when needed.
 | `google-workspace-admin` | Google Workspace Admin | OAUTH2 | [docs](https://nango.dev/docs/api-integrations/google-workspace-admin.md) |  | [setup](https://nango.dev/docs/api-integrations/google-workspace-admin/how-to-register-your-own-google-workspace-admin-api-oauth-app.md) | productivity |
 | `gorgias` | Gorgias | OAUTH2 | [docs](https://nango.dev/docs/api-integrations/gorgias.md) |  |  | e-commerce |
 | `gorgias-basic` | Gorgias (Basic Auth) | BASIC | [docs](https://nango.dev/docs/api-integrations/gorgias-basic.md) | [connect](https://nango.dev/docs/api-integrations/gorgias-basic/connect.md) |  | e-commerce |
+| `grades` | Grades.com | API_KEY | [docs](https://nango.dev/docs/api-integrations/grades.md) | [connect](https://nango.dev/docs/api-integrations/grades/connect.md) |  | marketing |
 | `gradium` | Gradium | API_KEY | [docs](https://nango.dev/docs/api-integrations/gradium.md) | [connect](https://nango.dev/docs/api-integrations/gradium/connect.md) |  | other |
 | `grafana` | Grafana | API_KEY | [docs](https://nango.dev/docs/api-integrations/grafana.md) | [connect](https://nango.dev/docs/api-integrations/grafana/connect.md) |  | dev-tools |
 | `grafana-cloud-mcp` | Grafana Cloud MCP | MCP_OAUTH2 | [docs](https://nango.dev/docs/api-integrations/grafana-cloud-mcp.md) |  |  | mcp, analytics |

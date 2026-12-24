@@ -1,0 +1,33 @@
+---
+title: 'Grades.com - How do I link my account?'
+sidebarTitle: 'Grades.com'
+---
+
+## Overview
+
+To authenticate with Grades.com, you need:
+
+1. **API Key** - A Grades.com secret API key. It starts with `gk_live_`.
+
+This guide will show you how to create it.
+
+### Prerequisites
+
+- A Grades.com account with at least one business. You can start a [free trial](https://www.grades.com) with no card needed.
+
+### Step 1: Create an API key
+
+1. Sign in to Grades.com and go to [my.grades.com/connect](https://my.grades.com/connect).
+2. Under **API keys**, click **Create key**.
+3. Pick the scopes your integration needs: `companies:read` to list businesses, `reviews:read` to read reviews and stats, and `reviews:write` to draft replies and send review requests.
+4. Copy the key (`gk_live_...`). It is shown only once.
+
+A key reaches every business its owner is a member of, unless you limit it to some businesses when you create it.
+
+### Step 2: Enter your API key in the Connect UI
+
+1. Open the form where you need to authenticate with Grades.com.
+2. Paste the key (`gk_live_...`) in the **API Key** field.
+3. Submit the form, and you should be successfully authenticated.
+
+You are now connected to Grades.com.
