@@ -47767,6 +47767,30 @@ the-good-api:
             pattern: '^((live|test)_sk_\S+|[a-z0-9]{4}-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$'
             doc_section: '#step-1-copy-your-api-key'
 
+the-jobs-api:
+    display_name: The Jobs API
+    categories:
+        - hr
+    auth_mode: API_KEY
+    proxy:
+        base_url: https://api.thejobsapi.com
+        headers:
+            authorization: Bearer ${apiKey}
+        verification:
+            method: GET
+            endpoints:
+                - /v1/stats
+    docs: https://nango.dev/docs/api-integrations/the-jobs-api
+    docs_connect: https://nango.dev/docs/api-integrations/the-jobs-api/connect
+    credentials:
+        apiKey:
+            type: string
+            title: API Key
+            description: Enter the key from The Jobs API dashboard without the Bearer prefix.
+            example: tja_live_****************
+            pattern: '^tja_live_[A-Za-z0-9]{32}$'
+            doc_section: '#step-1-create-an-api-key'
+
 the-odds-api:
     display_name: The Odds API
     categories:

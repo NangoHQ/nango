@@ -1,0 +1,18 @@
+---
+title: 'How to connect The Jobs API'
+sidebarTitle: 'The Jobs API'
+description: 'Create an API key and connect your organization to Nango'
+---
+
+## Step 1: Create an API key
+
+1. Sign in to [The Jobs API](https://thejobsapi.com/sign-in) or [start a free trial](https://thejobsapi.com/sign-up).
+2. Open [API keys](https://thejobsapi.com/dashboard/keys) and create a separate key for this connection.
+3. Copy the full key when it appears. You can only see it once.
+
+## Step 2: Enter your key in Nango
+
+1. Paste the key into **API Key** in the connection form. Leave out the `Bearer` prefix.
+2. Select **Connect**. Nango calls [`GET /v1/stats`](https://thejobsapi.com/docs/stats) to check the key. This uses one request and returns no job listings.
+
+If verification returns `401`, check that the key is complete and active. A `402` means you should check the organization's trial or plan. See [authentication](https://thejobsapi.com/docs/authentication) for details.

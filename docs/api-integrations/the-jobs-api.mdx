@@ -1,0 +1,69 @@
+---
+title: 'The Jobs API'
+sidebarTitle: 'The Jobs API'
+description: 'Search employer job listings and follow new, updated, and closed jobs with Nango'
+---
+
+## Quickstart
+
+Use [The Jobs API](https://thejobsapi.com/) to find nursing jobs in Toronto.
+
+<Steps>
+    <Step id="create-integration" title="Create the integration">
+        In Nango, open **Integrations** and select **Add integration**. Search for **The Jobs API**, open it, and select **Add integration**.
+    </Step>
+    <Step id="connect-account" title="Connect your account">
+        On the integration page, select **Add test connection**, then **Connect**. Enter your [API key from The Jobs API](/api-integrations/the-jobs-api/connect) and select **Connect**.
+    </Step>
+    <Step id="search-jobs" title="Search for up to three jobs">
+        Run this example on your server. Replace the placeholders with your Nango [Environment API key](/reference/backend/http-api/api-keys), integration ID, and connection ID. If you use a scoped key, include the `environment:proxy` scope. Nango sends the saved provider key to The Jobs API.
+
+        <Tabs>
+            <Tab title="cURL">
+                ```bash
+                curl --get "https://api.nango.dev/proxy/v1/jobs" \
+                  -H "Authorization: Bearer <NANGO-API-KEY>" \
+                  -H "Provider-Config-Key: <INTEGRATION-ID>" \
+                  -H "Connection-Id: <CONNECTION-ID>" \
+                  --data-urlencode "country=CA" \
+                  --data-urlencode "city=Toronto, ON" \
+                  --data-urlencode "title=nurse" \
+                  --data-urlencode "limit=3"
+                ```
+            </Tab>
+            <Tab title="Node">
+                Install the backend SDK with `npm install @nangohq/node`.
+
+                ```javascript
+                import { Nango } from '@nangohq/node';
+
+                const nango = new Nango({ apiKey: '<NANGO-API-KEY>' });
+                const { data } = await nango.get({
+                    endpoint: '/v1/jobs',
+                    providerConfigKey: '<INTEGRATION-ID>',
+                    connectionId: '<CONNECTION-ID>',
+                    params: { country: 'CA', city: 'Toronto, ON', title: 'nurse', limit: '3' }
+                });
+
+                for (const job of data.jobs) {
+                    console.log(job.title, job.organization, job.apply_url ?? job.url);
+                }
+                ```
+            </Tab>
+        </Tabs>
+
+        The response contains `jobs` and `next_cursor`. To fetch the next page, pass `next_cursor` as `cursor` with the same filters. An empty page can still have a cursor. Stop when `next_cursor` is `null`.
+    </Step>
+</Steps>
+
+## Integration guides
+
+- [Connect The Jobs API](/api-integrations/the-jobs-api/connect)
+- [Search by location, title, salary, or remote status](https://thejobsapi.com/docs/jobs)
+- [Track new, updated, and closed postings](https://thejobsapi.com/docs/changes)
+
+## Pre-built syncs and tools
+
+import PreBuiltUseCases from "/snippets/generated/the-jobs-api/PreBuiltUseCases.mdx"
+
+<PreBuiltUseCases />

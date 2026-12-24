@@ -17630,6 +17630,7 @@ Use these slugs to construct provider-specific docs URLs only when needed.
 | `textrazor` | TextRazor | API_KEY | [docs](https://nango.dev/docs/api-integrations/textrazor.md) | [connect](https://nango.dev/docs/api-integrations/textrazor/connect.md) |  | analytics |
 | `textus` | TextUs | API_KEY | [docs](https://nango.dev/docs/api-integrations/textus.md) | [connect](https://nango.dev/docs/api-integrations/textus/connect.md) |  | communication, marketing |
 | `the-good-api` | GoodAPI: Plant Trees | API_KEY | [docs](https://nango.dev/docs/api-integrations/the-good-api.md) | [connect](https://nango.dev/docs/api-integrations/the-good-api/connect.md) |  | other |
+| `the-jobs-api` | The Jobs API | API_KEY | [docs](https://nango.dev/docs/api-integrations/the-jobs-api.md) | [connect](https://nango.dev/docs/api-integrations/the-jobs-api/connect.md) |  | hr |
 | `the-odds-api` | The Odds API | API_KEY | [docs](https://nango.dev/docs/api-integrations/the-odds-api.md) | [connect](https://nango.dev/docs/api-integrations/the-odds-api/connect.md) |  | sports |
 | `the-swarm` | The Swarm | API_KEY | [docs](https://nango.dev/docs/api-integrations/the-swarm.md) | [connect](https://nango.dev/docs/api-integrations/the-swarm/connect.md) |  | crm |
 | `theirstack` | TheirStack | API_KEY | [docs](https://nango.dev/docs/api-integrations/theirstack.md) | [connect](https://nango.dev/docs/api-integrations/theirstack/connect.md) |  | marketing |
