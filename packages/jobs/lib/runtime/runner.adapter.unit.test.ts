@@ -14,6 +14,7 @@ import {
 } from '@nangohq/internal-auth';
 import { Ok } from '@nangohq/utils';
 
+import { SyncConflictError } from './adapter.js';
 import { RunnerRuntimeAdapter } from './runner.adapter.js';
 
 import type { NangoProps } from '@nangohq/types';
@@ -34,6 +35,10 @@ vi.mock('../env.js', () => ({
     envs: mockEnvs
 }));
 
+vi.mock('@nangohq/nango-runner', () => ({
+    isSyncConflictError: (err: unknown) => (err as { data?: { code?: string } } | undefined)?.data?.code === 'CONFLICT'
+}));
+
 vi.mock('../runner/runner.js', () => ({
     getRunner: getRunnerMock,
     getRunners: getRunnersMock
@@ -47,6 +52,7 @@ vi.mock('@nangohq/utils', async (importOriginal) => {
             info: vi.fn(),
             error: vi.fn(),
             warn: vi.fn(),
+            warning: vi.fn(),
             debug: vi.fn()
         }))
     };
@@ -204,5 +210,29 @@ describe('RunnerRuntimeAdapter internal auth', () => {
         const result = await adapter.invoke({ taskId: 'task-1', nangoProps: minimalNangoProps(), code: 'code', codeParams: {} });
         expect(result.isErr()).toBe(true);
         expect(startMutate).not.toHaveBeenCalled();
+    });
+});
+
+describe('RunnerRuntimeAdapter sync conflict', () => {
+    beforeEach(() => {
+        vi.clearAllMocks();
+        mockEnvs.NANGO_INTERNAL_AUTH_SIGNING_KEY = undefined;
+    });
+
+    it('returns a SyncConflictError when the runner refuses the start with CONFLICT', async () => {
+        const conflict = Object.assign(new Error('Conflicting sync detected'), { data: { code: 'CONFLICT' } });
+        getRunnerMock.mockResolvedValue(Ok({ url: 'http://runner', client: { start: { mutate: vi.fn().mockRejectedValue(conflict) } } }));
+        const adapter = new RunnerRuntimeAdapter();
+        const result = await adapter.invoke({ taskId: 'task-1', nangoProps: minimalNangoProps(), code: 'code', codeParams: {} });
+        expect(result.isErr()).toBe(true);
+        expect(result.isErr() && result.error).toBeInstanceOf(SyncConflictError);
+    });
+
+    it('returns a generic error for other runner failures', async () => {
+        getRunnerMock.mockResolvedValue(Ok({ url: 'http://runner', client: { start: { mutate: vi.fn().mockRejectedValue(new Error('boom')) } } }));
+        const adapter = new RunnerRuntimeAdapter();
+        const result = await adapter.invoke({ taskId: 'task-1', nangoProps: minimalNangoProps(), code: 'code', codeParams: {} });
+        expect(result.isErr()).toBe(true);
+        expect(result.isErr() && result.error).not.toBeInstanceOf(SyncConflictError);
     });
 });

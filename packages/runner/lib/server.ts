@@ -15,7 +15,7 @@ import {
 
 import { abort } from './abort.js';
 import { jobsClient } from './clients/jobs.js';
-import { PersistClient } from './clients/persist.js';
+import { PersistClient, SYNC_CONFLICT_ERROR_MESSAGE, SYNC_CONFLICT_ERROR_TYPE, SYNC_CONFLICT_SAME_TASK_ERROR_MESSAGE } from './clients/persist.js';
 import { abortCheckIntervalMs, envs, heartbeatIntervalMs } from './env.js';
 import { exec } from './exec.js';
 import { logger } from './logger.js';
@@ -105,15 +105,34 @@ function startProcedure() {
                 input: codeParams
             });
 
+            // A repeated start of a task this runner is already running: it's running, so don't start it again
+            if (usage.isTracked(taskId)) {
+                logger.warning('Task is already running, ignoring repeated start', { taskId });
+                return true;
+            }
+
             const persistClient = distributedCoordination ? new PersistClient(nangoProps) : undefined;
 
             // The update to sync tracking is atomic, so we can safely try to track and if it fails, we know there is a conflicting sync
-            await usage.track(nangoProps, taskId, persistClient ? { persistClient } : undefined);
+            try {
+                await usage.track(nangoProps, taskId, persistClient ? { persistClient } : undefined);
+            } catch (err) {
+                if (err instanceof Error && err.message === SYNC_CONFLICT_ERROR_MESSAGE) {
+                    throw new TRPCError({ code: 'CONFLICT', message: SYNC_CONFLICT_ERROR_MESSAGE });
+                }
+                // Another runner is already running this task
+                if (err instanceof Error && err.message === SYNC_CONFLICT_SAME_TASK_ERROR_MESSAGE) {
+                    return true;
+                }
+                throw err;
+            }
 
             // executing in the background and returning immediately
             // sending the result to the jobs service when done
             setImmediate(async () => {
                 let lastSuccessHeartbeatAt: number | null = null;
+                // Set when another run took the conflict lock mid-run
+                let lostToConflict = false;
                 const abortController = new AbortController();
                 abortControllers.set(taskId, abortController);
                 const heartbeatTimeoutMs = arg.input.nangoProps.heartbeatTimeoutSecs
@@ -152,6 +171,14 @@ function startProcedure() {
                     try {
                         await usage.trackForConflicts(taskId, { refresh: true });
                     } catch (err) {
+                        // Another run holds the lock now: stop, so the two runs don't overlap
+                        if (err instanceof Error && err.message === SYNC_CONFLICT_ERROR_MESSAGE) {
+                            logger.warning('Sync conflict lock taken by another run, aborting task', { taskId });
+                            lostToConflict = true;
+                            abortController.abort();
+                            clearInterval(heartbeat);
+                            return;
+                        }
                         logger.error('Failed to update conflict tracking with new ttl', { error: err, taskId });
                     }
                 }, heartbeatIntervalMs);
@@ -168,10 +195,17 @@ function startProcedure() {
                     const telemetryBag = execRes.isErr() ? execRes.error.telemetryBag : execRes.value.telemetryBag;
                     telemetryBag.durationMs = Date.now() - startTime;
                     const checkpoints = execRes.isErr() ? execRes.error.checkpoints : execRes.value.checkpoints;
+                    // Release before reporting: an interrupted sync's next run starts as soon as jobs gets the result
+                    await usage.releaseConflict(taskId);
                     const putRes = await jobsClient.putTask({
                         taskId,
                         nangoProps,
-                        ...(execRes.isErr() ? { error: execRes.error.toJSON(), telemetryBag } : { output: execRes.value.output as any, telemetryBag }),
+                        // Reported as a conflict for jobs to skip: a plain abort is ignored by jobs and left to expire as failed
+                        ...(lostToConflict
+                            ? { error: { type: SYNC_CONFLICT_ERROR_TYPE, payload: { message: SYNC_CONFLICT_ERROR_MESSAGE }, status: 409 }, telemetryBag }
+                            : execRes.isErr()
+                              ? { error: execRes.error.toJSON(), telemetryBag }
+                              : { output: execRes.value.output as any, telemetryBag }),
                         functionRuntime: 'runner',
                         checkpoints,
                         internalAuthToken
