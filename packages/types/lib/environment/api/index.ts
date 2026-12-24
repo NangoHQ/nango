@@ -155,6 +155,7 @@ export type PatchEnvironment = ApiEndpoint<{
         slack_notifications?: boolean | undefined;
         otlp_endpoint?: string | undefined;
         otlp_headers?: { name: string; value: string }[] | undefined;
+        proxy_base_url_override_enabled?: boolean | undefined;
     };
     Success: {
         data: ApiEnvironment;

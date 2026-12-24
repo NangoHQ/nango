@@ -4,6 +4,7 @@ import db from '@nangohq/database';
 import { getFlags } from '@nangohq/feature-flags';
 import { seeders } from '@nangohq/shared';
 
+import { envs } from '../../../env.js';
 import { authenticateUser, isSuccess, runServer, shouldBeProtected } from '../../../utils/tests.js';
 
 const route = '/api/v1/meta';
@@ -52,6 +53,24 @@ describe(`GET ${route}`, () => {
 
         isSuccess(res.json);
         expect(res.json.data.hasBaa).toBe(hasBaa);
+    });
+
+    it.each([
+        [true, 'enabled'],
+        [false, 'disabled_by_instance']
+    ])('returns whether the instance allows base URL overrides (%s)', async (allowed, expected) => {
+        const previous = envs.NANGO_PROXY_BASE_URL_OVERRIDE_ENABLED;
+        envs.NANGO_PROXY_BASE_URL_OVERRIDE_ENABLED = allowed;
+        try {
+            const { user } = await seeders.seedAccountEnvAndUser();
+            const session = await authenticateUser(api, user);
+            // @ts-expect-error type declares `env` but the controller rejects any query param
+            const res = await api.fetch(route, { method: 'GET', session });
+            isSuccess(res.json);
+            expect(res.json.data.proxyBaseUrlOverride).toBe(expected);
+        } finally {
+            envs.NANGO_PROXY_BASE_URL_OVERRIDE_ENABLED = previous;
+        }
     });
 
     it('returns gettingStartedDismissed false until the account dismisses it', async () => {

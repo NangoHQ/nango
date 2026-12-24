@@ -40,7 +40,7 @@ const SECTION_GROUPS: { label: string; sections: Section[] }[] = [
     {
         label: 'Environment',
         sections: [
-            { value: 'general', label: 'General', render: () => <General />, skeleton: [['input', 'input', 'switch'], ['button']] },
+            { value: 'general', label: 'General', render: () => <General />, skeleton: [['input', 'input', 'switch', 'switch'], ['button']] },
             {
                 value: 'api-keys',
                 label: 'API keys',
