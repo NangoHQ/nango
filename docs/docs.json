@@ -1848,6 +1848,7 @@
               "api-integrations/mailersend",
               "api-integrations/mailgun",
               "api-integrations/mailjet",
+              "api-integrations/mailmanapi",
               "api-integrations/mails-so",
               "api-integrations/mailslurp",
               "api-integrations/mailtrap",

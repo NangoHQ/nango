@@ -30802,6 +30802,32 @@ mailjet:
             example: 'f6e5d4c3b2a1f0e9d8c7b6a5f4e3d2c1'
             doc_section: '#step-1-getting-your-credentials'
 
+mailmanapi:
+    display_name: MailmanAPI
+    categories:
+        - communication
+        - legal
+    auth_mode: API_KEY
+    proxy:
+        base_url: https://mailmanapi.com
+        headers:
+            authorization: Bearer ${apiKey}
+        verification:
+            method: GET
+            endpoints:
+                - /v1/balance
+    docs: https://nango.dev/docs/api-integrations/mailmanapi
+    docs_connect: https://nango.dev/docs/api-integrations/mailmanapi/connect
+    credentials:
+        apiKey:
+            type: string
+            title: API Key
+            description: Your MailmanAPI test or live key.
+            secret: true
+            example: 'mm_test_3kP9************************w7Qa'
+            pattern: '^mm_(test|live)_[A-Za-z0-9_-]{32}$'
+            doc_section: '#step-1-creating-your-api-key'
+
 mailtrap:
     display_name: Mailtrap
     categories:
