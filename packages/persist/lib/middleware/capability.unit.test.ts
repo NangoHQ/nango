@@ -26,7 +26,7 @@ process.env['NANGO_INTERNAL_AUTH_JOBS_PUBLIC_KEYS'] = JSON.stringify([{ kid: 'jo
 const { server } = await import('../server.js');
 
 const context: PersistAuthContext = {
-    account: { id: 1 },
+    account: { id: 1, uuid: '00000000-0000-0000-0000-000000000001' },
     environment: { id: 9, name: 'dev' },
     plan: null
 };
