@@ -6,7 +6,7 @@ import { getLogger, report, requireEmptyQuery, zodErrorToHTTP } from '@nangohq/u
 
 import { sendResetPasswordEmail } from '../../../helpers/email.js';
 import { asyncWrapper } from '../../../utils/asyncWrapper.js';
-import { resetPasswordSecret } from '../../../utils/utils.js';
+import { getPasswordResetSigningToken } from '../../../utils/signingTokens.js';
 
 import type { PostForgotPassword } from '@nangohq/types';
 
@@ -34,7 +34,7 @@ export const postForgotPassword = asyncWrapper<PostForgotPassword>(async (req, r
     try {
         const user = await userService.getUserByEmail(email);
         if (user) {
-            const resetToken = jwt.sign({ user: email }, resetPasswordSecret(), { expiresIn: '10m' });
+            const resetToken = jwt.sign({ user: email }, getPasswordResetSigningToken(), { expiresIn: '10m' });
 
             user.reset_password_token = resetToken;
             await userService.editUserPassword(user);
