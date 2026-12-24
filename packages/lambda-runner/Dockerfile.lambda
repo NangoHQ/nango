@@ -1,7 +1,7 @@
 # ------------------
 # Tmp image to precompile
 # ------------------
-FROM badouralix/curl-jq AS precompile
+FROM badouralix/curl-jq:latest@sha256:7f3c18b2a7d72e8f6f89d5395f171d37a83d6015b6de718e5f4c5396305981b7 AS precompile
 
 COPY packages/lambda-runner/tsconfig.build.json /tsconfig.build.json
 RUN jq '. | del(.references[] | select(.path == "packages/cli"))' tsconfig.build.json > tsconfig.docker.json
@@ -9,7 +9,7 @@ RUN jq '. | del(.references[] | select(.path == "packages/cli"))' tsconfig.build
 # ------------------
 # New tmp image
 # ------------------
-FROM public.ecr.aws/lambda/nodejs:22-arm64 AS build
+FROM public.ecr.aws/lambda/nodejs:22-arm64@sha256:5fcf63a5195091d4063cc29705432d803e6674484c802407072a4aab2fb8f955 AS build
 
 
 # Setup the app WORKDIR
@@ -81,7 +81,7 @@ RUN true \
 # ------------------
 # Final runtime image
 # ------------------
-FROM public.ecr.aws/lambda/nodejs:22-arm64
+FROM public.ecr.aws/lambda/nodejs:22-arm64@sha256:5fcf63a5195091d4063cc29705432d803e6674484c802407072a4aab2fb8f955
 
 # npm/npx/corepack ship with the Lambda Node image and are unused at runtime
 RUN rm -rf \
