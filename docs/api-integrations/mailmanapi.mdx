@@ -11,13 +11,13 @@ MailmanAPI prints letters and postcards and mails them by USPS, including Certif
 Connect to MailmanAPI with Nango and see data flow in 2 minutes.
 
 <Steps>
-    <Step title="Create the integration">
+    <Step title="Create the integration" id="create-integration">
     In Nango ([free signup](https://app.nango.dev)), go to [Integrations](https://app.nango.dev/dev/integrations) -> _Configure New Integration_ -> _MailmanAPI_.
     </Step>
-    <Step title="Authorize MailmanAPI">
+    <Step title="Authorize MailmanAPI" id="authorize-mailmanapi">
     Go to [Connections](https://app.nango.dev/dev/connections) -> _Add Test Connection_ -> _Authorize_, then enter your MailmanAPI key. Later, you'll let your users do the same directly from your app.
     </Step>
-    <Step title="Call MailmanAPI">
+    <Step title="Call MailmanAPI" id="call-mailmanapi-api">
     Make your first request to MailmanAPI (list the kinds of mail and their prices). Replace the placeholders below with your [Environment API key](/reference/backend/http-api/api-keys), [integration ID](https://app.nango.dev/dev/integrations), and [connection ID](https://app.nango.dev/dev/connections):
     <Tabs>
         <Tab title="cURL">
@@ -56,7 +56,7 @@ Connect to MailmanAPI with Nango and see data flow in 2 minutes.
     ✅ You're connected! Check the [Logs](https://app.nango.dev/dev/logs) tab in Nango to inspect requests.
     </Step>
 
-    <Step title="Implement Nango in your app">
+    <Step title="Implement Nango in your app" id="implement-in-app">
         Follow our [quickstart](/getting-started/quickstart) to integrate Nango in your app.
 
         To obtain your own credentials, follow the setup guide linked below.
