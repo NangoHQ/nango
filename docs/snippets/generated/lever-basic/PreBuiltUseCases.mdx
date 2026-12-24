@@ -2,61 +2,33 @@
 
 | Function name | Description | Type |
 | - | - | - |
-| `sync-applications` | Applications associated with all non-confidential opportunities, including applicant details, posting attribution, submission context and custom application answers. | [Sync](/guides/syncs/sync-functions) |
-| `sync-contacts` | Person-level contacts with retained names, communication methods, structured locations, and anonymization state. | [Sync](/guides/syncs/sync-functions) |
-| `sync-feedback` | Interview, assignment and share feedback across all non-confidential opportunities, with ordered questions, typed answers, attribution and lifecycle instants. | [Sync](/guides/syncs/sync-functions) |
-| `sync-interviews` | Interview schedules across all non-confidential opportunities, including participants, feedback references, conferencing and cancellation state. | [Sync](/guides/syncs/sync-functions) |
-| `sync-notes` | Note threads across all non-confidential opportunities, preserving ordered comments, authors, scores, visibility and lifecycle instants. | [Sync](/guides/syncs/sync-functions) |
-| `sync-offers` | Offers across all non-confidential opportunities, including lifecycle status, custom scalar fields, signature progress and document metadata, excluding file bytes. | [Sync](/guides/syncs/sync-functions) |
-| `sync-opportunities` | Make opportunity identities, shared contact summaries, pipeline ownership, lifecycle state and anonymization status available as records. | [Sync](/guides/syncs/sync-functions) |
-| `sync-postings` | Make postings available with lifecycle, confidentiality, ownership, distribution, categories, rich content, compensation, and browser links. | [Sync](/guides/syncs/sync-functions) |
-| `sync-requisitions` | Make requisition identity, staffing, lifecycle, ownership, associations, compensation, and normalized custom values available as records. | [Sync](/guides/syncs/sync-functions) |
-| `sync-users` | Make Lever user profiles, access roles, directory links, contact associations, and active or deactivated state available as replicated records. | [Sync](/guides/syncs/sync-functions) |
-| `add-note-comment` | Append a comment to an existing opportunity note thread without replacing its other comments. | [Tool](/guides/tools/customize-tools) |
-| `add-opportunity-sources` | Add named source associations to one opportunity without replacing its other sources. | [Tool](/guides/tools/customize-tools) |
-| `add-opportunity-tags` | Add tag associations to one opportunity without replacing its other tags. | [Tool](/guides/tools/customize-tools) |
-| `archive-opportunity` | Archive an opportunity or change its archive reason, optionally removing pending interviews. | [Tool](/guides/tools/customize-tools) |
-| `create-feedback` | Create interview feedback for an opportunity from a reusable feedback template, on behalf of an explicit Lever user. | [Tool](/guides/tools/customize-tools) |
-| `create-note` | Create an opportunity note with optional recommendation, restricted visibility, historical time and follower notifications. | [Tool](/guides/tools/customize-tools) |
-| `create-opportunity` | Create a candidacy for a new or existing person, optionally importing a resume, attachments and historical archive state. | [Tool](/guides/tools/customize-tools) |
-| `create-panel` | Create an externally managed interview panel and its constituent interviews on behalf of a Lever user. | [Tool](/guides/tools/customize-tools) |
-| `create-posting` | Create a non-confidential job posting on behalf of a Lever user, bypassing approval chains. | [Tool](/guides/tools/customize-tools) |
-| `create-posting-application` | Submit a candidate's application to a published or unlisted posting, optionally sending Lever's applicant confirmation email. | [Tool](/guides/tools/customize-tools) |
-| `create-requisition` | Create an HRIS-linked requisition with staffing, ownership, compensation, posting associations, and custom values. API management must be enabled by a Super Admin. | [Tool](/guides/tools/customize-tools) |
-| `delete-panel` | Delete an externally managed interview panel on behalf of a specified user. No undo is documented. | [Tool](/guides/tools/customize-tools) |
-| `download-opportunity-file` | Download the exact original bytes of one opportunity file up to 1,000,000 bytes, returned as base64. | [Tool](/guides/tools/customize-tools) |
-| `download-resume` | Download an original resume file up to 1,000,000 bytes as exact binary content encoded in base64. | [Tool](/guides/tools/customize-tools) |
-| `get-contact` | Get a person's shared contact details, structured location, and anonymization state. | [Tool](/guides/tools/customize-tools) |
-| `get-feedback` | Get one opportunity feedback form, including its questions, answers, author, and interview context. | [Tool](/guides/tools/customize-tools) |
-| `get-interview` | Get an opportunity interview, including its schedule, interviewers, feedback references and conference join methods. | [Tool](/guides/tools/customize-tools) |
-| `get-note` | Get an opportunity note thread with ordered comments, authors, scores, visibility and lifecycle times. | [Tool](/guides/tools/customize-tools) |
-| `get-opportunity` | Get a candidacy's shared contact details, pipeline state, ownership and lifecycle information. | [Tool](/guides/tools/customize-tools) |
-| `get-posting` | Retrieve a posting's content, lifecycle, ownership, categories, compensation, and application links. | [Tool](/guides/tools/customize-tools) |
-| `get-posting-application-questions` | Retrieve application fields, requiredness, choices, custom question sets, URL fields, and enabled EEO questions. | [Tool](/guides/tools/customize-tools) |
-| `get-requisition` | Get a requisition's staffing, compensation, associations, custom values, and approval context. | [Tool](/guides/tools/customize-tools) |
-| `get-user` | Get a user's full profile, role, directory references, and active or deactivated state. | [Tool](/guides/tools/customize-tools) |
-| `list-archive-reasons` | List one page of account archive reasons, optionally restricted to hired or non-hired outcomes. | [Tool](/guides/tools/customize-tools) |
-| `list-contacts` | List one page of person-level contacts, including retained communication methods, structured locations, and anonymization state. | [Tool](/guides/tools/customize-tools) |
-| `list-feedback` | Browse one page of an opportunity's interview, assignment, and share feedback, including question definitions and answers. | [Tool](/guides/tools/customize-tools) |
-| `list-feedback-templates` | Browse one page of active feedback templates, including the account's No Feedback template and full question definitions. | [Tool](/guides/tools/customize-tools) |
-| `list-interviews` | List one page of an opportunity's interview schedules and participants. | [Tool](/guides/tools/customize-tools) |
-| `list-notes` | List one page of an opportunity's note threads with their comments. | [Tool](/guides/tools/customize-tools) |
-| `list-offers` | List one page of an opportunity's offers, including custom fields, signature progress and document metadata. | [Tool](/guides/tools/customize-tools) |
-| `list-opportunities` | List one page of opportunities with contact, source, stage, posting, lifecycle and confidentiality filters. | [Tool](/guides/tools/customize-tools) |
-| `list-opportunity-files` | List an opportunity's uploaded-file metadata, optionally filtered by inclusive upload-time bounds. Resumes are a separate resource. | [Tool](/guides/tools/customize-tools) |
-| `list-panels` | Browse one page of interview panels for an opportunity, including constituent interview schedules. | [Tool](/guides/tools/customize-tools) |
-| `list-postings` | Browse one page of postings using lifecycle, distribution, category, tag, confidentiality, or last-update filters. | [Tool](/guides/tools/customize-tools) |
-| `list-requisitions` | List one page of requisition summaries with HRIS-code, lifecycle, creation-time, and confidentiality filters. | [Tool](/guides/tools/customize-tools) |
-| `list-resumes` | List one page of an opportunity's resume metadata and parsed history, optionally filtered by upload time. | [Tool](/guides/tools/customize-tools) |
-| `list-sources` | List one page of source text and candidate counts. | [Tool](/guides/tools/customize-tools) |
-| `list-stages` | List one page of recruiting pipeline stage identities and titles. | [Tool](/guides/tools/customize-tools) |
-| `list-tags` | List one page of tag text and candidate counts. | [Tool](/guides/tools/customize-tools) |
-| `list-users` | List one page of users, optionally matching canonical email, access roles, external directory ID, and active/deactivated inclusion. | [Tool](/guides/tools/customize-tools) |
-| `remove-opportunity-tags` | Remove selected tag associations from an opportunity without deleting global tags or unrelated associations. | [Tool](/guides/tools/customize-tools) |
-| `restore-opportunity` | Unarchive an opportunity by clearing its archive reason. This does not recover a deleted opportunity. | [Tool](/guides/tools/customize-tools) |
-| `update-contact` | Partially update shared person contact details, including either a free-text location or an exact structured address. Anonymized contacts cannot be updated. | [Tool](/guides/tools/customize-tools) |
-| `update-opportunity-hiring-status` | Mark an opportunity Hired against a requisition, applying Lever's offer and requisition accounting rules. | [Tool](/guides/tools/customize-tools) |
-| `update-opportunity-stage` | Change one opportunity's current pipeline stage without replacing its other fields. | [Tool](/guides/tools/customize-tools) |
-| `update-posting` | Partially modify a non-confidential posting's content, categories, lifecycle, distribution, requisitions, or compensation, bypassing approvals. | [Tool](/guides/tools/customize-tools) |
-| `update-requisition` | Partially modify a requisition while preserving omitted writable values through read-and-replace. API management must be enabled by a Super Admin. | [Tool](/guides/tools/customize-tools) |
-| `upload-opportunity-file` | Upload one supported file to an opportunity on behalf of a specified Lever user. | [Tool](/guides/tools/customize-tools) |
+| `apply-posting` | Submit an application on behalf of a candidate. This endpoint can only be used to submit applications to published or unlisted postings. | [Tool](/guides/tools/customize-tools) |
+| `create-note` | Action to create a note and add it to an opportunity. | [Tool](/guides/tools/customize-tools) |
+| `create-opportunity` | Create an opportunity and optionally candidates associated with the opportunity | [Tool](/guides/tools/customize-tools) |
+| `get-archive-reasons` | Get all archived reasons | [Tool](/guides/tools/customize-tools) |
+| `get-posting` | Get single post for your account in Lever | [Tool](/guides/tools/customize-tools) |
+| `get-postings` | Get all posts for your account. Note that this does not paginate the response so it is possible that not all postings  are returned. | [Tool](/guides/tools/customize-tools) |
+| `get-stages` | Action to get lists all pipeline stages. Note that this does  not paginate the response so it is possible that not all stages  are returned. | [Tool](/guides/tools/customize-tools) |
+| `update-opportunity-archived` | Update the archived state of an opportunity | [Tool](/guides/tools/customize-tools) |
+| `update-opportunity-links` | Update the links in an opportunity | [Tool](/guides/tools/customize-tools) |
+| `update-opportunity-sources` | Update the sources in an opportunity | [Tool](/guides/tools/customize-tools) |
+| `update-opportunity-stage` | Update the stage in an opportunity | [Tool](/guides/tools/customize-tools) |
+| `update-opportunity-tags` | Update the tags in an opportunity | [Tool](/guides/tools/customize-tools) |
+| `users` | Lists all the users in your Lever account. Only active users are included by default. | [Tool](/guides/tools/customize-tools) |
+| `opportunities` | Fetches all opportunities | [Sync](/guides/syncs/sync-functions) |
+| `opportunities-applications` | Fetches a list of all applications for a candidate in Lever | [Sync](/guides/syncs/sync-functions) |
+| `opportunities-feedbacks` | Fetches a list of all feedback forms for a candidate for every single opportunity | [Sync](/guides/syncs/sync-functions) |
+| `opportunities-interviews` | Fetches a list of all interviews for every single opportunity | [Sync](/guides/syncs/sync-functions) |
+| `opportunities-notes` | Fetches a list of all notes for every single opportunity | [Sync](/guides/syncs/sync-functions) |
+| `opportunities-offers` | Fetches a list of all offers for every single opportunity | [Sync](/guides/syncs/sync-functions) |
+| `archive-reasons` | Fetches all archive reasons configured on the account. | [Sync](/guides/syncs/sync-functions) |
+| `feedback-templates` | Fetches all feedback/interview scorecard templates on the account. | [Sync](/guides/syncs/sync-functions) |
+| `opportunities-panels` | Fetches a list of all interview scheduling panels for every single opportunity | [Sync](/guides/syncs/sync-functions) |
+| `opportunities-referrals` | Fetches a list of all referrals for every single opportunity | [Sync](/guides/syncs/sync-functions) |
+| `postings` | Fetches a list of all postings in Lever | [Sync](/guides/syncs/sync-functions) |
+| `postings-questions` | Fetches a list of all questions included in a posting's application form in Lever | [Sync](/guides/syncs/sync-functions) |
+| `requisitions` | Fetches all requisitions on the account. | [Sync](/guides/syncs/sync-functions) |
+| `sources` | Fetches all candidate sources configured on the account. | [Sync](/guides/syncs/sync-functions) |
+| `stages` | Fetches a list of all pipeline stages in Lever | [Sync](/guides/syncs/sync-functions) |
+| `tags` | Fetches all candidate/opportunity tags configured on the account. | [Sync](/guides/syncs/sync-functions) |
+| `webhooks` | Fetches all webhook subscriptions configured on the account. | [Sync](/guides/syncs/sync-functions) |

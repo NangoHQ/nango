@@ -14,7 +14,11 @@ import { basePublicUrl, report, stringifyError } from '@nangohq/utils';
 
 import publisher from '../clients/publisher.client.js';
 import { noteConnectionUpsert, oauthAuthType } from '../hooks/auditConnection.js';
-import { connectionCreated as connectionCreatedHook, connectionCreationFailed as connectionCreationFailedHook } from '../hooks/hooks.js';
+import {
+    connectionCreated as connectionCreatedHook,
+    connectionCreationFailed as connectionCreationFailedHook,
+    prepareConnectionCreatedWebhook
+} from '../hooks/hooks.js';
 import { getConnectSession } from '../services/connectSession.service.js';
 import oAuthSessionService from '../services/oauth-session.service.js';
 import { resolveConnectionConfig, resolveOutboundWebhookUrlOverride } from '../utils/auth.js';
@@ -150,7 +154,9 @@ class AppAuthController {
 
             const { value: parsedRawCredentials } = credentialsRes;
             const { jwtToken } = parsedRawCredentials;
-            connectionConfig['jwtToken'] = jwtToken;
+            if (jwtToken) {
+                connectionConfig['jwtToken'] = jwtToken;
+            }
 
             let connectSession: ConnectSessionAndEndUser | undefined;
             if (session.connectSessionId) {
@@ -176,7 +182,14 @@ class AppAuthController {
             resolvedWebhookUrlOverride = resolveOutboundWebhookUrlOverride({ connectSession: connectSession?.connectSession });
             Object.assign(connectionConfig, resolvedConnectionConfig);
 
-            const [updatedConnection] = await connectionService.upsertConnection({
+            const queueCreatedWebhook = await prepareConnectionCreatedWebhook({
+                account,
+                environment,
+                providerConfig: config,
+                auth_mode: 'APP',
+                endUser: connectSession?.connectSession.endUser ?? undefined
+            });
+            const upsertParams: Parameters<typeof connectionService.upsertConnection>[1] = {
                 connectionId,
                 providerConfigKey,
                 parsedRawCredentials,
@@ -184,6 +197,11 @@ class AppAuthController {
                 webhookUrlOverride: resolvedWebhookUrlOverride,
                 environmentId: environment.id,
                 tags
+            };
+            const [updatedConnection] = await db.knex.transaction(async (trx) => {
+                const upserted = await connectionService.upsertConnection(trx, upsertParams);
+                await queueCreatedWebhook?.(trx, upserted);
+                return upserted;
             });
             if (!updatedConnection) {
                 void logCtx.error('Failed to create connection');
@@ -224,7 +242,7 @@ class AppAuthController {
                 account,
                 config,
                 logContextGetter,
-                undefined
+                { webhookQueued: Boolean(queueCreatedWebhook) }
             );
 
             void logCtx.info('App connection was successful and credentials were saved');

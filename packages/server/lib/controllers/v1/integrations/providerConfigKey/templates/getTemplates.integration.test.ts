@@ -71,12 +71,12 @@ describe(`GET ${route}`, () => {
 
     it('omits action templates replaced by disabled native tools', async () => {
         const { env, apiKey } = await seeders.seedAccountEnvAndUser();
-        await seeders.createConfigSeed(env, 'anthropic', 'anthropic');
+        await seeders.createConfigSeed(env, 'github', 'github');
 
         const res = await api.fetch(route, {
             method: 'GET',
             query: { env: 'dev' },
-            params: { providerConfigKey: 'anthropic' },
+            params: { providerConfigKey: 'github' },
             token: apiKey.secret
         });
         expect(res.res.status).toBe(200);
@@ -88,12 +88,12 @@ describe(`GET ${route}`, () => {
             await functionConfigService.upsert(db.knex, [
                 {
                     environmentId: env.id,
-                    integrationId: 'anthropic',
+                    integrationId: 'github',
                     name: action!.name,
                     version: {
                         description: 'Native tool',
                         tags: {},
-                        file_location: 'anthropic/functions/native.js',
+                        file_location: 'github/functions/native.js',
                         version: 'test',
                         source: 'repo',
                         trigger: { kind: 'http' },
@@ -111,7 +111,7 @@ describe(`GET ${route}`, () => {
             ])
         ).unwrap();
         await db.knex('function_configs').where({ id: tool!.config.id }).update({ enabled: false });
-        const updated = await api.fetch(route, { method: 'GET', token: apiKey.secret, query: { env: 'dev' }, params: { providerConfigKey: 'anthropic' } });
+        const updated = await api.fetch(route, { method: 'GET', token: apiKey.secret, query: { env: 'dev' }, params: { providerConfigKey: 'github' } });
         expect(updated.res.status).toBe(200);
         isSuccess(updated.json);
         expect(updated.json.data.some((fn) => fn.type === 'action' && fn.name === action!.name)).toBe(false);
@@ -127,7 +127,7 @@ describe(`GET ${route}`, () => {
             connectionId: connection.id,
             environment_id: env.id,
             nango_config_id: integration.id!,
-            sync_name: 'sync-issues',
+            sync_name: 'issues',
             type: 'sync'
         });
 
@@ -141,7 +141,7 @@ describe(`GET ${route}`, () => {
         expect(res.res.status).toBe(200);
         isSuccess(res.json);
 
-        const issues = res.json.data.find((tpl) => tpl.name === 'sync-issues' && tpl.type === 'sync');
+        const issues = res.json.data.find((tpl) => tpl.name === 'issues' && tpl.type === 'sync');
         expect(issues).toBeDefined();
         expect(issues?.deployed).toMatchObject({
             id: expect.any(Number),
@@ -150,7 +150,7 @@ describe(`GET ${route}`, () => {
             source: expect.any(String)
         });
 
-        const otherTemplates = res.json.data.filter((tpl) => !(tpl.name === 'sync-issues' && tpl.type === 'sync'));
+        const otherTemplates = res.json.data.filter((tpl) => !(tpl.name === 'issues' && tpl.type === 'sync'));
         for (const tpl of otherTemplates) {
             expect(tpl).not.toHaveProperty('deployed');
         }
@@ -161,12 +161,12 @@ describe(`GET ${route}`, () => {
         const integration = await seeders.createConfigSeed(env, 'github', 'github');
         const connection = await seeders.createConnectionSeed({ env, provider: 'github' });
 
-        // Same template name, but as an action — should not match the `sync-issues` sync template.
+        // Same template name, but as an action — should not match the `issues` sync template.
         await seeders.createSyncSeeds({
             connectionId: connection.id,
             environment_id: env.id,
             nango_config_id: integration.id!,
-            sync_name: 'sync-issues',
+            sync_name: 'issues',
             type: 'action'
         });
 
@@ -178,7 +178,7 @@ describe(`GET ${route}`, () => {
         });
 
         isSuccess(res.json);
-        const issuesSync = res.json.data.find((tpl) => tpl.name === 'sync-issues' && tpl.type === 'sync');
+        const issuesSync = res.json.data.find((tpl) => tpl.name === 'issues' && tpl.type === 'sync');
         expect(issuesSync).toBeDefined();
         expect(issuesSync).not.toHaveProperty('deployed');
     });

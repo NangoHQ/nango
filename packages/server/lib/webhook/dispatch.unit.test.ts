@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { metrics } from '@nangohq/utils';
 
-import haloPsaRoute from './halo-psa-webhook-routing.js';
+import basicAuthRoute from './basic-auth-connection-routing.js';
 import { InternalNango } from './internal-nango.js';
 
 const mocks = vi.hoisted(() => {
@@ -168,18 +168,21 @@ describe('webhook dispatch', () => {
     });
 
     it.each([
-        ['new ticket logged', 'new ticket logged', true],
-        ['new ticket logged', 'ticket reassigned', false],
-        ['new ticket logged', '*', true],
-        [undefined, 'new ticket logged', false],
-        [undefined, '*', true]
-    ])('routes Halo event %s to subscription %s: %s', async (event, subscription, matches) => {
+        ['halo-psa', 'new ticket logged', 'new ticket logged', true],
+        ['halo-psa', 'new ticket logged', 'ticket reassigned', false],
+        ['halo-psa', 'new ticket logged', '*', true],
+        ['halo-psa', undefined, 'new ticket logged', false],
+        ['halo-psa', undefined, '*', true],
+        ['servicenow-oauth2-cc', 'insert', 'insert', true],
+        ['servicenow-oauth2-cc', 'update', 'update', true],
+        ['servicenow-oauth2-cc', 'delete', 'update', false]
+    ] as const)('routes %s event %s to subscription %s: %s', async (provider, event, subscription, matches) => {
         mocks.envs.WEBHOOK_INGRESS_USE_DISPATCH_QUEUE = false;
-        mocks.getSyncConfigsByConfigIdForWebhook.mockResolvedValue([{ id: 21, sync_name: 'halo-tickets', webhook_subscriptions: [subscription] }]);
-        const nango = makeInternalNango([createLogCtx('halo-log')]);
-        nango.integration.provider = 'halo-psa';
-        const payload = { event, ticket: { id: 123 } };
-        const result = await haloPsaRoute(
+        mocks.getSyncConfigsByConfigIdForWebhook.mockResolvedValue([{ id: 21, sync_name: 'tickets', webhook_subscriptions: [subscription] }]);
+        const nango = makeInternalNango([createLogCtx('ticket-log')]);
+        nango.integration.provider = provider;
+        const payload = provider === 'halo-psa' ? { event, ticket: { id: 123 } } : { event, table: 'incident', sys_id: 'abcdef0123456789abcdef0123456789' };
+        const result = await basicAuthRoute(
             nango,
             { authorization: `Basic ${Buffer.from('nango:secret').toString('base64')}` },
             payload,

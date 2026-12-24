@@ -43,6 +43,18 @@ describe('handlePlanChanged', () => {
         expect(existingPlan.unwrap()).toMatchObject({ id: plan.id, name: plan.name });
     });
 
+    it('turns custom code on when an account starts paying, and keeps it after a downgrade to free', async () => {
+        const { account } = await seedAccountEnvAndUser({ plan: { can_use_custom_code: false } });
+
+        await handlePlanChanged(db.knex, account, { newPlanCode: 'pay-as-you-go', orbSubscriptionId: 'orb_sub_1' });
+        const paid = (await getPlan(db.knex, { accountId: account.id })).unwrap();
+        expect(paid).toMatchObject({ name: 'pay-as-you-go', can_use_custom_code: true });
+
+        await handlePlanChanged(db.knex, account, { newPlanCode: 'free', orbSubscriptionId: 'orb_sub_2' });
+        const free = (await getPlan(db.knex, { accountId: account.id })).unwrap();
+        expect(free).toMatchObject({ name: 'free', can_use_custom_code: true });
+    });
+
     it('reports a change and applies the new plan', async () => {
         const { account } = await seedAccountEnvAndUser();
 

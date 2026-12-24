@@ -2,55 +2,6 @@
 
 | Function name | Description | Type |
 | - | - | - |
-| `sync-121-meetings` | 121 meetings with lifecycle, notes, planned durations, timestamps and user, topic and action references. | [Sync](/guides/syncs/sync-functions) |
-| `sync-action-messages` | Action-thread messages with containing action, author, ordinary text and recipient-present state. | [Sync](/guides/syncs/sync-functions) |
-| `sync-actions` | Assigned quality actions with instructions, lifecycle dates and linked user, evaluation and message identifiers. | [Sync](/guides/syncs/sync-functions) |
-| `sync-calibration-sessions` | Calibration session schedules, lifecycle states, locations and related user, contact, scorecard and evaluation identifiers. | [Sync](/guides/syncs/sync-functions) |
-| `sync-conversation-analytics` | Conversation analytics for a chosen integration, retaining contact instants, processing states, AI analyses, sentiment, topic outcomes and metadata. | [Sync](/guides/syncs/sync-functions) |
-| `sync-disputes` | Evaluation-level dispute aggregates with lifecycle instants, current and total stage numbers and related record identifiers. | [Sync](/guides/syncs/sync-functions) |
-| `sync-evaluations` | Completed evaluation summary records with publication and deletion lifecycle, exact scores, outcomes, notes and related user and contact identifiers. | [Sync](/guides/syncs/sync-functions) |
-| `sync-groups` | Organisational group hierarchy records, including active state and custom reporting-group distinctions. | [Sync](/guides/syncs/sync-functions) |
-| `sync-knowledge-vault-documents` | Knowledge Vault document metadata, tags, attached topics, source identity and indexing state, excluding file bytes. | [Sync](/guides/syncs/sync-functions) |
-| `sync-users` | Make organisation user profiles, account state, external references, and role and team memberships available as replicated records. | [Sync](/guides/syncs/sync-functions) |
-| `create-121-meeting` | Create a meeting with explicit participants, topic, duration, privacy and meeting configuration. | [Tool](/guides/tools/customize-tools) |
-| `create-action` | Create an assigned quality action with instructions and an optional evaluation link, learning URL and calendar due date. | [Tool](/guides/tools/customize-tools) |
-| `create-action-message` | Create a message on an action addressed to its assignee, with explicit author attribution for an API-key connection. | [Tool](/guides/tools/customize-tools) |
-| `create-user` | Create an organisation user with chosen roles, account state, login permission, and an optional agent team. | [Tool](/guides/tools/customize-tools) |
-| `delete-121-meeting` | Delete one 121 meeting; no restore or undo guarantee is documented. | [Tool](/guides/tools/customize-tools) |
-| `delete-action` | Delete one quality action. Restoration and effects on its associated messages are not documented. | [Tool](/guides/tools/customize-tools) |
-| `delete-knowledge-vault-document` | Delete a document, embeddings and tag associations unless topic attachments block deletion. No restoration is documented. | [Tool](/guides/tools/customize-tools) |
-| `get-121-meeting` | Get meeting details, lifecycle, notes and related users, topic and actions. | [Tool](/guides/tools/customize-tools) |
-| `get-action` | Get one action's instructions, lifecycle, dates and linked resource identifiers. | [Tool](/guides/tools/customize-tools) |
-| `get-calibration-session` | Get one calibration session's schedule, lifecycle and related user, scorecard and evaluation identifiers. | [Tool](/guides/tools/customize-tools) |
-| `get-conversation-analytics` | Get analytics, processing state, AI summaries, sentiment, topic outcomes and metadata for one conversation. | [Tool](/guides/tools/customize-tools) |
-| `get-conversation-transcript` | Get a conversation's ordered transcript utterances with speaker labels. | [Tool](/guides/tools/customize-tools) |
-| `get-dispute` | Get the dispute aggregate for an evaluation, including lifecycle and stage identifiers. | [Tool](/guides/tools/customize-tools) |
-| `get-evaluation` | Get an evaluation's results, feedback, line-item and child-step scores, AI guidance and data-capture answers. | [Tool](/guides/tools/customize-tools) |
-| `get-knowledge-vault-document` | Get document metadata, tags, source identity and attached line item topics without file bytes. | [Tool](/guides/tools/customize-tools) |
-| `get-user` | Get one organisation user's profile, account state, external reference, roles, and agent team. | [Tool](/guides/tools/customize-tools) |
-| `get-work-queue-template` | Get one Work Queue Template, including recurrence configuration and available agent assignments. | [Tool](/guides/tools/customize-tools) |
-| `import-conversation` | Import an external conversation and its messages and metadata; message processing continues asynchronously. | [Tool](/guides/tools/customize-tools) |
-| `list-121-meetings` | List one provider page of meetings with participant, facilitator and time-range filters. | [Tool](/guides/tools/customize-tools) |
-| `list-121-topics` | List contract-specific 121 meeting topics with active states and colours. | [Tool](/guides/tools/customize-tools) |
-| `list-action-messages` | Read all messages on one action in chronological order. | [Tool](/guides/tools/customize-tools) |
-| `list-actions` | Browse one page of assigned quality actions with lifecycle, ownership, origination and date filters. | [Tool](/guides/tools/customize-tools) |
-| `list-calibration-reports` | Retrieve calibration score-comparison reports for a session-date interval no longer than 365 days. | [Tool](/guides/tools/customize-tools) |
-| `list-calibration-sessions` | Browse one page of calibration sessions by lifecycle, scheduled dates, facilitator, participant or scorecard. | [Tool](/guides/tools/customize-tools) |
-| `list-conversation-analytics` | Browse one provider page of conversation analytics for an integration and contact-date interval, including processing state, AI analyses and optional metadata. | [Tool](/guides/tools/customize-tools) |
-| `list-disputes` | Browse one page of evaluation-level dispute aggregates with status, dates, users and scorecard filters. | [Tool](/guides/tools/customize-tools) |
-| `list-evaluations` | Browse one provider page of completed evaluation results, optionally including deleted records and filtering by dates, scorecard, evaluated users or modes. | [Tool](/guides/tools/customize-tools) |
-| `list-groups` | List organisational groups and their hierarchy, optionally including inactive groups. | [Tool](/guides/tools/customize-tools) |
-| `list-integrations` | List organisation integrations and their active state. | [Tool](/guides/tools/customize-tools) |
-| `list-knowledge-vault-documents` | Browse one page of document metadata with title, tags, indexing, source and time filters, without file content. | [Tool](/guides/tools/customize-tools) |
-| `list-knowledge-vault-tags` | List one page of tags with document counts and indirectly reachable line item topics. | [Tool](/guides/tools/customize-tools) |
-| `list-roles` | List organisation roles and their ability memberships for access review and user assignment. | [Tool](/guides/tools/customize-tools) |
-| `list-users` | List organisation users, optionally locating users by email address or username. | [Tool](/guides/tools/customize-tools) |
-| `list-work-queue-templates` | List organisation Work Queue Templates, their recurrence configuration, status, and available agent assignments. | [Tool](/guides/tools/customize-tools) |
-| `update-121-meeting` | Partially modify meeting relationships, duration, privacy and configuration while retaining omitted fields. | [Tool](/guides/tools/customize-tools) |
-| `update-action-status` | Complete an action. A completed action cannot be reopened or modified through this operation. | [Tool](/guides/tools/customize-tools) |
-| `update-imported-conversation-metadata` | Merge custom metadata into an imported conversation, including removal of selected keys. | [Tool](/guides/tools/customize-tools) |
-| `update-knowledge-vault-document` | Partially edit a document's title, description or complete tag set without replacing its file. | [Tool](/guides/tools/customize-tools) |
-| `update-knowledge-vault-document-file` | Replace a document's file and queue re-indexing while retaining identity, metadata and attachments. | [Tool](/guides/tools/customize-tools) |
-| `update-user` | Partially update a user's profile, active state, login permission, role membership, or agent team. | [Tool](/guides/tools/customize-tools) |
-| `upload-conversation-audio` | Upload recorded audio and obtain the path used to import its conversation metadata. | [Tool](/guides/tools/customize-tools) |
-| `upload-knowledge-vault-document` | Upload a new document, optionally attach it to a source, and queue indexing. | [Tool](/guides/tools/customize-tools) |
+| `groups` | Fetches a list of groups from evaluagent | [Sync](/guides/syncs/sync-functions) |
+| `roles` | Fetches a list of roles from evaluagent | [Sync](/guides/syncs/sync-functions) |
+| `users` | Fetches a list of users from evaluagent | [Sync](/guides/syncs/sync-functions) |

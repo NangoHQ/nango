@@ -36,7 +36,6 @@
 | `create-note` | Create a text note linked to a record in a supported Recruit module. | [Tool](/guides/tools/customize-tools) |
 | `create-pipeline` | Create a Job Openings hiring pipeline from existing stages and statuses. Requires pipeline customization permission. | [Tool](/guides/tools/customize-tools) |
 | `create-record` | Create one record in a supported module, optionally as a draft and with explicit automation selection. | [Tool](/guides/tools/customize-tools) |
-| `create-record-export-job` | Start one asynchronous record export job in CSV format, or ICS for Events. Returns a job ID without waiting for the export. | [Tool](/guides/tools/customize-tools) |
 | `create-record-import-job` | Start one asynchronous CSV import job to create, update, or upsert module records. Returns a job ID rather than claiming that rows have completed. | [Tool](/guides/tools/customize-tools) |
 | `create-review` | Create a candidate, recruiter or interviewer review with rating, assessment answers and optional associated status effects. | [Tool](/guides/tools/customize-tools) |
 | `create-stage` | Create a hiring stage with a supported name/color combination. Requires Customize Zoho Recruit permission and available stage capacity. | [Tool](/guides/tools/customize-tools) |
@@ -48,6 +47,7 @@
 | `download-attachment` | Download the exact binary content of one record attachment. | [Tool](/guides/tools/customize-tools) |
 | `download-record-export` | Download the original ZIP archive for one completed export segment, preserving its CSV or Events ICS file. | [Tool](/guides/tools/customize-tools) |
 | `download-record-photo` | Download the exact photo bytes associated with a Candidate or Contact record. | [Tool](/guides/tools/customize-tools) |
+| `generate-access-token` | Generate a fresh OAuth access token using the connection's refresh token for an administrative integration handoff. Returns a sensitive credential. | [Tool](/guides/tools/customize-tools) |
 | `get-application-hiring-pipeline` | Get an application's hiring transitions grouped chronologically by stage, including stage display duration and status history. | [Tool](/guides/tools/customize-tools) |
 | `get-current-user` | Get the Recruit directory identity and access context of the connected user. | [Tool](/guides/tools/customize-tools) |
 | `get-custom-view` | Get metadata for one known custom view in its module. | [Tool](/guides/tools/customize-tools) |
@@ -84,6 +84,7 @@
 | `remove-record-from-blueprint` | Remove one record from its current blueprint process without deleting the record. | [Tool](/guides/tools/customize-tools) |
 | `remove-tags-from-record` | Remove named tag associations from one record without deleting its tag definitions or record content. | [Tool](/guides/tools/customize-tools) |
 | `review-submission` | Review one candidate submission and approve or reject it with an edition-specific status, rating and reviewer comments. | [Tool](/guides/tools/customize-tools) |
+| `revoke-refresh-token` | Revoke the refresh token belonging to this connection, preventing it from generating future access tokens. This is a destructive credential-administration task. | [Tool](/guides/tools/customize-tools) |
 | `search-records` | Find one page of module records by email, phone, word, or structured field criteria. | [Tool](/guides/tools/customize-tools) |
 | `submit-candidate` | Submit a candidate or application to client contacts or a hiring manager by email or client-portal sharing, creating a submission record. | [Tool](/guides/tools/customize-tools) |
 | `transfer-and-delete-pipeline` | Request transfer of a pipeline's associated stages, statuses and records to another pipeline, then permanently delete the source. | [Tool](/guides/tools/customize-tools) |

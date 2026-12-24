@@ -2,50 +2,69 @@
 
 | Function name | Description | Type |
 | - | - | - |
-| `sync-alerts` | Make alert records available with source identity, deduplication keys, lifecycle, content, tags, parsed attributes and group references. | [Sync](/guides/syncs/sync-functions) |
-| `sync-catalog-entries` | Make catalog entries available as records with type references, attribute values, aliases, external identifiers and lifecycle instants. | [Sync](/guides/syncs/sync-functions) |
-| `sync-catalog-types` | Make catalog type metadata and complete attribute schemas available as records, including externally managed types. | [Sync](/guides/syncs/sync-functions) |
-| `sync-incident-alerts` | Make incident–alert connections available as relationship records with parent IDs, source relationship identity and originating route. | [Sync](/guides/syncs/sync-functions) |
-| `sync-incident-attachments` | Incident-to-external-resource attachment associations, including resource kind, external identity, title and link. | [Sync](/guides/syncs/sync-functions) |
-| `sync-incident-updates` | Incident update-history records with context messages, resulting classification, merge destination, actor references and creation instants. | [Sync](/guides/syncs/sync-functions) |
-| `sync-incidents` | Incident directory records with identity, lifecycle, classification, visibility, owning teams and precise creation, modification and activity times across supported incident modes. | [Sync](/guides/syncs/sync-functions) |
-| `sync-schedule-entries` | Make effective on-call shifts after overrides available for one schedule and an explicit time window. | [Sync](/guides/syncs/sync-functions) |
-| `sync-schedules` | Make configured on-call schedule inventory available with ownership, timezone, dashboard links and management metadata. | [Sync](/guides/syncs/sync-functions) |
-| `sync-users` | Make the user directory available, including inactive users, current RBAC roles and product seat access. | [Sync](/guides/syncs/sync-functions) |
-| `archive-catalog-entry` | Archive an existing catalog entry rather than permanently deleting it. | [Tool](/guides/tools/customize-tools) |
-| `create-catalog-entry` | Create a new entry in a catalog type without matching or overwriting an external ID. | [Tool](/guides/tools/customize-tools) |
-| `create-incident` | Create a standard, test, tutorial or retrospective incident with initial classification, assignments, custom fields and lifecycle times. Retrospective incidents are not announced in Slack. | [Tool](/guides/tools/customize-tools) |
-| `get-alert-route` | Get an alert route's matching, ownership, escalation and incident creation settings. | [Tool](/guides/tools/customize-tools) |
-| `get-alert-source` | Get one alert source's identity, operational settings and available ingestion addresses or token. | [Tool](/guides/tools/customize-tools) |
-| `get-catalog-entry` | Get a catalog entry by ID, choosing whether to include forward and backward attribute links. | [Tool](/guides/tools/customize-tools) |
-| `get-catalog-type` | Get a catalog type's metadata, ownership, editability and complete attribute schema. | [Tool](/guides/tools/customize-tools) |
-| `get-custom-field` | Get a custom field's current definition and catalog option configuration. | [Tool](/guides/tools/customize-tools) |
-| `get-custom-field-option` | Get a standalone custom field option by ID. | [Tool](/guides/tools/customize-tools) |
-| `get-incident` | Retrieve one incident by full ID or display reference, including classification, assignments, custom fields, lifecycle times and duration measurements. | [Tool](/guides/tools/customize-tools) |
-| `get-incident-role` | Retrieve one reusable incident role definition, including its purpose and assignee instructions. | [Tool](/guides/tools/customize-tools) |
-| `get-incident-status` | Retrieve an incident lifecycle status definition and its category and ordering rank. | [Tool](/guides/tools/customize-tools) |
-| `get-incident-type` | Retrieve an incident type's purpose, owners, default status, privacy restriction and triage policy. | [Tool](/guides/tools/customize-tools) |
-| `get-schedule` | Get an on-call schedule and all returned rotation versions, ordered participants, handover cadences and local working restrictions. | [Tool](/guides/tools/customize-tools) |
-| `get-severity` | Get one severity's display name, guidance and ordering rank. | [Tool](/guides/tools/customize-tools) |
-| `get-user` | Get one user's identity, active state, current RBAC roles and product seat access. | [Tool](/guides/tools/customize-tools) |
-| `get-workflow` | Get a workflow's editable definition and management metadata, with normalized conditions, expressions and parameter bindings. | [Tool](/guides/tools/customize-tools) |
-| `list-alert-attributes` | List the account's alert attribute definitions, including their types and multiplicity. | [Tool](/guides/tools/customize-tools) |
-| `list-alert-routes` | List one page of alert route identities and enabled states. | [Tool](/guides/tools/customize-tools) |
-| `list-alert-sources` | List the account's alert ingestion source identities, types, privacy and ownership without exposing ingestion secrets. | [Tool](/guides/tools/customize-tools) |
-| `list-alerts` | List one page of alerts with optional source, lifecycle, deduplication, date, tag, note and attribute filters. | [Tool](/guides/tools/customize-tools) |
-| `list-catalog-entries` | List one page of a catalog type's entries, optionally matching an ID, external ID, alias or enabled name identifier. | [Tool](/guides/tools/customize-tools) |
-| `list-catalog-types` | List the organization's catalog types, including externally synchronized types and their metadata. | [Tool](/guides/tools/customize-tools) |
-| `list-incident-alerts` | List one page of relationships between incidents and alerts, optionally restricted to either side. | [Tool](/guides/tools/customize-tools) |
-| `list-incident-attachments` | Find external-resource attachments on an incident, or incidents attached to a specific external resource. | [Tool](/guides/tools/customize-tools) |
-| `list-incident-relationships` | Browse one page of related incidents for a specified incident, preserving relationship identity. | [Tool](/guides/tools/customize-tools) |
-| `list-incident-roles` | List the organization's reusable incident role definitions. | [Tool](/guides/tools/customize-tools) |
-| `list-incident-updates` | Browse one page of incident update history across the organization or for a specific incident. | [Tool](/guides/tools/customize-tools) |
-| `list-incidents` | Browse one page of incidents with lifecycle, severity, type, role, custom-field, mode and calendar-date filters. | [Tool](/guides/tools/customize-tools) |
-| `list-schedule-entries` | List one page of shifts overlapping a schedule time window, choosing effective coverage, planned coverage before overrides, or overrides. | [Tool](/guides/tools/customize-tools) |
-| `list-schedules` | Browse one page of configured on-call schedules with ownership, timezone, dashboard links and metadata. | [Tool](/guides/tools/customize-tools) |
-| `list-status-pages` | Browse one page of organisation status pages, including IDs, titles and available public URLs. | [Tool](/guides/tools/customize-tools) |
-| `list-users` | Browse users or resolve them by email or Slack ID, optionally including inactive users, with current access roles and product seats. | [Tool](/guides/tools/customize-tools) |
-| `list-workflows` | List workflows with lifecycle state, revision, trigger and step summaries, ownership and execution eligibility. | [Tool](/guides/tools/customize-tools) |
-| `update-catalog-entry` | Partially update a catalog entry's metadata or selected attributes while preserving omitted fields. | [Tool](/guides/tools/customize-tools) |
-| `update-incident` | Partially update an incident's title, summary, severity, status, custom fields, role assignments, lifecycle timestamps, call link or Slack channel name. Choose explicitly whether to notify responders in the incident channel. | [Tool](/guides/tools/customize-tools) |
-| `upsert-catalog-entry` | Create or update a catalog entry matched by external ID within one catalog type. | [Tool](/guides/tools/customize-tools) |
+| `add-alert-tags` | Add alert tags in incident.io. | [Tool](/guides/tools/customize-tools) |
+| `connect-follow-up-external-issue` | Connect a follow-up to an external issue in incident.io. | [Tool](/guides/tools/customize-tools) |
+| `create-action` | Create action in incident.io. | [Tool](/guides/tools/customize-tools) |
+| `create-follow-up` | Create follow up in incident.io. | [Tool](/guides/tools/customize-tools) |
+| `create-incident-alert` | Create incident alert in incident.io. | [Tool](/guides/tools/customize-tools) |
+| `create-incident-timeline-item` | Create incident timeline item in incident.io. | [Tool](/guides/tools/customize-tools) |
+| `create-incident-update` | Create incident update in incident.io. | [Tool](/guides/tools/customize-tools) |
+| `create-incident` | Create incident in incident.io. | [Tool](/guides/tools/customize-tools) |
+| `delete-action` | Delete action in incident.io. | [Tool](/guides/tools/customize-tools) |
+| `delete-follow-up` | Delete follow up in incident.io. | [Tool](/guides/tools/customize-tools) |
+| `get-action` | Get action in incident.io. | [Tool](/guides/tools/customize-tools) |
+| `get-alert` | Get alert in incident.io. | [Tool](/guides/tools/customize-tools) |
+| `get-catalog-entry` | Get catalog entry in incident.io. | [Tool](/guides/tools/customize-tools) |
+| `get-catalog-type` | Get catalog type in incident.io. | [Tool](/guides/tools/customize-tools) |
+| `get-follow-up` | Get follow up in incident.io. | [Tool](/guides/tools/customize-tools) |
+| `get-incident-role` | Get incident role in incident.io. | [Tool](/guides/tools/customize-tools) |
+| `get-incident-status` | Get incident status in incident.io. | [Tool](/guides/tools/customize-tools) |
+| `get-incident-timestamp` | Get incident timestamp in incident.io. | [Tool](/guides/tools/customize-tools) |
+| `get-incident-type` | Get incident type in incident.io. | [Tool](/guides/tools/customize-tools) |
+| `get-incident` | Get incident in incident.io. | [Tool](/guides/tools/customize-tools) |
+| `get-postmortem-document-content` | Get postmortem document content in incident.io. | [Tool](/guides/tools/customize-tools) |
+| `get-postmortem-document` | Get postmortem document in incident.io. | [Tool](/guides/tools/customize-tools) |
+| `get-schedule-override` | Get schedule override in incident.io. | [Tool](/guides/tools/customize-tools) |
+| `get-schedule-replica` | Get schedule replica in incident.io. | [Tool](/guides/tools/customize-tools) |
+| `get-schedule-sync-rule` | Get schedule sync rule in incident.io. | [Tool](/guides/tools/customize-tools) |
+| `get-schedule` | Get schedule in incident.io. | [Tool](/guides/tools/customize-tools) |
+| `get-severity` | Get severity in incident.io. | [Tool](/guides/tools/customize-tools) |
+| `get-team` | Get team in incident.io. | [Tool](/guides/tools/customize-tools) |
+| `get-user-paging-provider` | Get a user paging provider in incident.io. | [Tool](/guides/tools/customize-tools) |
+| `get-user` | Get user in incident.io. | [Tool](/guides/tools/customize-tools) |
+| `list-actions` | List actions in incident.io. Returns one page; pass next_cursor as after to continue. | [Tool](/guides/tools/customize-tools) |
+| `list-alert-tags` | List alert tags in incident.io. Returns one page; pass next_cursor as after to continue. | [Tool](/guides/tools/customize-tools) |
+| `list-alerts` | List alerts in incident.io. Returns one page; pass next_cursor as after to continue. | [Tool](/guides/tools/customize-tools) |
+| `list-catalog-entries` | List catalog entries in incident.io. Returns one page; pass next_cursor as after to continue. | [Tool](/guides/tools/customize-tools) |
+| `list-catalog-resources` | List catalog resources in incident.io. | [Tool](/guides/tools/customize-tools) |
+| `list-catalog-types` | List catalog types in incident.io. | [Tool](/guides/tools/customize-tools) |
+| `list-follow-ups` | List follow ups in incident.io. Returns one page; pass next_cursor as after to continue. | [Tool](/guides/tools/customize-tools) |
+| `list-incident-alerts` | List incident alerts in incident.io. Returns one page; pass next_cursor as after to continue. | [Tool](/guides/tools/customize-tools) |
+| `list-incident-participant-workloads` | List incident participant workloads in incident.io. | [Tool](/guides/tools/customize-tools) |
+| `list-incident-participants` | List incident participants in incident.io. | [Tool](/guides/tools/customize-tools) |
+| `list-incident-roles` | List incident roles in incident.io. | [Tool](/guides/tools/customize-tools) |
+| `list-incident-statuses` | List incident statuses in incident.io. | [Tool](/guides/tools/customize-tools) |
+| `list-incident-timeline-items` | List incident timeline items in incident.io. Returns one page; pass next_cursor as after to continue. | [Tool](/guides/tools/customize-tools) |
+| `list-incident-timestamps` | List incident timestamps in incident.io. | [Tool](/guides/tools/customize-tools) |
+| `list-incident-types` | List incident types in incident.io. | [Tool](/guides/tools/customize-tools) |
+| `list-incident-updates` | List incident updates in incident.io. Returns one page; pass next_cursor as after to continue. | [Tool](/guides/tools/customize-tools) |
+| `list-incidents` | List incidents in incident.io. Returns one page; pass next_cursor as after to continue. | [Tool](/guides/tools/customize-tools) |
+| `list-postmortem-documents` | List postmortem documents in incident.io. Returns one page; pass next_cursor as after to continue. | [Tool](/guides/tools/customize-tools) |
+| `list-schedule-entries` | List schedule entries in incident.io. Returns one page; pass next_cursor as after to continue. | [Tool](/guides/tools/customize-tools) |
+| `list-schedule-overrides` | List schedule overrides in incident.io. Returns one page; pass next_cursor as after to continue. | [Tool](/guides/tools/customize-tools) |
+| `list-schedule-replicas` | List schedule replicas in incident.io. | [Tool](/guides/tools/customize-tools) |
+| `list-schedule-sync-rules` | List schedule sync rules in incident.io. Returns one page; pass next_cursor as after to continue. | [Tool](/guides/tools/customize-tools) |
+| `list-schedules` | List schedules in incident.io. Returns one page; pass next_cursor as after to continue. | [Tool](/guides/tools/customize-tools) |
+| `list-severities` | List severities in incident.io. | [Tool](/guides/tools/customize-tools) |
+| `list-teams` | List teams in incident.io. Returns one page; pass next_cursor as after to continue. | [Tool](/guides/tools/customize-tools) |
+| `list-user-notification-methods` | List user notification methods in incident.io. | [Tool](/guides/tools/customize-tools) |
+| `list-user-notification-rules` | List user notification rules in incident.io. | [Tool](/guides/tools/customize-tools) |
+| `list-users` | List users in incident.io. Returns one page; pass next_cursor as after to continue. | [Tool](/guides/tools/customize-tools) |
+| `remove-alert-tags` | Remove alert tags in incident.io. | [Tool](/guides/tools/customize-tools) |
+| `resolve-alert` | Resolve alert in incident.io. | [Tool](/guides/tools/customize-tools) |
+| `set-alert-tags` | Set alert tags in incident.io. | [Tool](/guides/tools/customize-tools) |
+| `transition-incident-alert` | Transition incident alert in incident.io. | [Tool](/guides/tools/customize-tools) |
+| `update-action` | Update action in incident.io. | [Tool](/guides/tools/customize-tools) |
+| `update-follow-up` | Update follow up in incident.io. | [Tool](/guides/tools/customize-tools) |
+| `update-incident-timeline-item` | Update incident timeline item in incident.io. | [Tool](/guides/tools/customize-tools) |
+| `update-incident` | Update incident in incident.io. | [Tool](/guides/tools/customize-tools) |

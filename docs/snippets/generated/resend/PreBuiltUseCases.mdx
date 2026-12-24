@@ -2,59 +2,83 @@
 
 | Function name | Description | Type |
 | - | - | - |
-| `sync-automations` | Make automation metadata, processing state, and active workflow graphs available as records. | [Sync](/guides/syncs/sync-functions) |
-| `sync-broadcasts` | Make stored broadcast content, sender and reply settings, targeting, and lifecycle metadata available as records. | [Sync](/guides/syncs/sync-functions) |
-| `sync-contact-segment-memberships` | Make contact-to-segment memberships available with contact IDs, segment IDs, segment names, and membership addition instants. | [Sync](/guides/syncs/sync-functions) |
-| `sync-contacts` | Make contacts available with email, names, custom values, global broadcast preference, and creation instant. | [Sync](/guides/syncs/sync-functions) |
-| `sync-domains` | Make registered domains available with verification states, email capabilities, tracking settings, and DNS requirements. | [Sync](/guides/syncs/sync-functions) |
-| `sync-received-emails` | Make received email content, routing, original Message-IDs, receipt instants, headers and stable attachment metadata available as records. | [Sync](/guides/syncs/sync-functions) |
-| `sync-segments` | Make contact segment definitions available with names, creation instants and structured filter conditions when supplied. | [Sync](/guides/syncs/sync-functions) |
-| `sync-sent-emails` | Make outgoing email identities, recipients, content, creation instants and latest reported events available as records. | [Sync](/guides/syncs/sync-functions) |
-| `sync-templates` | A replicated collection of email templates with authored HTML and text, variable definitions, aliases, and publication/version metadata. | [Sync](/guides/syncs/sync-functions) |
-| `sync-topics` | A replicated collection of contact subscription topic definitions, including description, visibility, and immutable default subscription settings. | [Sync](/guides/syncs/sync-functions) |
-| `add-contact-to-segment` | Add an existing contact to an existing segment without removing other memberships. | [Tool](/guides/tools/customize-tools) |
-| `cancel-scheduled-email` | Stop a scheduled outgoing email from being sent; this does not recall an already-sent email. | [Tool](/guides/tools/customize-tools) |
-| `create-broadcast` | Create a broadcast draft with sender, recipient segment, optional topic, and email content, without sending it. | [Tool](/guides/tools/customize-tools) |
-| `create-contact` | Create a contact with optional names, custom values, global broadcast preference, segment memberships, and topic preferences. | [Tool](/guides/tools/customize-tools) |
-| `create-domain` | Register a sending or receiving domain and return the DNS records needed for setup. | [Tool](/guides/tools/customize-tools) |
-| `create-segment` | Create a named contact segment, optionally supplying provider-defined filter conditions. | [Tool](/guides/tools/customize-tools) |
-| `create-template` | Create a reusable email template with HTML, optional plain text and sender defaults, and typed variable fallbacks. | [Tool](/guides/tools/customize-tools) |
-| `delete-broadcast` | Delete a broadcast that is still in draft status. No restore is documented. | [Tool](/guides/tools/customize-tools) |
-| `delete-contact` | Delete a contact by ID or email rather than merely unsubscribing it. | [Tool](/guides/tools/customize-tools) |
-| `delete-domain` | Remove a registered domain from the account. No restoration guarantee is documented. | [Tool](/guides/tools/customize-tools) |
-| `forward-received-email` | Send an incoming email's text and HTML content to explicit new recipients with an optional introductory note. Original file attachments are not included. | [Tool](/guides/tools/customize-tools) |
-| `get-automation` | Retrieve one automation's metadata, processing state, and active workflow graph. | [Tool](/guides/tools/customize-tools) |
-| `get-broadcast` | Retrieve one broadcast's content, sender, targeting, reply settings, and lifecycle timestamps. | [Tool](/guides/tools/customize-tools) |
-| `get-contact` | Get a contact by ID or email, including custom values and the global broadcast preference. | [Tool](/guides/tools/customize-tools) |
-| `get-domain` | Get a domain's current configuration, verification status, and DNS requirements. | [Tool](/guides/tools/customize-tools) |
-| `get-received-email` | Get a received email's content, original headers, recipients, receipt instant and attachment metadata. | [Tool](/guides/tools/customize-tools) |
-| `get-segment` | Get a contact segment's identity, name, creation instant and structured filter conditions. | [Tool](/guides/tools/customize-tools) |
-| `get-sent-email` | Get an outgoing email's recipients, content, creation instant and latest reported event by ID. | [Tool](/guides/tools/customize-tools) |
-| `get-template` | Retrieve an email template's authored content, variable definitions, and publication metadata by ID or alias. | [Tool](/guides/tools/customize-tools) |
-| `list-automation-runs` | List one page of an automation's executions, optionally filtered by execution states. | [Tool](/guides/tools/customize-tools) |
-| `list-automations` | List one page of automation summaries, optionally restricted by processing state. | [Tool](/guides/tools/customize-tools) |
-| `list-broadcasts` | List one page of broadcast summaries, including lifecycle state and segment/topic references. | [Tool](/guides/tools/customize-tools) |
-| `list-contact-properties` | List one page of custom contact property definitions. | [Tool](/guides/tools/customize-tools) |
-| `list-contact-segments` | List one page of a contact's segment memberships and their addition instants. | [Tool](/guides/tools/customize-tools) |
-| `list-contact-topics` | List one page of a contact's topic preferences with topic names and descriptions. | [Tool](/guides/tools/customize-tools) |
-| `list-contacts` | List one page of contacts, optionally restricted to a segment. | [Tool](/guides/tools/customize-tools) |
-| `list-domains` | List one page of registered domains and summary verification and capability states. | [Tool](/guides/tools/customize-tools) |
-| `list-received-email-attachments` | Browse one page of a received email's attachments with metadata and temporary signed download URLs. | [Tool](/guides/tools/customize-tools) |
-| `list-received-emails` | Browse one page of received email summaries with recipient routing, receipt instants and attachment metadata. | [Tool](/guides/tools/customize-tools) |
-| `list-segments` | Browse one page of contact segment summaries. | [Tool](/guides/tools/customize-tools) |
-| `list-sent-emails` | Browse one page of outgoing emails, including scheduled records when returned by the provider, with content and latest reported status. | [Tool](/guides/tools/customize-tools) |
-| `list-templates` | Browse one page of email template summaries, including aliases and publication metadata. | [Tool](/guides/tools/customize-tools) |
-| `list-topics` | Browse one page of contact subscription topics and their default subscription and visibility settings. | [Tool](/guides/tools/customize-tools) |
-| `publish-template` | Publish an existing template's current authored version for use as published email content. | [Tool](/guides/tools/customize-tools) |
-| `remove-contact-from-segment` | Remove one segment membership while retaining the contact and segment. | [Tool](/guides/tools/customize-tools) |
-| `reply-to-received-email` | Send a threaded reply to an incoming email, deriving reply routing and threading headers internally. | [Tool](/guides/tools/customize-tools) |
-| `send-broadcast` | Submit an existing broadcast for immediate sending or schedule it for an explicit future instant. | [Tool](/guides/tools/customize-tools) |
-| `send-email` | Send or schedule an email with ordinary text, HTML, or a published template, preserving recipient, topic, attachment and tagging choices. | [Tool](/guides/tools/customize-tools) |
-| `send-event` | Send a named event occurrence associated with exactly one contact ID or email address, with optional payload values. | [Tool](/guides/tools/customize-tools) |
-| `update-broadcast` | Partially modify a broadcast's sender, content, recipient segment, topic, or reply settings without sending it. | [Tool](/guides/tools/customize-tools) |
-| `update-contact` | Partially update a contact's email, names, custom values, or global broadcast preference by ID or email. | [Tool](/guides/tools/customize-tools) |
-| `update-contact-topics` | Update specified topic preferences for one contact while retaining unmentioned preferences. | [Tool](/guides/tools/customize-tools) |
-| `update-domain` | Partially update a domain's tracking, TLS policy, and sending or receiving capabilities. | [Tool](/guides/tools/customize-tools) |
-| `update-email-schedule` | Replace the future sending instant of an existing scheduled email without editing its message content. | [Tool](/guides/tools/customize-tools) |
-| `update-template` | Partially edit a template by ID or alias without automatically publishing. Supplied nonempty collections replace the corresponding collection. | [Tool](/guides/tools/customize-tools) |
-| `verify-domain` | Trigger verification of a registered domain's DNS records without waiting for propagation or verification completion. | [Tool](/guides/tools/customize-tools) |
+| `add-contact-to-segment` | Add a contact to a segment in Resend. | [Tool](/guides/tools/customize-tools) |
+| `cancel-broadcast` | Cancel a broadcast in Resend. | [Tool](/guides/tools/customize-tools) |
+| `cancel-email` | Cancel email in Resend. | [Tool](/guides/tools/customize-tools) |
+| `create-audience` | Create an audience in Resend. | [Tool](/guides/tools/customize-tools) |
+| `create-broadcast` | Create a broadcast in Resend. | [Tool](/guides/tools/customize-tools) |
+| `create-contact-import` | Create a contact import in Resend from CSV contents. | [Tool](/guides/tools/customize-tools) |
+| `create-contact-property` | Create a new contact property in Resend. | [Tool](/guides/tools/customize-tools) |
+| `create-contact` | Create a new contact in Resend. | [Tool](/guides/tools/customize-tools) |
+| `create-domain-claim` | Claim a domain in Resend. | [Tool](/guides/tools/customize-tools) |
+| `create-domain` | Create domain in Resend. | [Tool](/guides/tools/customize-tools) |
+| `create-segment` | Create a new segment in Resend. | [Tool](/guides/tools/customize-tools) |
+| `create-template` | Create a template in Resend. | [Tool](/guides/tools/customize-tools) |
+| `create-topic` | Create a new topic in Resend. | [Tool](/guides/tools/customize-tools) |
+| `create-webhook` | Create a new webhook in Resend. | [Tool](/guides/tools/customize-tools) |
+| `delete-audience` | Remove an existing audience in Resend. | [Tool](/guides/tools/customize-tools) |
+| `delete-broadcast` | Remove an existing broadcast that is in the draft status in Resend. | [Tool](/guides/tools/customize-tools) |
+| `delete-contact-property` | Remove an existing contact property in Resend. | [Tool](/guides/tools/customize-tools) |
+| `delete-contact` | Remove an existing contact by ID or email in Resend. | [Tool](/guides/tools/customize-tools) |
+| `delete-domain` | Remove an existing domain in Resend. | [Tool](/guides/tools/customize-tools) |
+| `delete-segment` | Remove an existing segment in Resend. | [Tool](/guides/tools/customize-tools) |
+| `delete-template` | Remove an existing template in Resend. | [Tool](/guides/tools/customize-tools) |
+| `delete-topic` | Remove an existing topic in Resend. | [Tool](/guides/tools/customize-tools) |
+| `delete-webhook` | Remove an existing webhook in Resend. | [Tool](/guides/tools/customize-tools) |
+| `duplicate-template` | Duplicate a template in Resend. | [Tool](/guides/tools/customize-tools) |
+| `get-audience` | Retrieve a single audience in Resend. | [Tool](/guides/tools/customize-tools) |
+| `get-broadcast` | Retrieve a single broadcast in Resend. | [Tool](/guides/tools/customize-tools) |
+| `get-contact-import` | Retrieve a single contact import in Resend. | [Tool](/guides/tools/customize-tools) |
+| `get-contact-property` | Retrieve a single contact property in Resend. | [Tool](/guides/tools/customize-tools) |
+| `get-contact` | Retrieve a single contact by ID or email in Resend. | [Tool](/guides/tools/customize-tools) |
+| `get-domain-claim` | Retrieve a domain claim in Resend. | [Tool](/guides/tools/customize-tools) |
+| `get-domain` | Get domain in Resend. | [Tool](/guides/tools/customize-tools) |
+| `get-email-attachment` | Retrieve a single attachment for a sent email in Resend. | [Tool](/guides/tools/customize-tools) |
+| `get-email-metrics` | Retrieve account-level email metrics in Resend. | [Tool](/guides/tools/customize-tools) |
+| `get-email` | Get email in Resend. | [Tool](/guides/tools/customize-tools) |
+| `get-received-email-attachment` | Retrieve a single attachment for a received email in Resend. | [Tool](/guides/tools/customize-tools) |
+| `get-received-email` | Retrieve a single received email in Resend. | [Tool](/guides/tools/customize-tools) |
+| `get-segment` | Retrieve a single segment in Resend. | [Tool](/guides/tools/customize-tools) |
+| `get-template` | Retrieve a single template in Resend. | [Tool](/guides/tools/customize-tools) |
+| `get-topic` | Retrieve a single topic in Resend. | [Tool](/guides/tools/customize-tools) |
+| `get-webhook-event` | Retrieve a single webhook event in Resend. | [Tool](/guides/tools/customize-tools) |
+| `get-webhook` | Retrieve a single webhook in Resend. | [Tool](/guides/tools/customize-tools) |
+| `list-audiences` | Retrieve a list of audiences in Resend. Deprecated by the provider in favour of Segments: prefer list-segments. The endpoint still works but will be removed in the future. | [Tool](/guides/tools/customize-tools) |
+| `list-broadcast-clicked-links` | Retrieve a broadcast's clicked links in Resend. Returns one page; pass next_cursor back as after, or as before when paginating backwards, to continue. | [Tool](/guides/tools/customize-tools) |
+| `list-broadcast-recipients` | Retrieve broadcast recipients in Resend. Returns one page; pass next_cursor back as after, or as before when paginating backwards, to continue. | [Tool](/guides/tools/customize-tools) |
+| `list-broadcasts` | Retrieve a list of broadcasts in Resend. Returns one page; pass next_cursor back as after, or as before when paginating backwards, to continue. | [Tool](/guides/tools/customize-tools) |
+| `list-contact-imports` | Retrieve a list of contact imports in Resend. Returns one page; pass next_cursor back as after, or as before when paginating backwards, to continue. | [Tool](/guides/tools/customize-tools) |
+| `list-contact-properties` | Retrieve a list of contact properties in Resend. Returns one page; pass next_cursor back as after, or as before when paginating backwards, to continue. | [Tool](/guides/tools/customize-tools) |
+| `list-contact-segments` | Retrieve a list of segments for a contact in Resend. Returns one page; pass next_cursor back as after, or as before when paginating backwards, to continue. | [Tool](/guides/tools/customize-tools) |
+| `list-contact-topics` | Retrieve topics for a contact in Resend. Returns one page; pass next_cursor back as after, or as before when paginating backwards, to continue. | [Tool](/guides/tools/customize-tools) |
+| `list-contacts` | Retrieve a list of contacts in Resend. Returns one page; pass next_cursor back as after, or as before when paginating backwards, to continue. | [Tool](/guides/tools/customize-tools) |
+| `list-domains` | List domains in Resend. Returns one page; pass next_cursor back as after, or as before when paginating backwards, to continue. | [Tool](/guides/tools/customize-tools) |
+| `list-email-attachments` | Retrieve a list of attachments for a sent email in Resend. Returns one page; pass next_cursor back as after, or as before when paginating backwards, to continue. | [Tool](/guides/tools/customize-tools) |
+| `list-emails` | List emails in Resend. Returns one page; pass next_cursor back as after, or as before when paginating backwards, to continue. | [Tool](/guides/tools/customize-tools) |
+| `list-received-email-attachments` | Retrieve a list of attachments for a received email in Resend. Returns one page; pass next_cursor back as after, or as before when paginating backwards, to continue. | [Tool](/guides/tools/customize-tools) |
+| `list-received-emails` | Retrieve a list of received emails in Resend. Returns one page; pass next_cursor back as after, or as before when paginating backwards, to continue. | [Tool](/guides/tools/customize-tools) |
+| `list-segments` | Retrieve a list of segments in Resend. Returns one page; pass next_cursor back as after, or as before when paginating backwards, to continue. | [Tool](/guides/tools/customize-tools) |
+| `list-templates` | Retrieve a list of templates in Resend. Returns one page; pass next_cursor back as after, or as before when paginating backwards, to continue. | [Tool](/guides/tools/customize-tools) |
+| `list-topics` | Retrieve a list of topics in Resend. Returns one page; pass next_cursor back as after, or as before when paginating backwards, to continue. | [Tool](/guides/tools/customize-tools) |
+| `list-webhook-event-attempts` | Retrieve a list of webhook event attempts in Resend. Returns one page; pass next_cursor as after to continue. | [Tool](/guides/tools/customize-tools) |
+| `list-webhook-events` | Retrieve a list of webhook events in Resend. Returns one page; pass next_cursor as after to continue. | [Tool](/guides/tools/customize-tools) |
+| `list-webhooks` | Retrieve a list of webhooks in Resend. Returns one page; pass next_cursor back as after, or as before when paginating backwards, to continue. | [Tool](/guides/tools/customize-tools) |
+| `publish-template` | Publish a template in Resend. | [Tool](/guides/tools/customize-tools) |
+| `remove-contact-from-segment` | Remove a contact from a segment in Resend. | [Tool](/guides/tools/customize-tools) |
+| `replay-webhook-event` | Replay a webhook event in Resend. | [Tool](/guides/tools/customize-tools) |
+| `send-broadcast` | Send or schedule a broadcast in Resend. | [Tool](/guides/tools/customize-tools) |
+| `send-email-batch` | Trigger up to 100 batch emails at once in Resend. | [Tool](/guides/tools/customize-tools) |
+| `send-email` | Send email in Resend. | [Tool](/guides/tools/customize-tools) |
+| `share-email` | Create a shareable link for a sent or received email in Resend. | [Tool](/guides/tools/customize-tools) |
+| `update-broadcast` | Update an existing broadcast in Resend. | [Tool](/guides/tools/customize-tools) |
+| `update-contact-property` | Update an existing contact property in Resend. | [Tool](/guides/tools/customize-tools) |
+| `update-contact-topics` | Update topics for a contact in Resend. | [Tool](/guides/tools/customize-tools) |
+| `update-contact` | Update a single contact by ID or email in Resend. | [Tool](/guides/tools/customize-tools) |
+| `update-domain` | Update an existing domain in Resend. | [Tool](/guides/tools/customize-tools) |
+| `update-email` | Update a single email in Resend. | [Tool](/guides/tools/customize-tools) |
+| `update-segment` | Update an existing segment in Resend. | [Tool](/guides/tools/customize-tools) |
+| `update-template` | Update an existing template in Resend. | [Tool](/guides/tools/customize-tools) |
+| `update-topic` | Update an existing topic in Resend. | [Tool](/guides/tools/customize-tools) |
+| `update-webhook` | Update an existing webhook in Resend. | [Tool](/guides/tools/customize-tools) |
+| `verify-domain-claim` | Verify a domain claim in Resend. | [Tool](/guides/tools/customize-tools) |
+| `verify-domain` | Verify domain in Resend. | [Tool](/guides/tools/customize-tools) |

@@ -2,61 +2,53 @@
 
 | Function name | Description | Type |
 | - | - | - |
-| `sync-goals` | Accessible goals in a selected workspace, with titles, descriptions, schedule, ownership, status, and numeric progress. | [Sync](/guides/syncs/sync-functions) |
-| `sync-portfolios` | Portfolios owned by the connected OAuth user in a configured workspace, with settings, ownership, dates and readable direct custom-field values. | [Sync](/guides/syncs/sync-functions) |
-| `sync-projects` | Make accessible projects available as records with descriptions, ownership, schedule, lifecycle, and modification metadata. | [Sync](/guides/syncs/sync-functions) |
-| `sync-sections` | Section definitions across projects accessible to the connected user in a configured workspace, including section names, parent project references, and creation times. | [Sync](/guides/syncs/sync-functions) |
-| `sync-status-updates` | Replicated status update content and progress metadata for one configured project, portfolio, or goal. | [Sync](/guides/syncs/sync-functions) |
-| `sync-stories` | Replicated activity story content and comment-thread metadata for one configured task, goal, or structured record. | [Sync](/guides/syncs/sync-functions) |
-| `sync-tags` | Make tags in a configured workspace or organization available as records containing descriptions, color, workspace, followers, and creation metadata. | [Sync](/guides/syncs/sync-functions) |
-| `sync-tasks` | Make tasks belonging to selected projects available as replicated records with content, assignment, dates, lifecycle state, relationship references, and display-oriented custom values. | [Sync](/guides/syncs/sync-functions) |
-| `sync-teams` | Make visible teams in a selected workspace available as records with descriptive information and visibility. | [Sync](/guides/syncs/sync-functions) |
-| `sync-users` | Accessible user profiles, optionally scoped to a workspace, including identity, contact details, profile photos, shared workspaces and readable custom-field values. | [Sync](/guides/syncs/sync-functions) |
-| `add-follower-to-task` | Add one user as a task follower without replacing other followers. | [Tool](/guides/tools/customize-tools) |
-| `add-member-to-project` | Add one user as a project member. Their notification preferences may also make them a follower. | [Tool](/guides/tools/customize-tools) |
-| `add-tag-to-task` | Attach an existing tag to a task without replacing its other tags. | [Tool](/guides/tools/customize-tools) |
-| `add-task-dependency` | Make one task a prerequisite of another without replacing other links. | [Tool](/guides/tools/customize-tools) |
-| `add-task-to-project` | Add an existing task to a project, optionally choosing its section or position, without removing other project memberships. | [Tool](/guides/tools/customize-tools) |
-| `create-comment` | Create a top-level comment story on a task, goal, or structured record as the connected user. | [Tool](/guides/tools/customize-tools) |
-| `create-goal` | Create a goal with a description, owner, team or workspace placement, planning period, dates, and initial collaborators. | [Tool](/guides/tools/customize-tools) |
-| `create-project` | Create a project in a workspace or shared with a team, with an initial description, schedule, ownership, appearance, and access policy. | [Tool](/guides/tools/customize-tools) |
-| `create-section` | Create a section or board column in a project, optionally positioned relative to another section. | [Tool](/guides/tools/customize-tools) |
-| `create-status-update` | Create a progress update on a project, portfolio, or goal. Creating the update sends it to the parent's followers. | [Tool](/guides/tools/customize-tools) |
-| `create-subtask` | Create a new child task with independent content, assignment, schedule, and lifecycle settings. | [Tool](/guides/tools/customize-tools) |
-| `create-tag` | Create a tag in a workspace or organization, optionally setting its color, notes, and initial followers. | [Tool](/guides/tools/customize-tools) |
-| `create-task` | Create a task with content, assignment, schedule, lifecycle settings, and initial associations. | [Tool](/guides/tools/customize-tools) |
-| `delete-project` | Delete an existing project. No recovery window or restoration guarantee is established by this API documentation. | [Tool](/guides/tools/customize-tools) |
-| `delete-section` | Delete an empty project section. The last remaining section in a project cannot be deleted. | [Tool](/guides/tools/customize-tools) |
-| `delete-task` | Delete a task to the connected user's trash, where it can be recovered for 30 days before complete removal. | [Tool](/guides/tools/customize-tools) |
-| `get-attachment` | Get attachment metadata, a current download link when available, and a stable Asana web link. | [Tool](/guides/tools/customize-tools) |
-| `get-project` | Get a project's description, schedule, lifecycle, access settings, membership, and custom-field summaries. | [Tool](/guides/tools/customize-tools) |
-| `get-task` | Get a task's content, schedule, assignment, lifecycle state, and relationship identifiers. | [Tool](/guides/tools/customize-tools) |
-| `get-user` | Retrieve a user profile by ID, email or me, optionally within a workspace or organization context. | [Tool](/guides/tools/customize-tools) |
-| `get-user-task-list` | Retrieve My Tasks list metadata by list ID or by owner and workspace. Task contents are not included. | [Tool](/guides/tools/customize-tools) |
-| `list-attachments` | List one page of attachments on a task, project, or project brief, including inline task images. | [Tool](/guides/tools/customize-tools) |
-| `list-goals` | List one page of accessible goals with optional organization, planning-period, and supporting-work filters. | [Tool](/guides/tools/customize-tools) |
-| `list-portfolio-items` | List one page of direct projects and nested portfolios in a portfolio. | [Tool](/guides/tools/customize-tools) |
-| `list-portfolios` | List one page of portfolios owned by the connected OAuth user in a workspace, optionally filtered by custom type. | [Tool](/guides/tools/customize-tools) |
-| `list-projects` | Return one page of accessible projects, optionally scoped to a workspace, team, or task. | [Tool](/guides/tools/customize-tools) |
-| `list-section-tasks` | List one page of tasks in a board-view section. | [Tool](/guides/tools/customize-tools) |
-| `list-sections` | List one page of section headers or board columns in a project. | [Tool](/guides/tools/customize-tools) |
-| `list-status-updates` | List one page of status updates on a project, portfolio, or goal. | [Tool](/guides/tools/customize-tools) |
-| `list-stories` | List one page of activity stories or comments on a task, goal, or structured record. | [Tool](/guides/tools/customize-tools) |
-| `list-subtasks` | List one page of a task's immediate subtasks. | [Tool](/guides/tools/customize-tools) |
-| `list-tags` | List one page of accessible tags, optionally restricted to a workspace or organization. | [Tool](/guides/tools/customize-tools) |
-| `list-task-dependencies` | List one page of tasks that must precede a task. | [Tool](/guides/tools/customize-tools) |
-| `list-tasks` | List one page of tasks in a project or assigned to a user in a workspace, with optional modification, completion, section, and custom-type filters. | [Tool](/guides/tools/customize-tools) |
-| `list-teams` | List one page of visible teams in a workspace, optionally restricted to teams assigned to a user. | [Tool](/guides/tools/customize-tools) |
-| `list-user-task-list-tasks` | List one page of accessible tasks in a user's My Tasks list, optionally excluding older completed tasks. | [Tool](/guides/tools/customize-tools) |
-| `list-users` | Browse one ID-ordered page of accessible users, optionally filtered by workspace or team. | [Tool](/guides/tools/customize-tools) |
-| `list-workspaces` | List one page of workspaces and organizations visible to the connected user. | [Tool](/guides/tools/customize-tools) |
-| `move-task-to-section` | Place a task in a section, removing it from other sections of that project and optionally choosing its position. | [Tool](/guides/tools/customize-tools) |
-| `remove-tag-from-task` | Detach a tag from a task without deleting the tag or task. | [Tool](/guides/tools/customize-tools) |
-| `remove-task-from-project` | Remove one direct project membership while retaining the task. | [Tool](/guides/tools/customize-tools) |
-| `search-projects` | Find one bounded response of projects in a workspace using name, ownership, membership, portfolio, completion, and date criteria. Requires premium search access. | [Tool](/guides/tools/customize-tools) |
-| `search-tasks` | Find up to 100 tasks in a workspace using full text, relationships, dates, completion state, and ordering. Requires premium search access. | [Tool](/guides/tools/customize-tools) |
-| `update-goal` | Partially modify a goal's description, schedule, ownership, placement, status, likes, and custom field values. | [Tool](/guides/tools/customize-tools) |
-| `update-project` | Partially modify a project's description, schedule, ownership, appearance, privacy, access policy, subtype, or custom-field values. | [Tool](/guides/tools/customize-tools) |
-| `update-section` | Rename an existing section or board column without changing its identity or task membership. | [Tool](/guides/tools/customize-tools) |
-| `update-task` | Partially update a task's content, assignment, dates, completion or approval state, likes, and custom settings. | [Tool](/guides/tools/customize-tools) |
-| `upload-attachment` | Upload file bytes to a task, project, or project brief as an Asana-hosted attachment. | [Tool](/guides/tools/customize-tools) |
+| `add-project-to-task` | Add a task to a project, optionally into a section. | [Tool](/guides/tools/customize-tools) |
+| `add-tag-to-task` | Attach an existing tag to a task. | [Tool](/guides/tools/customize-tools) |
+| `create-project` | Create a project in a workspace or team. | [Tool](/guides/tools/customize-tools) |
+| `create-section` | Create a section in a project. | [Tool](/guides/tools/customize-tools) |
+| `create-story-on-task` | Create a comment or story entry on a task. | [Tool](/guides/tools/customize-tools) |
+| `create-subtask` | Create a subtask under a parent task. | [Tool](/guides/tools/customize-tools) |
+| `create-tag` | Create a tag in a workspace. | [Tool](/guides/tools/customize-tools) |
+| `create-task` | Create a task in Asana. | [Tool](/guides/tools/customize-tools) |
+| `delete-attachment` | Delete an attachment by gid. | [Tool](/guides/tools/customize-tools) |
+| `delete-project` | Delete a project by gid. | [Tool](/guides/tools/customize-tools) |
+| `delete-section` | Delete a section by gid. | [Tool](/guides/tools/customize-tools) |
+| `delete-story` | Delete a story or comment by gid. | [Tool](/guides/tools/customize-tools) |
+| `delete-tag` | Delete a tag by gid. | [Tool](/guides/tools/customize-tools) |
+| `delete-task` | Delete a task by gid. | [Tool](/guides/tools/customize-tools) |
+| `get-project` | Fetch a single project by gid. | [Tool](/guides/tools/customize-tools) |
+| `get-section` | Fetch a single section by gid. | [Tool](/guides/tools/customize-tools) |
+| `get-tag` | Fetch a single tag by gid. | [Tool](/guides/tools/customize-tools) |
+| `get-task` | Fetch a single task by gid. | [Tool](/guides/tools/customize-tools) |
+| `get-team` | Fetch a single team by gid. | [Tool](/guides/tools/customize-tools) |
+| `get-user` | Fetch a single user by gid. | [Tool](/guides/tools/customize-tools) |
+| `get-workspace` | Fetch a single workspace by gid. | [Tool](/guides/tools/customize-tools) |
+| `list-attachments-for-object` | List attachments on a task or other supported object. | [Tool](/guides/tools/customize-tools) |
+| `list-projects-for-team` | List projects in a team. | [Tool](/guides/tools/customize-tools) |
+| `list-projects-for-workspace` | List projects in a workspace. | [Tool](/guides/tools/customize-tools) |
+| `list-sections-for-project` | List sections in a project. | [Tool](/guides/tools/customize-tools) |
+| `list-stories-for-task` | List stories and comments on a task. | [Tool](/guides/tools/customize-tools) |
+| `list-subtasks-for-task` | List subtasks under a parent task. | [Tool](/guides/tools/customize-tools) |
+| `list-tags-for-workspace` | List tags in a workspace. | [Tool](/guides/tools/customize-tools) |
+| `list-tasks-for-project` | List tasks in a project. | [Tool](/guides/tools/customize-tools) |
+| `list-tasks-for-section` | List tasks in a project section. | [Tool](/guides/tools/customize-tools) |
+| `list-teams-for-user` | List teams for a user. | [Tool](/guides/tools/customize-tools) |
+| `list-teams-for-workspace` | List teams in a workspace. | [Tool](/guides/tools/customize-tools) |
+| `list-users-for-team` | List users in a team. | [Tool](/guides/tools/customize-tools) |
+| `list-users-for-workspace` | List users in a workspace. | [Tool](/guides/tools/customize-tools) |
+| `list-workspaces` | List workspaces available to the authenticated user. | [Tool](/guides/tools/customize-tools) |
+| `remove-project-from-task` | Remove a task from a project | [Tool](/guides/tools/customize-tools) |
+| `remove-tag-from-task` | Remove a tag from a task. | [Tool](/guides/tools/customize-tools) |
+| `search-tasks-in-workspace` | Search tasks in a workspace with filters. | [Tool](/guides/tools/customize-tools) |
+| `update-project` | Update mutable fields on a project. | [Tool](/guides/tools/customize-tools) |
+| `update-section` | Update mutable fields on a section. | [Tool](/guides/tools/customize-tools) |
+| `update-tag` | Update mutable fields on a tag. | [Tool](/guides/tools/customize-tools) |
+| `update-task` | Update mutable fields on a task. | [Tool](/guides/tools/customize-tools) |
+| `projects` | Sync projects for workspaces or teams in scope. | [Sync](/guides/syncs/sync-functions) |
+| `sections` | Sync sections for projects in scope | [Sync](/guides/syncs/sync-functions) |
+| `subtasks` | Sync subtasks for parent tasks in scope. | [Sync](/guides/syncs/sync-functions) |
+| `tags` | Sync workspace tags. | [Sync](/guides/syncs/sync-functions) |
+| `tasks` | Sync tasks for projects, sections, or workspace search scopes. | [Sync](/guides/syncs/sync-functions) |
+| `teams` | Sync teams for workspaces in scope. | [Sync](/guides/syncs/sync-functions) |
+| `users` | Sync users for workspaces or teams in scope. | [Sync](/guides/syncs/sync-functions) |
+| `workspaces` | Sync workspaces visible to the authenticated Asana user. | [Sync](/guides/syncs/sync-functions) |

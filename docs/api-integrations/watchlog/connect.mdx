@@ -1,0 +1,37 @@
+---
+title: 'Watchlog - How do I link my account?'
+sidebarTitle: 'Watchlog'
+---
+
+## Overview
+
+To authenticate with Watchlog, you need:
+
+1. **API Key** - A Watchlog personal API key that lets Nango call the Watchlog API on behalf of your account.
+
+This guide will show you how to create it.
+
+### Prerequisites
+
+- A Watchlog account. API access is available on the free plan, and no card is needed. [Sign up](https://www.watchlog.dev/signup) if you don't have one.
+
+### Step 1: Create an API key
+
+1. Log in to Watchlog, open the account menu and go to [Extension & API](https://www.watchlog.dev/app/settings/api).
+2. Under **API keys**, type a name in the **Key name** field (for example, `nango`) and click **Create key**.
+
+<img src="/api-integrations/watchlog/create_api_key.png" alt="Key name field and Create key button under API keys on the Watchlog Extension & API page"/>
+
+3. In the **Your new API key** dialog, click **Copy**. The key starts with `wlg_` and is shown only once, so store it before you close the dialog.
+
+<img src="/api-integrations/watchlog/copy_api_key.png" alt="Copy button in the Your new API key dialog in Watchlog"/>
+
+### Step 2: Enter your API key in the Connect UI
+
+1. Open the form where you need to authenticate with Watchlog.
+2. Enter your **API Key** in the designated field.
+3. Submit the form, and you should be successfully authenticated.
+
+<img src="/api-integrations/watchlog/form.png" alt="Watchlog connection form in Nango's Connect UI" style={{maxWidth: "450px" }}/>
+
+You are now connected to Watchlog.

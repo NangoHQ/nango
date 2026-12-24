@@ -1,0 +1,46 @@
+---
+title: 'Buddy Punch - How do I link my account?'
+sidebarTitle: 'Buddy Punch'
+---
+
+## Overview
+
+To authenticate with Buddy Punch, you need:
+
+1. **API Key** — a Buddy Punch API key.
+
+This guide will show you how to get it.
+
+### Prerequisites
+
+- A Buddy Punch administrator account on a plan that includes API access. The 14-day free trial needs no credit card. [Sign up](https://app.buddypunch.com/account/register/ProAnnually) if you don't have one.
+
+### Step 1: Create an API key
+
+1. Sign in to [Buddy Punch](https://app.buddypunch.com/Account/LogOn) as an administrator, open the **Settings** menu in the top navigation, and click **API**.
+
+<img src="/api-integrations/buddy-punch/settings_api_menu.png" alt="Buddy Punch Settings menu with the API item"/>
+
+2. On the API Keys page, click **Create New API Key**.
+
+<img src="/api-integrations/buddy-punch/create_api_key.png" alt="Buddy Punch API Keys page with the Create New API Key button"/>
+
+3. Enter a **Key Name**. Under **Permissions**, keep **Read** checked for the resources your integration needs and uncheck any **Write** permissions it doesn't need, then click **Create API Key**.
+
+<img src="/api-integrations/buddy-punch/new_api_key_form.png" alt="Buddy Punch new API key form with the Key Name field, Read and Write permissions per resource, and the Create API Key button"/>
+
+4. On the **Your New API Key** page, click **Copy**. The key starts with `bp_live_` and cannot be retrieved after you leave the page.
+
+<img src="/api-integrations/buddy-punch/api_key_created.png" alt="Buddy Punch Your New API Key page with the Copy button"/>
+
+The key acts as the administrator who created it.
+
+### Step 2: Enter your API key in the Connect UI
+
+1. Open the form where you need to authenticate with Buddy Punch.
+2. Paste the API key you copied in Step 1 into the **API Key** field.
+3. Submit the form. Nango checks the key with a request to Buddy Punch before saving the connection, and rejects a wrong or revoked key.
+
+<img src="/api-integrations/buddy-punch/form.png" alt="Buddy Punch Connect UI form with the API Key field" style={{maxWidth: "450px" }}/>
+
+You are now connected to Buddy Punch.

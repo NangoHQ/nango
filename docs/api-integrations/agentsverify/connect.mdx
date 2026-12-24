@@ -1,0 +1,37 @@
+---
+title: 'AgentsVerify - How do I link my account?'
+sidebarTitle: 'AgentsVerify'
+---
+
+## Overview
+
+To authenticate with AgentsVerify, you need:
+
+1. **API Key** — your AgentsVerify workspace API key.
+
+This guide will show you how to get it.
+
+### Prerequisites
+
+- An AgentsVerify account. [Sign up](https://app.agentsverify.dev/sign-up) for free, then complete your profile to receive 500 free credits. No card is required.
+
+### Step 1: Copy your API key
+
+1. Sign in to the [AgentsVerify dashboard](https://app.agentsverify.dev/dashboard).
+2. If you haven't yet, click **Complete profile**, fill in the form and click **Claim 500 free credits**.
+3. Open **API key** in the sidebar. Your workspace key, which starts with `av_live_`, is created for you automatically.
+4. Click **Copy key**.
+
+<img src="/api-integrations/agentsverify/api_key_page.png" alt="AgentsVerify API key page with the Copy key button next to the workspace API key"/>
+
+Each workspace has one API key. Clicking **Rotate** replaces it, and the old key stops working immediately.
+
+### Step 2: Enter your API key in the Connect UI
+
+1. Open the form where you need to authenticate with AgentsVerify.
+2. Paste the API key you copied in Step 1 into the **API Key** field.
+3. Submit the form. Nango checks the key with a request to AgentsVerify before saving the connection.
+
+<img src="/api-integrations/agentsverify/form.png" alt="AgentsVerify Connect UI form with the API Key field" style={{maxWidth: "450px" }}/>
+
+You are now connected to AgentsVerify.

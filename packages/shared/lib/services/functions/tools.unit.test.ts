@@ -23,8 +23,8 @@ vi.mock('@nangohq/feature-flags', () => ({ getFlags: () => ({ hasCatalogTools })
 const args = {
     accountUuid: '11111111-1111-4111-8111-111111111111',
     environmentId: 2,
-    integration: { id: 9, unique_key: 'custom-anthropic', provider: 'anthropic' },
-    name: 'create-message'
+    integration: { id: 9, unique_key: 'custom-github', provider: 'github' },
+    name: 'create-issue'
 };
 
 const fn = {
@@ -91,7 +91,7 @@ describe('resolveTool', () => {
         const result = (await resolveTool(args)).unwrap();
 
         if (catalogEnabled) {
-            expect(result).toEqual({ kind: 'catalog', tool: getCatalogEntry(args.integration.provider, args.name) });
+            expect(result).toEqual({ kind: 'catalog', tool: getCatalogEntry('github', args.name) });
         } else {
             expect(result).toEqual({ kind: 'missing' });
         }

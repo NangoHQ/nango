@@ -197,6 +197,9 @@ export interface DBPlan extends Timestamps {
      */
     can_disable_connect_ui_watermark: boolean;
 
+    /** Compile, dry-run and deploy functions the customer wrote. Catalog templates don't need it. */
+    can_use_custom_code: boolean;
+
     /** @default true */
     has_overdue_invoices_banner: boolean;
 

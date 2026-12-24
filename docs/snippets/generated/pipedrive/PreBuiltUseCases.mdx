@@ -2,211 +2,60 @@
 
 | Function name | Description | Type |
 | - | - | - |
-| `sync-activities` | Make visible activity identity, scheduling, ownership, completion, associations, notes and people available as records. | [Sync](/guides/syncs/sync-functions) |
-| `sync-deals` | Make visible non-archived deal records available with business fields, financial values, lifecycle state, relationships, attribution, and custom fields. | [Sync](/guides/syncs/sync-functions) |
-| `sync-leads` | Make accessible non-archived and archived leads available with their contact links, labels, value, attribution and custom fields. | [Sync](/guides/syncs/sync-functions) |
-| `sync-notes` | A dataset of accessible notes, including saved HTML, author references, CRM associations, pin states, and lifecycle metadata. | [Sync](/guides/syncs/sync-functions) |
-| `sync-organizations` | Make accessible organizations available with ownership, addresses, labels, business attributes and account-defined custom values. | [Sync](/guides/syncs/sync-functions) |
-| `sync-persons` | Replicated person contacts with ownership, organization links, contact channels, labels, custom values and lifecycle information. | [Sync](/guides/syncs/sync-functions) |
-| `sync-pipelines` | Make sales-pipeline metadata available as records, including display order, deletion state, and deal-probability settings. | [Sync](/guides/syncs/sync-functions) |
-| `sync-products` | A replicated product catalog with prices, ownership, visibility, billing settings, and account-defined custom values. | [Sync](/guides/syncs/sync-functions) |
-| `sync-stages` | Pipeline stage records with order, probability, deal-rot configuration and lifecycle timestamps. | [Sync](/guides/syncs/sync-functions) |
-| `sync-users` | Make company user profiles, lifecycle flags, role references, and application-specific access available as replicated user records. | [Sync](/guides/syncs/sync-functions) |
-| `add-follower-to-deal` | Associate an existing user with a deal as a follower. | [Tool](/guides/tools/customize-tools) |
-| `add-follower-to-organization` | Add a user as a follower of an organization. | [Tool](/guides/tools/customize-tools) |
-| `add-follower-to-person` | Add an existing Pipedrive user as a follower of a person. | [Tool](/guides/tools/customize-tools) |
-| `add-follower-to-product` | Add a user as a follower of a product. | [Tool](/guides/tools/customize-tools) |
-| `add-participant-to-deal` | Associate an existing person with a deal as a participant without creating a person. | [Tool](/guides/tools/customize-tools) |
-| `add-product-to-deal` | Attach an existing catalog product to a deal with pricing, quantity, tax, discounts and optional recurring-billing terms. | [Tool](/guides/tools/customize-tools) |
-| `archive-lead` | Move a lead into the archived lifecycle state, optionally recording an archiving reason. | [Tool](/guides/tools/customize-tools) |
-| `batch-create-deal-field-options` | Create up to 100 choices atomically in one enum or set custom deal field. | [Tool](/guides/tools/customize-tools) |
-| `batch-create-organization-field-options` | Atomically create up to 100 choices in one enum or set organization custom field. | [Tool](/guides/tools/customize-tools) |
-| `batch-create-person-field-options` | Atomically create up to 100 choices in one enum or set person custom field and return only the newly created choices. | [Tool](/guides/tools/customize-tools) |
-| `batch-create-product-field-options` | Create up to 100 choices in one product custom field with one atomic request. | [Tool](/guides/tools/customize-tools) |
-| `batch-delete-deal-field-options` | Atomically delete up to 100 choices from one custom deal field. | [Tool](/guides/tools/customize-tools) |
-| `batch-delete-filters` | Mark up to 100 saved filters deleted using Pipedrive's native multiple-target operation. | [Tool](/guides/tools/customize-tools) |
-| `batch-delete-organization-field-options` | Atomically remove up to 100 choices from one organization custom field and return the deleted choices. | [Tool](/guides/tools/customize-tools) |
-| `batch-delete-person-field-options` | Atomically remove up to 100 choices from one person custom field, returning only the deleted choices. Recovery and existing-selection behavior are not guaranteed. | [Tool](/guides/tools/customize-tools) |
-| `batch-delete-product-field-options` | Delete up to 100 choices from one product custom field with one atomic native request. | [Tool](/guides/tools/customize-tools) |
-| `batch-get-activities` | Look up up to 100 known activity IDs with the native multiple-ID filter. | [Tool](/guides/tools/customize-tools) |
-| `batch-get-archived-deals` | Look up up to 100 archived deals by identifier, omitting unavailable or invisible records. | [Tool](/guides/tools/customize-tools) |
-| `batch-get-deals` | Get one page of visible, non-archived deals selected from up to 100 known IDs. Missing and invisible deals are omitted. | [Tool](/guides/tools/customize-tools) |
-| `batch-get-organizations` | Get up to 100 known organization summaries through native ID-set retrieval, identifying IDs not returned without claiming why. | [Tool](/guides/tools/customize-tools) |
-| `batch-get-persons` | Get up to 100 known persons using native multi-ID lookup; unavailable or invisible records are omitted. | [Tool](/guides/tools/customize-tools) |
-| `batch-get-products` | Get up to 100 known products through Pipedrive's native multiple-ID lookup; unavailable products are omitted. | [Tool](/guides/tools/customize-tools) |
-| `batch-remove-products-from-deal` | Remove up to 100 specified product attachments, or one provider-selected group of up to 100 attachments, from a deal. | [Tool](/guides/tools/customize-tools) |
-| `batch-update-deal-field-options` | Atomically rename up to 100 existing choices in one custom deal field. | [Tool](/guides/tools/customize-tools) |
-| `batch-update-product-field-options` | Rename up to 100 existing choices within one product custom field using an atomic native request. | [Tool](/guides/tools/customize-tools) |
-| `copy-deal` | Create a new deal using Pipedrive's native duplication of an existing deal, leaving the original in place. | [Tool](/guides/tools/customize-tools) |
-| `copy-product` | Create a duplicate catalog product including its variations, prices, and custom fields, retaining the original. | [Tool](/guides/tools/customize-tools) |
-| `create-activity` | Create an activity with scheduling, ownership, associations, people, attendees and notes. | [Tool](/guides/tools/customize-tools) |
-| `create-call-log` | Record a phone call, optionally converting an existing call-type activity into a call log. This does not place a phone call. | [Tool](/guides/tools/customize-tools) |
-| `create-deal` | Create a deal with its business fields, ownership, contact relationships, lifecycle, and custom values. | [Tool](/guides/tools/customize-tools) |
-| `create-deal-conversion` | Start a deal-to-lead conversion job. Successful conversion transfers supported related entities and marks the original deal deleted. | [Tool](/guides/tools/customize-tools) |
-| `create-deal-discount` | Create an additional percentage or fixed-amount discount on a deal, changing deal value when one-time products are attached. | [Tool](/guides/tools/customize-tools) |
-| `create-deal-field-option` | Create one choice in an enum or set custom deal field. | [Tool](/guides/tools/customize-tools) |
-| `create-filter` | Create a saved filter with up to 16 conditions in the supported all/any grouping. | [Tool](/guides/tools/customize-tools) |
-| `create-goal` | Create a sales or activity goal and its associated progress report. | [Tool](/guides/tools/customize-tools) |
-| `create-lead` | Create a lead linked to an existing person, organization or both, with optional value, labels and attribution. | [Tool](/guides/tools/customize-tools) |
-| `create-lead-conversion` | Start a lead-to-deal conversion job that transfers related entities and marks the source lead deleted when successful. | [Tool](/guides/tools/customize-tools) |
-| `create-lead-label` | Create a reusable lead label definition with a name and color. | [Tool](/guides/tools/customize-tools) |
-| `create-note` | Create an HTML note associated with one or more CRM records, optionally choosing its author, creation time, and pinning. | [Tool](/guides/tools/customize-tools) |
-| `create-note-comment` | Create an HTML comment on an existing note as the connected user. | [Tool](/guides/tools/customize-tools) |
-| `create-organization` | Create an organization with ownership, visibility, address, labels and custom values. | [Tool](/guides/tools/customize-tools) |
-| `create-organization-field-option` | Create one choice in an enum or set organization custom field without replacing existing choices. | [Tool](/guides/tools/customize-tools) |
-| `create-organization-relationship` | Create a parent/subsidiary or related relationship between two organizations. | [Tool](/guides/tools/customize-tools) |
-| `create-person` | Create a person with contact details, ownership, labels, custom fields and optional contact-sync or Campaigns properties. | [Tool](/guides/tools/customize-tools) |
-| `create-person-field-option` | Create one new selectable choice in an enum or set person custom field, preserving existing choices. | [Tool](/guides/tools/customize-tools) |
-| `create-product` | Create a catalog product with currency-specific prices, ownership, visibility, custom fields, and billing settings. | [Tool](/guides/tools/customize-tools) |
-| `create-product-field-option` | Create one new choice on an existing enum or set product custom field. | [Tool](/guides/tools/customize-tools) |
-| `create-product-variation` | Create a named variation of a catalog product with optional currency-specific prices. | [Tool](/guides/tools/customize-tools) |
-| `delete-activity` | Mark an activity deleted; Pipedrive permanently deletes it after 30 days. | [Tool](/guides/tools/customize-tools) |
-| `delete-call-log` | Delete a call log and its attached recording, leaving the related activity intact. | [Tool](/guides/tools/customize-tools) |
-| `delete-deal` | Mark a deal deleted; Pipedrive permanently deletes it after 30 days. | [Tool](/guides/tools/customize-tools) |
-| `delete-deal-discount` | Delete an additional discount from a deal, potentially changing its value when one-time products are attached. | [Tool](/guides/tools/customize-tools) |
-| `delete-deal-field-option` | Delete one existing choice from a custom deal-field definition. | [Tool](/guides/tools/customize-tools) |
-| `delete-file` | Mark a Pipedrive file deleted; Pipedrive permanently deletes it after 30 days. | [Tool](/guides/tools/customize-tools) |
-| `delete-filter` | Mark one saved filter deleted without deleting the business records it matches. | [Tool](/guides/tools/customize-tools) |
-| `delete-goal` | Mark a goal as deleted. | [Tool](/guides/tools/customize-tools) |
-| `delete-lead` | Delete an existing lead rather than archive or convert it. | [Tool](/guides/tools/customize-tools) |
-| `delete-lead-label` | Delete a reusable lead label definition. | [Tool](/guides/tools/customize-tools) |
-| `delete-note` | Delete one note. Recovery and effects on comments are not documented; do not rely on undo. | [Tool](/guides/tools/customize-tools) |
-| `delete-note-comment` | Delete one comment from a note without deleting the note. Recovery is not documented. | [Tool](/guides/tools/customize-tools) |
-| `delete-organization` | Mark an organization deleted; Pipedrive permanently deletes it after 30 days. | [Tool](/guides/tools/customize-tools) |
-| `delete-organization-relationship` | Delete a relationship without deleting either organization. | [Tool](/guides/tools/customize-tools) |
-| `delete-person` | Mark a person deleted; Pipedrive permanently deletes it after 30 days. | [Tool](/guides/tools/customize-tools) |
-| `delete-person-field-option` | Remove one existing choice from a person custom field, leaving the field and other choices. Recovery and effects on existing person selections are not guaranteed. | [Tool](/guides/tools/customize-tools) |
-| `delete-person-picture` | Delete a person's current picture without deleting the person. | [Tool](/guides/tools/customize-tools) |
-| `delete-product-field-option` | Delete one existing choice from a product custom field. Effects on existing selections and restoration are not established. | [Tool](/guides/tools/customize-tools) |
-| `delete-product-image` | Delete a product's dedicated image without deleting the product. | [Tool](/guides/tools/customize-tools) |
-| `delete-product-variation` | Delete one product variation without deleting its parent product. | [Tool](/guides/tools/customize-tools) |
-| `delete-webhook` | Delete an existing webhook registration, stopping its future notification delivery. Requires administrator authority; no restoration operation is provided. | [Tool](/guides/tools/customize-tools) |
-| `get-activity` | Get one activity's scheduling, completion, associations, participants and conference details. | [Tool](/guides/tools/customize-tools) |
-| `get-activity-field` | Get one activity field's type, choices, subfields and UI visibility. | [Tool](/guides/tools/customize-tools) |
-| `get-current-user-settings` | Get the connected user's documented account preferences, including list size, calling, file-upload, and deal-date preferences. | [Tool](/guides/tools/customize-tools) |
-| `get-deal` | Get one deal's business details, financial value, relationships, lifecycle state, and custom fields. | [Tool](/guides/tools/customize-tools) |
-| `get-deal-conversion-status` | Get a conversion job's current state and resulting lead ID when completed. | [Tool](/guides/tools/customize-tools) |
-| `get-file` | Get one file's metadata and associations without downloading its bytes. | [Tool](/guides/tools/customize-tools) |
-| `get-filter` | Get a saved filter's metadata and its supported all/any condition groups. | [Tool](/guides/tools/customize-tools) |
-| `get-filter-helpers` | Get supported filter rules and helper definitions for constructing saved-filter criteria. | [Tool](/guides/tools/customize-tools) |
-| `get-goal-result` | Get a goal's numeric progress for a calendar-date period. | [Tool](/guides/tools/customize-tools) |
-| `get-lead` | Get one lead with its relationships, value, archive state, attribution and custom fields. | [Tool](/guides/tools/customize-tools) |
-| `get-note` | Get one note's saved HTML, author, CRM associations, pin states, and lifecycle metadata. | [Tool](/guides/tools/customize-tools) |
-| `get-note-comment` | Get one note comment's saved HTML, parent, author, and modification metadata. | [Tool](/guides/tools/customize-tools) |
-| `get-organization` | Get one accessible organization, including address, ownership, labels and custom values. | [Tool](/guides/tools/customize-tools) |
-| `get-organization-field` | Get an organization field by its known legacy numeric ID, including its field code, choices, and editing capabilities. | [Tool](/guides/tools/customize-tools) |
-| `get-person` | Get one person's contact details, ownership, labels, custom values and available contact-sync data. | [Tool](/guides/tools/customize-tools) |
-| `get-person-picture` | Get a person's picture metadata and 128- and 512-pixel image URLs. | [Tool](/guides/tools/customize-tools) |
-| `get-pipeline` | Get a sales pipeline by its identifier. | [Tool](/guides/tools/customize-tools) |
-| `get-pipeline-conversion-statistics` | Get stage-to-stage and pipeline-to-close conversion metrics for a pipeline and calendar-date period. | [Tool](/guides/tools/customize-tools) |
-| `get-pipeline-movement-statistics` | Get pipeline deal movements, currency-separated totals, and average deal ages for a calendar-date reporting period. | [Tool](/guides/tools/customize-tools) |
-| `get-product` | Get a product's catalog details, ownership, prices, custom fields, and billing settings. | [Tool](/guides/tools/customize-tools) |
-| `get-product-field` | Get a product-field definition and its administration metadata using a legacy numeric field ID. | [Tool](/guides/tools/customize-tools) |
-| `get-product-image` | Get a product's dedicated image metadata and a public URL with a seven-day lifetime. | [Tool](/guides/tools/customize-tools) |
-| `get-user` | Get a company user's profile, lifecycle flags, role reference, and application access by ID. | [Tool](/guides/tools/customize-tools) |
-| `get-user-permissions` | Get a user's effective permissions aggregated over all assigned permission sets. | [Tool](/guides/tools/customize-tools) |
-| `get-user-role-settings` | Get visibility and access-level settings of a user's assigned role. | [Tool](/guides/tools/customize-tools) |
-| `list-activities` | List a page of visible activities with scheduling, completion, ownership and linked-record details. | [Tool](/guides/tools/customize-tools) |
-| `list-activity-fields` | List a page of company activity field definitions, options, subfields and visibility metadata. | [Tool](/guides/tools/customize-tools) |
-| `list-activity-types` | List company activity types, their keys, display attributes and lifecycle flags. | [Tool](/guides/tools/customize-tools) |
-| `list-archived-deals` | Return one page of accessible archived deals, with relationship, lifecycle, and modification-time filters. | [Tool](/guides/tools/customize-tools) |
-| `list-call-logs` | List a page of call logs assigned to the user determined by the connection. | [Tool](/guides/tools/customize-tools) |
-| `list-currencies` | List supported account currencies, optionally matching a term against currency name or code. | [Tool](/guides/tools/customize-tools) |
-| `list-deal-discounts` | List all additional discounts attached to one deal in one unpaginated response. | [Tool](/guides/tools/customize-tools) |
-| `list-deal-field-changes` | List one page of changes to a deal's field values, including previous and new values, actor, and source. | [Tool](/guides/tools/customize-tools) |
-| `list-deal-files` | List one page of file metadata and download URLs attached to a deal without transferring file bytes. | [Tool](/guides/tools/customize-tools) |
-| `list-deal-follower-changes` | List one page of changes to a deal's follower membership, with actor, affected user, action, and time. | [Tool](/guides/tools/customize-tools) |
-| `list-deal-followers` | List one page of users following a deal and when each association was added. | [Tool](/guides/tools/customize-tools) |
-| `list-deal-participant-changes` | List one page of changes to the people participating in a deal, including actor, action, and time. | [Tool](/guides/tools/customize-tools) |
-| `list-deal-participants` | List one page of participant relationships on a deal with directly usable person identity and contact information. | [Tool](/guides/tools/customize-tools) |
-| `list-deal-permitted-users` | List the users permitted to access a known deal. | [Tool](/guides/tools/customize-tools) |
-| `list-deal-products` | List one page of product attachments and their commercial terms for one or more specified deals. | [Tool](/guides/tools/customize-tools) |
-| `list-deal-updates` | List one page of a deal's mixed-resource update timeline, optionally including custom-field changes. | [Tool](/guides/tools/customize-tools) |
-| `list-deals` | List one page of visible, non-archived deals, with business filters and ordering. | [Tool](/guides/tools/customize-tools) |
-| `list-files` | Return one page of file metadata, business-record associations and remote-file references. | [Tool](/guides/tools/customize-tools) |
-| `list-filters` | List saved-filter metadata, optionally restricted to a resource collection. | [Tool](/guides/tools/customize-tools) |
-| `list-goals` | List goals matching assignment, measurement, title and calendar-period criteria. | [Tool](/guides/tools/customize-tools) |
-| `list-lead-fields` | List one page of lead field definitions, including custom-field keys, types, options and usability flags. | [Tool](/guides/tools/customize-tools) |
-| `list-lead-labels` | List all reusable lead labels with their colors and identifiers. | [Tool](/guides/tools/customize-tools) |
-| `list-lead-sources` | List the fixed lead-source vocabulary recognized by Pipedrive. | [Tool](/guides/tools/customize-tools) |
-| `list-leads` | List one page of non-archived or archived leads with ownership, contact, saved-filter and ordering choices. | [Tool](/guides/tools/customize-tools) |
-| `list-note-comments` | List one page of comments on a note, including saved HTML and authorship metadata. | [Tool](/guides/tools/customize-tools) |
-| `list-notes` | List one page of notes with optional author, CRM association, date, update-time, pin-state, and ordering filters. | [Tool](/guides/tools/customize-tools) |
-| `list-organization-field-changes` | List one page of field-value audit events for an organization, preserving old/new values and attribution. | [Tool](/guides/tools/customize-tools) |
-| `list-organization-follower-changes` | List one page of follower-history events with affected user, actor and action. | [Tool](/guides/tools/customize-tools) |
-| `list-organization-followers` | List one page of users following an organization. | [Tool](/guides/tools/customize-tools) |
-| `list-organization-permitted-users` | List IDs of users permitted to access one organization. | [Tool](/guides/tools/customize-tools) |
-| `list-organization-updates` | List one page of an organization's timeline, optionally including custom-field changes and restricting item types. | [Tool](/guides/tools/customize-tools) |
-| `list-organizations` | List one page of organizations filtered by ownership, a saved filter or update interval. | [Tool](/guides/tools/customize-tools) |
-| `list-person-files` | List one page of file metadata attached to a person, including provider download URLs. | [Tool](/guides/tools/customize-tools) |
-| `list-person-follower-changes` | List one page of changes to a person's follow relationships. | [Tool](/guides/tools/customize-tools) |
-| `list-person-followers` | List one page of users following a person. | [Tool](/guides/tools/customize-tools) |
-| `list-person-permitted-users` | List the IDs of users permitted to access a person. | [Tool](/guides/tools/customize-tools) |
-| `list-person-products` | List one page of products associated with a person through deals, retaining the deal context. | [Tool](/guides/tools/customize-tools) |
-| `list-person-updates` | List one page of a person's mixed update feed, optionally including custom-field changes and selected update types. | [Tool](/guides/tools/customize-tools) |
-| `list-persons` | List one page of persons with optional ownership, organization, deal, saved-filter and update-time constraints. | [Tool](/guides/tools/customize-tools) |
-| `list-pipelines` | Browse one ordered page of sales pipelines. | [Tool](/guides/tools/customize-tools) |
-| `list-product-deals` | List one page of deals to which a product is attached, optionally filtered by deal status. | [Tool](/guides/tools/customize-tools) |
-| `list-product-fields` | Browse one page of company product-field definitions, including choices, complex subfields, and UI visibility. | [Tool](/guides/tools/customize-tools) |
-| `list-product-files` | List one page of file metadata attached to a product, including download URLs and byte sizes. | [Tool](/guides/tools/customize-tools) |
-| `list-product-follower-changes` | List one page of a product's follower history, preserving action, actor, affected user, and change time. | [Tool](/guides/tools/customize-tools) |
-| `list-product-followers` | List one page of users following a product and when their following associations began. | [Tool](/guides/tools/customize-tools) |
-| `list-product-permitted-users` | List the user identifiers permitted to access a product. | [Tool](/guides/tools/customize-tools) |
-| `list-product-variations` | List one page of a product's variations and their currency-specific prices. | [Tool](/guides/tools/customize-tools) |
-| `list-products` | List one page of catalog products with optional owner, saved-filter, modification-time, and ordering criteria. | [Tool](/guides/tools/customize-tools) |
-| `list-recent-changes` | Discover one page of CRM resource references changed after an instant, optionally restricted to selected resource types. | [Tool](/guides/tools/customize-tools) |
-| `list-stages` | List one page of pipeline stages, optionally for one pipeline. | [Tool](/guides/tools/customize-tools) |
-| `list-user-followers` | List one page of users following a specified company user. | [Tool](/guides/tools/customize-tools) |
-| `list-user-role-assignments` | List one page of role assignments for a company user. | [Tool](/guides/tools/customize-tools) |
-| `list-users` | List company users with their profiles, activation and deletion states, role references, and application access. | [Tool](/guides/tools/customize-tools) |
-| `list-webhooks` | List company webhook registrations and their delivery status for administrative auditing, without exposing HTTP authentication credentials. | [Tool](/guides/tools/customize-tools) |
-| `merge-organizations` | Merge one organization with another and return the resulting organization ID. | [Tool](/guides/tools/customize-tools) |
-| `merge-persons` | Merge a source person into a target person, prioritizing the target's data when values conflict. | [Tool](/guides/tools/customize-tools) |
-| `remove-follower-from-deal` | Remove a user's follower association with a deal without deleting the user or deal. | [Tool](/guides/tools/customize-tools) |
-| `remove-follower-from-organization` | Remove a user's following association without deleting the user or organization. | [Tool](/guides/tools/customize-tools) |
-| `remove-follower-from-person` | Remove a user's follow relationship without deleting the user or person. | [Tool](/guides/tools/customize-tools) |
-| `remove-follower-from-product` | Remove a user's following association from a product without deleting the user or product. | [Tool](/guides/tools/customize-tools) |
-| `remove-participant-from-deal` | Remove one participant relationship from a deal without deleting the person. | [Tool](/guides/tools/customize-tools) |
-| `remove-product-from-deal` | Remove one product attachment from a deal without deleting its catalog product. | [Tool](/guides/tools/customize-tools) |
-| `restore-deal` | Restore a deal from archived state or request clearing its retained deleted state without creating a new identity. | [Tool](/guides/tools/customize-tools) |
-| `restore-lead` | Return an archived lead to non-archived state and clear its archiving reason. | [Tool](/guides/tools/customize-tools) |
-| `search-deals` | Find deals by title, notes or searchable custom-field values and return one page of scored results. | [Tool](/guides/tools/customize-tools) |
-| `search-item-fields` | Search one resource field for matching items or distinct field values. | [Tool](/guides/tools/customize-tools) |
-| `search-items` | Search across selected resource types and fields, optionally including related records. | [Tool](/guides/tools/customize-tools) |
-| `search-leads` | Search leads by title, notes or searchable custom fields, optionally restricting linked contacts. | [Tool](/guides/tools/customize-tools) |
-| `search-organizations` | Search organization names, addresses, notes and searchable custom values, returning one page of matches and relevance scores. | [Tool](/guides/tools/customize-tools) |
-| `search-persons` | Search persons by contact text, notes or searchable custom values and return one ranked page. | [Tool](/guides/tools/customize-tools) |
-| `search-products` | Find one page of products by name, code, or searchable custom-field text. | [Tool](/guides/tools/customize-tools) |
-| `search-users` | Find company users by a name term or an email-address term. | [Tool](/guides/tools/customize-tools) |
-| `update-activity` | Partially modify an activity, including completion, scheduling, ownership, associations and participant or attendee lists. | [Tool](/guides/tools/customize-tools) |
-| `update-deal` | Partially modify a deal's business fields, ownership, relationships, stage, value, status, labels, and custom fields. | [Tool](/guides/tools/customize-tools) |
-| `update-deal-discount` | Partially modify an additional deal discount, potentially changing the deal value when one-time products are attached. | [Tool](/guides/tools/customize-tools) |
-| `update-deal-field` | Partially modify a custom deal field's label, help text, and administrative UI rules without changing its type or identity. | [Tool](/guides/tools/customize-tools) |
-| `update-deal-field-option` | Rename one existing custom-field choice while retaining its identity and other choices. | [Tool](/guides/tools/customize-tools) |
-| `update-deal-field-options` | Replace the entire active choice list for a legacy enum or set deal field, retaining supplied existing IDs and creating entries without IDs. | [Tool](/guides/tools/customize-tools) |
-| `update-deal-product` | Partially modify an existing deal-product attachment's references, commercial terms, enabled state or billing configuration. | [Tool](/guides/tools/customize-tools) |
-| `update-file` | Partially update a file's visible name or description without replacing its bytes or associations. | [Tool](/guides/tools/customize-tools) |
-| `update-filter` | Partially modify a saved filter's name or replace selected all/any condition groups, preserving omitted groups. | [Tool](/guides/tools/customize-tools) |
-| `update-goal` | Modify a goal's title, assignment, measurement, duration or interval. | [Tool](/guides/tools/customize-tools) |
-| `update-lead` | Partially modify lead data, relationships, labels, attribution or custom fields while preserving omitted values. | [Tool](/guides/tools/customize-tools) |
-| `update-lead-label` | Partially modify a reusable lead label's name or color. | [Tool](/guides/tools/customize-tools) |
-| `update-note` | Partially modify a note's HTML, CRM associations, author, creation time, or pin states. | [Tool](/guides/tools/customize-tools) |
-| `update-note-comment` | Replace an existing note comment's HTML body while retaining its identity and parent. | [Tool](/guides/tools/customize-tools) |
-| `update-organization` | Partially modify an organization's identity, ownership, address, labels or custom values. | [Tool](/guides/tools/customize-tools) |
-| `update-organization-field` | Partially modify an organization custom field's name and web UI visibility, requiredness, or importance without changing its type or code. | [Tool](/guides/tools/customize-tools) |
-| `update-organization-field-option` | Rename one existing organization custom field option while retaining its identity and other choices. | [Tool](/guides/tools/customize-tools) |
-| `update-organization-field-options` | Replace the complete active choice collection of an enum or set organization field using its legacy numeric field ID. | [Tool](/guides/tools/customize-tools) |
-| `update-person` | Partially modify a person's contact details, ownership, labels, custom values or optional contact-sync and Campaigns properties. | [Tool](/guides/tools/customize-tools) |
-| `update-person-field` | Partially update a person custom field's name, web UI visibility, mandatory configuration, or importance by field code. Company configuration authority may be required. | [Tool](/guides/tools/customize-tools) |
-| `update-person-field-option` | Replace one existing person custom field choice's display label while retaining its ID and the other choices. | [Tool](/guides/tools/customize-tools) |
-| `update-person-field-options` | Replace the complete active choice collection of one enum or set person field by legacy numeric ID. Retained IDs keep identity, entries without IDs create choices, and omitted existing choices leave the active collection. | [Tool](/guides/tools/customize-tools) |
-| `update-product` | Modify selected catalog product properties, preserving omitted values. A supplied prices collection replaces the intended complete currency collection. | [Tool](/guides/tools/customize-tools) |
-| `update-product-field` | Partially update a product custom field's name or product-form visibility without changing its code or type. | [Tool](/guides/tools/customize-tools) |
-| `update-product-field-option` | Rename one existing choice while retaining its product-field option identity. | [Tool](/guides/tools/customize-tools) |
-| `update-product-field-options` | Update labels through a complete nonempty choice list for a product field identified by its legacy numeric ID, retaining every existing choice. | [Tool](/guides/tools/customize-tools) |
-| `update-product-image` | Replace a product's dedicated image with supplied image bytes. | [Tool](/guides/tools/customize-tools) |
-| `update-product-variation` | Replace a variation's editable name and complete currency-price collection. | [Tool](/guides/tools/customize-tools) |
-| `upload-call-log-recording` | Attach an HTML5-compatible audio file to a call log for playback by people who can access it. | [Tool](/guides/tools/customize-tools) |
-| `upload-file` | Upload one file and optionally associate it with Pipedrive business records. | [Tool](/guides/tools/customize-tools) |
-| `upload-person-picture` | Upload a GIF, JPG or PNG as a person's picture, replacing any current picture and optionally applying a square crop. | [Tool](/guides/tools/customize-tools) |
-| `upload-product-image` | Upload image bytes as a product's dedicated image. | [Tool](/guides/tools/customize-tools) |
+| `create-activity` | Create a new activity in Pipedrive. | [Tool](/guides/tools/customize-tools) |
+| `create-deal` | Create a deal in Pipedrive | [Tool](/guides/tools/customize-tools) |
+| `create-lead` | Create a lead in Pipedrive | [Tool](/guides/tools/customize-tools) |
+| `create-note` | Create a note in Pipedrive. | [Tool](/guides/tools/customize-tools) |
+| `create-organization` | Create a organization in Pipedrive. | [Tool](/guides/tools/customize-tools) |
+| `create-person` | Create a person in Pipedrive. | [Tool](/guides/tools/customize-tools) |
+| `create-pipeline` | Create a pipeline in Pipedrive | [Tool](/guides/tools/customize-tools) |
+| `create-product` | Create a product in Pipedrive. | [Tool](/guides/tools/customize-tools) |
+| `create-stage` | Create a stage in Pipedrive | [Tool](/guides/tools/customize-tools) |
+| `delete-activity` | Delete or archive a activity in Pipedrive. | [Tool](/guides/tools/customize-tools) |
+| `delete-deal` | Delete or archive a deal in Pipedrive. | [Tool](/guides/tools/customize-tools) |
+| `delete-lead` | Delete or archive a lead in Pipedrive. | [Tool](/guides/tools/customize-tools) |
+| `delete-note` | Delete or archive a note in Pipedrive | [Tool](/guides/tools/customize-tools) |
+| `delete-organization` | Delete or archive a organization in Pipedrive. | [Tool](/guides/tools/customize-tools) |
+| `delete-person` | Delete or archive a person in Pipedrive. | [Tool](/guides/tools/customize-tools) |
+| `delete-pipeline` | Delete or archive a pipeline in Pipedrive | [Tool](/guides/tools/customize-tools) |
+| `delete-product` | Delete or archive a product in Pipedrive. | [Tool](/guides/tools/customize-tools) |
+| `delete-stage` | Delete or archive a stage in Pipedrive. | [Tool](/guides/tools/customize-tools) |
+| `get-activity` | Retrieve a single activity from Pipedrive. | [Tool](/guides/tools/customize-tools) |
+| `get-deal` | Retrieve a single deal from Pipedrive. | [Tool](/guides/tools/customize-tools) |
+| `get-lead` | Retrieve a single lead from Pipedrive. | [Tool](/guides/tools/customize-tools) |
+| `get-note` | Retrieve a single note from Pipedrive. | [Tool](/guides/tools/customize-tools) |
+| `get-organization` | Retrieve a single organization from Pipedrive. | [Tool](/guides/tools/customize-tools) |
+| `get-person` | Retrieve a single person from Pipedrive. | [Tool](/guides/tools/customize-tools) |
+| `get-pipeline` | Retrieve a single pipeline from Pipedrive. | [Tool](/guides/tools/customize-tools) |
+| `get-product` | Retrieve a single product from Pipedrive. | [Tool](/guides/tools/customize-tools) |
+| `get-stage` | Retrieve a single stage from Pipedrive. | [Tool](/guides/tools/customize-tools) |
+| `get-user` | Retrieve a single user from Pipedrive. | [Tool](/guides/tools/customize-tools) |
+| `list-activities` | List activities from Pipedrive | [Tool](/guides/tools/customize-tools) |
+| `list-deals` | List deals from Pipedrive | [Tool](/guides/tools/customize-tools) |
+| `list-leads` | List leads from Pipedrive. | [Tool](/guides/tools/customize-tools) |
+| `list-notes` | List notes from Pipedrive. | [Tool](/guides/tools/customize-tools) |
+| `list-organizations` | List organizations from Pipedrive. | [Tool](/guides/tools/customize-tools) |
+| `list-persons` | List persons from Pipedrive | [Tool](/guides/tools/customize-tools) |
+| `list-pipelines` | List pipelines from Pipedrive | [Tool](/guides/tools/customize-tools) |
+| `list-products` | List products from Pipedrive. | [Tool](/guides/tools/customize-tools) |
+| `list-stages` | List stages from Pipedrive | [Tool](/guides/tools/customize-tools) |
+| `list-users` | List users from Pipedrive | [Tool](/guides/tools/customize-tools) |
+| `update-activity` | Update a activity in Pipedrive | [Tool](/guides/tools/customize-tools) |
+| `update-deal` | Update a deal in Pipedrive | [Tool](/guides/tools/customize-tools) |
+| `update-lead` | Update a lead in Pipedrive | [Tool](/guides/tools/customize-tools) |
+| `update-note` | Update a note in Pipedrive. | [Tool](/guides/tools/customize-tools) |
+| `update-organization` | Update a organization in Pipedrive. | [Tool](/guides/tools/customize-tools) |
+| `update-person` | Update a person in Pipedrive | [Tool](/guides/tools/customize-tools) |
+| `update-pipeline` | Update a pipeline in Pipedrive | [Tool](/guides/tools/customize-tools) |
+| `update-product` | Update a product in Pipedrive. | [Tool](/guides/tools/customize-tools) |
+| `update-stage` | Update a stage in Pipedrive | [Tool](/guides/tools/customize-tools) |
+| `activities` | Sync activities from Pipedrive | [Sync](/guides/syncs/sync-functions) |
+| `deals` | Sync deals from Pipedrive. | [Sync](/guides/syncs/sync-functions) |
+| `leads` | Sync leads from Pipedrive. | [Sync](/guides/syncs/sync-functions) |
+| `notes` | Sync notes from Pipedrive | [Sync](/guides/syncs/sync-functions) |
+| `organizations` | Sync organizations from Pipedrive. | [Sync](/guides/syncs/sync-functions) |
+| `persons` | Sync persons from Pipedrive. | [Sync](/guides/syncs/sync-functions) |
+| `pipelines` | Sync pipelines from Pipedrive. | [Sync](/guides/syncs/sync-functions) |
+| `products` | Sync products from Pipedrive. | [Sync](/guides/syncs/sync-functions) |
+| `stages` | Sync stages from Pipedrive | [Sync](/guides/syncs/sync-functions) |
+| `users` | Sync users from Pipedrive. | [Sync](/guides/syncs/sync-functions) |

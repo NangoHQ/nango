@@ -3294,6 +3294,115 @@
         },
         {
             "type": "tool",
+            "name": "create-access-token",
+            "integrationId": "personio-v2",
+            "description": "Issue a sensitive OAuth access token using the connected client's credentials, optionally requesting a narrower set of scopes. Intended for explicit credential-administration workflows, not ordinary business-resource calls.",
+            "trigger": {
+                "kind": "http"
+            },
+            "requires": {
+                "connection": true,
+                "outbound": true,
+                "invoke": false
+            },
+            "capabilities": {
+                "usesRecords": false,
+                "usesCheckpoints": false,
+                "usesMetadata": false,
+                "usesOutbound": true,
+                "usesInvoke": false
+            },
+            "limits": {
+                "concurrency": {
+                    "perConnection": "max"
+                }
+            },
+            "input_schema_ref": "#/definitions/FunctionInput_personio_v2_createaccesstoken",
+            "output_schema_ref": "#/definitions/FunctionOutput_personio_v2_createaccesstoken",
+            "model_schema_refs": [],
+            "metadata_schema_ref": null,
+            "checkpoint_schema_ref": null,
+            "json_schema": {
+                "definitions": {
+                    "FunctionInput_personio_v2_createaccesstoken": {
+                        "type": "object",
+                        "properties": {
+                            "scopes": {
+                                "description": "Scopes to request, each a single non-whitespace scope token; omitted requests all client-available scopes.",
+                                "minItems": 1,
+                                "type": "array",
+                                "items": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "pattern": "^[^\\s]+$",
+                                    "description": "A single non-whitespace scope token."
+                                },
+                                "uniqueItems": true
+                            }
+                        },
+                        "additionalProperties": false,
+                        "description": "Optional scope selection for an explicit administrative token grant."
+                    },
+                    "FunctionOutput_personio_v2_createaccesstoken": {
+                        "type": "object",
+                        "properties": {
+                            "scopes": {
+                                "type": "array",
+                                "items": {
+                                    "type": "string",
+                                    "description": "A granted scope token."
+                                },
+                                "description": "Granted scopes parsed from the provider's space-delimited string; order has no meaning."
+                            },
+                            "tokenType": {
+                                "type": "string",
+                                "const": "Bearer",
+                                "description": "Authorization token type."
+                            },
+                            "accessToken": {
+                                "type": "string",
+                                "description": "Sensitive bearer access token; treat as a secret."
+                            },
+                            "refreshToken": {
+                                "description": "Sensitive refresh token if supplied; preserve explicit null and omit when absent.",
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            },
+                            "expiresInSeconds": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 9007199254740991,
+                                "description": "Provider-reported remaining lifetime in seconds; not a computed expiry instant."
+                            }
+                        },
+                        "required": [
+                            "scopes",
+                            "tokenType",
+                            "accessToken",
+                            "expiresInSeconds"
+                        ],
+                        "additionalProperties": false,
+                        "description": "Sensitive OAuth token and provider-reported lifetime and granted scopes."
+                    }
+                }
+            },
+            "tags": {
+                "read_only_hint": "false",
+                "destructive_hint": "false",
+                "idempotent_hint": "false",
+                "instructions": "Use only when the user explicitly needs a bearer token for another authorized client workflow. Ordinary Personio tools handle authentication automatically. Credentials come from the connection, not tool input. The result is a secret: do not disclose it unnecessarily. Use `delete-access-token` to revoke a token. Omitted scopes request all scopes available to the connected client."
+            },
+            "filePath": "./personio-v2/tools/create-access-token.ts",
+            "version": "639cc96280bcafed5ea3203f19c7775dab5fc3d8e1a8909e9acd59bb9d96cc06",
+            "location": {
+                "js": "templates-zero/personio-v2/tools/create-access-token/639cc96280bcafed5ea3203f19c7775dab5fc3d8e1a8909e9acd59bb9d96cc06.cjs",
+                "ts": "templates-zero/personio-v2/tools/create-access-token/639cc96280bcafed5ea3203f19c7775dab5fc3d8e1a8909e9acd59bb9d96cc06.ts"
+            }
+        },
+        {
+            "type": "tool",
             "name": "create-application",
             "integrationId": "personio-v2",
             "description": "Submit a candidate's application for a recruiting job position, with optional uploaded documents, attributes, tags, and initial phase.",

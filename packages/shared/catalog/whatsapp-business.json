@@ -5564,98 +5564,6 @@
         },
         {
             "type": "tool",
-            "name": "check-contact-book-entry",
-            "integrationId": "whatsapp-business",
-            "description": "Check whether the portfolio contact book contains a phone number for one business-scoped user ID, without returning that phone number.",
-            "trigger": {
-                "kind": "http"
-            },
-            "requires": {
-                "connection": true,
-                "outbound": true,
-                "invoke": false
-            },
-            "capabilities": {
-                "usesRecords": false,
-                "usesCheckpoints": false,
-                "usesMetadata": false,
-                "usesOutbound": true,
-                "usesInvoke": false
-            },
-            "limits": {
-                "concurrency": {
-                    "perConnection": "max"
-                }
-            },
-            "input_schema_ref": "#/definitions/FunctionInput_whatsapp_business_checkcontactbookentry",
-            "output_schema_ref": "#/definitions/FunctionOutput_whatsapp_business_checkcontactbookentry",
-            "model_schema_refs": [],
-            "metadata_schema_ref": null,
-            "checkpoint_schema_ref": null,
-            "json_schema": {
-                "definitions": {
-                    "FunctionInput_whatsapp_business_checkcontactbookentry": {
-                        "type": "object",
-                        "properties": {
-                            "phoneNumberId": {
-                                "type": "string",
-                                "minLength": 1,
-                                "description": "Business phone number ID selecting the business portfolio's contact book."
-                            },
-                            "businessScopedUserId": {
-                                "type": "string",
-                                "pattern": "^[A-Z]{2}\\.[0-9]+$",
-                                "description": "Standard per-phone-number BSUID, for example US.13491208655302741918; parent BSUIDs containing ENT are not accepted."
-                            }
-                        },
-                        "required": [
-                            "phoneNumberId",
-                            "businessScopedUserId"
-                        ],
-                        "additionalProperties": false,
-                        "description": "Select a portfolio contact book and one standard business-scoped user ID to check."
-                    },
-                    "FunctionOutput_whatsapp_business_checkcontactbookentry": {
-                        "type": "object",
-                        "properties": {
-                            "present": {
-                                "type": "boolean",
-                                "description": "True if a phone number is stored for the BSUID; false includes missing, stale and different-portfolio BSUIDs. No phone number is disclosed."
-                            },
-                            "phoneNumberId": {
-                                "type": "string",
-                                "description": "Business phone number ID used to select the portfolio contact book."
-                            },
-                            "businessScopedUserId": {
-                                "type": "string",
-                                "description": "BSUID whose phone-number presence was checked."
-                            }
-                        },
-                        "required": [
-                            "present",
-                            "phoneNumberId",
-                            "businessScopedUserId"
-                        ],
-                        "additionalProperties": false,
-                        "description": "The requested contact-book presence result without disclosing a phone number."
-                    }
-                }
-            },
-            "tags": {
-                "read_only_hint": "true",
-                "destructive_hint": "false",
-                "idempotent_hint": "true",
-                "instructions": "Use the current user_id BSUID from a recent webhook or send response and a business phone number ID in the same portfolio. Parent parent_user_id BSUIDs are not supported. A false result does not distinguish missing, stale or other-portfolio BSUIDs and does not reveal a phone number."
-            },
-            "filePath": "./whatsapp-business/tools/check-contact-book-entry.ts",
-            "version": "7c0c8804f5845aceb0ea16e0dce19e99d416204f81f65b882c74545632e4bbd2",
-            "location": {
-                "js": "templates-zero/whatsapp-business/tools/check-contact-book-entry/7c0c8804f5845aceb0ea16e0dce19e99d416204f81f65b882c74545632e4bbd2.cjs",
-                "ts": "templates-zero/whatsapp-business/tools/check-contact-book-entry/7c0c8804f5845aceb0ea16e0dce19e99d416204f81f65b882c74545632e4bbd2.ts"
-            }
-        },
-        {
-            "type": "tool",
             "name": "compare-message-templates",
             "integrationId": "whatsapp-business",
             "description": "Compare two templates in the same Messaging account over a supported recent lookback window. Returns their relative block-rate ordering, send counts, and top block reasons, not invented numeric block rates.",
@@ -8142,118 +8050,6 @@
             "location": {
                 "js": "templates-zero/whatsapp-business/tools/create-signup/8c01809d52ec44beb7c87ee0f7b166538bad4736df2ff70f1afa1811f97b409a.cjs",
                 "ts": "templates-zero/whatsapp-business/tools/create-signup/8c01809d52ec44beb7c87ee0f7b166538bad4736df2ff70f1afa1811f97b409a.ts"
-            }
-        },
-        {
-            "type": "tool",
-            "name": "create-solution-migration-intent",
-            "integrationId": "whatsapp-business",
-            "description": "Declare an account's intended destination solution or app, initiating the provider's business-approval workflow rather than completing migration.",
-            "trigger": {
-                "kind": "http"
-            },
-            "requires": {
-                "connection": true,
-                "outbound": true,
-                "invoke": false
-            },
-            "capabilities": {
-                "usesRecords": false,
-                "usesCheckpoints": false,
-                "usesMetadata": false,
-                "usesOutbound": true,
-                "usesInvoke": false
-            },
-            "limits": {
-                "concurrency": {
-                    "perConnection": "max"
-                }
-            },
-            "input_schema_ref": "#/definitions/FunctionInput_whatsapp_business_createsolutionmigrationintent",
-            "output_schema_ref": "#/definitions/FunctionOutput_whatsapp_business_createsolutionmigrationintent",
-            "model_schema_refs": [],
-            "metadata_schema_ref": null,
-            "checkpoint_schema_ref": null,
-            "json_schema": {
-                "definitions": {
-                    "FunctionInput_whatsapp_business_createsolutionmigrationintent": {
-                        "type": "object",
-                        "properties": {
-                            "destination": {
-                                "anyOf": [
-                                    {
-                                        "type": "object",
-                                        "properties": {
-                                            "solutionId": {
-                                                "type": "string",
-                                                "minLength": 1,
-                                                "description": "Opaque active destination multi-partner solution ID."
-                                            }
-                                        },
-                                        "required": [
-                                            "solutionId"
-                                        ],
-                                        "additionalProperties": false,
-                                        "description": "A destination multi-partner solution."
-                                    },
-                                    {
-                                        "type": "object",
-                                        "properties": {
-                                            "appId": {
-                                                "type": "string",
-                                                "minLength": 1,
-                                                "description": "Opaque destination app ID for migration off a multi-partner solution."
-                                            }
-                                        },
-                                        "required": [
-                                            "appId"
-                                        ],
-                                        "additionalProperties": false,
-                                        "description": "A destination app for migration off a multi-partner solution."
-                                    }
-                                ],
-                                "description": "Intended destination: a multi-partner solution, or an app for migration off a multi-partner solution; selector exclusivity requires validation."
-                            },
-                            "businessAccountId": {
-                                "type": "string",
-                                "minLength": 1,
-                                "description": "ID of the account whose migration intent to create."
-                            }
-                        },
-                        "required": [
-                            "destination",
-                            "businessAccountId"
-                        ],
-                        "additionalProperties": false,
-                        "description": "The account and exactly one intended migration destination."
-                    },
-                    "FunctionOutput_whatsapp_business_createsolutionmigrationintent": {
-                        "type": "object",
-                        "properties": {
-                            "id": {
-                                "type": "string",
-                                "description": "Opaque migration intent ID; not proof that migration has completed or been approved."
-                            }
-                        },
-                        "required": [
-                            "id"
-                        ],
-                        "additionalProperties": false,
-                        "description": "The newly created migration intent, without approval or migration completion."
-                    }
-                }
-            },
-            "tags": {
-                "read_only_hint": "false",
-                "destructive_hint": "true",
-                "idempotent_hint": "false",
-                "instructions": "For authorized solution partners only. Supply the account and either destination solution ID or destination app ID. An active destination solution and eligible onboarded account are required. Creating an intent may send a Meta Business Suite request to the account owner; for adding an account, the documented request can auto-confirm after 90 days. This tool does not wait for approval or complete migration."
-            },
-            "filePath": "./whatsapp-business/tools/create-solution-migration-intent.ts",
-            "version": "02f37f542a09d2ecf7064d9e9d78631058972304f126df197ad10cf9a9d05d82",
-            "location": {
-                "js": "templates-zero/whatsapp-business/tools/create-solution-migration-intent/02f37f542a09d2ecf7064d9e9d78631058972304f126df197ad10cf9a9d05d82.cjs",
-                "ts": "templates-zero/whatsapp-business/tools/create-solution-migration-intent/02f37f542a09d2ecf7064d9e9d78631058972304f126df197ad10cf9a9d05d82.ts"
             }
         },
         {
@@ -14436,6 +14232,95 @@
         },
         {
             "type": "tool",
+            "name": "get-multi-partner-solution-customer-access-token",
+            "integrationId": "whatsapp-business",
+            "description": "Retrieve a sensitive granular Business Integration System User access token for a customer business that shared a WhatsApp Business Account with a Multi-Partner Solution.",
+            "trigger": {
+                "kind": "http"
+            },
+            "requires": {
+                "connection": true,
+                "outbound": true,
+                "invoke": false
+            },
+            "capabilities": {
+                "usesRecords": false,
+                "usesCheckpoints": false,
+                "usesMetadata": false,
+                "usesOutbound": true,
+                "usesInvoke": false
+            },
+            "limits": {
+                "concurrency": {
+                    "perConnection": "max"
+                }
+            },
+            "input_schema_ref": "#/definitions/FunctionInput_whatsapp_business_getmultipartnersolutioncustomeraccesstoken",
+            "output_schema_ref": "#/definitions/FunctionOutput_whatsapp_business_getmultipartnersolutioncustomeraccesstoken",
+            "model_schema_refs": [],
+            "metadata_schema_ref": null,
+            "checkpoint_schema_ref": null,
+            "json_schema": {
+                "definitions": {
+                    "FunctionInput_whatsapp_business_getmultipartnersolutioncustomeraccesstoken": {
+                        "type": "object",
+                        "properties": {
+                            "businessId": {
+                                "type": "string",
+                                "minLength": 1,
+                                "description": "Opaque customer business portfolio ID, not the WhatsApp Business Account ID."
+                            },
+                            "solutionId": {
+                                "type": "string",
+                                "minLength": 1,
+                                "description": "Opaque Multi-Partner Solution ID through which the customer shared access."
+                            }
+                        },
+                        "required": [
+                            "businessId",
+                            "solutionId"
+                        ],
+                        "additionalProperties": false,
+                        "description": "The shared Multi-Partner Solution and customer business portfolio whose token is requested."
+                    },
+                    "FunctionOutput_whatsapp_business_getmultipartnersolutioncustomeraccesstoken": {
+                        "type": "object",
+                        "properties": {
+                            "expiresAt": {
+                                "type": "string",
+                                "format": "date-time",
+                                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
+                                "description": "Token expiration instant normalized to RFC 3339 UTC with Z at whole-second precision; no fixed lifetime is implied."
+                            },
+                            "accessToken": {
+                                "type": "string",
+                                "description": "Sensitive granular BISU bearer token for the specified customer and solution. Treat as a secret."
+                            }
+                        },
+                        "required": [
+                            "expiresAt",
+                            "accessToken"
+                        ],
+                        "additionalProperties": false,
+                        "description": "The sensitive customer access token and its normalized expiration instant."
+                    }
+                }
+            },
+            "tags": {
+                "read_only_hint": "true",
+                "destructive_hint": "false",
+                "idempotent_hint": "true",
+                "instructions": "Use this only for authorized token-management workflows requiring the customer's granular token. Obtain the solution ID from `get-multi-partner-solution` or the Partner Dashboard and the customer's business portfolio ID from onboarding. The business must have shared an account with this solution. Store the returned token securely and do not include it in ordinary messages or logs. This does not promise renewal or rotation."
+            },
+            "filePath": "./whatsapp-business/tools/get-multi-partner-solution-customer-access-token.ts",
+            "version": "caee50feb8695338304731788329db59ab405f8261c56a795f732629df88607d",
+            "location": {
+                "js": "templates-zero/whatsapp-business/tools/get-multi-partner-solution-customer-access-token/caee50feb8695338304731788329db59ab405f8261c56a795f732629df88607d.cjs",
+                "ts": "templates-zero/whatsapp-business/tools/get-multi-partner-solution-customer-access-token/caee50feb8695338304731788329db59ab405f8261c56a795f732629df88607d.ts"
+            }
+        },
+        {
+            "type": "tool",
             "name": "get-official-business-account-status",
             "integrationId": "whatsapp-business",
             "description": "Get a business phone number's Official Business Account application/verification state and explanatory status message.",
@@ -17386,147 +17271,6 @@
         },
         {
             "type": "tool",
-            "name": "list-business-verification-submissions",
-            "integrationId": "whatsapp-business",
-            "description": "Get one page of partner-led verification submissions for one client or all clients of a partner portfolio.",
-            "trigger": {
-                "kind": "http"
-            },
-            "requires": {
-                "connection": true,
-                "outbound": true,
-                "invoke": false
-            },
-            "capabilities": {
-                "usesRecords": false,
-                "usesCheckpoints": false,
-                "usesMetadata": false,
-                "usesOutbound": true,
-                "usesInvoke": false
-            },
-            "limits": {
-                "concurrency": {
-                    "perConnection": "max"
-                }
-            },
-            "input_schema_ref": "#/definitions/FunctionInput_whatsapp_business_listbusinessverificationsubmissions",
-            "output_schema_ref": "#/definitions/FunctionOutput_whatsapp_business_listbusinessverificationsubmissions",
-            "model_schema_refs": [],
-            "metadata_schema_ref": null,
-            "checkpoint_schema_ref": null,
-            "json_schema": {
-                "definitions": {
-                    "FunctionInput_whatsapp_business_listbusinessverificationsubmissions": {
-                        "type": "object",
-                        "properties": {
-                            "cursor": {
-                                "description": "Opaque continuation for the same partner portfolio and client filter.",
-                                "type": "string",
-                                "minLength": 1
-                            },
-                            "businessPortfolioId": {
-                                "type": "string",
-                                "minLength": 1,
-                                "description": "Partner portfolio whose verification submissions are listed."
-                            },
-                            "clientBusinessPortfolioId": {
-                                "description": "Optional client portfolio filter; omit to list all clients' submissions.",
-                                "type": "string",
-                                "minLength": 1
-                            }
-                        },
-                        "required": [
-                            "businessPortfolioId"
-                        ],
-                        "additionalProperties": false,
-                        "description": "Partner portfolio and optional client filter or continuation for one page of verification submissions."
-                    },
-                    "FunctionOutput_whatsapp_business_listbusinessverificationsubmissions": {
-                        "type": "object",
-                        "properties": {
-                            "items": {
-                                "type": "array",
-                                "items": {
-                                    "type": "object",
-                                    "properties": {
-                                        "id": {
-                                            "type": "string",
-                                            "description": "Opaque verification submission ID."
-                                        },
-                                        "updatedAt": {
-                                            "description": "Last submission update instant normalized to UTC Z, when available.",
-                                            "type": "string",
-                                            "format": "date-time",
-                                            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
-                                        },
-                                        "submittedAt": {
-                                            "description": "Submission instant normalized to UTC Z, when provider format can be interpreted.",
-                                            "type": "string",
-                                            "format": "date-time",
-                                            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
-                                        },
-                                        "businessVertical": {
-                                            "description": "Submitted business vertical, omitted when submitted_info is empty.",
-                                            "type": "string"
-                                        },
-                                        "rejectionReasons": {
-                                            "description": "Provider rejection-reason codes/text, including empty arrays when returned; absent remains omitted.",
-                                            "type": "array",
-                                            "items": {
-                                                "type": "string",
-                                                "description": "Provider rejection-reason code or text, unchanged."
-                                            }
-                                        },
-                                        "verificationStatus": {
-                                            "description": "Provider submission status, not inferred from overall portfolio status.",
-                                            "type": "string"
-                                        },
-                                        "clientBusinessPortfolioId": {
-                                            "description": "Client portfolio this submission concerns.",
-                                            "type": "string"
-                                        }
-                                    },
-                                    "required": [
-                                        "id"
-                                    ],
-                                    "additionalProperties": false,
-                                    "description": "One partner-led business verification submission."
-                                },
-                                "description": "One provider page of verification submissions."
-                            },
-                            "nextCursor": {
-                                "description": "Opaque next-page continuation; omitted when exhausted.",
-                                "type": "string"
-                            }
-                        },
-                        "required": [
-                            "items"
-                        ],
-                        "additionalProperties": false,
-                        "description": "One ordered page of verification submissions and an optional continuation."
-                    }
-                }
-            },
-            "tags": {
-                "read_only_hint": "true",
-                "destructive_hint": "false",
-                "idempotent_hint": "true",
-                "instructions": "Use an approved partner connection with an administrator system user and the partner's portfolio ID. Optionally restrict to one client's portfolio ID. Pass nextCursor back as cursor with the same filter. Use `submit-business-verification` for a new submission, and `get-business-portfolio` for overall business verification status.",
-                "required_scopes": {
-                    "all": [
-                        "business_management"
-                    ]
-                }
-            },
-            "filePath": "./whatsapp-business/tools/list-business-verification-submissions.ts",
-            "version": "46bf2ffe605a106102602790c4eddf1f948de8a030cd14b0df7f1bc564d92d23",
-            "location": {
-                "js": "templates-zero/whatsapp-business/tools/list-business-verification-submissions/46bf2ffe605a106102602790c4eddf1f948de8a030cd14b0df7f1bc564d92d23.cjs",
-                "ts": "templates-zero/whatsapp-business/tools/list-business-verification-submissions/46bf2ffe605a106102602790c4eddf1f948de8a030cd14b0df7f1bc564d92d23.ts"
-            }
-        },
-        {
-            "type": "tool",
             "name": "list-campaign-insights",
             "integrationId": "whatsapp-business",
             "description": "Get one page of marketing-message metrics for a linked advertising campaign, retaining reporting dates and exact provider metric values.",
@@ -17946,130 +17690,6 @@
             "location": {
                 "js": "templates-zero/whatsapp-business/tools/list-connected-client-businesses/7220a9db79f89f982d9da81837ef3ff8a364eb80e9d602c410b8e1f94631391b.cjs",
                 "ts": "templates-zero/whatsapp-business/tools/list-connected-client-businesses/7220a9db79f89f982d9da81837ef3ff8a364eb80e9d602c410b8e1f94631391b.ts"
-            }
-        },
-        {
-            "type": "tool",
-            "name": "list-credit-allocation-configurations",
-            "integrationId": "whatsapp-business",
-            "description": "List one page of credit-sharing allocation configurations owned by a credit line, optionally restricted to a receiving business. Normally requires credit-line administrator or Financial Editor authority.",
-            "trigger": {
-                "kind": "http"
-            },
-            "requires": {
-                "connection": true,
-                "outbound": true,
-                "invoke": false
-            },
-            "capabilities": {
-                "usesRecords": false,
-                "usesCheckpoints": false,
-                "usesMetadata": false,
-                "usesOutbound": true,
-                "usesInvoke": false
-            },
-            "limits": {
-                "concurrency": {
-                    "perConnection": "max"
-                }
-            },
-            "input_schema_ref": "#/definitions/FunctionInput_whatsapp_business_listcreditallocationconfigurations",
-            "output_schema_ref": "#/definitions/FunctionOutput_whatsapp_business_listcreditallocationconfigurations",
-            "model_schema_refs": [],
-            "metadata_schema_ref": null,
-            "checkpoint_schema_ref": null,
-            "json_schema": {
-                "definitions": {
-                    "FunctionInput_whatsapp_business_listcreditallocationconfigurations": {
-                        "type": "object",
-                        "properties": {
-                            "cursor": {
-                                "description": "Opaque continuation scoped to the connection, credit line and receiving-business filter; omit initially.",
-                                "type": "string",
-                                "minLength": 1
-                            },
-                            "creditLineId": {
-                                "type": "string",
-                                "minLength": 1,
-                                "description": "Opaque extended credit line ID whose owned allocation configurations to list."
-                            },
-                            "receivingBusinessId": {
-                                "description": "Optional receiving business portfolio ID to restrict the list; omit for all owned allocations.",
-                                "type": "string",
-                                "minLength": 1
-                            }
-                        },
-                        "required": [
-                            "creditLineId"
-                        ],
-                        "additionalProperties": false,
-                        "description": "Select a credit line, optional receiving business and optional continuation."
-                    },
-                    "FunctionOutput_whatsapp_business_listcreditallocationconfigurations": {
-                        "type": "object",
-                        "properties": {
-                            "items": {
-                                "type": "array",
-                                "items": {
-                                    "type": "object",
-                                    "properties": {
-                                        "id": {
-                                            "type": "string",
-                                            "description": "Allocation configuration ID usable for detail reads or revocation."
-                                        },
-                                        "creditLineId": {
-                                            "type": "string",
-                                            "description": "Owning extended credit line ID."
-                                        },
-                                        "receivingBusiness": {
-                                            "description": "Receiving business portfolio if returned.",
-                                            "type": "object",
-                                            "properties": {
-                                                "id": {
-                                                    "description": "Receiving business portfolio ID.",
-                                                    "type": "string"
-                                                },
-                                                "name": {
-                                                    "description": "Receiving business display name.",
-                                                    "type": "string"
-                                                }
-                                            },
-                                            "additionalProperties": false
-                                        }
-                                    },
-                                    "required": [
-                                        "id",
-                                        "creditLineId"
-                                    ],
-                                    "additionalProperties": false,
-                                    "description": "One owned credit-sharing allocation configuration."
-                                },
-                                "description": "Allocation configurations in this provider page, preserving provider order."
-                            },
-                            "nextCursor": {
-                                "description": "Opaque next-page continuation; omitted when exhausted.",
-                                "type": "string"
-                            }
-                        },
-                        "required": [
-                            "items"
-                        ],
-                        "additionalProperties": false,
-                        "description": "One provider page of credit-sharing allocation configurations."
-                    }
-                }
-            },
-            "tags": {
-                "read_only_hint": "true",
-                "destructive_hint": "false",
-                "idempotent_hint": "true",
-                "instructions": "Use `list-credit-lines` to obtain creditLineId. A receiving business portfolio ID can restrict results when locating a customer's sharing record. Pass nextCursor as cursor with the same credit line and filter to continue. Use `get-credit-allocation-configuration` for credential details or `revoke-credit-sharing` to remove access."
-            },
-            "filePath": "./whatsapp-business/tools/list-credit-allocation-configurations.ts",
-            "version": "1384ac2f80a54eff9f3626f08ce858b579b890c3605b61212331fd096dad2063",
-            "location": {
-                "js": "templates-zero/whatsapp-business/tools/list-credit-allocation-configurations/1384ac2f80a54eff9f3626f08ce858b579b890c3605b61212331fd096dad2063.cjs",
-                "ts": "templates-zero/whatsapp-business/tools/list-credit-allocation-configurations/1384ac2f80a54eff9f3626f08ce858b579b890c3605b61212331fd096dad2063.ts"
             }
         },
         {
@@ -21365,115 +20985,6 @@
         },
         {
             "type": "tool",
-            "name": "pin-group-message",
-            "integrationId": "whatsapp-business",
-            "description": "Highlight one existing group message for 1–30 days as a group administrator; pinning a fourth message automatically unpins the oldest pin.",
-            "trigger": {
-                "kind": "http"
-            },
-            "requires": {
-                "connection": true,
-                "outbound": true,
-                "invoke": false
-            },
-            "capabilities": {
-                "usesRecords": false,
-                "usesCheckpoints": false,
-                "usesMetadata": false,
-                "usesOutbound": true,
-                "usesInvoke": false
-            },
-            "limits": {
-                "concurrency": {
-                    "perConnection": "max"
-                }
-            },
-            "input_schema_ref": "#/definitions/FunctionInput_whatsapp_business_pingroupmessage",
-            "output_schema_ref": "#/definitions/FunctionOutput_whatsapp_business_pingroupmessage",
-            "model_schema_refs": [],
-            "metadata_schema_ref": null,
-            "checkpoint_schema_ref": null,
-            "json_schema": {
-                "definitions": {
-                    "FunctionInput_whatsapp_business_pingroupmessage": {
-                        "type": "object",
-                        "properties": {
-                            "groupId": {
-                                "type": "string",
-                                "minLength": 1,
-                                "description": "Opaque group containing the target message."
-                            },
-                            "messageId": {
-                                "type": "string",
-                                "minLength": 1,
-                                "description": "Opaque existing group message ID to highlight."
-                            },
-                            "durationDays": {
-                                "type": "integer",
-                                "minimum": 1,
-                                "maximum": 30,
-                                "description": "Duration of the pin in days from the pin operation."
-                            },
-                            "phoneNumberId": {
-                                "type": "string",
-                                "minLength": 1,
-                                "description": "Opaque business phone number ID acting as group administrator."
-                            }
-                        },
-                        "required": [
-                            "groupId",
-                            "messageId",
-                            "durationDays",
-                            "phoneNumberId"
-                        ],
-                        "additionalProperties": false,
-                        "description": "One existing group message to pin and the duration of its highlight."
-                    },
-                    "FunctionOutput_whatsapp_business_pingroupmessage": {
-                        "type": "object",
-                        "properties": {
-                            "id": {
-                                "type": "string",
-                                "description": "Provider pin-operation message ID, not the target message ID."
-                            },
-                            "status": {
-                                "description": "Provider submission state if returned.",
-                                "type": "string"
-                            },
-                            "groupId": {
-                                "type": "string",
-                                "description": "Target group ID echoed from input."
-                            },
-                            "messageId": {
-                                "type": "string",
-                                "description": "Target message ID echoed from input; its content and identity are retained."
-                            }
-                        },
-                        "required": [
-                            "id",
-                            "groupId",
-                            "messageId"
-                        ],
-                        "additionalProperties": false,
-                        "description": "Pin submission identity and target; not a delivery or read receipt."
-                    }
-                }
-            },
-            "tags": {
-                "read_only_hint": "false",
-                "destructive_hint": "true",
-                "idempotent_hint": "false",
-                "instructions": "Use with the sender phone number ID, group ID, and message ID from group message records. The business must be a group administrator. Only one target can be pinned per call and at most three pins exist. Pinning may evict the oldest pin. Use `unpin-group-message` to remove a highlight without deleting content."
-            },
-            "filePath": "./whatsapp-business/tools/pin-group-message.ts",
-            "version": "4563a6e515092522a7f884e25b8824e44a21595063104736653b1c3d13380723",
-            "location": {
-                "js": "templates-zero/whatsapp-business/tools/pin-group-message/4563a6e515092522a7f884e25b8824e44a21595063104736653b1c3d13380723.cjs",
-                "ts": "templates-zero/whatsapp-business/tools/pin-group-message/4563a6e515092522a7f884e25b8824e44a21595063104736653b1c3d13380723.ts"
-            }
-        },
-        {
-            "type": "tool",
             "name": "pre-accept-call",
             "integrationId": "whatsapp-business",
             "description": "Prepare the media connection for an incoming WhatsApp call without yet allowing call media to flow.",
@@ -23854,412 +23365,6 @@
             "location": {
                 "js": "templates-zero/whatsapp-business/tools/revoke-credit-sharing/d57112c5d6ca96fa994f69d6c2a38620122e5ec5b6ba867465de14acd3359153.cjs",
                 "ts": "templates-zero/whatsapp-business/tools/revoke-credit-sharing/d57112c5d6ca96fa994f69d6c2a38620122e5ec5b6ba867465de14acd3359153.ts"
-            }
-        },
-        {
-            "type": "tool",
-            "name": "send-call-button-message",
-            "integrationId": "whatsapp-business",
-            "description": "Invite a WhatsApp user to call the sending business number using a free-form or approved-template call button.",
-            "trigger": {
-                "kind": "http"
-            },
-            "requires": {
-                "connection": true,
-                "outbound": true,
-                "invoke": false
-            },
-            "capabilities": {
-                "usesRecords": false,
-                "usesCheckpoints": false,
-                "usesMetadata": false,
-                "usesOutbound": true,
-                "usesInvoke": false
-            },
-            "limits": {
-                "concurrency": {
-                    "perConnection": "max"
-                }
-            },
-            "input_schema_ref": "#/definitions/FunctionInput_whatsapp_business_sendcallbuttonmessage",
-            "output_schema_ref": "#/definitions/FunctionOutput_whatsapp_business_sendcallbuttonmessage",
-            "model_schema_refs": [],
-            "metadata_schema_ref": null,
-            "checkpoint_schema_ref": null,
-            "json_schema": {
-                "definitions": {
-                    "FunctionInput_whatsapp_business_sendcallbuttonmessage": {
-                        "type": "object",
-                        "properties": {
-                            "message": {
-                                "anyOf": [
-                                    {
-                                        "type": "object",
-                                        "properties": {
-                                            "body": {
-                                                "type": "string",
-                                                "minLength": 1,
-                                                "maxLength": 1024,
-                                                "description": "Invitation body text."
-                                            },
-                                            "kind": {
-                                                "type": "string",
-                                                "const": "interactive",
-                                                "description": "Free-form call button invitation."
-                                            },
-                                            "buttonText": {
-                                                "description": "Button label; omission uses Call Now.",
-                                                "type": "string",
-                                                "maxLength": 20
-                                            }
-                                        },
-                                        "required": [
-                                            "body",
-                                            "kind"
-                                        ],
-                                        "additionalProperties": false,
-                                        "description": "Free-form call button invitation content."
-                                    },
-                                    {
-                                        "type": "object",
-                                        "properties": {
-                                            "kind": {
-                                                "type": "string",
-                                                "const": "template",
-                                                "description": "Use an existing approved call-button template."
-                                            },
-                                            "language": {
-                                                "type": "string",
-                                                "minLength": 1,
-                                                "description": "Approved template language/locale code."
-                                            },
-                                            "templateName": {
-                                                "type": "string",
-                                                "minLength": 1,
-                                                "description": "Approved call-button template name."
-                                            }
-                                        },
-                                        "required": [
-                                            "kind",
-                                            "language",
-                                            "templateName"
-                                        ],
-                                        "additionalProperties": false,
-                                        "description": "Approved call-button template selection."
-                                    }
-                                ],
-                                "description": "Free-form body and button label, or an approved call-button template."
-                            },
-                            "payload": {
-                                "description": "Optional ordinary tracking string returned in call events on supported clients.",
-                                "type": "string",
-                                "maxLength": 512
-                            },
-                            "ttlMinutes": {
-                                "description": "Call-button lifetime in minutes; omission uses provider default 10080 minutes.",
-                                "type": "integer",
-                                "minimum": 1,
-                                "maximum": 43200
-                            },
-                            "phoneNumberId": {
-                                "type": "string",
-                                "minLength": 1,
-                                "description": "Opaque sending business phone number ID."
-                            },
-                            "recipientUserId": {
-                                "description": "Recipient BSUID or parent BSUID, usable instead of phone number.",
-                                "type": "string",
-                                "minLength": 1
-                            },
-                            "recipientPhoneNumber": {
-                                "description": "Recipient international phone number; takes precedence if both identifiers are provided.",
-                                "type": "string",
-                                "minLength": 1
-                            }
-                        },
-                        "required": [
-                            "message",
-                            "phoneNumberId"
-                        ],
-                        "additionalProperties": false,
-                        "description": "Sender, recipient, and free-form or approved-template inbound call invitation.",
-                        "anyOf": [
-                            {
-                                "required": [
-                                    "recipientPhoneNumber"
-                                ],
-                                "properties": {
-                                    "recipientPhoneNumber": true
-                                }
-                            },
-                            {
-                                "required": [
-                                    "recipientUserId"
-                                ],
-                                "properties": {
-                                    "recipientUserId": true
-                                }
-                            }
-                        ]
-                    },
-                    "FunctionOutput_whatsapp_business_sendcallbuttonmessage": {
-                        "type": "object",
-                        "properties": {
-                            "id": {
-                                "type": "string",
-                                "description": "Submitted message ID; not a call ID."
-                            },
-                            "status": {
-                                "description": "Message submission state if returned; otherwise omitted.",
-                                "type": "string"
-                            },
-                            "recipientId": {
-                                "description": "Resolved WhatsApp recipient ID when returned.",
-                                "type": "string"
-                            }
-                        },
-                        "required": [
-                            "id"
-                        ],
-                        "additionalProperties": false,
-                        "description": "Immediate message submission result; not confirmation of delivery or a call."
-                    }
-                }
-            },
-            "tags": {
-                "read_only_hint": "false",
-                "destructive_hint": "false",
-                "idempotent_hint": "false",
-                "instructions": "Use to invite an inbound call; this does not place a call or request outbound-call permission. Use `request-call-permission` for permission to call the user. Supply the sender phone number ID and either the recipient number or business-scoped user ID. Use an approved template outside the free-form service window. Button expiry is in minutes; success means message submission, not a call."
-            },
-            "filePath": "./whatsapp-business/tools/send-call-button-message.ts",
-            "version": "dce8a5f0d099d67dd405b4a3afb6da3bc248be044453b19e252e2c00a36329a0",
-            "location": {
-                "js": "templates-zero/whatsapp-business/tools/send-call-button-message/dce8a5f0d099d67dd405b4a3afb6da3bc248be044453b19e252e2c00a36329a0.cjs",
-                "ts": "templates-zero/whatsapp-business/tools/send-call-button-message/dce8a5f0d099d67dd405b4a3afb6da3bc248be044453b19e252e2c00a36329a0.ts"
-            }
-        },
-        {
-            "type": "tool",
-            "name": "send-catalog-message",
-            "integrationId": "whatsapp-business",
-            "description": "Send an interactive message opening the catalog connected to the WhatsApp account hierarchy.",
-            "trigger": {
-                "kind": "http"
-            },
-            "requires": {
-                "connection": true,
-                "outbound": true,
-                "invoke": false
-            },
-            "capabilities": {
-                "usesRecords": false,
-                "usesCheckpoints": false,
-                "usesMetadata": false,
-                "usesOutbound": true,
-                "usesInvoke": false
-            },
-            "limits": {
-                "concurrency": {
-                    "perConnection": "max"
-                }
-            },
-            "input_schema_ref": "#/definitions/FunctionInput_whatsapp_business_sendcatalogmessage",
-            "output_schema_ref": "#/definitions/FunctionOutput_whatsapp_business_sendcatalogmessage",
-            "model_schema_refs": [],
-            "metadata_schema_ref": null,
-            "checkpoint_schema_ref": null,
-            "json_schema": {
-                "definitions": {
-                    "FunctionInput_whatsapp_business_sendcatalogmessage": {
-                        "type": "object",
-                        "properties": {
-                            "body": {
-                                "type": "string",
-                                "minLength": 1,
-                                "maxLength": 1024,
-                                "description": "Message body, supporting Unicode and markdown."
-                            },
-                            "footer": {
-                                "description": "Optional message footer.",
-                                "type": "string",
-                                "maxLength": 60
-                            },
-                            "phoneNumberId": {
-                                "type": "string",
-                                "minLength": 1,
-                                "description": "Opaque sending business phone number ID."
-                            },
-                            "thumbnailProductId": {
-                                "description": "Retailer product ID used for the thumbnail; omit for the first catalog product image.",
-                                "type": "string",
-                                "minLength": 1
-                            },
-                            "recipientPhoneNumber": {
-                                "type": "string",
-                                "minLength": 1,
-                                "description": "International recipient phone number."
-                            }
-                        },
-                        "required": [
-                            "body",
-                            "phoneNumberId",
-                            "recipientPhoneNumber"
-                        ],
-                        "additionalProperties": false,
-                        "description": "Recipient, sender, and content for an interactive catalog invitation."
-                    },
-                    "FunctionOutput_whatsapp_business_sendcatalogmessage": {
-                        "type": "object",
-                        "properties": {
-                            "id": {
-                                "type": "string",
-                                "description": "Submitted WhatsApp message ID; not delivery proof."
-                            },
-                            "status": {
-                                "description": "Submission state if returned, otherwise omitted.",
-                                "type": "string"
-                            },
-                            "recipientId": {
-                                "description": "Resolved WhatsApp recipient ID when returned.",
-                                "type": "string"
-                            }
-                        },
-                        "required": [
-                            "id"
-                        ],
-                        "additionalProperties": false,
-                        "description": "Catalog invitation submission acknowledgment, not delivery confirmation."
-                    }
-                }
-            },
-            "tags": {
-                "read_only_hint": "false",
-                "destructive_hint": "false",
-                "idempotent_hint": "false",
-                "instructions": "Use for an interactive catalog invitation within the permitted service window. Have a sender phone number ID, recipient number, and a connected catalog with uploaded inventory. Use `send-template-message` with catalog for an approved catalog template. Omit thumbnailProductId to use the first catalog product image. Success is submission only."
-            },
-            "filePath": "./whatsapp-business/tools/send-catalog-message.ts",
-            "version": "3008c4b3544ed59b9aef66e2841da9eb983cef23920e8489288033fee2d74c8c",
-            "location": {
-                "js": "templates-zero/whatsapp-business/tools/send-catalog-message/3008c4b3544ed59b9aef66e2841da9eb983cef23920e8489288033fee2d74c8c.cjs",
-                "ts": "templates-zero/whatsapp-business/tools/send-catalog-message/3008c4b3544ed59b9aef66e2841da9eb983cef23920e8489288033fee2d74c8c.ts"
-            }
-        },
-        {
-            "type": "tool",
-            "name": "send-group-invite-message",
-            "integrationId": "whatsapp-business",
-            "description": "Send an approved group-invite template to one WhatsApp user, substituting the group's invitation link automatically.",
-            "trigger": {
-                "kind": "http"
-            },
-            "requires": {
-                "connection": true,
-                "outbound": true,
-                "invoke": false
-            },
-            "capabilities": {
-                "usesRecords": false,
-                "usesCheckpoints": false,
-                "usesMetadata": false,
-                "usesOutbound": true,
-                "usesInvoke": false
-            },
-            "limits": {
-                "concurrency": {
-                    "perConnection": "max"
-                }
-            },
-            "input_schema_ref": "#/definitions/FunctionInput_whatsapp_business_sendgroupinvitemessage",
-            "output_schema_ref": "#/definitions/FunctionOutput_whatsapp_business_sendgroupinvitemessage",
-            "model_schema_refs": [],
-            "metadata_schema_ref": null,
-            "checkpoint_schema_ref": null,
-            "json_schema": {
-                "definitions": {
-                    "FunctionInput_whatsapp_business_sendgroupinvitemessage": {
-                        "type": "object",
-                        "properties": {
-                            "groupId": {
-                                "type": "string",
-                                "minLength": 1,
-                                "description": "Opaque group ID translated by WhatsApp into its invite link."
-                            },
-                            "language": {
-                                "type": "string",
-                                "minLength": 1,
-                                "description": "Exact approved template language/locale."
-                            },
-                            "templateName": {
-                                "type": "string",
-                                "minLength": 1,
-                                "description": "Approved group-invite template name in the sender account."
-                            },
-                            "phoneNumberId": {
-                                "type": "string",
-                                "minLength": 1,
-                                "description": "Opaque sending business phone number ID."
-                            },
-                            "recipientPhoneNumber": {
-                                "type": "string",
-                                "minLength": 1,
-                                "description": "International number of the user being invited."
-                            },
-                            "additionalBodyParameters": {
-                                "description": "Additional ordered text parameters after the group ID, only if required by the template.",
-                                "type": "array",
-                                "items": {
-                                    "type": "string",
-                                    "description": "An ordinary text placeholder value, preserved unchanged."
-                                }
-                            }
-                        },
-                        "required": [
-                            "groupId",
-                            "language",
-                            "templateName",
-                            "phoneNumberId",
-                            "recipientPhoneNumber"
-                        ],
-                        "additionalProperties": false,
-                        "description": "Sender, invited user, group, and approved invitation template parameters."
-                    },
-                    "FunctionOutput_whatsapp_business_sendgroupinvitemessage": {
-                        "type": "object",
-                        "properties": {
-                            "id": {
-                                "type": "string",
-                                "description": "Submitted invitation message ID; not confirmation of joining."
-                            },
-                            "status": {
-                                "description": "Submission state if returned.",
-                                "type": "string"
-                            },
-                            "recipientId": {
-                                "description": "Resolved user WhatsApp ID if returned.",
-                                "type": "string"
-                            }
-                        },
-                        "required": [
-                            "id"
-                        ],
-                        "additionalProperties": false,
-                        "description": "Invitation submission acknowledgment, not confirmation of delivery or joining."
-                    }
-                }
-            },
-            "tags": {
-                "read_only_hint": "false",
-                "destructive_hint": "false",
-                "idempotent_hint": "false",
-                "instructions": "Have the sender phone number ID, user number, group ID, and an approved group-invite template name/language. Copy the utility invitation template from Template Library and wait for approval first; modifying it may change utility pricing. This invites the user but does not add them to the group. Use `send-group-message` for existing members."
-            },
-            "filePath": "./whatsapp-business/tools/send-group-invite-message.ts",
-            "version": "491de5bcf1d11deba84b89b3544b9b46fbc65c563f4b8666234e8bdf9fefec97",
-            "location": {
-                "js": "templates-zero/whatsapp-business/tools/send-group-invite-message/491de5bcf1d11deba84b89b3544b9b46fbc65c563f4b8666234e8bdf9fefec97.cjs",
-                "ts": "templates-zero/whatsapp-business/tools/send-group-invite-message/491de5bcf1d11deba84b89b3544b9b46fbc65c563f4b8666234e8bdf9fefec97.ts"
             }
         },
         {
@@ -26857,147 +25962,6 @@
         },
         {
             "type": "tool",
-            "name": "submit-business-verification",
-            "integrationId": "whatsapp-business",
-            "description": "Submit up to three official documents for partner-led verification of an Embedded Signup client. Available only to approved Select Solution and Premier Solution Partners using an administrator system user.",
-            "trigger": {
-                "kind": "http"
-            },
-            "requires": {
-                "connection": true,
-                "outbound": true,
-                "invoke": false
-            },
-            "capabilities": {
-                "usesRecords": false,
-                "usesCheckpoints": false,
-                "usesMetadata": false,
-                "usesOutbound": true,
-                "usesInvoke": false
-            },
-            "limits": {
-                "concurrency": {
-                    "perConnection": "max"
-                }
-            },
-            "input_schema_ref": "#/definitions/FunctionInput_whatsapp_business_submitbusinessverification",
-            "output_schema_ref": "#/definitions/FunctionOutput_whatsapp_business_submitbusinessverification",
-            "model_schema_refs": [],
-            "metadata_schema_ref": null,
-            "checkpoint_schema_ref": null,
-            "json_schema": {
-                "definitions": {
-                    "FunctionInput_whatsapp_business_submitbusinessverification": {
-                        "type": "object",
-                        "properties": {
-                            "documents": {
-                                "minItems": 1,
-                                "maxItems": 3,
-                                "type": "array",
-                                "items": {
-                                    "type": "object",
-                                    "properties": {
-                                        "filename": {
-                                            "type": "string",
-                                            "minLength": 1,
-                                            "description": "Document filename, with PDF, JPEG, JPG or PNG extension appropriate to the content."
-                                        },
-                                        "mimeType": {
-                                            "type": "string",
-                                            "enum": [
-                                                "application/pdf",
-                                                "image/jpeg",
-                                                "image/png"
-                                            ],
-                                            "description": "Actual document media type."
-                                        },
-                                        "contentBase64": {
-                                            "type": "string",
-                                            "maxLength": 6666668,
-                                            "contentEncoding": "base64",
-                                            "description": "Standard base64 of exact document bytes; decoded size must not exceed 5,000,000 bytes."
-                                        }
-                                    },
-                                    "required": [
-                                        "filename",
-                                        "mimeType",
-                                        "contentBase64"
-                                    ],
-                                    "additionalProperties": false,
-                                    "description": "An official business document and its exact binary content."
-                                },
-                                "description": "One to three official business documents, each at most 5 MB decoded."
-                            },
-                            "businessPortfolioId": {
-                                "type": "string",
-                                "minLength": 1,
-                                "description": "Partner portfolio ID administered by the connection's system user."
-                            },
-                            "clientBusinessPortfolioId": {
-                                "type": "string",
-                                "minLength": 1,
-                                "description": "Client portfolio ID onboarded through the partner's Embedded Signup implementation."
-                            }
-                        },
-                        "required": [
-                            "documents",
-                            "businessPortfolioId",
-                            "clientBusinessPortfolioId"
-                        ],
-                        "additionalProperties": false,
-                        "description": "Partner and client portfolios and official documents to submit for business verification."
-                    },
-                    "FunctionOutput_whatsapp_business_submitbusinessverification": {
-                        "type": "object",
-                        "properties": {
-                            "message": {
-                                "description": "Provider acknowledgment text, if returned.",
-                                "type": "string"
-                            },
-                            "success": {
-                                "type": "boolean",
-                                "description": "Provider acknowledgment that the request was received, not that the business is verified."
-                            },
-                            "verificationAttempts": {
-                                "description": "Number of submissions initiated for this client, as reported by Meta.",
-                                "type": "integer",
-                                "minimum": -9007199254740991,
-                                "maximum": 9007199254740991
-                            },
-                            "clientBusinessPortfolioId": {
-                                "type": "string",
-                                "description": "Client portfolio for which verification was requested."
-                            }
-                        },
-                        "required": [
-                            "success",
-                            "clientBusinessPortfolioId"
-                        ],
-                        "additionalProperties": false,
-                        "description": "Submission acknowledgment, not a business verification decision."
-                    }
-                }
-            },
-            "tags": {
-                "read_only_hint": "false",
-                "destructive_hint": "false",
-                "idempotent_hint": "false",
-                "instructions": "Obtain the client's portfolio ID and official verification documents first. Use `list-business-verification-submissions` to inspect previous submissions. Only three submissions are allowed per client. This tool returns request acknowledgment, not a verification decision; check submission status later. Do not replay an uncertain submission blindly.",
-                "required_scopes": {
-                    "all": [
-                        "business_management"
-                    ]
-                }
-            },
-            "filePath": "./whatsapp-business/tools/submit-business-verification.ts",
-            "version": "c41e03985e8b3fb75bc30f3deaef442fc0a1d98c101f70f2569485c1256ae8b4",
-            "location": {
-                "js": "templates-zero/whatsapp-business/tools/submit-business-verification/c41e03985e8b3fb75bc30f3deaef442fc0a1d98c101f70f2569485c1256ae8b4.cjs",
-                "ts": "templates-zero/whatsapp-business/tools/submit-business-verification/c41e03985e8b3fb75bc30f3deaef442fc0a1d98c101f70f2569485c1256ae8b4.ts"
-            }
-        },
-        {
-            "type": "tool",
             "name": "submit-official-business-account-application",
             "integrationId": "whatsapp-business",
             "description": "Submit an initial Official Business Account application for a business phone number when no active application exists.",
@@ -27438,108 +26402,6 @@
             "location": {
                 "js": "templates-zero/whatsapp-business/tools/unblock-user/32234ae2a4dbeab8e391644a8e0cda15c91822c8772c50e091513a39c590a4cc.cjs",
                 "ts": "templates-zero/whatsapp-business/tools/unblock-user/32234ae2a4dbeab8e391644a8e0cda15c91822c8772c50e091513a39c590a4cc.ts"
-            }
-        },
-        {
-            "type": "tool",
-            "name": "unpin-group-message",
-            "integrationId": "whatsapp-business",
-            "description": "Remove one group message's pinned highlight as a group administrator, without deleting the message.",
-            "trigger": {
-                "kind": "http"
-            },
-            "requires": {
-                "connection": true,
-                "outbound": true,
-                "invoke": false
-            },
-            "capabilities": {
-                "usesRecords": false,
-                "usesCheckpoints": false,
-                "usesMetadata": false,
-                "usesOutbound": true,
-                "usesInvoke": false
-            },
-            "limits": {
-                "concurrency": {
-                    "perConnection": "max"
-                }
-            },
-            "input_schema_ref": "#/definitions/FunctionInput_whatsapp_business_unpingroupmessage",
-            "output_schema_ref": "#/definitions/FunctionOutput_whatsapp_business_unpingroupmessage",
-            "model_schema_refs": [],
-            "metadata_schema_ref": null,
-            "checkpoint_schema_ref": null,
-            "json_schema": {
-                "definitions": {
-                    "FunctionInput_whatsapp_business_unpingroupmessage": {
-                        "type": "object",
-                        "properties": {
-                            "groupId": {
-                                "type": "string",
-                                "minLength": 1,
-                                "description": "Opaque group containing the pinned message."
-                            },
-                            "messageId": {
-                                "type": "string",
-                                "minLength": 1,
-                                "description": "Opaque message ID whose highlight should be removed."
-                            },
-                            "phoneNumberId": {
-                                "type": "string",
-                                "minLength": 1,
-                                "description": "Opaque business phone number ID acting as group administrator."
-                            }
-                        },
-                        "required": [
-                            "groupId",
-                            "messageId",
-                            "phoneNumberId"
-                        ],
-                        "additionalProperties": false,
-                        "description": "One pinned group message and the business administrator submitting the unpin."
-                    },
-                    "FunctionOutput_whatsapp_business_unpingroupmessage": {
-                        "type": "object",
-                        "properties": {
-                            "id": {
-                                "type": "string",
-                                "description": "Submitted unpin-operation message ID."
-                            },
-                            "status": {
-                                "description": "Submission state when returned.",
-                                "type": "string"
-                            },
-                            "groupId": {
-                                "type": "string",
-                                "description": "Target group ID echoed from input."
-                            },
-                            "messageId": {
-                                "type": "string",
-                                "description": "Target existing message ID; content is not deleted."
-                            }
-                        },
-                        "required": [
-                            "id",
-                            "groupId",
-                            "messageId"
-                        ],
-                        "additionalProperties": false,
-                        "description": "Acknowledged unpin submission, not a delivery or read confirmation."
-                    }
-                }
-            },
-            "tags": {
-                "read_only_hint": "false",
-                "destructive_hint": "true",
-                "idempotent_hint": "false",
-                "instructions": "Have the business phone number ID, group ID, and pinned message ID. The business must be a group administrator. This removes only the pin; content and membership are retained. Use `pin-group-message` to highlight it again. One target per call."
-            },
-            "filePath": "./whatsapp-business/tools/unpin-group-message.ts",
-            "version": "927a61b376fb565cff37a60158e56724a369e1ba30c2453292af8bfea3ec8a4a",
-            "location": {
-                "js": "templates-zero/whatsapp-business/tools/unpin-group-message/927a61b376fb565cff37a60158e56724a369e1ba30c2453292af8bfea3ec8a4a.cjs",
-                "ts": "templates-zero/whatsapp-business/tools/unpin-group-message/927a61b376fb565cff37a60158e56724a369e1ba30c2453292af8bfea3ec8a4a.ts"
             }
         },
         {

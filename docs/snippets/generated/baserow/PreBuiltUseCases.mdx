@@ -2,19 +2,20 @@
 
 | Function name | Description | Type |
 | - | - | - |
-| `sync-applications` | Make selected workspaces' application inventories available as records. | [Sync](/guides/syncs/sync-functions) |
-| `sync-templates` | Make accessible template catalog entries available as stable template records with visible revision and preview references. | [Sync](/guides/syncs/sync-functions) |
-| `sync-user-sources` | Make selected applications' user-source inventories and user-count observations available as records. | [Sync](/guides/syncs/sync-functions) |
-| `batch-get-record-names` | Resolve display names for up to 100 records in one Builder data source. | [Tool](/guides/tools/customize-tools) |
-| `create-user` | Create an account with an internally generated password and request a recovery email so the user can choose their password. | [Tool](/guides/tools/customize-tools) |
-| `dispatch-data-source` | Execute a configured Builder data source's editor or published service and return its result. | [Tool](/guides/tools/customize-tools) |
-| `get-form` | Get a shared form's fields, labels, conditional visibility and display metadata without submitting answers. | [Tool](/guides/tools/customize-tools) |
-| `get-login-options` | Inspect configured authentication providers' available login options without initiating authentication. | [Tool](/guides/tools/customize-tools) |
-| `get-published-builder` | Get a published Builder's page routes, access metadata and presentation configuration by domain name. | [Tool](/guides/tools/customize-tools) |
-| `get-record-name` | Resolve one record's display name through a Builder data source. | [Tool](/guides/tools/customize-tools) |
-| `get-settings` | Read instance-wide account, workspace, verification and branding policy. | [Tool](/guides/tools/customize-tools) |
-| `list-applications` | List a workspace's application inventory. | [Tool](/guides/tools/customize-tools) |
-| `list-template-categories` | List categories containing public user templates, excluding official-only categories. | [Tool](/guides/tools/customize-tools) |
-| `list-templates` | Browse one page of official and accessible user templates with discovery filters. | [Tool](/guides/tools/customize-tools) |
-| `list-user-sources` | List an application's user-source configurations, user-count observations and non-secret authentication-provider summaries. | [Tool](/guides/tools/customize-tools) |
-| `send-password-reset-email` | Request account recovery email without revealing whether an email address has an account. | [Tool](/guides/tools/customize-tools) |
+| `batch-create-rows` | Create up to 200 rows in a single request. | [Tool](/guides/tools/customize-tools) |
+| `batch-delete-rows` | Delete up to 200 rows in a single request. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-rows` | Update up to 200 rows in a single request. | [Tool](/guides/tools/customize-tools) |
+| `check-token` | Verify that the configured database token is valid. | [Tool](/guides/tools/customize-tools) |
+| `create-row` | Create a row in a table. | [Tool](/guides/tools/customize-tools) |
+| `delete-row` | Delete a row. | [Tool](/guides/tools/customize-tools) |
+| `get-row` | Get a single row by id. | [Tool](/guides/tools/customize-tools) |
+| `list-fields` | List the fields (columns) of a table. | [Tool](/guides/tools/customize-tools) |
+| `list-row-names` | Look up display names (primary field values) for specific rows across one or more tables. | [Tool](/guides/tools/customize-tools) |
+| `list-rows` | List rows in a table with optional filtering, search, sorting, and pagination | [Tool](/guides/tools/customize-tools) |
+| `list-tables` | List all tables the database token can access. | [Tool](/guides/tools/customize-tools) |
+| `move-row` | Move a row to a new position (reorder within the table). | [Tool](/guides/tools/customize-tools) |
+| `update-row` | Update a row. | [Tool](/guides/tools/customize-tools) |
+| `verify-password-field` | Verify a password value against a Password-type field on a row. | [Tool](/guides/tools/customize-tools) |
+| `fields` | Sync field (column) definitions for a configured table | [Sync](/guides/syncs/sync-functions) |
+| `rows` | Sync rows for a configured table | [Sync](/guides/syncs/sync-functions) |
+| `tables` | Sync all tables visible to the database token. | [Sync](/guides/syncs/sync-functions) |

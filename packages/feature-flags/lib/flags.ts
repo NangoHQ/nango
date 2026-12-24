@@ -152,6 +152,13 @@ export function buildFlags(client: FeatureFlagsClient) {
             return client.isEnabled('github-app-connection-credentials', {}, false);
         },
         /**
+         * Whether the "connection created" and "connection deleted" webhooks of this account are written with the
+         * connection change and retried for 24 hours, instead of sent once by the request. Default `false`.
+         */
+        isAtLeastOnceWebhooksEnabled(accountUuid: string) {
+            return client.isEnabled('at-least-once-webhooks', { targetingKey: accountUuid, accountUuid }, false);
+        },
+        /**
          * Whether writes also go to the ClickHouse cluster named by `CLICKHOUSE_MIRROR_URL`. Global. Default `true`;
          * turning it off is the kill switch, no deploy needed.
          */

@@ -1,9 +1,9 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { catalogStore, listCatalogEntries } from '@nangohq/shared';
+import { catalogStore } from '@nangohq/shared';
 
 import flowService from './flow.service.js';
-import providerService, { isCatalogToolTemplate, ProviderServiceError } from './provider.service.js';
+import providerService, { ProviderServiceError } from './provider.service.js';
 
 import type { StandardNangoConfig } from '@nangohq/types';
 
@@ -28,7 +28,7 @@ describe('ProviderService', () => {
         expect(templatesSpy).not.toHaveBeenCalled();
     });
 
-    it('gets raw provider templates and catalog tools when requested', () => {
+    it('gets raw provider templates when requested', () => {
         const providerTemplates = providerTemplatesFixture()[0];
         if (!providerTemplates) {
             throw new Error('Expected provider template fixture');
@@ -40,11 +40,7 @@ describe('ProviderService', () => {
         expect(result.isOk()).toBe(true);
         expect(templatesSpy).toHaveBeenCalledWith('github');
         if (result.isOk()) {
-            expect(result.value.templates).toStrictEqual([
-                ...providerTemplates.actions,
-                ...providerTemplates.syncs,
-                ...listCatalogEntries('github').filter(isCatalogToolTemplate)
-            ]);
+            expect(result.value.templates).toStrictEqual([...providerTemplates.actions, ...providerTemplates.syncs]);
         }
     });
 

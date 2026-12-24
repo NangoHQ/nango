@@ -2,51 +2,6 @@
 
 | Function name | Description | Type |
 | - | - | - |
-| `sync-lists` | Make accessible static, dynamic, and built-in saved-list definitions across the connected workspace available as records, including membership SQL, publication state and evaluation metadata. | [Sync](/guides/syncs/sync-functions) |
-| `sync-object-rules` | Make every workspace object's conditional required-field configuration available as one record per object, including objects with no rules. | [Sync](/guides/syncs/sync-functions) |
-| `sync-object-schemas` | Make the workspace's complete schema documents, including shared core definitions, available as replicated domain records. | [Sync](/guides/syncs/sync-functions) |
-| `sync-schema-activities` | Make grouped schema-change history for every workspace object available as audit records. | [Sync](/guides/syncs/sync-functions) |
-| `sync-users` | Make the connected workspace's users, names, roles, and available activity information available as records. | [Sync](/guides/syncs/sync-functions) |
-| `add-record-attachment` | Associate a file already uploaded through a signed upload handoff with its target record. | [Tool](/guides/tools/customize-tools) |
-| `autofill-record-fields` | Start background enrichment, AI or formula autofill for one record and return the provider's execution plan. | [Tool](/guides/tools/customize-tools) |
-| `confirm-recording-media-upload` | Finalize a pending recording media upload after the application has transferred its file to the signed storage policy. | [Tool](/guides/tools/customize-tools) |
-| `create-comment` | Create a comment on a record using ordinary text or structured rich text, optionally pointing to a meeting recording moment or range. | [Tool](/guides/tools/customize-tools) |
-| `create-list` | Create an empty static list or a SQL-defined dynamic list with display options and a chosen publication state. | [Tool](/guides/tools/customize-tools) |
-| `create-record` | Create one record of a built-in or custom object. | [Tool](/guides/tools/customize-tools) |
-| `create-recording-media-upload` | Create a pending recording upload and obtain the exact signed multipart POST policy for an external audio or video transfer. This tool does not transfer file content. | [Tool](/guides/tools/customize-tools) |
-| `delete-comment` | Permanently delete a comment and return its deleted content and metadata. This cannot be undone. | [Tool](/guides/tools/customize-tools) |
-| `delete-list` | Permanently delete a saved-list definition. The default list and the last remaining list on an object are protected. | [Tool](/guides/tools/customize-tools) |
-| `delete-record` | Permanently delete one record. This cannot be undone. | [Tool](/guides/tools/customize-tools) |
-| `delete-record-attachment` | Irreversibly remove an attachment from a record and return the updated parent. | [Tool](/guides/tools/customize-tools) |
-| `disable-meeting-recording` | Disable recording for a meeting so no notetaker bot joins the call. | [Tool](/guides/tools/customize-tools) |
-| `enable-meeting-recording` | Enable recording for a meeting so a notetaker bot joins the call. | [Tool](/guides/tools/customize-tools) |
-| `export-list-records-csv` | Export a bounded selection of a list's rows as CSV text with a header row, optionally using a custom SQL query and full-text search. | [Tool](/guides/tools/customize-tools) |
-| `get-comment` | Get a comment's full rich-text body, record association, authorship, edit metadata, and any recording annotation. | [Tool](/guides/tools/customize-tools) |
-| `get-current-user` | Get the workspace person bound to the connection's API key. | [Tool](/guides/tools/customize-tools) |
-| `get-list` | Get a saved list's membership definition, display options, access information, publication state, and evaluation and audit metadata. | [Tool](/guides/tools/customize-tools) |
-| `get-object-schema` | Get the complete schema document of one built-in or custom object. | [Tool](/guides/tools/customize-tools) |
-| `get-record` | Get one built-in or custom-object record, optionally with relationship references. | [Tool](/guides/tools/customize-tools) |
-| `get-record-attachment-download-url` | Get a short-lived signed URL for downloading an attachment's exact bytes. | [Tool](/guides/tools/customize-tools) |
-| `get-record-attachment-upload-url` | Prepare a signed upload URL and file identifiers. This does not upload bytes or attach the file. | [Tool](/guides/tools/customize-tools) |
-| `get-recording-artifacts` | Get short-lived signed links for a recording's available video and transcript files. | [Tool](/guides/tools/customize-tools) |
-| `get-user` | Get one workspace user's identity, role, and activity information. | [Tool](/guides/tools/customize-tools) |
-| `list-campaign-recipients` | List one page of campaign recipients with engagement, selected workflow-run state, person details, and waiting explanations. | [Tool](/guides/tools/customize-tools) |
-| `list-lists` | List one page of saved-list definitions across the workspace or for an object type, with optional title and publication filters. | [Tool](/guides/tools/customize-tools) |
-| `list-live-transcript-entries` | Read a bounded observation window of spoken turns from one meeting capture session, with ordinary text and an opaque continuation. | [Tool](/guides/tools/customize-tools) |
-| `list-live-transcript-producers` | List a meeting's live or speech-bearing capture sessions and per-source inactivity information. Requires live transcripts enabled in the workspace. | [Tool](/guides/tools/customize-tools) |
-| `list-object-schemas` | List full object schema documents, optionally including the shared core definitions used by their references. | [Tool](/guides/tools/customize-tools) |
-| `list-record-activities` | List one page of a record's change events, newest first, including actors, snapshots, and field changes. | [Tool](/guides/tools/customize-tools) |
-| `list-record-attachments` | List one page of user-uploaded and email-extracted record attachments with file metadata and email provenance. | [Tool](/guides/tools/customize-tools) |
-| `list-related-records` | List one page of records linked through a schema-defined relationship. | [Tool](/guides/tools/customize-tools) |
-| `list-users` | List one page of workspace users with names, roles, and activity information. | [Tool](/guides/tools/customize-tools) |
-| `merge-records` | Combine source records into a retained target, permanently deleting the source records. | [Tool](/guides/tools/customize-tools) |
-| `publish-list` | Publish a draft saved list so it becomes visible to its audience. | [Tool](/guides/tools/customize-tools) |
-| `remove-related-record` | Remove one relationship link without deleting either record, or clear a to-one link. | [Tool](/guides/tools/customize-tools) |
-| `run-sql-query` | Run a read-only PostgreSQL SELECT over accessible workspace records and return one page of result rows. The workspace must enable SQL queries through the API. | [Tool](/guides/tools/customize-tools) |
-| `unpublish-list` | Return a published saved list to draft without deleting its definition. | [Tool](/guides/tools/customize-tools) |
-| `update-comment` | Replace the body of an existing comment using ordinary text or structured rich text. Only its author may edit it. | [Tool](/guides/tools/customize-tools) |
-| `update-list` | Partially modify a non-default list's title, description, emoji, rank, layout, display options, or dynamic membership query. | [Tool](/guides/tools/customize-tools) |
-| `update-record` | Partially modify one record with optional per-field append, remove, or merge strategies. | [Tool](/guides/tools/customize-tools) |
-| `update-record-relationship` | Replace relationship links, or add links to a one-to-many relationship without removing existing links. | [Tool](/guides/tools/customize-tools) |
-| `upload-recording-transcript` | Create a meeting recording from an external transcript and trigger summary generation, or replace the transcript of a completed manual-upload recording while preserving other stored artifacts. | [Tool](/guides/tools/customize-tools) |
-| `upsert-record` | Create or merge a record by a schema-unique field within the connection's workspace and object. | [Tool](/guides/tools/customize-tools) |
+| `get-list` | Fetch a single Clarify list by object type and list ID. | [Tool](/guides/tools/customize-tools) |
+| `list-list-resources` | List records that belong to a Clarify list. | [Tool](/guides/tools/customize-tools) |
+| `list-lists` | List Clarify workspace lists across all object types. | [Tool](/guides/tools/customize-tools) |

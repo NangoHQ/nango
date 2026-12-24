@@ -2,63 +2,32 @@
 
 | Function name | Description | Type |
 | - | - | - |
-| `sync-charts` | Make chart identities, names, and layouts from one configured workbook worksheet available as records. | [Sync](/guides/syncs/sync-functions) |
-| `sync-named-items` | Make the named-item definitions exposed by one configured workbook available as records, including primitive names and range references. | [Sync](/guides/syncs/sync-functions) |
-| `sync-ranges` | Make configured worksheet ranges available as coordinate-keyed records containing raw cell grids, formulas, number formats, and dimensions. Range identity denotes the configured location, not the business identity of content moved into it. | [Sync](/guides/syncs/sync-functions) |
-| `sync-table-columns` | Make columns of configured tables available with table-scoped identities, headings, positions, and raw column cells. | [Sync](/guides/syncs/sync-functions) |
-| `sync-table-rows` | Make configured tables' positional data rows and raw cells available as records. Record identity denotes a table row position, not a stable business entity that survives sorting or insertion. | [Sync](/guides/syncs/sync-functions) |
-| `sync-tables` | Make the table identities, names, styles, and display properties of one configured workbook available as records. Does not replicate cell data. | [Sync](/guides/syncs/sync-functions) |
-| `sync-workbook-comment-replies` | Make replies across the comments of one configured workbook available as records retaining their parent comment identities. | [Sync](/guides/syncs/sync-functions) |
-| `sync-workbook-comments` | Make the comments of one configured workbook available as identifiable content records, separate from replies. | [Sync](/guides/syncs/sync-functions) |
-| `sync-worksheet-pivot-tables` | A dataset of pivot-table identities and names, with workbook and worksheet references, for explicitly selected workbooks in the connected user's drive. This does not include pivot-cache definitions or summarized cell values. | [Sync](/guides/syncs/sync-functions) |
-| `sync-worksheets` | A dataset of worksheet identities, names, tab positions and visibility for explicitly selected workbooks in the connected user's drive. Requires accessible Office Open XML workbooks on business storage. | [Sync](/guides/syncs/sync-functions) |
-| `batch-create-table-rows` | Create up to 100 data rows in one native table operation, appending or inserting them together. | [Tool](/guides/tools/customize-tools) |
-| `create-chart` | Create a chart object in a worksheet with an optional name and layout. | [Tool](/guides/tools/customize-tools) |
-| `create-named-item` | Create a workbook-scoped defined name referring to an Excel formula, constant or range. | [Tool](/guides/tools/customize-tools) |
-| `create-range-cells` | Insert blank cells at a worksheet range and shift existing cells down or right. | [Tool](/guides/tools/customize-tools) |
-| `create-table` | Create an Excel table from an existing range or named range, preserving the caller's header choice. | [Tool](/guides/tools/customize-tools) |
-| `create-table-column` | Create a column in an existing table, with a heading, optional insertion position, and optional raw column cells. | [Tool](/guides/tools/customize-tools) |
-| `create-table-row` | Create one data row in a table, appending it or inserting it at a zero-based position. | [Tool](/guides/tools/customize-tools) |
-| `create-worksheet` | Create a worksheet at the end of a workbook, using a unique requested name or an Excel-generated name. | [Tool](/guides/tools/customize-tools) |
-| `delete-chart` | Delete one chart object from a worksheet. This tool does not offer restoration. | [Tool](/guides/tools/customize-tools) |
-| `delete-range-cells` | Delete the cells in a worksheet A1 range and shift neighboring cells up or left, saving the workbook. | [Tool](/guides/tools/customize-tools) |
-| `delete-table` | Delete a table from a workbook. No restore or data-preservation guarantee is provided by this operation. | [Tool](/guides/tools/customize-tools) |
-| `delete-table-column` | Delete a column from an existing table, saving the workbook. | [Tool](/guides/tools/customize-tools) |
-| `delete-table-row` | Delete one table data row at a zero-based position and save the workbook. | [Tool](/guides/tools/customize-tools) |
-| `delete-worksheet` | Delete a worksheet and its contents from a workbook. No worksheet restore or undo is provided by this tool. | [Tool](/guides/tools/customize-tools) |
-| `get-chart` | Get a chart's identity, name, size, and position in a worksheet. | [Tool](/guides/tools/customize-tools) |
-| `get-chart-image` | Render a worksheet chart as a bounded PNG image with optional dimensions and fitting mode. | [Tool](/guides/tools/customize-tools) |
-| `get-named-item` | Get a workbook named item's definition, scope, type, comment and visibility. | [Tool](/guides/tools/customize-tools) |
-| `get-pivot-table` | Get the identity and name of a pivot table in a known worksheet. | [Tool](/guides/tools/customize-tools) |
-| `get-range` | Read a worksheet range's cell values, formulas, number formats, dimensions, and visibility. Optionally read its last cell, last row, last column, or used portion. | [Tool](/guides/tools/customize-tools) |
-| `get-table` | Get an Excel table's identity, style, and display properties by ID or name. | [Tool](/guides/tools/customize-tools) |
-| `get-table-column` | Read a table column's identifier, name, position, and raw cell values. | [Tool](/guides/tools/customize-tools) |
-| `get-table-data-body-range` | Get a table's data-body range, including values, formulas, display text, and coordinates. | [Tool](/guides/tools/customize-tools) |
-| `get-table-row` | Read one table data row at a zero-based position. | [Tool](/guides/tools/customize-tools) |
-| `get-workbook-comment` | Get a workbook comment's content and any reply relationship included by Excel. | [Tool](/guides/tools/customize-tools) |
-| `get-worksheet` | Get a worksheet's identity, display name, tab position, and visibility by worksheet ID or name. | [Tool](/guides/tools/customize-tools) |
-| `get-worksheet-cell` | Read one worksheet cell by zero-based row and column, returning its value, display text, formulas, format code, and value type. | [Tool](/guides/tools/customize-tools) |
-| `get-worksheet-used-range` | Get the smallest worksheet range encompassing used cells, considering values and formatting or values only. | [Tool](/guides/tools/customize-tools) |
-| `list-charts` | List one page of charts in a worksheet, including their names and layout. | [Tool](/guides/tools/customize-tools) |
-| `list-named-items` | List one page of named items exposed by a workbook's names collection. | [Tool](/guides/tools/customize-tools) |
-| `list-table-columns` | List one page of a table's columns with their identifiers, names, positions, and returned raw values. | [Tool](/guides/tools/customize-tools) |
-| `list-table-rows` | Read one page of a table's positional data rows and their raw cells. | [Tool](/guides/tools/customize-tools) |
-| `list-tables` | List one page of Excel table properties in a workbook, optionally restricted to one worksheet. | [Tool](/guides/tools/customize-tools) |
-| `list-workbook-comment-replies` | List one provider page of replies to a selected workbook comment. | [Tool](/guides/tools/customize-tools) |
-| `list-workbook-comments` | List one provider page of comments in a workbook. | [Tool](/guides/tools/customize-tools) |
-| `list-worksheet-pivot-tables` | List pivot tables belonging to one worksheet, returning their IDs and names. | [Tool](/guides/tools/customize-tools) |
-| `list-worksheets` | List the worksheets in a workbook, including their names, positions, and visibility. | [Tool](/guides/tools/customize-tools) |
-| `remove-range-contents-and-formatting` | Clear contents, formatting, or both from a worksheet or workbook-named range without deleting or shifting its cells. | [Tool](/guides/tools/customize-tools) |
-| `remove-table-column-filter` | Remove the filter criteria from one table column without deleting data. | [Tool](/guides/tools/customize-tools) |
-| `remove-table-sort` | Clear a table's sorting state and header-button indicators without changing its current row order. | [Tool](/guides/tools/customize-tools) |
-| `reply-to-workbook-comment` | Post a plain-text reply to an existing Excel workbook comment. | [Tool](/guides/tools/customize-tools) |
-| `update-chart` | Partially update a chart's name, size, or position in a worksheet. | [Tool](/guides/tools/customize-tools) |
-| `update-chart-source-data` | Replace the source range used by a chart and choose whether rows or columns form data series. | [Tool](/guides/tools/customize-tools) |
-| `update-pivot-table` | Refresh a known pivot table in a workbook worksheet. | [Tool](/guides/tools/customize-tools) |
-| `update-range` | Partially update a worksheet or workbook-named range's values, formulas, number formats, and row or column visibility, saving changes to the workbook. | [Tool](/guides/tools/customize-tools) |
-| `update-table` | Partially update a table's name, style, header visibility, or totals visibility. | [Tool](/guides/tools/customize-tools) |
-| `update-table-column` | Partially update an existing table column's heading and raw cells, saving changes. | [Tool](/guides/tools/customize-tools) |
-| `update-table-column-filter` | Apply filtering criteria to one column of an Excel table, changing which rows are visible without deleting data. | [Tool](/guides/tools/customize-tools) |
-| `update-table-row` | Update the raw cells of one positional table row, preserving cells explicitly skipped with null. | [Tool](/guides/tools/customize-tools) |
-| `update-table-sort` | Sort an Excel table by ordered conditions on values, cell colors, font colors, or icons. | [Tool](/guides/tools/customize-tools) |
-| `update-worksheet` | Partially update a worksheet's name, zero-based tab position, or visibility while retaining its identity and contents. | [Tool](/guides/tools/customize-tools) |
+| `add-chart` | Create a chart on a worksheet from a data range. | [Tool](/guides/tools/customize-tools) |
+| `add-defined-name` | Create a workbook-level defined name (named range or formula). | [Tool](/guides/tools/customize-tools) |
+| `add-table-rows` | Append one or more rows to a table. | [Tool](/guides/tools/customize-tools) |
+| `add-table` | Create a table from an existing range. | [Tool](/guides/tools/customize-tools) |
+| `add-worksheet` | Add a new worksheet to a workbook. | [Tool](/guides/tools/customize-tools) |
+| `calculate-workbook` | Force recalculation of all formulas in the workbook. | [Tool](/guides/tools/customize-tools) |
+| `create-workbook` | Upload a new .xlsx workbook to a drive folder. | [Tool](/guides/tools/customize-tools) |
+| `delete-defined-name` | Delete a workbook-level defined name. | [Tool](/guides/tools/customize-tools) |
+| `delete-table` | Delete a table (converts it back to a normal range; does not delete the underlying cell data). | [Tool](/guides/tools/customize-tools) |
+| `delete-workbook` | Delete a workbook file. | [Tool](/guides/tools/customize-tools) |
+| `delete-worksheet` | Delete a worksheet from a workbook. | [Tool](/guides/tools/customize-tools) |
+| `get-chart-image` | Render a chart as an image. | [Tool](/guides/tools/customize-tools) |
+| `get-range` | Read cell values from a specific range on a worksheet. | [Tool](/guides/tools/customize-tools) |
+| `get-site-drive` | Get the default document library (drive) for a SharePoint site. | [Tool](/guides/tools/customize-tools) |
+| `get-used-range` | Read all non-empty cells on a worksheet. | [Tool](/guides/tools/customize-tools) |
+| `get-user-drive` | Get a user's personal OneDrive (drive). | [Tool](/guides/tools/customize-tools) |
+| `get-workbook` | Retrieve driveItem metadata for a workbook. | [Tool](/guides/tools/customize-tools) |
+| `list-defined-names` | List workbook-level defined names. | [Tool](/guides/tools/customize-tools) |
+| `list-sites` | Search and list SharePoint sites accessible to the app. | [Tool](/guides/tools/customize-tools) |
+| `list-table-columns` | List the columns of a table | [Tool](/guides/tools/customize-tools) |
+| `list-table-rows` | List the data rows of a table. | [Tool](/guides/tools/customize-tools) |
+| `list-tables` | List tables in a workbook. | [Tool](/guides/tools/customize-tools) |
+| `list-users` | List/search tenant users, to resolve a user id for personal OneDrive access. | [Tool](/guides/tools/customize-tools) |
+| `list-workbooks` | List and search .xlsx files within a drive. | [Tool](/guides/tools/customize-tools) |
+| `list-worksheets` | List worksheets in a workbook. | [Tool](/guides/tools/customize-tools) |
+| `update-range` | Write cell values into a specific range on a worksheet | [Tool](/guides/tools/customize-tools) |
+| `update-worksheet` | Rename a worksheet and/or change its tab position. | [Tool](/guides/tools/customize-tools) |
+| `workbooks` | Sync .xlsx files within a drive | [Sync](/guides/syncs/sync-functions) |
+| `worksheets` | Sync the worksheets within a specific workbook. | [Sync](/guides/syncs/sync-functions) |

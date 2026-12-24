@@ -2,51 +2,40 @@
 
 | Function name | Description | Type |
 | - | - | - |
-| `sync-allowed-sources` | Make the application's allowed IP ranges and descriptions available as a security inventory. | [Sync](/guides/syncs/sync-functions) |
-| `sync-api-keys` | Make application API-key permissions and restrictions available as a security inventory, using fingerprints instead of secret key values. | [Sync](/guides/syncs/sync-functions) |
-| `sync-dictionary-entries` | Make the application's standard and custom plurals, stopwords, and compounds dictionary entries available as records. | [Sync](/guides/syncs/sync-functions) |
-| `sync-indices` | Make visible index identities, record counts, storage sizes, replica relationships, and active A/B test metadata available as records. | [Sync](/guides/syncs/sync-functions) |
-| `sync-records` | Make the records of one configured index available as a replicated dataset, preserving application-defined JSON attributes. | [Sync](/guides/syncs/sync-functions) |
-| `sync-request-logs` | Make retained application request logs available as diagnostic records. Seven-day retention and a 1000-request-per-server cap mean this is not a complete audit-history guarantee. | [Sync](/guides/syncs/sync-functions) |
-| `sync-rules` | Make all rule definitions of one configured index available as a replicated dataset. | [Sync](/guides/syncs/sync-functions) |
-| `sync-synonyms` | Make all synonym definitions of one configured index available as a replicated dataset, preserving all synonym variants. | [Sync](/guides/syncs/sync-functions) |
-| `batch-create-records` | Queue creation of up to 1000 records with provider-generated IDs in one index. | [Tool](/guides/tools/customize-tools) |
-| `batch-delete-records` | Queue deletion of up to 1000 identified records from one index. | [Tool](/guides/tools/customize-tools) |
-| `batch-get-records` | Retrieve up to 100 known records across one or more indices in request order, preserving explicit missing records. | [Tool](/guides/tools/customize-tools) |
-| `batch-search-indices` | Run up to 20 record or facet-value searches against one or more indices in a single native request. | [Tool](/guides/tools/customize-tools) |
-| `batch-update-records` | Queue first-level attribute changes or built-in attribute operations for up to 1000 identified records. | [Tool](/guides/tools/customize-tools) |
-| `batch-update-records-across-indices` | Queue up to 100 ordered record creates, full replacements, partial updates or deletions in one or more indices. | [Tool](/guides/tools/customize-tools) |
-| `batch-upsert-records` | Queue creation or complete replacement of up to 1000 identified records in one index. | [Tool](/guides/tools/customize-tools) |
-| `batch-upsert-rules` | Queue up to 100 complete rule definitions in one index, optionally replacing the entire rule collection. | [Tool](/guides/tools/customize-tools) |
-| `batch-upsert-synonyms` | Queue up to 100 synonym creations or complete replacements, optionally replacing the whole synonym collection. | [Tool](/guides/tools/customize-tools) |
-| `copy-index` | Queue a full index copy or copy selected configuration categories within this application, overwriting corresponding destination state. | [Tool](/guides/tools/customize-tools) |
-| `create-record` | Queue creation of a record with an automatically generated ID, creating the index if necessary. | [Tool](/guides/tools/customize-tools) |
-| `delete-all-records` | Queue deletion of every record in an index while retaining settings, synonyms, and rules. | [Tool](/guides/tools/customize-tools) |
-| `delete-all-rules` | Queue removal of all rule definitions in an index, optionally including replicas. | [Tool](/guides/tools/customize-tools) |
-| `delete-all-synonyms` | Queue removal of all synonym definitions in an index, optionally including replicas. | [Tool](/guides/tools/customize-tools) |
-| `delete-index` | Queue deletion of an index, its records, and settings while retaining analytics and making its replicas independent. | [Tool](/guides/tools/customize-tools) |
-| `delete-record` | Queue deletion of one identified record without deleting its index. | [Tool](/guides/tools/customize-tools) |
-| `delete-records-by-filter` | Queue deletion of records matching an explicit filter in one index. | [Tool](/guides/tools/customize-tools) |
-| `delete-rule` | Queue removal of a rule from an index and optionally its replicas. | [Tool](/guides/tools/customize-tools) |
-| `delete-synonym` | Queue removal of one synonym definition, optionally including replicas. | [Tool](/guides/tools/customize-tools) |
-| `get-application-task` | Check once whether a known application-level asynchronous task has completed. | [Tool](/guides/tools/customize-tools) |
-| `get-application-task-completion` | Observe whether an existing application-level asynchronous operation completes within a bounded waiting period, without repeating the original operation. | [Tool](/guides/tools/customize-tools) |
-| `get-index-existence` | Check whether a named index has actually been created in the connected application. | [Tool](/guides/tools/customize-tools) |
-| `get-index-settings` | Retrieve an index's non-null configuration, including relevance, facets, languages, and replica configuration. | [Tool](/guides/tools/customize-tools) |
-| `get-index-task` | Check once whether an asynchronous index task is published. | [Tool](/guides/tools/customize-tools) |
-| `get-index-task-completion` | Observe whether an existing asynchronous index operation completes within a bounded waiting period, without repeating the original write. | [Tool](/guides/tools/customize-tools) |
-| `get-record` | Get a known record from an index, optionally selecting retrievable attributes. | [Tool](/guides/tools/customize-tools) |
-| `get-rule` | Retrieve a rule's triggering conditions, consequences, activation state and validity periods. | [Tool](/guides/tools/customize-tools) |
-| `get-synonym` | Retrieve a regular, one-way, alternative-correction or placeholder synonym by ID. | [Tool](/guides/tools/customize-tools) |
-| `list-indices` | List one page of visible indices with record counts, storage sizes, replica relationships, and active A/B test metadata. | [Tool](/guides/tools/customize-tools) |
-| `list-records` | Browse one page of index records, optionally matching text and filters, without search analytics or presentation markup. | [Tool](/guides/tools/customize-tools) |
-| `list-rules` | List one page of rules, optionally narrowed by text, context, enabled state and anchoring. | [Tool](/guides/tools/customize-tools) |
-| `list-synonyms` | List one page of synonyms, optionally narrowed by text and synonym type. | [Tool](/guides/tools/customize-tools) |
-| `move-index` | Queue renaming an index within this application, replacing an existing destination index. | [Tool](/guides/tools/customize-tools) |
-| `search-facet-values` | Find matching values of a searchable facet, optionally restricted by a record query and filters. | [Tool](/guides/tools/customize-tools) |
-| `search-records` | Find matching index records in relevance order, with facets and presentation information, one page at a time. | [Tool](/guides/tools/customize-tools) |
-| `update-index-settings` | Partially update index configuration, including relevance, facets, language processing, and complete replica membership, with null-to-default resets. | [Tool](/guides/tools/customize-tools) |
-| `update-record` | Queue first-level attribute assignments or built-in numeric and array operations on one record, optionally creating a missing record. | [Tool](/guides/tools/customize-tools) |
-| `upsert-record` | Queue creation or complete replacement of a record matched by its exact ID within an index. | [Tool](/guides/tools/customize-tools) |
-| `upsert-rule` | Create a rule at an explicit index-scoped ID, or completely replace the rule with that ID. | [Tool](/guides/tools/customize-tools) |
-| `upsert-synonym` | Create a synonym at an explicit index-scoped ID, or completely replace that synonym's definition. | [Tool](/guides/tools/customize-tools) |
+| `batch-objects` | Batch create, update, or delete Algolia objects. | [Tool](/guides/tools/customize-tools) |
+| `copy-index` | Copy an Algolia index to a new destination index. | [Tool](/guides/tools/customize-tools) |
+| `create-api-key` | Create an API key in Algolia. | [Tool](/guides/tools/customize-tools) |
+| `create-object` | Create an object in an Algolia index. Returns a generated objectID. | [Tool](/guides/tools/customize-tools) |
+| `create-rule` | Create a query rule in an Algolia index. | [Tool](/guides/tools/customize-tools) |
+| `create-synonym` | Create a synonym in an Algolia index. | [Tool](/guides/tools/customize-tools) |
+| `delete-api-key` | Delete an API key in Algolia. | [Tool](/guides/tools/customize-tools) |
+| `delete-index` | Delete an Algolia index and all its objects. | [Tool](/guides/tools/customize-tools) |
+| `delete-object` | Delete an object from an Algolia index. | [Tool](/guides/tools/customize-tools) |
+| `delete-rule` | Delete a query rule from an Algolia index. | [Tool](/guides/tools/customize-tools) |
+| `delete-synonym` | Delete a synonym from an Algolia index. | [Tool](/guides/tools/customize-tools) |
+| `get-api-key` | Retrieve a single API key from Algolia. | [Tool](/guides/tools/customize-tools) |
+| `get-index` | Retrieve metadata for a single Algolia index. | [Tool](/guides/tools/customize-tools) |
+| `get-logs` | Retrieve recent API operation logs from Algolia. | [Tool](/guides/tools/customize-tools) |
+| `get-object` | Retrieve a single object from an Algolia index. | [Tool](/guides/tools/customize-tools) |
+| `get-rule` | Retrieve a single query rule from an Algolia index. | [Tool](/guides/tools/customize-tools) |
+| `get-settings` | Retrieve Algolia index settings. | [Tool](/guides/tools/customize-tools) |
+| `get-synonym` | Retrieve a single synonym from an Algolia index. | [Tool](/guides/tools/customize-tools) |
+| `list-api-keys` | List API keys from Algolia. | [Tool](/guides/tools/customize-tools) |
+| `list-indices` | List indices from Algolia. | [Tool](/guides/tools/customize-tools) |
+| `list-objects` | List objects from an Algolia index using the browse endpoint. | [Tool](/guides/tools/customize-tools) |
+| `list-rules` | List query rules from an Algolia index. | [Tool](/guides/tools/customize-tools) |
+| `list-synonyms` | List synonyms from an Algolia index. | [Tool](/guides/tools/customize-tools) |
+| `move-index` | Rename an Algolia index by moving it to a new name (destructive — overwrites destination). | [Tool](/guides/tools/customize-tools) |
+| `partial-update-object` | Update specific attributes of an existing Algolia object without replacing the whole record. | [Tool](/guides/tools/customize-tools) |
+| `search-index` | Run an Algolia search query against an index. | [Tool](/guides/tools/customize-tools) |
+| `search-multiple-indices` | Run search queries across multiple Algolia indices in a single request. | [Tool](/guides/tools/customize-tools) |
+| `set-settings` | Update Algolia index settings. | [Tool](/guides/tools/customize-tools) |
+| `update-api-key` | Update an API key in Algolia. | [Tool](/guides/tools/customize-tools) |
+| `update-object` | Replace an Algolia object entirely (full overwrite by objectID). | [Tool](/guides/tools/customize-tools) |
+| `update-rule` | Update a query rule in an Algolia index. | [Tool](/guides/tools/customize-tools) |
+| `update-synonym` | Update a synonym in an Algolia index. | [Tool](/guides/tools/customize-tools) |
+| `api-keys` | Sync API keys from Algolia. | [Sync](/guides/syncs/sync-functions) |
+| `indices` | Sync indices from Algolia. | [Sync](/guides/syncs/sync-functions) |
+| `objects` | Sync objects from an Algolia index | [Sync](/guides/syncs/sync-functions) |
+| `rules` | Sync query rules from an Algolia index | [Sync](/guides/syncs/sync-functions) |
+| `synonyms` | Sync synonyms from an Algolia index. | [Sync](/guides/syncs/sync-functions) |
