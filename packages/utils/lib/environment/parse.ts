@@ -642,6 +642,7 @@ const ENVS_SHAPE = z.object({
         .pipe(z.array(z.string()))
         .default([]),
     RUNNER_SERVICE_URL: z.url().optional(),
+    RUNNER_NEXT_URL: z.url().optional(),
     NANGO_RUNNER_PATH: z.string().optional(),
     NANGO_RUNNER_KEEP_ALIVE_TIMEOUT_MS: z.coerce.number().optional(),
     RUNNER_OWNER_ID: z.string().optional(),
