@@ -314,6 +314,12 @@ function internalAuthPublicKeysSchema(varName: string) {
 // batch window and the delete.
 export const AUDIT_CONSUMER_WRITE_TIMEOUT_FRACTION_OF_VISIBILITY = 2 / 3;
 
+/** A blank value counts as unset. Otherwise the value is kept as is, since trimming it would invalidate existing signatures. */
+const signingTokenSchema = z
+    .string()
+    .transform((value) => (value.trim() ? value : undefined))
+    .optional();
+
 export const EMAIL_PROVIDERS = ['mailgun', 'smtp', 'ses', 'http', 'none'] as const;
 export type EmailProviderName = (typeof EMAIL_PROVIDERS)[number];
 
@@ -1292,7 +1298,12 @@ const ENVS_SHAPE = z.object({
     // Deprecated: use NANGO_METRICS_HIGH_CARDINALITY_DIMENSIONS={"providerConfigKey": true}
     NANGO_METRICS_INCLUDE_PROVIDER_CONFIG_KEY: z.stringbool().optional().default(false),
     NANGO_METRICS_HIGH_CARDINALITY_DIMENSIONS: highCardinalityDimensionsSchema,
-    NANGO_ADMIN_KEY: z.string().optional(),
+    // Signs the dashboard session cookie. When unset, the server derives it from the encryption key, and refuses to start without either when auth or managed auth is enabled.
+    NANGO_SESSION_SIGNING_TOKEN: signingTokenSchema,
+    // Signs password reset links. Same fallback, only needed when auth is enabled.
+    NANGO_PASSWORD_RESET_SIGNING_TOKEN: signingTokenSchema,
+    // Deprecated: use NANGO_SESSION_SIGNING_TOKEN and NANGO_PASSWORD_RESET_SIGNING_TOKEN, which default to this value.
+    NANGO_ADMIN_KEY: signingTokenSchema,
     NANGO_INTEGRATIONS_FULL_PATH: z.string().optional(),
     LOG_LEVEL: z.enum(['info', 'debug', 'warn', 'error']).optional().default('info')
 });
@@ -1403,6 +1414,9 @@ export const EMAIL_PROVIDER_ENVS = {
 export type EmailProviderRequiredEnv = (typeof EMAIL_PROVIDER_ENVS)[EmailProviderName]['required'][number];
 
 export const ENVS = ENVS_SHAPE.check((ctx) => {
+    ctx.value.NANGO_SESSION_SIGNING_TOKEN ??= ctx.value.NANGO_ADMIN_KEY;
+    ctx.value.NANGO_PASSWORD_RESET_SIGNING_TOKEN ??= ctx.value.NANGO_ADMIN_KEY;
+
     if (ctx.value.SIGNUP_AD_CONTEXT_ENABLED && !ctx.value.SIGNUP_AD_CONTEXT_COOKIE_NAME) {
         ctx.issues.push({
             code: 'custom',

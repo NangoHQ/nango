@@ -8,8 +8,8 @@ import { userService } from '@nangohq/shared';
 import { nanoid } from '@nangohq/utils';
 
 import { dek, envs } from '../../../env.js';
+import { getPasswordResetSigningToken } from '../../../utils/signingTokens.js';
 import { isError, isSuccess, runServer } from '../../../utils/tests.js';
-import { resetPasswordSecret } from '../../../utils/utils.js';
 
 const signupRoute = '/api/v1/account/signup';
 const signinRoute = '/api/v1/account/signin';
@@ -59,7 +59,7 @@ async function enrollMfa(session: string): Promise<{ totp: OTPAuth.TOTP; recover
 
 async function issueResetToken(email: string): Promise<string> {
     const dbUser = await userService.getUserByEmail(email);
-    const token = jwt.sign({ user: email }, resetPasswordSecret(), { expiresIn: '10m' });
+    const token = jwt.sign({ user: email }, getPasswordResetSigningToken(), { expiresIn: '10m' });
     await userService.editUserPassword({ id: dbUser!.id, reset_password_token: token, hashed_password: dbUser!.hashed_password });
     return token;
 }
@@ -88,7 +88,7 @@ describe(`PUT ${resetPasswordRoute}`, () => {
         const oauthGrantId = `oauth-grant-${nanoid()}`;
         await insertOAuthSessionArtifact(oauthSessionId, dbUser!.id);
         await insertOAuthGrantArtifact(oauthGrantId, dbUser!.id);
-        const token = jwt.sign({ user: email }, resetPasswordSecret(), { expiresIn: '10m' });
+        const token = jwt.sign({ user: email }, getPasswordResetSigningToken(), { expiresIn: '10m' });
         await userService.editUserPassword({ id: dbUser!.id, reset_password_token: token, hashed_password: dbUser!.hashed_password });
 
         const previousBaseUrl = envs.NANGO_OAUTH_SERVER_BASE_URL;
@@ -220,6 +220,9 @@ describe(`PUT ${resetPasswordRoute}`, () => {
 
     it('should reset the password without an encryption key when OAuth is disabled', async () => {
         const { email } = await signupVerifiedUser();
+        const previousSigningToken = envs.NANGO_PASSWORD_RESET_SIGNING_TOKEN;
+        // Without an encryption key to derive it from, the signing token must be configured
+        envs.NANGO_PASSWORD_RESET_SIGNING_TOKEN = 'reset-signing-token';
         const token = await issueResetToken(email);
         const previousBaseUrl = envs.NANGO_OAUTH_SERVER_BASE_URL;
         envs.NANGO_OAUTH_SERVER_BASE_URL = undefined;
@@ -234,6 +237,7 @@ describe(`PUT ${resetPasswordRoute}`, () => {
         } finally {
             getEncryptionKey.mockRestore();
             envs.NANGO_OAUTH_SERVER_BASE_URL = previousBaseUrl;
+            envs.NANGO_PASSWORD_RESET_SIGNING_TOKEN = previousSigningToken;
         }
     });
 });

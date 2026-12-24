@@ -207,6 +207,9 @@ jobs:
 
             - name: Start the docker-compose stack
               if: env.CAN_RUN == 'true'
+              env:
+                  NANGO_SESSION_SIGNING_TOKEN: ci-session-signing-token
+                  NANGO_PASSWORD_RESET_SIGNING_TOKEN: ci-password-reset-signing-token
               run: |
                   docker compose up -d nango-db
                   # Over TCP: during initdb Postgres answers on its socket only, so a socket check passes too early.
