@@ -1596,6 +1596,7 @@
               "api-integrations/google-workspace-admin",
               "api-integrations/gorgias",
               "api-integrations/gorgias-basic",
+              "api-integrations/grades",
               "api-integrations/gradium",
               "api-integrations/grafana",
               "api-integrations/grafana-cloud-mcp",

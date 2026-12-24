@@ -22423,6 +22423,34 @@ giphy:
             example: Xq7L************************9mTz
             doc_section: '#step-1-create-an-api-key'
 
+grades:
+    display_name: Grades.com
+    categories:
+        - marketing
+    auth_mode: API_KEY
+    proxy:
+        base_url: https://app.grades.com/api/v1
+        headers:
+            authorization: Bearer ${apiKey}
+            accept: application/json
+        retry:
+            after:
+                - 'retry-after'
+        verification:
+            method: GET
+            endpoints:
+                - /companies
+    docs: https://nango.dev/docs/api-integrations/grades
+    docs_connect: https://nango.dev/docs/api-integrations/grades/connect
+    credentials:
+        apiKey:
+            type: string
+            title: API Key
+            description: Your Grades.com secret API key, created at https://my.grades.com/connect.
+            pattern: '^gk_live_\S+$'
+            example: gk_live_7Xq2****************p9Lm
+            doc_section: '#step-1-create-an-api-key'
+
 gradium:
     display_name: Gradium
     categories:
