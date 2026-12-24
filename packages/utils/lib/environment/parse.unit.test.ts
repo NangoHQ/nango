@@ -43,6 +43,24 @@ describe('parse', () => {
         expect(() => parseEnvs(ENVS, { SIGNUP_AD_CONTEXT_COOKIE_NAME: name })).toThrowError(/SIGNUP_AD_CONTEXT_COOKIE_NAME/);
     });
 
+    it('defaults the signing tokens to the admin key', () => {
+        expect(parseEnvs(ENVS, { NANGO_ADMIN_KEY: 'admin' })).toMatchObject({
+            NANGO_SESSION_SIGNING_TOKEN: 'admin',
+            NANGO_PASSWORD_RESET_SIGNING_TOKEN: 'admin'
+        });
+    });
+
+    it('prefers explicit signing tokens over the admin key', () => {
+        const envs = { NANGO_ADMIN_KEY: 'admin', NANGO_SESSION_SIGNING_TOKEN: 'session', NANGO_PASSWORD_RESET_SIGNING_TOKEN: 'reset' };
+        expect(parseEnvs(ENVS, envs)).toMatchObject(envs);
+    });
+
+    it.each([undefined, '', '   '])('leaves the signing tokens unset when nothing usable is configured (%j)', (value) => {
+        const res = parseEnvs(ENVS, { NANGO_ADMIN_KEY: value, NANGO_SESSION_SIGNING_TOKEN: value, NANGO_PASSWORD_RESET_SIGNING_TOKEN: value });
+        expect(res.NANGO_SESSION_SIGNING_TOKEN).toBeUndefined();
+        expect(res.NANGO_PASSWORD_RESET_SIGNING_TOKEN).toBeUndefined();
+    });
+
     it('parses the local Nango user id as a non-negative integer', () => {
         expect(parseEnvs(ENVS, { LOCAL_NANGO_USER_ID: '0' }).LOCAL_NANGO_USER_ID).toBe(0);
         expect(parseEnvs(ENVS, { LOCAL_NANGO_USER_ID: '1e2' }).LOCAL_NANGO_USER_ID).toBe(100);

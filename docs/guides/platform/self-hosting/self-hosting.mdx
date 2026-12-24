@@ -144,6 +144,8 @@ To install the free self-hosted version on a VM:
 ```bash
 mkdir nango && cd nango
 wget https://raw.githubusercontent.com/NangoHQ/nango/master/docker-compose.yaml
+echo "NANGO_SESSION_SIGNING_TOKEN=$(openssl rand -base64 32)" >> .env
+echo "NANGO_PASSWORD_RESET_SIGNING_TOKEN=$(openssl rand -base64 32)" >> .env
 docker-compose up -d
 ```
 
@@ -155,6 +157,8 @@ docker-compose rm -f
 docker-compose pull
 docker-compose up -d
 ```
+
+The server needs either `NANGO_ENCRYPTION_KEY`, or both `NANGO_SESSION_SIGNING_TOKEN` and `NANGO_PASSWORD_RESET_SIGNING_TOKEN`, to start. If your instance has no encryption key and predates the signing tokens, download the latest `docker-compose.yaml` and add both to `.env` before you update.
 
 The full configuration reference below (encryption, logs, Redis, hardening, and so on) also applies to a free self-hosted instance — see the [Self-Managed configuration reference](/guides/platform/self-hosting/self-managed#configuration-reference).
 

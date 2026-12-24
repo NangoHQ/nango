@@ -21,6 +21,11 @@ services:
         container_name: nango-server
         environment:
             - NANGO_ENCRYPTION_KEY
+            # Required unless NANGO_ENCRYPTION_KEY is set. Generate each with `openssl rand -base64 32`
+            - NANGO_SESSION_SIGNING_TOKEN
+            - NANGO_PASSWORD_RESET_SIGNING_TOKEN
+            # Deprecated: default for the two tokens above
+            - NANGO_ADMIN_KEY
             - NANGO_DB_USER
             - NANGO_DB_PASSWORD
             - NANGO_DB_HOST=${NANGO_DB_HOST:-nango-db}
