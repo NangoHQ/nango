@@ -314,6 +314,30 @@
       "destination": "/api-integrations/ashby"
     },
     {
+      "source": "/guides/self-hosting/free-self-hosting/configuration",
+      "destination": "/guides/platform/self-hosting/self-hosting#free-self-hosting"
+    },
+    {
+      "source": "/implementation-guides/syncs/implement-a-sync",
+      "destination": "/guides/syncs/sync-functions"
+    },
+    {
+      "source": "/implementation-guides/use-cases/tool-calling/overview",
+      "destination": "/guides/agent-sessions"
+    },
+    {
+      "source": "/reference/api/connect/sessions/reconnect",
+      "destination": "/reference/backend/http-api/connect/sessions/reconnect"
+    },
+    {
+      "source": "/implementation-guides/platform/implement-event-handler",
+      "destination": "/guides/platform/functions/event-functions"
+    },
+    {
+      "source": "/guides/proxy-requests",
+      "destination": "/guides/auth/proxy-requests"
+    },
+    {
       "source": "/guides/platform/migrations/migrate-to-zero-yaml",
       "destination": "/guides/platform/functions/functions-guide"
     },
