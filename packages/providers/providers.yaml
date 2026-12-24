@@ -39645,6 +39645,30 @@ provenexpert:
             example: 'M3A5NwykMKW1BRy6NRrxAwW2MzI3MxOmNRXzNzByMxW'
             doc_section: '#step-1-getting-your-credentials'
 
+proweblook:
+    display_name: ProWebLook
+    categories:
+        - marketing
+    auth_mode: API_KEY
+    proxy:
+        base_url: https://lookup.proweblook.com
+        query:
+            api_key: ${apiKey}
+        verification:
+            method: GET
+            endpoints:
+                - /api/v1/balance?service=phonevalidation
+    docs: https://nango.dev/docs/api-integrations/proweblook
+    docs_connect: https://nango.dev/docs/api-integrations/proweblook/connect
+    credentials:
+        apiKey:
+            type: string
+            title: API Key
+            description: The API key from your ProWebLook dashboard.
+            pattern: '^[A-Za-z0-9]+$'
+            example: 4f9c************************b27e
+            doc_section: '#step-1-copy-your-api-key'
+
 proxiedmail:
     display_name: ProxiedMail
     categories:
