@@ -1,0 +1,85 @@
+---
+title: 'ProWebLook'
+sidebarTitle: 'ProWebLook'
+description: 'Integrate your application with the ProWebLook API'
+---
+
+## 🚀 Quickstart
+
+Connect to ProWebLook with Nango and see data flow in 2 minutes.
+
+<Steps>
+    <Step id="create-integration" title="Create the integration">
+    In Nango ([free signup](https://app.nango.dev)), go to **Integrations** -> _Configure New Integration_ -> _ProWebLook_.
+    </Step>
+    <Step id="authorize-proweblook" title="Authorize ProWebLook">
+    Go to **Connections** -> _Add Test Connection_ -> _Authorize_, then enter your ProWebLook API key. Later, you'll let your users do the same directly from your app.
+    </Step>
+    <Step id="call-proweblook-api" title="Call the ProWebLook API">
+    Let's make your first request to the ProWebLook API to get your remaining phone validation credits. This request is free. Replace the placeholders below with your [Environment API key](/reference/backend/http-api/api-keys), integration ID, and connection ID:
+    <Tabs>
+        <Tab title="cURL">
+
+            ```bash
+            curl "https://api.nango.dev/proxy/api/v1/balance?service=phonevalidation" \
+              -H "Authorization: Bearer <NANGO-API-KEY>" \
+              -H "Provider-Config-Key: <INTEGRATION-ID>" \
+              -H "Connection-Id: <CONNECTION-ID>"
+            ```
+
+        </Tab>
+
+        <Tab title="Node">
+
+        Install Nango's backend SDK with `npm i @nangohq/node`. Then run:
+
+        ```typescript
+        import { Nango } from '@nangohq/node';
+
+        const nango = new Nango({ apiKey: '<NANGO-API-KEY>' });
+
+        const res = await nango.get({
+            endpoint: '/api/v1/balance',
+            params: { service: 'phonevalidation' },
+            providerConfigKey: '<INTEGRATION-ID>',
+            connectionId: '<CONNECTION-ID>'
+        });
+
+        console.log(res.data);
+        ```
+        </Tab>
+    </Tabs>
+
+    Or fetch credentials with the [Node SDK](/reference/backend/backend-sdk/node#get-a-connection-with-credentials) or [API](/reference/backend/http-api/connections/get).
+
+    ✅ You're connected! Check the **Logs** tab in Nango to inspect requests.
+    </Step>
+
+    <Step id="implement-in-app" title="Implement Nango in your app">
+        Follow our [quickstart](/getting-started/quickstart) to integrate Nango in your app.
+    </Step>
+</Steps>
+
+## 📚 ProWebLook integration guides
+
+- [How do I link my account?](/api-integrations/proweblook/connect)  
+Copy your ProWebLook API key from the dashboard to connect in the Connect UI.
+
+Official docs: [ProWebLook API reference](https://docs.proweblook.com/authentication)
+
+## 🧩 Pre-built syncs & tools for ProWebLook
+
+Explore Nango-provided tools in your dashboard. Extend and customize them to fit your needs.
+
+import PreBuiltUseCases from "/snippets/generated/proweblook/PreBuiltUseCases.mdx"
+
+<PreBuiltUseCases />
+
+## API gotchas
+
+- Nango sends the key as the `api_key` query parameter on every call. Endpoints that take a POST body expect `api_key` in the body instead; read it from the connection's credentials (`credentials.apiKey`). See [Authentication](https://docs.proweblook.com/authentication).
+- `GET /api/v1/balance` returns one product at a time, so `service` is required. It costs no credits. See [Check balance](https://docs.proweblook.com/api-reference/balance).
+- IP geolocation is on `https://ipapi.proweblook.com`, and search, social data and AI visibility are on `https://proweblook.com/api/v1`. Set `baseUrlOverride` to call them; both accept the same `api_key` query parameter.
+- For [email verification](https://docs.proweblook.com/api-reference/email-verification), check `status` before you read `verdict`. A catch-all domain returns `verdict: "unknown"` with `emailexist: true`.
+
+---
