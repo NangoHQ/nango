@@ -112,5 +112,6 @@ export function useAnalytics(input: Parameters<typeof isSessionRecordingAllowed>
 
 export function resetAnalytics() {
     sentAccountGroup = undefined;
-    posthog?.reset();
+    // `true` also regenerates the device ID, which PostHog otherwise keeps set to the signed-in user.
+    posthog?.reset(true);
 }

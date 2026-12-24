@@ -1,0 +1,69 @@
+---
+title: 'Set up ServiceNow webhooks with Nango'
+sidebarTitle: 'Webhooks'
+description: 'Send incident inserts and updates to a ServiceNow (Client Credentials) connection'
+---
+
+When you create or update an incident, a ServiceNow Business Rule sends a POST request to Nango. The URL selects the connection. Nango checks the password for that connection and uses the top-level `event` field to match subscriptions.
+
+## Set the connection password
+
+Generate a different password for each connection with `openssl rand -hex 32`. Save it in a password manager. You will also use it in ServiceNow.
+
+In Nango, get an **Environment API key** with the `environment:connections:update` scope from **Environment Settings > API Keys**. Set `NANGO_API_KEY` to this key on your backend.
+
+Replace the three placeholders and call [Edit connection metadata](/reference/backend/http-api/connections/update-metadata). This request keeps the other metadata fields. The command discards the response body because it contains the password.
+
+```bash
+curl --fail --silent --show-error --output /dev/null \
+  --request PATCH "https://api.nango.dev/connections/metadata" \
+  --header "Authorization: Bearer $NANGO_API_KEY" \
+  --header "Content-Type: application/json" \
+  --data '{
+    "provider_config_key": "<INTEGRATION-ID>",
+    "connection_id": "<CONNECTION-ID>",
+    "metadata": { "webhookSecret": "<WEBHOOK-SECRET>" }
+  }'
+```
+
+<Note>
+The ServiceNow handler reads only `metadata.webhookSecret` on the connection. The **Webhook secret** in the integration's **Settings** tab does not set this password. Keep API keys and OAuth credentials out of the webhook URL and password field.
+</Note>
+
+## Configure the outbound REST message
+
+1. In Nango, open the integration's **Settings** tab. Copy the **Webhook URL** and append `?nangoConnectionId=<URL-ENCODED-CONNECTION-ID>`. For example, use `?nangoConnectionId=tenant%3A123` for the connection ID `tenant:123`.
+2. In ServiceNow, go to **System Web Services > Outbound > REST Message**. Create a message named `Nango incidents` and set its endpoint to the full HTTPS URL from step 1.
+3. Select **Basic** for authentication. Set up a [Basic auth profile](https://www.servicenow.com/docs/r/api-reference/web-services/t_CreateABasicAuthProfile.html) with username `nango` and the password you saved for this connection.
+4. Save the message. Add an HTTP method named `post` with method **POST** and the same endpoint. Set authentication to **Inherit from parent**.
+
+## Send incident changes
+
+In **System Definition > Business Rules**, create an advanced rule on **Incident [incident]** in the same application scope as the REST message. Set **When** to **after**. Select **Insert** and **Update**.
+
+Set a filter so the rule sends only incidents that belong to this connection. Use a separate message, profile, and rule for each connection. Give each message a unique name and use that name in the script.
+
+Add this script to the rule. It uses [GlideRecord](https://www.servicenow.com/docs/r/api-reference/server-api-reference/c_GlideRecordAPI.html) to read the incident and [RESTMessageV2](https://www.servicenow.com/docs/r/api-reference/server-api-reference/c_RESTMessageV2API.html) to send the request asynchronously.
+
+```javascript
+(function executeRule(current) {
+    var request = new sn_ws.RESTMessageV2('Nango incidents', 'post');
+    request.setRequestHeader('Content-Type', 'application/json');
+    request.setRequestBody(JSON.stringify({
+        event: current.operation(),
+        table: current.getTableName(),
+        sys_id: current.getUniqueValue()
+    }));
+    request.executeAsync();
+})(current);
+```
+
+## Check delivery
+
+In a [sync function](/guides/syncs/realtime-syncs), set `webhookSubscriptions: ['insert', 'update']` and handle the payload in `onWebhook`. You can also [forward the events to your app](/guides/triggers/webhook-forwarding).
+
+Create a test incident that matches the filter. Then update it. Check **Logs** in Nango for the expected connection and function. Look for one `insert` and one `update` with the same `sys_id`.
+
+HTTP 200 confirms that Nango accepted the request. Check the function logs to confirm that the subscription matched. For HTTP 400, check the `nangoConnectionId` parameter. For HTTP 401, check the connection ID, username, and connection password.
+
+To stop deliveries, disable the Business Rule before you delete the connection.

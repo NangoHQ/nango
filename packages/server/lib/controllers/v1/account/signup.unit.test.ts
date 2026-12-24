@@ -1,8 +1,8 @@
 import crypto from 'node:crypto';
 
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { Err, Ok, roles } from '@nangohq/utils';
+import { Err, globalRoles, Ok } from '@nangohq/utils';
 
 import { envs } from '../../../env.js';
 import { signup } from './signup.js';
@@ -20,9 +20,11 @@ const {
     mockPbkdf2,
     mockCreateUser,
     mockSendVerificationEmail,
-    mockValidateInvitation
+    mockValidateInvitation,
+    mockHasEnvironmentRoles
 } = vi.hoisted(() => {
     return {
+        mockHasEnvironmentRoles: vi.fn(),
         mockAcceptInvitation: vi.fn(),
         mockGetInvitation: vi.fn(),
         mockGetPlan: vi.fn(),
@@ -65,19 +67,40 @@ vi.mock('@nangohq/utils', async () => {
     };
 });
 
+vi.mock('@nangohq/feature-flags', () => ({
+    getFlags: () => ({ hasEnvironmentRoles: mockHasEnvironmentRoles })
+}));
+
 vi.mock('../../../helpers/email.js', () => ({
     sendVerificationEmail: mockSendVerificationEmail
 }));
 
-const nonDefaultRole = roles.find((role) => role !== envs.DEFAULT_USER_ROLE);
+const nonDefaultRole = globalRoles.find((role) => role !== envs.DEFAULT_USER_ROLE);
 
 if (!nonDefaultRole) {
     throw new Error('Expected a non-default role for signup tests');
 }
 
+function signupRequest(body: Record<string, unknown>, headers: Record<string, string> = { 'user-agent': 'vitest' }): Request {
+    return {
+        body,
+        query: {},
+        headers,
+        route: { path: '/api/v1/account/signup' },
+        originalUrl: '/api/v1/account/signup',
+        header: vi.fn(),
+        login: vi.fn((_user: unknown, callback: (err?: Error) => void) => callback())
+    } as unknown as Request;
+}
+
 describe('signup', () => {
+    afterEach(() => {
+        envs.AUTH_SIGNUP_ALLOWED_EMAIL_DOMAINS = [];
+    });
+
     beforeEach(() => {
         vi.clearAllMocks();
+        envs.AUTH_SIGNUP_REQUIRE_USER_AGENT = false;
         mockAcceptInvitation.mockResolvedValue(undefined);
         mockPbkdf2.mockResolvedValue(Buffer.from('hashed-password'));
         mockGetAccountById.mockResolvedValue({ id: 7 });
@@ -105,6 +128,7 @@ describe('signup', () => {
         const req = {
             body: { email, name: 'Invited User', password: 'Password123!', token: invitationToken },
             query: {},
+            headers: { 'user-agent': 'vitest' },
             route: { path: '/api/v1/account/signup' },
             originalUrl: '/api/v1/account/signup',
             header: vi.fn(),
@@ -142,6 +166,37 @@ describe('signup', () => {
         expect(typeof payload?.data.uuid).toBe('string');
     });
 
+    it('refuses an invitation with environment roles while they are turned off for the team', async () => {
+        const invitationToken = crypto.randomUUID();
+        const email = 'invitee@example.com';
+        mockGetAccountById.mockResolvedValue({ id: 7, uuid: 'account-uuid' });
+        mockHasEnvironmentRoles.mockResolvedValue(false);
+        mockGetInvitation.mockResolvedValue({
+            token: invitationToken,
+            email,
+            account_id: 7,
+            role: null,
+            environment_roles: [{ role: 'environment_viewer', environments: 'production' }]
+        });
+
+        const req = {
+            body: { email, name: 'Invited User', password: 'Password123!', token: invitationToken },
+            query: {},
+            headers: { 'user-agent': 'vitest' },
+            header: vi.fn()
+        } as unknown as Request;
+        const status = vi.fn().mockReturnThis();
+        const send = vi.fn().mockReturnThis();
+
+        await signup(req, { status, send } as unknown as Response, vi.fn());
+
+        expect(mockHasEnvironmentRoles).toHaveBeenCalledWith('account-uuid');
+        expect(status).toHaveBeenCalledWith(403);
+        expect(send).toHaveBeenCalledWith({ error: expect.objectContaining({ code: 'feature_disabled' }) });
+        expect(mockAcceptInvitation).not.toHaveBeenCalled();
+        expect(mockCreateUser).not.toHaveBeenCalled();
+    });
+
     it('rejects an invitation used with a different email without consuming it', async () => {
         const invitationToken = crypto.randomUUID();
         const invitedEmail = 'invitee@example.com';
@@ -158,6 +213,7 @@ describe('signup', () => {
         const req = {
             body: { email: submittedEmail, name: 'Attacker', password: 'Password123!', token: invitationToken },
             query: {},
+            headers: { 'user-agent': 'vitest' },
             route: { path: '/api/v1/account/signup' },
             originalUrl: '/api/v1/account/signup',
             header: vi.fn(),
@@ -199,6 +255,7 @@ describe('signup', () => {
         const req = {
             body: { email, name: 'Admin', password: 'Password123!', token: invitationToken },
             query: {},
+            headers: { 'user-agent': 'vitest' },
             route: { path: '/api/v1/account/signup' },
             originalUrl: '/api/v1/account/signup',
             header: vi.fn(),
@@ -218,6 +275,7 @@ describe('signup', () => {
         const req = {
             body: { email: 'someone@1secmail.net', name: 'Someone', password: 'Password123!' },
             query: {},
+            headers: { 'user-agent': 'vitest' },
             route: { path: '/api/v1/account/signup' },
             originalUrl: '/api/v1/account/signup',
             header: vi.fn()
@@ -230,7 +288,7 @@ describe('signup', () => {
 
         expect(status).toHaveBeenCalledWith(400);
         const payload = send.mock.calls[0]?.[0] as { error: { code: string } } | undefined;
-        expect(payload?.error.code).toBe('disposable_email');
+        expect(payload?.error.code).toBe('email_domain_not_allowed');
         expect(mockGetUserByEmail).not.toHaveBeenCalled();
         expect(mockCreateAccount).not.toHaveBeenCalled();
         expect(mockCreateUser).not.toHaveBeenCalled();
@@ -244,6 +302,7 @@ describe('signup', () => {
         const req = {
             body: { email, name: 'Invited User', password: 'Password123!', token: invitationToken },
             query: {},
+            headers: { 'user-agent': 'vitest' },
             route: { path: '/api/v1/account/signup' },
             originalUrl: '/api/v1/account/signup',
             header: vi.fn(),
@@ -257,5 +316,105 @@ describe('signup', () => {
 
         expect(mockCreateUser).toHaveBeenCalledWith(expect.objectContaining({ email, account_id: 7 }));
         expect(status).toHaveBeenCalledWith(200);
+    });
+
+    describe.each([
+        { userAgent: 'no', headers: {} },
+        { userAgent: 'an empty', headers: { 'user-agent': '' } },
+        { userAgent: 'a blank', headers: { 'user-agent': '  ' } }
+    ])('with $userAgent user agent', ({ headers }) => {
+        it('signs up when AUTH_SIGNUP_REQUIRE_USER_AGENT is off', async () => {
+            const token = crypto.randomUUID();
+            const email = 'someone@example.com';
+            mockGetInvitation.mockResolvedValue({ token, email, account_id: 7, role: nonDefaultRole });
+            const status = vi.fn().mockReturnThis();
+            const send = vi.fn().mockReturnThis();
+
+            await signup(signupRequest({ email, name: 'Someone', password: 'Password123!', token }, headers), { status, send } as unknown as Response, vi.fn());
+
+            expect(mockCreateUser).toHaveBeenCalledWith(expect.objectContaining({ email, account_id: 7 }));
+            expect(status).toHaveBeenCalledWith(200);
+        });
+
+        it.each([
+            { kind: 'a new team', token: undefined },
+            { kind: 'an invited user', token: crypto.randomUUID() }
+        ])('refuses $kind when AUTH_SIGNUP_REQUIRE_USER_AGENT is on', async ({ token }) => {
+            envs.AUTH_SIGNUP_REQUIRE_USER_AGENT = true;
+            const email = 'someone@example.com';
+            mockGetInvitation.mockResolvedValue({ token, email, account_id: 7, role: nonDefaultRole });
+            const status = vi.fn().mockReturnThis();
+            const send = vi.fn().mockReturnThis();
+
+            await signup(signupRequest({ email, name: 'Someone', password: 'Password123!', token }, headers), { status, send } as unknown as Response, vi.fn());
+
+            expect(status).toHaveBeenCalledWith(400);
+            expect(send).toHaveBeenCalledExactlyOnceWith({
+                error: { code: 'error_creating_account', message: 'There was a problem creating the account. Please reach out to support.' }
+            });
+            expect(mockGetUserByEmail).not.toHaveBeenCalled();
+            expect(mockAcceptInvitation).not.toHaveBeenCalled();
+            expect(mockCreateAccount).not.toHaveBeenCalled();
+            expect(mockCreateUser).not.toHaveBeenCalled();
+        });
+    });
+
+    describe('with AUTH_SIGNUP_ALLOWED_EMAIL_DOMAINS', () => {
+        beforeEach(() => {
+            envs.AUTH_SIGNUP_ALLOWED_EMAIL_DOMAINS = ['example.com'];
+        });
+
+        it('rejects a new team from another domain before looking up the user', async () => {
+            const status = vi.fn().mockReturnThis();
+            const send = vi.fn().mockReturnThis();
+
+            await signup(
+                signupRequest({ email: 'someone@other.io', name: 'Someone', password: 'Password123!' }),
+                { status, send } as unknown as Response,
+                vi.fn()
+            );
+
+            // 400, as the signup form only shows the server's message for a 400.
+            expect(status).toHaveBeenCalledWith(400);
+            const payload = send.mock.calls[0]?.[0] as { error: { code: string } } | undefined;
+            expect(payload?.error.code).toBe('email_domain_not_allowed');
+            expect(mockGetUserByEmail).not.toHaveBeenCalled();
+            expect(mockCreateAccount).not.toHaveBeenCalled();
+            expect(mockCreateUser).not.toHaveBeenCalled();
+        });
+
+        it('lets a listed domain create a team, ignoring case', async () => {
+            // Stop right after the domain check: a null account ends the request with a 500.
+            mockCreateAccount.mockResolvedValue(null);
+            const status = vi.fn().mockReturnThis();
+            const send = vi.fn().mockReturnThis();
+
+            await signup(
+                signupRequest({ email: 'someone@Example.com', name: 'Someone', password: 'Password123!' }),
+                { status, send } as unknown as Response,
+                vi.fn()
+            );
+
+            expect(mockCreateAccount).toHaveBeenCalled();
+            const payload = send.mock.calls[0]?.[0] as { error: { code: string } } | undefined;
+            expect(payload?.error.code).toBe('error_creating_account');
+        });
+
+        it('still lets an invited user from another domain join', async () => {
+            const invitationToken = crypto.randomUUID();
+            const email = 'invitee@other.io';
+            mockGetInvitation.mockResolvedValue({ token: invitationToken, email, account_id: 7, role: nonDefaultRole });
+            const status = vi.fn().mockReturnThis();
+            const send = vi.fn().mockReturnThis();
+
+            await signup(
+                signupRequest({ email, name: 'Invited User', password: 'Password123!', token: invitationToken }),
+                { status, send } as unknown as Response,
+                vi.fn()
+            );
+
+            expect(mockCreateUser).toHaveBeenCalledWith(expect.objectContaining({ email, account_id: 7 }));
+            expect(status).toHaveBeenCalledWith(200);
+        });
     });
 });

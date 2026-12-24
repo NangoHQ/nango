@@ -1,6 +1,7 @@
 import tracer from 'dd-trace';
 
 import db from '@nangohq/database';
+import { getFlags } from '@nangohq/feature-flags';
 import {
     configService,
     connectionService,
@@ -17,7 +18,7 @@ import {
     syncManager
 } from '@nangohq/shared';
 import { Err, isHosted, Ok, report } from '@nangohq/utils';
-import { sendAuth as sendAuthWebhook } from '@nangohq/webhooks';
+import { buildAuthBody, getAuthDeliveryTargets, sendAuth as sendAuthWebhook, webhookDeliveriesService } from '@nangohq/webhooks';
 
 import { envs } from '../env.js';
 import * as agentGettingStartedService from '../services/agentGettingStarted.service.js';
@@ -27,6 +28,7 @@ import executeVerificationScript from './connection/credentials-verification-scr
 import { postConnectionCreation } from './connection/on/post-connection-creation.js';
 import postConnection from './connection/post-connection.js';
 
+import type { Knex } from '@nangohq/database';
 import type { LogContext, LogContextGetter, LogContextStateless } from '@nangohq/logs';
 import type { Config } from '@nangohq/shared';
 import type {
@@ -34,6 +36,7 @@ import type {
     ApplicationConstructedProxyConfiguration,
     BasicApiCredentials,
     ConnectionConfig,
+    ConnectionUpsertResponse,
     DBConnection,
     DBConnectionDecrypted,
     DBEnvironment,
@@ -43,11 +46,13 @@ import type {
     IntegrationConfig,
     InternalProxyConfiguration,
     JwtCredentials,
+    NangoAuthWebhookBodyBase,
     Provider,
     RecentlyCreatedConnection,
     RecentlyFailedConnection,
     SignatureCredentials,
-    TbaCredentials
+    TbaCredentials,
+    WebhookDeliveryEventType
 } from '@nangohq/types';
 import type { Result } from '@nangohq/utils';
 import type { Span } from 'dd-trace';
@@ -100,7 +105,16 @@ export const connectionCreated = async (
     account: DBTeam,
     providerConfig: IntegrationConfig,
     logContextGetter: LogContextGetter,
-    options: { initiateSync?: boolean; runPostConnectionScript?: boolean } = { initiateSync: true, runPostConnectionScript: true }
+    {
+        initiateSync = true,
+        runPostConnectionScript = true,
+        webhookQueued = false
+    }: {
+        initiateSync?: boolean;
+        runPostConnectionScript?: boolean;
+        /** The webhook of a creation was written with the connection. It is released from here, not sent. */
+        webhookQueued?: boolean;
+    } = {}
 ): Promise<void> => {
     const { connection, environment, auth_mode, endUser, operation } = createdConnectionPayload;
 
@@ -112,12 +126,12 @@ export const connectionCreated = async (
         report(new Error('connection_created_clear_auth_error_failed', { cause: err }), { id: connection.id });
     }
 
-    if (options.runPostConnectionScript === true) {
+    if (runPostConnectionScript) {
         await postConnection(createdConnectionPayload, providerConfig.provider, logContextGetter);
         await postConnectionCreation(createdConnectionPayload, providerConfig.provider, logContextGetter);
     }
 
-    if (options.initiateSync === true && !isHosted) {
+    if (initiateSync && !isHosted) {
         await syncManager.createSyncForConnection({ connectionId: connection.id, syncVariant: 'base', logContextGetter, orchestrator });
 
         const result = await connectionService.ensureFunctionInstances({ connection, orchestrator });
@@ -126,7 +140,15 @@ export const connectionCreated = async (
         }
     }
 
-    const webhookSettings = await externalWebhookService.get(environment.id);
+    const queued = webhookQueued && operation === 'creation';
+    if (queued) {
+        const released = await webhookDeliveriesService.releasePending(db.knex, { environmentId: environment.id, connectionId: connection.id });
+        if (released.isErr()) {
+            report(new Error('connection_created_webhook_release_failed', { cause: released.error }), { id: connection.id });
+        }
+    }
+
+    const webhookSettings = queued ? null : await externalWebhookService.get(environment.id);
 
     if (webhookSettings) {
         const webhookSigningKey = await customerKeyService.getWebhookSigningKeyForEnv(db.knex, environment.id);
@@ -195,6 +217,137 @@ export const connectionCreationFailed = async (
         }
     }
 };
+
+/**
+ * Returns what writes the "connection created" webhook, to be called in the transaction that upserts the connection,
+ * or nothing when at-least-once webhooks are off for the account. It writes nothing when the connection already existed.
+ * The delivery is offloaded to a worker.
+ */
+export const prepareConnectionCreatedWebhook = async ({
+    account,
+    environment,
+    providerConfig,
+    auth_mode,
+    endUser
+}: Pick<RecentlyCreatedConnection, 'environment' | 'auth_mode' | 'endUser'> & {
+    account: DBTeam;
+    providerConfig: IntegrationConfig;
+}): Promise<((trx: Knex, upserted: (ConnectionUpsertResponse | undefined)[]) => Promise<void>) | undefined> => {
+    if (!(await getFlags().isAtLeastOnceWebhooksEnabled(account.uuid))) {
+        return;
+    }
+
+    // Read before the transaction to keep it short. A change of the settings made in between is not seen.
+    const webhookSettings = await externalWebhookService.get(environment.id);
+
+    return async (trx, [upserted]) => {
+        if (!webhookSettings || upserted?.operation !== 'creation') {
+            return;
+        }
+        const { connection } = upserted;
+
+        const targets = getAuthDeliveryTargets({ webhookSettings, webhookUrlOverride: connection.webhook_url_override, operation: 'creation' });
+        if (targets.length === 0) {
+            return;
+        }
+
+        await queueAuthWebhook(trx, {
+            eventType: 'connection.created',
+            account,
+            environment,
+            connection,
+            providerConfig,
+            targets,
+            body: buildAuthBody({ connection, environment, auth_mode, operation: 'creation', endUser, providerConfig }),
+            occurredAt: connection.created_at,
+            state: 'pending'
+        });
+    };
+};
+
+/**
+ * Returns what writes the "connection deleted" webhook, to be called in the transaction that deletes the connection,
+ * or nothing when the environment does not send it. The delivery is offloaded to a worker.
+ */
+export const prepareConnectionDeletedWebhook = async ({
+    connection,
+    environment,
+    account
+}: {
+    connection: DBConnectionDecrypted;
+    environment: DBEnvironment;
+    account: DBTeam;
+}): Promise<((trx: Knex, props: { deletedAt: Date }) => Promise<void>) | undefined> => {
+    // Read before the transaction to keep it short. A change of the settings made in between is not seen.
+    const webhookSettings = await externalWebhookService.get(environment.id);
+    if (!webhookSettings) {
+        return;
+    }
+
+    const targets = getAuthDeliveryTargets({ webhookSettings, webhookUrlOverride: connection.webhook_url_override, operation: 'deletion' });
+    if (targets.length === 0) {
+        return;
+    }
+
+    const providerConfig = (await configService.getProviderConfig(connection.provider_config_key, environment.id, db.knex)) ?? undefined;
+    const provider = providerConfig && getProvider(providerConfig.provider);
+    const body = buildAuthBody({ connection, environment, auth_mode: provider?.auth_mode ?? 'unknown', operation: 'deletion', providerConfig });
+
+    return async (trx, { deletedAt }) => {
+        await queueAuthWebhook(trx, {
+            eventType: 'connection.deleted',
+            account,
+            environment,
+            connection,
+            providerConfig,
+            targets,
+            body,
+            occurredAt: deletedAt,
+            state: 'waiting'
+        });
+    };
+};
+
+async function queueAuthWebhook(
+    trx: Knex,
+    {
+        eventType,
+        account,
+        environment,
+        connection,
+        providerConfig,
+        targets,
+        body,
+        occurredAt,
+        state
+    }: {
+        eventType: WebhookDeliveryEventType;
+        account: DBTeam;
+        environment: DBEnvironment;
+        connection: Pick<DBConnection, 'id' | 'connection_id'>;
+        providerConfig: IntegrationConfig | undefined;
+        targets: string[];
+        body: NangoAuthWebhookBodyBase;
+        occurredAt: Date;
+        state: 'pending' | 'waiting';
+    }
+): Promise<void> {
+    const created = await webhookDeliveriesService.create(trx, {
+        eventType,
+        accountId: account.id,
+        environmentId: environment.id,
+        targets,
+        payload: { ...body, success: true, occurredAt: occurredAt.toISOString() },
+        state,
+        eventContext: {
+            connection: { id: connection.id, name: connection.connection_id },
+            ...(providerConfig?.id && { integration: { id: providerConfig.id, name: providerConfig.unique_key, provider: providerConfig.provider } })
+        }
+    });
+    if (created.isErr()) {
+        throw created.error;
+    }
+}
 
 export const connectionDeleted = async ({
     connection,

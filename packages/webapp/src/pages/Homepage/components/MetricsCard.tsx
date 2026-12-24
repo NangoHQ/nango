@@ -82,7 +82,7 @@ export const MetricsCard: React.FC<MetricsCardProps> = ({ env, feature, days, su
                 </div>
             </header>
             {view !== 'compact' && (
-                <div className={cn('grid', view === 'two-up' ? 'grid-cols-2' : 'grid-cols-4')}>
+                <div className={cn('grid', view === 'two-up' ? 'grid-cols-2 [&>*:nth-child(2n)]:border-r-0' : 'grid-cols-4 [&>*:nth-child(4n)]:border-r-0')}>
                     <StatTile label={`Total ${feature.unit}`} value={formatCount(summary.total)} note={`Last ${metricsDays} days`} to={rangeUrl()} />
                     <StatTile
                         label="Succeeded"

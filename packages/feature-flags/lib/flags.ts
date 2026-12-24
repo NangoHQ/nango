@@ -102,6 +102,10 @@ export function buildFlags(client: FeatureFlagsClient) {
         allowUnauthorizedAirtableWebhook(accountUuid: string) {
             return client.isEnabled('allow-unauthorized-airtable-webhook', { targetingKey: accountUuid, accountUuid }, false);
         },
+        /** Whether this account can assign environment roles. Default `false`. */
+        hasEnvironmentRoles(accountUuid: string) {
+            return client.isEnabled('environment-roles', { targetingKey: accountUuid, accountUuid }, false);
+        },
         isAgentPlaygroundEnabled(accountUuid: string) {
             return client.isEnabled('agent-playground', { targetingKey: accountUuid, accountUuid }, false);
         },
@@ -146,6 +150,13 @@ export function buildFlags(client: FeatureFlagsClient) {
          */
         isGithubAppConnectionCredentialsEnabled() {
             return client.isEnabled('github-app-connection-credentials', {}, false);
+        },
+        /**
+         * Whether the "connection created" and "connection deleted" webhooks of this account are written with the
+         * connection change and retried for 24 hours, instead of sent once by the request. Default `false`.
+         */
+        isAtLeastOnceWebhooksEnabled(accountUuid: string) {
+            return client.isEnabled('at-least-once-webhooks', { targetingKey: accountUuid, accountUuid }, false);
         },
         /**
          * Whether writes also go to the ClickHouse cluster named by `CLICKHOUSE_MIRROR_URL`. Global. Default `true`;

@@ -201,6 +201,7 @@ import { catalogCodeRateLimit } from './middleware/catalogCodeRateLimit.middlewa
 import { jsonContentTypeMiddleware } from './middleware/json.middleware.js';
 import { rateLimiterMiddleware } from './middleware/ratelimit.middleware.js';
 import { isAllowedWebCorsOrigin } from './utils/cors.js';
+import { getPasswordResetSigningToken } from './utils/signingTokens.js';
 
 import type { Request, RequestHandler, Response } from 'express';
 
@@ -256,6 +257,9 @@ web.use(express.urlencoded({ extended: true, limit: bodyLimit }));
 
 // --- No auth
 if (flagHasAuth) {
+    // Fail at startup rather than on the first password reset
+    getPasswordResetSigningToken();
+
     web.route('/account/signup').post(rateLimiterMiddleware, auditAuthSignup, signup);
     web.route('/account/logout').post(rateLimiterMiddleware, auditAuthLogout, postLogout);
     web.route('/account/signin').post(rateLimiterMiddleware, validateSigninRequest, auditAuthLogin, authenticateLocalSignin, signin);
@@ -345,7 +349,7 @@ web.route('/environment/webhook-signing-key/rotate').post(
     postRotateWebhookSigningKey
 );
 
-web.route('/environment/hmac').get(webAuth, environmentController.getHmacDigest.bind(environmentController));
+web.route('/environment/hmac').get(webAuth, can('environment:connections:update'), environmentController.getHmacDigest.bind(environmentController));
 web.route('/environment/admin-auth').get(webAuth, can('environment:settings:update'), environmentController.getAdminAuthInfo.bind(environmentController));
 
 // Connect

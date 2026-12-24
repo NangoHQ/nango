@@ -6,19 +6,7 @@ import db from '@nangohq/database';
 import { getFlags } from '@nangohq/feature-flags';
 import { jwtHeaderAlg } from '@nangohq/internal-auth';
 import { accountService, environmentService, errorManager, ErrorSourceEnum, getPlan, isSandboxApiKey, LogActionEnum, userService } from '@nangohq/shared';
-import {
-    Err,
-    flagHasPlan,
-    getLogger,
-    isBasicAuthEnabled,
-    isCloud,
-    isTest,
-    metrics,
-    Ok,
-    stringifyError,
-    stringTimingSafeEqual,
-    tagTraceUser
-} from '@nangohq/utils';
+import { Err, flagHasPlan, getLogger, isBasicAuthEnabled, isTest, metrics, Ok, stringifyError, stringTimingSafeEqual, tagTraceUser } from '@nangohq/utils';
 
 import { envs } from '../env.js';
 import { agentSessionTokenSchema, connectSessionTokenPrefix, connectSessionTokenSchema } from '../helpers/validation.js';
@@ -78,7 +66,7 @@ const ignoreEnvPaths = [
 ];
 
 export class AccessMiddleware {
-    private async validateApiKey(secret: string, opts: { isScript: boolean }): Promise<Result<ApiKeyContext>> {
+    private async validateApiKey(secret: string, opts: { isScript: boolean; ip: string | undefined }): Promise<Result<ApiKeyContext>> {
         const isSandboxApiKeyToken = isSandboxApiKey(secret);
 
         if (!keyRegex.test(secret) && !isSandboxApiKeyToken) {
@@ -86,7 +74,7 @@ export class AccessMiddleware {
         }
 
         const accountContext = await accountService.getAccountContextByApiKey(
-            isSandboxApiKeyToken || !opts.isScript ? { secretKey: secret } : { internalSecretKey: secret }
+            isSandboxApiKeyToken || !opts.isScript ? { secretKey: secret, ip: opts.ip } : { internalSecretKey: secret }
         );
         if (!accountContext) {
             return Err('unknown_account');
@@ -161,7 +149,7 @@ export class AccessMiddleware {
             }
 
             const isScript = req.get('Nango-Is-Script') === 'true';
-            const result = await this.validateApiKey(secret, { isScript });
+            const result = await this.validateApiKey(secret, { isScript, ip: req.ip });
             if (result.isErr()) {
                 return Err(result.error);
             }
@@ -530,7 +518,7 @@ export class AccessMiddleware {
                     return;
                 }
 
-                const apiKeyResult = await this.validateApiKey(token, { isScript: false });
+                const apiKeyResult = await this.validateApiKey(token, { isScript: false, ip: req.ip });
                 if (apiKeyResult.isErr()) {
                     errorManager.errRes(res, apiKeyResult.error.message);
                     return;
@@ -677,7 +665,7 @@ export class AccessMiddleware {
                 return;
             }
 
-            const result = await this.validateApiKey(secret, { isScript: false });
+            const result = await this.validateApiKey(secret, { isScript: false, ip: req.ip });
             if (result.isErr()) {
                 errorManager.errRes(res, result.error.message);
                 return;
@@ -690,35 +678,6 @@ export class AccessMiddleware {
             console.error(err);
             res.status(401).send({ error: { code: 'unauthorized' } });
         }
-    }
-
-    admin(req: Request, res: Response, next: NextFunction) {
-        if (!isCloud) {
-            errorManager.errRes(res, 'only_nango_cloud');
-            return;
-        }
-
-        const adminKey = process.env['NANGO_ADMIN_KEY'];
-
-        if (!adminKey) {
-            errorManager.errRes(res, 'admin_key_configuration');
-            return;
-        }
-
-        const authorizationHeader = req.get('authorization');
-
-        if (!authorizationHeader) {
-            errorManager.errRes(res, 'missing_auth_header');
-            return;
-        }
-
-        const candidateKey = authorizationHeader.split('Bearer ').pop();
-        if (candidateKey !== adminKey) {
-            errorManager.errRes(res, 'invalid_admin_key');
-            return;
-        }
-
-        next();
     }
 
     internal(req: Request, res: Response, next: NextFunction) {

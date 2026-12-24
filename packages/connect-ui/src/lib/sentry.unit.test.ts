@@ -31,7 +31,7 @@ describe('scrubEvent', () => {
                 { category: 'console', message: TOKEN }
             ],
             extra: { __serialized__: { token: TOKEN } },
-            user: { ip_address: '1.2.3.4' },
+            user: { id: 'visit', ip_address: '1.2.3.4', email: 'end-user@example.com', username: 'end-user' },
             contexts: { trace: { trace_id: 't', span_id: 's' }, state: { state: { type: 'zustand', value: { sessionToken: TOKEN } } } },
             server_name: 'end-user-host'
         };
@@ -39,12 +39,12 @@ describe('scrubEvent', () => {
         const scrubbed = scrubEvent(event);
 
         expect(JSON.stringify(scrubbed)).not.toContain(TOKEN);
-        expect(scrubbed.request).toEqual({ url: 'https://connect.nango.dev/', headers: { Referer: 'https://customer.example.com' } });
+        expect(scrubbed.request).toEqual({ url: 'https://connect.nango.dev/', headers: { Referer: 'https://customer.example.com', 'User-Agent': 'ua' } });
         expect(scrubbed.exception?.values?.[0]?.value).toBe('Failed loading /connect/session and https://connect.nango.dev/');
         expect(scrubbed.exception?.values?.[1]?.value).toBe('Failed to fetch');
         expect(scrubbed.message).toBe('Request to https://connect.nango.dev/ failed');
         expect(scrubbed.extra).toBeUndefined();
-        expect(scrubbed.user).toBeUndefined();
+        expect(scrubbed.user).toEqual({ id: 'visit' });
         expect(scrubbed.server_name).toBeUndefined();
         expect(scrubbed.contexts).toEqual({ trace: { trace_id: 't', span_id: 's' } });
         expect(scrubbed.breadcrumbs).toHaveLength(2);

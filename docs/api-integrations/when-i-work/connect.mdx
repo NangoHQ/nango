@@ -1,0 +1,44 @@
+---
+title: 'When I Work - How do I link my account?'
+sidebarTitle: 'When I Work'
+---
+
+## Overview
+
+To connect with When I Work, you need:
+
+1. **Developer Key** - the private developer key (W-Key) When I Work issues for API access.
+2. **Email** - the email of the When I Work user the integration logs in as.
+3. **Password** - that user's password.
+
+Nango exchanges these for a token that lasts 7 days and logs in again when it expires.
+
+## Prerequisites
+
+- A When I Work account on a plan that includes API access. [Contact When I Work](https://help.wheniwork.com/articles/getting-access-to-the-when-i-work-api-computer/) to confirm your plan is eligible.
+- Admin level access to that account, which is required to get a developer key.
+
+## Instructions
+
+### Step 1: Get your developer key
+
+When I Work issues developer keys on request.
+
+1. Gather the details for your Access Request: the company using When I Work, the When I Work admin's name, the developer's contact name, email, and phone number, and the intended use.
+2. Send them to When I Work by email, as described in [Getting access to the When I Work API](https://help.wheniwork.com/articles/getting-access-to-the-when-i-work-api-computer/).
+3. When I Work sends you your private developer key. Store it securely.
+
+### Step 2: Choose the user to log in as
+
+1. Choose the When I Work user the integration should act as.
+2. Note that user's **Email** and **Password**.
+
+### Step 3: Enter your credentials in the Connect UI
+
+1. Open the form where you need to authenticate with When I Work.
+2. Enter your **Developer Key**, **Email**, and **Password**.
+3. Click **Connect**. Nango logs in to When I Work with these credentials, so a wrong developer key, email, or password is rejected.
+
+<img src="/api-integrations/when-i-work/form.png" alt="Nango Connect UI form for entering a When I Work developer key, email, and password" style={{maxWidth: "450px" }}/>
+
+You are now connected to When I Work.

@@ -15,6 +15,7 @@ export interface WindowEnv {
     publicLogoDevKey: string;
     publicStripeKey: string;
     publicPlainAppId: string;
+    publicAwsWafUrl: string;
     isCloud: boolean;
     isHosted: boolean;
     isEnterprise: boolean;
