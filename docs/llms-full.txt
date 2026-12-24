@@ -7234,7 +7234,13 @@ docker-compose pull
 docker-compose up -d
 ```
 
-The server needs either `NANGO_ENCRYPTION_KEY`, or both `NANGO_SESSION_SIGNING_TOKEN` and `NANGO_PASSWORD_RESET_SIGNING_TOKEN`, to start. If your instance has no encryption key and predates the signing tokens, download the latest `docker-compose.yaml` and add both to `.env` before you update.
+The server needs either `NANGO_ENCRYPTION_KEY`, or both `NANGO_SESSION_SIGNING_TOKEN` and `NANGO_PASSWORD_RESET_SIGNING_TOKEN`, to start. Existing instances can also keep using the deprecated `NANGO_ADMIN_KEY`.
+
+If your instance has no encryption key, add both signing tokens to `.env` before you update, unless `NANGO_ADMIN_KEY` is already there. Then replace your Compose file with the latest one, which passes these variables to the server. This overwrites the file, so reapply any changes you made to it:
+
+```bash
+wget -O docker-compose.yaml https://raw.githubusercontent.com/NangoHQ/nango/master/docker-compose.yaml
+```
 
 The full configuration reference below (encryption, logs, Redis, hardening, and so on) also applies to a free self-hosted instance — see the [Self-Managed configuration reference](/guides/platform/self-hosting/self-managed#configuration-reference).
 

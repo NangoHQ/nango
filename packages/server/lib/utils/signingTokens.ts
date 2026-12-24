@@ -23,7 +23,8 @@ export function getPasswordResetSigningToken(): string {
 
 /**
  * The configured token, else a sub-key of the data encryption key, which is stable across restarts
- * and replicas. Throws when neither is available.
+ * and replicas. Throws when neither is available. The deprecated NANGO_ADMIN_KEY is already applied
+ * as a default for both tokens when the env vars are parsed (see ENVS in @nangohq/utils).
  */
 function resolveSigningToken(name: SigningTokenName): string {
     const token = envs[name];
