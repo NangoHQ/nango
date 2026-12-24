@@ -17027,6 +17027,7 @@ Use these slugs to construct provider-specific docs URLs only when needed.
 | `mailersend` | MailerSend | API_KEY | [docs](https://nango.dev/docs/api-integrations/mailersend.md) | [connect](https://nango.dev/docs/api-integrations/mailersend/connect.md) |  | communication, marketing |
 | `mailgun` | Mailgun | BASIC | [docs](https://nango.dev/docs/api-integrations/mailgun.md) | [connect](https://nango.dev/docs/api-integrations/mailgun/connect.md) |  | marketing |
 | `mailjet` | Mailjet | BASIC | [docs](https://nango.dev/docs/api-integrations/mailjet.md) | [connect](https://nango.dev/docs/api-integrations/mailjet/connect.md) |  | marketing |
+| `mailmanapi` | MailmanAPI | API_KEY | [docs](https://nango.dev/docs/api-integrations/mailmanapi.md) | [connect](https://nango.dev/docs/api-integrations/mailmanapi/connect.md) |  | communication, legal |
 | `mails-so` | Mails.so | API_KEY | [docs](https://nango.dev/docs/api-integrations/mails-so.md) | [connect](https://nango.dev/docs/api-integrations/mails-so/connect.md) |  | marketing |
 | `mailslurp` | MailSlurp | API_KEY | [docs](https://nango.dev/docs/api-integrations/mailslurp.md) | [connect](https://nango.dev/docs/api-integrations/mailslurp/connect.md) |  | communication |
 | `mailtrap` | Mailtrap | API_KEY | [docs](https://nango.dev/docs/api-integrations/mailtrap.md) | [connect](https://nango.dev/docs/api-integrations/mailtrap/connect.md) |  | communication, marketing |
