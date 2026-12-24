@@ -6618,6 +6618,46 @@ blazemeter:
             pattern: '^[0-9a-f]{72}$'
             doc_section: '#step-2-copy-the-api-key-id-and-secret'
 
+blindpay:
+    display_name: BlindPay
+    categories:
+        - payment
+    auth_mode: API_KEY
+    proxy:
+        base_url: https://api.blindpay.com
+        headers:
+            authorization: Bearer ${apiKey}
+        retry:
+            after:
+                - 'retry-after'
+        paginate:
+            type: cursor
+            cursor_path_in_response: pagination.next_page
+            cursor_name_in_request: starting_after
+            response_path: data
+            limit_name_in_request: limit
+        verification:
+            method: GET
+            endpoints:
+                - /v1/instances/${connectionConfig.instanceId}
+    docs: https://nango.dev/docs/api-integrations/blindpay
+    docs_connect: https://nango.dev/docs/api-integrations/blindpay/connect
+    connection_config:
+        instanceId:
+            type: string
+            title: Instance ID
+            description: The ID of your BlindPay instance.
+            example: in_000000000000
+            pattern: '^in_[A-Za-z0-9_-]+$'
+            order: 1
+            doc_section: '#step-1-find-your-instance-id'
+    credentials:
+        apiKey:
+            type: string
+            title: API Key
+            description: The API key of your BlindPay instance.
+            doc_section: '#step-2-create-an-api-key'
+
 bliro:
     display_name: Bliro
     categories:
