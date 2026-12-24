@@ -7234,9 +7234,9 @@ docker-compose pull
 docker-compose up -d
 ```
 
-The server needs either `NANGO_ENCRYPTION_KEY`, or both `NANGO_SESSION_SIGNING_TOKEN` and `NANGO_PASSWORD_RESET_SIGNING_TOKEN`, to start. Existing instances can also keep using the deprecated `NANGO_ADMIN_KEY`.
+The server needs either `NANGO_ENCRYPTION_KEY`, or both `NANGO_SESSION_SIGNING_TOKEN` and `NANGO_PASSWORD_RESET_SIGNING_TOKEN`, to start. Existing instances can also keep using the deprecated `NANGO_ADMIN_KEY`. None of these is needed to start with `FLAG_AUTH_ENABLED=false`.
 
-If your instance has no encryption key, add both signing tokens to `.env` before you update, unless `NANGO_ADMIN_KEY` is already there. Then replace your Compose file with the latest one, which passes these variables to the server. This overwrites the file, so reapply any changes you made to it:
+If your instance has login enabled and no encryption key, add both signing tokens to `.env` before you update, unless `NANGO_ADMIN_KEY` is already there. Then replace your Compose file with the latest one, which passes these variables to the server. This overwrites the file, so reapply any changes you made to it:
 
 ```bash
 wget -O docker-compose.yaml https://raw.githubusercontent.com/NangoHQ/nango/master/docker-compose.yaml
@@ -7696,7 +7696,7 @@ Set one object store. On AWS, set `AWS_INTEGRATIONS_BUCKET_NAME`. On Google Clou
 </Note>
 
 <Note>
-`NANGO_ADMIN_KEY` is deprecated. `NANGO_SESSION_SIGNING_TOKEN` and `NANGO_PASSWORD_RESET_SIGNING_TOKEN` default to its value when they are not set, then to a value derived from the encryption key. With none of these, the server does not start. Changing the session signing token signs everyone out of the dashboard.
+`NANGO_ADMIN_KEY` is deprecated. `NANGO_SESSION_SIGNING_TOKEN` and `NANGO_PASSWORD_RESET_SIGNING_TOKEN` default to its value when they are not set, then to a value derived from the encryption key. With none of these, the server does not start, unless `FLAG_AUTH_ENABLED=false`, where neither token is needed. Changing the session signing token signs everyone out of the dashboard.
 </Note>
 
 <Tip>
