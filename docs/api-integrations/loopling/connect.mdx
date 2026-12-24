@@ -1,0 +1,44 @@
+---
+title: 'loopling - How do I link my account?'
+sidebarTitle: 'loopling'
+---
+
+## Overview
+
+To authenticate with loopling, you need:
+
+1. **API Key** — a loopling API key.
+
+This guide will show you how to create one.
+
+### Prerequisites
+
+- A loopling account. A key needs one completed top-up, which you can make in Step 1 below.
+
+### Step 1: Create an API key
+
+1. Open [API keys](https://loopling.ai/developers/keys) and click **Sign in**. You can use Google or a link sent to your email.
+
+<img src="/api-integrations/loopling/sign_in.png" alt="loopling API keys page with the Sign in button"/>
+
+2. If the account has no top-up yet, click **Add $10** (or **Other amounts**) and complete the payment.
+
+<img src="/api-integrations/loopling/add_funds.png" alt="loopling API keys page with the Add funds step and its button"/>
+
+3. Click **Create key**, enter a name (for example, `nango-integration`), and click **Create**. The spending limit is optional.
+
+<img src="/api-integrations/loopling/name_key_dialog.png" alt="loopling New key dialog with a name and the Create button"/>
+
+4. Click **Copy** and store the key somewhere safe. It starts with `lpl_` and is shown only once. Then click **I've saved it**.
+
+<img src="/api-integrations/loopling/copy_api_key.png" alt="loopling dialog with the new API key and the Copy button"/>
+
+### Step 2: Enter your API key in the Connect UI
+
+1. Open the form where you need to authenticate with loopling.
+2. Enter your API key in the **API Key** field.
+3. Submit the form, and you should be successfully authenticated.
+
+<img src="/api-integrations/loopling/form.png" alt="loopling connection form in the Nango Connect UI" style={{maxWidth: "450px" }}/>
+
+You are now connected to loopling.
