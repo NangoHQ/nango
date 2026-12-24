@@ -1298,7 +1298,7 @@ const ENVS_SHAPE = z.object({
     // Deprecated: use NANGO_METRICS_HIGH_CARDINALITY_DIMENSIONS={"providerConfigKey": true}
     NANGO_METRICS_INCLUDE_PROVIDER_CONFIG_KEY: z.stringbool().optional().default(false),
     NANGO_METRICS_HIGH_CARDINALITY_DIMENSIONS: highCardinalityDimensionsSchema,
-    // Signs the dashboard session cookie. When unset, the server derives it from the encryption key, and refuses to start without either.
+    // Signs the dashboard session cookie. When unset, the server derives it from the encryption key, and refuses to start without either when auth is enabled.
     NANGO_SESSION_SIGNING_TOKEN: signingTokenSchema,
     // Signs password reset links. Same fallback, only needed when auth is enabled.
     NANGO_PASSWORD_RESET_SIGNING_TOKEN: signingTokenSchema,

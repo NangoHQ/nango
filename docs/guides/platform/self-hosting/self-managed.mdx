@@ -299,7 +299,7 @@ Set one object store. On AWS, set `AWS_INTEGRATIONS_BUCKET_NAME`. On Google Clou
 </Note>
 
 <Note>
-`NANGO_ADMIN_KEY` is deprecated. `NANGO_SESSION_SIGNING_TOKEN` and `NANGO_PASSWORD_RESET_SIGNING_TOKEN` default to its value when they are not set, then to a value derived from the encryption key. With none of these, the server does not start. Changing the session signing token signs everyone out of the dashboard.
+`NANGO_ADMIN_KEY` is deprecated. `NANGO_SESSION_SIGNING_TOKEN` and `NANGO_PASSWORD_RESET_SIGNING_TOKEN` default to its value when they are not set, then to a value derived from the encryption key. With none of these, the server does not start, unless `FLAG_AUTH_ENABLED=false`, where neither token is needed. Changing the session signing token signs everyone out of the dashboard.
 </Note>
 
 <Tip>
