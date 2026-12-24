@@ -7674,8 +7674,8 @@ Everything below is what you configure directly to run a production instance —
 | `NANGO_ENCRYPTION_KEY_WRAPPED` | `AQICAHjK...` (KMS-wrapped, base64) | Your data-encryption key, wrapped |
 | `NANGO_KMS_KEY_ARN` | `arn:aws:kms:us-west-2:123456789012:key/abcd-1234-efgh-5678` | KMS key used to unwrap it (on GCP or Azure, see [Encryption key](#encryption-key)) |
 | `NANGO_INTERNAL_API_KEY` | *(generated, 32+ char random string)* | Internal service-to-service auth |
-| `NANGO_SESSION_SIGNING_TOKEN` | *(generated, 32+ char random string)* | Optional. Signs dashboard sessions. Derived from the encryption key when unset |
-| `NANGO_PASSWORD_RESET_SIGNING_TOKEN` | *(generated, 32+ char random string)* | Optional. Signs password reset links. Derived from the encryption key when unset |
+| `NANGO_SESSION_SIGNING_TOKEN` | *(generated, 32+ char random string)* | Optional. Signs dashboard sessions. When unset, defaults to the deprecated `NANGO_ADMIN_KEY`, then to a value derived from the encryption key |
+| `NANGO_PASSWORD_RESET_SIGNING_TOKEN` | *(generated, 32+ char random string)* | Optional. Signs password reset links. When unset, defaults to the deprecated `NANGO_ADMIN_KEY`, then to a value derived from the encryption key |
 | `NANGO_ADMIN_UUID` | `3fa85f64-5717-4562-b3fc-2c963f66afa6` | Matches the env var above |
 | `NANGO_DATABASE_URL` | `postgresql://nango:••••@db.internal:5432/nango` | Postgres connection string |
 | `NANGO_REDIS_URL` | `rediss://:••••@redis.internal:6379` | Redis / Valkey connection string |
