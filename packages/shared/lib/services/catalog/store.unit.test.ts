@@ -13,6 +13,8 @@ import { CatalogStore, catalogStore, loadCatalog } from './store.js';
 import type { CatalogIndex, FlowZeroJson } from '@nangohq/types';
 
 vi.mock('@nangohq/utils', async (importOriginal) => ({ ...(await importOriginal<Record<string, unknown>>()), report: vi.fn() }));
+// This tests the store itself, not the fixture catalog that tests/catalog/store.ts swaps in.
+vi.unmock('./store.js');
 
 const onEventScripts = {
     'post-connection-creation': [],

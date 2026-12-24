@@ -3,7 +3,6 @@ import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import db from '@nangohq/database';
 import { getFlags } from '@nangohq/feature-flags';
 import { functionConfigService, seeders } from '@nangohq/shared';
-import { listCatalogTools } from '@nangohq/shared/lib/services/catalog/actions.js';
 
 import { isError, isSuccess, runServer, shouldBeProtected, shouldRequireQueryEnv } from '../../../../../utils/tests.js';
 
@@ -32,31 +31,6 @@ function toFunctionKey(fn: { type: string; name: string; event?: string }) {
 
 function deployedOnly<T extends { source: string }>(fns: T[]): T[] {
     return fns.filter((fn) => fn.source !== 'tools-catalog');
-}
-
-function githubCatalogToolsNotDeployed(deployedNames: Iterable<string> = []): number {
-    const deployed = new Set(deployedNames);
-    return listCatalogTools('github').filter((tool) => !deployed.has(tool.name)).length;
-}
-
-function expectedMergedGithubKeys({
-    occupiedActionNames,
-    onEventKeys,
-    syncKeys
-}: {
-    occupiedActionNames: string[];
-    onEventKeys: string[];
-    syncKeys: string[];
-}): string[] {
-    const occupied = new Set(occupiedActionNames);
-    const actionNames = [
-        ...listCatalogTools('github')
-            .filter((action) => !occupied.has(action.name))
-            .map((action) => action.name),
-        ...occupiedActionNames
-    ].sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
-    const actionKeys = actionNames.map((name) => `action:${name}:`);
-    return [...actionKeys, ...onEventKeys, ...syncKeys];
 }
 
 describe(`GET ${route}`, () => {
@@ -117,8 +91,9 @@ describe(`GET ${route}`, () => {
         expect(res.res.status).toBe(200);
         isSuccess(res.json);
         expect(deployedOnly(res.json.data)).toEqual([]);
-        expect(res.json.pagination.total).toBe(githubCatalogToolsNotDeployed());
-        expect(res.json.data).toHaveLength(githubCatalogToolsNotDeployed());
+        // The catalog's four legacy actions
+        expect(res.json.pagination.total).toBe(4);
+        expect(res.json.data).toHaveLength(4);
         expect(res.json.data.some((fn) => fn.name === 'create-issue' && fn.source === 'tools-catalog')).toBe(true);
         expect(res.json.data.every((fn) => fn.source === 'tools-catalog')).toBe(true);
     });
@@ -156,7 +131,8 @@ describe(`GET ${route}`, () => {
 
         expect(res.res.status).toBe(200);
         isSuccess(res.json);
-        expect(res.json.pagination).toStrictEqual({ total: githubCatalogToolsNotDeployed(['my-action']) + 3, page: 0, limit: 100 });
+        // The catalog's four legacy actions, and the three deployed functions
+        expect(res.json.pagination).toStrictEqual({ total: 7, page: 0, limit: 100 });
         expect(deployedOnly(res.json.data).map((f) => ({ name: f.name, type: f.type }))).toStrictEqual([
             { name: 'my-action', type: 'action' },
             { name: 'my-on-event', type: 'on-event' },
@@ -392,11 +368,19 @@ describe(`GET ${route}`, () => {
             ]
         });
 
-        const expected = expectedMergedGithubKeys({
-            occupiedActionNames: ['action-a', 'action-b'],
-            onEventKeys: ['on-event:shared-script:post-connection-creation', 'on-event:shared-script:pre-connection-deletion'],
-            syncKeys: ['sync:sync-a:', 'sync:sync-b:']
-        });
+        // Actions, the catalog's among them, sorted by name, then on-event scripts and syncs
+        const expected = [
+            'action:action-a:',
+            'action:action-b:',
+            'action:add-issue-comment:',
+            'action:create-issue:',
+            'action:create-or-update-file:',
+            'action:list-issues:',
+            'on-event:shared-script:post-connection-creation',
+            'on-event:shared-script:pre-connection-deletion',
+            'sync:sync-a:',
+            'sync:sync-b:'
+        ];
 
         const all = await api.fetch(route, {
             method: 'GET',
@@ -512,11 +496,8 @@ describe(`GET ${route}`, () => {
 
         expect(res.res.status).toBe(200);
         isSuccess(res.json);
-        const occupied = new Set(['create-issue']);
-        const catalogIssueHits = listCatalogTools('github').filter(
-            (action) => !occupied.has(action.name) && action.name.toLowerCase().includes('issue')
-        ).length;
-        expect(res.json.pagination.total).toBe(catalogIssueHits + 3);
+        // The three deployed functions, and the catalog's add-issue-comment and list-issues: its create-issue is the deployed one
+        expect(res.json.pagination.total).toBe(5);
         expect(
             deployedOnly(res.json.data)
                 .map((f) => `${f.type}:${f.name}`)

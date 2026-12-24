@@ -27,7 +27,7 @@ describe('getCatalogSyncLocation', () => {
 });
 
 describe('findCatalogFunctions', () => {
-    it.skip('finds a tool at its published location', () => {
+    it('finds a tool at its published location', () => {
         const definition = listCatalogEntries('replicate').find((entry) => entry.type === 'tool');
         if (definition?.type !== 'tool') {
             throw new Error('Expected a catalog tool fixture');

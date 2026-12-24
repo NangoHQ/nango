@@ -3,7 +3,6 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import db from '@nangohq/database';
 import { customerKeyService, seeders } from '@nangohq/shared';
 
-import providerService from '../../services/provider.service.js';
 import { isError, isSuccess, runServer, shouldBeProtected } from '../../utils/tests.js';
 
 const route = '/catalog';
@@ -75,11 +74,6 @@ describe(`GET ${route}`, () => {
         const res = await api.fetch(route, { method: 'GET', token: apiKey.secret, query: { search: 'google-calendar', limit: 1 } });
 
         isSuccess(res.json);
-        const counts = providerService.countTemplatesByProvider();
-        if (counts.isErr()) {
-            throw counts.error;
-        }
-        const googleCalendarCounts = counts.value.get('google-calendar');
         expect(res.json.data[0]).toStrictEqual({
             name: 'google-calendar',
             display_name: 'Google Calendar',
@@ -91,7 +85,8 @@ describe(`GET ${route}`, () => {
             setup_guide_url: expect.any(String),
             default_scopes: [],
             setup: expect.toBeOneOf([{ type: 'nango-managed-app', scopes: expect.any(Array) }, { type: 'required' }]),
-            function_counts: { tool: googleCalendarCounts?.tools ?? 0, sync: googleCalendarCounts?.syncs ?? 0 }
+            // Its catalog actions and syncs
+            function_counts: { tool: 3, sync: 2 }
         });
     });
 

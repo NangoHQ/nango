@@ -32,7 +32,9 @@ export default defineConfig({
         // Vitest 4 dropped dist/** from its defaultExclude, so compiled test files
         // built into packages/*/dist get collected and run as duplicates. Re-add it.
         exclude: [...defaultExclude, '**/dist/**'],
-        setupFiles: './tests/setupFiles.ts',
+        // tests/catalog: tests read a fixture catalog, not the one integration-templates writes into packages/shared.
+        setupFiles: ['./tests/setupFiles.ts', './tests/catalog/store.ts'],
+        globalSetup: './tests/catalog/setup.ts',
         env: {
             NANGO_ENCRYPTION_KEY: 'RzV4ZGo5RlFKMm0wYWlXdDhxTFhwb3ZrUG5KNGg3TmU=',
             NANGO_LOGS_ES_URL: 'http://fake.com',
