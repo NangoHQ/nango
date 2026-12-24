@@ -2267,6 +2267,7 @@
               "api-integrations/sedna",
               "api-integrations/sedna-basic",
               "api-integrations/segment",
+              "api-integrations/seismic",
               "api-integrations/sellercloud",
               "api-integrations/sellsy",
               "api-integrations/sellsy-oauth2-cc",
