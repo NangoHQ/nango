@@ -1,0 +1,46 @@
+---
+title: 'Clockify - How do I link my account?'
+sidebarTitle: 'Clockify'
+---
+
+## Overview
+
+To authenticate with Clockify, you need:
+
+1. **API Key** — a personal API key from your Clockify profile preferences.
+
+This guide will show you how to generate one.
+
+### Prerequisites
+
+- A Clockify account. If you don't have one, [sign up](https://app.clockify.me/en/signup). API keys are available on the Free plan, which is limited to 30 API requests per hour per workspace.
+
+### Step 1: Generate an API key
+
+1. [Log in to Clockify](https://app.clockify.me/en/login).
+2. Click your profile picture in the top-right corner and select **Preferences**.
+3. Open the **Advanced** tab and, under **API**, click **Manage API keys**.
+
+<img src="/api-integrations/clockify/preferences_advanced_manage_api_keys.png" alt="Clockify Preferences page with the Advanced tab open and the Manage API keys link highlighted"/>
+
+4. On the **Manage API keys** page, click **Generate new**.
+
+<img src="/api-integrations/clockify/manage_api_keys_generate_new.png" alt="Clockify Manage API keys page with the Generate new button"/>
+
+5. Enter a name for the key (for example, `nango-integration`) and click **Generate**.
+
+<img src="/api-integrations/clockify/generate_api_key_dialog.png" alt="Clockify Generate API key dialog with the key name field and the Generate button"/>
+
+6. In the **Copy API key** dialog, click **Copy**. The key is shown only once.
+
+<img src="/api-integrations/clockify/copy_api_key.png" alt="Clockify Copy API key dialog with the Copy button"/>
+
+### Step 2: Enter your API key in the Connect UI
+
+1. Open the form where you need to authenticate with Clockify.
+2. Enter your API key in the **API Key** field.
+3. Submit the form, and you should be successfully authenticated.
+
+<img src="/api-integrations/clockify/form.png" alt="Clockify Connect UI form with the API Key field" style={{maxWidth: "450px" }}/>
+
+You are now connected to Clockify.

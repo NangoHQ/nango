@@ -277,7 +277,8 @@ Everything below is what you configure directly to run a production instance —
 | `NANGO_ENCRYPTION_KEY_WRAPPED` | `AQICAHjK...` (KMS-wrapped, base64) | Your data-encryption key, wrapped |
 | `NANGO_KMS_KEY_ARN` | `arn:aws:kms:us-west-2:123456789012:key/abcd-1234-efgh-5678` | KMS key used to unwrap it (on GCP or Azure, see [Encryption key](#encryption-key)) |
 | `NANGO_INTERNAL_API_KEY` | *(generated, 32+ char random string)* | Internal service-to-service auth |
-| `NANGO_ADMIN_KEY` | *(generated, random string)* | Admin API access |
+| `NANGO_SESSION_SIGNING_TOKEN` | *(generated, 32+ char random string)* | Optional. Signs dashboard sessions. When unset, defaults to the deprecated `NANGO_ADMIN_KEY`, then to a value derived from the encryption key |
+| `NANGO_PASSWORD_RESET_SIGNING_TOKEN` | *(generated, 32+ char random string)* | Optional. Signs password reset links. When unset, defaults to the deprecated `NANGO_ADMIN_KEY`, then to a value derived from the encryption key |
 | `NANGO_ADMIN_UUID` | `3fa85f64-5717-4562-b3fc-2c963f66afa6` | Matches the env var above |
 | `NANGO_DATABASE_URL` | `postgresql://nango:••••@db.internal:5432/nango` | Postgres connection string |
 | `NANGO_REDIS_URL` | `rediss://:••••@redis.internal:6379` | Redis / Valkey connection string |
@@ -295,6 +296,10 @@ Everything below is what you configure directly to run a production instance —
 
 <Note>
 Set one object store. On AWS, set `AWS_INTEGRATIONS_BUCKET_NAME`. On Google Cloud Storage, set `GCS_INTEGRATIONS_BUCKET_NAME`; Nango authenticates with Application Default Credentials, so the workload needs permission to read and write objects in that bucket. On Azure Blob Storage, set `AZURE_INTEGRATIONS_ACCOUNT_NAME` and `AZURE_INTEGRATIONS_CONTAINER_NAME` together. Set `AZURE_INTEGRATIONS_ACCOUNT_KEY` to authenticate with a shared key, or omit it to use `DefaultAzureCredential`. S3, GCS, and Azure cannot be configured together.
+</Note>
+
+<Note>
+`NANGO_ADMIN_KEY` is deprecated. `NANGO_SESSION_SIGNING_TOKEN` and `NANGO_PASSWORD_RESET_SIGNING_TOKEN` default to its value when they are not set, then to a value derived from the encryption key. With none of these, the server does not start, unless `FLAG_AUTH_ENABLED=false`, where neither token is needed. Changing the session signing token signs everyone out of the dashboard.
 </Note>
 
 <Tip>

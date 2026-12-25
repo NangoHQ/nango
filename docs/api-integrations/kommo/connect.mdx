@@ -1,0 +1,55 @@
+---
+title: 'Kommo - How do I link my account?'
+sidebarTitle: 'Kommo'
+---
+
+## Overview
+
+To authenticate with Kommo, you need:
+
+1. **Subdomain** — the subdomain of your Kommo workspace.
+2. **Long-lived token** — a token generated in a private integration in your workspace.
+
+This guide will show you how to get them.
+
+### Prerequisites
+
+- A Kommo workspace. New workspaces start with a 14-day free trial, and private integrations work in any type of workspace. You can [sign up](https://www.kommo.com/) if you don't have one.
+- Administrator rights in the workspace: only an administrator can create a long-lived token.
+
+### Step 1: Find your subdomain
+
+Log in to Kommo and look at the URL in your browser. Your subdomain is the part before `.kommo.com`. For example, if the URL is `https://acme.kommo.com`, your subdomain is `acme`.
+
+### Step 2: Create a private integration
+
+1. In Kommo, go to **Settings** > **Integration marketplace** and click **Create integration**.
+
+<img src="/api-integrations/kommo/integration_marketplace_create.png" alt="Kommo Integration marketplace with the Create integration button"/>
+
+2. Leave **Redirect URL** empty.
+3. Choose the access your integration needs, for example only **Access to account data**.
+4. Enter a name and description for the integration, then click **Save**. If Kommo asks for a confirmation code, enter the code it emails to the account owner.
+
+<img src="/api-integrations/kommo/create_private_integration.png" alt="Kommo Create integration form with access options and the Save button"/>
+
+### Step 3: Generate a long-lived token
+
+1. In the integration window, open the **Keys and scopes** tab and click **Generate long-lived token**.
+
+<img src="/api-integrations/kommo/keys_and_scopes_generate_token.png" alt="Kommo integration Keys and scopes tab with the Generate long-lived token button"/>
+
+2. Select the token's expiration date. A token is valid from 1 day to 5 years, so pick a date that suits how long you need the connection.
+3. Copy the token right away. You won't be able to see it again.
+
+<img src="/api-integrations/kommo/long_lived_token_created.png" alt="Kommo Keys and scopes tab with the copy button next to the long-lived token"/>
+
+### Step 4: Enter your credentials in the Connect UI
+
+1. Open the form where you need to authenticate with Kommo.
+2. Enter your **Subdomain** and **Long-lived Token** in the designated fields.
+3. Submit the form. Nango checks the token with Kommo and connects your workspace if it is valid.
+
+<img src="/api-integrations/kommo/form.png" alt="Kommo connection form in the Nango Connect UI" style={{maxWidth: "450px" }}/>
+
+You are now connected to Kommo.

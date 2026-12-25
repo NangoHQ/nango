@@ -314,6 +314,12 @@ function internalAuthPublicKeysSchema(varName: string) {
 // batch window and the delete.
 export const AUDIT_CONSUMER_WRITE_TIMEOUT_FRACTION_OF_VISIBILITY = 2 / 3;
 
+/** A blank value counts as unset. Otherwise the value is kept as is, since trimming it would invalidate existing signatures. */
+const signingTokenSchema = z
+    .string()
+    .transform((value) => (value.trim() ? value : undefined))
+    .optional();
+
 export const EMAIL_PROVIDERS = ['mailgun', 'smtp', 'ses', 'http', 'none'] as const;
 export type EmailProviderName = (typeof EMAIL_PROVIDERS)[number];
 
@@ -340,6 +346,10 @@ const ENVS_SHAPE = z.object({
     AUTH_SIGNUP_ALLOWED_EMAIL_DOMAINS: emailDomainListSchema('AUTH_SIGNUP_ALLOWED_EMAIL_DOMAINS'),
     // Email domains, and their subdomains, that may not create a team, on top of the public disposable list. Invitations are not affected.
     AUTH_SIGNUP_BLOCKED_EMAIL_DOMAINS: emailDomainListSchema('AUTH_SIGNUP_BLOCKED_EMAIL_DOMAINS'),
+    // Unlike the domain lists above, this also applies to invitations.
+    AUTH_SIGNUP_REQUIRE_USER_AGENT: z.stringbool().optional().default(false),
+    // Integration URL of the AWS WAF in front of the API. Password signup gets a WAF token from its script. Nango Cloud only.
+    PUBLIC_AWS_WAF_URL: z.url().optional(),
     DEFAULT_USER_ROLE: z.enum(globalRoles).optional().default('administrator'),
     AUTH_SHADOW_CACHE_TTL_MS: z.coerce.number().int().positive().optional().default(60_000), // 1 minute
     // In-process cache of the persist auth context (persist internal-secret route).
@@ -1214,6 +1224,11 @@ const ENVS_SHAPE = z.object({
     NANGO_WEBHOOK_CIRCUIT_BREAKER_COOLDOWN_DURATION_SECS: z.coerce.number().optional().default(60),
     NANGO_WEBHOOK_CIRCUIT_BREAKER_AUTO_RESET_SECS: z.coerce.number().optional().default(3600),
 
+    // WEBHOOK DELIVERY WORKER
+    WEBHOOK_DELIVERY_MAX_CONCURRENCY: z.coerce.number().int().positive().optional().default(100),
+    WEBHOOK_DELIVERY_ENV_MAX_CONCURRENCY: z.coerce.number().int().positive().optional().default(10),
+    WEBHOOK_DELIVERY_TICK_INTERVAL_MS: z.coerce.number().int().positive().optional().default(1000),
+
     // WEBHOOK INGRESS
     WEBHOOK_INGRESS_USE_DISPATCH_QUEUE: z.stringbool().optional().default(false),
     NANGO_WEBHOOK_INGRESS_RATE_LIMIT_PER_MIN: z.coerce.number().min(0).optional().default(4000),
@@ -1283,7 +1298,12 @@ const ENVS_SHAPE = z.object({
     // Deprecated: use NANGO_METRICS_HIGH_CARDINALITY_DIMENSIONS={"providerConfigKey": true}
     NANGO_METRICS_INCLUDE_PROVIDER_CONFIG_KEY: z.stringbool().optional().default(false),
     NANGO_METRICS_HIGH_CARDINALITY_DIMENSIONS: highCardinalityDimensionsSchema,
-    NANGO_ADMIN_KEY: z.string().optional(),
+    // Signs the dashboard session cookie. When unset, the server derives it from the encryption key, and refuses to start without either when auth or managed auth is enabled.
+    NANGO_SESSION_SIGNING_TOKEN: signingTokenSchema,
+    // Signs password reset links. Same fallback, only needed when auth is enabled.
+    NANGO_PASSWORD_RESET_SIGNING_TOKEN: signingTokenSchema,
+    // Deprecated: use NANGO_SESSION_SIGNING_TOKEN and NANGO_PASSWORD_RESET_SIGNING_TOKEN, which default to this value.
+    NANGO_ADMIN_KEY: signingTokenSchema,
     NANGO_INTEGRATIONS_FULL_PATH: z.string().optional(),
     LOG_LEVEL: z.enum(['info', 'debug', 'warn', 'error']).optional().default('info')
 });
@@ -1394,6 +1414,9 @@ export const EMAIL_PROVIDER_ENVS = {
 export type EmailProviderRequiredEnv = (typeof EMAIL_PROVIDER_ENVS)[EmailProviderName]['required'][number];
 
 export const ENVS = ENVS_SHAPE.check((ctx) => {
+    ctx.value.NANGO_SESSION_SIGNING_TOKEN ??= ctx.value.NANGO_ADMIN_KEY;
+    ctx.value.NANGO_PASSWORD_RESET_SIGNING_TOKEN ??= ctx.value.NANGO_ADMIN_KEY;
+
     if (ctx.value.SIGNUP_AD_CONTEXT_ENABLED && !ctx.value.SIGNUP_AD_CONTEXT_COOKIE_NAME) {
         ctx.issues.push({
             code: 'custom',

@@ -1,10 +1,11 @@
 import { describe, expect, it, vi } from 'vitest';
 
 import { logContextGetter } from '@nangohq/logs';
-import { NangoError, seeders } from '@nangohq/shared';
+import { getProvider, NangoError, seeders } from '@nangohq/shared';
 import { getTestConfig } from '@nangohq/shared/lib/seeders/config.seeder.js';
 
-import route from './halo-psa-webhook-routing.js';
+import route from './basic-auth-connection-routing.js';
+import { serviceNowWebhookRouting } from './index.js';
 import { InternalNango } from './internal-nango.js';
 
 const secrets = { 'tenant-a': 'connection-secret-a', 'tenant-b': 'connection-secret-b', 'tenant:123': 'secret:with:colons' };
@@ -48,7 +49,19 @@ function expectUnauthorized(result: Awaited<ReturnType<typeof route>>, type: str
 const body = { event: 'new ticket logged', ticket: { id: 123 } };
 const query = { nangoConnectionId: 'tenant-a' };
 
-describe('Halo PSA webhook routing', () => {
+describe('Basic authentication for connection webhooks', () => {
+    it('binds ServiceNow notifications to the authenticated connection even when the payload names another connection', async () => {
+        const { nango, execute } = setup();
+        nango.integration.provider = 'servicenow-oauth2-cc';
+        const provider = getProvider(nango.integration.provider);
+        expect(provider?.webhook_routing_script).toBe('serviceNowWebhookRouting');
+        expect(provider?.webhook_allowed_query_params).toEqual(['nangoConnectionId']);
+        const payload = { event: 'update', sys_id: 'abcdef0123456789abcdef0123456789', table: 'incident', connectionId: 'tenant-b' };
+        const result = await serviceNowWebhookRouting(nango, auth(), payload, JSON.stringify(payload), query);
+        expect(result.unwrap()).toMatchObject({ connectionIds: ['tenant-a'], toForward: payload });
+        expect(execute).toHaveBeenCalledExactlyOnceWith({ payload, webhookType: 'event', connectionIdentifierValue: 'tenant-a', propName: 'connectionId' });
+    });
+
     it.each([undefined, {}, { nangoConnectionId: '' }])('rejects a missing connection ID before lookup: %j', async (query) => {
         const { nango, lookup, execute } = setup();
         const result = await route(nango, auth(), body, '', query);

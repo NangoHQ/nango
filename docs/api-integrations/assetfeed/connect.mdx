@@ -1,0 +1,38 @@
+---
+title: 'AssetFeed - How do I link my account?'
+sidebarTitle: 'AssetFeed'
+---
+
+## Overview
+
+To authenticate with AssetFeed, you need:
+
+1. **API Key** — a key from the API Keys page in AssetFeed.
+
+This guide will show you how to get it.
+
+### Prerequisites
+
+- An AssetFeed account. Every plan, Free included, can create an API key, and Free accounts include 100 credits per month. [Sign in or sign up](https://assetfeed.com/login).
+
+### Step 1: Create an API key
+
+1. Sign in to [AssetFeed](https://assetfeed.com/login) and open **Settings** > **Developer** > [**API Keys**](https://assetfeed.com/api-keys).
+2. Optional: under **MCP Services**, turn off the services you don't need. At least one has to stay on.
+3. Click **Generate API Key**.
+
+<img src="/api-integrations/assetfeed/api_keys_page.png" alt="AssetFeed API Keys settings page with the Generate API Key button"/>
+
+4. In the **Your API Key** dialog, click the copy button next to the key, then click **Done**. The key is shown only once.
+
+<img src="/api-integrations/assetfeed/api_key_created.png" alt="AssetFeed Your API Key dialog with the copy button, shown only once"/>
+
+### Step 2: Enter your API key in the Connect UI
+
+1. Open the form where you need to authenticate with AssetFeed.
+2. Paste the key you copied in Step 1 into the **API Key** field.
+3. Submit the form. Nango checks the key with a request to AssetFeed before saving the connection.
+
+<img src="/api-integrations/assetfeed/form.png" alt="AssetFeed Connect UI form with the API Key field" style={{maxWidth: "450px" }}/>
+
+You are now connected to AssetFeed.

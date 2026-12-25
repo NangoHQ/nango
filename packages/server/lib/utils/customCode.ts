@@ -1,6 +1,6 @@
 import { flagHasPlan } from '@nangohq/utils';
 
-import type { DBPlan } from '@nangohq/types';
+import type { CustomCodeAvailability, DBPlan } from '@nangohq/types';
 
 export const customCodeNotEnabledError = {
     code: 'custom_code_not_enabled',
@@ -13,4 +13,8 @@ export function canUseCustomCode(plan: Pick<DBPlan, 'can_use_custom_code'> | nul
         return true;
     }
     return Boolean(plan?.can_use_custom_code);
+}
+
+export function getCustomCodeAvailability(plan: Parameters<typeof canUseCustomCode>[0]): CustomCodeAvailability {
+    return canUseCustomCode(plan) ? 'enabled' : 'not_available';
 }
