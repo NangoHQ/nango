@@ -1,37 +1,84 @@
 ---
 title: 'Nuvemshop (Tiendanube)'
 sidebarTitle: 'Nuvemshop (Tiendanube)'
-description: 'Integrate your application with the Nuvemshop / Tiendanube e-commerce API'
+description: 'Integrate your application with the Nuvemshop / Tiendanube API'
 ---
 
-## Quickstart
+## 🚀 Quickstart
 
-Connect to Nuvemshop / Tiendanube stores with Nango using OAuth 2.0.
+Connect to Nuvemshop / Tiendanube with Nango and see data flow in 2 minutes.
 
 <Steps>
-    <Step title="Create an integration">
-    In Nango, go to [Integrations](https://app.nango.dev/dev/integrations) -> _Configure New Integration_ -> _Nuvemshop (Tiendanube)_, and enter your App ID (Client ID) and Client Secret from the Nuvemshop / Tiendanube Partner Portal (callback URL: `https://api.nango.dev/oauth/callback`).
+    <Step id="create-integration" title="Create the integration">
+    In Nango ([free signup](https://app.nango.dev)), go to **Integrations** -> _Configure New Integration_ -> _Nuvemshop (Tiendanube)_. Nango doesn't have a Nango-managed OAuth app for Nuvemshop / Tiendanube. Register your own by following the setup guide linked below, then enter your Client ID, Client Secret, scopes, and numeric [App ID](/api-integrations/nuvemshop/how-to-register-your-own-nuvemshop-oauth-app#set-app-id) in the integration settings in Nango.
     </Step>
-    <Step title="Authorize a store">
-    Go to [Connections](https://app.nango.dev/dev/connections) -> _Add Test Connection_, enter the numeric **App ID** (matching your Nuvemshop / Tiendanube app), then click _Authorize_ and approve the requested scopes. The store ID is captured in `connection_config.user_id` from the token response.
-    </Step>
-    <Step title="Call the Nuvemshop / Tiendanube API">
-    Nango automatically injects `Authentication: bearer <access_token>` and a default `User-Agent` header (which you can override with your own app name and contact URL/email).
+    <Step id="authorize-nuvemshop" title="Authorize Nuvemshop (Tiendanube)">
+    Go to **Connections** -> _Add Test Connection_ -> _Authorize_, then log in to a merchant store and approve access. Later, you'll let your users do the same directly from your app.
 
+    The merchant's numeric store ID is saved automatically in `connection_config.user_id` from the token response.
+    </Step>
+    <Step id="call-nuvemshop-api" title="Call the Nuvemshop / Tiendanube API">
+    Let's make your first request to the Nuvemshop / Tiendanube API to list products. Replace the placeholders below with your [Environment API key](/reference/backend/http-api/api-keys), integration ID, connection ID, and the merchant's store ID (`connection_config.user_id`):
     <Tabs>
         <Tab title="cURL">
 
             ```bash
-            curl "https://api.nango.dev/proxy/v1/<STORE-ID>/products?per_page=10" \
+            curl "https://api.nango.dev/proxy/2025-03/<STORE-ID>/products?per_page=10" \
               -H "Authorization: Bearer <NANGO-API-KEY>" \
               -H "Provider-Config-Key: <INTEGRATION-ID>" \
-              -H "Connection-Id: <CONNECTION-ID>" \
-              -H "User-Agent: MyApp (support@example.com)"
+              -H "Connection-Id: <CONNECTION-ID>"
             ```
 
         </Tab>
+
+        <Tab title="Node">
+
+        Install Nango's backend SDK with `npm i @nangohq/node`. Then run:
+
+        ```typescript
+        import { Nango } from '@nangohq/node';
+
+        const nango = new Nango({ apiKey: '<NANGO-API-KEY>' });
+
+        const res = await nango.get({
+            endpoint: '/2025-03/<STORE-ID>/products',
+            params: { per_page: 10 },
+            providerConfigKey: '<INTEGRATION-ID>',
+            connectionId: '<CONNECTION-ID>'
+        });
+
+        console.log(res.data);
+        ```
+        </Tab>
     </Tabs>
+
+    Nango sends `Authentication: bearer <access_token>` and the required `User-Agent: Nango/1.0 (+https://nango.dev; support@nango.dev)` header on every proxied request. Access tokens issued by Nuvemshop / Tiendanube do not expire until the app is uninstalled or re-authorized.
+
+    Or fetch credentials with the [Node SDK](/reference/backend/backend-sdk/node#get-a-connection-with-credentials) or [API](/reference/backend/http-api/connections/get).
+
+    ✅ You're connected! Check the **Logs** tab in Nango to inspect requests.
+    </Step>
+
+    <Step id="implement-in-app" title="Implement Nango in your app">
+        Follow our [quickstart](/getting-started/quickstart) to integrate Nango in your app.
+
+        To obtain your own credentials, follow the setup guide linked below.
     </Step>
 </Steps>
 
+## 📚 Nuvemshop (Tiendanube) integration guides
+
+- [How to register your own Nuvemshop / Tiendanube OAuth app](/api-integrations/nuvemshop/how-to-register-your-own-nuvemshop-oauth-app)  
+Register an OAuth app in the Nuvemshop / Tiendanube Partners Portal, configure your App ID, and connect it to Nango.
+
 Official docs: [Tiendanube / Nuvemshop API documentation](https://tiendanube.github.io/api-documentation/intro)
+
+## 🧩 Pre-built syncs & tools for Nuvemshop (Tiendanube)
+
+Explore Nango-provided tools in your dashboard. Extend and customize them to fit your needs.
+
+import PreBuiltUseCases from "/snippets/generated/nuvemshop/PreBuiltUseCases.mdx"
+
+<PreBuiltUseCases />
+
+---

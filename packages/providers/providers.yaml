@@ -33895,15 +33895,22 @@ nuvemshop:
             authentication: bearer ${accessToken}
             user-agent: Nango/1.0 (+https://nango.dev; support@nango.dev)
     docs: https://nango.dev/docs/api-integrations/nuvemshop
-    docs_connect: https://nango.dev/docs/api-integrations/nuvemshop/connect
+    setup_guide_url: https://nango.dev/docs/api-integrations/nuvemshop/how-to-register-your-own-nuvemshop-oauth-app
+    integration_config:
+        app_id:
+            type: string
+            title: App ID
+            description: The numeric App ID (Client ID) of your Nuvemshop / Tiendanube OAuth application.
+            pattern: '^[0-9]+$'
+            example: '12345'
+            doc_section: '#copy-your-credentials'
+            order: 1
     connection_config:
         app_id:
             type: string
-            title: Nuvemshop / Tiendanube App ID
-            description: The numeric App ID (Client ID) of your Nuvemshop / Tiendanube OAuth application
-            pattern: '^[0-9]+$'
-            example: '12345'
-            doc_section: '#step-1-finding-your-nuvemshop-app-id'
+            title: ''
+            description: ''
+            automated: true
 
 numverify:
     display_name: Numverify
