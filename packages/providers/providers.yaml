@@ -50881,6 +50881,33 @@ voiceflow:
             example: vfp_Xn4d****************h8Tq
             doc_section: '#step-1-create-a-personal-or-service-key'
 
+vpndetection:
+    display_name: VPNDetection
+    categories:
+        - other
+    auth_mode: API_KEY
+    proxy:
+        base_url: https://api.vpndetection.io
+        headers:
+            authorization: Bearer ${apiKey}
+        retry:
+            after:
+                - 'retry-after'
+        verification:
+            method: GET
+            endpoints:
+                - /api/v1/entitlement
+    docs: https://nango.dev/docs/api-integrations/vpndetection
+    docs_connect: https://nango.dev/docs/api-integrations/vpndetection/connect
+    credentials:
+        apiKey:
+            type: string
+            title: API Key
+            description: An API key from API > Keys in the VPNDetection console.
+            pattern: '^mk_[A-Za-z0-9_\-]+$'
+            example: mk_Xq7m****************R2tB
+            doc_section: '#step-1-create-an-api-key'
+
 vtex:
     display_name: VTEX
     categories:
