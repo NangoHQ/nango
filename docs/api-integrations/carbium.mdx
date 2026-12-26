@@ -1,0 +1,90 @@
+---
+title: 'Carbium'
+sidebarTitle: 'Carbium'
+description: 'Integrate your application with the Carbium API'
+---
+
+## 🚀 Quickstart
+
+Connect to Carbium with Nango and see data flow in 2 minutes.
+
+<Steps>
+    <Step id="create-integration" title="Create the integration">
+    In Nango ([free signup](https://app.nango.dev)), go to **Integrations** -> _Configure New Integration_ -> _Carbium_.
+    </Step>
+    <Step id="authorize-carbium" title="Authorize Carbium">
+    Go to **Connections** -> _Add Test Connection_ -> _Authorize_, then enter your Carbium service key. Later, you'll let your users do the same directly from your app.
+    </Step>
+    <Step id="call-carbium-api" title="Call the Carbium API">
+    Let's make your first request to the Carbium API to get the current Solana slot. Replace the placeholders below with your [Environment API key](/reference/backend/http-api/api-keys), integration ID, and connection ID:
+    <Tabs>
+        <Tab title="cURL">
+
+            ```bash
+            curl "https://api.nango.dev/proxy/" \
+              -X POST \
+              -H "Authorization: Bearer <NANGO-API-KEY>" \
+              -H "Provider-Config-Key: <INTEGRATION-ID>" \
+              -H "Connection-Id: <CONNECTION-ID>" \
+              -H "Content-Type: application/json" \
+              -d '{"jsonrpc":"2.0","id":1,"method":"getSlot"}'
+            ```
+
+        </Tab>
+
+        <Tab title="Node">
+
+        Install Nango's backend SDK with `npm i @nangohq/node`. Then run:
+
+        ```typescript
+        import { Nango } from '@nangohq/node';
+
+        const nango = new Nango({ apiKey: '<NANGO-API-KEY>' });
+
+        const res = await nango.post({
+            endpoint: '/',
+            data: { jsonrpc: '2.0', id: 1, method: 'getSlot' },
+            providerConfigKey: '<INTEGRATION-ID>',
+            connectionId: '<CONNECTION-ID>'
+        });
+
+        console.log(res.data);
+        ```
+        </Tab>
+    </Tabs>
+
+    Or fetch credentials with the [Node SDK](/reference/backend/backend-sdk/node#get-a-connection-with-credentials) or [API](/reference/backend/http-api/connections/get).
+
+    ✅ You're connected! Check the **Logs** tab in Nango to inspect requests.
+    </Step>
+
+    <Step id="implement-in-app" title="Implement Nango in your app">
+        Follow our [quickstart](/getting-started/quickstart) to integrate Nango in your app.
+    </Step>
+</Steps>
+
+## 📚 Carbium integration guides
+
+- [How do I link my account?](/api-integrations/carbium/connect)  
+Copy your Carbium service key and connect it in the Connect UI.
+
+Official docs: [Carbium API](https://carbium.sh/docs)
+
+## 🧩 Pre-built syncs & tools for Carbium
+
+Explore Nango-provided tools in your dashboard. Extend and customize them to fit your needs.
+
+import PreBuiltUseCases from "/snippets/generated/carbium/PreBuiltUseCases.mdx"
+
+<PreBuiltUseCases />
+
+## API gotchas
+
+- Solana RPC, DAS and quote calls are all JSON-RPC 2.0 over `POST` to `/`. The method name goes in the body, before `params`.
+- An answer with HTTP status 200 can still carry an `error` object in its body, for example when a quote finds no route. Check for `error` before you read `result`.
+- `quote`, `swap`, `prices` and `health` need the Quote module on the Carbium account and the QUOTE permission on the key. The Quote module has a free plan. `swap` returns an unsigned transaction, which the user's own wallet signs. See the [Quote API](https://carbium.sh/docs/quote).
+- Leave `retries` off for `sendTransaction`. Check `getSignatureStatuses` before you send the same signed transaction again.
+- Free keys calling from the same network share one request budget, so a call through the Nango proxy can get a 429 below the key's own limit. The answer has a `Retry-After` header. See [rate limits](https://carbium.sh/docs/limits).
+- The proxy doesn't reach the WebSocket API (`wss://services.carbium.sh`) or the Carbon Stream (gRPC on port 9443, paid plans only). Read the key from the connection's credentials (`credentials.apiKey`) and connect to them directly.
+
+---
