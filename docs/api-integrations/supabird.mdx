@@ -72,7 +72,7 @@ Official docs: [SupaBird API documentation](https://api.supabird.io/v1/docs)
 
 ## API gotchas
 
-- The API needs a SupaBird Pro plan or a trial. Without one, every call returns `402 plan_required`.
+- SupaBird is a paid app with a free trial; there is no free plan. Without a plan or trial, every API call returns `402 plan_required`.
 - An account with several social sets (brands) must pass `social_set` when posting. List them with `GET /v1/social-sets`.
 - `POST /v1/posts` publishes or schedules on real social accounts. To save without publishing, use `POST /v1/drafts`.
 - Calls that take longer than about 20 seconds answer `202` with a `job_id`. Poll `GET /v1/jobs/{id}` for the result.
