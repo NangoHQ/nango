@@ -21,7 +21,7 @@ Connect to Grades.com with Nango and see data flow in 2 minutes.
         <Tab title="cURL">
 
             ```bash
-            curl "https://api.nango.dev/proxy/companies" \
+            curl "https://api.nango.dev/proxy/api/v1/companies" \
               -H "Authorization: Bearer <NANGO-API-KEY>" \
               -H "Provider-Config-Key: <INTEGRATION-ID>" \
               -H "Connection-Id: <CONNECTION-ID>"
@@ -39,7 +39,7 @@ Connect to Grades.com with Nango and see data flow in 2 minutes.
         const nango = new Nango({ apiKey: '<NANGO-API-KEY>' });
 
         const res = await nango.get({
-            endpoint: '/companies',
+            endpoint: '/api/v1/companies',
             providerConfigKey: '<INTEGRATION-ID>',
             connectionId: '<CONNECTION-ID>'
         });
@@ -68,11 +68,11 @@ Official docs: [Grades.com developer docs](https://www.grades.com/developers)
 
 ## API gotchas
 
-- The proxy base URL is `https://app.grades.com/api/v1`, so endpoints start after `/api/v1`, for example `/companies` or `/companies/{uuid}/reviews`.
-- Most endpoints are scoped to one business. Call `/companies` first and use the `uuid` of each item in the paths that follow.
+- The proxy base URL is `https://app.grades.com`, so include the API version in each endpoint, for example `/api/v1/companies` or `/api/v1/companies/{uuid}/reviews`.
+- Most endpoints are scoped to one business. Call `/api/v1/companies` first and use the `uuid` of each item in the paths that follow.
 - Review lists use cursor pagination: pass `meta.next_cursor` from the previous response as the `cursor` query parameter. `limit` accepts 1 to 100.
 - Errors are JSON problem details with `title` and `detail`. A `429` response carries a `Retry-After` header.
-- `POST /companies/{uuid}/review-requests` sends a real email to the customer you name. `POST /companies/{uuid}/reviews/{review_uuid}/reply-draft` only returns a draft and posts nothing.
+- `POST /api/v1/companies/{uuid}/review-requests` sends a real email to the customer you name. `POST /api/v1/companies/{uuid}/reviews/{review_uuid}/reply-draft` only returns a draft and posts nothing.
 
 ## 🧩 Pre-built syncs & tools for Grades.com
 

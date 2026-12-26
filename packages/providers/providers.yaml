@@ -22429,7 +22429,7 @@ grades:
         - marketing
     auth_mode: API_KEY
     proxy:
-        base_url: https://app.grades.com/api/v1
+        base_url: https://app.grades.com
         headers:
             authorization: Bearer ${apiKey}
             accept: application/json
@@ -22439,7 +22439,7 @@ grades:
         verification:
             method: GET
             endpoints:
-                - /companies
+                - /api/v1/companies
     docs: https://nango.dev/docs/api-integrations/grades
     docs_connect: https://nango.dev/docs/api-integrations/grades/connect
     credentials:
