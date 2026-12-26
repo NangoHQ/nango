@@ -16093,6 +16093,7 @@ Use these slugs to construct provider-specific docs URLs only when needed.
 | `appointo` | Appointo | API_KEY | [docs](https://nango.dev/docs/api-integrations/appointo.md) | [connect](https://nango.dev/docs/api-integrations/appointo/connect.md) |  | productivity |
 | `appstle-subscriptions` | Appstle Subscriptions | API_KEY | [docs](https://nango.dev/docs/api-integrations/appstle-subscriptions.md) | [connect](https://nango.dev/docs/api-integrations/appstle-subscriptions/connect.md) |  | productivity |
 | `appveyor` | AppVeyor | API_KEY | [docs](https://nango.dev/docs/api-integrations/appveyor.md) | [connect](https://nango.dev/docs/api-integrations/appveyor/connect.md) |  | dev-tools |
+| `arabybot` | ArabyBot | API_KEY | [docs](https://nango.dev/docs/api-integrations/arabybot.md) | [connect](https://nango.dev/docs/api-integrations/arabybot/connect.md) |  | communication |
 | `archera` | Archera | API_KEY | [docs](https://nango.dev/docs/api-integrations/archera.md) | [connect](https://nango.dev/docs/api-integrations/archera/connect.md) |  | analytics |
 | `arcmira` | Arcmira | API_KEY | [docs](https://nango.dev/docs/api-integrations/arcmira.md) | [connect](https://nango.dev/docs/api-integrations/arcmira/connect.md) |  | search |
 | `arcsite` | ArcSite | API_KEY | [docs](https://nango.dev/docs/api-integrations/arcsite.md) | [connect](https://nango.dev/docs/api-integrations/arcsite/connect.md) |  | design, productivity |

@@ -1,0 +1,87 @@
+---
+title: 'ArabyBot'
+sidebarTitle: 'ArabyBot'
+description: 'Integrate your application with the ArabyBot API'
+---
+
+## 🚀 Quickstart
+
+Connect to ArabyBot with Nango and see data flow in 2 minutes.
+
+<Steps>
+    <Step id="create-integration" title="Create the integration">
+    In Nango ([free signup](https://app.nango.dev)), go to **Integrations** -> _Configure New Integration_ -> _ArabyBot_.
+    </Step>
+    <Step id="authorize-arabybot" title="Authorize ArabyBot">
+    Go to **Connections** -> _Add Test Connection_ -> _Authorize_, then enter your ArabyBot API key. Later, you'll let your users do the same directly from your app.
+    </Step>
+    <Step id="call-arabybot-api" title="Call the ArabyBot API">
+    Let's make your first request to the ArabyBot API to read the name of the key and the WhatsApp numbers behind it. It sends nothing and costs nothing. Replace the placeholders below with your [Environment API key](/reference/backend/http-api/api-keys), integration ID, and connection ID:
+    <Tabs>
+        <Tab title="cURL">
+
+            ```bash
+            curl "https://api.nango.dev/proxy/api/v1/me" \
+              -H "Authorization: Bearer <NANGO-API-KEY>" \
+              -H "Provider-Config-Key: <INTEGRATION-ID>" \
+              -H "Connection-Id: <CONNECTION-ID>"
+            ```
+
+        </Tab>
+
+        <Tab title="Node">
+
+        Install Nango's backend SDK with `npm i @nangohq/node`. Then run:
+
+        ```typescript
+        import { Nango } from '@nangohq/node';
+
+        const nango = new Nango({ apiKey: '<NANGO-API-KEY>' });
+
+        const res = await nango.get({
+            endpoint: '/api/v1/me',
+            providerConfigKey: '<INTEGRATION-ID>',
+            connectionId: '<CONNECTION-ID>'
+        });
+
+        console.log(res.data);
+        ```
+        </Tab>
+    </Tabs>
+
+    Or fetch credentials with the [Node SDK](/reference/backend/backend-sdk/node#get-a-connection-with-credentials) or [API](/reference/backend/http-api/connections/get).
+
+    ✅ You're connected! Check the **Logs** tab in Nango to inspect requests.
+    </Step>
+
+    <Step id="implement-in-app" title="Implement Nango in your app">
+        Follow our [quickstart](/getting-started/quickstart) to integrate Nango in your app.
+    </Step>
+</Steps>
+
+## 📚 ArabyBot integration guides
+
+- [How do I link my account?](/api-integrations/arabybot/connect)  
+Create an ArabyBot send key and connect it in the Connect UI.
+
+Official docs: [ArabyBot developer documentation](https://arabybot.com/developers?lang=en) and [OpenAPI file](https://arabybot.com/openapi-send.json)
+
+## API gotchas
+
+- The key covers ArabyBot's send API: `/api/v1/messages/template`, `/api/v1/messages/text`, `/api/v1/messages/{id}`, `/api/v1/templates` and `/api/v1/me`. The store API uses another key, which starts with `abst_`, and does not accept this one.
+- `POST /api/v1/messages/text` works only within 24 hours of the customer's last message, a WhatsApp rule. Outside that window, use an approved template with `POST /api/v1/messages/template`.
+- A `200` means the message was accepted, not that it arrived. Read `GET /api/v1/messages/{id}` for `delivered`, `read` or `failed`.
+- Send a `reference` from your system with every message, such as the order number and the kind of notice. If you repeat the request with the same reference, the message is not sent twice.
+- An account can have several WhatsApp numbers. Send `from` to choose one. Without it, the number marked `"default": true` in `/api/v1/me` is used.
+- Errors carry a stable `error_code` beside the HTTP status, with an Arabic text in `message` and an English one in `message_en`. Build your logic on the code.
+- The limit is 600 requests per minute for each key. Above it the API answers `429` with a `Retry-After` header.
+
+## 🧩 Pre-built syncs & tools for ArabyBot
+
+Explore Nango-provided tools in your dashboard. Extend and customize them to fit your needs.
+
+import PreBuiltUseCases from "/snippets/generated/arabybot/PreBuiltUseCases.mdx"
+
+<PreBuiltUseCases />
+
+---
