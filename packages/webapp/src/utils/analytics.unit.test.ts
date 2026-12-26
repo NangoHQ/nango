@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { describe, expect, it, vi } from 'vitest';
 
-import { analyticsSessionHeaders, isSessionRecordingAllowed } from './analytics';
+import { analyticsSessionHeaders, isSessionRecordingAllowed, resetAnalytics } from './analytics';
 
 import type { ApiUser, GetMeta } from '@nangohq/types';
 
@@ -9,7 +9,8 @@ vi.hoisted(() => {
     vi.stubGlobal('_env', { apiUrl: 'http://localhost:3003', dashboardApiUrl: 'http://localhost:3003' });
 });
 
-vi.mock('posthog-js', () => ({ default: { get_session_id: () => 'session-1' } }));
+const posthogReset = vi.hoisted(() => vi.fn());
+vi.mock('posthog-js', () => ({ default: { get_session_id: () => 'session-1', reset: posthogReset } }));
 vi.mock('posthog-js/react', () => ({ usePostHog: () => undefined }));
 
 const user = { id: 1 } as ApiUser;
@@ -50,5 +51,12 @@ describe('analyticsSessionHeaders', () => {
 
     it('leaves out other origins', () => {
         expect(analyticsSessionHeaders(new URL('https://api.example.com/api/v1/connections'))).toStrictEqual({});
+    });
+});
+
+describe('resetAnalytics', () => {
+    it('also regenerates the device ID', () => {
+        resetAnalytics();
+        expect(posthogReset).toHaveBeenCalledWith(true);
     });
 });

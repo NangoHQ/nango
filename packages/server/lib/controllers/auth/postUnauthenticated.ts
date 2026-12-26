@@ -7,7 +7,7 @@ import { metrics, requireEmptyBody, stringifyError, zodErrorToHTTP } from '@nang
 
 import { connectionConfigParamsSchema, connectionCredential, connectionIdSchema, providerConfigKeySchema } from '../../helpers/validation.js';
 import { handleValidateConnectionFailure, validateConnection } from '../../hooks/connection/on/validate-connection.js';
-import { connectionCreated, connectionCreationFailed } from '../../hooks/hooks.js';
+import { connectionCreated, connectionCreationFailed, prepareConnectionCreatedWebhook } from '../../hooks/hooks.js';
 import { asyncWrapperWithEnvironment } from '../../utils/asyncWrapper.js';
 import { errorRestrictConnectionId, isIntegrationAllowed, resolveConnectionConfig, resolveOutboundWebhookUrlOverride } from '../../utils/auth.js';
 import { hmacCheck } from '../../utils/hmac.js';
@@ -126,13 +126,25 @@ export const postPublicUnauthenticated = asyncWrapperWithEnvironment<PostPublicU
 
         await logCtx.enrichOperation({ integrationId: config.id!, integrationName: config.unique_key, providerName: config.provider });
 
-        const [updatedConnection] = await connectionService.upsertUnauthConnection({
+        const queueCreatedWebhook = await prepareConnectionCreatedWebhook({
+            account,
+            environment,
+            providerConfig: config,
+            auth_mode: 'NONE',
+            endUser: res.locals.endUser
+        });
+        const upsertParams: Parameters<typeof connectionService.upsertUnauthConnection>[1] = {
             connectionId,
             providerConfigKey,
             connectionConfig,
             webhookUrlOverride,
             environment,
             tags: connectSession?.tags
+        };
+        const [updatedConnection] = await db.knex.transaction(async (trx) => {
+            const upserted = await connectionService.upsertUnauthConnection(trx, upsertParams);
+            await queueCreatedWebhook?.(trx, upserted);
+            return upserted;
         });
 
         if (!updatedConnection) {
@@ -207,7 +219,7 @@ export const postPublicUnauthenticated = asyncWrapperWithEnvironment<PostPublicU
             account,
             config,
             logContextGetter,
-            undefined
+            { webhookQueued: Boolean(queueCreatedWebhook) }
         );
 
         metrics.increment(metrics.Types.AUTH_SUCCESS, 1, {

@@ -10,6 +10,7 @@ import { DockedFunctionLayout } from '@/features/Functions/DockedFunctionLayout'
 import { FunctionList, FunctionListNoMatches, FunctionListRow } from '@/features/Functions/FunctionList';
 import { FunctionTypeTabs } from '@/features/Functions/FunctionTypeTabs';
 import { ToolHintBadges } from '@/features/Functions/ToolMetaItems';
+import { useCustomCodeBlocked } from '@/hooks/useCustomCodeBlocked';
 import { useQueryParamHref } from '@/hooks/useQueryParamHref';
 import { CatalogFunctionPanel } from './CatalogFunctionPanel';
 
@@ -105,26 +106,32 @@ const EmptyStateCard: React.FC<{ icon: React.ReactNode; children: React.ReactNod
     </EmptyCard>
 );
 
-const NoFunctionsState: React.FC<{ displayName: string }> = ({ displayName }) => (
-    <EmptyStateCard icon={<Braces className="size-5 text-icon-muted" />}>
-        <span className="type-text-medium-sm text-text-strong">No pre-built tools for {displayName} yet</span>
-        <span className="type-text-regular-xs text-text-secondary">
-            You can build your own, or call {displayName}&apos;s API directly through the Nango proxy.
-        </span>
-        <div className="flex items-center gap-4 pt-2.5">
-            <LinkButton asChild size="lg">
-                <a href={FUNCTIONS_GUIDE_URL} target="_blank" rel="noreferrer">
-                    Build your own <ArrowUpRight />
-                </a>
-            </LinkButton>
-            <LinkButton asChild size="lg">
-                <a href={PROXY_GUIDE_URL} target="_blank" rel="noreferrer">
-                    Proxy docs <ArrowUpRight />
-                </a>
-            </LinkButton>
-        </div>
-    </EmptyStateCard>
-);
+const NoFunctionsState: React.FC<{ displayName: string }> = ({ displayName }) => {
+    const customCodeBlocked = useCustomCodeBlocked();
+
+    return (
+        <EmptyStateCard icon={<Braces className="size-5 text-icon-muted" />}>
+            <span className="type-text-medium-sm text-text-strong">No pre-built tools for {displayName} yet</span>
+            <span className="type-text-regular-xs text-text-secondary">
+                {customCodeBlocked ? 'You can call' : 'You can build your own, or call'} {displayName}&apos;s API directly through the Nango proxy.
+            </span>
+            <div className="flex items-center gap-4 pt-2.5">
+                {!customCodeBlocked && (
+                    <LinkButton asChild size="lg">
+                        <a href={FUNCTIONS_GUIDE_URL} target="_blank" rel="noreferrer">
+                            Build your own <ArrowUpRight />
+                        </a>
+                    </LinkButton>
+                )}
+                <LinkButton asChild size="lg">
+                    <a href={PROXY_GUIDE_URL} target="_blank" rel="noreferrer">
+                        Proxy docs <ArrowUpRight />
+                    </a>
+                </LinkButton>
+            </div>
+        </EmptyStateCard>
+    );
+};
 
 const McpToolsState: React.FC = () => (
     <EmptyStateCard icon={<Check className="size-5 text-icon-muted" />}>

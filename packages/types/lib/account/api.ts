@@ -12,6 +12,7 @@ export interface AccountApiKey {
     scopes: AccountApiKeyScope[];
     secret: string;
     last_used_at: string | null;
+    allowed_ips: string[];
     created_at: string;
 }
 
@@ -26,11 +27,11 @@ export type CreateAccountApiKey = ApiEndpoint<{
     Audit: AuditPolicy<'api_key', 'created', 'account'>;
     Method: 'POST';
     Path: '/api/v1/account/api-keys';
-    Body: { display_name: string };
+    Body: { display_name: string; allowed_ips?: string[] };
     Success: {
         data: Omit<AccountApiKey, 'last_used_at'>;
     };
-    Error: ApiError<'conflict' | 'resource_capped'>;
+    Error: ApiError<'conflict' | 'resource_capped' | 'feature_disabled'>;
 }>;
 
 export type DeleteAccountApiKey = ApiEndpoint<{
@@ -61,7 +62,7 @@ export type PostSignup = ApiEndpoint<{
         | ApiError<'error_creating_account'>
         | ApiError<'not_found'>
         | ApiError<'email_not_verified'>
-        | ApiError<'disposable_email'>;
+        | ApiError<'email_domain_not_allowed'>;
     Success: {
         data: {
             uuid: string;

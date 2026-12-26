@@ -11,6 +11,8 @@ import { database } from '@nangohq/database';
 import { pbkdf2, userService } from '@nangohq/shared';
 import { baseUrl, flagHasAuth, isBasicAuthEnabled, PBKDF2_ITERATIONS } from '@nangohq/utils';
 
+import { getSessionSigningToken } from '../utils/signingTokens.js';
+
 import type { StoreFactory } from 'connect-session-knex';
 import type express from 'express';
 import type { Knex } from 'knex';
@@ -45,7 +47,7 @@ export function setupAuth(app: express.Router) {
 
     app.use(
         session({
-            secret: process.env['NANGO_ADMIN_KEY'] || 'nango',
+            secret: getSessionSigningToken(),
             resave: false,
             saveUninitialized: false,
             store: sessionStore,

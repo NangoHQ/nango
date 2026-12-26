@@ -28,6 +28,7 @@ export const listAccountApiKeys = asyncWrapper<ListAccountApiKeys>(async (req, r
             scopes: (key.scopes ?? []) as AccountApiKeyScope[],
             secret: key.secret,
             last_used_at: key.last_used_at ? key.last_used_at.toISOString() : null,
+            allowed_ips: key.allowed_ips,
             created_at: key.created_at.toISOString()
         }))
     });

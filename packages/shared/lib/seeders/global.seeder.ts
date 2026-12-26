@@ -24,7 +24,7 @@ export async function seedAccountEnvAndUser({ plan: planOverride }: { plan?: Par
         await customerKeyService.search(db.knex, { type: 'environment', environmentId: env.id, accountId: account.id }, { withSecrets: true })
     ).unwrap();
     const apiKey = apiKeys[0]!;
-    const plan = (await createPlan(db.knex, { account_id: account.id, name: 'free', ...planOverride })).unwrap();
+    const plan = (await createPlan(db.knex, { account_id: account.id, name: 'free', can_use_custom_code: true, ...planOverride })).unwrap();
     const user = await seedUser(account.id);
     return { account, env, secret, apiKey, user, plan };
 }

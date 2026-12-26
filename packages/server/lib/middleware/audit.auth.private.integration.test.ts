@@ -6,8 +6,8 @@ import { mfaService, userService } from '@nangohq/shared';
 import { nanoid } from '@nangohq/utils';
 
 import { audit } from '../audit.js';
+import { getPasswordResetSigningToken } from '../utils/signingTokens.js';
 import { isSuccess, runServer } from '../utils/tests.js';
-import { resetPasswordSecret } from '../utils/utils.js';
 
 import type { AuditAction } from '@nangohq/audit';
 import type * as NangoShared from '@nangohq/shared';
@@ -253,7 +253,7 @@ describe('audit — auth flows', () => {
             const { email, user } = await signupVerifiedUser();
             auditSpy.mockClear();
 
-            const token = jwt.sign({ user: email }, resetPasswordSecret(), { expiresIn: '10m' });
+            const token = jwt.sign({ user: email }, getPasswordResetSigningToken(), { expiresIn: '10m' });
             await userService.editUserPassword({ id: user.id, reset_password_token: token, hashed_password: user.hashed_password });
 
             const { res, json } = await api.fetch(resetPasswordRoute, {

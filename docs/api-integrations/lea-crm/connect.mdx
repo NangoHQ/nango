@@ -1,0 +1,52 @@
+---
+title: 'Lea CRM - How do I link my account?'
+sidebarTitle: 'Lea CRM'
+---
+
+## Overview
+
+To authenticate with Lea CRM, you need:
+
+1. **API token** — a Lea CRM API token, or the API token of your Lea CRM sandbox.
+
+This guide will show you how to get it.
+
+### Prerequisites
+
+- A Lea CRM account on the Pro or Business plan. New accounts start with a 15-day Pro trial, with no credit card.
+- The owner or admin role. Only owners and admins can create API tokens.
+
+### Step 1: Create an API token
+
+1. Sign in to [Lea CRM](https://app.leacrm.com/login) and open **Settings** -> **Integrations**.
+2. Under **Outbound and API**, open **API tokens**.
+
+<img src="/api-integrations/lea-crm/integrations_api_tokens.png" alt="Lea CRM Integrations settings with API tokens under Outbound and API"/>
+
+3. Click **New token** and enter a name.
+4. Pick the **read** or **write** scope (**write** gives read and write access). Nango checks the token with a read request, so a token with only **exclusions:write** (adding people to the do-not-contact list) is rejected; add it on top of **read** or **write** if you need it. Then click **Create token**.
+
+<img src="/api-integrations/lea-crm/create_api_token.png" alt="Lea CRM new API token form with a name, the read scope ticked and the Create token button"/>
+
+5. Click **Copy** to copy the token. It won't be shown again.
+
+<img src="/api-integrations/lea-crm/api_token_created.png" alt="Lea CRM API tokens section showing the new token with its Copy button"/>
+
+#### Use a sandbox instead (optional)
+
+Every Lea CRM account can create a sandbox: a separate account with the same pipelines, stages and custom fields, demo data and its own API token.
+
+1. In **Settings** -> **Integrations**, open **API sandbox** and click **Create the sandbox**.
+2. Click **Copy** next to **Sandbox API token**. It won't be shown again.
+
+<img src="/api-integrations/lea-crm/sandbox_api_token_created.png" alt="Lea CRM API sandbox section with the Sandbox API token Copy button"/>
+
+### Step 2: Enter your API token in the Connect UI
+
+1. Open the form where you need to authenticate with Lea CRM.
+2. Paste the token you copied in Step 1 into the **API token** field.
+3. Submit the form. Nango checks the token with Lea CRM before saving the connection.
+
+<img src="/api-integrations/lea-crm/form.png" alt="Lea CRM Connect UI form with the API token field" style={{maxWidth: "450px" }}/>
+
+You are now connected to Lea CRM.

@@ -55,7 +55,7 @@ describe(`POST ${route}`, () => {
 
     it('requires the rotation scope to import a key', async () => {
         const { env, apiKey } = await seeders.seedAccountEnvAndUser();
-        (await customerKeyService.updateApiKeyScopes(db.knex, apiKey.id, ['environment:integrations:list'], env.id)).unwrap();
+        (await customerKeyService.updateApiKey(db.knex, apiKey.id, { scopes: ['environment:integrations:list'] }, env.id)).unwrap();
         const before = (await customerKeyService.getUncachedWebhookSigningKeyForEnv(db.knex, env.id)).unwrap();
         const { res } = await api.fetch(route, { method: 'POST', token: apiKey.secret, body: { webhook_signing_key: uuid() } });
         expect(res.status).toBe(403);

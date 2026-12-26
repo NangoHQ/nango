@@ -54,8 +54,21 @@ export async function signout({ expired = false }: { expired?: boolean } = {}) {
     await queryClient.cancelQueries();
     queryClient.clear();
 
+    // Last, because the chat widget keeps running until the reload and can write its state back.
+    clearPlainChatStorage();
+
     // force a full reload to ensure all state is cleared
     window.location.href = target;
+}
+
+// The Plain chat widget keeps its session in localStorage and unsent drafts in sessionStorage, all under `plain:*` keys.
+function clearPlainChatStorage() {
+    for (const store of [localStorage, sessionStorage]) {
+        const keys = Object.keys(store).filter((key) => key.startsWith('plain:'));
+        for (const key of keys) {
+            store.removeItem(key);
+        }
+    }
 }
 
 export function useSignout() {

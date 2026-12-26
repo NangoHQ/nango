@@ -1,0 +1,35 @@
+---
+title: 'Famulor - How do I link my account?'
+sidebarTitle: 'Famulor'
+---
+
+## Overview
+
+To authenticate with Famulor, you need:
+
+1. **API Key** — a Famulor workspace API key.
+
+This guide will show you how to get it.
+
+### Prerequisites
+
+- A Famulor workspace with API Access. REST API requests need API Access through your workspace plan or a recurring add-on. You can [sign up](https://app.famulor.io/register) for a workspace.
+
+### Step 1: Create an API key
+
+1. Sign in to the [Famulor dashboard](https://app.famulor.io/login) and open **Settings** → **API & MCP**.
+2. Click **Create API key** and enter a name.
+3. Under **Permissions**, choose **Read & write**, **Read-only**, or **Custom**.
+4. Create the key and copy it. It starts with `fam_`, and the full key is shown only once.
+
+An OAuth 2.0 access token (starts with `fam_at_`) that your app got through Famulor's OAuth flow also works in this field.
+
+### Step 2: Enter your API key in the Connect UI
+
+1. Open the form where you need to authenticate with Famulor.
+2. Enter your **API Key** in the designated field.
+3. Submit the form, and you should be successfully authenticated.
+
+<img src="/api-integrations/famulor/form.png" alt="Famulor connection form in the Nango Connect UI" style={{maxWidth: "450px" }}/>
+
+You are now connected to Famulor.

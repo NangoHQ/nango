@@ -14,11 +14,13 @@ import {
 import { configService, functionConfigService, functionLookupService, getSyncConfigRaw } from '@nangohq/shared';
 import { baseUrl, Err, Ok, stringifyError } from '@nangohq/utils';
 
+import { canUseCustomCode, customCodeNotEnabledError } from '../utils/customCode.js';
 import { deployIntegrationTemplate } from './integrationTemplate.service.js';
 
 import type { FunctionDeploymentError } from '@nangohq/sandbox';
 import type {
     DBEnvironment,
+    DBPlan,
     DBTeam,
     DeployedFunction,
     FunctionDeploymentCodeBody,
@@ -32,6 +34,7 @@ import type { Result } from '@nangohq/utils';
 const sandboxApiKeyTimeoutBufferMs = 60 * 1000;
 
 export type DeployFunctionServiceErrorCode =
+    | 'custom_code_not_enabled'
     | 'legacy_actions_deprecated'
     | 'customer_api_key_required'
     | 'integration_not_found'
@@ -82,6 +85,7 @@ export type GetDeploymentStatusServiceError = FunctionDeploymentServiceError<Get
 
 export interface DeployFunctionParams {
     environment: DBEnvironment;
+    plan: DBPlan | null;
     body: FunctionDeploymentCodeBody;
     parentCustomerApiKeyId?: number | undefined;
 }
@@ -99,9 +103,14 @@ export interface GetDeploymentStatusParams {
 
 export async function deployFunction({
     environment,
+    plan,
     body,
     parentCustomerApiKeyId
 }: DeployFunctionParams): Promise<Result<FunctionDeploymentCreateSuccess, DeployFunctionServiceError>> {
+    if (!canUseCustomCode(plan)) {
+        return Err(new FunctionDeploymentServiceError(customCodeNotEnabledError));
+    }
+
     if (!parentCustomerApiKeyId) {
         return Err(
             new FunctionDeploymentServiceError({

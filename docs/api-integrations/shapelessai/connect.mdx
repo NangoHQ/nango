@@ -1,0 +1,40 @@
+---
+title: 'ShapelessAI - How do I link my account?'
+sidebarTitle: 'ShapelessAI'
+---
+
+## Overview
+
+To authenticate with ShapelessAI, you need:
+
+1. **API Key** — a key from the API keys page in ShapelessAI.
+
+This guide will show you how to get it.
+
+### Prerequisites
+
+- A ShapelessAI account. The Free plan includes the API and needs no card. [Sign up](https://shapelessai.com/studio) to create one.
+
+### Step 1: Create an API key
+
+1. Sign in to [ShapelessAI](https://shapelessai.com/studio), open the account menu (your name at the bottom of the sidebar) and click **API keys**.
+
+<img src="/api-integrations/shapelessai/account_menu_api_keys.png" alt="ShapelessAI account menu at the bottom of the sidebar with API keys highlighted"/>
+
+2. Click **New key**, enter a name for the key and keep only the scopes your integration needs (**read**, **write**, **publish**). **read** alone is enough for read-only access. Then click **Create key**.
+
+<img src="/api-integrations/shapelessai/create_api_key_form.png" alt="ShapelessAI new key form with a name, the read scope ticked and the Create key button"/>
+
+3. Click **Copy** to copy the key, which starts with `slk_`. It is shown only once.
+
+<img src="/api-integrations/shapelessai/api_key_created.png" alt="New ShapelessAI API key ready to copy, shown only once"/>
+
+### Step 2: Enter your API key in the Connect UI
+
+1. Open the form where you need to authenticate with ShapelessAI.
+2. Paste the key you copied in Step 1 into the **API Key** field.
+3. Submit the form. Nango checks the key with one request to ShapelessAI before saving the connection, and rejects an unknown or revoked key.
+
+<img src="/api-integrations/shapelessai/form.png" alt="ShapelessAI Connect UI form with the API Key field" style={{maxWidth: "450px" }}/>
+
+You are now connected to ShapelessAI.
