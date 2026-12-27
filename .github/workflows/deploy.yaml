@@ -137,6 +137,9 @@ jobs:
             - name: Install dependencies
               run: npm ci
             - name: Build Connect UI
+              env:
+                  VITE_SENTRY_DSN: ${{ vars.CONNECT_UI_SENTRY_DSN }}
+                  VITE_SENTRY_ENVIRONMENT: ${{ inputs.stage }}
               run: npm run ts-build && npm run -w @nangohq/connect-ui build
             - name: configure aws credentials
               if: inputs.stage == 'development' || inputs.stage == 'staging' || inputs.stage == 'production'

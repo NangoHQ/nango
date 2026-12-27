@@ -94,7 +94,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/google-workspace-admin/syncs/sync-application-specific-passwords/24fca7bee2aa0265f0175bfe3ad03e17514a4856b0594e7a2a780222520ed097.cjs",
+                "ts": "templates-zero/google-workspace-admin/syncs/sync-application-specific-passwords/24fca7bee2aa0265f0175bfe3ad03e17514a4856b0594e7a2a780222520ed097.ts"
+            }
         },
         {
             "type": "sync",
@@ -358,7 +362,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/google-workspace-admin/syncs/sync-audit-activities/beaa89018432581c1f937dc34451de1b55ea19335edd1b157c6e55e9ae2fb6af.cjs",
+                "ts": "templates-zero/google-workspace-admin/syncs/sync-audit-activities/beaa89018432581c1f937dc34451de1b55ea19335edd1b157c6e55e9ae2fb6af.ts"
+            }
         },
         {
             "type": "sync",
@@ -473,7 +481,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/google-workspace-admin/syncs/sync-buildings/b98f98c3c643906c6ebb6c069e170f6b9e9299c13dab1e4f57f2fdea91675567.cjs",
+                "ts": "templates-zero/google-workspace-admin/syncs/sync-buildings/b98f98c3c643906c6ebb6c069e170f6b9e9299c13dab1e4f57f2fdea91675567.ts"
+            }
         },
         {
             "type": "sync",
@@ -574,7 +586,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/google-workspace-admin/syncs/sync-calendar-resources/64b2d9f011048f3c1b419b96e214ff219187baab6669bf2ce730f3975da77754.cjs",
+                "ts": "templates-zero/google-workspace-admin/syncs/sync-calendar-resources/64b2d9f011048f3c1b419b96e214ff219187baab6669bf2ce730f3975da77754.ts"
+            }
         },
         {
             "type": "sync",
@@ -749,7 +765,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/google-workspace-admin/syncs/sync-chromeos-devices/19a8adca640a0def16c5820f7b6dd4782f3deae3655d9c19bf23859e5e99c6f8.cjs",
+                "ts": "templates-zero/google-workspace-admin/syncs/sync-chromeos-devices/19a8adca640a0def16c5820f7b6dd4782f3deae3655d9c19bf23859e5e99c6f8.ts"
+            }
         },
         {
             "type": "sync",
@@ -920,7 +940,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/google-workspace-admin/syncs/sync-customer-usage-reports/64b1342bddf6183eb2d4bcde883949b4e980d7dd09a14d4cdf5fe37705bd5d46.cjs",
+                "ts": "templates-zero/google-workspace-admin/syncs/sync-customer-usage-reports/64b1342bddf6183eb2d4bcde883949b4e980d7dd09a14d4cdf5fe37705bd5d46.ts"
+            }
         },
         {
             "type": "sync",
@@ -1046,7 +1070,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/google-workspace-admin/syncs/sync-customers/2bbd37162d0cc3635500735171fd7e2f61b49bb2f7d329aa2468f4c85027de7a.cjs",
+                "ts": "templates-zero/google-workspace-admin/syncs/sync-customers/2bbd37162d0cc3635500735171fd7e2f61b49bb2f7d329aa2468f4c85027de7a.ts"
+            }
         },
         {
             "type": "sync",
@@ -1126,7 +1154,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/google-workspace-admin/syncs/sync-domain-aliases/2344cde8f3cbf997dbd2c2b8837b710eaade49323e46442649c18ad815fd669d.cjs",
+                "ts": "templates-zero/google-workspace-admin/syncs/sync-domain-aliases/2344cde8f3cbf997dbd2c2b8837b710eaade49323e46442649c18ad815fd669d.ts"
+            }
         },
         {
             "type": "sync",
@@ -1198,7 +1230,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/google-workspace-admin/syncs/sync-domains/67b82b291ff7e6860b623bb27fdab462081f395217f7be1d384431ec4a6135f2.cjs",
+                "ts": "templates-zero/google-workspace-admin/syncs/sync-domains/67b82b291ff7e6860b623bb27fdab462081f395217f7be1d384431ec4a6135f2.ts"
+            }
         },
         {
             "type": "sync",
@@ -1378,7 +1414,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/google-workspace-admin/syncs/sync-entity-usage-reports/8a8509deffab328c0b0dcd24a97d7497c5880f4fbc60cf9cdfa67374afa21a4a.cjs",
+                "ts": "templates-zero/google-workspace-admin/syncs/sync-entity-usage-reports/8a8509deffab328c0b0dcd24a97d7497c5880f4fbc60cf9cdfa67374afa21a4a.ts"
+            }
         },
         {
             "type": "sync",
@@ -1467,7 +1507,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/google-workspace-admin/syncs/sync-group-members/5a13dc7ecaf057694053e593d4e1c01d48837d0f30e23e5ce00743076599c46b.cjs",
+                "ts": "templates-zero/google-workspace-admin/syncs/sync-group-members/5a13dc7ecaf057694053e593d4e1c01d48837d0f30e23e5ce00743076599c46b.ts"
+            }
         },
         {
             "type": "sync",
@@ -1566,7 +1610,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/google-workspace-admin/syncs/sync-groups/04b3d6e1074de2f6e56ad9ce518a0e94323c114cee1dca9271e52726253e37ae.cjs",
+                "ts": "templates-zero/google-workspace-admin/syncs/sync-groups/04b3d6e1074de2f6e56ad9ce518a0e94323c114cee1dca9271e52726253e37ae.ts"
+            }
         },
         {
             "type": "sync",
@@ -1750,7 +1798,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/google-workspace-admin/syncs/sync-mobile-devices/db088a9531da3d8a8b253c60a1d9a1e2ef03565a1e38f02f189485f29f8f8541.cjs",
+                "ts": "templates-zero/google-workspace-admin/syncs/sync-mobile-devices/db088a9531da3d8a8b253c60a1d9a1e2ef03565a1e38f02f189485f29f8f8541.ts"
+            }
         },
         {
             "type": "sync",
@@ -1817,7 +1869,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/google-workspace-admin/syncs/sync-organizational-units/727e31f83873d9be3a141705882742714f7dfa6d921cf3ebf1856575c28fc59a.cjs",
+                "ts": "templates-zero/google-workspace-admin/syncs/sync-organizational-units/727e31f83873d9be3a141705882742714f7dfa6d921cf3ebf1856575c28fc59a.ts"
+            }
         },
         {
             "type": "sync",
@@ -1902,7 +1958,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/google-workspace-admin/syncs/sync-print-servers/318185d25bc6a5149728f4bef373375b9881617797545c45c2ddf6ac3762a477.cjs",
+                "ts": "templates-zero/google-workspace-admin/syncs/sync-print-servers/318185d25bc6a5149728f4bef373375b9881617797545c45c2ddf6ac3762a477.ts"
+            }
         },
         {
             "type": "sync",
@@ -1974,7 +2034,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/google-workspace-admin/syncs/sync-printer-models/2ce551bb99f88ea4746272dd42a7d29ed1760c0c06cec14bead2832197b8968b.cjs",
+                "ts": "templates-zero/google-workspace-admin/syncs/sync-printer-models/2ce551bb99f88ea4746272dd42a7d29ed1760c0c06cec14bead2832197b8968b.ts"
+            }
         },
         {
             "type": "sync",
@@ -2090,7 +2154,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/google-workspace-admin/syncs/sync-printers/e60292c3b87036607b3c1a226ea724f830a821aa02f68c9b857340dec0ef4113.cjs",
+                "ts": "templates-zero/google-workspace-admin/syncs/sync-printers/e60292c3b87036607b3c1a226ea724f830a821aa02f68c9b857340dec0ef4113.ts"
+            }
         },
         {
             "type": "sync",
@@ -2157,7 +2225,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/google-workspace-admin/syncs/sync-privileges/86631e8166df7d6c5ceb7591f940dfbd39c11508aa7c8ee915f8152bac02b182.cjs",
+                "ts": "templates-zero/google-workspace-admin/syncs/sync-privileges/86631e8166df7d6c5ceb7591f940dfbd39c11508aa7c8ee915f8152bac02b182.ts"
+            }
         },
         {
             "type": "sync",
@@ -2234,7 +2306,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/google-workspace-admin/syncs/sync-role-assignments/f5ecf21845075082d848a48db250788c51b37d883fd20e4ce7feb2f1f9ed1589.cjs",
+                "ts": "templates-zero/google-workspace-admin/syncs/sync-role-assignments/f5ecf21845075082d848a48db250788c51b37d883fd20e4ce7feb2f1f9ed1589.ts"
+            }
         },
         {
             "type": "sync",
@@ -2321,7 +2397,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/google-workspace-admin/syncs/sync-roles/df5393b9cc182fe34afc7a3d6116e73506550e31429d8660149f74711746c28a.cjs",
+                "ts": "templates-zero/google-workspace-admin/syncs/sync-roles/df5393b9cc182fe34afc7a3d6116e73506550e31429d8660149f74711746c28a.ts"
+            }
         },
         {
             "type": "sync",
@@ -2378,7 +2458,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/google-workspace-admin/syncs/sync-user-aliases/fffab3c3b197094539e001ca516eca4a5a7408109eaabba76ba25db972cb41bd.cjs",
+                "ts": "templates-zero/google-workspace-admin/syncs/sync-user-aliases/fffab3c3b197094539e001ca516eca4a5a7408109eaabba76ba25db972cb41bd.ts"
+            }
         },
         {
             "type": "sync",
@@ -2475,7 +2559,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/google-workspace-admin/syncs/sync-user-application-tokens/7f6fb4b1dd2805e30bae3ca23a68110b19cdbc932d7237ef5517c59bdd1ec1c0.cjs",
+                "ts": "templates-zero/google-workspace-admin/syncs/sync-user-application-tokens/7f6fb4b1dd2805e30bae3ca23a68110b19cdbc932d7237ef5517c59bdd1ec1c0.ts"
+            }
         },
         {
             "type": "sync",
@@ -2591,7 +2679,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/google-workspace-admin/syncs/sync-user-schemas/6f85057b2a406108d7b4aeb9ecb46b26c75690d60a3dd7e7191387af7d0cd254.cjs",
+                "ts": "templates-zero/google-workspace-admin/syncs/sync-user-schemas/6f85057b2a406108d7b4aeb9ecb46b26c75690d60a3dd7e7191387af7d0cd254.ts"
+            }
         },
         {
             "type": "sync",
@@ -2765,7 +2857,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/google-workspace-admin/syncs/sync-user-usage-reports/56249275cbf757d04fec9fc11d1b1da39da9719f523d46c15d19452e7270a237.cjs",
+                "ts": "templates-zero/google-workspace-admin/syncs/sync-user-usage-reports/56249275cbf757d04fec9fc11d1b1da39da9719f523d46c15d19452e7270a237.ts"
+            }
         },
         {
             "type": "sync",
@@ -2919,7 +3015,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/google-workspace-admin/syncs/sync-users/f3679aa8301b74380195a80d783d59551612198558ecbdfbbba8a4d5d8e3326c.cjs",
+                "ts": "templates-zero/google-workspace-admin/syncs/sync-users/f3679aa8301b74380195a80d783d59551612198558ecbdfbbba8a4d5d8e3326c.ts"
+            }
         }
     ],
     "onEventScripts": {

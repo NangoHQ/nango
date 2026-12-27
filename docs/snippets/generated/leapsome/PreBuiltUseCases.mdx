@@ -1,3 +1,43 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-absences` | Make absence records, their employee references, dates, and statuses available as a replicated dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-access-roles` | Make the access-role catalog available as a replicated dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-document-categories` | Make the document-category catalog available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-employees` | Make employee identities and basic directory attributes available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-employments` | Make individual employment relationships and their employee references available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-feedback` | Make feedback visible to the connection available as replicated records, preserving feedback-kind and visibility distinctions. | [Sync](/guides/syncs/sync-functions) |
+| `sync-goal-comments` | Make comments on accessible goals available as replicated records with explicit parent-goal identity. | [Sync](/guides/syncs/sync-functions) |
+| `sync-goal-tags` | Make the goal-tag catalog available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-goals` | Make accessible goal details, ownership, tags, and available goal components available as replicated goal records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-payroll-cycle-participants` | Make payroll-cycle participation available as replicated records with cycle and employee references. | [Sync](/guides/syncs/sync-functions) |
+| `sync-payroll-cycles` | Make payroll-cycle identities and available descriptive attributes available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-review-cycle-participants` | Make review-cycle participation available as replicated records with employee and cycle references. | [Sync](/guides/syncs/sync-functions) |
+| `sync-review-cycles` | Make accessible review-cycle identities and details available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-review-participant-results` | Make available reviewee-result overviews accessible to the connection available as replicated cycle-and-employee records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-timesheets` | Make timesheet identities, employee references, and available period/status attributes available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-work-locations` | Make the connected account's work locations available as replicated records with opaque identifiers and human-readable names when available. | [Sync](/guides/syncs/sync-functions) |
+| `create-private-note` | Create a private note about an employee under Leapsome's private-note visibility rules. | [Tool](/guides/tools/customize-tools) |
+| `get-api-info` | Get the API's published information for diagnostics. | [Tool](/guides/tools/customize-tools) |
+| `get-goal` | Get one goal's details, including available key results and initiatives. | [Tool](/guides/tools/customize-tools) |
+| `get-review-cycle` | Get details for one known review cycle. | [Tool](/guides/tools/customize-tools) |
+| `get-review-participant-results` | Get the available review-result overview for one reviewee in a review cycle. | [Tool](/guides/tools/customize-tools) |
+| `list-absences` | List a page of absence records available to the connection. | [Tool](/guides/tools/customize-tools) |
+| `list-access-roles` | List available access roles for inspection and employee-role administration. | [Tool](/guides/tools/customize-tools) |
+| `list-document-categories` | List document categories for classification and document upload preparation. | [Tool](/guides/tools/customize-tools) |
+| `list-employees` | List a page of employee identities and basic directory attributes. | [Tool](/guides/tools/customize-tools) |
+| `list-employments` | List a page of employment records, distinct from employee identities. | [Tool](/guides/tools/customize-tools) |
+| `list-feedback` | List a page of feedback visible to the connection, retaining the provider's feedback-kind distinctions. | [Tool](/guides/tools/customize-tools) |
+| `list-goal-comments` | List a page of comments for a known goal. | [Tool](/guides/tools/customize-tools) |
+| `list-goal-tags` | List a page of tags used to classify goals. | [Tool](/guides/tools/customize-tools) |
+| `list-goals` | List a page of accessible goals with basic ownership and classification attributes. | [Tool](/guides/tools/customize-tools) |
+| `list-payroll-cycles` | List a page of payroll cycles available to the connection. | [Tool](/guides/tools/customize-tools) |
+| `list-review-cycle-participants` | List a page of participants in a selected review cycle. | [Tool](/guides/tools/customize-tools) |
+| `list-review-cycles` | List a page of accessible review cycles. | [Tool](/guides/tools/customize-tools) |
+| `list-timesheets` | List a page of timesheets with employee identity and available period/status attributes. | [Tool](/guides/tools/customize-tools) |
+| `list-work-locations` | List the work locations available to the connected account for use in employee and workplace integrations. | [Tool](/guides/tools/customize-tools) |
+| `update-employee-access-roles` | Replace an employee's assigned access-role set. This administrative action can grant or remove access. | [Tool](/guides/tools/customize-tools) |
+| `update-initiative` | Update the completion state of an existing goal initiative without replacing its other attributes. | [Tool](/guides/tools/customize-tools) |
+| `update-key-result` | Update an existing goal key result's measured current value while preserving its other attributes. | [Tool](/guides/tools/customize-tools) |
+| `upload-employee-document` | Upload a file to the documents associated with a specified Leapsome user. This transfers file bytes rather than importing structured business records. | [Tool](/guides/tools/customize-tools) |

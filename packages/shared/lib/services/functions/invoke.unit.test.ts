@@ -10,7 +10,7 @@ import connectionService from '../connection.service.js';
 import { invokeFunction, resolveFunctionConnection } from './invoke.js';
 import { clearFunctionInputValidatorCache } from './models/validate.js';
 
-import type { Orchestrator } from '../../clients/orchestrator.js';
+import type { CallerDebounce, Orchestrator } from '../../clients/orchestrator.js';
 import type { ResolvedFunction, ResolvedInlineFunction, resolveFunctionByUuid } from './lookup/service.js';
 import type * as logs from '@nangohq/logs';
 import type { DBConnection, DBConnectionDecrypted, DBEnvironment, DBTeam } from '@nangohq/types';
@@ -21,7 +21,7 @@ const { lookup, createLog, schedule, searchConnections, getConnection, logCtx } 
     schedule: vi.fn<Orchestrator['invokeFunction']>(),
     searchConnections: vi.fn<typeof connectionService.search>(),
     getConnection: vi.fn<typeof connectionService.getConnection>(),
-    logCtx: { id: 'log-1', operation: {}, attachSpan: vi.fn(), success: vi.fn(), failed: vi.fn(), error: vi.fn() }
+    logCtx: { id: 'log-1', operation: {}, attachSpan: vi.fn(), success: vi.fn(), failed: vi.fn(), error: vi.fn(), warn: vi.fn() }
 }));
 
 vi.mock('./lookup/index.js', () => ({ resolveFunctionByUuid: lookup }));
@@ -105,9 +105,11 @@ function invoke(
     fn: ResolvedFunction | ResolvedInlineFunction = deployedFunction(),
     invocationType: 'wait' | 'no_wait' = 'wait',
     input: unknown = { modelId: 'owner/model' },
-    integrationId?: string
+    integrationId?: string,
+    debounce?: CallerDebounce
 ) {
     return invokeFunction({
+        debounce,
         account: { id: 1 } as DBTeam,
         environment: { id: 2, name: 'dev' } as DBEnvironment,
         connectionId: connection.connection_id,
@@ -296,6 +298,31 @@ describe('invokeFunction', () => {
 
         if (result.result.isOk()) throw new Error('Expected an error');
         expect(result.result.error.code).toBe('server_error');
+    });
+
+    it('records the debounce key in the operation', async () => {
+        await invoke(undefined, 'wait', undefined, undefined, { key: 'caller-key', ttlMs: 60_000 });
+
+        expect(createLog.mock.calls[0]?.[1].meta).toMatchObject({ dedup_key: 'caller-key' });
+        expect(schedule.mock.calls[0]?.[0].debounce).toStrictEqual({ key: 'caller-key', ttlMs: 60_000 });
+    });
+
+    it.each([
+        { first: 'succeeded', debounced: { status: 'succeeded', completedAt: '2026-12-09T10:00:00.000Z', output: { title: 'Issue' } }, ends: 'success' },
+        {
+            first: 'failed',
+            debounced: { status: 'failed', completedAt: '2026-12-09T10:00:00.000Z', error: new NangoError('function_execution_failure') },
+            ends: 'failed'
+        }
+    ] as const)('ends the operation of a deduped call as $ends when the first call $first', async ({ debounced, ends }) => {
+        schedule.mockResolvedValue(Ok({ debounced }));
+
+        const result = await invoke(undefined, 'wait', undefined, undefined, { key: 'caller-key', ttlMs: 60_000 });
+
+        expect(result.result.unwrap()).toStrictEqual({ debounced });
+        expect(logCtx.warn).toHaveBeenCalledOnce();
+        expect(logCtx.success).toHaveBeenCalledTimes(ends === 'success' ? 1 : 0);
+        expect(logCtx.failed).toHaveBeenCalledTimes(ends === 'failed' ? 1 : 0);
     });
 
     it('returns an execution error', async () => {

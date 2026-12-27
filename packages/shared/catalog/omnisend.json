@@ -25059,7 +25059,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/omnisend/syncs/sync-automation/ea49afada266eec7c6cfd9cca18b6194efe28c5ac57440c2996bbe1b0be76f8c.cjs",
+                "ts": "templates-zero/omnisend/syncs/sync-automation/ea49afada266eec7c6cfd9cca18b6194efe28c5ac57440c2996bbe1b0be76f8c.ts"
+            }
         },
         {
             "type": "sync",
@@ -25434,7 +25438,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/omnisend/syncs/sync-campaign/3d0a79eab9466923db25d1f9f8685c56933764c9f2e4db8010f02480e1e99187.cjs",
+                "ts": "templates-zero/omnisend/syncs/sync-campaign/3d0a79eab9466923db25d1f9f8685c56933764c9f2e4db8010f02480e1e99187.ts"
+            }
         },
         {
             "type": "sync",
@@ -25677,7 +25685,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/omnisend/syncs/sync-contact/9f701db1fec018708212271eee54852417ab2fc05ccdd7cdf59e9d6412f40bf5.cjs",
+                "ts": "templates-zero/omnisend/syncs/sync-contact/9f701db1fec018708212271eee54852417ab2fc05ccdd7cdf59e9d6412f40bf5.ts"
+            }
         },
         {
             "type": "sync",
@@ -25746,7 +25758,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/omnisend/syncs/sync-email-template/ddaba8dce9bae059ac3d37084ffbab6d80d5f2c7a865e33cf9c8e950516d7769.cjs",
+                "ts": "templates-zero/omnisend/syncs/sync-email-template/ddaba8dce9bae059ac3d37084ffbab6d80d5f2c7a865e33cf9c8e950516d7769.ts"
+            }
         },
         {
             "type": "sync",
@@ -26105,7 +26121,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/omnisend/syncs/sync-email-universal-layout/cfc26f3e2077290227154dc231d07ca1c08d5a7cdcf535bd199cddece7eedede.cjs",
+                "ts": "templates-zero/omnisend/syncs/sync-email-universal-layout/cfc26f3e2077290227154dc231d07ca1c08d5a7cdcf535bd199cddece7eedede.ts"
+            }
         },
         {
             "type": "sync",
@@ -26191,7 +26211,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/omnisend/syncs/sync-image/8a916bb69390946caefd604cbc62549cb6bf87abcbe1fee69630496aeb6f1899.cjs",
+                "ts": "templates-zero/omnisend/syncs/sync-image/8a916bb69390946caefd604cbc62549cb6bf87abcbe1fee69630496aeb6f1899.ts"
+            }
         },
         {
             "type": "sync",
@@ -26259,7 +26283,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/omnisend/syncs/sync-product-category/524a66c0c9ca2f58b3d787623e53a2184246a09792dcc3eff211bd4c8acf11bf.cjs",
+                "ts": "templates-zero/omnisend/syncs/sync-product-category/524a66c0c9ca2f58b3d787623e53a2184246a09792dcc3eff211bd4c8acf11bf.ts"
+            }
         },
         {
             "type": "sync",
@@ -26444,7 +26472,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/omnisend/syncs/sync-product/e538a2bbb9c1a15931ed8abf80c0219cb23b81f8590d54c589f6888d15f04a72.cjs",
+                "ts": "templates-zero/omnisend/syncs/sync-product/e538a2bbb9c1a15931ed8abf80c0219cb23b81f8590d54c589f6888d15f04a72.ts"
+            }
         },
         {
             "type": "sync",
@@ -26553,7 +26585,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/omnisend/syncs/sync-segment/c173f775f904f8bbdc3029c1bd5c61782eea37bd52334225a87c2db970ce21fe.cjs",
+                "ts": "templates-zero/omnisend/syncs/sync-segment/c173f775f904f8bbdc3029c1bd5c61782eea37bd52334225a87c2db970ce21fe.ts"
+            }
         }
     ],
     "onEventScripts": {

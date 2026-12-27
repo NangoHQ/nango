@@ -161,7 +161,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/microsoft-planner/syncs/sync-bucket-tasks/891134d2a67e2f6b698ca2e2c1ecff52cb958dae8f6f56be693edd062f1a4991.cjs",
+                "ts": "templates-zero/microsoft-planner/syncs/sync-bucket-tasks/891134d2a67e2f6b698ca2e2c1ecff52cb958dae8f6f56be693edd062f1a4991.ts"
+            }
         },
         {
             "type": "sync",
@@ -221,7 +225,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/microsoft-planner/syncs/sync-buckets/9fed2a271be1c51e78d486168819f6868bfc6cf2ce6ccc873a1ddf8f6a9a212a.cjs",
+                "ts": "templates-zero/microsoft-planner/syncs/sync-buckets/9fed2a271be1c51e78d486168819f6868bfc6cf2ce6ccc873a1ddf8f6a9a212a.ts"
+            }
         },
         {
             "type": "sync",
@@ -301,7 +309,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/microsoft-planner/syncs/sync-group-plans/4378566a665cc1896f6554b27a55ebe5ad30015589870635c4c2af4ec9104025.cjs",
+                "ts": "templates-zero/microsoft-planner/syncs/sync-group-plans/4378566a665cc1896f6554b27a55ebe5ad30015589870635c4c2af4ec9104025.ts"
+            }
         },
         {
             "type": "sync",
@@ -386,7 +398,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/microsoft-planner/syncs/sync-plan-buckets/fe5baa4d04d15e69cbc89e18ce186413d34dc412afcb3aa348ed18b5849e0f8b.cjs",
+                "ts": "templates-zero/microsoft-planner/syncs/sync-plan-buckets/fe5baa4d04d15e69cbc89e18ce186413d34dc412afcb3aa348ed18b5849e0f8b.ts"
+            }
         },
         {
             "type": "sync",
@@ -587,7 +603,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/microsoft-planner/syncs/sync-plan-tasks/3ebfbb146da16b561dd87381e92175446f1d2ebb2cedd3f125973c36995e446c.cjs",
+                "ts": "templates-zero/microsoft-planner/syncs/sync-plan-tasks/3ebfbb146da16b561dd87381e92175446f1d2ebb2cedd3f125973c36995e446c.ts"
+            }
         },
         {
             "type": "sync",
@@ -671,7 +691,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/microsoft-planner/syncs/sync-plans/deacc293c2e12967930490e156351bd9f5c0f588785299d6a333896fd3041daa.cjs",
+                "ts": "templates-zero/microsoft-planner/syncs/sync-plans/deacc293c2e12967930490e156351bd9f5c0f588785299d6a333896fd3041daa.ts"
+            }
         },
         {
             "type": "sync",
@@ -937,7 +961,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/microsoft-planner/syncs/sync-tasks/0dd12a16036db418ac04a3e355e766a27e49180f4cc8385080f58afea0226fa3.cjs",
+                "ts": "templates-zero/microsoft-planner/syncs/sync-tasks/0dd12a16036db418ac04a3e355e766a27e49180f4cc8385080f58afea0226fa3.ts"
+            }
         },
         {
             "type": "sync",
@@ -1131,7 +1159,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/microsoft-planner/syncs/sync-tasks-in-bucket/4f9a93a144c69a8bcc5e01ef25bfbeccc6ada25dd7d4efe8a24b73c4df341b26.cjs",
+                "ts": "templates-zero/microsoft-planner/syncs/sync-tasks-in-bucket/4f9a93a144c69a8bcc5e01ef25bfbeccc6ada25dd7d4efe8a24b73c4df341b26.ts"
+            }
         },
         {
             "type": "sync",
@@ -1229,7 +1261,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/microsoft-planner/syncs/sync-user-plans/665a567baabe2df4001960011d7175677ca0865d5c5b4241266afdeb2aa82b80.cjs",
+                "ts": "templates-zero/microsoft-planner/syncs/sync-user-plans/665a567baabe2df4001960011d7175677ca0865d5c5b4241266afdeb2aa82b80.ts"
+            }
         },
         {
             "type": "sync",
@@ -1620,7 +1656,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/microsoft-planner/syncs/sync-user-tasks/6e7c7fe3e4b780ac57ba1050ec2f347872caf2f290105946e84a20963d2c12c4.cjs",
+                "ts": "templates-zero/microsoft-planner/syncs/sync-user-tasks/6e7c7fe3e4b780ac57ba1050ec2f347872caf2f290105946e84a20963d2c12c4.ts"
+            }
         }
     ],
     "onEventScripts": {

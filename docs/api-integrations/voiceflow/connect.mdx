@@ -1,0 +1,45 @@
+---
+title: 'Voiceflow - How do I link my account?'
+sidebarTitle: 'Voiceflow'
+---
+
+## Overview
+
+To authenticate with Voiceflow, you need:
+
+1. **API Key** - A Voiceflow personal key or service key. Both work the same way.
+
+This guide will show you how to create one.
+
+### Prerequisites
+
+- A Voiceflow account. [Sign up](https://www.voiceflow.com/signup) if you don't have one.
+- For a service key: an organization administrator with organization-management permission.
+
+<Note>Client keys only authorize the Voiceflow web widget and do not work with the Voiceflow API. Use a personal or service key.</Note>
+
+### Step 1: Create a personal or service key
+
+1. Sign in to [Voiceflow](https://creator.voiceflow.com) and select your workspace.
+2. From the workspace dashboard, click **Settings** at the bottom left, then **Personal keys**. For a service key, click **Service keys** instead.
+
+<img src="/api-integrations/voiceflow/settings_personal_keys.png" alt="Personal keys and Service keys in the Voiceflow Settings menu"/>
+
+3. Click **Create key** (or **New key** if you already have keys).
+4. Name the key, choose when it expires, the workspaces and projects it can access and its permissions, then click **Create**.
+
+<img src="/api-integrations/voiceflow/create_personal_key.png" alt="Create personal key dialog in Voiceflow with name, expiry, workspaces, projects and permissions"/>
+
+5. Click **Copy** to copy the full key. Voiceflow shows it only once.
+
+<img src="/api-integrations/voiceflow/copy_personal_key.png" alt="Copy personal key dialog in Voiceflow"/>
+
+### Step 2: Enter your key in the Connect UI
+
+1. Open the form where you need to authenticate with Voiceflow.
+2. Enter your personal or service key in the **API Key** field.
+3. Submit the form. Nango checks the key with Voiceflow, and you should be successfully authenticated.
+
+<img src="/api-integrations/voiceflow/form.png" alt="Voiceflow connection form in Nango's Connect UI" style={{maxWidth: "450px" }}/>
+
+You are now connected to Voiceflow.

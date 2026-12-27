@@ -1,3 +1,36 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-claim-tickets` | Make pend, reconsideration and appeal ticket records available for a configured provider and payer. | [Sync](/guides/syncs/sync-functions) |
+| `sync-claims` | Make claim summaries, totals and action identifiers available for a configured provider and payer. | [Sync](/guides/syncs/sync-functions) |
+| `sync-documents` | Make payer document metadata available for a configured provider and payer, with IDs usable for download. | [Sync](/guides/syncs/sync-functions) |
+| `sync-prior-authorizations` | Make prior authorization case summaries available for configured member/provider/payer context. | [Sync](/guides/syncs/sync-functions) |
+| `sync-referrals` | Make a configured patient's referrals available with status, service period and remaining quantities. | [Sync](/guides/syncs/sync-functions) |
+| `batch-download-attachments` | Download dental files for up to 10 attachment or group identifiers in one native request. | [Tool](/guides/tools/customize-tools) |
+| `batch-get-claim-line-actions` | Inspect permitted rework actions for up to 10 lines on one claim. | [Tool](/guides/tools/customize-tools) |
+| `check-eligibility` | Verify medical, dental, or enhanced dental eligibility for a member and provider. | [Tool](/guides/tools/customize-tools) |
+| `check-prior-auth-benefit-coverage` | Assess proposed services' coverage and prior authorization requirements, including authorizations already on file. | [Tool](/guides/tools/customize-tools) |
+| `check-referral-requirement` | Check a member policy's referral requirement in a provider context. | [Tool](/guides/tools/customize-tools) |
+| `create-claim-ticket` | Create one pend, reconsideration or appeal ticket covering selected claim service lines. | [Tool](/guides/tools/customize-tools) |
+| `download-attachment` | Download original files for one dental attachment or group identifier. | [Tool](/guides/tools/customize-tools) |
+| `download-document` | Download original payer document bytes from document, claim or ticket inquiry. | [Tool](/guides/tools/customize-tools) |
+| `get-benefit-language` | Retrieve a benefit's detailed language, limits, exceptions and network costs. | [Tool](/guides/tools/customize-tools) |
+| `get-claim` | Retrieve a known payer claim's status, totals, documents and available action context. | [Tool](/guides/tools/customize-tools) |
+| `get-claim-acknowledgement` | Retrieve a medical claim 277CA acknowledgement by submission transaction ID. | [Tool](/guides/tools/customize-tools) |
+| `get-claim-line-actions` | Inspect permitted rework actions and reason/document requirements for one service line. | [Tool](/guides/tools/customize-tools) |
+| `get-claim-ticket` | Retrieve a known rework ticket with comments and supporting-document references. | [Tool](/guides/tools/customize-tools) |
+| `get-prior-authorization` | Retrieve a known prior authorization case in the payer-required member/provider context. | [Tool](/guides/tools/customize-tools) |
+| `get-service-health` | Check one selected dental API's health without submitting patient or claim data. | [Tool](/guides/tools/customize-tools) |
+| `list-claims` | Browse one page of provider claims, optionally restricted by member identity or patient account. | [Tool](/guides/tools/customize-tools) |
+| `precheck-claim` | Validate an existing medical or dental 837 X12 claim before submission. | [Tool](/guides/tools/customize-tools) |
+| `search-benefit-categories` | Discover member-plan benefit categories and IDs, optionally matching a phrase. | [Tool](/guides/tools/customize-tools) |
+| `search-claim-tickets` | Find pend, reconsideration or appeal tickets by submission date period. | [Tool](/guides/tools/customize-tools) |
+| `search-documents` | Discover payer documents by date window and optional business criteria. | [Tool](/guides/tools/customize-tools) |
+| `search-prior-authorizations` | Find prior authorization cases for a member and provider context. | [Tool](/guides/tools/customize-tools) |
+| `search-providers` | Find requesting or servicing providers in a patient's payer/referral context. | [Tool](/guides/tools/customize-tools) |
+| `search-referrals` | Find a patient's referrals by service period and optional status. | [Tool](/guides/tools/customize-tools) |
+| `submit-claim` | Submit an existing medical or dental 837 X12 claim and return payer acknowledgements. | [Tool](/guides/tools/customize-tools) |
+| `submit-referral` | Submit a patient's referral from a requesting to a servicing provider for a service period and quantity. | [Tool](/guides/tools/customize-tools) |
+| `update-claim-ticket` | Update or resubmit an existing rework ticket using a payer-permitted action. | [Tool](/guides/tools/customize-tools) |
+| `upload-attachments` | Upload one to ten dental claim files into a new closed attachment group, optionally enabling image intelligence. | [Tool](/guides/tools/customize-tools) |

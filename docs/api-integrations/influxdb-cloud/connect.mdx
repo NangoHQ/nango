@@ -1,0 +1,62 @@
+---
+title: 'InfluxDB Cloud - How do I link my account?'
+sidebarTitle: 'InfluxDB Cloud'
+---
+
+## Overview
+
+To authenticate with InfluxDB Cloud, you need:
+
+1. **Region** — the host of the InfluxDB Cloud cluster your organization runs on.
+2. **API Token** — an InfluxDB API token.
+
+This guide will show you how to get them.
+
+### Prerequisites
+
+- An InfluxDB Cloud account.
+
+### Step 1: Find your region
+
+1. Sign in to [InfluxDB Cloud](https://cloud2.influxdata.com).
+2. Look at your organization URL in the browser address bar, for example `https://us-east-1-1.aws.cloud2.influxdata.com/orgs/...`. Its host is your region.
+3. Select the matching value:
+
+| Cloud provider | Region | Value to select |
+|----------------|--------|-----------------|
+| AWS | US East (Virginia) | `us-east-1-1.aws.cloud2.influxdata.com` |
+| AWS | US West (Oregon) | `us-west-2-1.aws.cloud2.influxdata.com` |
+| AWS | US West (Oregon) | `us-west-2-2.aws.cloud2.influxdata.com` |
+| AWS | EU Frankfurt | `eu-central-1-1.aws.cloud2.influxdata.com` |
+| GCP | US Central (Iowa) | `us-central1-1.gcp.cloud2.influxdata.com` |
+| Azure | West Europe (Amsterdam) | `westeurope-1.azure.cloud2.influxdata.com` |
+| Azure | East US (Virginia) | `eastus-1.azure.cloud2.influxdata.com` |
+
+See [InfluxDB Cloud regions](https://docs.influxdata.com/influxdb/cloud/reference/regions/) for details.
+
+### Step 2: Generate an API token
+
+1. In the left navigation menu, select **Load Data** > **API Tokens**.
+2. Click **Generate API Token**.
+
+<img src="/api-integrations/influxdb-cloud/api_tokens_page.png" alt="API Tokens tab in InfluxDB Cloud with the Generate API Token button"/>
+
+3. Choose **All Access API Token**, or choose **Custom API Token**, enter a description and tick **Read** or **Write** for the resources your integration needs (for example **Read** for all buckets and, under **Other Resources**, for all orgs). Click **Generate**.
+
+<img src="/api-integrations/influxdb-cloud/custom_token_dialog.png" alt="Custom API Token dialog in InfluxDB Cloud with a description and Read permissions selected"/>
+
+4. Click **Copy to Clipboard** to copy the token. It is only shown once.
+
+<img src="/api-integrations/influxdb-cloud/token_created.png" alt="InfluxDB Cloud dialog showing the new API token with a Copy to Clipboard button"/>
+
+What the token can do in the API depends on the permissions you gave it.
+
+### Step 3: Enter your credentials in the Connect UI
+
+1. Open the form where you need to authenticate with InfluxDB Cloud.
+2. Select your **Region** and enter your **API Token** in the designated fields.
+3. Submit the form, and you should be successfully authenticated.
+
+<img src="/api-integrations/influxdb-cloud/form.png" alt="InfluxDB Cloud connection form in the Nango Connect UI" style={{maxWidth: "450px" }}/>
+
+You are now connected to InfluxDB Cloud.

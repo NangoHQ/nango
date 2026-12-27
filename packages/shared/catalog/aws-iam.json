@@ -175,7 +175,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/aws-iam/syncs/users/59c53797faf1eb5ca17373b1a2f15f111cd8f619ef9a739eeed607c47d552a94.cjs",
+                "ts": "templates-zero/aws-iam/syncs/users/59c53797faf1eb5ca17373b1a2f15f111cd8f619ef9a739eeed607c47d552a94.ts"
+            }
         }
     ],
     "onEventScripts": {

@@ -328,7 +328,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/expensify/syncs/users/997edbb57c49a804f6443e68c6b979265899a7483b3efd4a30d4281eb2ffb9dc.cjs",
+                "ts": "templates-zero/expensify/syncs/users/997edbb57c49a804f6443e68c6b979265899a7483b3efd4a30d4281eb2ffb9dc.ts"
+            }
         }
     ],
     "onEventScripts": {

@@ -66,7 +66,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/findymail/syncs/sync-contact-lists/50474c552925f420706d25f1b6bae3733251f3073ae7f886f1855c173b4edefc.cjs",
+                "ts": "templates-zero/findymail/syncs/sync-contact-lists/50474c552925f420706d25f1b6bae3733251f3073ae7f886f1855c173b4edefc.ts"
+            }
         },
         {
             "type": "sync",
@@ -140,7 +144,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/findymail/syncs/sync-contacts/5b30c3189cf6d1665d77f94f08046cbc31d4880c0d8b251c0d2b7dfd3de1031c.cjs",
+                "ts": "templates-zero/findymail/syncs/sync-contacts/5b30c3189cf6d1665d77f94f08046cbc31d4880c0d8b251c0d2b7dfd3de1031c.ts"
+            }
         },
         {
             "type": "sync",
@@ -194,7 +202,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/findymail/syncs/sync-excluded-domains/b64bb12e6a6dfbb65f5c6df5a6324f07c42560156cc144912e71c7e83ca79e90.cjs",
+                "ts": "templates-zero/findymail/syncs/sync-excluded-domains/b64bb12e6a6dfbb65f5c6df5a6324f07c42560156cc144912e71c7e83ca79e90.ts"
+            }
         },
         {
             "type": "sync",
@@ -259,7 +271,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/findymail/syncs/sync-exclusion-lists/d8e8a8b6a6610dec3dd039050c94e22d9ac0397e8799c9030f1e4f55981f27bd.cjs",
+                "ts": "templates-zero/findymail/syncs/sync-exclusion-lists/d8e8a8b6a6610dec3dd039050c94e22d9ac0397e8799c9030f1e4f55981f27bd.ts"
+            }
         },
         {
             "type": "sync",
@@ -424,7 +440,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/findymail/syncs/sync-lead-search-results/daa9126f975d4691ad1bd3d9bc278630d781cf74bd643debf278ab7d671b3f35.cjs",
+                "ts": "templates-zero/findymail/syncs/sync-lead-search-results/daa9126f975d4691ad1bd3d9bc278630d781cf74bd643debf278ab7d671b3f35.ts"
+            }
         },
         {
             "type": "sync",
@@ -694,7 +714,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/findymail/syncs/sync-monitors/83528669e8f89847f271fc84b1de14740581e3fb3fbe73e005fd047e159ff22a.cjs",
+                "ts": "templates-zero/findymail/syncs/sync-monitors/83528669e8f89847f271fc84b1de14740581e3fb3fbe73e005fd047e159ff22a.ts"
+            }
         },
         {
             "type": "sync",
@@ -898,7 +922,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/findymail/syncs/sync-signals/f479150d5ebaf3ab0bc6e7bfaaf190df32a43a96ede20c461fe7db8ec309f7fc.cjs",
+                "ts": "templates-zero/findymail/syncs/sync-signals/f479150d5ebaf3ab0bc6e7bfaaf190df32a43a96ede20c461fe7db8ec309f7fc.ts"
+            }
         }
     ],
     "onEventScripts": {

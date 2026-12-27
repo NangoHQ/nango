@@ -209,7 +209,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/perimeter81/syncs/users/e0922a3dee3d68796c304720bb515f6d99d22e34f7fc2187b08f34ae05029529.cjs",
+                "ts": "templates-zero/perimeter81/syncs/users/e0922a3dee3d68796c304720bb515f6d99d22e34f7fc2187b08f34ae05029529.ts"
+            }
         }
     ],
     "onEventScripts": {

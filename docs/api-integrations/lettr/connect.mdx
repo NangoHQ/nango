@@ -1,0 +1,41 @@
+---
+title: 'Lettr - How do I link my account?'
+sidebarTitle: 'Lettr'
+---
+
+## Overview
+
+To authenticate with Lettr, you need:
+
+1. **API Key** — a Lettr live API key (starts with `lttr_`) or sandbox API key (starts with `lttr_sandbox_`).
+
+This guide will show you how to get it.
+
+### Prerequisites
+
+- A Lettr account. API keys are available on the free plan, with no credit card required. [Sign up here](https://app.lettr.com/register).
+
+### Step 1: Create an API key
+
+1. Sign in to the [Lettr dashboard](https://app.lettr.com) and click **API Keys** under **Developers** in the left sidebar.
+
+<img src="/api-integrations/lettr/api_keys_nav.png" alt="Lettr dashboard sidebar with API Keys under Developers"/>
+
+2. Click **Create API Key**.
+3. Enter a name for the key, choose the **Permission** (Full access) and the **Type**, then click **Create API key**. Choose **Live** to send real email, or **Sandbox** to test: sandbox keys work on a new account without a verified sending domain and redirect all mail to your own inbox.
+
+<img src="/api-integrations/lettr/create_api_key_dialog.png" alt="Lettr Create API key dialog with name, permission and type fields"/>
+
+4. Copy the key. Lettr shows it only once.
+
+<img src="/api-integrations/lettr/copy_api_key.png" alt="Lettr dialog showing the new API key with a copy button"/>
+
+### Step 2: Enter your API key in the Connect UI
+
+1. Open the form where you need to authenticate with Lettr.
+2. Enter your **API Key** in the designated field.
+3. Submit the form, and you should be successfully authenticated.
+
+<img src="/api-integrations/lettr/form.png" alt="Lettr Connect UI form with the API Key field" style={{maxWidth: "450px" }}/>
+
+You are now connected to Lettr.

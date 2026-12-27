@@ -3983,7 +3983,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/elevenlabs/syncs/agents/7b27126316b25fee39835d3190d6e850541521a983b3e3c41aa2f53698651ac1.cjs",
+                "ts": "templates-zero/elevenlabs/syncs/agents/7b27126316b25fee39835d3190d6e850541521a983b3e3c41aa2f53698651ac1.ts"
+            }
         },
         {
             "type": "sync",
@@ -4153,7 +4157,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/elevenlabs/syncs/history/8afd3218afa0ea1a15672220e01555b0615ccb7198a816483f85e9b17bb030d6.cjs",
+                "ts": "templates-zero/elevenlabs/syncs/history/8afd3218afa0ea1a15672220e01555b0615ccb7198a816483f85e9b17bb030d6.ts"
+            }
         },
         {
             "type": "sync",
@@ -4271,7 +4279,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/elevenlabs/syncs/models/9cd84775acbbc922eec5bc8b50b136092eca6a3637d7ecc6582cbe9c8ef9e372.cjs",
+                "ts": "templates-zero/elevenlabs/syncs/models/9cd84775acbbc922eec5bc8b50b136092eca6a3637d7ecc6582cbe9c8ef9e372.ts"
+            }
         },
         {
             "type": "sync",
@@ -4352,7 +4364,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/elevenlabs/syncs/pronunciation-dictionaries/55a2cfaea7f3c8b17d3f7ade015205960f1b81b981c322c6cd162a483209dd15.cjs",
+                "ts": "templates-zero/elevenlabs/syncs/pronunciation-dictionaries/55a2cfaea7f3c8b17d3f7ade015205960f1b81b981c322c6cd162a483209dd15.ts"
+            }
         },
         {
             "type": "sync",
@@ -4424,7 +4440,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/elevenlabs/syncs/voices/4c670fa3f3d8886b10d8a11c27db6f432282b6fbdcae160f2049af6e8453f948.cjs",
+                "ts": "templates-zero/elevenlabs/syncs/voices/4c670fa3f3d8886b10d8a11c27db6f432282b6fbdcae160f2049af6e8453f948.ts"
+            }
         }
     ],
     "onEventScripts": {

@@ -35,11 +35,13 @@ export const getEnvJs: RequestHandler = (_, res) => {
         publicLogoDevKey: envs.PUBLIC_LOGODEV_KEY || '',
         publicStripeKey: envs.PUBLIC_STRIPE_KEY || '',
         publicPlainAppId: envs.PLAIN_APP_ID || '',
+        publicAwsWafUrl: envs.PUBLIC_AWS_WAF_URL || '',
         isCloud,
         isHosted,
         isEnterprise,
         isManaged: Boolean(licensePublicKey),
         logsRetentionDays: envs.NANGO_LOGS_ES_RETENTION_DAYS,
+        auditRetentionDays: envs.NANGO_AUDIT_POSTGRES_RETENTION_DAYS,
         features: {
             logs: envs.NANGO_LOGS_ENABLED,
             scripts: flagHasScripts,

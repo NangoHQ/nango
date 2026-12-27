@@ -1,3 +1,147 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-accounting-records` | Replicated accounting ledger records with double-entry lines, review stages, source references, and ERP dimension mappings. | [Sync](/guides/syncs/sync-functions) |
+| `sync-bookings` | Replicate core travel bookings across trips, including booking state, policy evaluation and normalized itinerary summaries. This is not a full-fidelity travel export. | [Sync](/guides/syncs/sync-functions) |
+| `sync-budget-programs` | Replicated budget programs, employee eligibility, and spend limit blueprints. | [Sync](/guides/syncs/sync-functions) |
+| `sync-budgets` | Replicated spend-tracking budgets with hierarchy, ownership, targets, recurrence, and lifecycle state. | [Sync](/guides/syncs/sync-functions) |
+| `sync-card-accounts` | Replicated card accounts with exact balances, limits, status, and statement periods. | [Sync](/guides/syncs/sync-functions) |
+| `sync-card-expenses` | Replicated card expense financial summaries with source references, lifecycle states, merchant details, and receipt identities. | [Sync](/guides/syncs/sync-functions) |
+| `sync-card-transactions` | Replicate settled card transactions visible to the connected principal, including merchant and expense references. Regular users are limited to their own purchases, refunds and chargebacks. | [Sync](/guides/syncs/sync-functions) |
+| `sync-cards` | Make masked card identity, ownership, lifecycle and spending-control records available as a replicated collection. Card numbers and CVVs are excluded. | [Sync](/guides/syncs/sync-functions) |
+| `sync-cash-account-statements` | Replicated finalized cash statement summaries with owning accounts, calendar periods, and balances. | [Sync](/guides/syncs/sync-functions) |
+| `sync-cash-accounts` | Replicated cash accounts with bank details, exact balances, status, and primary designation. | [Sync](/guides/syncs/sync-functions) |
+| `sync-cash-transactions` | Replicate transactions for one configured Brex cash account, including related transfer IDs. | [Sync](/guides/syncs/sync-functions) |
+| `sync-cost-centers` | Make cost center identifiers and names available as a replicated reference collection. | [Sync](/guides/syncs/sync-functions) |
+| `sync-custom-field-values` | Make option definitions for one configured custom field available, retaining internal IDs, external IDs, display labels and disabled state. | [Sync](/guides/syncs/sync-functions) |
+| `sync-custom-fields` | Replicate account custom field definitions, including category, external identifier, disabled state, and last modification instant. | [Sync](/guides/syncs/sync-functions) |
+| `sync-departments` | Make department identifiers, names and descriptions available as a replicated reference collection. | [Sync](/guides/syncs/sync-functions) |
+| `sync-expenses` | Make accessible expense reporting records available, including lifecycle, ownership, amounts, purchase/update instants and receipt IDs. Visibility follows the connected user's role. Requires expenses.card.readonly or expenses.card. | [Sync](/guides/syncs/sync-functions) |
+| `sync-legal-entities` | Replicate legal entities with verification status, account-default designation, creation instant, and billing address. | [Sync](/guides/syncs/sync-functions) |
+| `sync-linked-accounts` | Replicate linked bank accounts eligible for ACH transfers, including bank identity and dated balance snapshots. | [Sync](/guides/syncs/sync-functions) |
+| `sync-locations` | Replicate account locations with their names and descriptions. | [Sync](/guides/syncs/sync-functions) |
+| `sync-primary-card-account-statements` | Replicated finalized primary card account statement summaries with periods and balances. | [Sync](/guides/syncs/sync-functions) |
+| `sync-referrals` | Replicate referral records exposed by the referral collection, which excludes expired referrals, with signup lifecycle and gated Cash application/account details. | [Sync](/guides/syncs/sync-functions) |
+| `sync-spend-limits` | Replicate spend limit identity, ownership, lifecycle, calendar dates and financial balances. | [Sync](/guides/syncs/sync-functions) |
+| `sync-titles` | Replicate the organization's employee title directory. | [Sync](/guides/syncs/sync-functions) |
+| `sync-transfers` | Replicate transfers exposed by Brex's transfer-read API, including current state, counterparty, dates and wire references. Documented read rails are ACH, domestic wire, cheque and international wire. | [Sync](/guides/syncs/sync-functions) |
+| `sync-trips` | Replicate core travel trips with traveler identity, lifecycle, provider references and UTC timing. | [Sync](/guides/syncs/sync-functions) |
+| `sync-users` | Make employee identities, lifecycle states, organizational assignments, metadata, and typed custom attributes available as replicated user records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-vendors` | Make vendor contact details and payment instruments available as replicated vendor records. | [Sync](/guides/syncs/sync-functions) |
+| `archive-budget` | Archive a budget, removing it from the UI and making spend limits beneath it unusable for future expenses. | [Tool](/guides/tools/customize-tools) |
+| `archive-spend-limit` | Archive a spend limit, preventing future expenses and removing it from the Brex UI. | [Tool](/guides/tools/customize-tools) |
+| `archive-user` | Archive an INACTIVE employee without deleting their identity. | [Tool](/guides/tools/customize-tools) |
+| `batch-create-custom-field-values` | Create up to 1000 option definitions under one custom field in a native batch request. | [Tool](/guides/tools/customize-tools) |
+| `batch-delete-custom-field-values` | Delete up to 1000 option definitions under one custom field in a native batch. No restore tool is provided. | [Tool](/guides/tools/customize-tools) |
+| `batch-remove-accounts-from-webhook-group` | Request removal of up to 100 account memberships from one existing partner webhook group. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-accounting-export-results` | Report up to 100 completed external accounting export outcomes in one native request. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-custom-field-values` | Partially update labels or disabled state for up to 1000 option definitions under one field. | [Tool](/guides/tools/customize-tools) |
+| `cancel-card` | Terminate a card and notify its owner. No reversal is provided by this integration. | [Tool](/guides/tools/customize-tools) |
+| `create-accounting-integration` | Create an ERP accounting association or return the matching active association. | [Tool](/guides/tools/customize-tools) |
+| `create-budget` | Create a spend-tracking budget beneath a parent budget, not a hard authorization limit. | [Tool](/guides/tools/customize-tools) |
+| `create-card` | Issue a virtual or physical corporate card, or a virtual vendor card with spending controls. Empower accounts require budget-management access. | [Tool](/guides/tools/customize-tools) |
+| `create-card-expense-receipt-upload` | Create a temporary receipt upload destination for a known card expense; the caller must upload the file separately. | [Tool](/guides/tools/customize-tools) |
+| `create-custom-field` | Create a custom field definition, including ERP-backed fields associated with an existing accounting integration. | [Tool](/guides/tools/customize-tools) |
+| `create-custom-field-value` | Create one option definition under a custom field, with optional external identifiers and disabled state. | [Tool](/guides/tools/customize-tools) |
+| `create-department` | Create a department with a name and optional description. | [Tool](/guides/tools/customize-tools) |
+| `create-incoming-transfer` | Fund an active Brex business account through an ACH debit from an eligible linked bank account. | [Tool](/guides/tools/customize-tools) |
+| `create-location` | Create an account location with a name and optional description. | [Tool](/guides/tools/customize-tools) |
+| `create-receipt-match-upload` | Create a temporary upload destination for a receipt that Brex will attempt to match to existing card expenses after the caller uploads it. | [Tool](/guides/tools/customize-tools) |
+| `create-referral` | Create an onboarding referral and personalized signup link, optionally prefilling business and beneficial-owner details and asking Brex to email the prospect. | [Tool](/guides/tools/customize-tools) |
+| `create-referral-document-upload` | Create a temporary upload destination for a referral's incorporation, EIN, or good-standing document. | [Tool](/guides/tools/customize-tools) |
+| `create-referral-ein-document-processing-request` | Request processing of an already uploaded delayed IRS EIN confirmation document for a referral. | [Tool](/guides/tools/customize-tools) |
+| `create-spend-limit` | Create a spend limit with explicit spending, authorization, visibility and card-automation settings. | [Tool](/guides/tools/customize-tools) |
+| `create-title` | Create an employee title for use in team administration. | [Tool](/guides/tools/customize-tools) |
+| `create-transfer` | Create an outgoing USD transfer from a Brex business account to a vendor payment instrument, or an enabled book-transfer recipient. Payment method follows the selected instrument. | [Tool](/guides/tools/customize-tools) |
+| `create-user` | Create an employee in INACTIVE state without sending an invitation, optionally assigning organizational attributes. | [Tool](/guides/tools/customize-tools) |
+| `create-vendor` | Create a uniquely named vendor with optional contact information and ACH, domestic-wire, or cheque payment accounts. | [Tool](/guides/tools/customize-tools) |
+| `delete-custom-field` | Delete a custom field definition by Brex ID. Recoverability and effects on historical references are not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-custom-field-value` | Delete one option definition under a custom field using its internal ID, option code or external identifier. No restore tool is provided. | [Tool](/guides/tools/customize-tools) |
+| `delete-department` | Delete a department after its user assignments and active-group filter references have been removed. No restore tool is provided. | [Tool](/guides/tools/customize-tools) |
+| `delete-location` | Delete an unused location. Brex blocks deletion if users remain assigned or an active group uses it as a filter; recoverability is undocumented. | [Tool](/guides/tools/customize-tools) |
+| `delete-title` | Delete an unused employee title. Titles assigned to users or used by active-group filters cannot be deleted. | [Tool](/guides/tools/customize-tools) |
+| `delete-user` | Delete an INVITED or INACTIVE employee; deleting an INVITED employee withdraws the invitation. Recovery after deletion is not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-vendor` | Delete a vendor by ID. Recovery and the treatment of historical transfers are not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-webhook` | Unregister an existing webhook subscription to stop receiving its configured future notifications. | [Tool](/guides/tools/customize-tools) |
+| `delete-webhook-group` | Delete an existing partner webhook group and all its membership associations. | [Tool](/guides/tools/customize-tools) |
+| `disable-accounting-integration` | Disconnect an active ERP accounting association without deleting its identity. | [Tool](/guides/tools/customize-tools) |
+| `disable-card` | Lock an existing unlocked card and notify its owner. | [Tool](/guides/tools/customize-tools) |
+| `disable-user` | Suspend an ACTIVE employee by changing their state to DISABLED. | [Tool](/guides/tools/customize-tools) |
+| `enable-accounting-integration` | Reactivate a disconnected accounting association when no association is active. | [Tool](/guides/tools/customize-tools) |
+| `enable-card` | Unlock an existing card without changing its identity. | [Tool](/guides/tools/customize-tools) |
+| `enable-user` | Return a suspended DISABLED employee to ACTIVE state. | [Tool](/guides/tools/customize-tools) |
+| `get-accounting-record` | Get one accounting record with ledger lines and ERP field mappings. | [Tool](/guides/tools/customize-tools) |
+| `get-booking` | Get a booking's lifecycle, policy evaluation and normalized itinerary summary by trip and booking ID. | [Tool](/guides/tools/customize-tools) |
+| `get-budget` | Get a spend-tracking budget's configuration and state. | [Tool](/guides/tools/customize-tools) |
+| `get-budget-program` | Get one budget program's eligibility and spend limit blueprints. | [Tool](/guides/tools/customize-tools) |
+| `get-card` | Get masked identity, lifecycle and spending details for one card. | [Tool](/guides/tools/customize-tools) |
+| `get-card-expense` | Get a card expense financial summary with merchant details and fresh receipt links. | [Tool](/guides/tools/customize-tools) |
+| `get-card-number` | Retrieve a card's full number, CVV, holder name and expiration month. Treat the result as sensitive payment data. | [Tool](/guides/tools/customize-tools) |
+| `get-cash-account` | Get one cash account's bank details, status, and balances. | [Tool](/guides/tools/customize-tools) |
+| `get-company` | Get the company associated with the connection, including account type and mailing address. | [Tool](/guides/tools/customize-tools) |
+| `get-cost-center` | Get one cost center by its ID. | [Tool](/guides/tools/customize-tools) |
+| `get-current-user` | Get the employee associated with the connection credential, where that credential has a user identity. | [Tool](/guides/tools/customize-tools) |
+| `get-custom-field` | Get a custom field definition by its Brex ID. | [Tool](/guides/tools/customize-tools) |
+| `get-custom-field-value` | Get one custom field option definition by its parent field and internal Brex ID. | [Tool](/guides/tools/customize-tools) |
+| `get-department` | Get one department's name and description. | [Tool](/guides/tools/customize-tools) |
+| `get-expense` | Get one expense with monetary amounts, merchant information, receipt links and typed custom fields. | [Tool](/guides/tools/customize-tools) |
+| `get-legal-entity` | Get one legal entity's verification status and billing address. | [Tool](/guides/tools/customize-tools) |
+| `get-location` | Get a location by its ID. | [Tool](/guides/tools/customize-tools) |
+| `get-primary-cash-account` | Get the unique primary cash account without discovering its ID first. | [Tool](/guides/tools/customize-tools) |
+| `get-referral` | Get a referral's lifecycle, signup link, and available gated product application and funding details. | [Tool](/guides/tools/customize-tools) |
+| `get-spend-limit` | Get a spend limit's identity, lifecycle, ownership, dates and financial limits. | [Tool](/guides/tools/customize-tools) |
+| `get-title` | Retrieve an employee title by ID. | [Tool](/guides/tools/customize-tools) |
+| `get-transfer` | Retrieve a transfer's current state, money, dates, counterparty and wire references. | [Tool](/guides/tools/customize-tools) |
+| `get-trip` | Get a travel trip's core identity, traveler, status and timing. | [Tool](/guides/tools/customize-tools) |
+| `get-user` | Get an employee's identity, lifecycle state, organizational assignments, and custom attributes. | [Tool](/guides/tools/customize-tools) |
+| `get-vendor` | Get a vendor's contact information and payment-instrument details. | [Tool](/guides/tools/customize-tools) |
+| `get-webhook` | Inspect one existing webhook subscription's destination, status, event types, and group association. | [Tool](/guides/tools/customize-tools) |
+| `get-webhook-group` | Inspect one existing partner-only webhook routing group. | [Tool](/guides/tools/customize-tools) |
+| `list-accounting-records` | List one page of accounting ledger records with identity, source, review-stage, and update-time filters. | [Tool](/guides/tools/customize-tools) |
+| `list-budget-programs` | List one page of budget programs with employee eligibility and spend limit blueprints. | [Tool](/guides/tools/customize-tools) |
+| `list-budgets` | List one page of spend-tracking budgets with hierarchy, owners, recurrence, and lifecycle state. | [Tool](/guides/tools/customize-tools) |
+| `list-card-accounts` | List card accounts, balances, limits, and current statement periods. | [Tool](/guides/tools/customize-tools) |
+| `list-card-expenses` | List one page of card expense financial summaries with ownership, payment, documentation, and time filters. | [Tool](/guides/tools/customize-tools) |
+| `list-card-transactions` | Browse one page of settled transactions across card accounts visible to the principal. | [Tool](/guides/tools/customize-tools) |
+| `list-cards` | List one page of cards, optionally belonging to a particular user. | [Tool](/guides/tools/customize-tools) |
+| `list-cash-account-statements` | List one page of finalized statements for a cash account. | [Tool](/guides/tools/customize-tools) |
+| `list-cash-accounts` | List cash accounts, balances, bank details, and primary designation. | [Tool](/guides/tools/customize-tools) |
+| `list-cash-transactions` | Browse one page of transactions for a selected Brex cash account. | [Tool](/guides/tools/customize-tools) |
+| `list-cost-centers` | List one page of cost centers, optionally filtered by name. | [Tool](/guides/tools/customize-tools) |
+| `list-custom-field-values` | List one page of option definitions under a custom field, optionally filtering by internal, external or code identifiers or display value. | [Tool](/guides/tools/customize-tools) |
+| `list-custom-fields` | List one page of custom field definitions in the connected account, optionally restricted to known field IDs. | [Tool](/guides/tools/customize-tools) |
+| `list-departments` | List one page of departments, optionally filtered by name. | [Tool](/guides/tools/customize-tools) |
+| `list-expenses` | List one page of accessible expenses with optional ownership, lifecycle, compliance and time filters. Administrators and bookkeepers can access any expense; regular users can access only their own. | [Tool](/guides/tools/customize-tools) |
+| `list-legal-entities` | List one page of account legal entities with verification status and billing address. | [Tool](/guides/tools/customize-tools) |
+| `list-linked-accounts` | List one page of linked bank accounts eligible for ACH transfers to a Brex business account. | [Tool](/guides/tools/customize-tools) |
+| `list-locations` | List one page of locations, optionally applying the provider's name filter. | [Tool](/guides/tools/customize-tools) |
+| `list-primary-card-account-statements` | List one page of finalized primary card account statement summaries. | [Tool](/guides/tools/customize-tools) |
+| `list-referrals` | List one provider page of created referrals, excluding expired referrals. | [Tool](/guides/tools/customize-tools) |
+| `list-spend-limits` | Browse one page of spend limits, optionally restricted by member. | [Tool](/guides/tools/customize-tools) |
+| `list-titles` | Browse one page of employee titles, optionally using Brex's name filter. | [Tool](/guides/tools/customize-tools) |
+| `list-transfers` | Browse one page of existing transfers for the connected account, on the payment rails supported by Brex's transfer reads. | [Tool](/guides/tools/customize-tools) |
+| `list-trip-bookings` | Browse one page of a trip's bookings, returning lifecycle, policy evaluation and a normalized itinerary summary. | [Tool](/guides/tools/customize-tools) |
+| `list-trips` | Browse one page of travel trips, optionally restricted to trips updated after an instant. | [Tool](/guides/tools/customize-tools) |
+| `list-users` | List one page of employees, optionally narrowed by organizational attributes, status, name, email, or custom-field options. | [Tool](/guides/tools/customize-tools) |
+| `list-vendors` | List one page of vendors and their payment instruments, optionally matching vendor name. | [Tool](/guides/tools/customize-tools) |
+| `list-webhook-group-members` | Inspect one page of account memberships in an existing partner webhook group. | [Tool](/guides/tools/customize-tools) |
+| `list-webhook-groups` | Inspect one page of existing partner-only webhook routing groups without creating notification registrations. | [Tool](/guides/tools/customize-tools) |
+| `list-webhook-secrets` | Retrieve the existing webhook signing secrets and their rotation states for validating received webhook messages. | [Tool](/guides/tools/customize-tools) |
+| `list-webhooks` | Inspect one page of existing webhook subscriptions, including delivery destinations, statuses, event types, and optional groups. | [Tool](/guides/tools/customize-tools) |
+| `remove-account-from-webhook-group` | Remove one account membership from an existing partner webhook group, changing routing rather than deleting the account. | [Tool](/guides/tools/customize-tools) |
+| `restore-user` | Restore an ARCHIVED employee to INACTIVE state, preserving their identity. | [Tool](/guides/tools/customize-tools) |
+| `send-secure-card-email` | Send a provider-generated secure email granting the specified recipient access to a card's number, CVV and expiration. Brex must enable this gated feature. | [Tool](/guides/tools/customize-tools) |
+| `send-user-invitation` | Invite an employee to Brex, supplying their name, email, and optional organizational assignments. | [Tool](/guides/tools/customize-tools) |
+| `update-accounting-export-result` | Report the outcome of an external accounting export attempt for one record. | [Tool](/guides/tools/customize-tools) |
+| `update-budget` | Partially change a budget's target, purpose, owners, hierarchy, recurrence, or dates. | [Tool](/guides/tools/customize-tools) |
+| `update-card-expense` | Replace or clear a card expense memo. Administrators and bookkeepers can update any expense; regular users only their own. | [Tool](/guides/tools/customize-tools) |
+| `update-custom-field` | Rename, disable, or re-enable an existing custom field while retaining unspecified properties. | [Tool](/guides/tools/customize-tools) |
+| `update-custom-field-value` | Partially change one option's display label or selection-disabled state using an internal ID, option code or external ID. | [Tool](/guides/tools/customize-tools) |
+| `update-department` | Partially update a department name or description, including clearing its description. | [Tool](/guides/tools/customize-tools) |
+| `update-location` | Partially update a location's name or description without changing its identity. | [Tool](/guides/tools/customize-tools) |
+| `update-spend-limit` | Partially modify a spend limit's settings, membership, controls or provider-supported lifecycle status. | [Tool](/guides/tools/customize-tools) |
+| `update-title` | Rename an existing employee title without replacing its identity. | [Tool](/guides/tools/customize-tools) |
+| `update-user` | Partially update an employee's organizational assignments and metadata without changing their lifecycle state. | [Tool](/guides/tools/customize-tools) |
+| `update-vendor` | Partially update vendor contact information and replace details for selected payment methods. | [Tool](/guides/tools/customize-tools) |
+| `update-vendor-card` | Partially modify a vendor card's spending controls and non-sensitive metadata. | [Tool](/guides/tools/customize-tools) |

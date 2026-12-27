@@ -1,3 +1,33 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-invitation-links` | Make the connected profile's personalized survey links available with rating and click state. | [Sync](/guides/syncs/sync-functions) |
+| `sync-profiles` | Make next-level Enterprise or API-created profiles available as normalized profile records. Requires Enterprise access. | [Sync](/guides/syncs/sync-functions) |
+| `sync-ratings` | Make ratings for the connected profile or its next-level Enterprise subprofiles available with feedback, reviewer information, and score details. | [Sync](/guides/syncs/sync-functions) |
+| `sync-subprofile-rating-summaries` | Make next-level or user-created subprofile reputation aggregates available as records. Requires Enterprise access. | [Sync](/guides/syncs/sync-functions) |
+| `sync-surveys` | Make the connected profile's surveys available with activation state and survey/print/QR links. | [Sync](/guides/syncs/sync-functions) |
+| `batch-send-survey-invitations` | Queue independently personalized invitation emails for 1–100 consenting customers in one survey mailing. | [Tool](/guides/tools/customize-tools) |
+| `create-invitation-link` | Create a personalized survey link and report whether that evaluator email was already used for the survey. Does not send email. | [Tool](/guides/tools/customize-tools) |
+| `create-profile` | Create a company or personal profile and return its identity and temporary login URL. Requires Enterprise access. | [Tool](/guides/tools/customize-tools) |
+| `create-profile-login-url` | Generate a temporary single sign-on URL for a profile. Requires Enterprise access. | [Tool](/guides/tools/customize-tools) |
+| `create-survey` | Create a standard or Point of Sale survey. Requires Enterprise access; POS must first be enabled by ProvenExpert support. | [Tool](/guides/tools/customize-tools) |
+| `delete-profile` | Delete an API-created proxy profile and related data, including ratings and surveys. Self profiles and Enterprise profiles with children are not eligible. | [Tool](/guides/tools/customize-tools) |
+| `generate-rating-rich-snippet` | Generate embeddable Google-star rich-snippet HTML with star display and color choices. | [Tool](/guides/tools/customize-tools) |
+| `generate-rating-widget` | Generate embeddable HTML for seals, a logo, browser bar, rating widget, or owned awards. | [Tool](/guides/tools/customize-tools) |
+| `get-invitation-mailing` | Retrieve sending status, counts, and recipient groups for a queued invitation mailing. | [Tool](/guides/tools/customize-tools) |
+| `get-profile` | Retrieve a profile's identity, descriptions, contact details, and local opening hours. Requires Enterprise access. | [Tool](/guides/tools/customize-tools) |
+| `get-profile-api-credentials` | Retrieve API credentials for the connected or selected profile. Requires Enterprise access. | [Tool](/guides/tools/customize-tools) |
+| `get-profile-settings` | Retrieve profile publication, privacy, notification, and email preferences. Requires Enterprise access. | [Tool](/guides/tools/customize-tools) |
+| `get-rating` | Retrieve one known rating in a profile or next-level Enterprise subprofile collection. | [Tool](/guides/tools/customize-tools) |
+| `get-rating-summary` | Retrieve a profile's overall rating, review count, and recommendation rate when available. | [Tool](/guides/tools/customize-tools) |
+| `list-invitation-links` | List personalized survey links with creation, rating, and click state. | [Tool](/guides/tools/customize-tools) |
+| `list-profiles` | List next-level Enterprise subprofiles or profiles created by a normal profile. This is not recursive. | [Tool](/guides/tools/customize-tools) |
+| `list-ratings` | List filtered ratings for one profile or its next-level Enterprise subprofiles. | [Tool](/guides/tools/customize-tools) |
+| `list-subprofile-api-credentials` | Retrieve API credential pairs for next-level subprofiles. Requires Enterprise access and returns secrets. | [Tool](/guides/tools/customize-tools) |
+| `list-subprofile-rating-summaries` | List overall rating and review count for next-level or user-created subprofiles. Requires Enterprise access. | [Tool](/guides/tools/customize-tools) |
+| `list-surveys` | List a profile's surveys with codes, activation states, URLs, and print/QR assets. | [Tool](/guides/tools/customize-tools) |
+| `send-survey-invitation` | Queue a personalized invitation email for one consenting customer, optionally with a seven-day reminder. | [Tool](/guides/tools/customize-tools) |
+| `update-profile` | Partially update a profile's content, contact information, URL collections, and local hours. Requires Enterprise access. | [Tool](/guides/tools/customize-tools) |
+| `update-profile-settings` | Partially update publication, privacy, notification, and email preferences and return current settings. Requires Enterprise access. | [Tool](/guides/tools/customize-tools) |
+| `update-survey` | Change an existing survey's activation state or POS branding without changing its code. Requires Enterprise access. | [Tool](/guides/tools/customize-tools) |

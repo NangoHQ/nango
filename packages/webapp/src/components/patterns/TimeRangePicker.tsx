@@ -18,6 +18,7 @@ export interface TimeRangePickerProps {
     presets: TimeRangePreset[];
     retentionDays: number;
     noun: string;
+    align?: 'start' | 'end';
 }
 
 interface Draft {
@@ -87,7 +88,7 @@ function applyDraft(draft: Draft, earliest: Date, now: Date, expiredError: strin
     return range;
 }
 
-export const TimeRangePicker: React.FC<TimeRangePickerProps> = ({ value, onChange, presets, retentionDays, noun }) => {
+export const TimeRangePicker: React.FC<TimeRangePickerProps> = ({ value, onChange, presets, retentionDays, noun, align = 'end' }) => {
     const [open, setOpen] = useState(false);
     const [draft, setDraft] = useState<Draft>(() => draftFrom(value, retentionStart(retentionDays)));
     const [openedWith, setOpenedWith] = useState<Draft>(draft);
@@ -161,7 +162,7 @@ export const TimeRangePicker: React.FC<TimeRangePickerProps> = ({ value, onChang
                     </TooltipContent>
                 )}
             </Tooltip>
-            <PopoverContent align="end" className="w-auto rounded-ds-sm border-ds-1 border-border-default bg-surface-overlay p-0 shadow-md">
+            <PopoverContent align={align} className="w-auto rounded-ds-sm border-ds-1 border-border-default bg-surface-overlay p-0 shadow-md">
                 <form onSubmit={onApply}>
                     <div className="flex">
                         <ul className="flex w-48 shrink-0 flex-col gap-0.5 border-r border-border-muted p-1" aria-label="Presets">

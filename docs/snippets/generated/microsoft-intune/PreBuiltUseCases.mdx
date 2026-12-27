@@ -1,3 +1,69 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-android-app-protection-policies` | Make Android app protection policy identity, deployment, and principal protection settings available as a replicated dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-detected-apps` | Replicated discovered app inventory with metadata, exact byte size and device count. | [Sync](/guides/syncs/sync-functions) |
+| `sync-device-categories` | Replicated tenant category definitions with names and descriptions. | [Sync](/guides/syncs/sync-functions) |
+| `sync-device-compliance-policies` | Replicated policy definitions with metadata, concrete platform type and structured platform settings. | [Sync](/guides/syncs/sync-functions) |
+| `sync-device-configurations` | Replicated configuration profile definitions with metadata, concrete type and structured platform settings. | [Sync](/guides/syncs/sync-functions) |
+| `sync-ios-app-protection-policies` | Make iOS app protection policy identity, deployment, and principal protection controls available as a replicated dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-managed-app-registrations` | Make managed app registration inventory, users, host information, versions, synchronization times, and risk flags available as a replicated dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-managed-devices` | Make Intune managed and pre-enrolled device inventory available as records containing hardware, ownership, compliance, management state, and enrollment and last-sync instants. | [Sync](/guides/syncs/sync-functions) |
+| `sync-mobile-app-assignments` | Make mobile app deployment assignments, parent app identities, intents, and targets available as a replicated dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-mobile-apps` | Make mobile app catalog metadata and publishing state available as a replicated dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-windows-autopilot-device-identities` | Make Windows Autopilot registration records available with hardware identity, group tags, enrollment state, user information, and references to managed and Entra devices. | [Sync](/guides/syncs/sync-functions) |
+| `create-device-category` | Create a tenant category for organizing devices, requiring category administration authority. | [Tool](/guides/tools/customize-tools) |
+| `create-device-compliance-policy` | Create a concrete platform compliance policy with explicit settings and noncompliance actions, requiring policy administration authority. Does not assign it to groups. | [Tool](/guides/tools/customize-tools) |
+| `create-device-configuration` | Create a concrete platform configuration profile with metadata and structured settings. Requires configuration administration authority; does not assign groups. | [Tool](/guides/tools/customize-tools) |
+| `create-mobile-app` | Create an Intune catalog entry for a Windows web app or an Android or iOS store app. This creates metadata, not an uploaded application package or a deployment. | [Tool](/guides/tools/customize-tools) |
+| `delete-device-category` | Delete a category with optional entity-tag condition. Requires category administration authority; recovery and association effects are undocumented. | [Tool](/guides/tools/customize-tools) |
+| `delete-device-compliance-policy` | Delete a compliance policy with optional entity-tag condition, requiring policy administration authority. Recoverability and device propagation are undocumented. | [Tool](/guides/tools/customize-tools) |
+| `delete-device-configuration` | Delete a configuration profile with optional entity-tag condition, requiring administration authority. Recoverability and device rollback are undocumented. | [Tool](/guides/tools/customize-tools) |
+| `delete-managed-device` | Delete one Intune managed-device record, optionally conditional on its provider version. Recovery and physical-device side effects are not established by the frozen specification. | [Tool](/guides/tools/customize-tools) |
+| `delete-mobile-app` | Delete a mobile app catalog entry from Intune. Recovery and device-side uninstall effects are not established by this operation. | [Tool](/guides/tools/customize-tools) |
+| `delete-windows-autopilot-device-identity` | Delete one Windows Autopilot device registration, optionally conditional on its provider entity version. | [Tool](/guides/tools/customize-tools) |
+| `get-android-app-protection-policy` | Look up one Android app protection policy by ID. | [Tool](/guides/tools/customize-tools) |
+| `get-detected-app` | Get one detected application's metadata, exact byte size and installed-device count. | [Tool](/guides/tools/customize-tools) |
+| `get-device-category` | Get one tenant device category. | [Tool](/guides/tools/customize-tools) |
+| `get-device-compliance-policy` | Get policy metadata, structured platform settings and scheduled noncompliance actions, without expanding report collections. | [Tool](/guides/tools/customize-tools) |
+| `get-device-configuration` | Get profile metadata and structured platform settings without expanding assignments or reports. | [Tool](/guides/tools/customize-tools) |
+| `get-ios-app-protection-policy` | Retrieve one iOS app protection policy and its principal protection settings. | [Tool](/guides/tools/customize-tools) |
+| `get-managed-app-registration` | Retrieve a registered app instance's host, user, versions, synchronization time, and risk flags. | [Tool](/guides/tools/customize-tools) |
+| `get-managed-device` | Get a managed device's inventory, administrative notes, hardware identifiers, and optional sensitive recovery or assistance information. | [Tool](/guides/tools/customize-tools) |
+| `get-managed-device-overview` | Get the tenant's managed-device summary counts by enrollment, operating system, and Exchange access state. | [Tool](/guides/tools/customize-tools) |
+| `get-mobile-app` | Retrieve metadata and publishing state for a catalog mobile app. | [Tool](/guides/tools/customize-tools) |
+| `get-windows-autopilot-device-identity` | Get one Windows Autopilot device registration by its Autopilot identity ID. | [Tool](/guides/tools/customize-tools) |
+| `list-android-app-protection-policies` | Browse Android managed app protection policies and their principal protection settings. | [Tool](/guides/tools/customize-tools) |
+| `list-detected-app-managed-devices` | List one page of managed devices reported as having a detected app installed. | [Tool](/guides/tools/customize-tools) |
+| `list-detected-apps` | List one page of applications discovered on Intune-managed devices. | [Tool](/guides/tools/customize-tools) |
+| `list-device-categories` | List one page of tenant-defined device categories. | [Tool](/guides/tools/customize-tools) |
+| `list-device-compliance-policies` | List one page of platform-specific device compliance policy summaries. | [Tool](/guides/tools/customize-tools) |
+| `list-device-compliance-policy-assignments` | List one page of targeting assignments for a compliance policy. | [Tool](/guides/tools/customize-tools) |
+| `list-device-compliance-policy-device-statuses` | List one page of device compliance reports for a policy, optionally restricted to status. | [Tool](/guides/tools/customize-tools) |
+| `list-device-configuration-assignments` | List one page of configuration targeting assignments. | [Tool](/guides/tools/customize-tools) |
+| `list-device-configuration-device-statuses` | List one page of configuration installation reports by device. Provider marks this entity as deprecated starting May 2026. | [Tool](/guides/tools/customize-tools) |
+| `list-device-configurations` | List one page of device configuration profile summaries. | [Tool](/guides/tools/customize-tools) |
+| `list-ios-app-protection-policies` | Browse iOS app protection policies and their principal protection settings. | [Tool](/guides/tools/customize-tools) |
+| `list-managed-app-registrations` | Browse registered managed app instances, their host devices, users, versions, and risk flags. | [Tool](/guides/tools/customize-tools) |
+| `list-managed-device-users` | List one page of primary users associated with an Intune managed device. | [Tool](/guides/tools/customize-tools) |
+| `list-managed-devices` | Browse one page of Intune managed or pre-enrolled devices, optionally restricted by category, rooting status, or last successful sync time. | [Tool](/guides/tools/customize-tools) |
+| `list-mobile-app-assignments` | Browse deployment intents and assignment targets for one catalog app. | [Tool](/guides/tools/customize-tools) |
+| `list-mobile-apps` | Browse the Intune mobile app catalog and publishing metadata. | [Tool](/guides/tools/customize-tools) |
+| `list-windows-autopilot-device-identities` | Browse one page of Windows Autopilot device identities, optionally finding identities with a particular serial number or group tag. | [Tool](/guides/tools/customize-tools) |
+| `lock-managed-device` | Request a remote lock of one managed device. Success acknowledges the request, not proof that the device is already locked. | [Tool](/guides/tools/customize-tools) |
+| `reboot-managed-device` | Request an immediate remote reboot of one managed device. This may interrupt active users; success does not prove the device has restarted. | [Tool](/guides/tools/customize-tools) |
+| `request-managed-device-check-in` | Request that one managed device synchronize with Intune. This triggers device check-in; it does not replicate a dataset for the caller. | [Tool](/guides/tools/customize-tools) |
+| `request-managed-device-location` | Request a location action for one managed device. The result acknowledges the request, not coordinates or a completed location fix. | [Tool](/guides/tools/customize-tools) |
+| `reset-managed-device-passcode` | Request a passcode reset on one managed device. The action does not accept a chosen passcode or return a new passcode. | [Tool](/guides/tools/customize-tools) |
+| `retire-managed-device` | Request retirement of one managed device from organizational management. This is distinct from a full device wipe; exact platform-specific removal effects require validation. | [Tool](/guides/tools/customize-tools) |
+| `scan-managed-device-with-windows-defender` | Request a quick or full Windows Defender scan on one managed device. Success acknowledges the scan request, not a clean-device verdict. | [Tool](/guides/tools/customize-tools) |
+| `update-device-category` | Partially update category metadata while preserving identity and omitted fields; requires category administration authority. | [Tool](/guides/tools/customize-tools) |
+| `update-device-compliance-policy` | Partially modify policy metadata or concrete settings, preserving identity and omitted settings. Requires policy administration authority and may change enforcement on assigned devices. | [Tool](/guides/tools/customize-tools) |
+| `update-device-compliance-policy-assignments` | Replace the deployment target set for one device compliance policy. Empty targets clears its assignments. | [Tool](/guides/tools/customize-tools) |
+| `update-device-configuration` | Partially modify profile metadata/settings, requiring configuration administration authority. Edits can change assigned-device behavior. | [Tool](/guides/tools/customize-tools) |
+| `update-device-configuration-assignments` | Replace the deployment target set for one device configuration. An empty target set clears its assignments. | [Tool](/guides/tools/customize-tools) |
+| `update-managed-device` | Partially update a managed device's administrative friendly name, IT notes, or ownership classification without replacing its inventory. | [Tool](/guides/tools/customize-tools) |
+| `update-mobile-app` | Partially modify an existing catalog app's common metadata without changing its assignments. | [Tool](/guides/tools/customize-tools) |
+| `update-mobile-app-assignments` | Replace a mobile app's deployment assignment set with explicit targets and installation intents. Omitted existing targets are removed; an empty set removes all assignments. | [Tool](/guides/tools/customize-tools) |
+| `wipe-managed-device` | Request a device wipe with explicit data, enrollment, eSIM retention, and optional macOS unlock choices. This can erase user data and has no promised undo. | [Tool](/guides/tools/customize-tools) |

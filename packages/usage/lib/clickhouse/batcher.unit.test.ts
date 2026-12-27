@@ -1,5 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
+import { metrics } from '@nangohq/utils';
+
 import { Batcher } from './batcher.js';
 
 import type { Mock } from 'vitest';
@@ -146,6 +148,38 @@ describe('Batcher', () => {
             batcher.add('item2'); // This should trigger an auto-flush
 
             expect(batcher['queue'].length).toBe(0);
+        });
+    });
+
+    describe('metricTags', () => {
+        it('carries the tags on every metric it emits', async () => {
+            const increment = vi.spyOn(metrics, 'increment').mockImplementation(() => undefined);
+            const distribution = vi.spyOn(metrics, 'distribution').mockImplementation(() => undefined);
+            let attempt = 0;
+            const processFn = vi.fn(() => {
+                attempt++;
+                return attempt === 1 ? Promise.reject(new Error('Simulated processing failure')) : Promise.resolve();
+            });
+            const batcher = new Batcher({ process: processFn, maxBatchSize: 2, maxQueueSize: 2, maxProcessingRetry: 1, metricTags: { target: 'mirror' } });
+
+            batcher.add('item1', 'item2', 'item3');
+            expect(increment).toHaveBeenCalledWith(expect.any(String), 1, { target: 'mirror', success: 'false', reason: 'queue_full' });
+            await Promise.resolve();
+            expect(increment).toHaveBeenCalledWith(expect.any(String), 1, { target: 'mirror' });
+
+            expect((await batcher.flush()).isOk()).toBe(true);
+            expect(increment).toHaveBeenCalledWith(expect.any(String), 2, { target: 'mirror', success: 'true' });
+            expect(distribution).toHaveBeenCalledWith(expect.any(String), expect.any(Number), { target: 'mirror' });
+        });
+
+        it('emits untagged metrics by default', async () => {
+            const increment = vi.spyOn(metrics, 'increment').mockImplementation(() => undefined);
+            const batcher = new Batcher({ process: mockProcess, maxBatchSize: 2 });
+
+            batcher.add('item1');
+            expect((await batcher.flush()).isOk()).toBe(true);
+
+            expect(increment).toHaveBeenCalledWith(expect.any(String), 1, { success: 'true' });
         });
     });
 

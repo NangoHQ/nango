@@ -209,7 +209,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/nyne-ai/syncs/sync-usage/b53259459e552172736f3ccdfdaa9e822bf2b04048b75b31494bca2bf8a19abc.cjs",
+                "ts": "templates-zero/nyne-ai/syncs/sync-usage/b53259459e552172736f3ccdfdaa9e822bf2b04048b75b31494bca2bf8a19abc.ts"
+            }
         }
     ],
     "onEventScripts": {

@@ -43,6 +43,24 @@ describe('parse', () => {
         expect(() => parseEnvs(ENVS, { SIGNUP_AD_CONTEXT_COOKIE_NAME: name })).toThrowError(/SIGNUP_AD_CONTEXT_COOKIE_NAME/);
     });
 
+    it('defaults the signing tokens to the admin key', () => {
+        expect(parseEnvs(ENVS, { NANGO_ADMIN_KEY: 'admin' })).toMatchObject({
+            NANGO_SESSION_SIGNING_TOKEN: 'admin',
+            NANGO_PASSWORD_RESET_SIGNING_TOKEN: 'admin'
+        });
+    });
+
+    it('prefers explicit signing tokens over the admin key', () => {
+        const envs = { NANGO_ADMIN_KEY: 'admin', NANGO_SESSION_SIGNING_TOKEN: 'session', NANGO_PASSWORD_RESET_SIGNING_TOKEN: 'reset' };
+        expect(parseEnvs(ENVS, envs)).toMatchObject(envs);
+    });
+
+    it.each([undefined, '', '   '])('leaves the signing tokens unset when nothing usable is configured (%j)', (value) => {
+        const res = parseEnvs(ENVS, { NANGO_ADMIN_KEY: value, NANGO_SESSION_SIGNING_TOKEN: value, NANGO_PASSWORD_RESET_SIGNING_TOKEN: value });
+        expect(res.NANGO_SESSION_SIGNING_TOKEN).toBeUndefined();
+        expect(res.NANGO_PASSWORD_RESET_SIGNING_TOKEN).toBeUndefined();
+    });
+
     it('parses the local Nango user id as a non-negative integer', () => {
         expect(parseEnvs(ENVS, { LOCAL_NANGO_USER_ID: '0' }).LOCAL_NANGO_USER_ID).toBe(0);
         expect(parseEnvs(ENVS, { LOCAL_NANGO_USER_ID: '1e2' }).LOCAL_NANGO_USER_ID).toBe(100);
@@ -206,6 +224,20 @@ describe('parse', () => {
     it('parses NANGO_METRICS_INCLUDE_PROVIDER_CONFIG_KEY', () => {
         expect(parseEnvs(ENVS, { NANGO_METRICS_INCLUDE_PROVIDER_CONFIG_KEY: 'true' }).NANGO_METRICS_INCLUDE_PROVIDER_CONFIG_KEY).toBe(true);
         expect(parseEnvs(ENVS, { NANGO_METRICS_INCLUDE_PROVIDER_CONFIG_KEY: 'false' }).NANGO_METRICS_INCLUDE_PROVIDER_CONFIG_KEY).toBe(false);
+    });
+
+    it('defaults NANGO_METRICS_HIGH_CARDINALITY_DIMENSIONS to no overrides', () => {
+        expect(parseEnvs(ENVS, {}).NANGO_METRICS_HIGH_CARDINALITY_DIMENSIONS).toEqual({});
+        expect(parseEnvs(ENVS, { NANGO_METRICS_HIGH_CARDINALITY_DIMENSIONS: ' ' }).NANGO_METRICS_HIGH_CARDINALITY_DIMENSIONS).toEqual({});
+    });
+
+    it('parses NANGO_METRICS_HIGH_CARDINALITY_DIMENSIONS', () => {
+        const res = parseEnvs(ENVS, { NANGO_METRICS_HIGH_CARDINALITY_DIMENSIONS: '{"environmentId": true, "accountId": false}' });
+        expect(res.NANGO_METRICS_HIGH_CARDINALITY_DIMENSIONS).toEqual({ environmentId: true, accountId: false });
+    });
+
+    it.each(['not json', '["environmentId"]', '{"environmentId": "true"}', '{"": true}'])('rejects NANGO_METRICS_HIGH_CARDINALITY_DIMENSIONS=%s', (value) => {
+        expect(() => parseEnvs(ENVS, { NANGO_METRICS_HIGH_CARDINALITY_DIMENSIONS: value })).toThrow();
     });
 
     it('should parse the management MCP server URL', () => {
@@ -547,9 +579,54 @@ describe('parse', () => {
         }).toThrow(/invalid Kubernetes label value/);
     });
 
-    it('should default RUNNER_EGRESS_NANGO_PORTS to 80', () => {
+    it('should default AUTH_SIGNUP_ALLOWED_EMAIL_DOMAINS to every domain', () => {
         const res = parseEnvs(ENVS, {});
-        expect(res.RUNNER_EGRESS_NANGO_PORTS).toEqual([80]);
+        expect(res.AUTH_SIGNUP_ALLOWED_EMAIL_DOMAINS).toEqual([]);
+    });
+
+    it('should parse a comma-separated AUTH_SIGNUP_ALLOWED_EMAIL_DOMAINS list', () => {
+        const res = parseEnvs(ENVS, { AUTH_SIGNUP_ALLOWED_EMAIL_DOMAINS: ' Example.com, example.org,,example.com ' });
+        expect(res.AUTH_SIGNUP_ALLOWED_EMAIL_DOMAINS).toEqual(['example.com', 'example.org']);
+    });
+
+    it('should treat a blank AUTH_SIGNUP_ALLOWED_EMAIL_DOMAINS as unset', () => {
+        expect(parseEnvs(ENVS, { AUTH_SIGNUP_ALLOWED_EMAIL_DOMAINS: '  ' }).AUTH_SIGNUP_ALLOWED_EMAIL_DOMAINS).toEqual([]);
+    });
+
+    // Each is a domain no signup email can have, so listing it could never match.
+    it.each([
+        'admin@example.com',
+        'https://example.com',
+        '*.example.com',
+        '.example.com',
+        'example.com.',
+        'example..com',
+        '-example.com',
+        'localhost',
+        '1.2.3.4',
+        'exa mple.com',
+        'bücher.example'
+    ])('should throw on %s in AUTH_SIGNUP_ALLOWED_EMAIL_DOMAINS', (value) => {
+        expect(() => {
+            parseEnvs(ENVS, { AUTH_SIGNUP_ALLOWED_EMAIL_DOMAINS: value });
+        }).toThrow(/Invalid domain in AUTH_SIGNUP_ALLOWED_EMAIL_DOMAINS/);
+    });
+
+    it('should throw on an AUTH_SIGNUP_ALLOWED_EMAIL_DOMAINS with only separators, rather than allow every domain', () => {
+        expect(() => {
+            parseEnvs(ENVS, { AUTH_SIGNUP_ALLOWED_EMAIL_DOMAINS: ', ,' });
+        }).toThrow(/AUTH_SIGNUP_ALLOWED_EMAIL_DOMAINS must include at least one domain/);
+    });
+
+    it('should accept an internationalized domain in its ASCII (punycode) form, as signup emails use it', () => {
+        expect(parseEnvs(ENVS, { AUTH_SIGNUP_ALLOWED_EMAIL_DOMAINS: 'xn--bcher-kva.example' }).AUTH_SIGNUP_ALLOWED_EMAIL_DOMAINS).toEqual([
+            'xn--bcher-kva.example'
+        ]);
+    });
+
+    it('should default RUNNER_EGRESS_NANGO_PORTS to the jobs, persist, and server pod ports', () => {
+        const res = parseEnvs(ENVS, {});
+        expect(res.RUNNER_EGRESS_NANGO_PORTS).toEqual([3005, 3007, 8080]);
     });
 
     it('should parse a comma-separated RUNNER_EGRESS_NANGO_PORTS list', () => {
@@ -567,6 +644,31 @@ describe('parse', () => {
         expect(() => {
             parseEnvs(ENVS, { RUNNER_EGRESS_NANGO_PORTS: '80,not-a-port' });
         }).toThrow('Invalid port in RUNNER_EGRESS_NANGO_PORTS');
+    });
+
+    it('should default RUNNER_EGRESS_DNS_CIDRS to none', () => {
+        const res = parseEnvs(ENVS, {});
+        expect(res.RUNNER_EGRESS_DNS_CIDRS).toEqual([]);
+    });
+
+    it('should parse a JSON array of RUNNER_EGRESS_DNS_CIDRS', () => {
+        const res = parseEnvs(ENVS, { RUNNER_EGRESS_DNS_CIDRS: '["172.20.0.10/32", "fd00::a/128", "172.20.0.10/32"]' });
+        expect(res.RUNNER_EGRESS_DNS_CIDRS).toEqual(['172.20.0.10/32', 'fd00::a/128']);
+    });
+
+    it('should throw on an invalid CIDR in RUNNER_EGRESS_DNS_CIDRS', () => {
+        expect(() => {
+            parseEnvs(ENVS, { RUNNER_EGRESS_DNS_CIDRS: '["172.20.0.10"]' });
+        }).toThrow('RUNNER_EGRESS_DNS_CIDRS contains an invalid CIDR');
+    });
+
+    it('should throw when RUNNER_EGRESS_DNS_CIDRS is not a JSON array', () => {
+        expect(() => {
+            parseEnvs(ENVS, { RUNNER_EGRESS_DNS_CIDRS: '172.20.0.10/32' });
+        }).toThrow('Invalid JSON in RUNNER_EGRESS_DNS_CIDRS');
+        expect(() => {
+            parseEnvs(ENVS, { RUNNER_EGRESS_DNS_CIDRS: '"172.20.0.10/32"' });
+        }).toThrow('RUNNER_EGRESS_DNS_CIDRS must be a JSON array of CIDRs');
     });
 
     it('should default NANGO_LOGS_PROVIDER to elasticsearch', () => {
@@ -798,6 +900,21 @@ describe('parse', () => {
         it('should accept a custom EMAIL_HTTP_TIMEOUT_MS', () => {
             const res = parseEnvs(ENVS, { EMAIL_HTTP_TIMEOUT_MS: '30000' });
             expect(res.EMAIL_HTTP_TIMEOUT_MS).toBe(30_000);
+        });
+    });
+
+    describe('AUTH_SIGNUP_BLOCKED_EMAIL_DOMAINS', () => {
+        it('should default to an empty list', () => {
+            expect(parseEnvs(ENVS, {}).AUTH_SIGNUP_BLOCKED_EMAIL_DOMAINS).toStrictEqual([]);
+        });
+
+        it('should split, trim, lowercase and drop empty entries', () => {
+            const res = parseEnvs(ENVS, { AUTH_SIGNUP_BLOCKED_EMAIL_DOMAINS: ' One.example ,,two.example, ' });
+            expect(res.AUTH_SIGNUP_BLOCKED_EMAIL_DOMAINS).toStrictEqual(['one.example', 'two.example']);
+        });
+
+        it.each(['@one.example', 'https://one.example', '*.one.example', 'localhost', ', ,'])('should reject %s', (value) => {
+            expect(() => parseEnvs(ENVS, { AUTH_SIGNUP_BLOCKED_EMAIL_DOMAINS: value })).toThrow();
         });
     });
 

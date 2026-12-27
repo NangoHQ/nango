@@ -276,7 +276,10 @@ export class UsageTracker implements IUsageTracker {
                 case 'function_duration_seconds':
                 case 'webhook_forwards':
                 case 'function_logs':
-                case 'data_transfer': {
+                case 'data_transfer':
+                case 'tool_calls':
+                case 'sync_duration_seconds':
+                case 'sync_data_transfer': {
                     const billingUsage = await this.getBillingMetrics(accountId);
                     if (billingUsage.isErr()) {
                         if (billingUsage.error.message === 'rate_limit_exceeded') {
@@ -488,6 +491,42 @@ export class UsageTracker implements IUsageTracker {
                           ...filterOpt('data_transfer')
                       })
                       .then((r) => ['data_transfer' as const, r] as const)
+                : null,
+            inScope('tool_calls') && breakdown?.tool_calls
+                ? ch
+                      .getDailyCounter({
+                          accountId,
+                          metric: 'tool_calls',
+                          dimension: breakdown.tool_calls,
+                          timeframe,
+                          ...topOpt,
+                          ...filterOpt('tool_calls')
+                      })
+                      .then((r) => ['tool_calls' as const, r] as const)
+                : null,
+            inScope('sync_duration_seconds') && breakdown?.sync_duration_seconds
+                ? ch
+                      .getDailyCounter({
+                          accountId,
+                          metric: 'sync_duration_seconds',
+                          dimension: breakdown.sync_duration_seconds,
+                          timeframe,
+                          ...topOpt,
+                          ...filterOpt('sync_duration_seconds')
+                      })
+                      .then((r) => ['sync_duration_seconds' as const, r] as const)
+                : null,
+            inScope('sync_data_transfer') && breakdown?.sync_data_transfer
+                ? ch
+                      .getDailyCounter({
+                          accountId,
+                          metric: 'sync_data_transfer',
+                          dimension: breakdown.sync_data_transfer,
+                          timeframe,
+                          ...topOpt,
+                          ...filterOpt('sync_data_transfer')
+                      })
+                      .then((r) => ['sync_data_transfer' as const, r] as const)
                 : null
         ].filter((p): p is NonNullable<typeof p> => p !== null);
         const counterBreakdownP = Promise.all(counterBreakdownCalls);
@@ -660,7 +699,10 @@ const sources: Record<UsageMetric, string> = {
     function_duration_seconds: 'billing:subscription:usage',
     webhook_forwards: 'billing:subscription:usage',
     function_logs: 'billing:subscription:usage',
-    data_transfer: 'billing:subscription:usage'
+    data_transfer: 'billing:subscription:usage',
+    tool_calls: 'billing:subscription:usage',
+    sync_duration_seconds: 'billing:subscription:usage',
+    sync_data_transfer: 'billing:subscription:usage'
 };
 
 /**

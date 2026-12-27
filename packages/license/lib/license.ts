@@ -28,7 +28,13 @@ const licenseSchema = z.object({
     issued_at: z.iso.datetime(),
     expires_at: z.iso.datetime(),
     grace_until: z.iso.datetime(),
-    telemetry: z.boolean()
+    telemetry: z.boolean(),
+    billable_connections: z
+        .object({
+            tag: z.string().min(1),
+            skip: z.object({ tag: z.string().min(1), values: z.array(z.string().min(1)).min(1) }).optional()
+        })
+        .optional()
 });
 
 const ALGORITHM = 'ES256';

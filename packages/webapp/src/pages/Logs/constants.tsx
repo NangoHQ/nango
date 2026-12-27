@@ -73,7 +73,8 @@ export const typesOptions: TypeOption[] = [
         children: [
             { value: 'agent_session:create', label: 'create' },
             { value: 'agent_session:terminate', label: 'terminate' },
-            { value: 'agent_session:tool_search', label: 'tool search' }
+            { value: 'agent_session:tool_search', label: 'tool search' },
+            { value: 'agent_session:query_result', label: 'query result' }
         ]
     },
     { value: 'deploy', label: 'Deploy' }

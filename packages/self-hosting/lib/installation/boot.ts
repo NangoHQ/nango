@@ -9,7 +9,7 @@ import type { ManualTelemetryExportConfig } from './manual-telemetry-export.js';
 
 export async function boot(): Promise<{
     uploadTelemetry: Awaited<ReturnType<typeof uploadTelemetryDaemon>>;
-    connections: ReturnType<typeof connectionsDaemon>;
+    connections: Awaited<ReturnType<typeof connectionsDaemon>>;
     manualTelemetryExport: ManualTelemetryExportConfig | null;
 }> {
     const uploadTelemetry = await uploadTelemetryDaemon();
@@ -20,7 +20,7 @@ export async function boot(): Promise<{
     } else {
         logger.warning('Not recording connection counts (hosted telemetry has no database)');
     }
-    const connections = telemetryDb ? connectionsDaemon() : undefined;
+    const connections = telemetryDb ? await connectionsDaemon() : undefined;
 
     const manualTelemetryExport = await manualTelemetryExportConfig();
     if (manualTelemetryExport.isErr()) {

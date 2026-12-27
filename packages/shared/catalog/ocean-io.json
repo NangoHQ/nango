@@ -148,7 +148,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/ocean-io/syncs/sync-companies/60714fc662b128e9ab900278cd170ace929322cf9af8b50e5bbbd4970500d583.cjs",
+                "ts": "templates-zero/ocean-io/syncs/sync-companies/60714fc662b128e9ab900278cd170ace929322cf9af8b50e5bbbd4970500d583.ts"
+            }
         },
         {
             "type": "sync",
@@ -210,7 +214,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/ocean-io/syncs/sync-exclusion-lists/a77fb195deb4ca44709d25da29c7cea071ad1fb53cd00cf665a8e6d114d973d6.cjs",
+                "ts": "templates-zero/ocean-io/syncs/sync-exclusion-lists/a77fb195deb4ca44709d25da29c7cea071ad1fb53cd00cf665a8e6d114d973d6.ts"
+            }
         },
         {
             "type": "sync",
@@ -381,7 +389,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/ocean-io/syncs/sync-people/c35df5ae5339e775abe560ef20b30ff90d1cb1202b98d15d8e3705b188536c42.cjs",
+                "ts": "templates-zero/ocean-io/syncs/sync-people/c35df5ae5339e775abe560ef20b30ff90d1cb1202b98d15d8e3705b188536c42.ts"
+            }
         },
         {
             "type": "sync",
@@ -1145,7 +1157,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/ocean-io/syncs/sync-posts/fcbc76477d86a7b64efa28beb07b46c105408e9c2ef882aed330c80e9b5a52e6.cjs",
+                "ts": "templates-zero/ocean-io/syncs/sync-posts/fcbc76477d86a7b64efa28beb07b46c105408e9c2ef882aed330c80e9b5a52e6.ts"
+            }
         },
         {
             "type": "sync",
@@ -1386,7 +1402,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/ocean-io/syncs/sync-segmentations/e631f5b1c5980a98ed2c294b10db7b38a3aa58404a3379f52a220a1ef49cd26a.cjs",
+                "ts": "templates-zero/ocean-io/syncs/sync-segmentations/e631f5b1c5980a98ed2c294b10db7b38a3aa58404a3379f52a220a1ef49cd26a.ts"
+            }
         }
     ],
     "onEventScripts": {

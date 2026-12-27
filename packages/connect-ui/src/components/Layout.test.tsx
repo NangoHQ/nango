@@ -3,11 +3,14 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { page } from 'vitest/browser';
 
+import { Button } from '@nangohq/design-system';
+
 import { Layout } from '@/components/Layout';
 import { triggerClose } from '@/lib/events';
 import { I18nProvider } from '@/lib/i18n';
 import { useGlobal } from '@/lib/store';
 import { expectAccessibleInBothThemes } from '@/test/a11y';
+import { expectFocusRingsContrast } from '@/test/contrast';
 
 import type * as EventsModule from '@/lib/events';
 import type { ConnectUISettings, Theme } from '@nangohq/types';
@@ -26,11 +29,11 @@ function settingsFixture(overrides?: Partial<ConnectUISettings>): ConnectUISetti
     };
 }
 
-async function renderLayout(seed: { theme: Theme | null; settings?: ConnectUISettings }): Promise<HTMLElement> {
+async function renderLayout(seed: { theme: Theme | null; settings?: ConnectUISettings }, view: React.FC = () => <p>Routed view</p>): Promise<HTMLElement> {
     useGlobal.setState({ isEmbedded: false, isAuthLink: false, settings: null, ...seed });
 
     const rootRoute = createRootRoute({ component: Layout });
-    const indexRoute = createRoute({ getParentRoute: () => rootRoute, path: '/', component: () => <p>Routed view</p> });
+    const indexRoute = createRoute({ getParentRoute: () => rootRoute, path: '/', component: view });
     const router = createRouter({ routeTree: rootRoute.addChildren([indexRoute]), history: createMemoryHistory({ initialEntries: ['/'] }) });
 
     const { container } = await render(
@@ -60,8 +63,6 @@ function backdrop(): HTMLElement {
 describe('Layout', () => {
     afterEach(() => {
         useGlobal.setState({ theme: null, settings: null });
-        document.documentElement.style.removeProperty('--color-primary');
-        document.documentElement.style.removeProperty('--color-on-primary');
         vi.mocked(triggerClose).mockClear();
     });
 
@@ -106,7 +107,7 @@ describe('Layout', () => {
 
         await expect.element(page.getByRole('dialog')).toBeInTheDocument();
         expect(getComputedStyle(dialog()).opacity).toBe('1');
-        expect(document.documentElement.classList.contains('dark')).toBe(false);
+        expect(document.documentElement.dataset['theme']).toBe('light');
         await vi.waitFor(() => expect(document.querySelector('#connect-ui-dialog')?.contains(document.activeElement)).toBe(true));
     });
 
@@ -114,14 +115,103 @@ describe('Layout', () => {
         await renderLayout({ theme: 'dark', settings: settingsFixture({ defaultTheme: 'dark' }) });
 
         await expect.element(page.getByRole('dialog')).toBeInTheDocument();
-        expect(document.documentElement.classList.contains('dark')).toBe(true);
+        expect(document.documentElement.dataset['theme']).toBe('dark');
     });
 
     it('applies the configured primary color for the applied theme', async () => {
         await renderLayout({ theme: 'light', settings: settingsFixture() });
 
         await expect.element(page.getByRole('dialog')).toBeInTheDocument();
-        expect(document.documentElement.style.getPropertyValue('--color-primary')).toBe('#ff0090');
+        const root = document.documentElement;
+        expect(root.dataset['customerPrimary']).toBe('');
+        expect(root.style.getPropertyValue('--customer-primary')).toBe('#ff0090');
+        expect(getComputedStyle(root).getPropertyValue('--interactive-primary').trim()).toBe('#ff0090');
+    });
+
+    it('picks dark button text for a light customer color', async () => {
+        await renderLayout({ theme: 'dark', settings: settingsFixture({ defaultTheme: 'dark' }) });
+
+        await expect.element(page.getByRole('dialog')).toBeInTheDocument();
+        expect(document.documentElement.style.getPropertyValue('--customer-on-primary')).toBe('#000000');
+    });
+
+    it('falls back to the Nango colors without a customer color', async () => {
+        await renderLayout({ theme: 'light', settings: settingsFixture({ theme: { light: { primary: '' }, dark: { primary: '' } } }) });
+
+        await expect.element(page.getByRole('dialog')).toBeInTheDocument();
+        expect(document.documentElement.dataset['customerPrimary']).toBeUndefined();
+        expect(getComputedStyle(document.documentElement).getPropertyValue('--interactive-primary').trim()).toBe('#007ca0');
+    });
+
+    it.each(['transparent', 'rgba(255, 0, 144, 0.5)', 'inherit', 'var(--x)'])('falls back to the Nango colors for %s', async (primary) => {
+        await renderLayout({ theme: 'light', settings: settingsFixture({ theme: { light: { primary }, dark: { primary } } }) });
+
+        await expect.element(page.getByRole('dialog')).toBeInTheDocument();
+        expect(document.documentElement.dataset['customerPrimary']).toBeUndefined();
+    });
+
+    describe('focus ring with a customer color', () => {
+        const ControlView: React.FC = () => <Button variant="primary">Connect</Button>;
+
+        function focusRing(): string {
+            return getComputedStyle(document.documentElement).getPropertyValue('--focus-ring-default').trim();
+        }
+
+        it('keeps a dark brand color as the ring in light mode', async () => {
+            await renderLayout(
+                { theme: 'light', settings: settingsFixture({ theme: { light: { primary: '#5b21b6' }, dark: { primary: '#5b21b6' } } }) },
+                ControlView
+            );
+
+            await expect.element(page.getByRole('dialog')).toBeInTheDocument();
+            expect(document.documentElement.dataset['customerFocusRing']).toBe('');
+            expect(focusRing()).toBe('#5b21b6');
+            await expectFocusRingsContrast(dialog(), 'light, #5b21b6');
+        });
+
+        it('falls back to the default ring for a pale color in light mode', async () => {
+            await renderLayout(
+                { theme: 'light', settings: settingsFixture({ theme: { light: { primary: '#ffff66' }, dark: { primary: '#ffff66' } } }) },
+                ControlView
+            );
+
+            await expect.element(page.getByRole('dialog')).toBeInTheDocument();
+            expect(document.documentElement.dataset['customerFocusRing']).toBeUndefined();
+            expect(focusRing()).toBe('#0089b0');
+            expect(getComputedStyle(document.documentElement).getPropertyValue('--interactive-primary').trim()).toBe('#ffff66');
+            await expectFocusRingsContrast(dialog(), 'light, #ffff66');
+        });
+
+        it('falls back to the default ring for a near-black color in dark mode', async () => {
+            await renderLayout(
+                {
+                    theme: 'dark',
+                    settings: settingsFixture({ defaultTheme: 'dark', theme: { light: { primary: '#1e1b4b' }, dark: { primary: '#1e1b4b' } } })
+                },
+                ControlView
+            );
+
+            await expect.element(page.getByRole('dialog')).toBeInTheDocument();
+            expect(document.documentElement.dataset['customerFocusRing']).toBeUndefined();
+            expect(focusRing()).toBe('#00b2e3');
+            await expectFocusRingsContrast(dialog(), 'dark, #1e1b4b');
+        });
+
+        it('keeps a bright brand color as the ring in dark mode', async () => {
+            await renderLayout({ theme: 'dark', settings: settingsFixture({ defaultTheme: 'dark' }) }, ControlView);
+
+            await expect.element(page.getByRole('dialog')).toBeInTheDocument();
+            expect(document.documentElement.dataset['customerFocusRing']).toBe('');
+            expect(focusRing()).toBe('#ffcc00');
+            await expectFocusRingsContrast(dialog(), 'dark, #ffcc00');
+        });
+    });
+
+    it('hides the watermark when the settings disable it', async () => {
+        await renderLayout({ theme: 'light', settings: settingsFixture({ showWatermark: false }) });
+
+        await expect.element(page.getByRole('dialog')).toBeInTheDocument();
+        expect(page.getByRole('link', { name: /secured by/i }).query()).toBeNull();
     });
 
     it('shows the watermark only when the settings enable it', async () => {

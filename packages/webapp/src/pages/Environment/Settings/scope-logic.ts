@@ -68,6 +68,7 @@ export const SCOPE_GROUPS: ScopeGroup[] = [
     { group: 'Logs', items: [{ value: 'environment:logs:read', label: 'read' }] },
     { group: 'Tools', items: [{ value: 'environment:tools:call', label: 'call' }] },
     { group: 'Proxy', items: [{ value: 'environment:proxy', label: 'proxy' }] },
+    { group: 'Settings', items: [{ value: 'environment:settings:update', label: 'update' }] },
     { group: 'Variables', items: [{ value: 'environment:variables:read', label: 'read' }] },
     { group: 'Webhooks', items: [{ value: 'environment:webhook_signing_key:rotate', label: 'rotate signing key' }] },
     { group: 'MCP', items: [{ value: 'environment:mcp', label: 'mcp' }] }

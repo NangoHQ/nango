@@ -1,0 +1,44 @@
+---
+title: 'Openlayer - How do I link my account?'
+sidebarTitle: 'Openlayer'
+---
+
+## Overview
+
+To authenticate with Openlayer, you need:
+
+1. **API Key** - An Openlayer workspace API key that lets Nango call the Openlayer API on behalf of your workspace.
+
+This guide will show you how to create one.
+
+### Prerequisites
+
+- An Openlayer account. You can [sign up](https://app.openlayer.com/signup) for free; the free Basic plan includes API access.
+
+### Step 1: Create an API key
+
+1. Log in to [Openlayer](https://app.openlayer.com/), click your user icon at the bottom of the left sidebar, and choose **API keys**.
+
+<img src="/api-integrations/openlayer/user_menu_api_keys.png" alt="User menu in the Openlayer sidebar with the API keys item highlighted"/>
+
+2. On the **API keys** page, click **Create API key**.
+
+<img src="/api-integrations/openlayer/create_api_key_button.png" alt="Create API key button on the Openlayer API keys page"/>
+
+3. Enter a descriptive name (for example, `nango`). Optionally, choose when the key expires under **Expire after**; once a key expires, every request made with it fails. Click **Create**.
+
+<img src="/api-integrations/openlayer/create_api_key_dialog.png" alt="Create API key dialog with the Name and Expire after fields and the Create button"/>
+
+4. Copy the API key (it starts with `sk-ol-`), then click **I've copied it**. Store it securely: you will not be able to view it again.
+
+<img src="/api-integrations/openlayer/api_key_created.png" alt="API key created dialog with the copy button highlighted"/>
+
+### Step 2: Enter your API key in the Connect UI
+
+1. Open the form where you need to authenticate with Openlayer.
+2. Enter your **API Key** in the designated field.
+3. Submit the form, and you should be successfully authenticated.
+
+<img src="/api-integrations/openlayer/form.png" alt="Openlayer connection form in Nango's Connect UI" style={{maxWidth: "450px" }}/>
+
+You are now connected to Openlayer.

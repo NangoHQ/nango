@@ -22,6 +22,7 @@ const validation = z
         syncs: z.array(z.string()).max(20).optional().default(['all']),
         agentSessions: z.array(z.string()).max(20).optional().default(['all']),
         period: z.object({ from: z.string().datetime(), to: z.string().datetime() }).optional(),
+        ids: z.array(z.string().max(256)).min(1).max(500).optional(),
         cursor: z.string().or(z.null()).optional()
     })
     .strict();
@@ -60,6 +61,7 @@ export const searchOperations = asyncWrapperWithEnvironment<SearchOperations>(as
         syncs: body.syncs,
         agentSessions: body.agentSessions,
         period: body.period,
+        ids: body.ids,
         cursor: body.cursor
     });
     if (body.search && rawOps.items.length > 0) {

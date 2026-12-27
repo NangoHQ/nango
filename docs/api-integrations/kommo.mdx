@@ -1,0 +1,77 @@
+---
+title: 'Kommo'
+sidebarTitle: 'Kommo'
+description: 'Integrate your application with the Kommo API'
+---
+
+## 🚀 Quickstart
+
+Connect to Kommo with Nango and see data flow in 2 minutes.
+
+<Steps>
+    <Step id="create-integration" title="Create the integration">
+    In Nango ([free signup](https://app.nango.dev)), go to **Integrations** -> _Configure New Integration_ -> _Kommo_.
+    </Step>
+    <Step id="authorize-kommo" title="Authorize Kommo">
+    Go to **Connections** -> _Add Test Connection_ -> _Authorize_, then enter your Kommo subdomain and long-lived token. Later, you'll let your users do the same directly from your app.
+    </Step>
+    <Step id="call-kommo-api" title="Call the Kommo API">
+    Let's make your first request to the Kommo API to get your workspace information. Replace the placeholders below with your [Environment API key](/reference/backend/http-api/api-keys), integration ID, and connection ID:
+    <Tabs>
+        <Tab title="cURL">
+
+            ```bash
+            curl "https://api.nango.dev/proxy/api/v4/account" \
+              -H "Authorization: Bearer <NANGO-API-KEY>" \
+              -H "Provider-Config-Key: <INTEGRATION-ID>" \
+              -H "Connection-Id: <CONNECTION-ID>"
+            ```
+
+        </Tab>
+
+        <Tab title="Node">
+
+        Install Nango's backend SDK with `npm i @nangohq/node`. Then run:
+
+        ```typescript
+        import { Nango } from '@nangohq/node';
+
+        const nango = new Nango({ apiKey: '<NANGO-API-KEY>' });
+
+        const res = await nango.get({
+            endpoint: '/api/v4/account',
+            providerConfigKey: '<INTEGRATION-ID>',
+            connectionId: '<CONNECTION-ID>'
+        });
+
+        console.log(res.data);
+        ```
+        </Tab>
+    </Tabs>
+
+    Or fetch credentials with the [Node SDK](/reference/backend/backend-sdk/node#get-a-connection-with-credentials) or [API](/reference/backend/http-api/connections/get).
+
+    ✅ You're connected! Check the **Logs** tab in Nango to inspect requests.
+    </Step>
+
+    <Step id="implement-in-app" title="Implement Nango in your app">
+        Follow our [quickstart](/getting-started/quickstart) to integrate Nango in your app.
+    </Step>
+</Steps>
+
+## 📚 Kommo integration guides
+
+- [How do I link my account?](/api-integrations/kommo/connect)  
+Find your subdomain and generate a long-lived token to connect your Kommo workspace.
+
+Official docs: [Kommo API reference](https://developers.kommo.com/reference/kommo-api-reference)
+
+## 🧩 Pre-built syncs & tools for Kommo
+
+Explore Nango-provided tools in your dashboard. Extend and customize them to fit your needs.
+
+import PreBuiltUseCases from "/snippets/generated/kommo/PreBuiltUseCases.mdx"
+
+<PreBuiltUseCases />
+
+---

@@ -24,6 +24,8 @@ vi.mock('../../../../services/agentSession.service.js', async () => {
     return { getAgentSession: () => Promise.resolve(Ok({ endedAt: null })) };
 });
 
+vi.mock('../../../../services/agentGettingStarted.service.js', () => ({ recordToolCall: () => Promise.resolve() }));
+
 const request = vi.fn();
 vi.mock('../../../../services/proxy.service.js', async (importOriginal) => ({
     ...(await importOriginal<object>()),

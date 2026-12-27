@@ -46,6 +46,10 @@ export class Billing {
         return await this.client.getSubscription(accountId);
     }
 
+    async getPlanVersion(subscriptionId: string): Promise<Result<number>> {
+        return await this.client.getPlanVersion(subscriptionId);
+    }
+
     async getOverdueInvoices(accountId: number): Promise<Result<BillingOverdueInvoices>> {
         return await this.client.getOverdueInvoices(accountId);
     }

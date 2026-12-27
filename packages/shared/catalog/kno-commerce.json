@@ -105,7 +105,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/kno-commerce/syncs/sync-benchmark-questions/9258ba9120499148be1c2f3c1d0247a4ee340839ba92065aef1ad42ed2adae6d.cjs",
+                "ts": "templates-zero/kno-commerce/syncs/sync-benchmark-questions/9258ba9120499148be1c2f3c1d0247a4ee340839ba92065aef1ad42ed2adae6d.ts"
+            }
         },
         {
             "type": "sync",
@@ -237,7 +241,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/kno-commerce/syncs/sync-survey-responses/30f086cd8c471aa3ed93102381a7bf2a9f8164cb57bd4fc51739cb60b7149667.cjs",
+                "ts": "templates-zero/kno-commerce/syncs/sync-survey-responses/30f086cd8c471aa3ed93102381a7bf2a9f8164cb57bd4fc51739cb60b7149667.ts"
+            }
         },
         {
             "type": "sync",
@@ -399,7 +407,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/kno-commerce/syncs/sync-surveys/73f05564fc53ae1aff7c305e0ff624dea301a5df38bfff6421ada0536511f4a0.cjs",
+                "ts": "templates-zero/kno-commerce/syncs/sync-surveys/73f05564fc53ae1aff7c305e0ff624dea301a5df38bfff6421ada0536511f4a0.ts"
+            }
         }
     ],
     "onEventScripts": {

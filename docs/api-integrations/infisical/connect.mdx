@@ -1,0 +1,52 @@
+---
+title: Infisical - How do I link my account?
+sidebarTitle: Infisical
+---
+
+## Overview
+
+To authenticate with Infisical, you need:
+1. **Infisical Host** - The host of your Infisical instance, such as `app.infisical.com`.
+2. **Client ID** - The Client ID of a machine identity that uses Universal Auth.
+3. **Client Secret** - A Client Secret for that machine identity.
+
+## Prerequisites
+
+- An Infisical account, on Infisical Cloud or your own instance.
+
+## Instructions
+
+### Step 1: Find your Infisical host
+
+Use the host you log in to Infisical on, without `https://` or a path:
+- Infisical Cloud US region: `app.infisical.com`
+- Infisical Cloud EU region: `eu.infisical.com`
+- Self-hosted or dedicated instance: the address of your instance, such as `infisical.example.com`
+
+### Step 2: Create a machine identity and client secret
+
+1. Log in to Infisical and open your organization. In the sidebar under **Administration**, select **Access Control**.
+
+<img src="/api-integrations/infisical/open_access_control.png" alt="Infisical sidebar with Access Control selected under Administration" />
+
+2. Open the **Machine Identities** tab and select **Create**. Enter a name, pick an organization role, then select **Create**. Universal Auth is enabled by default.
+
+<img src="/api-integrations/infisical/create_machine_identity.png" alt="Create machine identity dialog with name and organization role fields" />
+
+3. On the identity's details page, in the **Authentication** card, select the **Universal Auth** row and copy the **Client ID**. Then select **Add Client Secret**.
+
+<img src="/api-integrations/infisical/universal_auth_client_id.png" alt="Universal Auth panel showing the Client ID and the Add Client Secret button" />
+
+4. Optionally enter a description, then select **Create**. Copy the **Client Secret** right away: Infisical shows it only once.
+
+<img src="/api-integrations/infisical/client_secret_created.png" alt="Dialog showing the newly created Client Secret" />
+
+### Step 3: Enter credentials in the Connect UI
+
+1. Open the form where you need to authenticate with Infisical.
+2. Enter your **Infisical Host**, **Client ID**, and **Client Secret** in their respective fields.
+3. Submit the form. Nango exchanges the Client ID and Client Secret for an access token, so wrong credentials are rejected right away.
+
+<img src="/api-integrations/infisical/form.png" alt="Infisical connection form in the Connect UI" style={{maxWidth: "450px" }}/>
+
+You are now connected to Infisical.

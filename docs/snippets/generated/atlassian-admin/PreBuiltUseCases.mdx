@@ -1,3 +1,143 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-account-profiles` | Make administrative profiles of an organization's managed Atlassian accounts available as records, including names, locale, named timezone, and extended profile fields. | [Sync](/guides/syncs/sync-functions) |
+| `sync-api-keys` | Make organization API-key metadata available as records for credential inventory and governance; never include secret key values. | [Sync](/guides/syncs/sync-functions) |
+| `sync-audit-event-actions` | Make an organization's localized audit action IDs, names, and display groups available as reference records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-audit-events` | Make an organization's audit events available as records with occurrence and processing instants, action, actor, affected entities, containers, location, and available encrypted message metadata. | [Sync](/guides/syncs/sync-functions) |
+| `sync-classification-levels` | Make an organization's classification levels available as records, preserving draft, published and archived states, sensitivity, user guidance, and audit metadata. | [Sync](/guides/syncs/sync-functions) |
+| `sync-directories` | Make the directory catalog of a configured organization available as records containing directory identity, name, and icon. | [Sync](/guides/syncs/sync-functions) |
+| `sync-directory-users` | Make organization user profiles, account and membership states, security flags, and optional group and product activity details available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-domains` | Make an organization's domain catalog and claim verification states available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-groups` | Make organization directory groups, management capabilities and available association counts available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-managed-accounts` | Make organization-managed account identities, lifecycle states, billable state, and product activity available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-oauth-clients` | Make an organization's OAuth client metadata available as replicated records, including lifecycle state, authentication method, and creation and update instants. Secrets and configured public keys are not part of this dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-organization-api-tokens` | Make organization user API-token metadata available for credential governance, including owner, access status, scope, and lifecycle timestamps. | [Sync](/guides/syncs/sync-functions) |
+| `sync-organizations` | Make organizations accessible to the connection available as replicated records, including their names and related resource links. | [Sync](/guides/syncs/sync-functions) |
+| `sync-policies` | Make an organization's policies available as records with protection rules, lifecycle states, and resource application summaries. | [Sync](/guides/syncs/sync-functions) |
+| `sync-policy-resources` | A dataset of resources associated with a selected organization policy, including resource identity, display details, application state, and association timestamps. | [Sync](/guides/syncs/sync-functions) |
+| `sync-scim-groups` | Make provisioning-directory groups and their returned SCIM memberships available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-scim-users` | Make provisioning-directory user identities, contact information, group references, and SCIM administrative state available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-service-account-api-tokens` | An organization's service-account API token metadata, including ownership, scopes, state, creation, expiry, and last use. Token secrets are not part of the dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-service-account-oauth-clients` | An organization's service-account OAuth client metadata, including ownership, creator, scopes, authentication method, expiry, and revocation. Secrets and keys are excluded. | [Sync](/guides/syncs/sync-functions) |
+| `sync-service-accounts` | An organization's service-account inventory, including identity, profile, status, creator, and last-update instant. | [Sync](/guides/syncs/sync-functions) |
+| `sync-workspaces` | Make organization app workspace identities, product URLs, lifecycle state, capacity limits, and product-plan relationships available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `activate-user` | Reactivate an eligible deactivated Atlassian account. Export-control blocks and pending deletions require different handling. | [Tool](/guides/tools/customize-tools) |
+| `add-group-role-assignment` | Assign one app-resource role to a group so its members receive that role, subject to app capacity and administration permissions. | [Tool](/guides/tools/customize-tools) |
+| `add-resource-to-policy` | Associate an existing resource with an organization policy, optionally supplying its policy-application metadata. This does not create a standalone resource. | [Tool](/guides/tools/customize-tools) |
+| `add-user-role-assignment` | Assign an organization-admin role or grant a supported role on a workspace to an existing Atlassian account. | [Tool](/guides/tools/customize-tools) |
+| `add-user-to-authentication-policy` | Submit an authentication-policy assignment for one user and return the task handle for checking its outcome. | [Tool](/guides/tools/customize-tools) |
+| `add-user-to-group` | Add a user account to a group in the same directory, granting that group's app access and permissions except organization-admin access. | [Tool](/guides/tools/customize-tools) |
+| `add-user-to-scim-group` | Add one provisioned user to a SCIM group without replacing its other members. | [Tool](/guides/tools/customize-tools) |
+| `archive-classification-level` | Archive one classification level. Archiving a published level makes associated pages and issues unclassified while retaining their history. | [Tool](/guides/tools/customize-tools) |
+| `batch-add-users-to-authentication-policy` | Submit assignments of up to 100 users to one authentication policy and return the provider task handle. | [Tool](/guides/tools/customize-tools) |
+| `batch-add-users-to-scim-group` | Add up to 100 provisioned users to one SCIM group in a native membership patch. | [Tool](/guides/tools/customize-tools) |
+| `batch-get-service-account-api-token-counts` | Get API-token counts for up to 100 service accounts, retaining the provider's distinction between valid and missing account IDs. | [Tool](/guides/tools/customize-tools) |
+| `batch-get-user-authentication-policies` | Read authentication-policy information for up to 100 managed users in one organization. | [Tool](/guides/tools/customize-tools) |
+| `batch-invite-users` | Invite up to 25 people to an organization with shared app-role rules, groups, and optional email notification, returning the provider's per-user assignment outcomes. | [Tool](/guides/tools/customize-tools) |
+| `batch-publish-classification-levels` | Submit publication of up to 10 classification levels in one native request. | [Tool](/guides/tools/customize-tools) |
+| `batch-publish-data-security-policies` | Submit up to 20 data security policy update/deletion operations for publication under one rule name. Returns aggregate provider receipts without inventing per-policy outcomes. | [Tool](/guides/tools/customize-tools) |
+| `batch-remove-users-from-scim-group` | Remove up to 100 users' memberships from one SCIM group without deleting users or the group. | [Tool](/guides/tools/customize-tools) |
+| `batch-restore-classification-levels` | Restore up to 10 archived classification levels as drafts in one native request, without publishing them. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-policy-resources` | Submit up to 50 selected resource additions and removals for one organization policy. | [Tool](/guides/tools/customize-tools) |
+| `cancel-user-account-deletion` | Cancel a managed account's scheduled deletion within its 14-day grace period, restoring and activating the account. | [Tool](/guides/tools/customize-tools) |
+| `create-classification-level` | Create a draft classification level with a name and optional data definition, handling guidance, and badge color. | [Tool](/guides/tools/customize-tools) |
+| `create-group` | Create a directory group for managing multiple users' app access and permissions. | [Tool](/guides/tools/customize-tools) |
+| `create-oauth-client` | Create an OAuth client for a service account in an organization, with chosen scopes and optional private-key JWT authentication. Return creation-time credentials that cannot be retrieved later. | [Tool](/guides/tools/customize-tools) |
+| `create-scim-group` | Provision a group with an immutable display name into a SCIM directory. The group is read-only in Atlassian Administration and managed through provisioning. | [Tool](/guides/tools/customize-tools) |
+| `create-scim-user` | Create a user record in a provisioning directory, linking an existing managed Atlassian account when applicable. | [Tool](/guides/tools/customize-tools) |
+| `create-service-account` | Create an organization service account and invite it with explicit resource roles and optional additional group memberships. Requires authority to create service accounts. | [Tool](/guides/tools/customize-tools) |
+| `deactivate-user` | Block an Atlassian account from logging in, optionally associating a custom deactivation message. | [Tool](/guides/tools/customize-tools) |
+| `delete-group` | Delete a directory group and remove the app access and permissions it grants to members. Other access grants can remain. | [Tool](/guides/tools/customize-tools) |
+| `delete-oauth-client` | Delete an OAuth client from its organization. Restoration and effects on already-issued access tokens are not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-policy` | Delete an organization policy by ID. Deletion removes the policy rather than merely disabling it; recovery and enforcement-removal timing are not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-scim-group` | Delete a provisioned group from the organization's directory; its members may lose product access and permissions granted by that group. | [Tool](/guides/tools/customize-tools) |
+| `delete-scim-user` | Delete a SCIM record, unlink the identity provider, and deactivate the linked Atlassian user if managed by the organization. | [Tool](/guides/tools/customize-tools) |
+| `delete-scim-user-records` | Delete a managed user's SCIM database records matching their Atlassian account across all directories in one organization. Group provisioning must subsequently be recreated. | [Tool](/guides/tools/customize-tools) |
+| `delete-service-account` | Delete a service account from an organization. Requires service-account deletion authority; restoration is not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-user-account` | Schedule permanent deletion of a managed Atlassian account, withdrawing access and starting its documented 14-day grace period. | [Tool](/guides/tools/customize-tools) |
+| `delete-user-api-token` | Delete one API token identified by its owner account and token ID. | [Tool](/guides/tools/customize-tools) |
+| `get-account-profile` | Get the administrative profile of one Atlassian account. The connection must have permission to manage the target account. | [Tool](/guides/tools/customize-tools) |
+| `get-api-key-count` | Get the provider's count of organization API keys matching optional text, type, expiry, and last-use filters. | [Tool](/guides/tools/customize-tools) |
+| `get-audit-event` | Get one organization's audit event by ID, including its actor, affected entities, location, and available encrypted message metadata. | [Tool](/guides/tools/customize-tools) |
+| `get-authentication-policy-task` | Get the current counts and reported failure reasons for an authentication-policy assignment task. | [Tool](/guides/tools/customize-tools) |
+| `get-classification-level` | Get one organization's classification level with its lifecycle, sensitivity, descriptions, and audit metadata. | [Tool](/guides/tools/customize-tools) |
+| `get-directory-user` | Get a user's organization-directory profile, account lifecycle, membership state, and management details. | [Tool](/guides/tools/customize-tools) |
+| `get-directory-user-count` | Get the provider's total count of organization users matching supported identity, directory, resource, security, and lifecycle criteria. | [Tool](/guides/tools/customize-tools) |
+| `get-directory-user-statistics` | Get organization user counts grouped by role and account lifecycle state within the selected directory scope. | [Tool](/guides/tools/customize-tools) |
+| `get-domain` | Get information about a domain by its organization and domain ID. The provider describes this lookup as returning a verified domain. | [Tool](/guides/tools/customize-tools) |
+| `get-group` | Get a directory group's details, management capabilities and available association counts. | [Tool](/guides/tools/customize-tools) |
+| `get-group-count` | Get the provider's total count of organization groups matching supported name, membership and role-assignment filters. | [Tool](/guides/tools/customize-tools) |
+| `get-group-stats` | Get group counts by provider group type and total management categories for an organization directory scope. | [Tool](/guides/tools/customize-tools) |
+| `get-oauth-client` | Get one organization's OAuth client metadata by ID, without returning credentials or public signing keys. | [Tool](/guides/tools/customize-tools) |
+| `get-oauth-client-count` | Get the provider's total number of OAuth clients in an organization without listing them. | [Tool](/guides/tools/customize-tools) |
+| `get-organization` | Get the identity, name, and related resource links of one organization. | [Tool](/guides/tools/customize-tools) |
+| `get-organization-api-token-count` | Get the provider's count of user API tokens matching organization, text, status, and time filters. | [Tool](/guides/tools/customize-tools) |
+| `get-policy` | Get one organization's policy, including protection settings, resource application states, and available data security metadata. | [Tool](/guides/tools/customize-tools) |
+| `get-scim-group` | Get a provisioning directory group's details and returned membership by its SCIM ID. | [Tool](/guides/tools/customize-tools) |
+| `get-scim-resource-type` | Get the User or Group SCIM resource-type definition, including endpoint and schema associations. | [Tool](/guides/tools/customize-tools) |
+| `get-scim-schema` | Get the user, group, or enterprise-user extension SCIM schema for a directory. | [Tool](/guides/tools/customize-tools) |
+| `get-scim-service-provider-config` | Get the supported SCIM features and authentication scheme metadata for a directory. | [Tool](/guides/tools/customize-tools) |
+| `get-scim-user` | Get a provisioning-directory user's identity, profile, contact information, and SCIM group associations. | [Tool](/guides/tools/customize-tools) |
+| `get-service-account-api-token-count` | Get the API-token count for one service account in an organization. | [Tool](/guides/tools/customize-tools) |
+| `get-user-authentication-policy` | Get the authentication-policy information reported for one managed user in an organization. | [Tool](/guides/tools/customize-tools) |
+| `get-user-management-permissions` | Inspect the connection's permissions for managing a particular Atlassian account, including field-level restrictions and denial reasons. | [Tool](/guides/tools/customize-tools) |
+| `invite-user` | Invite one person to an organization with optional app roles, groups, and an email notification. Requires at least one paid organization subscription. | [Tool](/guides/tools/customize-tools) |
+| `list-api-keys` | List one page of organization API-key metadata, with optional text, type, and time filters. Secret key material is not returned. | [Tool](/guides/tools/customize-tools) |
+| `list-audit-event-actions` | List the localized audit action catalog for an organization, including action IDs and display groups. | [Tool](/guides/tools/customize-tools) |
+| `list-audit-events` | Read one page of audit events using time-based filtering and processing-time ordering. A separate polling continuation allows checking for new events after the currently available pages end. | [Tool](/guides/tools/customize-tools) |
+| `list-classification-levels` | List one provider response page of classification levels in an organization, including lifecycle state, sensitivity, descriptions, and audit metadata. | [Tool](/guides/tools/customize-tools) |
+| `list-directories` | List one page of an organization's directories, optionally restricted by membership, directory IDs, or directory name. | [Tool](/guides/tools/customize-tools) |
+| `list-directory-users` | List one page of organization users using the legacy directory listing, with optional directory, account, resource, security, and lifecycle filters. | [Tool](/guides/tools/customize-tools) |
+| `list-domains` | List one page of an organization's domains and their claim verification states. | [Tool](/guides/tools/customize-tools) |
+| `list-group-role-assignments` | Return one page of a group's app resource role assignments, including any default role. | [Tool](/guides/tools/customize-tools) |
+| `list-groups` | Return one page of organization directory groups with management capabilities and optional counts. | [Tool](/guides/tools/customize-tools) |
+| `list-managed-accounts` | List one page of accounts managed by an organization, including lifecycle, billable state, and product activity. | [Tool](/guides/tools/customize-tools) |
+| `list-oauth-clients` | List one page of OAuth clients in an organization, including lifecycle state and authentication method. Read results never contain secrets or signing keys. | [Tool](/guides/tools/customize-tools) |
+| `list-organization-api-tokens` | List one page of user API-token metadata in an organization, optionally filtered by text, status, creation time, or last-use time. | [Tool](/guides/tools/customize-tools) |
+| `list-organizations` | List one page of organizations available to the connection. | [Tool](/guides/tools/customize-tools) |
+| `list-policies` | Return one provider-sized page of an organization's policy summaries, optionally restricted to a policy kind. | [Tool](/guides/tools/customize-tools) |
+| `list-policy-resources` | List one page of resources associated with an organization policy, including application status and either resource details or application metadata. | [Tool](/guides/tools/customize-tools) |
+| `list-scim-groups` | Return one page of groups in a provisioning directory, optionally restricted to one exact display name. | [Tool](/guides/tools/customize-tools) |
+| `list-scim-links` | List the SCIM user links associated with an email address or Atlassian account in an organization. | [Tool](/guides/tools/customize-tools) |
+| `list-scim-resource-types` | List available SCIM resource types and their endpoints and schema associations. | [Tool](/guides/tools/customize-tools) |
+| `list-scim-schemas` | List the directory's SCIM schema definitions as parsed attributes, suitable for provisioning-field discovery. | [Tool](/guides/tools/customize-tools) |
+| `list-scim-users` | List one page of users in a provisioning directory, optionally matching a username or external ID exactly. | [Tool](/guides/tools/customize-tools) |
+| `list-service-account-api-tokens` | List API token metadata for all service accounts in an organization or one selected account, optionally filtered by label. Requires token-inventory read authority. | [Tool](/guides/tools/customize-tools) |
+| `list-service-account-oauth-clients` | List OAuth client metadata for an organization's service accounts or one selected account, optionally filtered by client name. Requires token-inventory read authority. | [Tool](/guides/tools/customize-tools) |
+| `list-service-accounts` | List one page of an organization's service accounts and the organization's total account count. Requires permission to view service accounts. | [Tool](/guides/tools/customize-tools) |
+| `list-user-api-tokens` | List API-token metadata owned by one specified user, without returning token secrets. | [Tool](/guides/tools/customize-tools) |
+| `list-user-last-active-dates` | List one page of a user's last active dates and timestamps by product, with organization join date information when available. | [Tool](/guides/tools/customize-tools) |
+| `list-user-role-assignments` | List one page of a user's resource role assignments, including direct, inferred, and group-derived assignment methods. | [Tool](/guides/tools/customize-tools) |
+| `list-workspaces` | List one page of organization app workspaces, optionally filtered by name or URL text, field values, features, policies, and logical combinations. | [Tool](/guides/tools/customize-tools) |
+| `publish-classification-level` | Publish one classification level so users can classify content at that level. | [Tool](/guides/tools/customize-tools) |
+| `publish-data-security-policy` | Submit one data security policy update or deletion for publication for a specific rule. Returns provider receipts, not a guarantee of completed enforcement. | [Tool](/guides/tools/customize-tools) |
+| `remove-all-resources-from-policy` | Remove all resource associations from one organization policy without deleting the underlying resources. | [Tool](/guides/tools/customize-tools) |
+| `remove-group-role-assignment` | Revoke one app-resource role from a group, removing access derived from that role while leaving access from other groups intact. | [Tool](/guides/tools/customize-tools) |
+| `remove-resource-from-policy` | Remove an existing resource-policy association without deleting the policy or underlying resource. Protection removal timing is not documented. | [Tool](/guides/tools/customize-tools) |
+| `remove-user-from-directory` | Remove a user's directory membership and app access, requiring a new invitation and reassignment of roles and groups to reinstate access. | [Tool](/guides/tools/customize-tools) |
+| `remove-user-from-group` | Remove a user account's membership and group-derived app permissions without deleting either resource or revoking directly assigned organization-admin access. | [Tool](/guides/tools/customize-tools) |
+| `remove-user-from-scim-group` | Remove one user's SCIM group membership without deleting the group or user. | [Tool](/guides/tools/customize-tools) |
+| `remove-user-role-assignment` | Remove an organization-admin assignment or revoke a supported role on a workspace from an account. | [Tool](/guides/tools/customize-tools) |
+| `reorder-classification-levels` | Change classification-level sensitivity ranks within an organization; rank 1 is the most sensitive. | [Tool](/guides/tools/customize-tools) |
+| `restore-classification-level` | Restore one archived classification level as a draft, without publishing it. | [Tool](/guides/tools/customize-tools) |
+| `restore-directory-user-access` | Restore suspended directory access, including the user's previous roles and group memberships, and resume billing. | [Tool](/guides/tools/customize-tools) |
+| `revoke-api-key` | Revoke an existing API key in an organization. | [Tool](/guides/tools/customize-tools) |
+| `revoke-organization-api-tokens` | Revoke all managed-user API tokens in one organization using the provider's organization-wide operation. | [Tool](/guides/tools/customize-tools) |
+| `revoke-service-account-api-tokens` | Revoke all API tokens for one service account within an organization. | [Tool](/guides/tools/customize-tools) |
+| `search-audit-events` | Find one page of organization audit events using a text term, time range, action, actors, IP addresses, products, and geographic locations. | [Tool](/guides/tools/customize-tools) |
+| `search-directory-users` | Find organization users by text, exact emails, identity, membership, resources, roles, and security criteria, with optional group and activity details. | [Tool](/guides/tools/customize-tools) |
+| `search-groups` | Find one page of groups by name, member accounts, group IDs, directories or app-role assignments. | [Tool](/guides/tools/customize-tools) |
+| `suspend-directory-user-access` | Temporarily suspend a user's access in one directory, retaining roles and group memberships for restoration. | [Tool](/guides/tools/customize-tools) |
+| `unlink-scim-user` | Unlink one SCIM user from their Atlassian account without deleting the user. | [Tool](/guides/tools/customize-tools) |
+| `update-account-profile` | Partially update writable administrative profile fields of an Atlassian account. Requires permission to manage the target user and authority for each requested field. | [Tool](/guides/tools/customize-tools) |
+| `update-classification-level` | Modify selected descriptive fields of a classification level while preserving omitted editable fields. | [Tool](/guides/tools/customize-tools) |
+| `update-oauth-client` | Partially update an OAuth client's display name, authentication method, or complete signing-key set. Return any one-time secret produced by switching from private-key JWT to a client-secret method. | [Tool](/guides/tools/customize-tools) |
+| `update-policy` | Partially change an IP allowlist or data residency policy, or edit a data security draft. Publishing data security changes is a separate task. | [Tool](/guides/tools/customize-tools) |
+| `update-policy-resource` | Partially modify metadata of an existing resource-policy association without changing its identity or policy membership. | [Tool](/guides/tools/customize-tools) |
+| `update-scim-group-membership` | Replace a SCIM group's complete member set while keeping its identity and immutable display name. | [Tool](/guides/tools/customize-tools) |
+| `update-scim-user` | Partially modify a SCIM user's attributes or explicitly replace all writable profile attributes. | [Tool](/guides/tools/customize-tools) |
+| `update-service-account` | Partially update an organization's service account display name and/or description. Requires authority to update service accounts. | [Tool](/guides/tools/customize-tools) |
+| `update-user-email` | Replace a managed user's email address with an address in a verified target domain. The new address is considered verified, and the call invalidates all active sessions. | [Tool](/guides/tools/customize-tools) |
+| `validate-policy` | Request provider validation of an existing organization policy. A successful request is not proof of completed validation or effective enforcement. | [Tool](/guides/tools/customize-tools) |

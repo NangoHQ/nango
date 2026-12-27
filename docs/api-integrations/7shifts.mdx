@@ -1,0 +1,81 @@
+---
+title: '7shifts'
+sidebarTitle: '7shifts'
+description: 'Integrate your application with the 7shifts API'
+---
+
+## 🚀 Quickstart
+
+Connect to 7shifts with Nango and see data flow in 2 minutes.
+
+<Steps>
+    <Step id="create-integration" title="Create the integration">
+    In Nango ([free signup](https://app.nango.dev)), go to **Integrations** -> _Configure New Integration_ -> _7shifts_.
+    </Step>
+    <Step id="authorize-7shifts" title="Authorize 7shifts">
+    Go to **Connections** -> _Add Test Connection_ -> _Authorize_, then enter your 7shifts access token. Later, you'll let your users do the same directly from your app.
+    </Step>
+    <Step id="call-7shifts-api" title="Call the 7shifts API">
+    Let's make your first request to the 7shifts API to get the identity behind your access token. Replace the placeholders below with your [Environment API key](/reference/backend/http-api/api-keys), integration ID, and connection ID:
+    <Tabs>
+        <Tab title="cURL">
+
+            ```bash
+            curl "https://api.nango.dev/proxy/v2/whoami" \
+              -H "Authorization: Bearer <NANGO-API-KEY>" \
+              -H "Provider-Config-Key: <INTEGRATION-ID>" \
+              -H "Connection-Id: <CONNECTION-ID>"
+            ```
+
+        </Tab>
+
+        <Tab title="Node">
+
+        Install Nango's backend SDK with `npm i @nangohq/node`. Then run:
+
+        ```typescript
+        import { Nango } from '@nangohq/node';
+
+        const nango = new Nango({ apiKey: '<NANGO-API-KEY>' });
+
+        const res = await nango.get({
+            endpoint: '/v2/whoami',
+            providerConfigKey: '<INTEGRATION-ID>',
+            connectionId: '<CONNECTION-ID>'
+        });
+
+        console.log(res.data);
+        ```
+        </Tab>
+    </Tabs>
+
+    Or fetch credentials with the [Node SDK](/reference/backend/backend-sdk/node#get-a-connection-with-credentials) or [API](/reference/backend/http-api/connections/get).
+
+    ✅ You're connected! Check the **Logs** tab in Nango to inspect requests.
+    </Step>
+
+    <Step id="implement-in-app" title="Implement Nango in your app">
+        Follow our [quickstart](/getting-started/quickstart) to integrate Nango in your app.
+    </Step>
+</Steps>
+
+## 📚 7shifts integration guides
+
+- [How do I link my account?](/api-integrations/7shifts/connect)  
+Create an access token to connect your 7shifts company.
+
+Official docs: [7shifts API reference](https://developers.7shifts.com/reference/introduction)
+
+## 🧩 Pre-built syncs & tools for 7shifts
+
+Explore Nango-provided tools in your dashboard. Extend and customize them to fit your needs.
+
+import PreBuiltUseCases from "/snippets/generated/7shifts/PreBuiltUseCases.mdx"
+
+<PreBuiltUseCases />
+
+## API gotchas
+
+- Nango sends `x-api-version: 2026-01-01` on every call. To use another API version, pass `version` under `integrations_config_defaults.<INTEGRATION-ID>.connection_config` when creating a Connect session; this automated field is not shown in the Connect UI. When it is unset, `2026-01-01` applies.
+
+---

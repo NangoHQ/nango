@@ -11,7 +11,7 @@ import type { CipherGCMTypes } from 'crypto';
  * Gated on VITEST, which vitest sets itself, rather than an env var, so there is no configuration
  * that can weaken password hashing in production.
  */
-export const PBKDF2_ITERATIONS = process.env['VITEST'] ? 1 : 310_000;
+export const PBKDF2_ITERATIONS = process.env['VITEST'] === 'true' ? 1 : 310_000;
 
 export class Encryption {
     protected key: string;

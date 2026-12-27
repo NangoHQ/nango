@@ -93,7 +93,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/cloudtalk/syncs/sync-activities/fa571fb64513ed7eedcfacb9ca29e4a4615b1005e9a6ebc5c4f2cce45ac81709.cjs",
+                "ts": "templates-zero/cloudtalk/syncs/sync-activities/fa571fb64513ed7eedcfacb9ca29e4a4615b1005e9a6ebc5c4f2cce45ac81709.ts"
+            }
         },
         {
             "type": "sync",
@@ -202,7 +206,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/cloudtalk/syncs/sync-agents/bd86039e1230ac7f4addeec782061a20777f062833661861ab0a1f8432106fdb.cjs",
+                "ts": "templates-zero/cloudtalk/syncs/sync-agents/bd86039e1230ac7f4addeec782061a20777f062833661861ab0a1f8432106fdb.ts"
+            }
         },
         {
             "type": "sync",
@@ -268,7 +276,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/cloudtalk/syncs/sync-blacklist-entries/7660eaa91d86ac33eaa7fd1ddf8df449cb8cefb48083aa16fae29a78a3df1beb.cjs",
+                "ts": "templates-zero/cloudtalk/syncs/sync-blacklist-entries/7660eaa91d86ac33eaa7fd1ddf8df449cb8cefb48083aa16fae29a78a3df1beb.ts"
+            }
         },
         {
             "type": "sync",
@@ -333,7 +345,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/cloudtalk/syncs/sync-call-scripts/6fd01975a8fc3edf1d6c3ad442b821b6d8be5cbbfd1c9c9d090df5558a0a1f2f.cjs",
+                "ts": "templates-zero/cloudtalk/syncs/sync-call-scripts/6fd01975a8fc3edf1d6c3ad442b821b6d8be5cbbfd1c9c9d090df5558a0a1f2f.ts"
+            }
         },
         {
             "type": "sync",
@@ -553,7 +569,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/cloudtalk/syncs/sync-calls/93b80fc77834f3dee4fb4653c3aeb65e502c3bae164d3dd2cf463134efddd3e4.cjs",
+                "ts": "templates-zero/cloudtalk/syncs/sync-calls/93b80fc77834f3dee4fb4653c3aeb65e502c3bae164d3dd2cf463134efddd3e4.ts"
+            }
         },
         {
             "type": "sync",
@@ -660,7 +680,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/cloudtalk/syncs/sync-campaign-contacts/be73d585e27aa62dd1601b637f35e2ddcd4f959936a985b17c462aca61cff74d.cjs",
+                "ts": "templates-zero/cloudtalk/syncs/sync-campaign-contacts/be73d585e27aa62dd1601b637f35e2ddcd4f959936a985b17c462aca61cff74d.ts"
+            }
         },
         {
             "type": "sync",
@@ -842,7 +866,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/cloudtalk/syncs/sync-campaigns/58ba95b29572b77c1e445179022f9ed4aaf7c78d2736911e3ef6fa6283122390.cjs",
+                "ts": "templates-zero/cloudtalk/syncs/sync-campaigns/58ba95b29572b77c1e445179022f9ed4aaf7c78d2736911e3ef6fa6283122390.ts"
+            }
         },
         {
             "type": "sync",
@@ -885,7 +913,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/cloudtalk/syncs/sync-contact-attributes/e6e7c5a59486b224cc0bd02cb2e8d62ca62bcfec851e4c340da021a4e96f8878.cjs",
+                "ts": "templates-zero/cloudtalk/syncs/sync-contact-attributes/e6e7c5a59486b224cc0bd02cb2e8d62ca62bcfec851e4c340da021a4e96f8878.ts"
+            }
         },
         {
             "type": "sync",
@@ -931,7 +963,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/cloudtalk/syncs/sync-contact-tags/e39bd270a641454e8a04b73f676291c5d681ed6ff763adfc0c59611171830874.cjs",
+                "ts": "templates-zero/cloudtalk/syncs/sync-contact-tags/e39bd270a641454e8a04b73f676291c5d681ed6ff763adfc0c59611171830874.ts"
+            }
         },
         {
             "type": "sync",
@@ -1165,7 +1201,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/cloudtalk/syncs/sync-contacts/9c6d96a5d4bfc3a1b8a6bb5acbc76196ba5ddea5e1b967948cfe737224866341.cjs",
+                "ts": "templates-zero/cloudtalk/syncs/sync-contacts/9c6d96a5d4bfc3a1b8a6bb5acbc76196ba5ddea5e1b967948cfe737224866341.ts"
+            }
         },
         {
             "type": "sync",
@@ -1220,7 +1260,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/cloudtalk/syncs/sync-countries/174545efb994a4b71309da3da858103e0ab750f9b831bf422df84da7489865f2.cjs",
+                "ts": "templates-zero/cloudtalk/syncs/sync-countries/174545efb994a4b71309da3da858103e0ab750f9b831bf422df84da7489865f2.ts"
+            }
         },
         {
             "type": "sync",
@@ -1549,7 +1593,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/cloudtalk/syncs/sync-dialer-campaigns/0f2a8a7be9039edc92b7c2b9a93b8c1650ef5c5cbdd2549e4ed4d05a728ec2d8.cjs",
+                "ts": "templates-zero/cloudtalk/syncs/sync-dialer-campaigns/0f2a8a7be9039edc92b7c2b9a93b8c1650ef5c5cbdd2549e4ed4d05a728ec2d8.ts"
+            }
         },
         {
             "type": "sync",
@@ -1603,7 +1651,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/cloudtalk/syncs/sync-disposition-tags/50ac80e7dcff8af1810bbb6da6428828a4ea2cdafc8ead041d5ca21f59dbdcf1.cjs",
+                "ts": "templates-zero/cloudtalk/syncs/sync-disposition-tags/50ac80e7dcff8af1810bbb6da6428828a4ea2cdafc8ead041d5ca21f59dbdcf1.ts"
+            }
         },
         {
             "type": "sync",
@@ -1705,7 +1757,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/cloudtalk/syncs/sync-group-call-statistics/4f6720fe07dcb0f860bd501465b2d4f7c1ecbad63294820d1061461a4af0d972.cjs",
+                "ts": "templates-zero/cloudtalk/syncs/sync-group-call-statistics/4f6720fe07dcb0f860bd501465b2d4f7c1ecbad63294820d1061461a4af0d972.ts"
+            }
         },
         {
             "type": "sync",
@@ -1750,7 +1806,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/cloudtalk/syncs/sync-groups/67f84ce2bda3dacca9b242fcf09db4cc4992390d903356b0dd36cfb5a2b6fd52.cjs",
+                "ts": "templates-zero/cloudtalk/syncs/sync-groups/67f84ce2bda3dacca9b242fcf09db4cc4992390d903356b0dd36cfb5a2b6fd52.ts"
+            }
         },
         {
             "type": "sync",
@@ -1862,7 +1922,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/cloudtalk/syncs/sync-knowledge-bases/13dac54bbf2e274411eca625fd83d9924a0056085697e47d4dbab9e561f8ab7d.cjs",
+                "ts": "templates-zero/cloudtalk/syncs/sync-knowledge-bases/13dac54bbf2e274411eca625fd83d9924a0056085697e47d4dbab9e561f8ab7d.ts"
+            }
         },
         {
             "type": "sync",
@@ -1924,7 +1988,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/cloudtalk/syncs/sync-notes/2a4e893be91541d1320292d09376be950aa086f708095afa59a3c08b9def9439.cjs",
+                "ts": "templates-zero/cloudtalk/syncs/sync-notes/2a4e893be91541d1320292d09376be950aa086f708095afa59a3c08b9def9439.ts"
+            }
         },
         {
             "type": "sync",
@@ -1999,7 +2067,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/cloudtalk/syncs/sync-numbers/86fb15782f5a67fc74b9a06abad7221d8ee112aa39aaf948dcdbea54d2a0a4fa.cjs",
+                "ts": "templates-zero/cloudtalk/syncs/sync-numbers/86fb15782f5a67fc74b9a06abad7221d8ee112aa39aaf948dcdbea54d2a0a4fa.ts"
+            }
         },
         {
             "type": "sync",
@@ -2066,7 +2138,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/cloudtalk/syncs/sync-survey-summaries/3982aa98779447ffb66b66509897306475fbb2b4803868183c2a9965bb2f7a42.cjs",
+                "ts": "templates-zero/cloudtalk/syncs/sync-survey-summaries/3982aa98779447ffb66b66509897306475fbb2b4803868183c2a9965bb2f7a42.ts"
+            }
         },
         {
             "type": "sync",
@@ -2154,7 +2230,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/cloudtalk/syncs/sync-voice-agents/2baa5dc6cc3601bd53740b78290a469a5885317b7171ed52deecf2bf5336a3da.cjs",
+                "ts": "templates-zero/cloudtalk/syncs/sync-voice-agents/2baa5dc6cc3601bd53740b78290a469a5885317b7171ed52deecf2bf5336a3da.ts"
+            }
         },
         {
             "type": "sync",
@@ -2250,7 +2330,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/cloudtalk/syncs/sync-webhook-deliveries/2380f6ce33571944565053f29ef5eb4b01d67993326ddff99eacc70a4ebddf6a.cjs",
+                "ts": "templates-zero/cloudtalk/syncs/sync-webhook-deliveries/2380f6ce33571944565053f29ef5eb4b01d67993326ddff99eacc70a4ebddf6a.ts"
+            }
         },
         {
             "type": "sync",
@@ -2341,7 +2425,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/cloudtalk/syncs/sync-webhook-endpoints/058812c281d1acb10a5bb0910688504582c8ca1abcae60fc562c9758777432e1.cjs",
+                "ts": "templates-zero/cloudtalk/syncs/sync-webhook-endpoints/058812c281d1acb10a5bb0910688504582c8ca1abcae60fc562c9758777432e1.ts"
+            }
         }
     ],
     "onEventScripts": {

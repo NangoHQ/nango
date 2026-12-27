@@ -1,16 +1,15 @@
 import Fuse from 'fuse.js';
 import debounce from 'lodash/debounce';
-import { Check, ChevronDown } from 'lucide-react';
+import { ChevronDown } from 'lucide-react';
 import { parseAsBoolean, parseAsString, parseAsStringLiteral, useQueryState } from 'nuqs';
-import { useDeferredValue, useEffect, useMemo, useRef } from 'react';
+import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 import { Helmet } from 'react-helmet';
 
-import { Button, Tooltip, TooltipContent, TooltipTrigger } from '@nangohq/design-system';
+import { Button, FilterMenu, Tooltip, TooltipContent, TooltipTrigger } from '@nangohq/design-system';
 
 import { ErrorPageComponent } from '@/components/patterns/ErrorComponent';
 import { SearchField } from '@/components/patterns/SearchField';
 import { CountBadge } from '@/components/ui/CountBadge';
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/DropdownMenu';
 import { Skeleton } from '@/components/ui/Skeleton';
 import { Switch } from '@/components/ui/Switch';
 import { useDebouncedValue } from '@/hooks/useDebouncedValue';
@@ -19,9 +18,18 @@ import { useListIntegrations } from '@/hooks/useIntegration';
 import { useProviders } from '@/hooks/useProviders';
 import { useSearchQueryState } from '@/hooks/useSearchQueryState';
 import DashboardLayout from '@/layout/DashboardLayout';
+import { useForwardGettingStarted } from '@/pages/GettingStarted/returnToGettingStarted';
 import { useStore } from '@/store';
 import { trackCatalogFilter } from './analytics';
-import { countIntegrationsByProvider, filterProviders, getCategoryLabel, listCategories, sortProviders } from './catalog.utils';
+import {
+    countCatalogFunctions,
+    countIntegrationsByProvider,
+    filterProviders,
+    getCategoryLabel,
+    listCategories,
+    pluralize,
+    sortProviders
+} from './catalog.utils';
 import { CatalogCard } from './components/CatalogCard';
 import { CategoryRail } from './components/CategoryRail';
 import { NoMatchesState } from './components/NoMatchesState';
@@ -54,10 +62,12 @@ export const CatalogShow: React.FC = () => {
     const env = useStore((state) => state.env);
     const { data: providersData, isPending, error } = useProviders(env);
     const { data: integrationsData } = useListIntegrations(env);
+    const forwardGettingStarted = useForwardGettingStarted();
 
     const [search, setSearch] = useSearchQueryState();
     const [category, setCategory] = useQueryState('category', parseAsString);
     const [instantOnly, setInstantOnly] = useQueryState('instant', parseAsBoolean.withDefault(false));
+    const [sortOpen, setSortOpen] = useState(false);
     const [sort, setSort] = useQueryState('sort', parseAsStringLiteral(['popular', 'alphabetical'] as const).withDefault('popular'));
 
     const debouncedSearch = useDebouncedValue(search);
@@ -65,6 +75,7 @@ export const CatalogShow: React.FC = () => {
 
     const providers = useMemo(() => providersData?.data ?? [], [providersData]);
     const integrationCounts = useMemo(() => countIntegrationsByProvider(integrationsData?.data ?? []), [integrationsData]);
+    const functionCount = useMemo(() => countCatalogFunctions(providers), [providers]);
 
     const categories = useMemo(() => listCategories(filterProviders(providers, { category: null, instantOnly })), [providers, instantOnly]);
     const instantCount = useMemo(() => filterProviders(providers, { category: null, instantOnly }).length, [providers, instantOnly]);
@@ -172,38 +183,38 @@ export const CatalogShow: React.FC = () => {
                     <div className="flex items-center gap-2">
                         <h2 className="type-text-medium-md text-text-strong">{getResultsTitle(query, category)}</h2>
                         {!isPending && <CountBadge count={results.length} total={results.length === scopeCount ? undefined : scopeCount} />}
+                        {!isPending && activeFilters.length === 0 && functionCount > 0 && (
+                            <span className="type-text-regular-sm text-text-muted">· {pluralize(functionCount, 'tool')}</span>
+                        )}
                     </div>
                     <div className="flex items-center gap-4">
                         {isSearching ? (
                             <span className="type-text-regular-sm text-text-muted">Sorted by best match</span>
                         ) : (
-                            <DropdownMenu>
-                                <DropdownMenuTrigger asChild>
-                                    <Button variant="ghost" size="md">
+                            <FilterMenu
+                                mode="single"
+                                label="Sort"
+                                trigger={
+                                    <Button variant="ghost" size="md" aria-label={`Sort: ${SORT_LABELS[sort]}`}>
                                         <span className="text-text-muted">Sort</span>
                                         {SORT_LABELS[sort]}
                                         <ChevronDown />
                                     </Button>
-                                </DropdownMenuTrigger>
-                                <DropdownMenuContent align="end" className="w-40">
-                                    {(Object.keys(SORT_LABELS) as CatalogSort[]).map((option) => (
-                                        <DropdownMenuItem
-                                            key={option}
-                                            className="h-7 gap-2 text-body-medium-regular text-text-secondary"
-                                            onSelect={() => {
-                                                if (option === sort) {
-                                                    return;
-                                                }
-                                                void setSort(option === 'alphabetical' ? 'alphabetical' : null);
-                                                trackFilter.sort();
-                                            }}
-                                        >
-                                            {SORT_LABELS[option]}
-                                            {option === sort && <Check className="ml-auto size-3.5 text-text-muted" />}
-                                        </DropdownMenuItem>
-                                    ))}
-                                </DropdownMenuContent>
-                            </DropdownMenu>
+                                }
+                                open={sortOpen}
+                                onOpenChange={setSortOpen}
+                                align="end"
+                                options={(Object.keys(SORT_LABELS) as CatalogSort[]).map((option) => ({ value: option, label: SORT_LABELS[option] }))}
+                                value={sort}
+                                clearable={false}
+                                onValueChange={(option) => {
+                                    if (option === null || option === sort) {
+                                        return;
+                                    }
+                                    void setSort(option === 'alphabetical' ? 'alphabetical' : null);
+                                    trackFilter.sort();
+                                }}
+                            />
                         )}
                         <Tooltip>
                             <TooltipTrigger asChild>
@@ -234,7 +245,13 @@ export const CatalogShow: React.FC = () => {
                 ) : (
                     <div className={GRID_CLASSES}>
                         {visible.map((provider) => (
-                            <CatalogCard key={provider.name} provider={provider} env={env} isConfigured={integrationCounts.has(provider.name)} />
+                            <CatalogCard
+                                key={provider.name}
+                                provider={provider}
+                                env={env}
+                                isConfigured={integrationCounts.has(provider.name)}
+                                linkState={forwardGettingStarted}
+                            />
                         ))}
                     </div>
                 )}

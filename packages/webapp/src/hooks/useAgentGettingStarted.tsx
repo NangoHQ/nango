@@ -10,9 +10,10 @@ const agentGettingStartedQueryKey = ['agent-getting-started'] as const;
 // Progress comes from the user's own agent, so the page polls to tick the checklist while they work there.
 const POLL_INTERVAL_MS = 5000;
 
-export function useAgentGettingStarted() {
+export function useAgentGettingStarted({ enabled = true, poll = true }: { enabled?: boolean; poll?: boolean } = {}) {
     return useQuery<GetAgentGettingStarted['Success'], APIError>({
         queryKey: agentGettingStartedQueryKey,
+        enabled,
         queryFn: async () => {
             const res = await apiFetch('/api/v1/agent-getting-started');
             const json = (await res.json()) as GetAgentGettingStarted['Reply'];
@@ -22,6 +23,9 @@ export function useAgentGettingStarted() {
             return json;
         },
         refetchInterval: (query) => {
+            if (!poll) {
+                return false;
+            }
             const progress = query.state.data?.data;
             return progress?.first_agent_connection_at && progress.first_tool_call_at ? false : POLL_INTERVAL_MS;
         }

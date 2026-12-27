@@ -1,3 +1,31 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-hooks` | Make existing notification-hook configuration available as audit records, including event type, callback URL, enabled state, include configuration, and creation time. Does not register notification delivery. Requires personal or workspace access. | [Sync](/guides/syncs/sync-functions) |
+| `sync-meeting-types` | Make meeting-type identifiers, display names, and internal/external classifications available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-recordings` | Make accessible recording metadata available as records, including timing, source, link access, tags, teams, recorder attribution, and meeting classification. Transcripts and rich generated content remain available through dedicated reads. | [Sync](/guides/syncs/sync-functions) |
+| `sync-teams` | Make the accessible team catalog available as team identifier and name records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-uploads` | Make accessible upload records available with lifecycle state, recording association, recording attributes, transcript content, media state and expiry, and failure reasons. Temporary file-transfer credentials are not part of this dataset. | [Sync](/guides/syncs/sync-functions) |
+| `add-tag-to-recording` | Associate one tag with a recording without replacing its existing tags. | [Tool](/guides/tools/customize-tools) |
+| `add-team-to-recording` | Add a team-sharing association to a recording without replacing its existing sharing. | [Tool](/guides/tools/customize-tools) |
+| `add-user-to-recording` | Grant a Grain user a direct sharing association with a recording. | [Tool](/guides/tools/customize-tools) |
+| `create-recording-from-upload` | Start turning a manually staged upload into a recording. Returns the immediate upload state rather than waiting for recording creation to finish. | [Tool](/guides/tools/customize-tools) |
+| `create-upload` | Create a transcript upload or prepare an audio/video upload session that can become a recording. Transcript content is submitted directly; audio/video creation returns a temporary destination for a separate prepared-file transfer. | [Tool](/guides/tools/customize-tools) |
+| `delete-hook` | Delete an existing notification hook registration. This does not delete recordings or other business records. | [Tool](/guides/tools/customize-tools) |
+| `get-recording` | Get a recording's metadata, participants, highlights, AI summary and action items, calendar context, screenshares, HubSpot references, and AI template sections. | [Tool](/guides/tools/customize-tools) |
+| `get-recording-private-notes` | Get the connected user's private Markdown notes for a recording. Requires personal access. | [Tool](/guides/tools/customize-tools) |
+| `get-recording-transcript` | Get a recording transcript as structured speaker segments, plain text, SRT, or WebVTT. | [Tool](/guides/tools/customize-tools) |
+| `get-token-info` | Inspect the connection's authenticated token type, access scope, owner identity, and expiration without returning its secret. | [Tool](/guides/tools/customize-tools) |
+| `get-upload` | Get an upload's current state, attributes, optional transcript, and any temporary media-upload destination by its identifier. | [Tool](/guides/tools/customize-tools) |
+| `list-hooks` | Inspect existing notification hooks, optionally filtered by event type and enabled state. Does not create or renew notification delivery. | [Tool](/guides/tools/customize-tools) |
+| `list-meeting-types` | List meeting classifications and their internal or external scope. | [Tool](/guides/tools/customize-tools) |
+| `list-recordings` | List one page of accessible recordings, optionally matching a title, team, meeting type, participant scope, or recording-start interval. | [Tool](/guides/tools/customize-tools) |
+| `list-recordings-by-attendance` | List one page of recordings hosted or attended by the connected user. Requires personal access. | [Tool](/guides/tools/customize-tools) |
+| `list-teams` | List accessible teams and their identifiers for filtering and sharing recordings. | [Tool](/guides/tools/customize-tools) |
+| `list-uploads` | List one page of accessible uploads, optionally restricted to a media type, with their lifecycle state, metadata, and optional transcripts. | [Tool](/guides/tools/customize-tools) |
+| `remove-tag-from-recording` | Remove one tag association from a recording, without deleting the recording or its other tags. | [Tool](/guides/tools/customize-tools) |
+| `remove-team-from-recording` | Remove a recording's sharing association with one team while retaining the recording and other access routes. | [Tool](/guides/tools/customize-tools) |
+| `remove-user-from-recording` | Remove a recording's direct sharing association with one user. Other access routes may remain. | [Tool](/guides/tools/customize-tools) |
+| `update-recording` | Replace a recording's title without changing its media, identity, tags, or sharing. | [Tool](/guides/tools/customize-tools) |
+| `update-upload` | Partially update recording attributes of an awaiting or staged upload created with automatic promotion disabled. Supplied lists and transcript replace those attributes; omitted attributes are preserved. | [Tool](/guides/tools/customize-tools) |

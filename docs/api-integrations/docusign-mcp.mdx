@@ -1,0 +1,108 @@
+---
+title: 'Docusign MCP'
+sidebarTitle: 'Docusign MCP'
+description: 'Connect AI tools to Docusign via the Model Context Protocol (MCP)'
+---
+
+## 🚀 Quickstart
+
+Connect to the Docusign MCP server with Nango and call MCP tools in minutes. Docusign MCP does not support dynamic client registration, so you first register your own Docusign app.
+
+<Steps>
+    <Step id="register-oauth-app" title="Register your Docusign app">
+        Follow [How to register your own Docusign MCP OAuth app](/api-integrations/docusign-mcp/how-to-register-your-own-docusign-mcp-oauth-app) to get a client ID (integration key) and client secret.
+    </Step>
+    <Step id="create-integration" title="Create the integration">
+        In Nango ([free signup](https://app.nango.dev)), go to **Integrations** → _Configure New Integration_ → _Docusign MCP_, then enter your client ID and client secret.
+    </Step>
+    <Step id="authorize-docusign" title="Authorize Docusign">
+        Go to **Connections** → _Add Test Connection_ → _Authorize_, choose the **Account Server** and **MCP Server** of your Docusign environment, then log in to your Docusign account. Later, you'll let your users do the same directly from your app.
+    </Step>
+    <Step id="call-docusign-mcp" title="Call the Docusign MCP API">
+        Make your first MCP request (initialize handshake). Replace the placeholders below with your [Environment API key](/reference/backend/http-api/api-keys), integration ID, and connection ID:
+        <Tabs>
+            <Tab title="cURL">
+
+                ```bash
+                curl "https://api.nango.dev/proxy/mcp" \
+                  -X POST \
+                  -H "Authorization: Bearer <NANGO-API-KEY>" \
+                  -H "Provider-Config-Key: <INTEGRATION-ID>" \
+                  -H "Connection-Id: <CONNECTION-ID>" \
+                  -H "Content-Type: application/json" \
+                  -d '{
+                    "jsonrpc": "2.0",
+                    "id": 1,
+                    "method": "initialize",
+                    "params": {
+                        "protocolVersion": "2024-11-05",
+                        "capabilities": {},
+                        "clientInfo": {
+                            "name": "nango-client",
+                            "version": "1.0.0"
+                        }
+                    }
+                }'
+                ```
+
+            </Tab>
+
+            <Tab title="Node">
+
+                Install Nango's backend SDK with `npm i @nangohq/node`. Then run:
+
+                ```typescript
+                import { Nango } from '@nangohq/node';
+
+                const nango = new Nango({ apiKey: '<NANGO-API-KEY>' });
+
+                const res = await nango.post({
+                    endpoint: '/mcp',
+                    providerConfigKey: '<INTEGRATION-ID>',
+                    connectionId: '<CONNECTION-ID>',
+                    data: {
+                        jsonrpc: '2.0',
+                        id: 1,
+                        method: 'initialize',
+                        params: {
+                            protocolVersion: '2024-11-05',
+                            capabilities: {},
+                            clientInfo: {
+                                name: 'nango-client',
+                                version: '1.0.0'
+                            }
+                        }
+                    }
+                });
+
+                console.log(res.data);
+                ```
+            </Tab>
+
+        </Tabs>
+        ✅ You're connected! Check the **Logs** tab in Nango to inspect requests.
+    </Step>
+
+    <Step id="implement-nango" title="Implement Nango in your app">
+        Follow our [Auth implementation guide](/guides/auth/overview) to integrate Nango in your app.
+    </Step>
+</Steps>
+
+## 📚 Docusign MCP guides
+
+Docusign's MCP OAuth server does not let Nango register its own client, so you register a Docusign app and enter its integration key (client ID) and secret key (client secret) in the Nango integration. Nango requests the `signature` scope, which the eSignature tools need; add the scopes of the other Docusign APIs your MCP tools use, listed in Docusign's [Authentication and scopes](https://developers.docusign.com/platform/mcp-server/authentication-scopes).
+
+When they connect, users choose the demo hosts (`account-d.docusign.com`, `mcp-d.docusign.com`) or the production hosts (`account.docusign.com`, `mcp.docusign.com`). A free [Docusign developer account](https://www.docusign.com/developers/sandbox) works with the demo hosts. For production, the integration key goes through Docusign's [Go-Live](https://developers.docusign.com/platform/go-live), which needs a paid production account, and Docusign's MCP allowlisting form. Go-Live does not copy the secret key or redirect URIs to production, so use one Nango integration per environment.
+
+- [How to register your own Docusign MCP OAuth app](/api-integrations/docusign-mcp/how-to-register-your-own-docusign-mcp-oauth-app)  
+Create a Docusign app and integration key and connect it to Nango.
+- [How do I link my account?](/api-integrations/docusign-mcp/connect)  
+Choose your Docusign environment and sign in.
+
+Official resources: [Docusign MCP server](https://developers.docusign.com/platform/mcp-server/), [Authentication and scopes](https://developers.docusign.com/platform/mcp-server/authentication-scopes)
+
+## API gotchas
+
+- This connection reaches only the Docusign MCP server. To call Docusign's eSignature REST API, use the `docusign` integration.
+
+---

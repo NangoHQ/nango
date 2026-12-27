@@ -1,0 +1,37 @@
+---
+title: 'How to register your own Everlaw MCP OAuth app'
+sidebarTitle: 'Everlaw MCP setup'
+description: 'Get an OAuth client from Everlaw for the MCP server and connect it to Nango'
+---
+
+This guide shows you how to get your OAuth credentials (client ID and client secret) for the Everlaw MCP server, on Everlaw's US platform (`app.everlaw.com`). Everlaw has no self-service app registration and no dynamic client registration: Everlaw registers the client for you. Nango uses these credentials when your users grant your app access to their Everlaw account.
+
+<Steps>
+  <Step id="request-oauth-client" title="Ask Everlaw to register an OAuth client">
+    Contact your Everlaw account team or Everlaw support, and ask them to register an OAuth 2.0 client with these settings:
+
+    - **Client type:** confidential, with a client secret
+    - **Grant types:** authorization code with PKCE (S256), and refresh token
+    - **Token endpoint authentication:** `client_secret_post` (client ID and secret in the request body), which Nango uses
+    - **Redirect URI:** `https://api.nango.dev/oauth/callback`, or your own [custom callback URL](/guides/auth/setup#custom-oauth-callback-url-optional)
+    - **Scopes:** the scope groups your MCP tools need, for example `PLATFORM_READ`, `REVIEW_READ`, `DATA_READ` and `DEEP_DIVE_READ` for read access, `DATA_WRITE` for the write tools, and `USER_MANAGEMENT_READ` for `GetProjectUsers`
+
+    Everlaw sends you the **Client ID** and **Client secret**. Keep the client secret secure.
+  </Step>
+  <Step id="enable-oauth-for-organization" title="Turn on OAuth for your Everlaw organization">
+    An Organization Admin of the Everlaw organization you test with must do this step:
+
+    1. In Everlaw, open the **Organization home** page.
+    2. Open **API access**.
+    3. Turn on **Enable API access via OAuth2**.
+
+    OAuth is off by default. Each Everlaw organization whose users connect to your app must turn it on.
+  </Step>
+  <Step id="next" title="Next">
+    Enter your **Client ID** and **Client secret** in the integration settings in Nango, add your scopes, then follow the [_Quickstart_](/getting-started/quickstart) to connect your first account.
+  </Step>
+</Steps>
+
+For more details, see [Everlaw MCP Server](https://support.everlaw.com/hc/en-us/articles/49986656959771-Everlaw-MCP-Server) and the [Everlaw API](https://api.everlaw.com/docs/) documentation.
+
+---

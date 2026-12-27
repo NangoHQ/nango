@@ -105,12 +105,29 @@ describe('OpenSearchLogsClient', () => {
 
         expect(raw.search).toHaveBeenCalledWith({
             index: 'logs',
+            ignore_unavailable: true,
             size: 10,
             body: {
                 query: { term: { id: '1' } },
                 sort: [{ createdAt: 'desc' }]
             }
         });
+    });
+
+    it('should search with ignore_unavailable so an alias whose indices all expired returns no results', async () => {
+        const raw = mockOpenSearchClient();
+        raw.search.mockResolvedValue({ body: { hits: { total: { value: 0 }, hits: [] } }, statusCode: 200 });
+        const client = new OpenSearchLogsClient({
+            nodes: 'http://localhost:9200',
+            requestTimeout: 1000,
+            maxRetries: 0,
+            auth: { username: 'u', password: 'p' }
+        });
+        (client as unknown as { client: typeof raw }).client = raw;
+
+        await client.search({ index: 'logs' });
+
+        expect(raw.search).toHaveBeenCalledWith({ index: 'logs', ignore_unavailable: true });
     });
 
     it('should map document to body for index', async () => {
@@ -279,6 +296,37 @@ describe('ElasticsearchLogsClient', () => {
 
         await client.putDataStreamLifecycle({ name: '20240528_messages', data_retention: '15d' });
         expect(raw.indices.putDataLifecycle).toHaveBeenCalledWith({ name: '20240528_messages', data_retention: '15d' });
+    });
+
+    it('should search with ignore_unavailable so an alias whose indices all expired returns no results', async () => {
+        const raw = { search: vi.fn().mockResolvedValue({ hits: { total: { value: 0 }, hits: [] } }) };
+        const client = new ElasticsearchLogsClient({
+            nodes: 'http://localhost:9200',
+            requestTimeout: 1000,
+            maxRetries: 0,
+            auth: { username: 'u', password: 'p' }
+        });
+        (client as unknown as { client: typeof raw }).client = raw;
+
+        await client.search({ index: 'logs', size: 10 });
+
+        expect(raw.search).toHaveBeenCalledWith({ index: 'logs', size: 10, ignore_unavailable: true });
+    });
+
+    it('should leave serverless searches unchanged, since data streams never disappear', async () => {
+        const raw = { search: vi.fn().mockResolvedValue({ hits: { total: { value: 0 }, hits: [] } }) };
+        const client = new ElasticsearchLogsClient({
+            nodes: 'https://example.es.cloud',
+            requestTimeout: 1000,
+            maxRetries: 0,
+            auth: { apiKey: 'encoded-key' },
+            serverless: true
+        });
+        (client as unknown as { client: typeof raw }).client = raw;
+
+        await client.search({ index: 'logs', size: 10 });
+
+        expect(raw.search).toHaveBeenCalledWith({ index: 'logs', size: 10 });
     });
 
     it('should probe with cluster health when not serverless', async () => {

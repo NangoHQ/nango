@@ -1,8 +1,9 @@
 import { AlertTriangle } from 'lucide-react';
 import { useState } from 'react';
 
-import { Alert, AlertDescription, CopyButton, InputGroup, InputGroupAddon, InputGroupInput } from '@nangohq/design-system';
+import { Alert, AlertDescription } from '@nangohq/design-system';
 
+import { CopyInput } from '@/components/patterns/CopyInput';
 import { EditableInput } from '@/components/patterns/EditableInput';
 import { InfoTooltip } from '@/components/ui/InfoTooltip';
 import { useConfirmDialog } from '@/hooks/useConfirmDialog';
@@ -10,7 +11,6 @@ import { usePatchIntegration } from '@/hooks/useIntegration';
 import { useToast } from '@/hooks/useToast';
 import { validateNotEmpty, validateUrl } from '@/pages/Integrations/utils';
 import { useStore } from '@/store';
-import { defaultCallback } from '@/utils/cloud.js';
 import { AppPrivateKeyInput } from './AppPrivateKeyInput';
 import { SettingsField } from './SettingsLayout';
 
@@ -26,7 +26,7 @@ export const CustomAuthSettings: React.FC<{ data: GetIntegration['Success']['dat
     const { mutateAsync: patchIntegration } = usePatchIntegration(env, integration.unique_key);
     const [isEditingClientId, setIsEditingClientId] = useState(false);
 
-    const callbackUrl = environment.callback_url || defaultCallback();
+    const callbackUrl = environment.callback_url;
     const hasExistingClientId = Boolean(integration.oauth_client_id);
 
     const onSave = async (field: Partial<PatchIntegration['Body']>, supressToast = false) => {
@@ -73,12 +73,7 @@ export const CustomAuthSettings: React.FC<{ data: GetIntegration['Success']['dat
         <>
             <div className="flex flex-col gap-6">
                 <SettingsField label="Callback URL" htmlFor="callback_url">
-                    <InputGroup>
-                        <InputGroupInput disabled value={callbackUrl} />
-                        <InputGroupAddon align="inline-end">
-                            <CopyButton value={callbackUrl} />
-                        </InputGroupAddon>
-                    </InputGroup>
+                    <CopyInput id="callback_url" value={callbackUrl} copyLabel="Copy callback URL" />
                 </SettingsField>
 
                 <SettingsField label="App ID" htmlFor="app_id" info={<InfoTooltip size="sm">Obtain the app id from the app page.</InfoTooltip>}>

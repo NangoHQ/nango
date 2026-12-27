@@ -67,7 +67,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/google-meet/syncs/sync-conference-records/1286bcf7d32d7a0849efa5f9b82b75cd99f179200275a4f65b523e685daff16a.cjs",
+                "ts": "templates-zero/google-meet/syncs/sync-conference-records/1286bcf7d32d7a0849efa5f9b82b75cd99f179200275a4f65b523e685daff16a.ts"
+            }
         },
         {
             "type": "sync",
@@ -133,7 +137,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/google-meet/syncs/sync-participant-sessions/d59f8c0f93b557229c769abc520bc080bca6337b18d0f77bcf1fb5f1f2960d1c.cjs",
+                "ts": "templates-zero/google-meet/syncs/sync-participant-sessions/d59f8c0f93b557229c769abc520bc080bca6337b18d0f77bcf1fb5f1f2960d1c.ts"
+            }
         },
         {
             "type": "sync",
@@ -237,7 +245,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/google-meet/syncs/sync-participants/bf8c60d4873a3204ca47fffd60a6e26999c0a1fd72059a47d1b054471ea9fb31.cjs",
+                "ts": "templates-zero/google-meet/syncs/sync-participants/bf8c60d4873a3204ca47fffd60a6e26999c0a1fd72059a47d1b054471ea9fb31.ts"
+            }
         },
         {
             "type": "sync",
@@ -313,7 +325,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/google-meet/syncs/sync-recordings/ff388cf896c68c2dbd3f08ef739c4585d3fa700881379d3b6fff5e5607904f35.cjs",
+                "ts": "templates-zero/google-meet/syncs/sync-recordings/ff388cf896c68c2dbd3f08ef739c4585d3fa700881379d3b6fff5e5607904f35.ts"
+            }
         },
         {
             "type": "sync",
@@ -391,7 +407,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/google-meet/syncs/sync-smart-notes/49376645600198105ac898c0da6c9d0fc5ce4e4ccb70f25dfd70747f380860cb.cjs",
+                "ts": "templates-zero/google-meet/syncs/sync-smart-notes/49376645600198105ac898c0da6c9d0fc5ce4e4ccb70f25dfd70747f380860cb.ts"
+            }
         },
         {
             "type": "sync",
@@ -474,7 +494,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/google-meet/syncs/sync-space-members/2a1137be45d32b70c1d11acdfbde16ade90ff65801044d6660431753b637c295.cjs",
+                "ts": "templates-zero/google-meet/syncs/sync-space-members/2a1137be45d32b70c1d11acdfbde16ade90ff65801044d6660431753b637c295.ts"
+            }
         },
         {
             "type": "sync",
@@ -650,7 +674,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/google-meet/syncs/sync-spaces/618050512fa0f38eb46d57f03439422de4a00461c78ef3e93bff5a9d7ec340d0.cjs",
+                "ts": "templates-zero/google-meet/syncs/sync-spaces/618050512fa0f38eb46d57f03439422de4a00461c78ef3e93bff5a9d7ec340d0.ts"
+            }
         },
         {
             "type": "sync",
@@ -727,7 +755,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/google-meet/syncs/sync-transcript-entries/873c3770074626585e5db7e649b2e0bf21ac16499c658eddaadbb4e9a4c49526.cjs",
+                "ts": "templates-zero/google-meet/syncs/sync-transcript-entries/873c3770074626585e5db7e649b2e0bf21ac16499c658eddaadbb4e9a4c49526.ts"
+            }
         },
         {
             "type": "sync",
@@ -806,7 +838,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/google-meet/syncs/sync-transcripts/8b3bfc0875cd1fbc39c5ebe9d6fd1ea4e69f7e91dc0643d520f185647a67ca28.cjs",
+                "ts": "templates-zero/google-meet/syncs/sync-transcripts/8b3bfc0875cd1fbc39c5ebe9d6fd1ea4e69f7e91dc0643d520f185647a67ca28.ts"
+            }
         }
     ],
     "onEventScripts": {

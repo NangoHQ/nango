@@ -2,6 +2,15 @@
 
 | Function name | Description | Type |
 | - | - | - |
+| `sync-collections` | Make the catalog of model collection summaries available as records keyed by collection slug. | [Sync](/guides/syncs/sync-functions) |
+| `sync-deployments` | Make the connected account's deployments and their current release configurations available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-files` | Make metadata for files created by the connected user or organization available as records, including expiration, checksums and user metadata. Records do not contain file bytes. | [Sync](/guides/syncs/sync-functions) |
+| `sync-hardware` | Make the available model hardware catalog available as records keyed by SKU. | [Sync](/guides/syncs/sync-functions) |
+| `sync-model-examples` | Make author-saved example predictions for a configured model available with their model inputs, outputs and lifecycle metadata. | [Sync](/guides/syncs/sync-functions) |
+| `sync-model-versions` | Make versions of a configured model available with creation metadata and their OpenAPI input/output documents. | [Sync](/guides/syncs/sync-functions) |
+| `sync-models` | Make the public model catalog available as model records with metadata, latest-version schemas and default-example content. This is not an enumeration of private account models. | [Sync](/guides/syncs/sync-functions) |
+| `sync-predictions` | Make the connection's user or organization prediction records available, including model input/output, lifecycle state, logs and metrics from API and website runs. | [Sync](/guides/syncs/sync-functions) |
+| `sync-trainings` | Make the connection's user or organization training records available with source versions, inputs, trained result references, lifecycle state and duration metrics. | [Sync](/guides/syncs/sync-functions) |
 | `cancel-prediction` | Request cancellation of a running prediction and return its provider-reported current state. | [Tool](/guides/tools/customize-tools) |
 | `cancel-training` | Request cancellation of a training and return the provider-reported current training state. | [Tool](/guides/tools/customize-tools) |
 | `create-deployment` | Create a deployment of a model version with explicit hardware and scaling bounds. Provisioned instances may incur charges. | [Tool](/guides/tools/customize-tools) |

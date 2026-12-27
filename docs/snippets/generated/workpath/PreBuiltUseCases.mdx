@@ -1,3 +1,59 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-business-units` | Make non-archived business units available as records with visibility, planning rhythm and unit module switches, including private units but not their restricted content. | [Sync](/guides/syncs/sync-functions) |
+| `sync-cycles` | Make planning cycles available with their calendar date ranges, rhythms and organization-current state. | [Sync](/guides/syncs/sync-functions) |
+| `sync-goal-updates` | Make computed goal status updates available with parent goal references, submission instants, progress, confidence and authors. | [Sync](/guides/syncs/sync-functions) |
+| `sync-goals` | Make visible, non-secret goals available with ownership, participants, alignments, cycles, labels, calculated status and complete embedded key results. | [Sync](/guides/syncs/sync-functions) |
+| `sync-initiative-updates` | Make initiative status updates available with parent references, submission instants, status, optional progress, raw confidence, comments and authors. | [Sync](/guides/syncs/sync-functions) |
+| `sync-initiatives` | Make initiatives available with status, optional tracking values, calendar dates, source/external identity, ownership, labels and alignment references. | [Sync](/guides/syncs/sync-functions) |
+| `sync-key-result-updates` | Replicate visible Key Result status updates with measurement snapshots, author, comment and Key Result reference. | [Sync](/guides/syncs/sync-functions) |
+| `sync-key-results` | Replicate Key Results of visible Goals, including measurements, owners, milestones, labels and alignments. | [Sync](/guides/syncs/sync-functions) |
+| `sync-kpi-values` | Replicate actual, target and forecast points of active visible KPIs across daily, monthly, quarterly and yearly periods. | [Sync](/guides/syncs/sync-functions) |
+| `sync-kpis` | Sync KPIs: replicate active visible KPI definitions, relationships and current daily dashboard summaries. | [Sync](/guides/syncs/sync-functions) |
+| `sync-notes` | Replicate public notes on visible resources, including resolution, authors and embedded comments. | [Sync](/guides/syncs/sync-functions) |
+| `sync-organization` | Replicate the connected organization's singleton identity, planning rhythm and module flags. | [Sync](/guides/syncs/sync-functions) |
+| `sync-strategic-elements` | Make visible strategic elements available as records with ownership, strategy dates, category, labels, external links, and inbound and outbound alignments. | [Sync](/guides/syncs/sync-functions) |
+| `sync-teams` | Make non-archived teams available as records with hierarchy, memberships, leads, coaches, business unit, and team-level module settings. | [Sync](/guides/syncs/sync-functions) |
+| `sync-users` | Make non-deleted users, including deactivated users, available as directory records with identity, status, license, roles, activity timestamps, and business units. | [Sync](/guides/syncs/sync-functions) |
+| `batch-delete-kpi-values` | Delete values for up to four period types of one KPI, kind and date in one native request. | [Tool](/guides/tools/customize-tools) |
+| `batch-upsert-kpi-values` | Create or overwrite up to 100 actual, target and forecast points of one KPI using native batching. | [Tool](/guides/tools/customize-tools) |
+| `create-goal` | Create a draft or active goal with one accountable user, one organizational owner, calendar dates, labels and supported entities. | [Tool](/guides/tools/customize-tools) |
+| `create-initiative` | Create an initiative with an organizational owner, optional user owner, status, dates, confidence, external ID and outgoing alignments. | [Tool](/guides/tools/customize-tools) |
+| `create-key-result` | Create a numeric, percentage, monetary or milestone Key Result under a Goal. | [Tool](/guides/tools/customize-tools) |
+| `delete-goal` | Delete a goal, all its key results and alignment links pointing to or from the goal. Recovery is not documented; no restore tool is available. | [Tool](/guides/tools/customize-tools) |
+| `delete-initiative` | Delete an initiative and its associated alignment links. Workpath support can restore deleted initiatives if needed. | [Tool](/guides/tools/customize-tools) |
+| `delete-key-result` | Delete a Key Result and its alignment links, recalculating parent Goal progress. Recovery is undocumented. | [Tool](/guides/tools/customize-tools) |
+| `delete-kpi-value` | Delete one actual, target or forecast for an exact KPI, date and period, without deleting the KPI. No undo is documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-user` | Permanently delete an already-deactivated user and anonymize their personal data. Requires authority to administer user lifecycle. | [Tool](/guides/tools/customize-tools) |
+| `disable-user` | Deactivate a user so they can no longer log in, retaining their user record. Requires authority to administer user lifecycle; SCIM-managed users should be deactivated through SCIM instead. | [Tool](/guides/tools/customize-tools) |
+| `get-business-unit` | Get a business unit's visibility, effective planning rhythm and module settings by ID. | [Tool](/guides/tools/customize-tools) |
+| `get-goal` | Get a goal's details, ownership, participants, alignments, labels, cycles and complete embedded key results. | [Tool](/guides/tools/customize-tools) |
+| `get-initiative` | Get an initiative's status, dates, source, external identifier, owners, labels and incoming/outgoing alignments. | [Tool](/guides/tools/customize-tools) |
+| `get-key-result` | Get a Key Result and its measurement, ownership, milestones, labels and alignments. | [Tool](/guides/tools/customize-tools) |
+| `get-kpi` | Get KPI configuration, relationships and current actual, target and forecast summaries for a selected period. | [Tool](/guides/tools/customize-tools) |
+| `get-note` | Get a public note with resource reference, resolution state, creator and comments. | [Tool](/guides/tools/customize-tools) |
+| `get-organization` | Get the connected organization's name, planning rhythm and module availability. | [Tool](/guides/tools/customize-tools) |
+| `get-strategic-element` | Get a strategic element by ID with its ownership, dates, category, labels, links, and both alignment directions. | [Tool](/guides/tools/customize-tools) |
+| `get-team` | Get a non-archived team with its hierarchy, members, leads, coaches, business unit, and team-level module switches. | [Tool](/guides/tools/customize-tools) |
+| `get-user` | Get a non-deleted user with identity details, Workpath status, license, roles, activity timestamps, and business unit membership. | [Tool](/guides/tools/customize-tools) |
+| `list-business-units` | List non-archived business units, including private units, in oldest-first order. | [Tool](/guides/tools/customize-tools) |
+| `list-cycles` | List planning cycles with their date ranges, rhythms and organization-current flag, oldest created first. | [Tool](/guides/tools/customize-tools) |
+| `list-goal-updates` | List chronological goal status updates, either one page across all visible goals or the complete provider response for one goal. | [Tool](/guides/tools/customize-tools) |
+| `list-goals` | List visible, non-secret goals, optionally overlapping a calendar date range, including ownership, alignments and key results. | [Tool](/guides/tools/customize-tools) |
+| `list-initiative-updates` | List chronological initiative status updates, either one page across visible initiatives or one initiative's unpaginated provider response. | [Tool](/guides/tools/customize-tools) |
+| `list-initiatives` | List initiatives with optional exact external ID and calendar date overlap filters, including status, ownership and alignments. | [Tool](/guides/tools/customize-tools) |
+| `list-key-result-updates` | List complete status history for one Key Result, or one page across all visible Key Results. | [Tool](/guides/tools/customize-tools) |
+| `list-key-results` | List all Key Results of one Goal in position order. | [Tool](/guides/tools/customize-tools) |
+| `list-kpi-values` | List actual, target and forecast history for a KPI and selected period types. | [Tool](/guides/tools/customize-tools) |
+| `list-kpis` | List one page of active visible KPIs with current performance summaries. | [Tool](/guides/tools/customize-tools) |
+| `list-notes` | List one page of public notes on visible resources, including comments. | [Tool](/guides/tools/customize-tools) |
+| `list-strategic-elements` | List one page of strategic elements visible to the connection, including ownership, dates, categorization, links, and alignments. | [Tool](/guides/tools/customize-tools) |
+| `list-teams` | List one page of non-archived teams, including hierarchy, members, leads, coaches, business unit, and module settings. | [Tool](/guides/tools/customize-tools) |
+| `list-users` | List one page of non-deleted users, including deactivated users, account status, license, roles, and business unit membership. | [Tool](/guides/tools/customize-tools) |
+| `list-webhook-signing-keys` | List Workpath's public Ed25519 signing keys for verifying incoming webhook signatures. This reads public verification material and does not create a notification subscription. | [Tool](/guides/tools/customize-tools) |
+| `update-goal` | Partially update goal text, draft state and dates, or replace its complete ownership, labels or outgoing alignments. | [Tool](/guides/tools/customize-tools) |
+| `update-initiative` | Partially update initiative text, status, dates, external identifier and confidence, or replace complete ownership and outgoing alignments. | [Tool](/guides/tools/customize-tools) |
+| `update-key-result` | Partially update Key Result text, measurements, confidence, ownership or complete milestone list. Progress and confidence changes generate status history. | [Tool](/guides/tools/customize-tools) |
+| `upsert-kpi-value` | Create or update one actual, target or forecast, keyed by KPI, kind, date and period type. | [Tool](/guides/tools/customize-tools) |

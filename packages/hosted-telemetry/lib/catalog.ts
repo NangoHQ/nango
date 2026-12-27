@@ -4,6 +4,8 @@ type HostedMetricKind = 'counter' | 'gauge' | 'histogram';
 const HOSTED_METRICS = {
     'nango.hosted_metric.active_concurrency': 'histogram',
     'nango.hosted_metric.active_connections': 'gauge',
+    'nango.hosted_metric.billable_connection_tags': 'gauge',
+    'nango.hosted_metric.billable_connections': 'gauge',
     'nango.hosted_metric.connections': 'gauge'
 } as const satisfies Record<string, HostedMetricKind>;
 

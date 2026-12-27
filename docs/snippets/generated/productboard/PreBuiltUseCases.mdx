@@ -1,3 +1,79 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-entities` | Replicated workspace entities with configured values, source metadata, timestamps and UI links; relationships are not embedded as if complete. | [Sync](/guides/syncs/sync-functions) |
+| `sync-jira-integration-connections` | Replicated feature-to-Jira-issue mappings across configured integrations. | [Sync](/guides/syncs/sync-functions) |
+| `sync-jira-integrations` | Replicated configured Jira integrations with display names, UI-column status, creation instants and settings URLs. | [Sync](/guides/syncs/sync-functions) |
+| `sync-member-activities` | Replicated daily member analytics retaining workspace domain, role, active flag and every reported activity counter. | [Sync](/guides/syncs/sync-functions) |
+| `sync-members` | Replicated workspace memberships including disabled and pending profiles, roles and team references, with PII redacted according to grants. | [Sync](/guides/syncs/sync-functions) |
+| `sync-notes` | Replicated feedback notes with all configured fields, external origin, canonical type and creation/modification timestamps. Associations are separate from this note record model. | [Sync](/guides/syncs/sync-functions) |
+| `sync-plugin-integration-connections` | Replicated stored non-initial plugin integration connections across visible integrations, with explicit integration/entity identity and typed UI state details. | [Sync](/guides/syncs/sync-functions) |
+| `sync-plugin-integrations` | Replicated visible plugin integration definitions, including grouping identifier, display name, enabled/disabled status, initial button label and creation time. Action configuration and secrets are not part of the dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-team-members` | Make team-to-member associations available as records, with member names and emails subject to Productboard's redaction permissions. | [Sync](/guides/syncs/sync-functions) |
+| `sync-teams` | Make workspace team details available as replicated records, including names, mention handles, descriptions, avatars and creation/update metadata. | [Sync](/guides/syncs/sync-functions) |
+| `sync-webhook-subscriptions` | Make visible webhook subscription configurations available as records for inventory and audit, excluding authorization secrets. OAuth connections expose only subscriptions owned by the same application. | [Sync](/guides/syncs/sync-functions) |
+| `add-entity-relationship` | Associate existing entities by hierarchy, generic link or blocking dependency, with optional relationship values. | [Tool](/guides/tools/customize-tools) |
+| `add-member-to-team` | Add an existing workspace member to a team by space-membership ID or email. | [Tool](/guides/tools/customize-tools) |
+| `add-note-relationship` | Associate a note with a customer user/company or a product entity without replacing an existing customer. | [Tool](/guides/tools/customize-tools) |
+| `archive-entity` | Set an entity's archived flag without deleting it, when configuration permits. | [Tool](/guides/tools/customize-tools) |
+| `archive-note` | Archive an existing note without permanently deleting its feedback. | [Tool](/guides/tools/customize-tools) |
+| `batch-add-members-to-team` | Add up to 100 existing workspace members to one team in one native membership operation. | [Tool](/guides/tools/customize-tools) |
+| `batch-remove-members-from-team` | Remove up to 100 member associations from one team without deleting member accounts. | [Tool](/guides/tools/customize-tools) |
+| `create-entity` | Create a configured workspace entity with field values, source metadata and initial relationships. | [Tool](/guides/tools/customize-tools) |
+| `create-field-value` | Create a reusable option for a single-select, multi-select or tag field, not STATUS. | [Tool](/guides/tools/customize-tools) |
+| `create-team` | Create a workspace team with a unique name and mention handle. | [Tool](/guides/tools/customize-tools) |
+| `delete-entity-permanently` | Irreversibly delete an entity and automatically delete its child entities. | [Tool](/guides/tools/customize-tools) |
+| `delete-field-value` | Delete an option from a single-select, multi-select, or tag field. Reject deletion when the option is in use by default, or explicitly choose to clear its assignments or replace them with another option. | [Tool](/guides/tools/customize-tools) |
+| `delete-note-permanently` | Irreversibly delete a note, its content, metadata and relationships. | [Tool](/guides/tools/customize-tools) |
+| `delete-plugin-integration-connection` | Delete a Productboard entity's plugin connection and reset its push button to the unconnected state. | [Tool](/guides/tools/customize-tools) |
+| `delete-plugin-integration-permanently` | Irreversibly delete a plugin integration and every associated connection, removing its entity push buttons. | [Tool](/guides/tools/customize-tools) |
+| `delete-team` | Permanently delete a team and all of its membership associations. This cannot be undone. | [Tool](/guides/tools/customize-tools) |
+| `delete-webhook-subscription` | Permanently delete an existing webhook subscription to stop further notifications. | [Tool](/guides/tools/customize-tools) |
+| `disable-plugin-integration` | Deactivate an existing plugin integration and hide its column from the Features board without deleting its definition. | [Tool](/guides/tools/customize-tools) |
+| `get-customer-score` | Read the beta customer-importance aggregate for a product hierarchy entity and its descendants. | [Tool](/guides/tools/customize-tools) |
+| `get-entity` | Get an entity's configured fields, source metadata, timestamps and UI URL. | [Tool](/guides/tools/customize-tools) |
+| `get-entity-configuration` | Get a configured entity type's fields, defaults, validation/lifecycle rules, filters and relationships. | [Tool](/guides/tools/customize-tools) |
+| `get-jira-integration` | Get one Jira integration's name, UI-column status, creation instant and settings URL. | [Tool](/guides/tools/customize-tools) |
+| `get-jira-integration-connection` | Get the Jira issue associated with a feature in one integration. | [Tool](/guides/tools/customize-tools) |
+| `get-member` | Get a workspace member's profile, role, disabled/invitation state and team references. | [Tool](/guides/tools/customize-tools) |
+| `get-note` | Get a note's content, configured fields, external origin and timestamps by UUID. | [Tool](/guides/tools/customize-tools) |
+| `get-note-configuration` | Get field schemas, constraints, defaults, lifecycle capabilities and relationship rules for one note format. | [Tool](/guides/tools/customize-tools) |
+| `get-plugin-integration` | Get an integration's display configuration, grouping identifier, lifecycle status and creation time. | [Tool](/guides/tools/customize-tools) |
+| `get-plugin-integration-connection` | Get the connection state and UI details for one Productboard entity in a plugin integration, including the default initial state. | [Tool](/guides/tools/customize-tools) |
+| `get-team` | Get the full details of one workspace team. | [Tool](/guides/tools/customize-tools) |
+| `get-webhook-subscription` | Inspect an existing webhook subscription's event and destination configuration without exposing its secret. | [Tool](/guides/tools/customize-tools) |
+| `list-entities` | Browse one page of entities with type, name, owner, status, team, archive, parent and source filters. | [Tool](/guides/tools/customize-tools) |
+| `list-entity-configurations` | Discover available entity types, field schemas, defaults, lifecycle rules, filters and relationship constraints. | [Tool](/guides/tools/customize-tools) |
+| `list-entity-relationships` | Read one page of an entity's relationships and configured relationship values. | [Tool](/guides/tools/customize-tools) |
+| `list-field-values` | Browse one page of allowed select, multi-select, tag or status values. | [Tool](/guides/tools/customize-tools) |
+| `list-jira-integration-connections` | Browse one page of feature-to-Jira-issue mappings, optionally by issue key or ID. | [Tool](/guides/tools/customize-tools) |
+| `list-jira-integrations` | Browse one page of Jira integrations with names, UI-column status, creation instants and settings URLs. | [Tool](/guides/tools/customize-tools) |
+| `list-member-activities` | Read one page of daily member-activity analytics with optional calendar-date bounds. | [Tool](/guides/tools/customize-tools) |
+| `list-members` | Browse one page of workspace memberships by role and inclusion of disabled/pending accounts. | [Tool](/guides/tools/customize-tools) |
+| `list-note-configurations` | Discover available note types, configured fields, allowed values, defaults, lifecycle operations and relationship rules. | [Tool](/guides/tools/customize-tools) |
+| `list-note-relationships` | Browse one page of a note's customer and product associations. | [Tool](/guides/tools/customize-tools) |
+| `list-notes` | Browse one page of feedback notes, newest-created first, with lifecycle, source, member-ID and time-range filters. | [Tool](/guides/tools/customize-tools) |
+| `list-plugin-integration-connections` | Browse one page of a plugin integration's established, failed or in-progress connections; default initial-state entities are excluded. | [Tool](/guides/tools/customize-tools) |
+| `list-plugin-integrations` | Browse one page of plugin integrations visible to the connected application, without exposing action endpoint secrets. | [Tool](/guides/tools/customize-tools) |
+| `list-team-members` | List members of one team, preserving the provider's personal-information redaction. | [Tool](/guides/tools/customize-tools) |
+| `list-teams` | List workspace teams, optionally restricted by an exact name or handle. | [Tool](/guides/tools/customize-tools) |
+| `list-webhook-subscriptions` | Inspect one page of webhook subscription configurations visible to the connection, without creating notification infrastructure. | [Tool](/guides/tools/customize-tools) |
+| `remove-entity-relationship` | Remove an association without deleting either entity. | [Tool](/guides/tools/customize-tools) |
+| `remove-member-from-team` | Remove one member's association with a team without deleting the workspace member account. | [Tool](/guides/tools/customize-tools) |
+| `remove-note-relationship` | Remove a specific product link from a note, or remove the note's current customer attribution. | [Tool](/guides/tools/customize-tools) |
+| `restore-entity-from-archive` | Return an existing entity to non-archived state by setting archived=false. | [Tool](/guides/tools/customize-tools) |
+| `restore-note` | Unarchive a note. Productboard automatically marks the restored note processed. | [Tool](/guides/tools/customize-tools) |
+| `search-notes` | Find one page of notes by full text, tags, members, source records, lifecycle, time ranges or customer and product associations. | [Tool](/guides/tools/customize-tools) |
+| `search-plugin-integration-connections` | Find one page of plugin integration connections matching Productboard entity IDs and optional connection states. | [Tool](/guides/tools/customize-tools) |
+| `search-tag-values` | Find up to 20 tag options by fuzzy name matching ranked by provider similarity. | [Tool](/guides/tools/customize-tools) |
+| `search-teams` | Find teams by partial text and structured ID, name, or handle criteria, including multiple-value lookups. | [Tool](/guides/tools/customize-tools) |
+| `update-entity` | Partially modify configured entity values, granular list membership, health/progress modes and source metadata. | [Tool](/guides/tools/customize-tools) |
+| `update-entity-parent` | Replace an entity's parent with a valid new parent without changing entity identity. | [Tool](/guides/tools/customize-tools) |
+| `update-field-value` | Partially update a select or tag option's display name/color, excluding STATUS. | [Tool](/guides/tools/customize-tools) |
+| `update-note` | Partially change configured note fields, clear supported values, or add and remove tags or conversation messages without replacing unrelated fields. | [Tool](/guides/tools/customize-tools) |
+| `update-note-customer-relationship` | Assign or replace a note's single customer relationship with an existing user or company. | [Tool](/guides/tools/customize-tools) |
+| `update-plugin-integration` | Partially update an existing plugin integration's display name or initial push-button label without changing notification endpoints or activating delivery. | [Tool](/guides/tools/customize-tools) |
+| `update-team` | Partially update a team's name, handle, or description without changing its membership. | [Tool](/guides/tools/customize-tools) |
+| `update-team-members` | Replace a team's complete member list with up to 100 existing workspace members, or remove all member associations with an empty list. | [Tool](/guides/tools/customize-tools) |
+| `upsert-plugin-integration-connection` | Create or replace the connection state for one Productboard entity in an existing plugin integration. | [Tool](/guides/tools/customize-tools) |

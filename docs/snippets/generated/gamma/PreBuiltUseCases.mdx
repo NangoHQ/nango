@@ -1,3 +1,20 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-folders` | Make accessible workspace membership-folder records available with their IDs and display names. | [Sync](/guides/syncs/sync-functions) |
+| `sync-themes` | Make available a replicated catalog of standard and custom themes visible to the connected workspace, including names, category, and color and tone keywords for theme selection. | [Sync](/guides/syncs/sync-functions) |
+| `create-agent-generation` | Start generating a new presentation, document or social post with Gamma 5, optionally using a template or existing gamma without changing the source. | [Tool](/guides/tools/customize-tools) |
+| `create-classic-generation` | Start a Classic generation from text or up to 50 pages in one gamma, optionally publishing a multi-page site. | [Tool](/guides/tools/customize-tools) |
+| `create-gamma-export` | Start an asynchronous PDF, PPTX or PNG-ZIP export of a viewable, non-archived gamma in the connected workspace. | [Tool](/guides/tools/customize-tools) |
+| `create-image-generation` | Start generating one on-brand image from a prompt, optionally with up to four HTTPS subject-reference images. | [Tool](/guides/tools/customize-tools) |
+| `create-template-generation` | Start a Classic generation from an eligible single-page workspace template, preserving its structure unless the prompt asks to restructure it. | [Tool](/guides/tools/customize-tools) |
+| `get-gamma-edit` | Read one edit job's current state, target page, applied-change summary, failure details and available credit accounting. | [Tool](/guides/tools/customize-tools) |
+| `get-gamma-export` | Get one export job's state, canonical gamma ID, format, download URL or rendering failure. | [Tool](/guides/tools/customize-tools) |
+| `get-generation` | Get the current state, available artifacts, warnings and credit accounting for one agent or Classic generation job. | [Tool](/guides/tools/customize-tools) |
+| `list-folders` | List one page of folders the connected user belongs to in the workspace, optionally filtering by name. | [Tool](/guides/tools/customize-tools) |
+| `list-gamma-viewer-analytics` | List one page of authenticated and anonymous viewer engagement rows for a gamma. Requires Pro or higher and at least edit permission; results are capped at 500 viewers total. | [Tool](/guides/tools/customize-tools) |
+| `list-themes` | List one page of themes available to the connected workspace, optionally filtered by name and by standard or custom theme type. Returned theme IDs can be used in generation requests. | [Tool](/guides/tools/customize-tools) |
+| `search-gammas` | Find accessible gammas by full-text query and/or creator and last-updated filters, returning at most 25 hits. | [Tool](/guides/tools/customize-tools) |
+| `search-templates` | Find workspace and official Explore templates, or browse a bounded selection without a query. | [Tool](/guides/tools/customize-tools) |
+| `update-gamma` | Start an asynchronous AI edit of one page of an existing gamma. Requires edit permission and can change existing content; it cannot add pages. | [Tool](/guides/tools/customize-tools) |

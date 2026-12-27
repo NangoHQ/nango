@@ -841,6 +841,78 @@ describe('buildProxyHeaders', () => {
         expect(result['content-type']).toBe('application/x-amz-json-1.0');
     });
 
+    it('signs BASIC credentials with AWS SigV4 when the provider sets proxy.aws_sigv4 (e.g. Tigris)', () => {
+        const config = getDefaultProxy({
+            provider: {
+                auth_mode: 'BASIC',
+                proxy: { base_url: 'https://t3.storage.dev', aws_sigv4: { region: 'auto', service: 's3' } }
+            },
+            method: 'PUT',
+            endpoint: '/my-bucket/a.txt',
+            data: 'hello',
+            headers: {
+                'content-type': 'text/plain',
+                'x-amz-meta-owner': 'nango'
+            }
+        });
+
+        const result = buildProxyHeaders({
+            config,
+            url: 'https://t3.storage.dev/my-bucket/a.txt',
+            connection: getTestConnection({
+                credentials: { type: 'BASIC', username: 'tid_EXAMPLE', password: 'tsec_EXAMPLE' }
+            })
+        });
+
+        expect(result['authorization']).toMatch(/^AWS4-HMAC-SHA256 Credential=tid_EXAMPLE\/\d{8}\/auto\/s3\/aws4_request, /);
+        expect(result['authorization']).not.toContain('Basic');
+        // S3 verifies the body against x-amz-content-sha256, and every x-amz-* header the caller sends must be signed.
+        expect(result['x-amz-content-sha256']).toBe(crypto.createHash('sha256').update('hello').digest('hex'));
+        expect(result['authorization']).toMatch(/SignedHeaders=[^,]*\bx-amz-content-sha256\b/);
+        expect(result['authorization']).toMatch(/SignedHeaders=[^,]*\bx-amz-meta-owner\b/);
+        expect(result['authorization']).toMatch(/SignedHeaders=[^,]*\bcontent-type\b/);
+        expect(result['x-amz-meta-owner']).toBe('nango');
+    });
+
+    it('leaves a caller-signed request alone when the provider sets proxy.aws_sigv4', () => {
+        const config = getDefaultProxy({
+            provider: {
+                auth_mode: 'BASIC',
+                proxy: { base_url: 'https://t3.storage.dev', aws_sigv4: { region: 'auto', service: 's3' } }
+            },
+            baseUrlOverride: 'https://iam.storage.dev',
+            headers: {
+                authorization: 'AWS4-HMAC-SHA256 Credential=tid_EXAMPLE/20261217/auto/iam/aws4_request, SignedHeaders=host;x-amz-date, Signature=abc',
+                'x-amz-date': '20261217T120000Z'
+            }
+        });
+
+        const result = buildProxyHeaders({
+            config,
+            url: 'https://iam.storage.dev/?Action=ListUsers',
+            connection: getTestConnection({ credentials: { type: 'BASIC', username: 'tid_EXAMPLE', password: 'tsec_EXAMPLE' } })
+        });
+
+        expect(result['authorization']).toBe(
+            'AWS4-HMAC-SHA256 Credential=tid_EXAMPLE/20261217/auto/iam/aws4_request, SignedHeaders=host;x-amz-date, Signature=abc'
+        );
+        expect(result['x-amz-date']).toBe('20261217T120000Z');
+        expect(result['x-amz-content-sha256']).toBeUndefined();
+    });
+
+    it('keeps Basic auth for BASIC providers without proxy.aws_sigv4', () => {
+        const config = getDefaultProxy({ provider: { auth_mode: 'BASIC', proxy: { base_url: 'https://example.com' } } });
+
+        const result = buildProxyHeaders({
+            config,
+            url: 'https://example.com/',
+            connection: getTestConnection({ credentials: { type: 'BASIC', username: 'user', password: 'pass' } })
+        });
+
+        expect(result['authorization']).toBe(`Basic ${Buffer.from('user:pass').toString('base64')}`);
+        expect(result['x-amz-content-sha256']).toBeUndefined();
+    });
+
     it('does not throw on a request body containing a bare "%" for a provider whose header templates never reference the canonical-params replacers', () => {
         const config = getDefaultProxy({
             method: 'PUT',
@@ -1491,6 +1563,70 @@ describe('buildProxyURL', () => {
         });
 
         expect(url).toBe('https://amplitude.com/api/test');
+    });
+
+    describe('zoho-desk regional base URL', () => {
+        const zohoDeskProxy = (endpoint = '/test') => {
+            const provider = getProvider('zoho-desk');
+            if (!provider) {
+                throw new Error('unknown provider zoho-desk');
+            }
+            return getDefaultProxy({ endpoint, provider });
+        };
+        const zohoConnection = (connection_config: Record<string, string>) =>
+            getTestConnection({
+                credentials: { type: 'OAUTH2', access_token: 'token', raw: {} },
+                connection_config
+            });
+
+        it.each([
+            ['com', 'https://desk.zoho.com/api/test'],
+            ['in', 'https://desk.zoho.in/api/test'],
+            ['eu', 'https://desk.zoho.eu/api/test'],
+            ['com.au', 'https://desk.zoho.com.au/api/test'],
+            ['com.cn', 'https://desk.zoho.com.cn/api/test'],
+            ['jp', 'https://desk.zoho.jp/api/test'],
+            ['sa', 'https://desk.zoho.sa/api/test'],
+            ['ae', 'https://desk.zoho.ae/api/test'],
+            ['ca', 'https://desk.zohocloud.ca/api/test']
+        ])('uses the regional host for extension %s', (extension, expected) => {
+            const url = buildProxyURL({ config: zohoDeskProxy(), connection: zohoConnection({ extension }) });
+
+            expect(url).toBe(expected);
+        });
+
+        it('falls back to the US host when the connection has no extension', () => {
+            const url = buildProxyURL({ config: zohoDeskProxy(), connection: zohoConnection({}) });
+
+            expect(url).toBe('https://desk.zoho.com/api/test');
+        });
+
+        it.each([
+            ['com', 'https://desk.zoho.com/api/v1/tickets?limit=10', 'https://desk.zoho.com/api/v1/tickets?limit=10'],
+            ['eu', 'https://desk.zoho.eu/api/v1/tickets', 'https://desk.zoho.eu/api/v1/tickets'],
+            ['ca', 'https://desk.zohocloud.ca/api/v1/tickets', 'https://desk.zohocloud.ca/api/v1/tickets']
+        ])('does not duplicate the regional base when the endpoint is absolute (extension %s)', (extension, endpoint, expected) => {
+            const url = buildProxyURL({ config: zohoDeskProxy(endpoint), connection: zohoConnection({ extension }) });
+
+            expect(url).toBe(expected);
+        });
+
+        it('does not strip a resolved base that only shares a prefix with the endpoint host', () => {
+            const url = buildProxyURL({ config: zohoDeskProxy('https://desk.zoho.com/apix/v1'), connection: zohoConnection({ extension: 'com' }) });
+
+            expect(url).toBe('https://desk.zoho.com/api/https://desk.zoho.com/apix/v1');
+        });
+
+        it('leaves www.zohoapis.ca untouched for Canadian Zoho connections', () => {
+            const provider = getProvider('zoho');
+            if (!provider) {
+                throw new Error('unknown provider zoho');
+            }
+
+            const url = buildProxyURL({ config: getDefaultProxy({ endpoint: '/test', provider }), connection: zohoConnection({ extension: 'ca' }) });
+
+            expect(url).toBe('https://www.zohoapis.ca/test');
+        });
     });
 
     it.each([

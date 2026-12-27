@@ -1,6 +1,17 @@
 import { QueryClient } from '@tanstack/react-query';
 
-// Create a client
+import { isTransientError } from './api';
+
+const MAX_RETRIES = 3;
+
+export function shouldRetry(failureCount: number, error: unknown): boolean {
+    return failureCount < MAX_RETRIES && isTransientError(error);
+}
+
+export function retryDelay(attemptIndex: number): number {
+    return 1000 * 2 ** attemptIndex;
+}
+
 export const queryClient = new QueryClient({
     defaultOptions: {
         queries: {
@@ -8,10 +19,8 @@ export const queryClient = new QueryClient({
             refetchOnWindowFocus: false,
             refetchOnMount: true,
             staleTime: 60 * 1000 * 5,
-            retry: 0,
-            retryDelay: (attemptIndex) => {
-                return Math.min(2000 * 2 * attemptIndex, 30000);
-            }
+            retry: shouldRetry,
+            retryDelay
         }
     }
 });

@@ -1,7 +1,7 @@
 import { CircleAlert, Lock } from 'lucide-react';
 import { Fragment, useEffect, useRef } from 'react';
 import { Helmet } from 'react-helmet';
-import { Navigate, useLocation, useNavigate, useParams } from 'react-router-dom';
+import { Navigate, useLocation, useParams } from 'react-router-dom';
 
 import { Alert, AlertDescription, AlertTitle } from '@nangohq/design-system';
 
@@ -99,7 +99,6 @@ export const EnvironmentSettings: React.FC = () => {
     const { can } = usePermissions();
     const canEditEnvironment = can('environment:settings:update');
     const scrollRef = useRef<HTMLDivElement>(null);
-    const navigate = useNavigate();
     const location = useLocation();
 
     const { section: sectionSlug, subPath } = useParams();
@@ -133,11 +132,7 @@ export const EnvironmentSettings: React.FC = () => {
                 <Fragment key={group.label}>
                     <SecondaryNavGroupLabel>{group.label}</SecondaryNavGroupLabel>
                     {group.sections.map((section) => (
-                        <SecondaryNavItem
-                            key={section.value}
-                            isSelected={activeSection?.value === section.value}
-                            onClick={() => void navigate(settingsPath(env, section.value))}
-                        >
+                        <SecondaryNavItem key={section.value} isSelected={activeSection?.value === section.value} to={settingsPath(env, section.value)}>
                             {section.label}
                         </SecondaryNavItem>
                     ))}

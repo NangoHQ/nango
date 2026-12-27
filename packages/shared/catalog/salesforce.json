@@ -2767,7 +2767,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/salesforce/syncs/accounts/b6c73674107c2d9d69a3b6ca48a90316f853c282c327dd956605124eafaba672.cjs",
+                "ts": "templates-zero/salesforce/syncs/accounts/b6c73674107c2d9d69a3b6ca48a90316f853c282c327dd956605124eafaba672.ts"
+            }
         },
         {
             "type": "sync",
@@ -2839,7 +2843,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/salesforce/syncs/articles/05ae17ece366fc70f4f5916fe61885a7a2bb5f6cc3f2f64adf24054e1d69b538.cjs",
+                "ts": "templates-zero/salesforce/syncs/articles/05ae17ece366fc70f4f5916fe61885a7a2bb5f6cc3f2f64adf24054e1d69b538.ts"
+            }
         },
         {
             "type": "sync",
@@ -2939,7 +2947,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/salesforce/syncs/cases/2c53c248a6644debbdf2397768b17bafbbfd80aeb3eb0722350221db8e7c335c.cjs",
+                "ts": "templates-zero/salesforce/syncs/cases/2c53c248a6644debbdf2397768b17bafbbfd80aeb3eb0722350221db8e7c335c.ts"
+            }
         },
         {
             "type": "sync",
@@ -3035,7 +3047,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/salesforce/syncs/contacts/f2b46a1ffa0d696d5deacd58a34ed28e7f04807c877c8ecbb4dec18239c9f9ed.cjs",
+                "ts": "templates-zero/salesforce/syncs/contacts/f2b46a1ffa0d696d5deacd58a34ed28e7f04807c877c8ecbb4dec18239c9f9ed.ts"
+            }
         },
         {
             "type": "sync",
@@ -3100,7 +3116,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/salesforce/syncs/opportunities/bf05f6725462a3e141d1c90f04946192eefd77684cc0d0971d2ad36fc386b642.cjs",
+                "ts": "templates-zero/salesforce/syncs/opportunities/bf05f6725462a3e141d1c90f04946192eefd77684cc0d0971d2ad36fc386b642.ts"
+            }
         },
         {
             "type": "sync",
@@ -3174,7 +3194,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/salesforce/syncs/records-by-soql/6cf85045e78bff6669a5e72f5edbd34bf29a1016235c7f922fe84bbf17b20447.cjs",
+                "ts": "templates-zero/salesforce/syncs/records-by-soql/6cf85045e78bff6669a5e72f5edbd34bf29a1016235c7f922fe84bbf17b20447.ts"
+            }
         },
         {
             "type": "sync",
@@ -3296,7 +3320,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/salesforce/syncs/tickets/c0eecf6196a1a4af1609e36901739a3c18f27b4a517513c3d4d62819d55c3b70.cjs",
+                "ts": "templates-zero/salesforce/syncs/tickets/c0eecf6196a1a4af1609e36901739a3c18f27b4a517513c3d4d62819d55c3b70.ts"
+            }
         },
         {
             "type": "sync",
@@ -3367,7 +3395,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/salesforce/syncs/users/0ff90a06bc55279aeaa3ccfc0db35655d7c2c4213b500a8db1bab539c2828e5e.cjs",
+                "ts": "templates-zero/salesforce/syncs/users/0ff90a06bc55279aeaa3ccfc0db35655d7c2c4213b500a8db1bab539c2828e5e.ts"
+            }
         }
     ],
     "onEventScripts": {

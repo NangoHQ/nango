@@ -1,0 +1,86 @@
+---
+title: 'ServiceTitan Leads'
+sidebarTitle: 'ServiceTitan Leads'
+description: 'Integrate your application with the ServiceTitan Leads API'
+---
+
+## 🚀 Quickstart
+
+Connect to ServiceTitan Leads with Nango and see data flow in 2 minutes.
+
+<Steps>
+    <Step id="create-integration" title="Create the integration">
+    In Nango ([free signup](https://app.nango.dev)), go to **Integrations** -> _Configure New Integration_ -> _ServiceTitan Leads_.
+    </Step>
+    <Step id="authorize-servicetitan-leads" title="Authorize ServiceTitan Leads">
+    Go to **Connections** -> _Add Test Connection_ -> _Authorize_, then select your environment and identity host and enter your Client ID and Client Secret. Later, you'll let your users do the same directly from your app.
+    </Step>
+    <Step id="call-servicetitan-leads-api" title="Call the ServiceTitan Leads API">
+    Let's make your first request to the ServiceTitan Leads API to report the status of an account pairing request. Replace the placeholders below with your [Environment API key](/reference/backend/http-api/api-keys), integration ID, connection ID, and the ID of the pairing request ServiceTitan sent you:
+    <Tabs>
+        <Tab title="cURL">
+
+            ```bash
+            curl -X POST "https://api.nango.dev/proxy/api/integrations/accounts" \
+              -H "Authorization: Bearer <NANGO-API-KEY>" \
+              -H "Provider-Config-Key: <INTEGRATION-ID>" \
+              -H "Connection-Id: <CONNECTION-ID>" \
+              -H "Content-Type: application/json" \
+              -d '{"requestId": "<REQUEST-ID>", "status": "PROCESSING"}'
+            ```
+
+        </Tab>
+
+        <Tab title="Node">
+
+        Install Nango's backend SDK with `npm i @nangohq/node`. Then run:
+
+        ```typescript
+        import { Nango } from '@nangohq/node';
+
+        const nango = new Nango({ apiKey: '<NANGO-API-KEY>' });
+
+        const res = await nango.post({
+            endpoint: '/api/integrations/accounts',
+            data: { requestId: '<REQUEST-ID>', status: 'PROCESSING' },
+            providerConfigKey: '<INTEGRATION-ID>',
+            connectionId: '<CONNECTION-ID>'
+        });
+
+        console.log(res.data);
+        ```
+        </Tab>
+    </Tabs>
+
+    Nango exchanges your Client ID and Client Secret for an access token from your selected identity host and refreshes it for you.
+
+    Or fetch credentials with the [Node SDK](/reference/backend/backend-sdk/node#get-a-connection-with-credentials) or [API](/reference/backend/http-api/connections/get).
+
+    ✅ You're connected! Check the **Logs** tab in Nango to inspect requests.
+    </Step>
+
+    <Step id="implement-in-app" title="Implement Nango in your app">
+        Follow our [quickstart](/getting-started/quickstart) to integrate Nango in your app.
+    </Step>
+</Steps>
+
+## 📚 ServiceTitan Leads integration guides
+
+- [How do I link my account?](/api-integrations/servicetitan-leads/connect)  
+Get your ServiceTitan Leads client credentials and connect your account.
+
+Official docs: [ServiceTitan Leads Integration Platform](https://help.servicetitan.com/docs/leads-integration-platform)
+
+## 🧩 Pre-built syncs & tools for ServiceTitan Leads
+
+Explore Nango-provided tools in your dashboard. Extend and customize them to fit your needs.
+
+import PreBuiltUseCases from "/snippets/generated/servicetitan-leads/PreBuiltUseCases.mdx"
+
+<PreBuiltUseCases />
+
+## API gotchas
+
+- This integration only reaches the Leads Integration Platform. For ServiceTitan's general APIs (the ServiceTitan Developer Portal), use the `servicetitan` integration, which authenticates with an app key and its own client credentials.
+
+---

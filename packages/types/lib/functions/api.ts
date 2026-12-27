@@ -7,6 +7,7 @@ import type {
     FunctionListType,
     FunctionType,
     ListedNangoFunction,
+    ListedNangoToolFunction,
     NangoActionFunction,
     NangoFunctionTemplate,
     NangoSyncFunction,
@@ -186,7 +187,7 @@ export type PostFunctionCompile = ApiEndpoint<{
     Method: 'POST';
     Path: '/functions/compile';
     Body: FunctionCompileBody;
-    Error: ApiError<FunctionErrorCode>;
+    Error: ApiError<FunctionErrorCode | 'custom_code_not_enabled'>;
     Success: FunctionCompileSuccess;
 }>;
 
@@ -195,7 +196,7 @@ export type PostFunctionDryrun = ApiEndpoint<{
     Method: 'POST';
     Path: '/functions/dryruns';
     Body: FunctionDryrunBody;
-    Error: ApiError<FunctionErrorCode>;
+    Error: ApiError<FunctionErrorCode | 'custom_code_not_enabled'>;
     Success: FunctionDryrunCreateSuccess;
 }>;
 
@@ -223,7 +224,9 @@ export type PostFunctionDeployment = ApiEndpoint<{
     Method: 'POST';
     Path: '/functions/deployments';
     Body: FunctionDeploymentBody;
-    Error: ApiError<FunctionErrorCode> | ApiError<'template_not_found' | 'ambiguous_function' | 'template_already_deployed' | 'legacy_actions_deprecated'>;
+    Error:
+        | ApiError<FunctionErrorCode>
+        | ApiError<'template_not_found' | 'ambiguous_function' | 'template_already_deployed' | 'legacy_actions_deprecated' | 'custom_code_not_enabled'>;
     // Both variants return the same shape. `function` deploys are async (status waiting/running, poll for the result);
     // `template` deploys run synchronously, so the response already carries a terminal status (success/failed).
     Success: FunctionDeploymentCreateSuccess;
@@ -311,6 +314,15 @@ export type FunctionInvocationErrorCode =
     | 'function_disabled'
     | 'validation_error'
     | 'invalid_invocation';
+
+/** What Nango knows about the first call that used a dedup key. */
+export type DedupKeyOriginalCall =
+    | { status: 'succeeded'; completed_at: string; output: unknown }
+    | { status: 'failed'; completed_at?: string | undefined; error: unknown };
+
+export interface DedupKeyAlreadyUsedError {
+    error: { code: 'dedup_key_already_used'; message: string; original: DedupKeyOriginalCall };
+}
 
 // Function output can be any json value or `{ id, statusUrl }`.
 // ApiEndpoint definition is not flexible enough to support any json value.
@@ -431,6 +443,13 @@ export interface ProviderTemplatesSuccess {
     data: (NangoSyncFunction | NangoActionFunction | NangoToolFunction)[];
 }
 
+// Optional: PR previews and REMOTE_API dashboards run against a separately deployed API that may not send it.
+export type NangoToolFunctionTemplate = NangoToolFunction & { meta?: ListedNangoToolFunction['meta'] };
+
+export interface DashboardProviderTemplatesSuccess {
+    data: (NangoSyncFunction | NangoActionFunction | NangoToolFunctionTemplate)[];
+}
+
 export type GetIntegrationFunctions = ApiEndpoint<{
     Audit: { kind: 'no-audit'; reason: 'non-auditable' };
     Method: 'GET';
@@ -466,7 +485,7 @@ export type GetProviderTemplates = ApiEndpoint<{
     Path: '/api/v1/providers/:providerConfigKey/templates';
     Querystring: { env: string };
     Params: { providerConfigKey: string };
-    Success: ProviderTemplatesSuccess;
+    Success: DashboardProviderTemplatesSuccess;
 }>;
 
 export type GetPublicIntegrationFunctions = ApiEndpoint<{
@@ -503,11 +522,11 @@ export type PostToolCall = ApiEndpoint<{
     Method: 'POST';
     Path: '/connections/:connectionId/tools/:name/calls';
     Params: { connectionId: string; name: string };
-    Headers: { 'provider-config-key'?: string | undefined };
+    Headers: { 'provider-config-key'?: string | undefined; 'nango-dedup-key'?: string | undefined };
     Body: {
         input?: unknown | undefined;
     };
-    Error: ApiError<FunctionInvocationErrorCode | 'function_runtime_error' | 'ambiguous_connection'>;
+    Error: ApiError<FunctionInvocationErrorCode | 'function_runtime_error' | 'ambiguous_connection'> | DedupKeyAlreadyUsedError;
     Success: FunctionInvocationSuccess;
 }>;
 
@@ -597,7 +616,7 @@ export type PostFunctionDeploymentBundlePreview = ApiEndpoint<{
     Method: 'POST';
     Path: '/functions/deployments/bundle/preview';
     Body: FunctionDeploymentBundleBody;
-    Error: ApiError<'functions_deployment_error' | 'integration_not_found' | 'invalid_request'>;
+    Error: ApiError<'functions_deployment_error' | 'integration_not_found' | 'invalid_request' | 'custom_code_not_enabled'>;
     Success: FunctionDeploymentBundleSuccess;
 }>;
 
@@ -606,6 +625,6 @@ export type PostFunctionDeploymentBundle = ApiEndpoint<{
     Method: 'POST';
     Path: '/functions/deployments/bundle';
     Body: FunctionDeploymentBundleBody;
-    Error: ApiError<'functions_deployment_error' | 'concurrent_deployment' | 'integration_not_found' | 'invalid_request'>;
+    Error: ApiError<'functions_deployment_error' | 'concurrent_deployment' | 'integration_not_found' | 'invalid_request' | 'custom_code_not_enabled'>;
     Success: FunctionDeploymentBundleSuccess;
 }>;

@@ -59,6 +59,18 @@ describe('verifyLicense', () => {
         expect((await verifyLicense(envelope, key.publicKeyPem)).unwrap()).toStrictEqual(license);
     });
 
+    it('keeps the billable connections of a license', async () => {
+        const billed: License = { ...license, billable_connections: { tag: 'organization_id', skip: { tag: 'billing_status', values: ['dev', 'trial'] } } };
+        const { envelope } = await signLicense(billed, key);
+        expect((await verifyLicense(envelope, key.publicKeyPem)).unwrap()).toStrictEqual(billed);
+    });
+
+    it('ignores billable connections properties the build does not know', async () => {
+        const billed: License = { ...license, billable_connections: { tag: 'organization_id' } };
+        const { envelope } = await signLicense({ ...billed, billable_connections: { ...billed.billable_connections, required: true } } as License, key);
+        expect((await verifyLicense(envelope, key.publicKeyPem)).unwrap()).toStrictEqual(billed);
+    });
+
     it('rejects a tampered payload', async () => {
         const [header, , signature] = (await signLicense(license, key)).envelope.split('.');
         const tampered = `${header}.${encode({ ...license, name: 'acme/prod-2' })}.${signature}`;

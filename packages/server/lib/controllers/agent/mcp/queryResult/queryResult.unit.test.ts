@@ -72,9 +72,13 @@ function codeOf(result: Result<unknown>): string | undefined {
 }
 
 let upsert: MockInstance<typeof records.upsert>;
+let getRecords: MockInstance<typeof records.getRecords>;
 
 beforeEach(() => {
     upsert = vi.spyOn(records, 'upsert').mockResolvedValue(Ok({} as UpsertSummary));
+    getRecords = vi
+        .spyOn(records, 'getRecords')
+        .mockResolvedValue(Ok({ records: [{ id: '6f1c2b0e-0000-4000-8000-000000000001' }], next_cursor: null } as never));
     vi.spyOn(inlineFunctionService, 'create').mockResolvedValue(Ok({ uuid: 'inline-1' } as never));
     invokeFunction.mockReset();
 });
@@ -94,13 +98,15 @@ describe('nango_query_result', () => {
         await vi.waitFor(() => expect(upsert).toHaveBeenCalled());
     });
 
-    it('stores a large output as a new result on the same connection, so the agent can query it in turn', async () => {
-        const output = Array.from({ length: 50 }, (_, i) => ({ id: `msg_${i}`, body: 'x'.repeat(500) }));
+    it.each([
+        ['a list', Array.from({ length: 50 }, (_, i) => ({ id: `msg_${i}`, body: 'x'.repeat(500) }))],
+        ['one long string', 'x'.repeat(envs.AGENT_SESSION_RESULT_INLINE_MAX_BYTES * 2)]
+    ])('returns an output over the inline limit in full when it is %s, and stores it on the same connection', async (_, output) => {
         invokeFunction.mockResolvedValue(Ok({ data: output }));
 
         const result = (await query()).unwrap() as { result_id: string };
 
-        expect(result).toMatchObject({ truncated: true, shape: expect.any(String), hint: expect.stringContaining('nango_query_result') });
+        expect(result).toEqual({ result_id: expect.any(String), truncated: false, data: output });
         expect(result.result_id).not.toBe(RESULT_ID);
         expect(decodeResultId(result.result_id)).toMatchObject({ integrationId: 'gmail' });
         expect(upsert).toHaveBeenCalledWith(expect.objectContaining({ connectionId: 10, model: '_nango_agent_session_session-1' }));
@@ -121,5 +127,26 @@ describe('nango_query_result', () => {
         upsert.mockResolvedValue(Err(new Error('records down')));
 
         expect((await query()).unwrap()).toEqual({ truncated: false, data: output });
+    });
+
+    it('fails without running the code when the session has no stored result with that id', async () => {
+        getRecords.mockResolvedValue(Ok({ records: [], next_cursor: null }));
+
+        const result = await query();
+
+        expect(codeOf(result)).toBe('result_not_found');
+        expect(getRecords).toHaveBeenCalledWith(
+            expect.objectContaining({ connectionId: 10, model: '_nango_agent_session_session-1', externalIds: ['6f1c2b0e-0000-4000-8000-000000000001'] })
+        );
+        expect(invokeFunction).not.toHaveBeenCalled();
+    });
+
+    it('fails without running the code when the stored result cannot be looked up', async () => {
+        getRecords.mockResolvedValue(Err(new Error('records down')));
+
+        const result = await query();
+
+        expect(codeOf(result)).toBeUndefined();
+        expect(invokeFunction).not.toHaveBeenCalled();
     });
 });

@@ -47,6 +47,10 @@ export class OtlpSpan {
         this.span = otlp.tracer.startSpan(spanName, { attributes, root: true, startTime: startTime || new Date() });
     }
 
+    setAttributes(attributes: Record<string, string | number>): void {
+        this.span?.setAttributes(attributes);
+    }
+
     fail(err: Error): void {
         if (this.span) {
             this.span.recordException(err);

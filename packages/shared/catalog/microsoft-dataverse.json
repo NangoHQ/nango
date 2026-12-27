@@ -7445,7 +7445,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/microsoft-dataverse/syncs/accounts/9e0dd7dd8774f402eeaf5359848780eb820416fa612ce10292fdfd26312f0a7b.cjs",
+                "ts": "templates-zero/microsoft-dataverse/syncs/accounts/9e0dd7dd8774f402eeaf5359848780eb820416fa612ce10292fdfd26312f0a7b.ts"
+            }
         },
         {
             "type": "sync",
@@ -7544,7 +7548,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/microsoft-dataverse/syncs/appointments/94deb3a5db61af7db1c7f0a2b66d5bd7f269272c365aee00f35d5f7de2672352.cjs",
+                "ts": "templates-zero/microsoft-dataverse/syncs/appointments/94deb3a5db61af7db1c7f0a2b66d5bd7f269272c365aee00f35d5f7de2672352.ts"
+            }
         },
         {
             "type": "sync",
@@ -7719,7 +7727,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/microsoft-dataverse/syncs/cases/34f711b81f6f8e057bc46ae7ab6718a8344539e1c5c5d6904eb8a7bb3d62ffca.cjs",
+                "ts": "templates-zero/microsoft-dataverse/syncs/cases/34f711b81f6f8e057bc46ae7ab6718a8344539e1c5c5d6904eb8a7bb3d62ffca.ts"
+            }
         },
         {
             "type": "sync",
@@ -7830,7 +7842,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/microsoft-dataverse/syncs/contacts/b2bb9202c2e8eaa28b715ad707a7efd35dfe538be3274b9ca4439b2bd0f46443.cjs",
+                "ts": "templates-zero/microsoft-dataverse/syncs/contacts/b2bb9202c2e8eaa28b715ad707a7efd35dfe538be3274b9ca4439b2bd0f46443.ts"
+            }
         },
         {
             "type": "sync",
@@ -7925,7 +7941,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/microsoft-dataverse/syncs/emails/ead34bdc2bf09b7e250c4e7cd41b1cc197318bfe46a5c2ff6e517b3bf31b3f3c.cjs",
+                "ts": "templates-zero/microsoft-dataverse/syncs/emails/ead34bdc2bf09b7e250c4e7cd41b1cc197318bfe46a5c2ff6e517b3bf31b3f3c.ts"
+            }
         },
         {
             "type": "sync",
@@ -8104,7 +8124,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/microsoft-dataverse/syncs/leads/42be6fa8a229ffde4004e4a983eeb86ddd747b8e42d1063c065af019cb12d9e6.cjs",
+                "ts": "templates-zero/microsoft-dataverse/syncs/leads/42be6fa8a229ffde4004e4a983eeb86ddd747b8e42d1063c065af019cb12d9e6.ts"
+            }
         },
         {
             "type": "sync",
@@ -8199,7 +8223,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/microsoft-dataverse/syncs/notes/e0f29d1dbb66a01342e764ce7a44c2670ce418339c4f2e3b52c94d0235a187bd.cjs",
+                "ts": "templates-zero/microsoft-dataverse/syncs/notes/e0f29d1dbb66a01342e764ce7a44c2670ce418339c4f2e3b52c94d0235a187bd.ts"
+            }
         },
         {
             "type": "sync",
@@ -8318,7 +8346,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/microsoft-dataverse/syncs/opportunities/77e3007b13b01b73160885744ee06139006abe0885d6704a335832811a914a04.cjs",
+                "ts": "templates-zero/microsoft-dataverse/syncs/opportunities/77e3007b13b01b73160885744ee06139006abe0885d6704a335832811a914a04.ts"
+            }
         },
         {
             "type": "sync",
@@ -8433,7 +8465,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/microsoft-dataverse/syncs/phone-calls/05990cf9d0512155e72d9e10c4d1f9504c5233a8a1e7e6d12bcdf496563d8a0f.cjs",
+                "ts": "templates-zero/microsoft-dataverse/syncs/phone-calls/05990cf9d0512155e72d9e10c4d1f9504c5233a8a1e7e6d12bcdf496563d8a0f.ts"
+            }
         },
         {
             "type": "sync",
@@ -8527,7 +8563,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/microsoft-dataverse/syncs/tasks/d2933631d38cc84546050da4225f6d6655de5c89c2a6b1a2023a61754eb1b4b4.cjs",
+                "ts": "templates-zero/microsoft-dataverse/syncs/tasks/d2933631d38cc84546050da4225f6d6655de5c89c2a6b1a2023a61754eb1b4b4.ts"
+            }
         },
         {
             "type": "sync",
@@ -8601,7 +8641,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/microsoft-dataverse/syncs/teams/443b69775bf0def4692ba713552a2a76554b9391f2d9f14ab915e65c54179325.cjs",
+                "ts": "templates-zero/microsoft-dataverse/syncs/teams/443b69775bf0def4692ba713552a2a76554b9391f2d9f14ab915e65c54179325.ts"
+            }
         },
         {
             "type": "sync",
@@ -8688,7 +8732,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/microsoft-dataverse/syncs/users/d38376311ef2f161df23cc124bf17fe2ba6a73385829387cba394f17f75a65a6.cjs",
+                "ts": "templates-zero/microsoft-dataverse/syncs/users/d38376311ef2f161df23cc124bf17fe2ba6a73385829387cba394f17f75a65a6.ts"
+            }
         }
     ],
     "onEventScripts": {

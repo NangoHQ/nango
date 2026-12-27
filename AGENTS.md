@@ -45,6 +45,10 @@ REMOTE_API=staging npm run dev -w packages/webapp   # https://api-staging.nango.
 REMOTE_API=prod npm run dev -w packages/webapp      # https://api.nango.dev
 ```
 
+## Gated features
+
+A feature an account, instance or role can't use stays visible in the dashboard and explains why. Follow the "Gated features" section in `packages/webapp/AGENTS.md`.
+
 ## Design system
 
 `@nangohq/design-system` components (`Button`, `IconButton`, …) own their styling. In any package that consumes the design system (webapp, …), **don't override it with `className` or `style`** — a lint rule (`react/forbid-component-props`) flags these props where the design system is used. Instead:

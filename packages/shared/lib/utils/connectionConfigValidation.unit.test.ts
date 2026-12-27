@@ -249,6 +249,28 @@ describe('Nango-managed integrations fail closed', () => {
     });
 });
 
+describe('amazon token host', () => {
+    const amazon = mustGetProvider('amazon');
+
+    it.each([
+        ['Nango-managed', providerConfig],
+        ['customer-owned', customerProviderConfig]
+    ])('%s: refuses an extension that leaves Amazon', (_label, config) => {
+        expect(() => getSimpleOAuth2ClientConfig(config, amazon, { extension: 'attacker.test' })).toThrow();
+        expect(() => getSimpleOAuth2ClientConfig(config, amazon, { extension: 'com.attacker.test' })).toThrow();
+    });
+
+    it.each(['com', 'co.uk', 'de', 'co.jp'])('allows api.amazon.%s', (extension) => {
+        const config = getSimpleOAuth2ClientConfig(customerProviderConfig, amazon, { extension });
+        expect((config.auth as { tokenHost: string }).tokenHost).toBe(`https://api.amazon.${extension}`);
+    });
+
+    it('rejects an extension outside the list when the connection is created', () => {
+        expect(validateCallerConnectionConfig(amazon, customerProviderConfig, { extension: 'attacker.test' }).errors).toHaveLength(1);
+        expect(validateCallerConnectionConfig(amazon, customerProviderConfig, { extension: 'de' }).errors).toEqual([]);
+    });
+});
+
 describe('getOAuthUrlHostKeys', () => {
     it.each([
         ['salesforce', ['hostname']],

@@ -1,7 +1,8 @@
 import db from '@nangohq/database';
 import { env, Err, Ok } from '@nangohq/utils';
 
-import { NangoError } from '../../utils/error.js';
+import { NangoError, TemplateFilesUnavailableError, TemplateNotInCatalogError } from '../../utils/error.js';
+import { getCatalogSyncLocation } from '../catalog/functions.js';
 import remoteFileService from '../file/remote.service.js';
 import { getSyncAndActionConfigByParams, getSyncAndActionConfigsBySyncNameAndConfigId } from '../sync/config/config.service.js';
 import { switchActiveSyncConfig } from './utils.js';
@@ -10,6 +11,7 @@ import type { Config } from '../../models/Provider.js';
 import type { Sync } from '../../models/Sync.js';
 import type { LogContext } from '@nangohq/logs';
 import type {
+    CatalogFileLocation,
     DBEnvironment,
     DBSyncConfig,
     DBSyncConfigInsert,
@@ -20,6 +22,19 @@ import type {
     Result,
     SyncDeploymentResult
 } from '@nangohq/types';
+
+/**
+ * Paths of a catalog template's files in the templates bucket. A sync uses the versioned files from its catalog entry,
+ * so it gets the code this catalog was built with even if newer versions were uploaded since; null when the sync isn't
+ * in the catalog. Actions use the unversioned files in the provider's folder.
+ */
+function templateFiles(provider: string, template: NangoSyncConfig): CatalogFileLocation | null {
+    if (template.type === 'sync') {
+        return getCatalogSyncLocation(provider, template.name);
+    }
+    const folder = `${remoteFileService.publicZeroYamlRoute}/${provider}`;
+    return { js: `${folder}/build/${provider}_${template.type}s_${template.name}.cjs`, ts: `${folder}/${template.type}s/${template.name}.ts` };
+}
 
 /**
  * Deploy a template from the S3 public folder, to the database and S3
@@ -40,7 +55,6 @@ export async function deployTemplate({
     logCtx: LogContext;
 }): Promise<Result<{ result: SyncDeploymentResult; logCtx: LogContext }>> {
     const idsToMarkAsInactive: number[] = [];
-    const publicRoute = deployInfo.provider;
     const remoteBasePath = `${env}/account/${team.id}/environment/${environment.id}`;
 
     const remoteBasePathConfig = `${remoteBasePath}/config/${integration.id}`;
@@ -59,30 +73,38 @@ export async function deployTemplate({
     const version = template.version || '0.0.1';
 
     void logCtx.info(`Uploading ${deployInfo.integrationId} -> ${template.name}@${version}`);
+    const files = templateFiles(deployInfo.provider, template);
+    if (!files) {
+        const error = new TemplateNotInCatalogError(template.name);
+        void logCtx.error(error.message);
+        await logCtx.failed();
+        return Err(error);
+    }
 
     // Copy the main js file
     const copyJs = await remoteFileService.copy({
-        sourcePath: `${remoteFileService.publicZeroYamlRoute}/${publicRoute}/build/${deployInfo.provider}_${template.type}s_${template.name}.cjs`,
+        sourcePath: files.js,
         destinationPath: `${remoteBasePathConfig}/${template.name}-v${version}.js`,
         destinationLocalFileName: `build/${deployInfo.provider}-${template.type}s-${template.name}.cjs`
     });
     if (!copyJs) {
-        void logCtx.error('There was an error uploading the main js file');
+        const error = new TemplateFilesUnavailableError(files.js);
+        void logCtx.error(error.message);
         await logCtx.failed();
-
-        return Err(new NangoError('file_upload_error'));
+        return Err(error);
     }
 
     // Copy the typescript source file
     const copyTs = await remoteFileService.copy({
-        sourcePath: `${remoteFileService.publicZeroYamlRoute}/${publicRoute}/${template.type}s/${template.name}.ts`,
+        sourcePath: files.ts,
         destinationPath: `${remoteBasePathConfig}/${template.name}.ts`,
         destinationLocalFileName: `${deployInfo.integrationId}/${template.type}s/${template.name}.ts`
     });
     if (!copyTs) {
-        void logCtx.error('There was an error uploading the source file');
+        const error = new TemplateFilesUnavailableError(files.ts);
+        void logCtx.error(error.message);
         await logCtx.failed();
-        return Err(new NangoError('source_copy_error'));
+        return Err(error);
     }
 
     const modelsNames = [...template.returns, template.input].filter(Boolean) as string[];
@@ -206,35 +228,42 @@ export async function upgradeTemplate({
     logCtx: LogContext;
 }): Promise<Result<boolean | null>> {
     const { unique_key: provider_config_key, provider } = integration;
-    const publicRoute = provider;
     const remoteBasePath = `${env}/account/${team.id}/environment/${environment.id}`;
     const remoteBasePathConfig = `${remoteBasePath}/config/${syncConfig.nango_config_id}`;
 
     void logCtx.info(`Upgrading ${syncConfig.type} -> ${syncConfig.sync_name} version ${syncConfig.version} to version ${template.version}`);
+    const files = templateFiles(provider, template);
+    if (!files) {
+        const error = new TemplateNotInCatalogError(template.name);
+        void logCtx.error(error.message);
+        await logCtx.failed();
+        return Err(error);
+    }
 
     // Copy the main js file
     const copyJs = await remoteFileService.copy({
-        sourcePath: `${remoteFileService.publicZeroYamlRoute}/${publicRoute}/build/${provider}_${template.type}s_${template.name}.cjs`,
+        sourcePath: files.js,
         destinationPath: `${remoteBasePathConfig}/${template.name}-v${template.version}.js`,
         destinationLocalFileName: `build/${provider}-${template.type}s-${template.name}.cjs`
     });
     if (!copyJs) {
-        void logCtx.error('There was an error uploading the main js file');
+        const error = new TemplateFilesUnavailableError(files.js);
+        void logCtx.error(error.message);
         await logCtx.failed();
-
-        return Err(new NangoError('file_upload_error'));
+        return Err(error);
     }
 
     // Copy the typescript source file
     const copyTs = await remoteFileService.copy({
-        sourcePath: `${remoteFileService.publicZeroYamlRoute}/${publicRoute}/${template.type}s/${template.name}.ts`,
+        sourcePath: files.ts,
         destinationPath: `${remoteBasePathConfig}/${template.name}.ts`,
         destinationLocalFileName: `${provider_config_key}/${template.type}s/${template.name}.ts`
     });
     if (!copyTs) {
-        void logCtx.error('There was an error uploading the source file');
+        const error = new TemplateFilesUnavailableError(files.ts);
+        void logCtx.error(error.message);
         await logCtx.failed();
-        return Err(new NangoError('source_copy_error'));
+        return Err(error);
     }
 
     const now = new Date();

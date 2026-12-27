@@ -180,7 +180,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/bill/syncs/users/a295e58b92ac5404e9112681609fd0571a6fd37b3111fa8dc2e76c72cc05ba5f.cjs",
+                "ts": "templates-zero/bill/syncs/users/a295e58b92ac5404e9112681609fd0571a6fd37b3111fa8dc2e76c72cc05ba5f.ts"
+            }
         }
     ],
     "onEventScripts": {

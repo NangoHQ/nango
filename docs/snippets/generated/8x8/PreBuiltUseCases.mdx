@@ -1,3 +1,39 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-agents` | Make tenant agent identities and their assigned group references available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-buckets` | Make us-west storage bucket identities, ownership, tags and included object references available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-groups` | Make Contact Center group identities and their current metric values available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-historical-report-types` | Make the tenant's historical Contact Center report-type definitions available as records, including metric, grouping, filter and search capabilities. | [Sync](/guides/syncs/sync-functions) |
+| `sync-objects` | Make us-west storage object identities, lifecycle states and source metadata available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-queues` | Make Contact Center queue identities and their current metric values available as records. | [Sync](/guides/syncs/sync-functions) |
+| `batch-delete-objects` | Delete metadata and associated content for up to 100 us-west storage objects in one synchronous provider request. No recovery operation is documented. | [Tool](/guides/tools/customize-tools) |
+| `create-detailed-report` | Generate a detailed Contact Center report for paginated JSON access, retaining report-local date/time and ongoing-interaction choices. | [Tool](/guides/tools/customize-tools) |
+| `create-historical-summary-report` | Start generation of a historical Contact Center summary report with a local reporting period, grouping, filters, metrics and optional totals. Returns the report identifier and current generation status without waiting for completion. | [Tool](/guides/tools/customize-tools) |
+| `create-object-download-job` | Start preparation of a ZIP containing up to 100 us-west objects. Returns the job identity immediately rather than waiting for archive generation or downloading bytes. | [Tool](/guides/tools/customize-tools) |
+| `create-script-paths-report` | Start generation of a Contact Center IVR Script Paths report for CSV download, with optional script, queue, agent and channel filters. | [Tool](/guides/tools/customize-tools) |
+| `create-work-analytics-token` | Generate a bearer token for Work Analytics using the credentials configured on the connection. | [Tool](/guides/tools/customize-tools) |
+| `delete-object` | Delete one us-west storage object's metadata and associated content. No recovery operation is documented. | [Tool](/guides/tools/customize-tools) |
+| `download-historical-report` | Download the original generated historical Contact Center report file as CSV or XLSX. Script Paths supports CSV only. | [Tool](/guides/tools/customize-tools) |
+| `get-group` | Read one Contact Center agent group and its realtime statistics. | [Tool](/guides/tools/customize-tools) |
+| `get-group-agent-metrics` | Read realtime metrics for one agent in a specified Contact Center group. | [Tool](/guides/tools/customize-tools) |
+| `get-historical-report-status` | Check whether a historical Contact Center report is still generating, completed or failed. | [Tool](/guides/tools/customize-tools) |
+| `get-historical-report-type` | Get the metrics and applicable grouping, filter or search capabilities of one historical Contact Center report type. | [Tool](/guides/tools/customize-tools) |
+| `get-interaction-count` | Count QMSA interactions for a PBX name, optionally restricted by type, UTC time bounds, user and custom-field criteria. | [Tool](/guides/tools/customize-tools) |
+| `get-object-download-job` | Read the current status of a known regional object-download ZIP job. | [Tool](/guides/tools/customize-tools) |
+| `get-queue` | Read one Contact Center queue and its realtime metrics by queue ID. | [Tool](/guides/tools/customize-tools) |
+| `list-agent-metrics` | Read one page of realtime agent metrics across the tenant, optionally restricted by agents and groups. | [Tool](/guides/tools/customize-tools) |
+| `list-agents` | List one page of tenant agent identities and their group references, without metrics. | [Tool](/guides/tools/customize-tools) |
+| `list-buckets` | List one page of storage buckets and their included object metadata in the supported us-west storage endpoint. | [Tool](/guides/tools/customize-tools) |
+| `list-cross-queue-agent-metrics` | Read a page of agents' overall metrics, per-queue activity metrics and queue assignments across selected Contact Center queues. | [Tool](/guides/tools/customize-tools) |
+| `list-detailed-report-rows` | Read one page of detailed Contact Center report rows, normalizing cells, timestamps and ongoing duration values without losing report-specific fields. | [Tool](/guides/tools/customize-tools) |
+| `list-group-agent-metrics` | Read one page of agent statistics within a Contact Center group. | [Tool](/guides/tools/customize-tools) |
+| `list-groups` | List one page of Contact Center agent groups and realtime statistics. | [Tool](/guides/tools/customize-tools) |
+| `list-historical-report-links` | List the access relations currently exposed for a historical Contact Center report, such as status, JSON data and download. | [Tool](/guides/tools/customize-tools) |
+| `list-historical-report-rows` | Read one page of generated historical Contact Center report rows, preserving metric labels and subtotal metadata. The JSON dataset is capped at 10,000 records and excludes Script Paths. | [Tool](/guides/tools/customize-tools) |
+| `list-historical-report-types` | List the historical Contact Center report types available to the tenant, with their metrics, grouping options, filters and searchable fields. | [Tool](/guides/tools/customize-tools) |
+| `list-objects` | List one page of us-west storage object metadata, with structured filters and sorting. | [Tool](/guides/tools/customize-tools) |
+| `list-queues` | List one page of Contact Center queues and their realtime metrics. | [Tool](/guides/tools/customize-tools) |
+| `list-storage-regions` | List storage regions provisioned for the connected account. | [Tool](/guides/tools/customize-tools) |
+| `restore-object` | Request a temporary downloadable copy of an archived us-west object. Returns acceptance, not completed restoration; storage edit access is required. | [Tool](/guides/tools/customize-tools) |

@@ -35,7 +35,7 @@ export function countUnverifiedWebhook({
 }): void {
     metrics.increment(metrics.Types.WEBHOOK_INCOMING_UNVERIFIED, 1, {
         ...(accountId === undefined ? {} : { accountId }),
-        environmentId,
+        environmentId: metrics.alwaysSend(environmentId),
         provider,
         reason,
         outcome

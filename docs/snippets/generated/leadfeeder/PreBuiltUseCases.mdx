@@ -1,3 +1,124 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-accounts` | Make accessible account identities and their associated companies available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-api-usage` | Monthly endpoint usage metrics for a configured account and calendar-month range, preserving each provider counter independently. | [Sync](/guides/syncs/sync-functions) |
+| `sync-buyer-personas` | Make the saved buyer persona definitions for a selected account available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-campaigns` | Make account campaign identities, lifecycle, schedules and budget configuration available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-companies` | Make a selected set of company deep-data profiles, contact channels, compliance restrictions and custom values available as records. Access can incur deep-data credits. | [Sync](/guides/syncs/sync-functions) |
+| `sync-company-signals` | Make intelligence signals associated with a selected set of companies available as records, including source content, event and publication instants. Company-level signal access may incur credits. | [Sync](/guides/syncs/sync-functions) |
+| `sync-contacts` | Make accessible contact summaries available as a dataset, including company references, job roles, availability flags and provider masking. Does not purchase full contact data. | [Sync](/guides/syncs/sync-functions) |
+| `sync-countries` | Make country codes, names, and tracked administrative regions available as reference records for a selected account. | [Sync](/guides/syncs/sync-functions) |
+| `sync-custom-feed-folders` | Accessible account custom-feed folders, their preset names, timestamps and contained-feed IDs. | [Sync](/guides/syncs/sync-functions) |
+| `sync-custom-feeds` | Accessible custom-feed definitions for an account, including stored filter trees, existing notification metadata and relationship IDs. | [Sync](/guides/syncs/sync-functions) |
+| `sync-custom-fields` | Make account custom-field definitions available as records, including immutable IDs, types, writability, origin and typed AI/contact-collection configuration. | [Sync](/guides/syncs/sync-functions) |
+| `sync-goals` | Account conversion-goal definitions, including active state, page-view criterion, timestamps and nullable associated-feed ID. | [Sync](/guides/syncs/sync-functions) |
+| `sync-ideal-customer-profiles` | Make saved account Ideal Customer Profiles available as records with names, complete company criteria and associated Web Visits feed references. | [Sync](/guides/syncs/sync-functions) |
+| `sync-industries` | Make WZ, NACE, and internal industry taxonomy records and parent references available for a selected account. | [Sync](/guides/syncs/sync-functions) |
+| `sync-list-memberships` | Make account list-to-company and list-to-contact associations available as replicated membership records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-lists` | Make company and contact list definitions for a selected account available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-tags` | Account tag definitions, including names, palette codes, creator IDs, and creation and modification instants. | [Sync](/guides/syncs/sync-functions) |
+| `sync-visitor-companies` | Company/location visitor records for an account and calendar-date range, optionally restricted to a custom feed. | [Sync](/guides/syncs/sync-functions) |
+| `sync-web-visits` | Website visit records for an account and inclusive calendar-date range, including company references, attribution, visitor information, inferred location, and engagement evidence. | [Sync](/guides/syncs/sync-functions) |
+| `add-company-to-list` | Add one company to one existing writable company list without changing other memberships. | [Tool](/guides/tools/customize-tools) |
+| `add-contact-to-list` | Add one contact to an existing writable contact list without removing other memberships. | [Tool](/guides/tools/customize-tools) |
+| `add-tag-to-company` | Associate one existing tag with a company without replacing its other tags. | [Tool](/guides/tools/customize-tools) |
+| `batch-add-company-to-lists` | Add one company to up to 100 existing company lists in one native request. | [Tool](/guides/tools/customize-tools) |
+| `batch-add-contact-to-lists` | Add one contact to up to 100 existing contact lists using a native multiple-list request. | [Tool](/guides/tools/customize-tools) |
+| `batch-add-tags-to-company` | Associate up to 100 existing tags with one company in one native request. | [Tool](/guides/tools/customize-tools) |
+| `batch-get-companies` | Get deep-data profiles for up to 100 known company IDs in one native request. | [Tool](/guides/tools/customize-tools) |
+| `batch-get-company-ideal-customer-profile-matches` | Get matched Ideal Customer Profiles with full details for up to 100 companies in one native request. | [Tool](/guides/tools/customize-tools) |
+| `batch-get-company-ips` | Get capped, confidence-ranked IP entries for up to 100 companies in one native request. | [Tool](/guides/tools/customize-tools) |
+| `batch-get-company-list-memberships` | Get the lists containing each of up to 100 company IDs, including list names. | [Tool](/guides/tools/customize-tools) |
+| `batch-get-contact-list-memberships` | Get named list memberships for up to 100 contacts in request order. | [Tool](/guides/tools/customize-tools) |
+| `batch-get-contacts` | Retrieve full communication and role details for up to 100 known contacts in one request. Full reads can consume credits per contact. | [Tool](/guides/tools/customize-tools) |
+| `batch-remove-company-from-lists` | Remove one company from up to 100 company lists in one native request. | [Tool](/guides/tools/customize-tools) |
+| `batch-remove-contact-from-lists` | Remove one contact from up to 100 contact lists in a native multiple-list request. | [Tool](/guides/tools/customize-tools) |
+| `batch-remove-members-from-list` | Schedule an asynchronous job removing up to 100 explicit member references or up to 100,000 criteria-selected companies from one list. The referenced entities themselves are not deleted. | [Tool](/guides/tools/customize-tools) |
+| `batch-remove-tags-from-company` | Remove up to 100 tag associations from one company in a native request. | [Tool](/guides/tools/customize-tools) |
+| `batch-search-company-matches` | Find candidate matches for up to 200 external company descriptions, preserving correlation to each input. | [Tool](/guides/tools/customize-tools) |
+| `create-buyer-persona` | Create a named saved set of contact filters for identifying target contacts. | [Tool](/guides/tools/customize-tools) |
+| `create-company-enrichment-job` | Start an asynchronous AI enrichment or prompt-preview job for selected companies, a saved list, or an advanced company query. Regular jobs write custom fields and may add query matches to a list; previews do not write those business records. | [Tool](/guides/tools/customize-tools) |
+| `create-contact-enrichment-job` | Start an asynchronous job revealing email addresses or email-and-phone data for up to 100 explicit contacts or an entire contact list. Credits are consumed as contacts are enriched. | [Tool](/guides/tools/customize-tools) |
+| `create-custom-feed` | Create a saved visitor-company feed with optional folder assignment and include/exclude criteria, without configuring notification subscriptions. | [Tool](/guides/tools/customize-tools) |
+| `create-custom-field` | Create a simple, AI-powered or contact-collection custom-field definition for companies or contacts. | [Tool](/guides/tools/customize-tools) |
+| `create-goal` | Create a conversion goal that marks future page views meeting a URL, title, form, file-download or video condition. | [Tool](/guides/tools/customize-tools) |
+| `create-ideal-customer-profile` | Create a named Ideal Customer Profile from company criteria and its associated Web Visits custom feed. | [Tool](/guides/tools/customize-tools) |
+| `create-list` | Create a named company or contact list in an account. | [Tool](/guides/tools/customize-tools) |
+| `create-tag` | Create an account-level tag definition for classifying companies. | [Tool](/guides/tools/customize-tools) |
+| `delete-buyer-persona` | Delete a saved buyer persona definition by ID. | [Tool](/guides/tools/customize-tools) |
+| `delete-custom-feed` | Delete a saved custom feed by ID; this is not a request to delete visit or company records. | [Tool](/guides/tools/customize-tools) |
+| `delete-custom-field` | Delete an account custom-field definition so that it is no longer accessible. Recovery and retention of associated values are not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-goal` | Request background deletion of a goal, its associated custom feed and its marks on previously matched page views. | [Tool](/guides/tools/customize-tools) |
+| `delete-ideal-customer-profile` | Delete an Ideal Customer Profile and the custom feed created alongside it. No restore capability is documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-list` | Delete a list from an account so the list is no longer accessible. No restoration is documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-tag` | Permanently delete a tag definition and unassign it from every associated company. | [Tool](/guides/tools/customize-tools) |
+| `disable-goal` | Stop a goal matching new page views while retaining its definition and previously marked page views. | [Tool](/guides/tools/customize-tools) |
+| `enable-goal` | Enable a conversion goal to match new page views without re-checking earlier visits. | [Tool](/guides/tools/customize-tools) |
+| `get-account` | Get one accessible account and its subscription credit balance and reset date. | [Tool](/guides/tools/customize-tools) |
+| `get-add-tags-job` | Get the current state and best-effort aggregate outcome of an asynchronous add-tags job. | [Tool](/guides/tools/customize-tools) |
+| `get-buyer-persona` | Get one saved buyer persona with its name, creation instant, and all filter categories. | [Tool](/guides/tools/customize-tools) |
+| `get-campaign` | Get a campaign's current configuration, audience references, lifetime performance summary, settings and geographical targets. | [Tool](/guides/tools/customize-tools) |
+| `get-company` | Get a company's firmographics, contact channels, compliance flags, financial snapshots and custom fields. Deep-data access may consume one credit. | [Tool](/guides/tools/customize-tools) |
+| `get-company-enrichment-job` | Get an asynchronous company enrichment job's current status, counters, credits, failures and completed preview results. | [Tool](/guides/tools/customize-tools) |
+| `get-company-enrichment-job-estimate` | Estimate credits for AI/company-contact enrichment using an existing field and a list, company IDs, or a known company count. | [Tool](/guides/tools/customize-tools) |
+| `get-company-ideal-customer-profile-matches` | Get the Ideal Customer Profiles matched by one company, with names and criteria included. Unknown companies and companies matching nothing both return an empty match list. | [Tool](/guides/tools/customize-tools) |
+| `get-company-list-memberships` | Get the named lists containing one company in an account. | [Tool](/guides/tools/customize-tools) |
+| `get-contact` | Get full details for one known contact, including direct communication data, provenance and custom-field values. May consume one credit. | [Tool](/guides/tools/customize-tools) |
+| `get-contact-enrichment-job` | Get current enrichment job status, progress, fractional credit accounting and provider failures. Jobs are retained for seven days after completion. | [Tool](/guides/tools/customize-tools) |
+| `get-contact-enrichment-job-estimate` | Estimate eligible contacts and credit cost for an email-only or email-and-phone enrichment job, without starting it. | [Tool](/guides/tools/customize-tools) |
+| `get-contact-list-memberships` | Get the named lists containing one contact in an account. | [Tool](/guides/tools/customize-tools) |
+| `get-cookie-consent-settings` | Get whether the account gates tracker cookie placement on visitor consent. | [Tool](/guides/tools/customize-tools) |
+| `get-current-user` | Get the identity and profile of the API connection's current user, independently of account selection. | [Tool](/guides/tools/customize-tools) |
+| `get-custom-feed` | Get a saved custom feed's definition, permissions, folder and connected-list reference. | [Tool](/guides/tools/customize-tools) |
+| `get-custom-field` | Get a custom-field definition by immutable internal field ID, including writability and typed configuration. | [Tool](/guides/tools/customize-tools) |
+| `get-data-processing-settings` | Get whether third-party enrichment providers are allowed and the full account change history. | [Tool](/guides/tools/customize-tools) |
+| `get-goal` | Get a goal's condition, active state and associated visitor-company feed ID. | [Tool](/guides/tools/customize-tools) |
+| `get-ideal-customer-profile` | Get one saved Ideal Customer Profile with its complete criteria and associated custom-feed reference. | [Tool](/guides/tools/customize-tools) |
+| `get-ip-address-enrichment` | Identify a company or shared network associated with an IPv4 or IPv6 address, including confidence and inferred location. Requires an active IP Enrich subscription. | [Tool](/guides/tools/customize-tools) |
+| `get-list` | Get the definition of one list by its scope-prefixed ID. | [Tool](/guides/tools/customize-tools) |
+| `get-list-membership-job` | Get the current state and available indicative outcomes of an addition or removal job. | [Tool](/guides/tools/customize-tools) |
+| `get-remove-tags-job` | Get the current state and best-effort aggregate outcome of a remove-tags job. | [Tool](/guides/tools/customize-tools) |
+| `get-tag` | Get a tag definition by its account-scoped ID. | [Tool](/guides/tools/customize-tools) |
+| `get-web-visits-tracker` | Get the account's ready-to-use tracker HTML and its event-receipt status, processing timestamps and identified-company metrics. | [Tool](/guides/tools/customize-tools) |
+| `list-accounts` | List the accounts accessible to the connection, including their associated company names. | [Tool](/guides/tools/customize-tools) |
+| `list-api-usage` | Get endpoint-by-month usage records for an account over an inclusive calendar-month range. | [Tool](/guides/tools/customize-tools) |
+| `list-buyer-personas` | List all saved buyer personas and their contact-level filter criteria in an account. | [Tool](/guides/tools/customize-tools) |
+| `list-campaign-stats` | List one page of campaign performance buckets for an inclusive calendar-date window. | [Tool](/guides/tools/customize-tools) |
+| `list-campaigns` | List one page of account campaigns with lifecycle, schedule, budget, and audience references. | [Tool](/guides/tools/customize-tools) |
+| `list-company-financial-reports` | Get all available annual financial reports and typed indicators for one company in one unpaginated response. | [Tool](/guides/tools/customize-tools) |
+| `list-company-ips` | List the highest-confidence known IP entries for one company, including structured ranges and location data. | [Tool](/guides/tools/customize-tools) |
+| `list-contacts` | Browse one page of contact summaries without purchasing full contact data. | [Tool](/guides/tools/customize-tools) |
+| `list-countries` | List supported countries and their administrative region codes. | [Tool](/guides/tools/customize-tools) |
+| `list-custom-feed-folders` | List accessible custom-feed folders and their feed references. | [Tool](/guides/tools/customize-tools) |
+| `list-custom-feeds` | List all custom feeds accessible to the current user in an account, optionally restricted to feeds connected to lists. | [Tool](/guides/tools/customize-tools) |
+| `list-custom-fields` | List one page of custom-field definitions, optionally restricted by entity scope or data type. | [Tool](/guides/tools/customize-tools) |
+| `list-goals` | List all account conversion goals, their matching criteria, active states and associated feed IDs. | [Tool](/guides/tools/customize-tools) |
+| `list-ideal-customer-profiles` | List all account Ideal Customer Profiles, their saved criteria and associated Web Visits custom-feed IDs. | [Tool](/guides/tools/customize-tools) |
+| `list-industries` | List industries in a classification, optionally narrowed to an exact code. | [Tool](/guides/tools/customize-tools) |
+| `list-list-members` | Return one page of company or contact references belonging to a list. | [Tool](/guides/tools/customize-tools) |
+| `list-lists` | Browse one page of company or contact lists in an account. | [Tool](/guides/tools/customize-tools) |
+| `list-tags` | List one page of tag definitions in an account. | [Tool](/guides/tools/customize-tools) |
+| `list-visitor-companies` | List one page of company/location visitor records for a date range, optionally restricted to a custom feed and ordered by recency or intent. | [Tool](/guides/tools/customize-tools) |
+| `remove-company-from-list` | Remove one company's membership from one company list without deleting either resource. | [Tool](/guides/tools/customize-tools) |
+| `remove-contact-from-list` | Remove a contact from one list without deleting the contact or the list. | [Tool](/guides/tools/customize-tools) |
+| `remove-tag-from-company` | Remove one tag association from a company without deleting the tag or company. | [Tool](/guides/tools/customize-tools) |
+| `search-companies` | Find one page of company summaries by name/domain, location, industry, size, revenue, ICP or data-availability filters. | [Tool](/guides/tools/customize-tools) |
+| `search-company-matches` | Find candidate Leadfeeder companies for one external company description, with match probabilities and summary details. | [Tool](/guides/tools/customize-tools) |
+| `search-company-signals` | Find one page of company intelligence signals filtered by company IDs, category, event date or publication date. | [Tool](/guides/tools/customize-tools) |
+| `search-contacts` | Find one page of contact summaries using identity, company, role, location, persona and data-availability criteria. | [Tool](/guides/tools/customize-tools) |
+| `search-geo-suggestions` | Find geographic coordinates matching city or postal-code text, optionally restricted by countries and address fields. | [Tool](/guides/tools/customize-tools) |
+| `search-web-visits` | Search one page of website visits in an inclusive date range, including visitor identity, inferred location, traffic attribution and typed engagement events. | [Tool](/guides/tools/customize-tools) |
+| `update-buyer-persona` | Rename a buyer persona or replace its complete saved contact filter definition. | [Tool](/guides/tools/customize-tools) |
+| `update-campaign` | Partially update campaign name, budget, lifecycle intent, audience list or delivery settings. Starting/resuming can enable ad spend; terminating is irreversible. | [Tool](/guides/tools/customize-tools) |
+| `update-company-custom-fields` | Set or clear up to 100 simple custom-field values on one company, atomically. Omitted fields remain unchanged. | [Tool](/guides/tools/customize-tools) |
+| `update-contact-custom-fields` | Atomically set or clear up to 100 simple custom-field values on one contact, leaving other values untouched. | [Tool](/guides/tools/customize-tools) |
+| `update-cookie-consent-settings` | Change the account's consent-gated tracker cookie placement. Enabling consent management also enables the Leadfeeder Analytics cookie if it is currently disabled. | [Tool](/guides/tools/customize-tools) |
+| `update-custom-feed` | Partially change a custom feed's name, saved criteria or folder without configuring notification subscriptions. | [Tool](/guides/tools/customize-tools) |
+| `update-custom-field` | Rename an existing custom-field definition or replace its type-specific configuration, without changing its immutable ID, scope or data type. | [Tool](/guides/tools/customize-tools) |
+| `update-data-processing-settings` | Allow or disallow third-party contact enrichment for an account, recording the acting API user in the change history. | [Tool](/guides/tools/customize-tools) |
+| `update-goal` | Partially modify a goal's name or replace its comparison while retaining its immutable criterion field. | [Tool](/guides/tools/customize-tools) |
+| `update-ideal-customer-profile` | Rename an Ideal Customer Profile or replace its complete company-filter criteria. Omitted top-level attributes remain unchanged. | [Tool](/guides/tools/customize-tools) |
+| `update-list` | Replace a list's name without changing its scope or membership. | [Tool](/guides/tools/customize-tools) |
+| `update-tag` | Partially modify a tag's display name or palette code without changing other tag fields. | [Tool](/guides/tools/customize-tools) |

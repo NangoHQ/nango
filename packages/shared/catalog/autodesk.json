@@ -165,7 +165,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/autodesk/syncs/sync-account-companies/cdc6cd5e5c51df837eee09c4a1cc1b12e5d59fb2a3cc5c61acd2a1323f34a60e.cjs",
+                "ts": "templates-zero/autodesk/syncs/sync-account-companies/cdc6cd5e5c51df837eee09c4a1cc1b12e5d59fb2a3cc5c61acd2a1323f34a60e.ts"
+            }
         },
         {
             "type": "sync",
@@ -265,7 +269,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/autodesk/syncs/sync-account-projects/34886003d8cc39085ab090479aaac85bf9252ec2cc10a3b63a1b5d7c3a39cbd2.cjs",
+                "ts": "templates-zero/autodesk/syncs/sync-account-projects/34886003d8cc39085ab090479aaac85bf9252ec2cc10a3b63a1b5d7c3a39cbd2.ts"
+            }
         },
         {
             "type": "sync",
@@ -389,7 +397,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/autodesk/syncs/sync-account-users/b466fa0de8721dd18797333f65a1fdb40f2dbd457b5ffef1fe0073e1d4d70a2e.cjs",
+                "ts": "templates-zero/autodesk/syncs/sync-account-users/b466fa0de8721dd18797333f65a1fdb40f2dbd457b5ffef1fe0073e1d4d70a2e.ts"
+            }
         },
         {
             "type": "sync",
@@ -558,7 +570,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/autodesk/syncs/sync-assets/8999d03a1ce210c06f18248c39c4e4922ab63fb9bc481faaf6b05946cd9f9059.cjs",
+                "ts": "templates-zero/autodesk/syncs/sync-assets/8999d03a1ce210c06f18248c39c4e4922ab63fb9bc481faaf6b05946cd9f9059.ts"
+            }
         },
         {
             "type": "sync",
@@ -795,7 +811,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/autodesk/syncs/sync-budgets/0538c93c61f15355ce63a121ce2b77f44c9ce79dce63c3d0dd13e752a5dbfa78.cjs",
+                "ts": "templates-zero/autodesk/syncs/sync-budgets/0538c93c61f15355ce63a121ce2b77f44c9ce79dce63c3d0dd13e752a5dbfa78.ts"
+            }
         },
         {
             "type": "sync",
@@ -891,7 +911,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/autodesk/syncs/sync-change-order-types/3f32e1691179163f9461334b06c0211438cd79f8790bf5dcbdabcbec6eb192a9.cjs",
+                "ts": "templates-zero/autodesk/syncs/sync-change-order-types/3f32e1691179163f9461334b06c0211438cd79f8790bf5dcbdabcbec6eb192a9.ts"
+            }
         },
         {
             "type": "sync",
@@ -1031,7 +1055,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/autodesk/syncs/sync-contracts/c8d5a48f7b1e541d298dd2c75e41980a02a8b001ed08c2471283de2cb5095cc5.cjs",
+                "ts": "templates-zero/autodesk/syncs/sync-contracts/c8d5a48f7b1e541d298dd2c75e41980a02a8b001ed08c2471283de2cb5095cc5.ts"
+            }
         },
         {
             "type": "sync",
@@ -1203,7 +1231,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/autodesk/syncs/sync-cost-items/37cd4f2903c9539fc28b96c5f6e8beb5069fd737f06f225694b5cbca7b565048.cjs",
+                "ts": "templates-zero/autodesk/syncs/sync-cost-items/37cd4f2903c9539fc28b96c5f6e8beb5069fd737f06f225694b5cbca7b565048.ts"
+            }
         },
         {
             "type": "sync",
@@ -1312,7 +1344,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/autodesk/syncs/sync-folders/bdf89f4fee2cb29bc7bd7dfc470773dfaf06b602b2ec58fcc6d280eebc67f09f.cjs",
+                "ts": "templates-zero/autodesk/syncs/sync-folders/bdf89f4fee2cb29bc7bd7dfc470773dfaf06b602b2ec58fcc6d280eebc67f09f.ts"
+            }
         },
         {
             "type": "sync",
@@ -1413,7 +1449,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/autodesk/syncs/sync-form-templates/2374c9d41c3ea79144b53e6aaf2e99f9dc9d4fc7ad93e3d6bca5f78f13368fbc.cjs",
+                "ts": "templates-zero/autodesk/syncs/sync-form-templates/2374c9d41c3ea79144b53e6aaf2e99f9dc9d4fc7ad93e3d6bca5f78f13368fbc.ts"
+            }
         },
         {
             "type": "sync",
@@ -1549,7 +1589,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/autodesk/syncs/sync-form-values/74f7762e32bbbcfd0b0e4883e93f3d9b5f0fed912958194f3c38c9ed6cca37a1.cjs",
+                "ts": "templates-zero/autodesk/syncs/sync-form-values/74f7762e32bbbcfd0b0e4883e93f3d9b5f0fed912958194f3c38c9ed6cca37a1.ts"
+            }
         },
         {
             "type": "sync",
@@ -1692,7 +1736,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/autodesk/syncs/sync-forms/2a21c757a8fdb8f3f52587a77b4c34179a4735236e5b8c9bc401c8770b5f4048.cjs",
+                "ts": "templates-zero/autodesk/syncs/sync-forms/2a21c757a8fdb8f3f52587a77b4c34179a4735236e5b8c9bc401c8770b5f4048.ts"
+            }
         },
         {
             "type": "sync",
@@ -1768,7 +1816,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/autodesk/syncs/sync-hub-projects/0685b1b0b6d991904974fe189dd243ae7d27da398f337964eab845adc1a7b976.cjs",
+                "ts": "templates-zero/autodesk/syncs/sync-hub-projects/0685b1b0b6d991904974fe189dd243ae7d27da398f337964eab845adc1a7b976.ts"
+            }
         },
         {
             "type": "sync",
@@ -1820,7 +1872,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/autodesk/syncs/sync-hubs/253b99df60b980c798e5f768275f69fbe331b0010935412159f1c11c270db1e7.cjs",
+                "ts": "templates-zero/autodesk/syncs/sync-hubs/253b99df60b980c798e5f768275f69fbe331b0010935412159f1c11c270db1e7.ts"
+            }
         },
         {
             "type": "sync",
@@ -1941,7 +1997,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/autodesk/syncs/sync-issue-attachments/a04cbeceb023771edf7dd9d9ae9209786b0698146b81cf8bd37cd1d664fb4671.cjs",
+                "ts": "templates-zero/autodesk/syncs/sync-issue-attachments/a04cbeceb023771edf7dd9d9ae9209786b0698146b81cf8bd37cd1d664fb4671.ts"
+            }
         },
         {
             "type": "sync",
@@ -2029,7 +2089,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/autodesk/syncs/sync-issue-comments/ac85c7b10f77ba940e957945bc0dcf752508688b5135c336565e2885b2fec021.cjs",
+                "ts": "templates-zero/autodesk/syncs/sync-issue-comments/ac85c7b10f77ba940e957945bc0dcf752508688b5135c336565e2885b2fec021.ts"
+            }
         },
         {
             "type": "sync",
@@ -2134,7 +2198,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/autodesk/syncs/sync-issue-types/aedf61e14787cb9d967c01805a9f5d1d7c13e70d89f84b2b221fc5b9339b5fa9.cjs",
+                "ts": "templates-zero/autodesk/syncs/sync-issue-types/aedf61e14787cb9d967c01805a9f5d1d7c13e70d89f84b2b221fc5b9339b5fa9.ts"
+            }
         },
         {
             "type": "sync",
@@ -2253,7 +2321,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/autodesk/syncs/sync-item-versions/1d02040c507c127cbb8cf2db1246b360a6e94b70272aadb240dc83ca3bd796ff.cjs",
+                "ts": "templates-zero/autodesk/syncs/sync-item-versions/1d02040c507c127cbb8cf2db1246b360a6e94b70272aadb240dc83ca3bd796ff.ts"
+            }
         },
         {
             "type": "sync",
@@ -2365,7 +2437,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/autodesk/syncs/sync-items/4cb1cb2cc61bf16df7f4533ec758a8449ae7d65faf73d26ea8ba36fc5af2379f.cjs",
+                "ts": "templates-zero/autodesk/syncs/sync-items/4cb1cb2cc61bf16df7f4533ec758a8449ae7d65faf73d26ea8ba36fc5af2379f.ts"
+            }
         },
         {
             "type": "sync",
@@ -2464,7 +2540,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/autodesk/syncs/sync-model-object-properties/f161c99592d27b0d7bb05cc5161ff08eedfa867eb2afcd669dcbe24bcd2ad2d0.cjs",
+                "ts": "templates-zero/autodesk/syncs/sync-model-object-properties/f161c99592d27b0d7bb05cc5161ff08eedfa867eb2afcd669dcbe24bcd2ad2d0.ts"
+            }
         },
         {
             "type": "sync",
@@ -2552,7 +2632,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/autodesk/syncs/sync-model-views/9e4481c2ced52a2983319b0c4542cd603797263740d652cdeb33af065252673d.cjs",
+                "ts": "templates-zero/autodesk/syncs/sync-model-views/9e4481c2ced52a2983319b0c4542cd603797263740d652cdeb33af065252673d.ts"
+            }
         },
         {
             "type": "sync",
@@ -2680,7 +2764,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/autodesk/syncs/sync-photos/83bfd12aa93ba5e1d2dc04d14bd10c2255c90de8b305e5773aa67f15b8a60dde.cjs",
+                "ts": "templates-zero/autodesk/syncs/sync-photos/83bfd12aa93ba5e1d2dc04d14bd10c2255c90de8b305e5773aa67f15b8a60dde.ts"
+            }
         },
         {
             "type": "sync",
@@ -2816,7 +2904,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/autodesk/syncs/sync-project-companies/b9b49a56562b32c96c53e69235a29c2f3ec40a3f1e5b6962660d328f17c452d3.cjs",
+                "ts": "templates-zero/autodesk/syncs/sync-project-companies/b9b49a56562b32c96c53e69235a29c2f3ec40a3f1e5b6962660d328f17c452d3.ts"
+            }
         },
         {
             "type": "sync",
@@ -2920,7 +3012,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/autodesk/syncs/sync-project-users/4445e746e71032355e440f2885c5a612d3a73952840e5c1a566e29fdfb03b584.cjs",
+                "ts": "templates-zero/autodesk/syncs/sync-project-users/4445e746e71032355e440f2885c5a612d3a73952840e5c1a566e29fdfb03b584.ts"
+            }
         },
         {
             "type": "sync",
@@ -3049,7 +3145,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/autodesk/syncs/sync-reviews/463148b3e70f8ee7239163d920a9e8fe499f57aa7681a7323f077fea153b6c3d.cjs",
+                "ts": "templates-zero/autodesk/syncs/sync-reviews/463148b3e70f8ee7239163d920a9e8fe499f57aa7681a7323f077fea153b6c3d.ts"
+            }
         },
         {
             "type": "sync",
@@ -3126,7 +3226,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/autodesk/syncs/sync-rfi-comments/0525f5d26d1354e405568088ffeac55f9721eeab527b69261ab7e0613a383cad.cjs",
+                "ts": "templates-zero/autodesk/syncs/sync-rfi-comments/0525f5d26d1354e405568088ffeac55f9721eeab527b69261ab7e0613a383cad.ts"
+            }
         },
         {
             "type": "sync",
@@ -3278,7 +3382,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/autodesk/syncs/sync-rfis/1828106f4e3e0695fbbcf4683f3c9a5606e1e9dbe730d508d9ffedb342a90e56.cjs",
+                "ts": "templates-zero/autodesk/syncs/sync-rfis/1828106f4e3e0695fbbcf4683f3c9a5606e1e9dbe730d508d9ffedb342a90e56.ts"
+            }
         },
         {
             "type": "sync",
@@ -3463,7 +3571,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/autodesk/syncs/sync-submittal-items/d2c42fe4b97f1f34f1f71dd6ecf7d9b73ad172df13f071c9c5383fa9a2e4cb63.cjs",
+                "ts": "templates-zero/autodesk/syncs/sync-submittal-items/d2c42fe4b97f1f34f1f71dd6ecf7d9b73ad172df13f071c9c5383fa9a2e4cb63.ts"
+            }
         }
     ],
     "onEventScripts": {

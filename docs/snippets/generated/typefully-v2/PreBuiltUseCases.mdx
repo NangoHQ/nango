@@ -1,3 +1,35 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-comment-threads` | Make accessible draft discussions available as records including resolution state, original selected-text snapshots and full ordered comment history. | [Sync](/guides/syncs/sync-functions) |
+| `sync-drafts` | Make accessible drafts available with multi-platform content, inert versus live scheduling state, internal metadata and per-platform publication outcomes. | [Sync](/guides/syncs/sync-functions) |
+| `sync-social-sets` | Make accessible social sets available as records with ownership, connected platform accounts and publishing quota snapshots. | [Sync](/guides/syncs/sync-functions) |
+| `sync-tags` | Make tag catalogs available as records scoped to their owning social sets. | [Sync](/guides/syncs/sync-functions) |
+| `cancel-draft-schedule` | Clear a planned or scheduled draft's date and return it to plain draft status without deleting its content. | [Tool](/guides/tools/customize-tools) |
+| `create-comment` | Create a plain-text follow-up comment in an existing draft comment thread and return the updated discussion. | [Tool](/guides/tools/customize-tools) |
+| `create-comment-thread` | Create a discussion anchored to an exact text span in a draft post or X Article, with an initial plain-text comment. | [Tool](/guides/tools/customize-tools) |
+| `create-draft` | Create a multi-platform draft or standalone X Article, optionally planned, scheduled, publicly shared, or submitted for immediate publication. Supports X reply context, platform quotes/restacks and LinkedIn reshares. | [Tool](/guides/tools/customize-tools) |
+| `create-media-upload` | Reserve media identity and create a temporary upload URL for an image, video, GIF or PDF. This tool prepares the transfer; it does not upload file bytes. | [Tool](/guides/tools/customize-tools) |
+| `create-tag` | Create a uniquely named tag in a social set and return its generated slug. | [Tool](/guides/tools/customize-tools) |
+| `delete-comment` | Delete one draft-discussion comment. Deleting the root comment deletes the entire thread and removes its anchor markers. | [Tool](/guides/tools/customize-tools) |
+| `delete-comment-thread` | Delete a draft comment thread, all of its comments, and its structural anchor markers. | [Tool](/guides/tools/customize-tools) |
+| `delete-draft` | Delete a Typefully draft in any supported lifecycle status with WRITE access. | [Tool](/guides/tools/customize-tools) |
+| `get-current-user` | Get the Typefully user associated with the connection and its API key label. | [Tool](/guides/tools/customize-tools) |
+| `get-draft` | Get a draft's full platform content, scheduling, publication progress and published URLs. | [Tool](/guides/tools/customize-tools) |
+| `get-media-status` | Get media processing status, accessibility metadata, failure reason and available media URLs. | [Tool](/guides/tools/customize-tools) |
+| `get-queue` | Get queue slots and scheduled or planned draft occupancy for an inclusive local calendar-date range of up to 62 days. | [Tool](/guides/tools/customize-tools) |
+| `get-queue-schedule` | Get recurring weekly queue rules and the social set timezone. Typefully initializes default rules if no schedule exists yet. | [Tool](/guides/tools/customize-tools) |
+| `get-social-set` | Get a social set's identity, owning team, connected platform accounts, and available publishing quota. | [Tool](/guides/tools/customize-tools) |
+| `list-comment-threads` | List one page of anchored discussions on a draft, including original selected text and the full ordered comments in each thread. | [Tool](/guides/tools/customize-tools) |
+| `list-drafts` | List one page of drafts in a social set, optionally filtered by lifecycle status and tag. | [Tool](/guides/tools/customize-tools) |
+| `list-social-sets` | List social sets accessible to the connected user, including individually owned and team accounts. | [Tool](/guides/tools/customize-tools) |
+| `list-tags` | List one page of tags in a social set, ordered by slug. | [Tool](/guides/tools/customize-tools) |
+| `plan-draft` | Date an existing draft without committing it to auto-publication. Can turn a scheduled draft into an inert plan. | [Tool](/guides/tools/customize-tools) |
+| `publish-draft` | Submit an existing draft for immediate publication or schedule it for a future instant or the next free slot. Confirms an inert plan into a publishing commitment. | [Tool](/guides/tools/customize-tools) |
+| `resolve-comment-thread` | Resolve a draft discussion and remove its anchor markers while retaining its comment history. | [Tool](/guides/tools/customize-tools) |
+| `resolve-linkedin-organization` | Resolve a public LinkedIn company or school URL into organization metadata and ready-to-use mention text. | [Tool](/guides/tools/customize-tools) |
+| `update-comment` | Replace the plain-text body of one comment authored by the connected user, returning the full updated thread. | [Tool](/guides/tools/customize-tools) |
+| `update-draft` | Partially update draft metadata, sharing, platform content and settings while preserving omitted platforms. Can explicitly resolve anchors removed by a content rewrite. | [Tool](/guides/tools/customize-tools) |
+| `update-media` | Set or clear uploaded media's accessibility description. Does not replace the uploaded file or automatically rewrite existing draft attachment snapshots. | [Tool](/guides/tools/customize-tools) |
+| `update-queue-schedule` | Atomically replace all recurring queue rules for a social set. Requires ADMIN access; an empty rule list clears the schedule. | [Tool](/guides/tools/customize-tools) |

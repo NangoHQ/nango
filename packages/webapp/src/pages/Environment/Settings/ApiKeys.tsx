@@ -1,10 +1,14 @@
-import { ArrowRight, ChevronRight, CircleCheck, Copy, KeyRound, Plus, Trash2 } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, ChevronRight, CircleCheck, CircleX, Copy, KeyRound, Plus, Trash2, TriangleAlert } from 'lucide-react';
 import { useEffect, useState } from 'react';
-import { Navigate, useNavigate } from 'react-router-dom';
+import { Link, Navigate, useNavigate } from 'react-router-dom';
 
 import {
     Alert,
+    AlertActions,
+    AlertButton,
     AlertDescription,
+    AlertTitle,
+    Badge,
     Button,
     CopyButton,
     copyText,
@@ -12,13 +16,12 @@ import {
     FieldError,
     InlineCode,
     Input,
-    InputGroup,
-    InputGroupAddon,
-    InputGroupInput,
     LinkButton,
     SecretInput
 } from '@nangohq/design-system';
 
+import { AllowedIpsInput, allowedIpsLabel, useAllowedIps, useApiKeyIpAllowlistAvailability } from '@/components/patterns/AllowedIpsInput';
+import { CopyInput } from '@/components/patterns/CopyInput';
 import { DestructiveActionModal } from '@/components/patterns/DestructiveActionModal';
 import { PERMISSION_DENIED_REASON } from '@/components/patterns/PermissionGate';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/Select';
@@ -30,12 +33,14 @@ import { useApiKeys, useCreateApiKey, useDeleteApiKey, useUpdateApiKey } from '.
 import { useEnvironment } from '../../../hooks/useEnvironment';
 import { useToast } from '../../../hooks/useToast';
 import { useStore } from '../../../store';
+import { getApiKeyExpiry } from './api-key-expiry';
 import { countSelectedScopes, ScopesPicker } from './components/ScopesPicker';
 import { SettingsCard, SettingsCardSkeleton, SettingsRow } from './components/SettingsCard';
 import { renameLegacyScopes } from './scope-logic';
 import { apiErrorMessage, secretKeyEnvVar, settingsPath } from './utils';
 
 import type { ApiKeyListItem } from '../../../hooks/useApiKeys';
+import type { ApiKeyExpiry } from './api-key-expiry';
 
 const FULL_ACCESS = 'environment:*';
 
@@ -49,10 +54,14 @@ function formatShortDate(dateStr: string): string {
 }
 
 const ListHead: React.FC<{ children: React.ReactNode }> = ({ children }) => (
-    <TableHead className="h-7 px-3 type-label-xs font-normal uppercase text-text-muted">{children}</TableHead>
+    <TableHead className="h-7 px-3 type-label-caps text-text-muted">{children}</TableHead>
 );
 
-const ListCell: React.FC<{ children: React.ReactNode }> = ({ children }) => <TableCell className="px-3">{children}</TableCell>;
+const ListCell: React.FC<{ title?: string; rowLinkLabel?: string; children: React.ReactNode }> = ({ title, rowLinkLabel, children }) => (
+    <TableCell className="px-3" title={title} rowLinkLabel={rowLinkLabel}>
+        {children}
+    </TableCell>
+);
 
 function isFullAccess(scopes: string[]): boolean {
     return scopes.includes(FULL_ACCESS);
@@ -67,6 +76,56 @@ function accessLabel(scopes: string[]): string {
 function sameScopes(a: string[], b: string[]): boolean {
     return JSON.stringify([...a].sort()) === JSON.stringify([...b].sort());
 }
+
+const ExpiryBadge: React.FC<{ expiry: ApiKeyExpiry }> = ({ expiry }) => {
+    switch (expiry.status) {
+        case 'never':
+            return null;
+        case 'expired':
+            return (
+                <Badge variant="danger" shape="pill">
+                    Expired
+                </Badge>
+            );
+        case 'expiring_soon':
+            return (
+                <Badge variant="warning" shape="pill">
+                    Expires {expiry.timeLeft}
+                </Badge>
+            );
+        case 'active':
+            return (
+                <Badge variant="outline" shape="pill">
+                    Expires {expiry.timeLeft}
+                </Badge>
+            );
+    }
+};
+
+const ExpiryAlert: React.FC<{ expiry: ApiKeyExpiry; expiresAt: string | null; createKeyPath: string | null }> = ({ expiry, expiresAt, createKeyPath }) => {
+    if (expiry.status !== 'expiring_soon' && expiry.status !== 'expired') {
+        return null;
+    }
+    const expired = expiry.status === 'expired';
+    return (
+        <Alert variant={expired ? 'danger' : 'warning'} size="wide">
+            {expired ? <CircleX /> : <TriangleAlert />}
+            <AlertTitle>{expired ? `This API key expired on ${formatFullDate(expiresAt)}` : `This API key expires ${expiry.timeLeft}`}</AlertTitle>
+            <AlertDescription>
+                {expired
+                    ? 'Requests using it are rejected. Create a new key, update your app, then delete this one.'
+                    : `Create a new key and switch your app to it before ${formatFullDate(expiresAt)}.`}
+            </AlertDescription>
+            {createKeyPath && (
+                <AlertActions>
+                    <AlertButton asChild rightIcon={<ArrowUpRight />}>
+                        <Link to={createKeyPath}>Create API key</Link>
+                    </AlertButton>
+                </AlertActions>
+            )}
+        </Alert>
+    );
+};
 
 const KeyBreadcrumb: React.FC<{ current: string; onBack: () => void }> = ({ current, onBack }) => (
     <nav aria-label="Breadcrumb" className="flex min-w-0 items-center gap-1.5 type-text-medium-md text-text-strong">
@@ -117,13 +176,19 @@ interface KeyPageProps {
     onBack: () => void;
     canReadSecret: boolean;
     canManageKeys: boolean;
+    canCreateKeys: boolean;
     canDeleteKeys: boolean;
 }
 
-const KeyPage: React.FC<KeyPageProps> = ({ apiKey, env, onBack, canReadSecret, canManageKeys, canDeleteKeys }) => {
+const KeyPage: React.FC<KeyPageProps> = ({ apiKey, env, onBack, canReadSecret, canManageKeys, canCreateKeys, canDeleteKeys }) => {
+    const expiry = getApiKeyExpiry(apiKey.expires_at);
+    // An expired key no longer works, so editing it has no use.
+    const canEdit = canManageKeys && expiry.status !== 'expired';
     const savedScopes = renameLegacyScopes(apiKey.scopes);
     const [scopes, setScopes] = useState<string[]>(savedScopes);
     const [name, setName] = useState(apiKey.display_name);
+    const [allowedIpRows, setAllowedIpRows] = useState(apiKey.allowed_ips);
+    const allowedIps = useAllowedIps(allowedIpRows, apiKey.allowed_ips);
     const [deleteOpen, setDeleteOpen] = useState(false);
     const { mutateAsync: updateApiKey, isPending } = useUpdateApiKey(env);
     const { mutateAsync: deleteApiKey } = useDeleteApiKey(env);
@@ -138,7 +203,8 @@ const KeyPage: React.FC<KeyPageProps> = ({ apiKey, env, onBack, canReadSecret, c
             await updateApiKey({
                 keyId: apiKey.id,
                 ...(nameChanged && { display_name: name.trim() }),
-                ...(scopesChanged && { scopes })
+                ...(scopesChanged && { scopes }),
+                ...(allowedIps.changed && { allowed_ips: allowedIps.entries })
             });
             toast({ title: 'API key updated', variant: 'success' });
         } catch (err) {
@@ -189,38 +255,57 @@ const KeyPage: React.FC<KeyPageProps> = ({ apiKey, env, onBack, canReadSecret, c
                     <span className="text-text-secondary" title={formatFullDate(apiKey.last_used_at)}>
                         {formatRelativeTime(apiKey.last_used_at)}
                     </span>
+                    {expiry.status === 'expired' && (
+                        <>
+                            {' '}
+                            · Expired <span className="text-text-secondary">{formatFullDate(apiKey.expires_at)}</span>
+                        </>
+                    )}
+                    {(expiry.status === 'active' || expiry.status === 'expiring_soon') && (
+                        <>
+                            {' '}
+                            · Expires <span className="text-text-secondary">{formatFullDate(apiKey.expires_at)}</span> ({expiry.timeLeft})
+                        </>
+                    )}
                 </p>
             </div>
 
+            <ExpiryAlert expiry={expiry} expiresAt={apiKey.expires_at} createKeyPath={canCreateKeys ? settingsPath(env, 'api-keys', 'new') : null} />
+
             <SettingsCard
-                dirty={nameChanged || scopesChanged}
-                invalid={!!nameError || scopes.length === 0}
+                dirty={nameChanged || scopesChanged || allowedIps.changed}
+                invalid={!!nameError || scopes.length === 0 || !!allowedIps.error}
                 saving={isPending}
-                canEdit={canManageKeys}
+                canEdit={canEdit}
                 onSave={onSave}
                 onDiscard={() => {
                     setName(apiKey.display_name);
                     setScopes(savedScopes);
+                    setAllowedIpRows(apiKey.allowed_ips);
                 }}
             >
                 <SettingsRow label="Name" htmlFor="key-name">
                     <Field data-invalid={!!nameError}>
-                        <Input id="key-name" value={name} onChange={(e) => setName(e.target.value)} disabled={!canManageKeys} aria-invalid={!!nameError} />
+                        <Input id="key-name" value={name} onChange={(e) => setName(e.target.value)} disabled={!canEdit} aria-invalid={!!nameError} />
                         {nameError && <FieldError>{nameError}</FieldError>}
                     </Field>
                 </SettingsRow>
                 <SettingsRow label="Key ID" htmlFor="key-id">
-                    <InputGroup>
-                        <InputGroupInput id="key-id" mono value={apiKey.uuid} readOnly />
-                        <InputGroupAddon align="inline-end">
-                            <CopyButton value={apiKey.uuid} />
-                        </InputGroupAddon>
-                    </InputGroup>
+                    <CopyInput id="key-id" mono value={apiKey.uuid} copyLabel="Copy key ID" />
                 </SettingsRow>
                 <SettingsRow label="API key" htmlFor="key-secret">
-                    <SecretInput id="key-secret" value={apiKey.secret} canReveal={canReadSecret} disabledReason={PERMISSION_DENIED_REASON} />
+                    <SecretInput
+                        id="key-secret"
+                        value={apiKey.secret}
+                        canReveal={canReadSecret}
+                        disabledReason={PERMISSION_DENIED_REASON}
+                        disabled={expiry.status === 'expired'}
+                    />
                 </SettingsRow>
-                <AccessFields scopes={scopes} onChange={setScopes} readOnly={!canManageKeys} showEmptyError />
+                <AccessFields scopes={scopes} onChange={setScopes} readOnly={!canEdit} showEmptyError />
+                <SettingsRow label="Allowed IP addresses" description="With no addresses, the key can be used from anywhere." htmlFor="key-allowed-ips">
+                    <AllowedIpsInput id="key-allowed-ips" rows={allowedIpRows} onChange={setAllowedIpRows} allowedIps={allowedIps} disabled={!canEdit} />
+                </SettingsRow>
             </SettingsCard>
         </div>
     );
@@ -229,6 +314,8 @@ const KeyPage: React.FC<KeyPageProps> = ({ apiKey, env, onBack, canReadSecret, c
 const CreateKeyPage: React.FC<{ env: string; onBack: () => void; onCreated: (key: ApiKeyListItem) => void }> = ({ env, onBack, onCreated }) => {
     const [name, setName] = useState('');
     const [scopes, setScopes] = useState<string[]>([FULL_ACCESS]);
+    const [allowedIpRows, setAllowedIpRows] = useState<string[]>([]);
+    const allowedIps = useAllowedIps(allowedIpRows);
     const [touched, setTouched] = useState(false);
     const { mutateAsync: createApiKey, isPending } = useCreateApiKey(env);
     const { toast } = useToast();
@@ -237,9 +324,9 @@ const CreateKeyPage: React.FC<{ env: string; onBack: () => void; onCreated: (key
 
     const onCreate = async () => {
         setTouched(true);
-        if (!name.trim() || scopes.length === 0) return;
+        if (!name.trim() || scopes.length === 0 || allowedIps.error) return;
         try {
-            const res = await createApiKey({ display_name: name.trim(), scopes });
+            const res = await createApiKey({ display_name: name.trim(), scopes, ...(allowedIps.changed && { allowed_ips: allowedIps.entries }) });
             onCreated(res.data);
         } catch (err) {
             toast({ title: apiErrorMessage(err, 'Failed to create API key'), variant: 'error' });
@@ -278,6 +365,9 @@ const CreateKeyPage: React.FC<{ env: string; onBack: () => void; onCreated: (key
                     </Field>
                 </SettingsRow>
                 <AccessFields scopes={scopes} onChange={setScopes} readOnly={false} showEmptyError={touched} />
+                <SettingsRow label="Allowed IP addresses" description="With no addresses, the key can be used from anywhere." htmlFor="key-allowed-ips">
+                    <AllowedIpsInput id="key-allowed-ips" rows={allowedIpRows} onChange={setAllowedIpRows} allowedIps={allowedIps} />
+                </SettingsRow>
             </SettingsCard>
         </div>
     );
@@ -308,12 +398,7 @@ const CreatedKeyPage: React.FC<{ apiKey: ApiKeyListItem; env: string; onDone: ()
                     <label htmlFor="key-env-line" className="type-text-medium-sm text-text-default">
                         Add to your <InlineCode>.env</InlineCode>
                     </label>
-                    <InputGroup>
-                        <InputGroupInput id="key-env-line" mono value={envLine} readOnly />
-                        <InputGroupAddon align="inline-end">
-                            <CopyButton value={envLine} />
-                        </InputGroupAddon>
-                    </InputGroup>
+                    <CopyInput id="key-env-line" mono value={envLine} copyLabel="Copy .env line" />
                     <div>
                         <LinkButton
                             size="sm"
@@ -347,6 +432,7 @@ export const ApiKeys: React.FC<{ subPath?: string }> = ({ subPath }) => {
     const env = useStore((state) => state.env);
     const navigate = useNavigate();
     const { data, isLoading } = useApiKeys(env);
+    const ipAllowlistAvailability = useApiKeyIpAllowlistAvailability();
     const { data: envData } = useEnvironment(env);
     const [createdKey, setCreatedKey] = useState<ApiKeyListItem | null>(null);
 
@@ -410,6 +496,7 @@ export const ApiKeys: React.FC<{ subPath?: string }> = ({ subPath }) => {
                 onBack={backToList}
                 canReadSecret={canReadSecret}
                 canManageKeys={canManageKeys}
+                canCreateKeys={canCreateKeys}
                 canDeleteKeys={canDeleteKeys}
             />
         );
@@ -453,6 +540,7 @@ export const ApiKeys: React.FC<{ subPath?: string }> = ({ subPath }) => {
                             <ListHead>Name</ListHead>
                             <ListHead>API key</ListHead>
                             <ListHead>Access</ListHead>
+                            <ListHead>Allowed from</ListHead>
                             <ListHead>Created</ListHead>
                             <ListHead>Last used</ListHead>
                             <ListHead>
@@ -462,33 +550,19 @@ export const ApiKeys: React.FC<{ subPath?: string }> = ({ subPath }) => {
                     </TableHeader>
                     <TableBody>
                         {apiKeys.map((key) => {
-                            const open = () => void navigate(settingsPath(env, 'api-keys', key.id));
                             return (
-                                <TableRow
-                                    key={key.id}
-                                    tabIndex={0}
-                                    className="group cursor-pointer"
-                                    onClick={open}
-                                    onKeyDown={(e) => {
-                                        if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) {
-                                            e.preventDefault();
-                                            open();
-                                        }
-                                    }}
-                                >
-                                    <ListCell>
-                                        <span className="type-text-regular-xs text-text-default">{key.display_name}</span>
+                                <TableRow key={key.id} href={settingsPath(env, 'api-keys', key.id)} className="group">
+                                    <ListCell rowLinkLabel={key.display_name}>
+                                        <span className="inline-flex items-center gap-1.5">
+                                            <span className="type-text-regular-xs text-text-default">{key.display_name}</span>
+                                            <ExpiryBadge expiry={getApiKeyExpiry(key.expires_at)} />
+                                        </span>
                                     </ListCell>
                                     <ListCell>
                                         <span className="inline-flex items-center gap-1 type-code-regular-xs text-text-secondary">
                                             …{key.secret.slice(-4)}
                                             {canReadSecret && (
-                                                // Copying must not also open the key.
-                                                <span
-                                                    className="opacity-0 group-focus-within:opacity-100 group-hover:opacity-100"
-                                                    onClick={(e) => e.stopPropagation()}
-                                                    onKeyDown={(e) => e.stopPropagation()}
-                                                >
+                                                <span className="opacity-0 group-focus-within:opacity-100 group-hover:opacity-100">
                                                     <CopyButton value={key.secret} aria-label={`Copy API key for ${key.display_name}`} />
                                                 </span>
                                             )}
@@ -497,18 +571,19 @@ export const ApiKeys: React.FC<{ subPath?: string }> = ({ subPath }) => {
                                     <ListCell>
                                         <span className="type-text-regular-xs text-text-secondary">{accessLabel(renameLegacyScopes(key.scopes))}</span>
                                     </ListCell>
-                                    <ListCell>
-                                        <span className="type-code-regular-xs text-text-secondary" title={formatFullDate(key.created_at)}>
-                                            {formatShortDate(key.created_at)}
+                                    <ListCell title={allowedIpsLabel(key.allowed_ips, ipAllowlistAvailability).title}>
+                                        <span className="type-text-regular-xs text-text-secondary">
+                                            {allowedIpsLabel(key.allowed_ips, ipAllowlistAvailability).label}
                                         </span>
                                     </ListCell>
-                                    <ListCell>
-                                        <span className="type-text-regular-xs text-text-secondary" title={formatFullDate(key.last_used_at)}>
-                                            {formatRelativeTime(key.last_used_at)}
-                                        </span>
+                                    <ListCell title={formatFullDate(key.created_at)}>
+                                        <span className="type-code-regular-xs text-text-secondary">{formatShortDate(key.created_at)}</span>
+                                    </ListCell>
+                                    <ListCell title={formatFullDate(key.last_used_at)}>
+                                        <span className="type-text-regular-xs text-text-secondary">{formatRelativeTime(key.last_used_at)}</span>
                                     </ListCell>
                                     <TableCell className="w-8 px-3">
-                                        <ArrowRight className="size-3.5 text-icon-default opacity-0 group-focus-visible:opacity-100 group-hover:opacity-100" />
+                                        <ArrowRight className="pointer-events-none size-3.5 text-icon-default opacity-0 group-focus-within:opacity-100 group-hover:opacity-100" />
                                     </TableCell>
                                 </TableRow>
                             );

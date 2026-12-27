@@ -3,7 +3,8 @@ import path from 'node:path';
 
 import { expect, vi } from 'vitest';
 
-import { BASE_VARIANT, FunctionError } from '@nangohq/runner-sdk';
+import { BASE_VARIANT } from '@nangohq/runner-sdk';
+import { FunctionError } from '@nangohq/runner-sdk/errors';
 
 import { NangoSyncMock } from './utils.js';
 

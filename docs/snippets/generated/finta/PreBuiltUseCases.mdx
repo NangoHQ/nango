@@ -1,3 +1,44 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-accounts` | Make stored financial accounts available as replicated records, including active, closed and disconnected lifecycle states, balances, source identities and typed liability details. | [Sync](/guides/syncs/sync-functions) |
+| `sync-balance-history` | Make stored daily account balance snapshots available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-bank-connections` | Make stored bank connections available as replicated records, including disabled connections, provider diagnostics and available reconnection URLs. | [Sync](/guides/syncs/sync-functions) |
+| `sync-categories` | Make stored transaction categories available as replicated records with group references and provider identities. | [Sync](/guides/syncs/sync-functions) |
+| `sync-category-groups` | Make the user's category groups available as replicated reference records, including explicit display-order values. | [Sync](/guides/syncs/sync-functions) |
+| `sync-holdings` | Make stored investment holdings available as replicated records, including active and sold positions. | [Sync](/guides/syncs/sync-functions) |
+| `sync-investment-transactions` | Make stored investment activity available as replicated records with account, security and provider references. | [Sync](/guides/syncs/sync-functions) |
+| `sync-securities` | Make securities referenced by the user's holdings or investment transactions available as replicated records, including stored prices, option terms and provider identities. | [Sync](/guides/syncs/sync-functions) |
+| `sync-transaction-rules` | Make the user's active and archived transaction rules available as replicated records, preserving their conditions, outcomes, account restrictions, and lifecycle timestamps. | [Sync](/guides/syncs/sync-functions) |
+| `sync-transactions` | Make stored transactions accessible to the connection available as replicated records, including pending, posted, deleted, and rule-hidden transactions. | [Sync](/guides/syncs/sync-functions) |
+| `archive-manual-account` | Soft-close a manual account while preserving its transactions and balance history. | [Tool](/guides/tools/customize-tools) |
+| `archive-transaction-rule` | Archive a transaction rule so that it no longer runs, while retaining the rule for inspection. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-categories` | Update up to 250 categories in one call, returning Finta's aggregate updated count. Unknown and Mercury read-only IDs are skipped. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-transactions` | Set or clear transaction categories for up to 250 transactions in one native batch request, returning the provider's aggregate updated count. | [Tool](/guides/tools/customize-tools) |
+| `create-category` | Create a manual transaction category, optionally reusing or creating a group by name. | [Tool](/guides/tools/customize-tools) |
+| `create-category-group` | Create a uniquely named category group with an optional explicit display order. | [Tool](/guides/tools/customize-tools) |
+| `create-manual-account` | Create a manually tracked financial account, including a credit, student-loan, or mortgage liability. | [Tool](/guides/tools/customize-tools) |
+| `create-transaction-rule` | Create a rule that matches stored transactions and assigns a category, changes merchant names, or hides matching transactions. Account restrictions of the connection apply. | [Tool](/guides/tools/customize-tools) |
+| `delete-category` | Delete a manual category and leave its assigned transactions uncategorized. | [Tool](/guides/tools/customize-tools) |
+| `delete-category-group` | Delete a category group while retaining its categories and making them ungrouped. | [Tool](/guides/tools/customize-tools) |
+| `get-account` | Get one stored financial account by its Finta ID, including balances, lifecycle, and liability details. | [Tool](/guides/tools/customize-tools) |
+| `get-api-health` | Get Finta's public API health status and health-check timestamp without account authentication. | [Tool](/guides/tools/customize-tools) |
+| `get-current-user` | Get the API user's identity, email, and storage-mode setting for integration setup checks. | [Tool](/guides/tools/customize-tools) |
+| `get-security` | Get one stored security by Finta security ID from the user's referenced security universe. | [Tool](/guides/tools/customize-tools) |
+| `get-transaction-rule` | Get one active or archived transaction rule by its identifier. | [Tool](/guides/tools/customize-tools) |
+| `list-accounts` | List stored financial accounts, optionally filtered by connection, lifecycle, or account type. This does not refresh data from banks. | [Tool](/guides/tools/customize-tools) |
+| `list-balance-history` | List one page of stored daily balance snapshots for all accounts or a selected account and connection. | [Tool](/guides/tools/customize-tools) |
+| `list-bank-connections` | List stored bank connections, including lifecycle, provider errors and available reconnection links. | [Tool](/guides/tools/customize-tools) |
+| `list-categories` | List stored transaction categories with their group references and source identities. | [Tool](/guides/tools/customize-tools) |
+| `list-category-groups` | List one page of the user's category groups in display order. | [Tool](/guides/tools/customize-tools) |
+| `list-holdings` | List stored investment holdings with optional account, connection, security and lifecycle filters. | [Tool](/guides/tools/customize-tools) |
+| `list-investment-transactions` | List one page of stored investment activity, optionally restricted by account, connection, security and inclusive dates. | [Tool](/guides/tools/customize-tools) |
+| `list-securities` | List securities referenced by the user's holdings or investment transactions, including stored prices and option details. | [Tool](/guides/tools/customize-tools) |
+| `list-transaction-rules` | List the connected user's transaction rules, optionally including archived rules. | [Tool](/guides/tools/customize-tools) |
+| `list-transactions` | List one page of stored transactions, optionally filtered by bank connection, account, category, status, posted dates, and hidden-state inclusion. | [Tool](/guides/tools/customize-tools) |
+| `update-category` | Partially update a category's name, group, or description. Mercury categories are read-only; Plaid edits persist across future syncs. | [Tool](/guides/tools/customize-tools) |
+| `update-category-group` | Rename a category group or change its display order. Renaming also updates the group name on every member category. | [Tool](/guides/tools/customize-tools) |
+| `update-manual-account` | Partially update a manually tracked account's name, classification, balances, or liability information. Bank-synced accounts are read-only. | [Tool](/guides/tools/customize-tools) |
+| `update-transaction` | Set or clear the category of one stored transaction. Other transaction fields are not editable through this tool. | [Tool](/guides/tools/customize-tools) |
+| `update-transactions-with-rules` | Apply all active rules, or a selected set of rules, to stored transactions in accounts accessible to the connection. | [Tool](/guides/tools/customize-tools) |

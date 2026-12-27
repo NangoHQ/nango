@@ -1,3 +1,33 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-contact-tags` | Make the account's contact tags available as records containing their names, descriptions and deletion-blocked flags. | [Sync](/guides/syncs/sync-functions) |
+| `sync-custom-fields` | Custom-field identities, full names, labels, descriptions, business/widget types, and required flags. | [Sync](/guides/syncs/sync-functions) |
+| `sync-users` | Make the account-user directory available as records containing profile information, configured timezone and language, roles, and available creation and modification instants. | [Sync](/guides/syncs/sync-functions) |
+| `add-contact-to-campaign` | Add a new or existing contact through a campaign API trigger, potentially overwriting matched profile fields. | [Tool](/guides/tools/customize-tools) |
+| `add-tag-to-contact` | Add one existing tag without replacing other contact tags. | [Tool](/guides/tools/customize-tools) |
+| `batch-add-tags-to-contact` | Add up to 50 existing tags to one contact, preserving other membership. | [Tool](/guides/tools/customize-tools) |
+| `batch-create-contacts` | Create or merge up to 50 email-addressed contacts, retaining native partial failures. | [Tool](/guides/tools/customize-tools) |
+| `batch-delete-contact-comments` | Delete up to 50 comments from one contact in a native request. | [Tool](/guides/tools/customize-tools) |
+| `batch-remove-tags-from-contact` | Remove up to 50 tag associations from one contact without deleting tags. | [Tool](/guides/tools/customize-tools) |
+| `create-contact` | Create a contact from email or full address with native duplicate merging and optional form-abuse protection. | [Tool](/guides/tools/customize-tools) |
+| `create-contact-comment` | Create a text comment on a contact. | [Tool](/guides/tools/customize-tools) |
+| `create-custom-field` | Create text, selection, date, numeric, confirmation-checkbox, or URL custom fields with type-specific settings. | [Tool](/guides/tools/customize-tools) |
+| `delete-contact` | Delete a contact by ID; recovery and retention behavior are unspecified. | [Tool](/guides/tools/customize-tools) |
+| `delete-contact-comment` | Delete one comment without deleting its contact; no recovery operation is documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-custom-field-permanently` | Irreversibly delete a custom field and all its stored data. | [Tool](/guides/tools/customize-tools) |
+| `get-contact` | Get a contact's identity, communication details, ownership, tags, and custom values by ID. | [Tool](/guides/tools/customize-tools) |
+| `get-contact-tag` | Retrieve one contact tag by its ID or name, including its description and deletion-blocked flag. | [Tool](/guides/tools/customize-tools) |
+| `get-custom-field` | Get a definition by its identifier or full unique name. | [Tool](/guides/tools/customize-tools) |
+| `get-user` | Retrieve a Quentn account user by ID or email, including profile information, roles and available creation and modification times. | [Tool](/guides/tools/customize-tools) |
+| `list-contact-tags` | Return one page of contact tags, including descriptions and deletion-blocked flags. | [Tool](/guides/tools/customize-tools) |
+| `list-custom-fields` | List custom-field identities, labels, types, and required flags. | [Tool](/guides/tools/customize-tools) |
+| `list-tags-for-contact` | List tag membership with tag names/descriptions for one contact. | [Tool](/guides/tools/customize-tools) |
+| `list-users` | Return one page of account users ordered by user ID, including available profile information and roles. | [Tool](/guides/tools/customize-tools) |
+| `remove-tag-from-contact` | Remove one association without deleting the tag definition. | [Tool](/guides/tools/customize-tools) |
+| `search-contacts-by-email` | Find contacts matching a primary email, preserving multiple matches. | [Tool](/guides/tools/customize-tools) |
+| `update-contact` | Partially update a known contact's profile, consent, ownership, tags, and custom values. | [Tool](/guides/tools/customize-tools) |
+| `update-contact-comment` | Replace an existing contact comment's complete text. | [Tool](/guides/tools/customize-tools) |
+| `update-contact-tag` | Modify a contact tag's name, description, or both while retaining its identity. Omitted fields are left unchanged. | [Tool](/guides/tools/customize-tools) |
+| `update-contact-tags` | Replace a contact's entire tag membership using the deprecated replacement operation. | [Tool](/guides/tools/customize-tools) |

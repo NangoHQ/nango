@@ -1998,7 +1998,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/google-analytics/syncs/accounts/6344a2e841ea51c272ebf13b10ea0bc38264ca1b22dda72bb59c3dd076925a99.cjs",
+                "ts": "templates-zero/google-analytics/syncs/accounts/6344a2e841ea51c272ebf13b10ea0bc38264ca1b22dda72bb59c3dd076925a99.ts"
+            }
         },
         {
             "type": "sync",
@@ -2075,7 +2079,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/google-analytics/syncs/audiences/e8bbcdd2d3ec89ab9c749892595adeab72fc426aa8613601ff55db69d1238b61.cjs",
+                "ts": "templates-zero/google-analytics/syncs/audiences/e8bbcdd2d3ec89ab9c749892595adeab72fc426aa8613601ff55db69d1238b61.ts"
+            }
         },
         {
             "type": "sync",
@@ -2151,7 +2159,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/google-analytics/syncs/conversion-events/0d50357d539472310a95734688b005e4468749c1d19f2acf19841365de589775.cjs",
+                "ts": "templates-zero/google-analytics/syncs/conversion-events/0d50357d539472310a95734688b005e4468749c1d19f2acf19841365de589775.ts"
+            }
         },
         {
             "type": "sync",
@@ -2228,7 +2240,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/google-analytics/syncs/data-streams/a0e7eb930e98bffab2dd166821742b915a3430b98c3f354ab8c203ce632768c8.cjs",
+                "ts": "templates-zero/google-analytics/syncs/data-streams/a0e7eb930e98bffab2dd166821742b915a3430b98c3f354ab8c203ce632768c8.ts"
+            }
         },
         {
             "type": "sync",
@@ -2301,7 +2317,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/google-analytics/syncs/properties/0a6eb40e86fcb8c9ea6e2618664ef468601381ea2ccc4ec11d5a29157f3a9301.cjs",
+                "ts": "templates-zero/google-analytics/syncs/properties/0a6eb40e86fcb8c9ea6e2618664ef468601381ea2ccc4ec11d5a29157f3a9301.ts"
+            }
         }
     ],
     "onEventScripts": {

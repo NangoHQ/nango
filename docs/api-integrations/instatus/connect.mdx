@@ -1,0 +1,41 @@
+---
+title: 'Instatus - How do I link my account?'
+sidebarTitle: 'Instatus'
+---
+
+## Overview
+
+To authenticate with Instatus, you need:
+
+1. **API Key** - An Instatus API key that lets Nango call the Instatus API on behalf of your account.
+
+This guide will show you how to create one.
+
+### Prerequisites
+
+- An Instatus account. API access is included on all plans, including the free plan; you can sign up at [dashboard.instatus.com](https://dashboard.instatus.com/onboarding).
+
+### Step 1: Create an API key
+
+1. Log in to the Instatus dashboard and open [Developer](https://dashboard.instatus.com/developer).
+2. Click **Create key**.
+
+<img src="/api-integrations/instatus/developer_create_key.png" alt="Instatus Developer page with the Create key button"/>
+
+3. Enter a name for the key (for example, `nango`) and choose its **Role**. Open **More options** to set the key's **Access** (**View and change** or **View only**), projects and expiry, then click **Create key**.
+
+<img src="/api-integrations/instatus/new_api_key_form.png" alt="New API key form in Instatus with the name, role, access, projects and expiry fields"/>
+
+4. Click **Copy key**. Copy it now: Instatus shows the key only once.
+
+<img src="/api-integrations/instatus/api_key_created.png" alt="New Instatus API key with the Copy key button and a note that it won't be shown again"/>
+
+### Step 2: Enter your API key in the Connect UI
+
+1. Open the form where you need to authenticate with Instatus.
+2. Enter your **API Key** in the designated field.
+3. Submit the form, and you should be successfully authenticated.
+
+<img src="/api-integrations/instatus/form.png" alt="Instatus connection form in Nango's Connect UI" style={{maxWidth: "450px" }}/>
+
+You are now connected to Instatus.

@@ -27,6 +27,8 @@ vi.mock('../../../services/agentSessionToolSearch.service.js', async (importOrig
     findActionInputs
 }));
 
+vi.mock('../../../services/agentGettingStarted.service.js', () => ({ recordToolCall: () => Promise.resolve() }));
+
 const DRAFT_07 = 'http://json-schema.org/draft-07/schema#';
 
 const OPEN_INPUT_SCHEMA = directCallInputSchema(undefined);

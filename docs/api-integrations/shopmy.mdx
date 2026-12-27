@@ -1,0 +1,84 @@
+---
+title: 'ShopMy'
+sidebarTitle: 'ShopMy'
+description: 'Integrate your application with the ShopMy API'
+---
+
+## 🚀 Quickstart
+
+Connect to ShopMy with Nango and see data flow in 2 minutes.
+
+<Steps>
+    <Step id="create-integration" title="Create the integration">
+    In Nango ([free signup](https://app.nango.dev)), go to **Integrations** -> _Configure New Integration_ -> _ShopMy_.
+    </Step>
+    <Step id="authorize-shopmy" title="Authorize ShopMy">
+    Go to **Connections** -> _Add Test Connection_ -> _Authorize_, then enter your brand domain and ShopMy Developer Key. Later, you'll let your users do the same directly from your app.
+    </Step>
+    <Step id="call-shopmy-api" title="Call the ShopMy API">
+    Let's make your first request to the ShopMy API to fetch your brand's latest orders. Replace the placeholders below with your [Environment API key](/reference/backend/http-api/api-keys), integration ID, connection ID, and the brand domain of the connection:
+    <Tabs>
+        <Tab title="cURL">
+
+            ```bash
+            curl -X POST "https://api.nango.dev/proxy/v1/Partners/OrderReport" \
+              -H "Authorization: Bearer <NANGO-API-KEY>" \
+              -H "Provider-Config-Key: <INTEGRATION-ID>" \
+              -H "Connection-Id: <CONNECTION-ID>" \
+              -H "Content-Type: application/json" \
+              -d '{"domain": "<BRAND-DOMAIN>", "limit": 10}'
+            ```
+
+        </Tab>
+
+        <Tab title="Node">
+
+        Install Nango's backend SDK with `npm i @nangohq/node`. Then run:
+
+        ```typescript
+        import { Nango } from '@nangohq/node';
+
+        const nango = new Nango({ apiKey: '<NANGO-API-KEY>' });
+
+        const res = await nango.post({
+            endpoint: '/v1/Partners/OrderReport',
+            providerConfigKey: '<INTEGRATION-ID>',
+            connectionId: '<CONNECTION-ID>',
+            data: { domain: '<BRAND-DOMAIN>', limit: 10 }
+        });
+
+        console.log(res.data);
+        ```
+        </Tab>
+    </Tabs>
+
+    Or fetch credentials with the [Node SDK](/reference/backend/backend-sdk/node#get-a-connection-with-credentials) or [API](/reference/backend/http-api/connections/get).
+
+    ✅ You're connected! Check the **Logs** tab in Nango to inspect requests.
+    </Step>
+
+    <Step id="implement-in-app" title="Implement Nango in your app">
+        Follow our [quickstart](/getting-started/quickstart) to integrate Nango in your app.
+    </Step>
+</Steps>
+
+## 📚 ShopMy integration guides
+
+- [How do I link my account?](/api-integrations/shopmy/connect)  
+Find your brand domain and copy your Developer Key to connect your ShopMy brand account.
+
+Official docs: [ShopMy API documentation](https://docs.shopmy.us/reference/getting-started-with-your-api)
+
+## 🧩 Pre-built syncs & tools for ShopMy
+
+Explore Nango-provided tools in your dashboard. Extend and customize them to fit your needs.
+
+import PreBuiltUseCases from "/snippets/generated/shopmy/PreBuiltUseCases.mdx"
+
+<PreBuiltUseCases />
+
+## API gotchas
+
+- Nango stores the brand domain as `domain` in the connection's `connection_config` but adds it to no request: read it from there and send it as `domain` in the JSON body of `POST /v1/Partners/OrderReport`.
+
+---

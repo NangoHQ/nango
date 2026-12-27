@@ -1,3 +1,67 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-alerts` | Make Auvik alert-history records available with detection time, dismissal and dispatch state, related entities, and external ticket references. | [Sync](/guides/syncs/sync-functions) |
+| `sync-asm-applications` | Make discovered SaaS application identities, risk/configuration state, activity counts, publisher information, and related details available for ASM clients. | [Sync](/guides/syncs/sync-functions) |
+| `sync-asm-clients` | Make SaaS Management client identities, external references, addition instants, and provider-reported totals available. | [Sync](/guides/syncs/sync-functions) |
+| `sync-asm-licenses` | Make discovered SaaS application license assignments, utilization metadata, integration update instants, and associated discovered users available. License data requires configured SaaS Ops integrations. | [Sync](/guides/syncs/sync-functions) |
+| `sync-asm-security-logs` | Make ASM security-log identities, credential categories, addition instants, and related client/user/application references available. | [Sync](/guides/syncs/sync-functions) |
+| `sync-asm-tags` | Make ASM application tag identities, names, and client/application references available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-asm-users` | Make monitored ASM user identities, account state, credential identifiers, addition instants, and associated applications available. | [Sync](/guides/syncs/sync-functions) |
+| `sync-client-usage` | Make client billing usage records available for an explicitly configured calendar-date range and optional client selection. Each record includes client and device rollups, subordinate usage summaries, and available ASM and monitoring usage. | [Sync](/guides/syncs/sync-functions) |
+| `sync-components` | Make discovered hardware component identities, health, modification instants, and parent-device references available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-device-configurations` | Make configuration-backup metadata available, including backup instants, running state, and owning device references. Records do not include configuration file contents. | [Sync](/guides/syncs/sync-functions) |
+| `sync-device-usage` | Make detailed device billing usage available for the billable devices represented under a configured client selection and calendar-date range. Records contain period totals, averages, client-tier breakdowns and owning-client detail where available. | [Sync](/guides/syncs/sync-functions) |
+| `sync-devices` | Make discovered device inventory available with hardware/software identity, network membership, online state, and last-modified and last-seen instants. | [Sync](/guides/syncs/sync-functions) |
+| `sync-entity-audits` | A dataset of accessible entity audit records, including action state, user, timing, device association, and tenant ownership. | [Sync](/guides/syncs/sync-functions) |
+| `sync-entity-notes` | A dataset of accessible notes and their related entities, content, editors, and modification instants. | [Sync](/guides/syncs/sync-functions) |
+| `sync-interfaces` | A dataset of discovered interfaces with addressing, administrative and operational states, speed, and topology IDs. | [Sync](/guides/syncs/sync-functions) |
+| `sync-networks` | A dataset of discovered networks, device membership, scan configuration, collector assignments, and scan exclusions. | [Sync](/guides/syncs/sync-functions) |
+| `sync-oid-statistics` | A dataset of the last recorded numeric values of monitored device OIDs, with device and tenant identity. | [Sync](/guides/syncs/sync-functions) |
+| `sync-snmp-poller-settings` | A dataset of configured SNMP poller settings, including OIDs, value types, usage, protocol, and tenant ownership. | [Sync](/guides/syncs/sync-functions) |
+| `sync-tenants` | A dataset of tenants associated with the connection's main account, including account status, address, subscription details, and authorization references. | [Sync](/guides/syncs/sync-functions) |
+| `dismiss-alert` | Dismiss a specific alert that Auvik has triggered. This changes alert state; it does not promise to resolve the underlying network condition. | [Tool](/guides/tools/customize-tools) |
+| `get-alert` | Get the history information for one known Auvik alert. | [Tool](/guides/tools/customize-tools) |
+| `get-client-usage` | Get one client tenant's billing usage for a calendar-date range, including its children where Auvik supplies rolled-up usage. | [Tool](/guides/tools/customize-tools) |
+| `get-component` | Get one discovered hardware component and its health and parent-device references. | [Tool](/guides/tools/customize-tools) |
+| `get-device` | Get one device's inventory information, discovery details, type-specific extended details, lifecycle information, or warranty information. | [Tool](/guides/tools/customize-tools) |
+| `get-device-configuration` | Get one device configuration's backup metadata and device reference, without configuration file contents. | [Tool](/guides/tools/customize-tools) |
+| `get-device-usage` | Get a device's billable usage over a calendar-date range, including total and average device-days, billing-tier breakdowns, and its owning client where provided. | [Tool](/guides/tools/customize-tools) |
+| `get-entity-audit` | Get one audited remote-access action by its opaque audit ID. | [Tool](/guides/tools/customize-tools) |
+| `get-entity-note` | Get the content, associated entity, and modification details of one note. | [Tool](/guides/tools/customize-tools) |
+| `get-interface` | Get a discovered interface's addressing, state, speed, and topology relationships. | [Tool](/guides/tools/customize-tools) |
+| `get-network` | Get one discovered network and optionally its collector and scan-exclusion details. | [Tool](/guides/tools/customize-tools) |
+| `get-network-details` | Get one network's collector assignments, public/private scope, and scan exclusions without requiring its info record. | [Tool](/guides/tools/customize-tools) |
+| `get-snmp-poller-setting` | Get one configured SNMP poller setting's OID, value type, usage, and protocol. | [Tool](/guides/tools/customize-tools) |
+| `get-tenant` | Get account status, address, subscription, and authorization details for one tenant. Auvik documents Client Management edit permission for this read. | [Tool](/guides/tools/customize-tools) |
+| `list-alerts` | List one page of alerts triggered by Auvik, optionally filtered by tenant, severity, status, entity, and detection time. | [Tool](/guides/tools/customize-tools) |
+| `list-asm-applications` | List one page of discovered SaaS applications for an ASM client, with optional users, breaches, contracts, publisher, or access details. | [Tool](/guides/tools/customize-tools) |
+| `list-asm-clients` | List one page of SaaS Management clients and optional user and breach totals. | [Tool](/guides/tools/customize-tools) |
+| `list-asm-licenses` | List one page of discovered SaaS application licenses, assigned emails, utilization metadata, and discovered-user references. The application's SaaS Ops integration must be configured. | [Tool](/guides/tools/customize-tools) |
+| `list-asm-security-logs` | List one page of a client's SaaS Management security-log records, with optional user or application details. | [Tool](/guides/tools/customize-tools) |
+| `list-asm-tags` | List one page of SaaS Management application tags for a client, optionally restricted to one application. | [Tool](/guides/tools/customize-tools) |
+| `list-asm-users` | List one page of monitored SaaS Management users and their associated applications for an ASM client. | [Tool](/guides/tools/customize-tools) |
+| `list-client-usage` | List client billing usage for a calendar-date range, optionally restricted to particular client tenants. Includes client and device rollups, child-client and device summaries, ASM usage, and monitored endpoint counts where available. | [Tool](/guides/tools/customize-tools) |
+| `list-component-statistics` | List one page of component measurements for a component kind, supported metric, reporting period, and aggregation interval. | [Tool](/guides/tools/customize-tools) |
+| `list-components` | List one page of discovered hardware components, optionally selected by parent device, status, tenant, or modification time. | [Tool](/guides/tools/customize-tools) |
+| `list-device-availability-statistics` | List one page of device uptime or outage measurements, optionally omitting periods before first discovery. | [Tool](/guides/tools/customize-tools) |
+| `list-device-configurations` | List one page of device configuration-backup metadata, including backup time and whether each configuration is running. This does not return configuration file contents. | [Tool](/guides/tools/customize-tools) |
+| `list-device-statistics` | List one page of device bandwidth, utilization, or packet measurements over a reporting period. | [Tool](/guides/tools/customize-tools) |
+| `list-device-usage` | List the billable device usage summaries supplied under one client for a calendar-date range. This is a billing list, not an inventory of all monitored devices. | [Tool](/guides/tools/customize-tools) |
+| `list-devices` | List one page of devices using an inventory, discovery-details, extended-details, lifecycle, or warranty view and that view's native filters. | [Tool](/guides/tools/customize-tools) |
+| `list-entity-audits` | List one page of audited remote-access actions, optionally filtered by user, category, status, tenant, or modification time. | [Tool](/guides/tools/customize-tools) |
+| `list-entity-notes` | List one page of notes attached to devices, networks, interfaces, or root entities. | [Tool](/guides/tools/customize-tools) |
+| `list-interface-statistics` | List one page of interface bandwidth, utilization, loss, discard, or packet measurements for a reporting period. | [Tool](/guides/tools/customize-tools) |
+| `list-interfaces` | List one page of discovered device interfaces, status, addressing, and topology associations. | [Tool](/guides/tools/customize-tools) |
+| `list-network-details` | List one page of network collector assignments and scan exclusions, including filtering by private/public scope. | [Tool](/guides/tools/customize-tools) |
+| `list-networks` | List one page of discovered networks and their devices, optionally including collector and scan-exclusion details. | [Tool](/guides/tools/customize-tools) |
+| `list-numeric-snmp-poller-history` | List one page of numeric SNMP poller history for a reporting period and interval. | [Tool](/guides/tools/customize-tools) |
+| `list-oid-statistics` | List one page of the last recorded values of monitored device OIDs. | [Tool](/guides/tools/customize-tools) |
+| `list-service-statistics` | List one page of service ping statistics, retaining the separate measurements for each checked endpoint. | [Tool](/guides/tools/customize-tools) |
+| `list-snmp-poller-setting-devices` | List one page of devices to which a specified SNMP poller setting applies. | [Tool](/guides/tools/customize-tools) |
+| `list-snmp-poller-settings` | List one page of configured SNMP poller settings and their OIDs, value types, and usage. | [Tool](/guides/tools/customize-tools) |
+| `list-string-snmp-poller-history` | List one page of string SNMP poller history, either all reported values or only value changes. | [Tool](/guides/tools/customize-tools) |
+| `list-tenant-details` | List account, address, subscription, and authorization details for tenants associated with the connection's main Auvik account. | [Tool](/guides/tools/customize-tools) |
+| `list-tenants` | List the tenants accessible to the connected Auvik user, including domain prefixes and parent relationships. | [Tool](/guides/tools/customize-tools) |
+| `verify-credentials` | Check whether the credentials on the current Auvik connection are accepted. | [Tool](/guides/tools/customize-tools) |

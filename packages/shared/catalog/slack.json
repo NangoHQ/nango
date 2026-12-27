@@ -5287,7 +5287,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/slack/syncs/channels/5e44340608ae0b61d2f332bd66537656566e837bf77a958f3c08a1455c8f0fb3.cjs",
+                "ts": "templates-zero/slack/syncs/channels/5e44340608ae0b61d2f332bd66537656566e837bf77a958f3c08a1455c8f0fb3.ts"
+            }
         },
         {
             "type": "sync",
@@ -5440,7 +5444,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/slack/syncs/conversations/81b07a5f8fadac11a31aa67c89e492aa1e86f0434edc6365de7cd83adbe2f0da.cjs",
+                "ts": "templates-zero/slack/syncs/conversations/81b07a5f8fadac11a31aa67c89e492aa1e86f0434edc6365de7cd83adbe2f0da.ts"
+            }
         },
         {
             "type": "sync",
@@ -5563,7 +5571,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/slack/syncs/messages-received/d5df1e8cd66071ab8a926b7265061bfcbcaa8cc283e2c090dc42a346d718524a.cjs",
+                "ts": "templates-zero/slack/syncs/messages-received/d5df1e8cd66071ab8a926b7265061bfcbcaa8cc283e2c090dc42a346d718524a.ts"
+            }
         },
         {
             "type": "sync",
@@ -5644,7 +5656,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/slack/syncs/users/36f6133b60f5a228dd624124ec7f30aeddd687a2cd0ad71333608df238f0031c.cjs",
+                "ts": "templates-zero/slack/syncs/users/36f6133b60f5a228dd624124ec7f30aeddd687a2cd0ad71333608df238f0031c.ts"
+            }
         }
     ],
     "onEventScripts": {

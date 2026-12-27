@@ -1,7 +1,9 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { productTracking, withProductTrackingContext } from '@nangohq/shared';
+import { productTracking, pubsub, withProductTrackingContext } from '@nangohq/shared';
+import { Ok } from '@nangohq/utils';
 
+import * as toolSearchService from '../../../../services/agentSessionToolSearch.service.js';
 import { toolSearchTool } from './search.js';
 
 import type { AgentSessionMcpContext } from '../sessionTool.js';
@@ -66,5 +68,42 @@ describe('toolSearchTool analytics', () => {
         await searchInRequest({ query: 'list calendar events', goal: 'find a free slot for the meeting' });
 
         expect(onlyEvent().properties).toMatchObject({ error_code: 'invalid_input', invalid_arguments: 'queries: invalid_type, query: unrecognized_key' });
+    });
+});
+
+describe('toolSearchTool usage', () => {
+    afterEach(() => {
+        vi.restoreAllMocks();
+    });
+
+    it('records a search as a meta tool call with no integration', async () => {
+        const publish = vi.spyOn(pubsub.publisher, 'publish').mockResolvedValue(Ok(undefined));
+        vi.spyOn(toolSearchService, 'searchSessionTools').mockResolvedValue({} as Awaited<ReturnType<typeof toolSearchService.searchSessionTools>>);
+
+        await toolSearchTool.handler({ queries: ['list calendar events'], goal: 'find a free slot for the meeting' }, context());
+
+        expect(publish).toHaveBeenCalledExactlyOnceWith({
+            subject: 'usage',
+            type: 'usage.tool_calls',
+            payload: {
+                value: 1,
+                properties: {
+                    accountId: 1,
+                    environmentId: 42,
+                    environmentName: 'dev',
+                    integrationId: '',
+                    connectionId: '',
+                    toolName: 'nango_tool_search'
+                }
+            }
+        });
+    });
+
+    it('records nothing when the arguments are invalid', async () => {
+        const publish = vi.spyOn(pubsub.publisher, 'publish').mockResolvedValue(Ok(undefined));
+
+        await toolSearchTool.handler({ queries: ['list calendar events'] }, context());
+
+        expect(publish).not.toHaveBeenCalled();
     });
 });

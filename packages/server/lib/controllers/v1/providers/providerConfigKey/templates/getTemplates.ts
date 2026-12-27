@@ -1,7 +1,7 @@
 import { errorManager } from '@nangohq/shared';
 import { requireEmptyQuery, zodErrorToHTTP } from '@nangohq/utils';
 
-import { providerTemplatesToApi } from '../../../../../formatters/provider.js';
+import { dashboardProviderTemplatesToApi } from '../../../../../formatters/provider.js';
 import providerService from '../../../../../services/provider.service.js';
 import { asyncWrapper } from '../../../../../utils/asyncWrapper.js';
 import { validationParams } from '../../getProvider.js';
@@ -28,5 +28,5 @@ export const getProviderTemplates = asyncWrapper<GetProviderTemplates>((req, res
         return;
     }
 
-    res.status(200).send({ data: providerTemplatesToApi(result.value) });
+    res.status(200).send({ data: dashboardProviderTemplatesToApi(result.value) });
 });

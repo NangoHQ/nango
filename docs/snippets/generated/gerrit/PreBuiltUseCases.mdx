@@ -1,3 +1,87 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-account-emails` | Make configured email addresses and verification flags available for selected accounts. Reading another user's addresses requires ModifyAccount. | [Sync](/guides/syncs/sync-functions) |
+| `sync-accounts` | Make visible accounts matching a configured Gerrit account query available as identity and state records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-branches` | Make visible branch and special-ref records available for selected projects, including targets, delete permissions, and external links. | [Sync](/guides/syncs/sync-functions) |
+| `sync-change-attention-sets` | Make attention-set membership records available for selected changes, preserving update reasons, responsible accounts, and timestamps. | [Sync](/guides/syncs/sync-functions) |
+| `sync-change-messages` | Make message records available for selected changes, including authorship, patch-set context, tags, and referenced accounts. | [Sync](/guides/syncs/sync-functions) |
+| `sync-changes` | Make visible Gerrit changes available as records with identity, ownership, target branch, lifecycle, review readiness, hashtags and exact creation/update instants. | [Sync](/guides/syncs/sync-functions) |
+| `sync-group-members` | Make direct account memberships of accessible Gerrit internal groups available as association records. Does not represent transitive or external-directory membership. | [Sync](/guides/syncs/sync-functions) |
+| `sync-groups` | Make accessible Gerrit group metadata available, including internal and known external group identities, ownership and visibility. | [Sync](/guides/syncs/sync-functions) |
+| `sync-projects` | Make accessible project identity, description, lifecycle, and inheritance records available as a replicated dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-revision-comments` | Make published file and inline comments for a configured change revision available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-revisions` | Make patch-set metadata for one configured change available as revision records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-tags` | Make tag records for one configured project available, preserving annotation content and target identity. | [Sync](/guides/syncs/sync-functions) |
+| `abandon-change` | Abandon a review change, clear its attention set, and optionally add a review comment and choose email recipients. | [Tool](/guides/tools/customize-tools) |
+| `activate-account` | Set an existing account to active, including an already active account. Requires account-modification authority. | [Tool](/guides/tools/customize-tools) |
+| `add-account-to-change-attention-set` | Request one eligible account's attention on a change, with a reason and caller-controlled notifications. | [Tool](/guides/tools/customize-tools) |
+| `add-change-reviewer` | Add an account or internal group's members as reviewers or CCs, or change an existing account's role. | [Tool](/guides/tools/customize-tools) |
+| `add-hashtags-to-change` | Associate one or more hashtags with a change without removing its other hashtags. | [Tool](/guides/tools/customize-tools) |
+| `add-member-to-group` | Add an existing Gerrit account as a direct member of an internal group. Existing membership also succeeds. | [Tool](/guides/tools/customize-tools) |
+| `batch-add-change-reviewers` | Add up to 20 reviewer or CC inputs to one change through Gerrit's native multi-reviewer review request. | [Tool](/guides/tools/customize-tools) |
+| `batch-search-changes` | Run up to five Gerrit change queries in one native multi-query request, returning one page per query. | [Tool](/guides/tools/customize-tools) |
+| `check-group-ownership` | Check whether a specified group is owned by the connected Gerrit user. | [Tool](/guides/tools/customize-tools) |
+| `cherry-pick-revision` | Apply a revision to a destination branch, creating a change or a new patch set on an existing open destination change with the same Change-Id. | [Tool](/guides/tools/customize-tools) |
+| `create-account` | Create an account with optional identity, group membership, SSH key, and authentication-token configuration. Requires account-creation authority; setting token values directly requires Gerrit administrator authority. | [Tool](/guides/tools/customize-tools) |
+| `create-branch` | Create a project branch at HEAD, a chosen revision, or a new empty initial commit, with optional reachability and plugin validation choices. | [Tool](/guides/tools/customize-tools) |
+| `create-change` | Create a code-review change, optionally applying a textual patch or merging a source revision. Requires upload-to-review permission; a supplied author additionally requires Forge Author. | [Tool](/guides/tools/customize-tools) |
+| `create-group` | Create a Gerrit internal group with optional initial ownership, visibility, UUID and members. | [Tool](/guides/tools/customize-tools) |
+| `create-project` | Create a Gerrit repository or permissions-only project with initial branches, owners, and project policy. Requires project-creation authority. | [Tool](/guides/tools/customize-tools) |
+| `create-tag` | Create a lightweight or annotated project tag, using the current user as tagger for annotations. Signed tag creation is not supported. | [Tool](/guides/tools/customize-tools) |
+| `deactivate-account` | Set an account to inactive without deleting its identity or review history. Requires account-modification authority. | [Tool](/guides/tools/customize-tools) |
+| `delete-branch` | Delete one project branch ref. This is not a recoverable trash operation and does not promise deletion of the referenced commit objects. | [Tool](/guides/tools/customize-tools) |
+| `delete-change` | Delete a Gerrit change. Owners need Delete Own Changes permission for new or abandoned changes; otherwise administrator authority is required. | [Tool](/guides/tools/customize-tools) |
+| `delete-group` | Delete a Gerrit internal group, subject to the caller's group-administration permissions. | [Tool](/guides/tools/customize-tools) |
+| `delete-tag` | Delete a tag ref from a project. Gerrit documents no restore operation for this deletion. | [Tool](/guides/tools/customize-tools) |
+| `get-account` | Get a visible account, optionally including its registration timestamp. | [Tool](/guides/tools/customize-tools) |
+| `get-branch` | Get a visible branch or special ref and its current target, including HEAD or the connected user's All-Users ref. | [Tool](/guides/tools/customize-tools) |
+| `get-change` | Get a visible change, optionally including review details or selecting a historical NoteDb state. | [Tool](/guides/tools/customize-tools) |
+| `get-change-attention-set` | Get the current attention-set members of a change, with update reasons and timestamps. | [Tool](/guides/tools/customize-tools) |
+| `get-change-hashtags` | Get the hashtags associated with one visible change. | [Tool](/guides/tools/customize-tools) |
+| `get-change-message` | Get one change message, preserving its author, delegated-author context, patch set, and embedded account references. | [Tool](/guides/tools/customize-tools) |
+| `get-group` | Get a Gerrit group, optionally including its direct members and directly included subgroups. | [Tool](/guides/tools/customize-tools) |
+| `get-project` | Get project identity, description, inheritance, lifecycle, labels, and available links. | [Tool](/guides/tools/customize-tools) |
+| `get-project-commit` | Get a visible commit in a Gerrit project, including message, parent commits and author/committer identities. | [Tool](/guides/tools/customize-tools) |
+| `get-revision` | Get a patch set's canonical commit identity, kind, ref and available fetch locations. | [Tool](/guides/tools/customize-tools) |
+| `get-revision-comment` | Get a published revision comment by its UUID, preserving location, reply context and resolution state. | [Tool](/guides/tools/customize-tools) |
+| `get-revision-commit` | Get a revision's parsed commit message, parent commits, author and committer identities. | [Tool](/guides/tools/customize-tools) |
+| `get-revision-file-content` | Get a revision file or parent file as ordinary text, or as exact bytes represented by base64 when binary content is needed. | [Tool](/guides/tools/customize-tools) |
+| `get-revision-file-diff` | Get a structured file diff with base, merge-parent, whitespace and intraline controls. | [Tool](/guides/tools/customize-tools) |
+| `get-revision-review` | Get review votes, permitted scores, reviewer/CC membership and removable reviewers for a revision. Gerrit returns labels for the current patch set even when an older revision is requested. | [Tool](/guides/tools/customize-tools) |
+| `get-tag` | Get a project tag, including annotated or signed tag content and tagger metadata. | [Tool](/guides/tools/customize-tools) |
+| `initialize-project` | Retry initialization of an existing repository after incomplete project creation. This is an administrative recovery task, not a general project update. | [Tool](/guides/tools/customize-tools) |
+| `list-account-emails` | List an account's configured email addresses, identifying its preferred and pending-confirmation addresses. Viewing another user's emails requires ModifyAccount. | [Tool](/guides/tools/customize-tools) |
+| `list-accounts` | Browse one page of visible active and inactive accounts without constructing an account query. | [Tool](/guides/tools/customize-tools) |
+| `list-branches` | List one page of visible project branches and special refs, optionally filtered by substring or regular expression. | [Tool](/guides/tools/customize-tools) |
+| `list-change-messages` | List a change's messages with detailed account information, patch-set context, and account references in the text. | [Tool](/guides/tools/customize-tools) |
+| `list-change-reviewers` | List the reviewers and their approvals for a known change. | [Tool](/guides/tools/customize-tools) |
+| `list-changes` | List one page of visible changes, optionally filtered by project and lifecycle status. | [Tool](/guides/tools/customize-tools) |
+| `list-group-members` | List members of an internal group, optionally including members of visible internal subgroups. | [Tool](/guides/tools/customize-tools) |
+| `list-groups` | List one page of accessible groups, with optional ownership and name filters. | [Tool](/guides/tools/customize-tools) |
+| `list-projects` | Browse one page of accessible projects, including optional name, branch, type, lifecycle, and inheritance filters. | [Tool](/guides/tools/customize-tools) |
+| `list-related-revision-changes` | List changes and commits that depend on, or are dependencies of, a revision. | [Tool](/guides/tools/customize-tools) |
+| `list-reviewed-revision-files` | List revision paths the connected user has marked reviewed. | [Tool](/guides/tools/customize-tools) |
+| `list-revision-comments` | List published file and inline comments on a revision, with directly usable paths, thread references and timestamps. | [Tool](/guides/tools/customize-tools) |
+| `list-revision-files` | List files changed by a revision, with optional comparison to another patch set or a merge parent. | [Tool](/guides/tools/customize-tools) |
+| `list-tags` | Browse one page of a project's tags with substring or regex filters and ref or creation-time ordering. | [Tool](/guides/tools/customize-tools) |
+| `mark-change-ready` | Mark a change ready for review, activate reviewer notifications and add reviewers to its attention set. Limited to the owner, project owners or site administrators. | [Tool](/guides/tools/customize-tools) |
+| `mark-change-work-in-progress` | Mark a change not ready for review and clear its attention set. Limited to the owner, project owners or site administrators. | [Tool](/guides/tools/customize-tools) |
+| `rebase-change` | Rebase a change into a new patch set, optionally changing its parent or retaining the uploader's identity. Requires rebase and patch-set creation permissions as applicable. | [Tool](/guides/tools/customize-tools) |
+| `remove-account-from-change-attention-set` | Remove one account's attention-set membership from a change, optionally recording a reason. | [Tool](/guides/tools/customize-tools) |
+| `remove-change-reviewer` | Remove a reviewer's association with a change, including attention-set membership and potentially approvals. Does not delete the account. | [Tool](/guides/tools/customize-tools) |
+| `remove-hashtags-from-change` | Remove specified hashtag associations from one change, leaving other hashtags unchanged. | [Tool](/guides/tools/customize-tools) |
+| `remove-member-from-group` | Remove an account's direct membership in a Gerrit internal group without deleting the account. | [Tool](/guides/tools/customize-tools) |
+| `restore-change` | Restore an abandoned change to the NEW review lifecycle, optionally adding a review comment. | [Tool](/guides/tools/customize-tools) |
+| `revert-change` | Create a new review change that reverts a merged change. Requires revert permission and upload permission on the destination. | [Tool](/guides/tools/customize-tools) |
+| `review-revision` | Post a review message, votes and inline comments on a revision, optionally publishing drafts, adjusting review readiness, and explicitly managing attention membership. | [Tool](/guides/tools/customize-tools) |
+| `search-accounts` | Find visible accounts using Gerrit's account query language, returning one page. | [Tool](/guides/tools/customize-tools) |
+| `search-changes` | Find visible changes using a Gerrit search expression and return one page. | [Tool](/guides/tools/customize-tools) |
+| `search-groups` | Search visible internal groups using Gerrit's group query language, one page at a time. | [Tool](/guides/tools/customize-tools) |
+| `search-projects` | Find one page of visible projects using Gerrit's project query language. | [Tool](/guides/tools/customize-tools) |
+| `search-revision-files` | Find modified or unmodified file paths containing a substring in a revision. | [Tool](/guides/tools/customize-tools) |
+| `submit-change` | Submit a change for merge, including dependent and configured whole-topic related changes. Can submit on behalf of another authorized user. | [Tool](/guides/tools/customize-tools) |
+| `suggest-accounts` | Find account suggestions for a typed substring, including visible identity and email information. | [Tool](/guides/tools/customize-tools) |
+| `suggest-change-reviewers` | Find eligible account or internal-group candidates for reviewer or CC membership on a change. | [Tool](/guides/tools/customize-tools) |
+| `suggest-groups` | Suggest group names for user-entered text, optionally using the current project as context. | [Tool](/guides/tools/customize-tools) |

@@ -7,9 +7,8 @@ import {
     startAuthorization,
     validateAuthorizationResponseIssuer
 } from '@modelcontextprotocol/client';
-import { OAuthClientInformationSchema, OAuthMetadataSchema } from '@modelcontextprotocol/core';
+import { OAuthMetadataSchema } from '@modelcontextprotocol/core';
 import simpleOauth2 from 'simple-oauth2';
-import * as uuid from 'uuid';
 
 import db from '@nangohq/database';
 import { getFlags } from '@nangohq/feature-flags';
@@ -50,6 +49,7 @@ import { handleValidateConnectionFailure, validateConnection } from '../hooks/co
 import {
     connectionCreated as connectionCreatedHook,
     connectionCreationFailed as connectionCreationFailedHook,
+    prepareConnectionCreatedWebhook,
     testConnectionCredentials
 } from '../hooks/hooks.js';
 import { getConnectSession } from '../services/connectSession.service.js';
@@ -250,7 +250,7 @@ class OAuthController {
                 callbackUrl: callbackUrl,
                 authMode: provider.auth_mode,
                 codeVerifier: crypto.randomBytes(24).toString('hex'),
-                id: uuid.v1(),
+                id: crypto.randomUUID(),
                 connectSessionId: connectSession ? connectSession.id : null,
                 connectionConfig,
                 webhookUrlOverride: resolveOutboundWebhookUrlOverride({ connectSession: isConnectSession ? connectSession : undefined }),
@@ -553,7 +553,14 @@ class OAuthController {
 
             connectionConfig = { ...connectionConfig, ...tokenMetadata };
 
-            const [updatedConnection] = await connectionService.upsertConnection({
+            const queueCreatedWebhook = await prepareConnectionCreatedWebhook({
+                account,
+                environment,
+                providerConfig: config,
+                auth_mode: 'OAUTH2_CC',
+                endUser: res.locals.endUser
+            });
+            const upsertParams: Parameters<typeof connectionService.upsertConnection>[1] = {
                 connectionId,
                 providerConfigKey,
                 parsedRawCredentials: credentials,
@@ -561,6 +568,11 @@ class OAuthController {
                 webhookUrlOverride,
                 environmentId: environment.id,
                 tags: connectSession?.tags
+            };
+            const [updatedConnection] = await db.knex.transaction(async (trx) => {
+                const upserted = await connectionService.upsertConnection(trx, upsertParams);
+                await queueCreatedWebhook?.(trx, upserted);
+                return upserted;
             });
 
             if (!updatedConnection) {
@@ -632,13 +644,15 @@ class OAuthController {
                 },
                 account,
                 config,
-                logContextGetter
+                logContextGetter,
+                { webhookQueued: Boolean(queueCreatedWebhook) }
             );
 
             metrics.increment(metrics.Types.AUTH_SUCCESS, 1, {
                 auth_mode: provider.auth_mode,
                 provider: config.provider,
-                providerConfigKey: config.unique_key
+                providerConfigKey: config.unique_key,
+                environmentId: environment.id
             });
 
             res.status(200).send({ providerConfigKey: providerConfigKey, connectionId: connectionId });
@@ -676,7 +690,8 @@ class OAuthController {
 
             metrics.increment(metrics.Types.AUTH_FAILURE, 1, {
                 auth_mode: 'OAUTH2_CC',
-                ...(config ? { provider: config.provider, providerConfigKey: config.unique_key } : {})
+                ...(config ? { provider: config.provider, providerConfigKey: config.unique_key } : {}),
+                environmentId: environment.id
             });
 
             if (err instanceof ConnectionCreationCappedError) {
@@ -1127,9 +1142,10 @@ class OAuthController {
                           .filter(Boolean)
                           .join(scopeSeparator);
 
+            const tokenEndpointAuthMethod = genericMcpClient.chooseMcpTokenEndpointAuthMethod(metadata);
             const clientMetadata: OAuthClientMetadata = {
                 redirect_uris: [callbackUrl],
-                token_endpoint_auth_method: 'none',
+                token_endpoint_auth_method: tokenEndpointAuthMethod,
                 grant_types: ['authorization_code', 'refresh_token'],
                 response_types: ['code'],
                 client_name: config.custom?.['oauth_client_name'] || 'Nango Dynamic MCP Client',
@@ -1144,7 +1160,8 @@ class OAuthController {
             metrics.increment(metrics.Types.MCP_CLIENT_ID_METHOD, 1, {
                 method: clientIdMethod,
                 provider: config.provider,
-                providerConfigKey: config.unique_key
+                providerConfigKey: config.unique_key,
+                environmentId: environment.id
             });
             if (clientIdMethod === 'cimd' && cimdUrl) {
                 clientInformation = { client_id: cimdUrl };
@@ -1172,13 +1189,18 @@ class OAuthController {
                 ...(resource && { resource })
             });
 
+            // The client secret is kept out of oauth_client_info: it waits encrypted in the session, then the callback
+            // moves it to the encrypted credentials. A value passed in by the caller is dropped.
+            const { client_secret: clientSecret, ...publicClientInformation } = clientInformation;
+            const { mcp_oauth_client_secret: _callerClientSecret, ...sessionConnectionConfig } = session.connectionConfig;
             session.connectionConfig = {
-                ...session.connectionConfig,
+                ...sessionConnectionConfig,
                 oauth_metadata: JSON.stringify(metadata),
-                oauth_client_info: JSON.stringify(clientInformation),
+                oauth_client_info: JSON.stringify(publicClientInformation),
                 oauth_resource_url: resource?.href || '',
                 oauth_code_verifier: authResult.codeVerifier,
-                mcp_server_url: mcpServerUrl
+                mcp_server_url: mcpServerUrl,
+                ...(clientSecret && { mcp_oauth_client_secret: genericMcpClient.encryptMcpClientSecret(clientSecret) })
             };
 
             await oAuthSessionService.create(session);
@@ -1200,7 +1222,7 @@ class OAuthController {
         } catch (err) {
             const prettyError = stringifyError(err, { pretty: true });
 
-            void logCtx.error('Unknown error', { connectionConfig });
+            void logCtx.error('Unknown error', { error: prettyError, connectionConfig });
             await logCtx.failed();
 
             return publisher.notifyErr(res, channel, providerConfigKey, connectionId, WSErrBuilder.UnknownError(prettyError));
@@ -1310,6 +1332,13 @@ class OAuthController {
             }
 
             const { environment, account } = accountRes;
+            (res.locals as Partial<RequestLocals>).oauthAttempt = {
+                account,
+                environment,
+                providerConfigKey,
+                authMode: session.authMode,
+                isConnectSession: Boolean(session.connectSessionId)
+            } satisfies RequestLocals['oauthAttempt'];
 
             logCtx = logContextGetter.get({ id: session.activityLogId, accountId: account.id });
 
@@ -1431,7 +1460,12 @@ class OAuthController {
             void logCtx?.error('Unknown error', { error: err, url: req.originalUrl });
             await logCtx?.failed();
 
-            metrics.increment(metrics.Types.AUTH_FAILURE, 1, { auth_mode: 'OAUTH2', provider: session.provider, providerConfigKey });
+            metrics.increment(metrics.Types.AUTH_FAILURE, 1, {
+                auth_mode: 'OAUTH2',
+                provider: session.provider,
+                providerConfigKey,
+                environmentId: session.environmentId
+            });
 
             return publisher.notifyErr(res, channel, providerConfigKey, connectionId, WSErrBuilder.UnknownError(prettyError));
         }
@@ -1491,6 +1525,13 @@ class OAuthController {
 
         const tags = connectSession?.connectSession.tags;
 
+        const queueCreatedWebhook = await prepareConnectionCreatedWebhook({
+            account,
+            environment,
+            providerConfig: config,
+            auth_mode: 'APP',
+            endUser: connectSession?.connectSession.endUser ?? undefined
+        });
         const connCreatedHook = (upsertResult: ConnectionUpsertResponse) => {
             noteConnectionUpsert(res.req, {
                 operation: upsertResult.operation,
@@ -1514,29 +1555,41 @@ class OAuthController {
                 account,
                 config,
                 logContextGetter,
-                { initiateSync: true, runPostConnectionScript: false }
+                { initiateSync: true, runPostConnectionScript: false, webhookQueued: Boolean(queueCreatedWebhook) }
             );
         };
 
-        const connectionResponse = await connectionService.getAppCredentialsAndFinishConnection(
-            connectionId,
-            config,
-            provider as unknown as ProviderGithubApp,
-            connectionConfig,
-            logCtx,
-            connCreatedHook,
-            tags,
-            session.webhookUrlOverride
-        );
-
-        if (connectionResponse.isErr()) {
-            void logCtx.error('Failed to finish connection', { error: connectionResponse.error });
+        const credentials = await connectionService.createAppCredentials({
+            integration: config,
+            provider: provider as unknown as ProviderGithubApp,
+            connectionConfig
+        });
+        if (credentials.isErr()) {
+            void logCtx.error('Failed to finish connection', { error: credentials.error });
             await logCtx.failed();
             await publisher.notifyErr(res, channel, providerConfigKey, connectionId, WSErrBuilder.UnknownError('failed to finish connection'));
             return;
         }
 
-        const upsertedConnection = connectionResponse.value;
+        const upsertParams: Parameters<typeof connectionService.upsertConnection>[1] = {
+            connectionId,
+            providerConfigKey: config.unique_key,
+            parsedRawCredentials: credentials.value,
+            connectionConfig,
+            webhookUrlOverride: session.webhookUrlOverride,
+            environmentId: config.environment_id,
+            tags
+        };
+        const [upsertedConnection] = await db.knex.transaction(async (trx) => {
+            const upserted = await connectionService.upsertConnection(trx, upsertParams);
+            await queueCreatedWebhook?.(trx, upserted);
+            return upserted;
+        });
+        if (upsertedConnection) {
+            connCreatedHook(upsertedConnection);
+        }
+        void logCtx.info('App connection was approved and credentials were saved');
+
         if (session.connectSessionId && upsertedConnection?.connection && connectSession) {
             await syncEndUserToConnection(db.knex, {
                 connectSession: connectSession.connectSession,
@@ -2029,7 +2082,14 @@ class OAuthController {
 
             const tags = connectSession?.connectSession.tags;
 
-            const [updatedConnection] = await connectionService.upsertConnection({
+            const queueCreatedWebhook = await prepareConnectionCreatedWebhook({
+                account,
+                environment,
+                providerConfig: config,
+                auth_mode: provider.auth_mode,
+                endUser: connectSession?.connectSession.endUser ?? undefined
+            });
+            const upsertParams: Parameters<typeof connectionService.upsertConnection>[1] = {
                 connectionId,
                 providerConfigKey,
                 parsedRawCredentials,
@@ -2037,6 +2097,11 @@ class OAuthController {
                 webhookUrlOverride: session.webhookUrlOverride,
                 environmentId: session.environmentId,
                 tags
+            };
+            const [updatedConnection] = await db.knex.transaction(async (trx) => {
+                const upserted = await connectionService.upsertConnection(trx, upsertParams);
+                await queueCreatedWebhook?.(trx, upserted);
+                return upserted;
             });
 
             if (!updatedConnection) {
@@ -2115,7 +2180,7 @@ class OAuthController {
                 account,
                 config,
                 logContextGetter,
-                { initiateSync, runPostConnectionScript }
+                { initiateSync, runPostConnectionScript, webhookQueued: Boolean(queueCreatedWebhook) }
             );
 
             if (provider.auth_mode === 'CUSTOM' && installationId) {
@@ -2175,7 +2240,8 @@ class OAuthController {
             metrics.increment(metrics.Types.AUTH_SUCCESS, 1, {
                 auth_mode: provider.auth_mode,
                 provider: config.provider,
-                providerConfigKey: config.unique_key
+                providerConfigKey: config.unique_key,
+                environmentId: environment.id
             });
 
             if (res) {
@@ -2243,7 +2309,12 @@ class OAuthController {
                 config
             );
 
-            metrics.increment(metrics.Types.AUTH_FAILURE, 1, { auth_mode: 'OAUTH2', provider: config.provider, providerConfigKey: config.unique_key });
+            metrics.increment(metrics.Types.AUTH_FAILURE, 1, {
+                auth_mode: 'OAUTH2',
+                provider: config.provider,
+                providerConfigKey: config.unique_key,
+                environmentId: environment.id
+            });
 
             if (res) {
                 return publisher.notifyErr(res, channel, providerConfigKey, connectionId, {
@@ -2289,13 +2360,42 @@ class OAuthController {
             return;
         }
 
-        const [updatedConnection] = await connectionService.upsertConnection({
+        let connectSession: ConnectSessionAndEndUser | undefined;
+        if (session.connectSessionId) {
+            const connectSessionRes = await getConnectSession(db.knex, {
+                id: session.connectSessionId,
+                accountId: account.id,
+                environmentId: environment.id
+            });
+            if (connectSessionRes.isErr()) {
+                void logCtx.error('Failed to get session');
+                await logCtx.failed();
+                await publisher.notifyErr(res, channel, providerConfigKey, connectionId, WSErrBuilder.UnknownError('failed to get session'));
+                return;
+            }
+
+            connectSession = connectSessionRes.value;
+        }
+
+        const queueCreatedWebhook = await prepareConnectionCreatedWebhook({
+            account,
+            environment,
+            providerConfig: config,
+            auth_mode: provider.auth_mode,
+            endUser: connectSession?.connectSession.endUser ?? undefined
+        });
+        const upsertParams: Parameters<typeof connectionService.upsertConnection>[1] = {
             connectionId,
             providerConfigKey,
             parsedRawCredentials: credentials,
             connectionConfig,
             webhookUrlOverride: session.webhookUrlOverride,
             environmentId: session.environmentId
+        };
+        const [updatedConnection] = await db.knex.transaction(async (trx) => {
+            const upserted = await connectionService.upsertConnection(trx, upsertParams);
+            await queueCreatedWebhook?.(trx, upserted);
+            return upserted;
         });
 
         if (!updatedConnection) {
@@ -2333,21 +2433,7 @@ class OAuthController {
             return;
         }
 
-        let connectSession: ConnectSessionAndEndUser | undefined;
-        if (session.connectSessionId) {
-            const connectSessionRes = await getConnectSession(db.knex, {
-                id: session.connectSessionId,
-                accountId: account.id,
-                environmentId: environment.id
-            });
-            if (connectSessionRes.isErr()) {
-                void logCtx.error('Failed to get session');
-                await logCtx.failed();
-                await publisher.notifyErr(res, channel, providerConfigKey, connectionId, WSErrBuilder.UnknownError('failed to get session'));
-                return;
-            }
-
-            connectSession = connectSessionRes.value;
+        if (connectSession) {
             await syncEndUserToConnection(db.knex, {
                 connectSession: connectSession.connectSession,
                 connection: updatedConnection.connection,
@@ -2384,7 +2470,7 @@ class OAuthController {
             account,
             config,
             logContextGetter,
-            { initiateSync: true, runPostConnectionScript: true }
+            { initiateSync: true, runPostConnectionScript: true, webhookQueued: Boolean(queueCreatedWebhook) }
         );
 
         await logCtx.success();
@@ -2476,7 +2562,14 @@ class OAuthController {
 
                 const tags = connectSession?.connectSession.tags;
 
-                const [updatedConnection] = await connectionService.upsertConnection({
+                const queueCreatedWebhook = await prepareConnectionCreatedWebhook({
+                    account,
+                    environment,
+                    providerConfig: config,
+                    auth_mode: provider.auth_mode,
+                    endUser: connectSession?.connectSession.endUser ?? undefined
+                });
+                const upsertParams: Parameters<typeof connectionService.upsertConnection>[1] = {
                     connectionId,
                     providerConfigKey,
                     parsedRawCredentials: parsedAccessTokenResult,
@@ -2484,6 +2577,11 @@ class OAuthController {
                     webhookUrlOverride: session.webhookUrlOverride,
                     environmentId: environment.id,
                     tags
+                };
+                const [updatedConnection] = await db.knex.transaction(async (trx) => {
+                    const upserted = await connectionService.upsertConnection(trx, upsertParams);
+                    await queueCreatedWebhook?.(trx, upserted);
+                    return upserted;
                 });
 
                 if (!updatedConnection) {
@@ -2561,14 +2659,15 @@ class OAuthController {
                     account,
                     config,
                     logContextGetter,
-                    { initiateSync, runPostConnectionScript }
+                    { initiateSync, runPostConnectionScript, webhookQueued: Boolean(queueCreatedWebhook) }
                 );
                 await logCtx.success();
 
                 metrics.increment(metrics.Types.AUTH_SUCCESS, 1, {
                     auth_mode: provider.auth_mode,
                     provider: config.provider,
-                    providerConfigKey: config.unique_key
+                    providerConfigKey: config.unique_key,
+                    environmentId: environment.id
                 });
 
                 return publisher.notifySuccess({
@@ -2635,7 +2734,12 @@ class OAuthController {
                     account,
                     config
                 );
-                metrics.increment(metrics.Types.AUTH_FAILURE, 1, { auth_mode: 'OAUTH1', provider: config.provider, providerConfigKey: config.unique_key });
+                metrics.increment(metrics.Types.AUTH_FAILURE, 1, {
+                    auth_mode: 'OAUTH1',
+                    provider: config.provider,
+                    providerConfigKey: config.unique_key,
+                    environmentId: environment.id
+                });
 
                 return publisher.notifyErr(res, channel, providerConfigKey, connectionId, WSErrBuilder.UnknownError(prettyError));
             });
@@ -2662,8 +2766,11 @@ class OAuthController {
         const codeVerifier = session.connectionConfig['oauth_code_verifier'];
         const mcpServerUrl = session.connectionConfig['mcp_server_url'];
 
+        // The registered client secret goes to the encrypted credentials, never to connection_config or logs
+        const { mcp_oauth_client_secret: encryptedClientSecret, ...connectionConfig } = session.connectionConfig;
+
         if (!metadataStr || !clientInfoStr || !codeVerifier || !mcpServerUrl) {
-            const error = WSErrBuilder.InvalidConnectionConfig('oauth_session_data', JSON.stringify(session.connectionConfig));
+            const error = WSErrBuilder.InvalidConnectionConfig('oauth_session_data', JSON.stringify(connectionConfig));
             void logCtx.error(error.message);
             await logCtx.failed();
             return publisher.notifyErr(res, channel, providerConfigKey, connectionId, error);
@@ -2693,7 +2800,8 @@ class OAuthController {
                 return publisher.notifyErr(res, channel, providerConfigKey, connectionId, error);
             }
 
-            const clientInformation = OAuthClientInformationSchema.parse(JSON.parse(clientInfoStr));
+            const clientSecret = encryptedClientSecret ? genericMcpClient.decryptMcpClientSecret(encryptedClientSecret) : undefined;
+            const clientInformation = genericMcpClient.parseMcpClientInformation(clientInfoStr, clientSecret);
             const resource = resourceUrl ? new URL(resourceUrl) : undefined;
 
             const redirectUri = await environmentService.getOauthCallbackUrl(session.environmentId);
@@ -2714,7 +2822,8 @@ class OAuthController {
                 access_token: tokens.access_token,
                 refresh_token: tokens.refresh_token || undefined,
                 expires_at: tokens.expires_in ? new Date(Date.now() + tokens.expires_in * 1000) : undefined,
-                raw: tokens
+                raw: tokens,
+                ...(clientSecret && { config_override: { client_secret: clientSecret } })
             };
 
             let connectSession: ConnectSessionAndEndUser | undefined;
@@ -2735,14 +2844,26 @@ class OAuthController {
 
             const tags = connectSession?.connectSession.tags;
 
-            const [updatedConnection] = await connectionService.upsertConnection({
+            const queueCreatedWebhook = await prepareConnectionCreatedWebhook({
+                account,
+                environment,
+                providerConfig: config,
+                auth_mode: provider.auth_mode,
+                endUser: connectSession?.connectSession.endUser ?? undefined
+            });
+            const upsertParams: Parameters<typeof connectionService.upsertConnection>[1] = {
                 connectionId,
                 providerConfigKey,
                 parsedRawCredentials,
-                connectionConfig: session.connectionConfig,
+                connectionConfig,
                 webhookUrlOverride: session.webhookUrlOverride,
                 environmentId: session.environmentId,
                 tags
+            };
+            const [updatedConnection] = await db.knex.transaction(async (trx) => {
+                const upserted = await connectionService.upsertConnection(trx, upsertParams);
+                await queueCreatedWebhook?.(trx, upserted);
+                return upserted;
             });
 
             if (!updatedConnection) {
@@ -2783,7 +2904,8 @@ class OAuthController {
                     },
                     account,
                     config,
-                    logContextGetter
+                    logContextGetter,
+                    { webhookQueued: Boolean(queueCreatedWebhook) }
                 );
             }
 
@@ -2792,7 +2914,8 @@ class OAuthController {
             metrics.increment(metrics.Types.AUTH_SUCCESS, 1, {
                 auth_mode: 'MCP_OAUTH2_GENERIC',
                 provider: config.provider,
-                providerConfigKey: config.unique_key
+                providerConfigKey: config.unique_key,
+                environmentId: environment.id
             });
 
             await publisher.notifySuccess({
@@ -2860,7 +2983,8 @@ class OAuthController {
             metrics.increment(metrics.Types.AUTH_FAILURE, 1, {
                 auth_mode: 'MCP_OAUTH2_GENERIC',
                 provider: config.provider,
-                providerConfigKey: config.unique_key
+                providerConfigKey: config.unique_key,
+                environmentId: environment.id
             });
 
             return publisher.notifyErr(res, channel, providerConfigKey, connectionId, publicError);

@@ -1,0 +1,42 @@
+---
+title: 'Givebutter - How do I link my account?'
+sidebarTitle: 'Givebutter'
+---
+
+## Overview
+
+To authenticate with Givebutter, you need:
+
+1. **API Key** - A Givebutter API key that lets Nango call the Givebutter API on behalf of your account.
+
+This guide will show you how to create one.
+
+### Prerequisites
+
+- A Givebutter account. The API is free to use; you can [sign up](https://givebutter.com/signup) for a free account.
+- Admin access to the account. Only admins can create API keys.
+
+### Step 1: Create an API key
+
+1. Log in to the [Givebutter dashboard](https://dashboard.givebutter.com/) and go to **Settings** -> **Developers** -> **API**.
+2. Click **New API key**.
+
+<img src="/api-integrations/givebutter/api_keys_page.png" alt="API keys page under Settings, Developers, API in the Givebutter dashboard with the New API key button"/>
+
+3. Enter a name for the key (for example, `nango`) and click **Create**.
+
+<img src="/api-integrations/givebutter/create_api_key_dialog.png" alt="New API key panel in Givebutter with the API key name field and the Create button"/>
+
+4. In the **Copy your API key** dialog, click the copy button, then click **Done**. The key is shown only once, so store it somewhere safe.
+
+<img src="/api-integrations/givebutter/copy_api_key.png" alt="Copy your API key dialog in Givebutter with the copy button next to the new key"/>
+
+### Step 2: Enter your API key in the Connect UI
+
+1. Open the form where you need to authenticate with Givebutter.
+2. Enter your **API Key** in the designated field.
+3. Submit the form, and you should be successfully authenticated.
+
+<img src="/api-integrations/givebutter/form.png" alt="Givebutter connection form in Nango's Connect UI" style={{maxWidth: "450px" }}/>
+
+You are now connected to Givebutter.

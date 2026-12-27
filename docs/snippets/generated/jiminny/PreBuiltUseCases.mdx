@@ -1,3 +1,39 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-activities` | Make processed activity identities, lifecycle, timing, CRM references and coaching averages available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-ai-scorecards` | Make activity-grouped AI scorecards available with rules, explanations and supporting moments. | [Sync](/guides/syncs/sync-functions) |
+| `sync-automated-call-scores` | Make automated scores available with activity, user and scoring instant. | [Sync](/guides/syncs/sync-functions) |
+| `sync-automated-reports` | Make visible team-shared automated report definitions available with latest generation metadata. | [Sync](/guides/syncs/sync-functions) |
+| `sync-coaching-feedback` | Make feedback identities, activity references, coach/coachee, scores and creation instants available. | [Sync](/guides/syncs/sync-functions) |
+| `sync-comments` | Make comment metadata available with comment ID, activity, author and creation instant; bodies are not included by this source. | [Sync](/guides/syncs/sync-functions) |
+| `sync-listens` | Make listening records available with activity, listener and listening instant. | [Sync](/guides/syncs/sync-functions) |
+| `sync-topic-triggers` | Make configured trigger phrases available with parent topic and theme context. | [Sync](/guides/syncs/sync-functions) |
+| `sync-users` | Make connected-team users available with identity, email, roles, CRM references and unchanged provider status. Source changes may be delayed by up to one hour of provider caching. | [Sync](/guides/syncs/sync-functions) |
+| `sync-webhooks` | Make existing webhook registration settings for the connected team available as records, including destination, trigger, origin, and configuration. | [Sync](/guides/syncs/sync-functions) |
+| `delete-webhook` | Delete a webhook registration from the connected team, stopping its future notifications. No restoration operation is documented. | [Tool](/guides/tools/customize-tools) |
+| `get-activity` | Get an activity's identity, timing, CRM references, participants, recording links and conversation statistics. | [Tool](/guides/tools/customize-tools) |
+| `get-activity-summary` | Get the generated transcription summary as plain text or HTML. | [Tool](/guides/tools/customize-tools) |
+| `get-activity-transcript` | Get an activity transcript as ordered speaker segments with recording-relative positions. | [Tool](/guides/tools/customize-tools) |
+| `get-automated-report` | Get an automated report definition and latest generation result. | [Tool](/guides/tools/customize-tools) |
+| `get-automated-report-download-url` | Get a short-lived URL for the latest report result's PDF or audio artifact. | [Tool](/guides/tools/customize-tools) |
+| `get-automated-report-status` | Get a snapshot of latest report generation status without waiting. | [Tool](/guides/tools/customize-tools) |
+| `get-organization` | Get the connection-selected organization's identity and documented account settings. | [Tool](/guides/tools/customize-tools) |
+| `get-webhook-sample` | Get the provider's sample webhook payloads for a selected event trigger without registering a destination or sending a notification. | [Tool](/guides/tools/customize-tools) |
+| `list-activities` | List one page of processed activities by occurrence or update time, optionally filtered by CRM references and status. | [Tool](/guides/tools/customize-tools) |
+| `list-activity-action-items` | List generated action-item text for one activity. | [Tool](/guides/tools/customize-tools) |
+| `list-activity-ai-scorecards` | List applied AI scorecards, evaluated rules, explanations and supporting moments for an activity. | [Tool](/guides/tools/customize-tools) |
+| `list-activity-questions` | List detected questions with speaker references and engagement classifications. | [Tool](/guides/tools/customize-tools) |
+| `list-activity-topic-trigger-matches` | List matched topic triggers with highlighted transcript excerpts and relative positions. | [Tool](/guides/tools/customize-tools) |
+| `list-ai-scorecards` | List one page of activity-grouped AI scorecards filtered by scoring completion time, not call time. | [Tool](/guides/tools/customize-tools) |
+| `list-automated-call-scores` | List one page of automated call-score analytics by optional user and score-date window. | [Tool](/guides/tools/customize-tools) |
+| `list-automated-reports` | List one page of team-shared automated report definitions with latest generation results. | [Tool](/guides/tools/customize-tools) |
+| `list-coaching-feedback` | List one page of coaching-feedback metadata and average scores in a date window. | [Tool](/guides/tools/customize-tools) |
+| `list-comments` | List one page of comment identities, authors and creation times; this analytics source does not return comment text. | [Tool](/guides/tools/customize-tools) |
+| `list-listens` | List one page of listening records by time and optional listener. | [Tool](/guides/tools/customize-tools) |
+| `list-topic-triggers` | List the team's configured theme, topic and trigger hierarchy. | [Tool](/guides/tools/customize-tools) |
+| `list-users` | List connected-team users with emails, roles, CRM references, team membership and unchanged status codes. | [Tool](/guides/tools/customize-tools) |
+| `list-webhooks` | List the webhook registrations for the connected team, including their destinations, triggers, and configuration. | [Tool](/guides/tools/customize-tools) |
+| `upload-activity` | Upload a bounded recording file and metadata, optionally requesting full analysis and a completion email. | [Tool](/guides/tools/customize-tools) |
+| `upload-activity-from-url` | Have Jiminny ingest a public recording URL with activity metadata; this variant always skips full analysis. | [Tool](/guides/tools/customize-tools) |

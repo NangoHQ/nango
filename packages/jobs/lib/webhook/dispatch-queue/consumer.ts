@@ -336,14 +336,16 @@ export class DispatchQueueConsumer {
                 const dwellMs = Date.now() - sentTimestampMs;
                 metrics.duration(metrics.Types.WEBHOOK_DISPATCH_DWELL_MS, dwellMs, {
                     provider: message.provider,
-                    providerConfigKey: message.connection.provider_config_key
+                    providerConfigKey: message.connection.provider_config_key,
+                    environmentId: message.connection.environment_id
                 });
 
                 if (this.maxAgeMs > 0 && dwellMs > this.maxAgeMs) {
                     metrics.increment(metrics.Types.WEBHOOK_DISPATCH_DROPPED, 1, {
                         reason: 'stale',
                         accountId: message.accountId,
-                        providerConfigKey: message.connection.provider_config_key
+                        providerConfigKey: message.connection.provider_config_key,
+                        environmentId: message.connection.environment_id
                     });
                     const logCtx = logContextGetter.get({ id: message.activityLogId, accountId: message.accountId });
                     await logCtx.warn('Webhook was discarded: it spent too long in the queue and was not processed.', {
@@ -367,15 +369,26 @@ export class DispatchQueueConsumer {
             const result = results[i];
             const provider = group[0]!.parsed.provider;
             const providerConfigKey = group[0]!.parsed.connection.provider_config_key;
+            const environmentId = group[0]!.parsed.connection.environment_id;
             const count = group.length;
             if (!result) {
                 // Server should return one result per request entry; missing entries are a server bug.
-                metrics.increment(metrics.Types.WEBHOOK_DISPATCH_CONSUME, count, { result: 'failure', provider, providerConfigKey });
+                metrics.increment(metrics.Types.WEBHOOK_DISPATCH_CONSUME, count, {
+                    result: 'failure',
+                    provider,
+                    providerConfigKey,
+                    environmentId
+                });
                 continue;
             }
 
             if (result.isOk()) {
-                metrics.increment(metrics.Types.WEBHOOK_DISPATCH_CONSUME, count, { result: 'success', provider, providerConfigKey });
+                metrics.increment(metrics.Types.WEBHOOK_DISPATCH_CONSUME, count, {
+                    result: 'success',
+                    provider,
+                    providerConfigKey,
+                    environmentId
+                });
                 await this.deleteGroup(group);
                 continue;
             }
@@ -386,12 +399,22 @@ export class DispatchQueueConsumer {
             // - rate_limit_exceeded: the group is over its cap, throttle it and defer until that expires.
             // - anything else: leave for redelivery (SQS visibility timeout → eventual DLQ).
             if (result.error.name === 'duplicate_task_name') {
-                metrics.increment(metrics.Types.WEBHOOK_DISPATCH_CONSUME, count, { result: 'success', provider, providerConfigKey });
+                metrics.increment(metrics.Types.WEBHOOK_DISPATCH_CONSUME, count, {
+                    result: 'success',
+                    provider,
+                    providerConfigKey,
+                    environmentId
+                });
                 await this.deleteGroup(group);
             } else if (result.error.name === 'rate_limit_exceeded') {
                 const groupKey = dispatchGroupKey(group[0]!.parsed);
                 this.throttles.throttleFor(groupKey, getRetryAfterMs(result.error.payload));
-                metrics.increment(metrics.Types.WEBHOOK_DISPATCH_CONSUME, count, { result: 'rate_limited', provider });
+                metrics.increment(metrics.Types.WEBHOOK_DISPATCH_CONSUME, count, {
+                    result: 'rate_limited',
+                    provider,
+                    providerConfigKey,
+                    environmentId
+                });
                 const remainingMs = this.throttles.remainingMs(groupKey);
                 if (remainingMs > 0) {
                     await this.deferGroup(group, remainingMs, receivedAt);
@@ -399,12 +422,22 @@ export class DispatchQueueConsumer {
                 const logCtx = logContextGetter.get({ id: group[0]!.parsed.activityLogId, accountId: group[0]!.parsed.accountId });
                 await logCtx.warn(THROTTLED_LOG_MESSAGE);
             } else if (result.error.name === 'task_cap_exceeded') {
-                metrics.increment(metrics.Types.WEBHOOK_DISPATCH_CONSUME, count, { result: 'task_cap', provider, providerConfigKey });
+                metrics.increment(metrics.Types.WEBHOOK_DISPATCH_CONSUME, count, {
+                    result: 'task_cap',
+                    provider,
+                    providerConfigKey,
+                    environmentId
+                });
                 if (this.taskCapDeferMs > 0) {
                     await this.deferGroup(group, this.taskCapDeferMs, receivedAt);
                 }
             } else {
-                metrics.increment(metrics.Types.WEBHOOK_DISPATCH_CONSUME, count, { result: 'failure', provider, providerConfigKey });
+                metrics.increment(metrics.Types.WEBHOOK_DISPATCH_CONSUME, count, {
+                    result: 'failure',
+                    provider,
+                    providerConfigKey,
+                    environmentId
+                });
             }
         }
     }
@@ -414,7 +447,8 @@ export class DispatchQueueConsumer {
         metrics.increment(metrics.Types.WEBHOOK_DISPATCH_CONSUME, group.length, {
             result: 'throttle_deferred',
             provider,
-            providerConfigKey: connection.provider_config_key
+            providerConfigKey: connection.provider_config_key,
+            environmentId: connection.environment_id
         });
         try {
             const logCtx = logContextGetter.get({ id: activityLogId, accountId });

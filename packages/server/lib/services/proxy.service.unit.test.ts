@@ -98,8 +98,8 @@ describe('proxyService', () => {
         });
         expect(logCtx.success).toHaveBeenCalledOnce();
         expect(logCtx.failed).not.toHaveBeenCalled();
-        expect(metrics.increment).toHaveBeenCalledWith(metrics.Types.PROXY, 1, { accountId: 1, providerConfigKey: 'github' });
-        expect(metrics.increment).toHaveBeenCalledWith(metrics.Types.PROXY_SUCCESS, 1, { providerConfigKey: 'github' });
+        expect(metrics.increment).toHaveBeenCalledWith(metrics.Types.PROXY, 1, { accountId: 1, providerConfigKey: 'github', environmentId: 2 });
+        expect(metrics.increment).toHaveBeenCalledWith(metrics.Types.PROXY_SUCCESS, 1, { providerConfigKey: 'github', environmentId: 2 });
         expect(capping.getStatus).toHaveBeenCalledWith(null, 'proxy', 'data_transfer');
     });
 
@@ -160,7 +160,7 @@ describe('proxyService', () => {
         }
         expect(connectionSpy).not.toHaveBeenCalled();
         expect(logCtx.failed).toHaveBeenCalledOnce();
-        expect(metrics.increment).toHaveBeenCalledWith(metrics.Types.PROXY_FAILURE, 1, { providerConfigKey: 'missing' });
+        expect(metrics.increment).toHaveBeenCalledWith(metrics.Types.PROXY_FAILURE, 1, { providerConfigKey: 'missing', environmentId: 2 });
     });
 
     it('preserves legacy failure metric exclusions for missing connections', async () => {
@@ -185,7 +185,7 @@ describe('proxyService', () => {
         if (execution.result.isErr()) {
             expect(execution.result.error.code).toBe('connection_not_found');
         }
-        expect(metrics.increment).not.toHaveBeenCalledWith(metrics.Types.PROXY_FAILURE, 1, { providerConfigKey: 'github' });
+        expect(metrics.increment).not.toHaveBeenCalledWith(metrics.Types.PROXY_FAILURE, 1, { providerConfigKey: 'github', environmentId: 2 });
     });
 
     it('preserves legacy failure metric exclusions for credential refresh backoff', async () => {
@@ -208,7 +208,7 @@ describe('proxyService', () => {
         if (execution.result.isErr()) {
             expect(execution.result.error.code).toBe('connection_refresh_backoff');
         }
-        expect(metrics.increment).not.toHaveBeenCalledWith(metrics.Types.PROXY_FAILURE, 1, { providerConfigKey: 'github' });
+        expect(metrics.increment).not.toHaveBeenCalledWith(metrics.Types.PROXY_FAILURE, 1, { providerConfigKey: 'github', environmentId: 2 });
     });
 
     it('cancels the provider response when its consumer aborts', async () => {

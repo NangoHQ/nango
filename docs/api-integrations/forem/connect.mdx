@@ -1,0 +1,42 @@
+---
+title: 'Forem (DEV Community) - How do I link my account?'
+sidebarTitle: 'Forem (DEV Community)'
+---
+
+## Overview
+
+To authenticate with Forem (DEV Community), you need:
+
+1. **API Key** — a personal DEV Community API key.
+
+This guide will show you how to generate one.
+
+### Prerequisites
+
+- A DEV account. You can [sign up](https://dev.to/enter?state=new-user) with email or Google.
+
+### Step 1: Generate an API key
+
+1. Sign in to [DEV](https://dev.to/enter) and go to **Settings** > **Extensions** ([dev.to/settings/extensions](https://dev.to/settings/extensions)).
+2. In the **DEV Community API Keys** section, enter a **Description** for the key, for example the name of your app.
+3. Click **Generate API Key**.
+
+<img src="/api-integrations/forem/generate_api_key.png" alt="DEV Settings Extensions page with a description entered in the DEV Community API Keys section and the Generate API Key button highlighted"/>
+
+4. Under **Active API keys**, click the new key's name to expand it, then copy the key value shown.
+
+<img src="/api-integrations/forem/api_key_created.png" alt="DEV Active API keys list with the new key expanded to show its value and the Revoke button"/>
+
+<Note>
+To stop access later, click **Revoke** next to the key.
+</Note>
+
+### Step 2: Enter your API key in the Connect UI
+
+1. Open the form where you need to authenticate with Forem (DEV Community).
+2. Paste the key you copied in Step 1 into the **API Key** field.
+3. Click **Connect**.
+
+<img src="/api-integrations/forem/form.png" alt="Nango Connect UI form for entering the Forem (DEV Community) API key" style={{maxWidth: "450px" }}/>
+
+You are now connected to Forem (DEV Community).

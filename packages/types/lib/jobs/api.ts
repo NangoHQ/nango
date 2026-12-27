@@ -1,7 +1,7 @@
 import type { ApiError, Endpoint } from '../api.js';
 import type { CheckpointRange } from '../checkpoint/types.js';
-import type { RunnerOutputError } from '../runner/index.js';
-import type { FunctionRuntime, NangoProps, TelemetryBag } from '../runner/sdk.js';
+import type { NangoProps, RunnerOutputError, TelemetryBag } from '../runner/execution.js';
+import type { FunctionRuntime } from '../runner/runtime.js';
 import type { JsonValue } from 'type-fest';
 
 export type PostHeartbeat = Endpoint<{

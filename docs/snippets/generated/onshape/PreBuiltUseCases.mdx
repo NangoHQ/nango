@@ -1,3 +1,99 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-active-workflows` | Replicate active workflow definitions for the connected user's company or the company owning a selected document. | [Sync](/guides/syncs/sync-functions) |
+| `sync-assembly-occurrences` | Replicated occurrence paths and placements for a selected assembly at a document reference and configuration. | [Sync](/guides/syncs/sync-functions) |
+| `sync-comments` | Replicated comments and reply relationships for documents visible to the connection, including ordinary message text, assignment, and reported resolution. | [Sync](/guides/syncs/sync-functions) |
+| `sync-companies` | Replicated company profiles associated with the connected user. Source endpoints require basic authentication. | [Sync](/guides/syncs/sync-functions) |
+| `sync-company-members` | Replicated membership records for companies visible to the connection, with user identity, role, and reported state. Source company discovery requires basic authentication and membership visibility may require company authority. | [Sync](/guides/syncs/sync-functions) |
+| `sync-document-elements` | Replicated tab metadata for a selected document workspace, version, or microversion, including file identity and unit labels but not file bytes. | [Sync](/guides/syncs/sync-functions) |
+| `sync-document-versions` | Replicated named versions for a selected document, including source microversion identity and creation metadata. | [Sync](/guides/syncs/sync-functions) |
+| `sync-document-workspaces` | Replicated workspace identities, lifecycle flags, current microversions, and metadata for a selected document. | [Sync](/guides/syncs/sync-functions) |
+| `sync-documents` | Replicated metadata for documents visible to the connection, including ownership, location, lifecycle, default references, and modification instants. | [Sync](/guides/syncs/sync-functions) |
+| `sync-element-metadata` | Make metadata for a document workspace's elements available as records, including returned property values. | [Sync](/guides/syncs/sync-functions) |
+| `sync-items` | Make items owned by one company, classroom, or enterprise available as structured records with publish state and classification. | [Sync](/guides/syncs/sync-functions) |
+| `sync-part-metadata` | Make part metadata for one configured element in a document workspace available as structured records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-parts` | Make the parts of one configured element in a document workspace available as structured records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-revisions` | Replicate revision identities, business revision labels and CAD references for one company. Requires a company administrator. | [Sync](/guides/syncs/sync-functions) |
+| `sync-tasks` | Replicate tasks visible in a selected user's assigned-task view, including content, ownership and workflow state. Access to unrelated tasks requires a company administrator. | [Sync](/guides/syncs/sync-functions) |
+| `sync-team-members` | Replicate the visible membership records of one selected team. | [Sync](/guides/syncs/sync-functions) |
+| `sync-teams` | Replicate teams in the connected user's default team membership view, including company-owned teams. | [Sync](/guides/syncs/sync-functions) |
+| `sync-translations` | Replicate translation request status and available result references for one document. | [Sync](/guides/syncs/sync-functions) |
+| `add-items-to-release-candidate` | Associate additional CAD items or existing revisions with one release or obsoletion candidate. | [Tool](/guides/tools/customize-tools) |
+| `add-references-to-task` | Associate CAD documents, elements, parts or revisions with an existing task. | [Tool](/guides/tools/customize-tools) |
+| `batch-create-drawing-exports` | Create one native multi-element export request for up to 10 drawings in the same document state. | [Tool](/guides/tools/customize-tools) |
+| `batch-create-part-studio-exports` | Create one native multi-element export request for up to 10 Part Studios in the same document state. | [Tool](/guides/tools/customize-tools) |
+| `batch-get-part-studio-features` | Get definitions for up to 50 known features from the same Part Studio using its native multiple-feature selection. | [Tool](/guides/tools/customize-tools) |
+| `copy-element` | Create a copy of an element in a target document workspace while retaining the source. | [Tool](/guides/tools/customize-tools) |
+| `create-assembly-export` | Start an asynchronous assembly export to a data file or a blob element. Returns the translation request identity, not completed file content. | [Tool](/guides/tools/customize-tools) |
+| `create-comment` | Create a new document comment, optionally assigned to a user and associated with a tab or CAD entity. | [Tool](/guides/tools/customize-tools) |
+| `create-document` | Create a document with explicit naming, visibility, ownership, location, and revision/export settings. | [Tool](/guides/tools/customize-tools) |
+| `create-document-version` | Create a named version from a workspace or historical microversion, optionally publishing FeatureScript at that new version. | [Tool](/guides/tools/customize-tools) |
+| `create-drawing` | Create a drawing tab in a document workspace, optionally referencing a model and a drawing template. | [Tool](/guides/tools/customize-tools) |
+| `create-drawing-export` | Create an asynchronous drawing export request and return its translation ID without waiting for file generation. | [Tool](/guides/tools/customize-tools) |
+| `create-item` | Create an item owned by a company, classroom, or enterprise, with an optional publish state. | [Tool](/guides/tools/customize-tools) |
+| `create-obsoletion-candidate` | Create a candidate proposing that an existing revision become obsolete; this does not itself obsolete the revision. | [Tool](/guides/tools/customize-tools) |
+| `create-part-studio-export` | Create an asynchronous export request for a Part Studio, preserving selected parts, configuration, output format, and tessellation choices. | [Tool](/guides/tools/customize-tools) |
+| `create-release-candidate` | Create a release candidate containing selected CAD items without releasing them. | [Tool](/guides/tools/customize-tools) |
+| `create-task` | Create a company-owned task in draft state with optional CAD references and metadata. | [Tool](/guides/tools/customize-tools) |
+| `delete-comment` | Delete one comment from its document. Recovery and effects on replies are not documented; do not assume it can be undone. | [Tool](/guides/tools/customize-tools) |
+| `delete-document` | Delete a document, either using the provider's default recoverable-deletion path or requesting permanent deletion explicitly. | [Tool](/guides/tools/customize-tools) |
+| `delete-element` | Delete an element tab from an editable document workspace. The last element in a document cannot be deleted; recovery is not guaranteed by this tool. | [Tool](/guides/tools/customize-tools) |
+| `delete-item` | Delete an item only while its publish state is pending. This tool provides no recovery guarantee. | [Tool](/guides/tools/customize-tools) |
+| `download-blob-file` | Download exact bytes from a blob tab in a workspace, optionally only when its entity tag has changed. | [Tool](/guides/tools/customize-tools) |
+| `download-element-thumbnail` | Download a selected element's thumbnail image as exact binary content at a requested pixel size. | [Tool](/guides/tools/customize-tools) |
+| `get-assembly` | Get an assembly's instance hierarchy, occurrences, referenced parts, and optional mate information at a workspace, version, or microversion. | [Tool](/guides/tools/customize-tools) |
+| `get-assembly-bom` | Get a flattened or structured Bill of Materials table for an assembly, including selected metadata columns and optional excluded items. | [Tool](/guides/tools/customize-tools) |
+| `get-comment` | Get one document comment, including its message, thread references, assignment, and reported resolution state. | [Tool](/guides/tools/customize-tools) |
+| `get-document` | Get a document's attributes, ownership, lifecycle and access information, and default workspace reference. | [Tool](/guides/tools/customize-tools) |
+| `get-document-element` | Get a known tab's identity, type, file metadata, units, and optional zip filenames at a document reference. | [Tool](/guides/tools/customize-tools) |
+| `get-document-thumbnail` | Get thumbnail metadata for a document in the connected user's default workspace. | [Tool](/guides/tools/customize-tools) |
+| `get-element-configuration` | Get configuration inputs and current parameter values for a Part Studio, Variable Studio, or Assembly. | [Tool](/guides/tools/customize-tools) |
+| `get-element-metadata` | Get an element's metadata properties, optionally including computed values, assembly depth, and thumbnail information. | [Tool](/guides/tools/customize-tools) |
+| `get-item` | Get a company, classroom, or enterprise item by ID and owner context. | [Tool](/guides/tools/customize-tools) |
+| `get-latest-revision` | Get the latest revision for a part number within a company or document, returning null when none exists. | [Tool](/guides/tools/customize-tools) |
+| `get-object-workflow-state` | Get lightweight current workflow state and recent workflow error information for a task or release package. Requires a company administrator. | [Tool](/guides/tools/customize-tools) |
+| `get-part-mass-properties` | Get a part's physical properties, including nominal values and available tolerance bounds. The part must have density. | [Tool](/guides/tools/customize-tools) |
+| `get-part-metadata` | Get metadata for one part addressed by a part ID or part identity, with configuration and evaluation context. | [Tool](/guides/tools/customize-tools) |
+| `get-part-studio-feature` | Get one instantiated feature definition by ID within a Part Studio. | [Tool](/guides/tools/customize-tools) |
+| `get-release-candidate` | Get a release or obsoletion candidate, including its items, properties, and workflow state. | [Tool](/guides/tools/customize-tools) |
+| `get-session-info` | Get the connected user's available session identity and company context, respecting provider restrictions on personal information. | [Tool](/guides/tools/customize-tools) |
+| `get-task` | Get a task's content, metadata, CAD references and workflow identity. | [Tool](/guides/tools/customize-tools) |
+| `get-team` | Get one team's identifying information. | [Tool](/guides/tools/customize-tools) |
+| `get-translation` | Get the current status and available result references for one CAD translation. | [Tool](/guides/tools/customize-tools) |
+| `list-active-workflows` | List active workflow definitions for the connected user's company or the company owning a selected document. | [Tool](/guides/tools/customize-tools) |
+| `list-comments` | List one page of comments in a document, optionally scoped to a tab or thread. | [Tool](/guides/tools/customize-tools) |
+| `list-company-members` | List one page of company members, with name/email, role, date-added, ordering, and optional global-permission information. Company authority may be required. | [Tool](/guides/tools/customize-tools) |
+| `list-document-elements` | List tabs, not folders, at a document workspace, version, or microversion, optionally including thumbnails and zip filenames. | [Tool](/guides/tools/customize-tools) |
+| `list-document-versions` | List one page of named document versions and their available metadata. | [Tool](/guides/tools/customize-tools) |
+| `list-document-workspaces` | List a document's workspaces and their available lifecycle and microversion metadata. | [Tool](/guides/tools/customize-tools) |
+| `list-documents` | Browse one page of documents with ownership, folder, label, project, lifecycle-view, and ordering filters. | [Tool](/guides/tools/customize-tools) |
+| `list-drawing-views` | List the views of a drawing at a workspace, version, or microversion. | [Tool](/guides/tools/customize-tools) |
+| `list-element-metadata` | List metadata for elements in one document state, with computed-property and assembly-depth options. | [Tool](/guides/tools/customize-tools) |
+| `list-items` | List one page of organization-owned items, optionally filtering by text, publish state, and classification. | [Tool](/guides/tools/customize-tools) |
+| `list-part-metadata` | List metadata records for parts in a specified document element and configuration. | [Tool](/guides/tools/customize-tools) |
+| `list-part-studio-features` | List instantiated features in a Part Studio, optionally selecting particular feature IDs and controlling geometry detail. | [Tool](/guides/tools/customize-tools) |
+| `list-parts` | List parts in an element at a workspace, version, or microversion, with optional configuration, flat parts, thumbnails, and property defaults. | [Tool](/guides/tools/customize-tools) |
+| `list-revisions` | List one page of company revisions, document revisions, or revision history for an exact company part number. Company-wide enumeration requires a company administrator. | [Tool](/guides/tools/customize-tools) |
+| `list-tasks` | List one page of tasks assigned to a user, optionally filtered by document and provider task classifications. Viewing unrelated users' tasks requires company administrator authority. | [Tool](/guides/tools/customize-tools) |
+| `list-team-members` | List one page of a team's members, optionally filtered by a provider text query. | [Tool](/guides/tools/customize-tools) |
+| `list-teams` | List one page of teams visible in the connected user's membership view, with optional company and name filtering. | [Tool](/guides/tools/customize-tools) |
+| `list-translations` | List one page of in-progress and completed translation requests associated with a document. | [Tool](/guides/tools/customize-tools) |
+| `remove-items-from-release-candidate` | Remove selected item associations from a release or obsoletion candidate without deleting the source CAD items or revisions. | [Tool](/guides/tools/customize-tools) |
+| `remove-references-from-task` | Remove selected CAD reference associations from a task without deleting their source resources. | [Tool](/guides/tools/customize-tools) |
+| `reply-to-comment` | Create a reply in an existing document comment thread using the source comment's document context. | [Tool](/guides/tools/customize-tools) |
+| `search-documents` | Find documents by case-insensitive name matching, with workspace/version and result-time choices, returning one page. | [Tool](/guides/tools/customize-tools) |
+| `search-where-used` | Find referring elements for a part or assembly across document versions and revisions. Available only on Professional and Enterprise plans. | [Tool](/guides/tools/customize-tools) |
+| `update-blob-file` | Replace the entire file content of an existing blob tab in a workspace, optionally checking the last change identity. | [Tool](/guides/tools/customize-tools) |
+| `update-comment` | Replace an existing comment's message while preserving its assignment, thread, and CAD context. | [Tool](/guides/tools/customize-tools) |
+| `update-document` | Partially modify a document's name, description, tags, visibility, and revision/export settings while preserving omitted attributes. | [Tool](/guides/tools/customize-tools) |
+| `update-document-permissions` | Grant or update document permissions for one or more users, companies, teams, or applications, with an optional invitation message. | [Tool](/guides/tools/customize-tools) |
+| `update-element-metadata` | Partially update selected writable metadata properties of one element in a workspace or version. Microversion updates are not supported. | [Tool](/guides/tools/customize-tools) |
+| `update-item` | Partially update an item's name or publish state while preserving omitted fields. | [Tool](/guides/tools/customize-tools) |
+| `update-part-metadata` | Partially update selected writable metadata properties of a part addressed by ID or identity. | [Tool](/guides/tools/customize-tools) |
+| `update-release-candidate` | Partially modify release or obsoletion candidate metadata and item metadata, optionally saving the candidate as a draft. | [Tool](/guides/tools/customize-tools) |
+| `update-release-candidate-workflow-state` | Execute a release or obsoletion workflow action, including submit, release, reject, obsolete, discard, and custom transitions. | [Tool](/guides/tools/customize-tools) |
+| `update-task` | Partially update task content and metadata, transfer company ownership, or select its workflow without executing a workflow transition. | [Tool](/guides/tools/customize-tools) |
+| `update-task-workflow-state` | Execute an available workflow transition on one task. | [Tool](/guides/tools/customize-tools) |
+| `upload-blob-file` | Upload exact file bytes into a workspace and create a new blob tab without translating the file into CAD geometry. | [Tool](/guides/tools/customize-tools) |

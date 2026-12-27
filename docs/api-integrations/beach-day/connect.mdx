@@ -1,0 +1,36 @@
+---
+title: 'Beach Day API - How do I link my account?'
+sidebarTitle: 'Beach Day API'
+---
+
+## Overview
+
+To authenticate with Beach Day API, you need:
+
+1. **API Key** — the API key from your Beach Day API dashboard.
+
+This guide will show you how to get it.
+
+### Prerequisites
+
+- A Beach Day API account. [Sign up](https://beachdayapi.com/en/accounts/signup/) if you don't have one: you get 50 free credits on signup, and no credit card is required.
+
+### Step 1: Copy your API key
+
+1. Log in to [Beach Day API](https://beachdayapi.com/en/accounts/login/). From the **Dashboard**, click **API Keys** in the top navigation.
+
+<img src="/api-integrations/beach-day/dashboard_api_keys_link.png" alt="Beach Day API dashboard with the API Keys link in the top navigation"/>
+
+2. Every account has one key, named **Default**. Click **Copy** to copy it, or **Reveal** to view it. The key starts with `bda_`.
+
+<img src="/api-integrations/beach-day/api_key_copy.png" alt="Beach Day API Keys page with the Copy button next to the Default API key"/>
+
+### Step 2: Enter your API key in the Connect UI
+
+1. Open the form where you need to authenticate with Beach Day API.
+2. Paste the key you copied in Step 1 into the **API Key** field.
+3. Submit the form. Nango checks the key and rejects it if it is wrong or regenerated. A valid key on an account with 0 credits still connects, but API calls return `402` until you buy more credits.
+
+<img src="/api-integrations/beach-day/form.png" alt="Beach Day API Connect UI form with the API Key field" style={{maxWidth: "450px" }}/>
+
+You are now connected to Beach Day API.

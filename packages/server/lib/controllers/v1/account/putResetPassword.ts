@@ -9,7 +9,7 @@ import { PBKDF2_ITERATIONS, requireEmptyQuery, zodErrorToHTTP } from '@nangohq/u
 import { deleteUserSessions } from '../../../clients/auth.client.js';
 import { dek } from '../../../env.js';
 import { asyncWrapper } from '../../../utils/asyncWrapper.js';
-import { resetPasswordSecret } from '../../../utils/utils.js';
+import { getPasswordResetSigningToken } from '../../../utils/signingTokens.js';
 import { isStepUpRefused, isStepUpRequired, mfaCredentialSchema, verifyStepUpMfa } from './mfa/stepUp.js';
 import { passwordSchema } from './signup.js';
 
@@ -49,7 +49,7 @@ export const putResetPassword = asyncWrapper<PutResetPassword>(async (req, res) 
     }
 
     try {
-        jwt.verify(token, resetPasswordSecret());
+        jwt.verify(token, getPasswordResetSigningToken());
     } catch {
         res.status(400).send({
             error: { code: 'invalid_token' }

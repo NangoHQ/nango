@@ -41,6 +41,29 @@ export class ConnectionCreationCappedError extends NangoInternalError {
     }
 }
 
+const CATALOG_INSTALL_GUIDE = 'https://nango.dev/docs/guides/platform/self-hosting/install-integration-catalog';
+
+/** A catalog template isn't in the catalog this version of Nango was built with. */
+export class TemplateNotInCatalogError extends NangoInternalError {
+    constructor(name: string) {
+        super('template_not_found');
+        this.status = 404;
+        this.message = `'${name}' isn't in the catalog.`;
+    }
+}
+
+/**
+ * A catalog template's file couldn't be copied from the templates bucket, usually because the catalog that matches
+ * this version of Nango isn't installed there (self-managed instances install it themselves).
+ */
+export class TemplateFilesUnavailableError extends NangoInternalError {
+    constructor(path: string) {
+        super('template_files_unavailable');
+        this.status = 503;
+        this.message = `Couldn't copy ${path} from the templates bucket. On a self-managed instance, install the integration catalog that matches this version of Nango: ${CATALOG_INSTALL_GUIDE}`;
+    }
+}
+
 export class NangoError extends NangoInternalError {
     public additional_properties?: Record<string, JsonValue> | undefined = undefined;
     public override readonly message: string;
@@ -79,6 +102,11 @@ export class NangoError extends NangoInternalError {
             case 'invalid_secret_key_format':
                 this.status = 401;
                 this.message = 'Authentication failed. The provided secret key is not a UUID v4.';
+                break;
+
+            case 'plan_not_found':
+                this.status = 500;
+                this.message = 'No plan was found for this account. Please contact support.';
                 break;
 
             case 'invalid_connect_session_token_format':
@@ -128,21 +156,6 @@ export class NangoError extends NangoInternalError {
                 this.message = 'Authentication failed. The agent session has ended or expired. Create a new session to continue.';
                 break;
 
-            case 'only_nango_cloud':
-                this.status = 401;
-                this.message = 'This endpoint is only available for Nango Cloud.';
-                break;
-
-            case 'invalid_admin_key':
-                this.status = 401;
-                this.message = 'Authentication failed. The provided admin key is invalid.';
-                break;
-
-            case 'admin_key_configuration':
-                this.status = 401;
-                this.message = 'The admin key is not configured on the server. Contact the API provider.';
-                break;
-
             case 'user_not_found':
                 this.status = 401;
                 this.message = 'Authentication failed. The user could not be found.';
@@ -151,6 +164,11 @@ export class NangoError extends NangoInternalError {
             case 'user_suspended':
                 this.status = 400;
                 this.message = 'User account is suspended.';
+                break;
+
+            case 'account_suspended':
+                this.status = 403;
+                this.message = 'This account is suspended.';
                 break;
 
             case 'missing_body':
@@ -569,6 +587,11 @@ export class NangoError extends NangoInternalError {
             case 'error_creating_sync_config':
                 this.status = 500;
                 this.message = 'Error creating sync config from a deploy. Please contact support with the sync name and connection details';
+                break;
+
+            case 'error_updating_sync_schedule_frequency':
+                this.status = 500;
+                this.message = 'Error updating the sync schedule frequency during a deploy. Please contact support with the sync name';
                 break;
 
             case 'generic_error_support':

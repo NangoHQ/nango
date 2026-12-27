@@ -1,0 +1,42 @@
+---
+title: 'SendFox - How do I link my account?'
+sidebarTitle: 'SendFox'
+---
+
+## Overview
+
+To authenticate with SendFox, you need:
+
+1. **Personal Access Token** - a SendFox API token.
+
+This guide shows you how to create one.
+
+### Prerequisites
+
+- A SendFox account. Every plan can create tokens; on the Free plan a token works with a limited set of API endpoints.
+
+### Step 1: Create a personal access token
+
+1. Log in to [SendFox](https://sendfox.com/login).
+2. Open the menu in the top-right corner and go to **Settings** -> **Connections** -> **API tokens**, or go directly to [sendfox.com/account/oauth](https://sendfox.com/account/oauth).
+3. Next to **Personal Access Tokens**, click **Create New Token**.
+
+<img src="/api-integrations/sendfox/api_tokens_page.png" alt="SendFox API tokens settings page with the Create New Token link next to Personal Access Tokens"/>
+
+4. Enter a **Name** that says what the token is for, for example `Nango`, and click **Create**.
+
+<img src="/api-integrations/sendfox/create_token_dialog.png" alt="SendFox Create Token dialog with the Name field and the Create button"/>
+
+5. In the **Your new API key** dialog, click **Copy**. SendFox shows the token only once; if you lose it, create a new one.
+
+<img src="/api-integrations/sendfox/token_created.png" alt="SendFox Your new API key dialog with the Copy button"/>
+
+### Step 2: Enter your personal access token in the Connect UI
+
+1. Open the form where you need to authenticate with SendFox.
+2. Enter your **Personal Access Token** in the designated field.
+3. Click **Connect**. Nango checks the token with SendFox and rejects it if it is wrong.
+
+<img src="/api-integrations/sendfox/form.png" alt="Nango Connect UI form for entering the SendFox personal access token" style={{maxWidth: "450px" }}/>
+
+You are now connected to SendFox.

@@ -84,7 +84,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/whatsapp-business/syncs/sync-account-activities/41e2c117c10cebca750e672fab665c933d8344aa499b81c689487871ff36b071.cjs",
+                "ts": "templates-zero/whatsapp-business/syncs/sync-account-activities/41e2c117c10cebca750e672fab665c933d8344aa499b81c689487871ff36b071.ts"
+            }
         },
         {
             "type": "sync",
@@ -215,7 +219,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/whatsapp-business/syncs/sync-account-and-application-multi-partner-solutions/e0509f92263bfabf7c34141b6319731c2136147827b09ca465ce053c3a500661.cjs",
+                "ts": "templates-zero/whatsapp-business/syncs/sync-account-and-application-multi-partner-solutions/e0509f92263bfabf7c34141b6319731c2136147827b09ca465ce053c3a500661.ts"
+            }
         },
         {
             "type": "sync",
@@ -305,7 +313,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/whatsapp-business/syncs/sync-account-users/4fa1c8892fd03905a1502a1863f65fe4ae38da5fd40e80f481c775d979390634.cjs",
+                "ts": "templates-zero/whatsapp-business/syncs/sync-account-users/4fa1c8892fd03905a1502a1863f65fe4ae38da5fd40e80f481c775d979390634.ts"
+            }
         },
         {
             "type": "sync",
@@ -367,7 +379,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/whatsapp-business/syncs/sync-blocked-users/26849a602aede2866e5007983cb94e50a9e50c91f00e31314fad78e30019917a.cjs",
+                "ts": "templates-zero/whatsapp-business/syncs/sync-blocked-users/26849a602aede2866e5007983cb94e50a9e50c91f00e31314fad78e30019917a.ts"
+            }
         },
         {
             "type": "sync",
@@ -457,7 +473,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/whatsapp-business/syncs/sync-business-accounts/76464c1a7f974bdd6a853af05ed37e1283ab476fedb00fe2051500e4cd85c5af.cjs",
+                "ts": "templates-zero/whatsapp-business/syncs/sync-business-accounts/76464c1a7f974bdd6a853af05ed37e1283ab476fedb00fe2051500e4cd85c5af.ts"
+            }
         },
         {
             "type": "sync",
@@ -555,7 +575,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/whatsapp-business/syncs/sync-business-bots/472bd658a919e7c6d01bbb50bb83e0af580b5b1345067b3de835d7347a8d53fa.cjs",
+                "ts": "templates-zero/whatsapp-business/syncs/sync-business-bots/472bd658a919e7c6d01bbb50bb83e0af580b5b1345067b3de835d7347a8d53fa.ts"
+            }
         },
         {
             "type": "sync",
@@ -617,7 +641,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/whatsapp-business/syncs/sync-business-users/58066cb85a3f34160124185f57ca3c30d79fc06dc4e31e91d636845d3d5e79a5.cjs",
+                "ts": "templates-zero/whatsapp-business/syncs/sync-business-users/58066cb85a3f34160124185f57ca3c30d79fc06dc4e31e91d636845d3d5e79a5.ts"
+            }
         },
         {
             "type": "sync",
@@ -697,7 +725,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/whatsapp-business/syncs/sync-business-verification-submissions/1600dee29a055bafee104b6c59db17cd861235654c2c259bf13f51b06dc96226.cjs",
+                "ts": "templates-zero/whatsapp-business/syncs/sync-business-verification-submissions/1600dee29a055bafee104b6c59db17cd861235654c2c259bf13f51b06dc96226.ts"
+            }
         },
         {
             "type": "sync",
@@ -761,7 +793,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/whatsapp-business/syncs/sync-campaign-schedules/6619322c767698af9557ef69572469097d29a005cb9611652fca43961ebdb01e.cjs",
+                "ts": "templates-zero/whatsapp-business/syncs/sync-campaign-schedules/6619322c767698af9557ef69572469097d29a005cb9611652fca43961ebdb01e.ts"
+            }
         },
         {
             "type": "sync",
@@ -828,7 +864,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/whatsapp-business/syncs/sync-connected-client-businesses/f086e406ac6b33d711bb6c257f9394249bdf51f8489daf3555e7f214bfc014cf.cjs",
+                "ts": "templates-zero/whatsapp-business/syncs/sync-connected-client-businesses/f086e406ac6b33d711bb6c257f9394249bdf51f8489daf3555e7f214bfc014cf.ts"
+            }
         },
         {
             "type": "sync",
@@ -915,7 +955,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/whatsapp-business/syncs/sync-credit-allocation-configurations/d860391792fb0d3e21ae9f2a5a0600675d8454ea05f0d884efda635cfa8c1278.cjs",
+                "ts": "templates-zero/whatsapp-business/syncs/sync-credit-allocation-configurations/d860391792fb0d3e21ae9f2a5a0600675d8454ea05f0d884efda635cfa8c1278.ts"
+            }
         },
         {
             "type": "sync",
@@ -1181,7 +1225,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/whatsapp-business/syncs/sync-credit-lines/da9a0f7aa18d981138f051e804041b934df3c799ea14cfe4b9e724900df5766e.cjs",
+                "ts": "templates-zero/whatsapp-business/syncs/sync-credit-lines/da9a0f7aa18d981138f051e804041b934df3c799ea14cfe4b9e724900df5766e.ts"
+            }
         },
         {
             "type": "sync",
@@ -1304,7 +1352,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/whatsapp-business/syncs/sync-group-analytics/399bc126aa985313326ab92f7d6f14e205235205d5ba391ab1a1173c32da2da9.cjs",
+                "ts": "templates-zero/whatsapp-business/syncs/sync-group-analytics/399bc126aa985313326ab92f7d6f14e205235205d5ba391ab1a1173c32da2da9.ts"
+            }
         },
         {
             "type": "sync",
@@ -1384,7 +1436,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/whatsapp-business/syncs/sync-group-join-requests/f8eec8b546c9bcc6621bbeefe61807ce09afb5a72ab59643757f4d52324358a1.cjs",
+                "ts": "templates-zero/whatsapp-business/syncs/sync-group-join-requests/f8eec8b546c9bcc6621bbeefe61807ce09afb5a72ab59643757f4d52324358a1.ts"
+            }
         },
         {
             "type": "sync",
@@ -1496,7 +1552,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/whatsapp-business/syncs/sync-groups/8049ff05e95f8d523ad981ff26b76157399447202089ed27f1e535b4fc15a95a.cjs",
+                "ts": "templates-zero/whatsapp-business/syncs/sync-groups/8049ff05e95f8d523ad981ff26b76157399447202089ed27f1e535b4fc15a95a.ts"
+            }
         },
         {
             "type": "sync",
@@ -1627,7 +1687,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/whatsapp-business/syncs/sync-library-templates/39fc4cab74c6e0a23305632c94ba95be3e657af37fb9e320f5e30b4ba1f75271.cjs",
+                "ts": "templates-zero/whatsapp-business/syncs/sync-library-templates/39fc4cab74c6e0a23305632c94ba95be3e657af37fb9e320f5e30b4ba1f75271.ts"
+            }
         },
         {
             "type": "sync",
@@ -1745,7 +1809,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/whatsapp-business/syncs/sync-message-history-events/97989fc43595a3e3ecf36f22587bd899f7d1c432ffd97514509adf6692ce0764.cjs",
+                "ts": "templates-zero/whatsapp-business/syncs/sync-message-history-events/97989fc43595a3e3ecf36f22587bd899f7d1c432ffd97514509adf6692ce0764.ts"
+            }
         },
         {
             "type": "sync",
@@ -1804,7 +1872,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/whatsapp-business/syncs/sync-message-qr-codes/c37d72a29fc53691916d77c5d4df64b897907f1bbc558a344f06b40b74f4c47b.cjs",
+                "ts": "templates-zero/whatsapp-business/syncs/sync-message-qr-codes/c37d72a29fc53691916d77c5d4df64b897907f1bbc558a344f06b40b74f4c47b.ts"
+            }
         },
         {
             "type": "sync",
@@ -2196,7 +2268,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/whatsapp-business/syncs/sync-message-templates/187174c09b916d3e1b5d439fa61c95a7f8a6815fe93caf17db493d87039eba1d.cjs",
+                "ts": "templates-zero/whatsapp-business/syncs/sync-message-templates/187174c09b916d3e1b5d439fa61c95a7f8a6815fe93caf17db493d87039eba1d.ts"
+            }
         },
         {
             "type": "sync",
@@ -2297,7 +2373,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/whatsapp-business/syncs/sync-multi-partner-solutions/90f09df6826e2679512a234388abbe160be624996962aed9cddc1d160b6f30de.cjs",
+                "ts": "templates-zero/whatsapp-business/syncs/sync-multi-partner-solutions/90f09df6826e2679512a234388abbe160be624996962aed9cddc1d160b6f30de.ts"
+            }
         },
         {
             "type": "sync",
@@ -2436,7 +2516,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/whatsapp-business/syncs/sync-payment-configurations/afff7ad8b5b4fc4518f11a3de43444468c8d06845b7824a57da28a803b611a7a.cjs",
+                "ts": "templates-zero/whatsapp-business/syncs/sync-payment-configurations/afff7ad8b5b4fc4518f11a3de43444468c8d06845b7824a57da28a803b611a7a.ts"
+            }
         },
         {
             "type": "sync",
@@ -2547,7 +2631,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/whatsapp-business/syncs/sync-phone-numbers/559e46ccca7ae52c06b1441438feaa4e74e78c2b7ef194452be4e0dfd2e41228.cjs",
+                "ts": "templates-zero/whatsapp-business/syncs/sync-phone-numbers/559e46ccca7ae52c06b1441438feaa4e74e78c2b7ef194452be4e0dfd2e41228.ts"
+            }
         },
         {
             "type": "sync",
@@ -2682,7 +2770,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/whatsapp-business/syncs/sync-portfolio-business-accounts/420caab55cf8597435739e9160654d33c337fd3cffe529c62cec1b5e5086520a.cjs",
+                "ts": "templates-zero/whatsapp-business/syncs/sync-portfolio-business-accounts/420caab55cf8597435739e9160654d33c337fd3cffe529c62cec1b5e5086520a.ts"
+            }
         },
         {
             "type": "sync",
@@ -2765,7 +2857,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/whatsapp-business/syncs/sync-pre-verified-phone-numbers/149e98dc6a04bbd7502546b766cf7d3288b8f0949fe479e6dbc7f2eec8a080fe.cjs",
+                "ts": "templates-zero/whatsapp-business/syncs/sync-pre-verified-phone-numbers/149e98dc6a04bbd7502546b766cf7d3288b8f0949fe479e6dbc7f2eec8a080fe.ts"
+            }
         },
         {
             "type": "sync",
@@ -2843,7 +2939,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/whatsapp-business/syncs/sync-signups/8ad11d05cfd9b497cf660e760357c9a861bb328a7fde4dc49a46f1afef69ecb4.cjs",
+                "ts": "templates-zero/whatsapp-business/syncs/sync-signups/8ad11d05cfd9b497cf660e760357c9a861bb328a7fde4dc49a46f1afef69ecb4.ts"
+            }
         },
         {
             "type": "sync",
@@ -2932,7 +3032,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/whatsapp-business/syncs/sync-subscribed-apps/57c8c04025c88f521a227c08e5834528a8a5a91ede5183a5f4f7c48d5cf98be5.cjs",
+                "ts": "templates-zero/whatsapp-business/syncs/sync-subscribed-apps/57c8c04025c88f521a227c08e5834528a8a5a91ede5183a5f4f7c48d5cf98be5.ts"
+            }
         },
         {
             "type": "sync",
@@ -3122,7 +3226,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/whatsapp-business/syncs/sync-template-group-analytics/8d38f035e50be316b9a66b720da536daa67bca49bc416f3daa36e98dda38d35d.cjs",
+                "ts": "templates-zero/whatsapp-business/syncs/sync-template-group-analytics/8d38f035e50be316b9a66b720da536daa67bca49bc416f3daa36e98dda38d35d.ts"
+            }
         },
         {
             "type": "sync",
@@ -3204,7 +3312,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/whatsapp-business/syncs/sync-welcome-message-sequences/ae341fba75e4bbb9b46d82ab099e125c5314ae4991a36fe2f53e1e8c8889a230.cjs",
+                "ts": "templates-zero/whatsapp-business/syncs/sync-welcome-message-sequences/ae341fba75e4bbb9b46d82ab099e125c5314ae4991a36fe2f53e1e8c8889a230.ts"
+            }
         }
     ],
     "onEventScripts": {

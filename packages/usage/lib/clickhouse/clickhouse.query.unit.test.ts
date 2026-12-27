@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { BREAKDOWN_DIMENSIONS, isAllowedDimensionFor, tableForMetric } from './clickhouse.query.js';
+import { BREAKDOWN_DIMENSIONS, isAllowedDimensionFor, sourceForMetric } from './clickhouse.query.js';
 
 import type { UsageMetric } from '@nangohq/types';
 
@@ -30,11 +30,25 @@ describe('isAllowedDimensionFor', () => {
     });
 });
 
-describe('tableForMetric', () => {
+describe('sourceForMetric', () => {
     it.each(['function_executions', 'function_logs', 'function_compute_gbms', 'function_duration_seconds'] as const)(
         'reads %s from the v2 function-executions aggregate',
         (metric) => {
-            expect(tableForMetric(metric)).toBe('daily_function_executions_v2');
+            expect(sourceForMetric(metric, 'db')).toBe('db.daily_function_executions_v2');
         }
     );
+
+    it('limits sync compute to sync and webhook runs', () => {
+        expect(sourceForMetric('sync_duration_seconds', 'db')).toContain(`function_type IN ('sync', 'webhook')`);
+    });
+
+    it('limits sync data transfer to sync traffic and GET /records', () => {
+        expect(sourceForMetric('sync_data_transfer', 'db')).toContain(`is_sync_traffic OR source = 'server.get_/records'`);
+    });
+
+    it('adds agent session meta tools to action and function runs for tool calls', () => {
+        const source = sourceForMetric('tool_calls', 'db');
+        expect(source).toContain(`function_type IN ('action', 'function')`);
+        expect(source).toContain('FROM db.daily_tool_calls');
+    });
 });

@@ -7,8 +7,10 @@ export type * from './audit-trail/metadata.js';
 export type * from './analytics/catalogue.js';
 export type * from './analytics/taxonomy.js';
 
+export type * from './agentSignup/db.js';
+export type * from './agentSignup/api.js';
+
 export type * from './gettingStarted/db.js';
-export type * from './gettingStarted/dto.js';
 export type * from './gettingStarted/api.js';
 export type * from './record/api.js';
 export type * from './logs/api.js';
@@ -82,7 +84,6 @@ export type * from './connect/api.js';
 export type * from './connect/session.js';
 export type * from './endUser/index.js';
 export type * from './runner/index.js';
-export type * from './runner/sdk.js';
 export type * from './plans/db.js';
 export type * from './plans/http.api.js';
 export type * from './stripe/http.api.js';
@@ -109,6 +110,7 @@ export type * from './environment/api/otlp.js';
 export type * from './environment/variable/index.js';
 export type * from './environment/variable/api.js';
 export type * from './webhooks/api.js';
+export type * from './webhooks/db.js';
 export type * from './webhooks/dispatch.js';
 export type * from './webhooks/http.api.js';
 export type * from './clientMetadata/http.api.js';

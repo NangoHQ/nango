@@ -1,0 +1,37 @@
+---
+title: 'GSC Wizard - How do I link my account?'
+sidebarTitle: 'GSC Wizard'
+---
+
+## Overview
+
+To authenticate with GSC Wizard, you need:
+
+1. **API Key** — a key from the MCP API Keys page in GSC Wizard.
+
+This guide will show you how to get it.
+
+### Prerequisites
+
+- A GSC Wizard account with a paid plan or an active 7-day free trial. Every plan starts with the trial and no card is needed; there is no free plan after it. Without an active plan or trial, API calls fail with `402`. [Sign in](https://tool.gscwizard.com/auth/signin) by connecting your Google account.
+
+### Step 1: Create an API key
+
+1. Sign in to [GSC Wizard](https://tool.gscwizard.com) and click **MCP API Keys** in the left sidebar (under **Account**).
+2. Under **Create a key**, enter a **Name**, choose a **Scope** (**Read only** or **Read & write**) and click **Create key**.
+
+<img src="/api-integrations/gsc-wizard/create_mcp_api_key.png" alt="GSC Wizard MCP API keys page with a key name, the Read only scope selected and the Create key button"/>
+
+3. In the **Key created. Copy it now** box, click **Copy**. The key starts with `gscw_live_` and is shown only once.
+
+<img src="/api-integrations/gsc-wizard/copy_mcp_api_key.png" alt="GSC Wizard Key created box with the Copy button, shown only once"/>
+
+### Step 2: Enter your API key in the Connect UI
+
+1. Open the form where you need to authenticate with GSC Wizard.
+2. Paste the key you copied in Step 1 into the **API Key** field.
+3. Submit the form. Nango checks the key with a request to your GSC Wizard account before saving the connection.
+
+<img src="/api-integrations/gsc-wizard/form.png" alt="GSC Wizard Connect UI form with the API Key field" style={{maxWidth: "450px" }}/>
+
+You are now connected to GSC Wizard.

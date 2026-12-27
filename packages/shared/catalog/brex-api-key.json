@@ -292,7 +292,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/brex-api-key/syncs/sync-accounting-records/4e6a1085fd9c8123814d3c960844ce0104598141886570f9063b79b4bdd219cb.cjs",
+                "ts": "templates-zero/brex-api-key/syncs/sync-accounting-records/4e6a1085fd9c8123814d3c960844ce0104598141886570f9063b79b4bdd219cb.ts"
+            }
         },
         {
             "type": "sync",
@@ -579,7 +583,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/brex-api-key/syncs/sync-bookings/bc0075a47b9d8133efbaa3f4957bea1a9f5e3aa28fe68ec5c4373ce1dcf9a999.cjs",
+                "ts": "templates-zero/brex-api-key/syncs/sync-bookings/bc0075a47b9d8133efbaa3f4957bea1a9f5e3aa28fe68ec5c4373ce1dcf9a999.ts"
+            }
         },
         {
             "type": "sync",
@@ -832,7 +840,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/brex-api-key/syncs/sync-budget-programs/e7f3f2645a2c8434fa18c77054b8133b1dda04962d59d0de4613029f4631eefc.cjs",
+                "ts": "templates-zero/brex-api-key/syncs/sync-budget-programs/e7f3f2645a2c8434fa18c77054b8133b1dda04962d59d0de4613029f4631eefc.ts"
+            }
         },
         {
             "type": "sync",
@@ -986,7 +998,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/brex-api-key/syncs/sync-budgets/018e0bcc8c97d3abacf3e97e1fd0bfca769618cb8c03bb0ca5f81fd1111bfb73.cjs",
+                "ts": "templates-zero/brex-api-key/syncs/sync-budgets/018e0bcc8c97d3abacf3e97e1fd0bfca769618cb8c03bb0ca5f81fd1111bfb73.ts"
+            }
         },
         {
             "type": "sync",
@@ -1148,7 +1164,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/brex-api-key/syncs/sync-card-accounts/8017b5b12d2c7782570fc55e77ed59e465ea7de279e87a52ad90bb73d6e7e342.cjs",
+                "ts": "templates-zero/brex-api-key/syncs/sync-card-accounts/8017b5b12d2c7782570fc55e77ed59e465ea7de279e87a52ad90bb73d6e7e342.ts"
+            }
         },
         {
             "type": "sync",
@@ -1579,7 +1599,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/brex-api-key/syncs/sync-card-expenses/d9229d7ab5a39cc5b14b5f356e9779ae8731cf2ce7226572162f3402154e98e9.cjs",
+                "ts": "templates-zero/brex-api-key/syncs/sync-card-expenses/d9229d7ab5a39cc5b14b5f356e9779ae8731cf2ce7226572162f3402154e98e9.ts"
+            }
         },
         {
             "type": "sync",
@@ -1741,7 +1765,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/brex-api-key/syncs/sync-card-transactions/65f328e01cd9f2b1fa10b5976b5647b040facaa66ae559ab6796412290d18553.cjs",
+                "ts": "templates-zero/brex-api-key/syncs/sync-card-transactions/65f328e01cd9f2b1fa10b5976b5647b040facaa66ae559ab6796412290d18553.ts"
+            }
         },
         {
             "type": "sync",
@@ -2013,7 +2041,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/brex-api-key/syncs/sync-cards/9dadce585b868b19bbfa5ed3d32fa610d85c48feb848c188e7a8a5a4e85b2caa.cjs",
+                "ts": "templates-zero/brex-api-key/syncs/sync-cards/9dadce585b868b19bbfa5ed3d32fa610d85c48feb848c188e7a8a5a4e85b2caa.ts"
+            }
         },
         {
             "type": "sync",
@@ -2146,7 +2178,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/brex-api-key/syncs/sync-cash-account-statements/503e63bf089bbc57fb772734da47e8fd424d352caaab67d4d2decaa1457592f7.cjs",
+                "ts": "templates-zero/brex-api-key/syncs/sync-cash-account-statements/503e63bf089bbc57fb772734da47e8fd424d352caaab67d4d2decaa1457592f7.ts"
+            }
         },
         {
             "type": "sync",
@@ -2262,7 +2298,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/brex-api-key/syncs/sync-cash-accounts/8f67ca7a281a8fa339b7c072ade7ca85eab875324d807077a7c3d2c43c336962.cjs",
+                "ts": "templates-zero/brex-api-key/syncs/sync-cash-accounts/8f67ca7a281a8fa339b7c072ade7ca85eab875324d807077a7c3d2c43c336962.ts"
+            }
         },
         {
             "type": "sync",
@@ -2388,7 +2428,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/brex-api-key/syncs/sync-cash-transactions/6e2f916845ef4474f85dd8bb3cf63b7b9e5c2af7336463fa4de97f75e2778b78.cjs",
+                "ts": "templates-zero/brex-api-key/syncs/sync-cash-transactions/6e2f916845ef4474f85dd8bb3cf63b7b9e5c2af7336463fa4de97f75e2778b78.ts"
+            }
         },
         {
             "type": "sync",
@@ -2436,7 +2480,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/brex-api-key/syncs/sync-cost-centers/b0f288775da59d688af7a9926bd835e590a190c25caae7a946d24d916a43c706.cjs",
+                "ts": "templates-zero/brex-api-key/syncs/sync-cost-centers/b0f288775da59d688af7a9926bd835e590a190c25caae7a946d24d916a43c706.ts"
+            }
         },
         {
             "type": "sync",
@@ -2532,7 +2580,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/brex-api-key/syncs/sync-custom-field-values/6ea1da0197cd39d65d570a3fb559fc83d3dfe02007f19f79a14b18bf82b055f4.cjs",
+                "ts": "templates-zero/brex-api-key/syncs/sync-custom-field-values/6ea1da0197cd39d65d570a3fb559fc83d3dfe02007f19f79a14b18bf82b055f4.ts"
+            }
         },
         {
             "type": "sync",
@@ -2609,7 +2661,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/brex-api-key/syncs/sync-custom-fields/82615e056fcd31c910ddfd33e76a475ef26ce7c53a185c7cb325d05293da04ac.cjs",
+                "ts": "templates-zero/brex-api-key/syncs/sync-custom-fields/82615e056fcd31c910ddfd33e76a475ef26ce7c53a185c7cb325d05293da04ac.ts"
+            }
         },
         {
             "type": "sync",
@@ -2664,7 +2720,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/brex-api-key/syncs/sync-departments/d3316ee13ea0282e0387828ccd773364e07490e45f4fce1326ad5a97c07a6d35.cjs",
+                "ts": "templates-zero/brex-api-key/syncs/sync-departments/d3316ee13ea0282e0387828ccd773364e07490e45f4fce1326ad5a97c07a6d35.ts"
+            }
         },
         {
             "type": "sync",
@@ -3066,7 +3126,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/brex-api-key/syncs/sync-expenses/252103a39e54a710d1e078923e2e43818244856bf24ce8df63604836ca05d9c0.cjs",
+                "ts": "templates-zero/brex-api-key/syncs/sync-expenses/252103a39e54a710d1e078923e2e43818244856bf24ce8df63604836ca05d9c0.ts"
+            }
         },
         {
             "type": "sync",
@@ -3187,7 +3251,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/brex-api-key/syncs/sync-legal-entities/14539c4834de5cbcc3c34f92adbda9356d4a22e9452d327ba78a2d05a68dac69.cjs",
+                "ts": "templates-zero/brex-api-key/syncs/sync-legal-entities/14539c4834de5cbcc3c34f92adbda9356d4a22e9452d327ba78a2d05a68dac69.ts"
+            }
         },
         {
             "type": "sync",
@@ -3360,7 +3428,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/brex-api-key/syncs/sync-linked-accounts/15c0fd19b770c1b2e71feab3e83e3e4a9e12e601eda3e33b1f8ef97cbcb300a2.cjs",
+                "ts": "templates-zero/brex-api-key/syncs/sync-linked-accounts/15c0fd19b770c1b2e71feab3e83e3e4a9e12e601eda3e33b1f8ef97cbcb300a2.ts"
+            }
         },
         {
             "type": "sync",
@@ -3413,7 +3485,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/brex-api-key/syncs/sync-locations/3a8b3fb2b672691e626e8d25d65ebb5f6e9d4d4d0cdc8504218b6a679840f24c.cjs",
+                "ts": "templates-zero/brex-api-key/syncs/sync-locations/3a8b3fb2b672691e626e8d25d65ebb5f6e9d4d4d0cdc8504218b6a679840f24c.ts"
+            }
         },
         {
             "type": "sync",
@@ -3540,7 +3616,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/brex-api-key/syncs/sync-primary-card-account-statements/3565c864668b1c5a7c0f24c4cd55720c25e87890cccd6541e294eaf600244b60.cjs",
+                "ts": "templates-zero/brex-api-key/syncs/sync-primary-card-account-statements/3565c864668b1c5a7c0f24c4cd55720c25e87890cccd6541e294eaf600244b60.ts"
+            }
         },
         {
             "type": "sync",
@@ -3778,7 +3858,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/brex-api-key/syncs/sync-referrals/ec032d9eb4709b1a0859099ca1a10216f1a54f5cba7bc35518e9fd4fd5987ab1.cjs",
+                "ts": "templates-zero/brex-api-key/syncs/sync-referrals/ec032d9eb4709b1a0859099ca1a10216f1a54f5cba7bc35518e9fd4fd5987ab1.ts"
+            }
         },
         {
             "type": "sync",
@@ -4053,7 +4137,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/brex-api-key/syncs/sync-spend-limits/f5383d1d62292207bddbeb4db7c2e8d0047380fbac9cf715d543f16a9d6cb37a.cjs",
+                "ts": "templates-zero/brex-api-key/syncs/sync-spend-limits/f5383d1d62292207bddbeb4db7c2e8d0047380fbac9cf715d543f16a9d6cb37a.ts"
+            }
         },
         {
             "type": "sync",
@@ -4102,7 +4190,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/brex-api-key/syncs/sync-titles/37476e4b33e8106ae55473f8a01d763ead8ab12f6ede42771fd5470c13bb33de.cjs",
+                "ts": "templates-zero/brex-api-key/syncs/sync-titles/37476e4b33e8106ae55473f8a01d763ead8ab12f6ede42771fd5470c13bb33de.ts"
+            }
         },
         {
             "type": "sync",
@@ -4326,7 +4418,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/brex-api-key/syncs/sync-transfers/8c802387ec327c63324c088c459824fc32bbf64313d44ec16e425d6b8969c5bc.cjs",
+                "ts": "templates-zero/brex-api-key/syncs/sync-transfers/8c802387ec327c63324c088c459824fc32bbf64313d44ec16e425d6b8969c5bc.ts"
+            }
         },
         {
             "type": "sync",
@@ -4515,7 +4611,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/brex-api-key/syncs/sync-trips/4def5a699e8d13b92833079eac78df8becc42ce30bf50054dd012bf654105610.cjs",
+                "ts": "templates-zero/brex-api-key/syncs/sync-trips/4def5a699e8d13b92833079eac78df8becc42ce30bf50054dd012bf654105610.ts"
+            }
         },
         {
             "type": "sync",
@@ -4844,7 +4944,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/brex-api-key/syncs/sync-users/fa27f56fb352b95f31fc4295601c16043c3df1f386d97763fed717cb8875be75.cjs",
+                "ts": "templates-zero/brex-api-key/syncs/sync-users/fa27f56fb352b95f31fc4295601c16043c3df1f386d97763fed717cb8875be75.ts"
+            }
         },
         {
             "type": "sync",
@@ -5097,7 +5201,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/brex-api-key/syncs/sync-vendors/9ebb455f0e715a287e83bc4e8a708cf70cb828783cb0a6eeccaf42fb4f1a1629.cjs",
+                "ts": "templates-zero/brex-api-key/syncs/sync-vendors/9ebb455f0e715a287e83bc4e8a708cf70cb828783cb0a6eeccaf42fb4f1a1629.ts"
+            }
         }
     ],
     "onEventScripts": {

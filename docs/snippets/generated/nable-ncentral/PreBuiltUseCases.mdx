@@ -1,3 +1,84 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-access-groups` | Make access-group records for one configured organization unit available as a replicated dataset, including names, home units and memberships. | [Sync](/guides/syncs/sync-functions) |
+| `sync-active-issues` | Make active device/service issue records for a configured customer or site organization unit available as a replicated dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-customers` | Make accessible N-central customers available as records with parent relationships, integration identifiers, contact information, and address details. | [Sync](/guides/syncs/sync-functions) |
+| `sync-device-asset-lifecycles` | Make device purchase, cost, asset tag, location, lease, warranty, and replacement information available as one lifecycle record per device. | [Sync](/guides/syncs/sync-functions) |
+| `sync-device-assets` | Make device hardware and software asset inventories available as one structured inventory record per device with asset data. | [Sync](/guides/syncs/sync-functions) |
+| `sync-device-custom-properties` | Make the custom-property values and definitions associated with a configured device available as a replicated dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-device-filters` | Make all device-filter summaries available to the connected user available as a replicated dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-devices` | Make the connection-visible device inventory available as records with device identity, organization placement, names, OS, licensing, and agent check-in information. | [Sync](/guides/syncs/sync-functions) |
+| `sync-organization-unit-custom-properties` | Make a configured organization unit's current custom-property values, names, types and allowed choices available as a replicated dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-organization-units` | Make the accessible mixed organizational hierarchy available as organization-unit records, including system, service organization, customer, and site types returned by N-central. | [Sync](/guides/syncs/sync-functions) |
+| `sync-scheduled-tasks` | Make metadata available for an explicitly selected set of scheduled tasks. Configuration requires known task IDs because the scheduled-task root exposes navigation links rather than a task collection. | [Sync](/guides/syncs/sync-functions) |
+| `sync-service-organizations` | Make accessible service organizations available as records with organizational relationships, integration identifiers, contacts, and addresses. | [Sync](/guides/syncs/sync-functions) |
+| `sync-sites` | Make accessible sites available as records with customer relationships, external identifiers, contact information, and location details. | [Sync](/guides/syncs/sync-functions) |
+| `sync-user-roles` | Make roles visible in a configured organization unit available as a dataset, including their defining organization, assigned user IDs, permission names and context-specific capability flags. Source APIs are preview. | [Sync](/guides/syncs/sync-functions) |
+| `sync-users` | Make the users visible within a configured organization unit available as a dataset, including directory identity, security state and role/access-group assignments. The source API is preview. | [Sync](/guides/syncs/sync-functions) |
+| `add-devices-to-device-access-group` | Associate up to 100 devices with one existing device access group while preserving existing device members. Requires authority to administer access groups. | [Tool](/guides/tools/customize-tools) |
+| `add-users-to-access-group` | Associate up to 100 users with one access group while preserving existing user members. Requires access-group administration authority and can expand users' resource access. | [Tool](/guides/tools/customize-tools) |
+| `batch-create-device-maintenance-windows` | Apply the same set of action maintenance windows to every device in a bounded native batch, using a preview capability. | [Tool](/guides/tools/customize-tools) |
+| `batch-delete-device-maintenance-windows` | Delete up to 100 device-level patch maintenance schedules using the native preview batch operation. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-device-maintenance-windows` | Partially update up to 10 existing device maintenance windows through the documented collection update capability; native update representation is provisional. | [Tool](/guides/tools/customize-tools) |
+| `create-customer` | Create a customer under a service organization with contact, licensing and optional address information. The provider endpoint is in preview. | [Tool](/guides/tools/customize-tools) |
+| `create-device-access-group` | Create an access group for selected devices and optionally associate users. Requires access-group administration authority and uses a preview API. | [Tool](/guides/tools/customize-tools) |
+| `create-device-maintenance-window` | Create one action maintenance window on one device using a preview capability. | [Tool](/guides/tools/customize-tools) |
+| `create-direct-support-task` | Create a scheduled task that immediately runs a repository script, Mac script or automation policy against one device. Execution can modify or remove device state according to the selected item and parameters. | [Tool](/guides/tools/customize-tools) |
+| `create-organization-unit-access-group` | Create an access group applying to specified organization units and optionally associate users. Requires permission to administer access groups and uses a preview API. | [Tool](/guides/tools/customize-tools) |
+| `create-patch-comparison-report` | Request asynchronous generation of a JSON patch-approvals-and-installations comparison report. Requires N-central v2025.4 or later and an API user created at service-organization level; returns a report identity, not a completed export. | [Tool](/guides/tools/customize-tools) |
+| `create-service-organization` | Create a service organization with primary-contact and optional address information. Requires an API user authorized to create service organizations; the endpoint is in preview. | [Tool](/guides/tools/customize-tools) |
+| `create-site` | Create a site within a customer with contact, licensing and optional location information. The provider endpoint is in preview. | [Tool](/guides/tools/customize-tools) |
+| `create-user-role` | Create a user role in an organization unit with explicit permissions and optional initial user assignments. Uses a preview N-central API and requires authority to administer roles in that unit. | [Tool](/guides/tools/customize-tools) |
+| `delete-device-maintenance-window` | Delete one device-level patch maintenance window using a preview capability. Rule-inherited and non-patch windows are not supported. | [Tool](/guides/tools/customize-tools) |
+| `get-access-group` | Retrieve an access group's details, users, devices, and organization-unit associations. This uses a preview API. | [Tool](/guides/tools/customize-tools) |
+| `get-appliance-task` | Get an appliance monitoring task's state, scan details, observed values, and configured thresholds using a preview capability. | [Tool](/guides/tools/customize-tools) |
+| `get-custom-psa-ticket` | Retrieve a known Custom PSA ticket's title, details, status and creation instant. This preview operation is exclusive to custom PSA integrations, not managed PSA services. | [Tool](/guides/tools/customize-tools) |
+| `get-customer` | Get organizational, contact, address, and integration details for one customer. Uses a preview provider endpoint. | [Tool](/guides/tools/customize-tools) |
+| `get-device` | Get one device's identity, organization placement, operating-system, login, and agent check-in information. | [Tool](/guides/tools/customize-tools) |
+| `get-device-asset-lifecycle` | Get a device's purchase, lease, warranty, replacement, cost, and asset-tracking information. | [Tool](/guides/tools/customize-tools) |
+| `get-device-assets` | Get the hardware and software inventory categories available for a device, including optional supplemental categories. | [Tool](/guides/tools/customize-tools) |
+| `get-device-custom-property` | Read one device custom property's metadata, current value, and allowed choices through the preview API. | [Tool](/guides/tools/customize-tools) |
+| `get-device-custom-property-default` | Read a device custom property's default configuration at an organization unit, including applicable device classes, operating systems and enumerated values. Uses a preview API. | [Tool](/guides/tools/customize-tools) |
+| `get-organization-unit` | Get one organization unit of any supported type through a preview endpoint. | [Tool](/guides/tools/customize-tools) |
+| `get-organization-unit-custom-property` | Retrieve one organization's current custom-property value, type and allowed choices. | [Tool](/guides/tools/customize-tools) |
+| `get-organization-unit-custom-property-default` | Read a custom property's organization-unit default, applicability, and propagation configuration. | [Tool](/guides/tools/customize-tools) |
+| `get-patch-report` | Get a patch report's current generation status and its JSON statistics when available, without waiting for completion. | [Tool](/guides/tools/customize-tools) |
+| `get-registration-token` | Retrieve the existing device-deployment registration token for a customer or site, directly or through its organization-unit identity. These provider endpoints are in preview and return sensitive enrollment material. | [Tool](/guides/tools/customize-tools) |
+| `get-scheduled-task` | Retrieve a scheduled task's identity, execution type, target devices, enablement and organizational associations. | [Tool](/guides/tools/customize-tools) |
+| `get-scheduled-task-status` | Retrieve the current aggregate execution counts grouped by provider status for one scheduled task. | [Tool](/guides/tools/customize-tools) |
+| `get-server-health` | Check that the API service responds and obtain its current server time. | [Tool](/guides/tools/customize-tools) |
+| `get-server-info` | Retrieve basic API-service and JVM version information for compatibility checks. | [Tool](/guides/tools/customize-tools) |
+| `get-service-organization` | Get one service organization's organizational, contact, and address details through a preview endpoint. | [Tool](/guides/tools/customize-tools) |
+| `get-site` | Get one site's organizational, contact, address, and integration information through a preview endpoint. | [Tool](/guides/tools/customize-tools) |
+| `get-system-info` | Retrieve detailed N-central component versions and diagnostic settings, optionally using additional N-central credentials for comprehensive information. | [Tool](/guides/tools/customize-tools) |
+| `get-user-role` | Retrieve one user role, its defining organization, assigned user IDs and permission names in a specified organization context. Uses a preview API. | [Tool](/guides/tools/customize-tools) |
+| `list-access-groups` | Browse one page of access groups for an organization unit through the preview API. | [Tool](/guides/tools/customize-tools) |
+| `list-active-issues` | Browse one page of active device/service issues in a customer or site organization unit. The endpoint is in preview. | [Tool](/guides/tools/customize-tools) |
+| `list-api-links` | Discover endpoint links advertised by the deployment for the API, authentication, or access-group area. | [Tool](/guides/tools/customize-tools) |
+| `list-customers` | List one page of customers, optionally restricted to a service organization. | [Tool](/guides/tools/customize-tools) |
+| `list-device-custom-properties` | Retrieve the custom properties associated with one device, including current values and enumerated choices, through the preview API. | [Tool](/guides/tools/customize-tools) |
+| `list-device-filters` | Browse one page of device filters available to the connected user, optionally restricted to owned and used filters. Uses a preview API. | [Tool](/guides/tools/customize-tools) |
+| `list-device-maintenance-windows` | List all maintenance windows reported for one device, including scheduling, reboot behavior, actions, and rule context, using a preview capability. | [Tool](/guides/tools/customize-tools) |
+| `list-device-scheduled-tasks` | List the scheduled tasks associated with one device and their reported statuses. | [Tool](/guides/tools/customize-tools) |
+| `list-device-service-monitor-statuses` | List current service-monitoring task states and context for a device using a preview capability. | [Tool](/guides/tools/customize-tools) |
+| `list-devices` | List one page of devices visible to the connection, optionally within an organization unit, using a saved filter or selection expression. | [Tool](/guides/tools/customize-tools) |
+| `list-job-statuses` | List job execution statuses visible within an organization unit using a preview capability. | [Tool](/guides/tools/customize-tools) |
+| `list-organization-unit-custom-properties` | Browse one page of an organization unit's custom-property values and definitions. | [Tool](/guides/tools/customize-tools) |
+| `list-organization-units` | List one page of accessible organization units, optionally restricted to the children collection of a parent organization unit. | [Tool](/guides/tools/customize-tools) |
+| `list-psa-links` | List the related-operation links published by a custom PSA, custom PSA ticket, or standard PSA root. These preview endpoints return discovery links, not ticket records or configured PSA accounts. | [Tool](/guides/tools/customize-tools) |
+| `list-scheduled-task-device-statuses` | List the execution status, messages and text output for each device associated with a scheduled task. | [Tool](/guides/tools/customize-tools) |
+| `list-scheduled-task-links` | List the scheduled-task API navigation links exposed by this N-central server. This does not enumerate scheduled tasks. | [Tool](/guides/tools/customize-tools) |
+| `list-service-organizations` | List one page of accessible service organizations and their organizational details. | [Tool](/guides/tools/customize-tools) |
+| `list-sites` | List one page of sites, optionally restricted to a customer. | [Tool](/guides/tools/customize-tools) |
+| `list-user-links` | List the user-related API navigation links exposed by this N-central server. This preview endpoint does not return user records. | [Tool](/guides/tools/customize-tools) |
+| `list-user-roles` | List one page of user roles visible in an organization unit, including descriptions, permission names and role capability flags when supplied. Uses a preview API. | [Tool](/guides/tools/customize-tools) |
+| `list-users` | List one page of users in an organization unit, including account state, role and access-group assignments, directory and SSO information. Uses a preview API. | [Tool](/guides/tools/customize-tools) |
+| `update-device-asset-lifecycle` | Modify selected lifecycle fields, or explicitly replace all writable lifecycle fields for one device. | [Tool](/guides/tools/customize-tools) |
+| `update-device-custom-property` | Replace the value of one existing device custom property without changing its definition. Requires device-property write permission and uses a preview API. | [Tool](/guides/tools/customize-tools) |
+| `update-device-maintenance-window` | Partially modify the schedule, activation, duration, or display name of one existing device maintenance window. Request-field mapping is provisional for this documented update capability. | [Tool](/guides/tools/customize-tools) |
+| `update-organization-unit-custom-property` | Replace one existing organization unit's current custom-property value without changing its definition or defaults. | [Tool](/guides/tools/customize-tools) |
+| `update-organization-unit-custom-property-default` | Partially modify an existing custom property's default configuration, applicability, and propagation rules at an organization unit. Requires configuration-write authority and can overwrite values across child organizations when propagation is requested. | [Tool](/guides/tools/customize-tools) |
+| `validate-api-access` | Check whether N-central accepts the connection's current API access token. | [Tool](/guides/tools/customize-tools) |
+| `validate-tigerpaw-credentials` | Check credentials for the TigerPaw 3.0 standard PSA integration without configuring it. The preview provider operation supports only this PSA type. | [Tool](/guides/tools/customize-tools) |

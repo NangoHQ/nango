@@ -3564,7 +3564,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/azure-devops/syncs/branches/cbe6d5ebfa473feaffb06f080dbd5f6f09ff6d4602bb39379f486ba73dc951f1.cjs",
+                "ts": "templates-zero/azure-devops/syncs/branches/cbe6d5ebfa473feaffb06f080dbd5f6f09ff6d4602bb39379f486ba73dc951f1.ts"
+            }
         },
         {
             "type": "sync",
@@ -3640,7 +3644,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/azure-devops/syncs/build-definitions/78ddaba74093eae74b1dc958aab3d0c44f050a7b76934f800509ae5c6e802d95.cjs",
+                "ts": "templates-zero/azure-devops/syncs/build-definitions/78ddaba74093eae74b1dc958aab3d0c44f050a7b76934f800509ae5c6e802d95.ts"
+            }
         },
         {
             "type": "sync",
@@ -3756,7 +3764,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/azure-devops/syncs/builds/244e91c648d0fcf9aeef5faee5dbee809e3433ad77c7ee58b4778cbc1c065ab1.cjs",
+                "ts": "templates-zero/azure-devops/syncs/builds/244e91c648d0fcf9aeef5faee5dbee809e3433ad77c7ee58b4778cbc1c065ab1.ts"
+            }
         },
         {
             "type": "sync",
@@ -3857,7 +3869,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/azure-devops/syncs/commits/1d75a6fbfbf219a41c0871ef4c751a80d2c1e6fb94390cfff7eb6a231b3f1761.cjs",
+                "ts": "templates-zero/azure-devops/syncs/commits/1d75a6fbfbf219a41c0871ef4c751a80d2c1e6fb94390cfff7eb6a231b3f1761.ts"
+            }
         },
         {
             "type": "sync",
@@ -3949,7 +3965,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/azure-devops/syncs/iterations/8ff88d0c3456e4cc775fbc8e22106dc7024e42dff50a5d388e64225a53e4b699.cjs",
+                "ts": "templates-zero/azure-devops/syncs/iterations/8ff88d0c3456e4cc775fbc8e22106dc7024e42dff50a5d388e64225a53e4b699.ts"
+            }
         },
         {
             "type": "sync",
@@ -4020,7 +4040,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/azure-devops/syncs/pipelines/e3c62e9a2211e06f266bb9c416099d27e001e95402036933b9705d7ba91821bd.cjs",
+                "ts": "templates-zero/azure-devops/syncs/pipelines/e3c62e9a2211e06f266bb9c416099d27e001e95402036933b9705d7ba91821bd.ts"
+            }
         },
         {
             "type": "sync",
@@ -4081,7 +4105,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/azure-devops/syncs/projects/89b1bc487eb7f4df988d06f8338dd0162caec517d224d7727d72d5d510c9bd3e.cjs",
+                "ts": "templates-zero/azure-devops/syncs/projects/89b1bc487eb7f4df988d06f8338dd0162caec517d224d7727d72d5d510c9bd3e.ts"
+            }
         },
         {
             "type": "sync",
@@ -4177,7 +4205,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/azure-devops/syncs/pull-requests/ec8d5e897abb4870d7b4c28bc3ffecb4da849d5803cadd2f5b46aeb486438970.cjs",
+                "ts": "templates-zero/azure-devops/syncs/pull-requests/ec8d5e897abb4870d7b4c28bc3ffecb4da849d5803cadd2f5b46aeb486438970.ts"
+            }
         },
         {
             "type": "sync",
@@ -4271,7 +4303,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/azure-devops/syncs/repositories/8f919470135b0c366b6cfa7eccdcd6380d20d6fc0926c3c2a009a02e4298912f.cjs",
+                "ts": "templates-zero/azure-devops/syncs/repositories/8f919470135b0c366b6cfa7eccdcd6380d20d6fc0926c3c2a009a02e4298912f.ts"
+            }
         },
         {
             "type": "sync",
@@ -4345,7 +4381,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/azure-devops/syncs/teams/9971a9e1f5cd83602ccb09bf149931c11ea165da42a95928d0fdfab99b0732e8.cjs",
+                "ts": "templates-zero/azure-devops/syncs/teams/9971a9e1f5cd83602ccb09bf149931c11ea165da42a95928d0fdfab99b0732e8.ts"
+            }
         },
         {
             "type": "sync",
@@ -4456,7 +4496,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/azure-devops/syncs/test-plans/78732c034d9bc5af689f0405dad4223ba32e8e4ee05cf5512577424df1698384.cjs",
+                "ts": "templates-zero/azure-devops/syncs/test-plans/78732c034d9bc5af689f0405dad4223ba32e8e4ee05cf5512577424df1698384.ts"
+            }
         },
         {
             "type": "sync",
@@ -4539,7 +4583,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/azure-devops/syncs/work-items/1a60e9479f63a2696062d3f05d9950b3cb9a00276ec01eab426c3b81cbd35dd8.cjs",
+                "ts": "templates-zero/azure-devops/syncs/work-items/1a60e9479f63a2696062d3f05d9950b3cb9a00276ec01eab426c3b81cbd35dd8.ts"
+            }
         }
     ],
     "onEventScripts": {

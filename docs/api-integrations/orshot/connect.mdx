@@ -1,0 +1,41 @@
+---
+title: 'Orshot - How do I link my account?'
+sidebarTitle: 'Orshot'
+---
+
+## Overview
+
+To authenticate with Orshot, you need:
+
+1. **API Key** — an Orshot workspace API key that starts with `os-`.
+
+This guide will show you how to get it.
+
+### Prerequisites
+
+- An Orshot account. [Sign up](https://orshot.com/signup) and verify your email; the Free plan includes API access and needs no card.
+- The Owner or Admin role in the workspace. Only workspace Owners and Admins can create keys.
+
+### Step 1: Create an API key
+
+1. [Log in](https://orshot.com/login) to Orshot and click **API Keys** in the workspace sidebar.
+
+<img src="/api-integrations/orshot/api_keys_sidebar.png" alt="Orshot workspace sidebar with the API Keys item"/>
+
+2. Click **+ Add New** in the top right, give the key a label (for example the name of your app), then click **Create Key**.
+
+<img src="/api-integrations/orshot/create_api_key_dialog.png" alt="Orshot dialog to label a new API key with the Create Key button"/>
+
+3. In the new key's row, click **Copy** to copy the API key.
+
+<img src="/api-integrations/orshot/copy_api_key.png" alt="Orshot API Keys list with the Copy button next to the new key"/>
+
+### Step 2: Enter your API key in the Connect UI
+
+1. Open the form where you need to authenticate with Orshot.
+2. Enter your `os-` key in the **API Key** field.
+3. Submit the form. Nango checks the key with Orshot before saving the connection.
+
+<img src="/api-integrations/orshot/form.png" alt="Orshot Connect UI form with the API Key field" style={{maxWidth: "450px" }}/>
+
+You are now connected to Orshot.

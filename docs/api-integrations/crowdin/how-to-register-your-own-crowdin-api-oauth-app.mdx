@@ -1,0 +1,40 @@
+---
+title: 'How to register your own Crowdin OAuth app'
+sidebarTitle: 'Crowdin Setup'
+description: 'Register an OAuth app with Crowdin and connect it to Nango'
+---
+
+This guide shows you how to register your own app with Crowdin to obtain your OAuth credentials (client id & secret). These are required to let your users grant your app access to their Crowdin account.
+
+<Steps>
+  <Step id="create-account" title="Create a Crowdin account">
+    If you don't already have one, sign up for a [Crowdin account](https://accounts.crowdin.com/register).
+  </Step>
+  <Step id="create-app" title="Create a new OAuth app">
+    1. Log in to Crowdin, click your profile picture in the upper-right corner and select **Account Settings**.
+    2. Open the **OAuth** tab and click **New Application**.
+    3. Enter a **Name** and a **Description** for your app. Your users see both when they authorize the app.
+  </Step>
+  <Step id="configure-oauth" title="Configure OAuth settings">
+    1. Under **Authorization callback URLs**, add `https://api.nango.dev/oauth/callback`.
+    2. Keep **Confidential** checked so the app gets a client secret.
+    3. Under **Scopes**, select **Projects** (`project`), which Nango requests by default, and enable the other [scopes](https://support.crowdin.com/developer/understanding-scopes/) your integration needs, such as `tm` or `glossary`.
+    4. Click **Create**.
+  </Step>
+  <Step id="copy-credentials" title="Copy your client ID and client secret">
+    1. In the **OAuth Applications** table, open the actions menu (**…**) of your app and click **Edit**.
+    2. Copy the **Client ID** and **Client secret**, then click **Cancel** to close the dialog without changes.
+
+    You'll need both when configuring your integration in Nango.
+  </Step>
+  <Step id="make-app-available" title="Make the app available to other Crowdin users">
+    New OAuth apps are restricted to the app owner's Crowdin projects. To let other Crowdin users connect, contact the Crowdin Support Team and ask them to make the app available Crowdin-wide.
+  </Step>
+  <Step id="next" title="Next">
+    Follow the [_Quickstart_](/getting-started/quickstart).
+  </Step>
+</Steps>
+
+For more details on Crowdin's OAuth implementation, see [Crowdin's OAuth documentation](https://support.crowdin.com/developer/authorizing-oauth-apps/).
+
+---

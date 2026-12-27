@@ -1,3 +1,113 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-accounts` | Make the workspace's connected LinkedIn account inventory available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-blacklisted-companies` | Make workspace company blacklist membership and company summaries available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-blacklisted-profiles` | Make workspace profile blacklist membership and profile summaries available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-campaign-custom-variables` | Make a selected campaign's target-level custom-variable maps available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-campaign-targets` | Make a selected campaign's target audience, ownership, lifecycle state and variables available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-campaigns` | Make workspace campaign identities, lifecycle states, targeting settings and account ownership available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-cancelled-campaign-targets` | Make a selected campaign's cancellation records and transition-specific reasons available as a dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-conversations` | Make workspace conversations, participants, unread state and available messages accessible as replicated conversation records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-labels` | Make workspace label identities, names, colors and provider-reported counts available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-lead-notes` | A dataset of notes on workspace leads, with note identity, parent lead, text and creation instant. | [Sync](/guides/syncs/sync-functions) |
+| `sync-leads` | Workspace lead summaries with profile identity, name, occupation, location, account relationships, origins and labels. | [Sync](/guides/syncs/sync-functions) |
+| `sync-list-custom-variables` | One personalization-data record per workspace list, retaining custom-variable keys, per-lead stored values and source-derived values separately. | [Sync](/guides/syncs/sync-functions) |
+| `sync-list-leads` | List-specific lead membership records, including collection-source references, lifecycle flags and personalization values. | [Sync](/guides/syncs/sync-functions) |
+| `sync-list-sources` | Workspace list-source records with parent list, collection configuration, lifecycle state, progress percentage and contributed lead totals. | [Sync](/guides/syncs/sync-functions) |
+| `sync-lists` | Workspace prospect-list records with ownership, lead counts, creation time, last-lead-added time and associated campaign references. | [Sync](/guides/syncs/sync-functions) |
+| `sync-templates` | Make the connected workspace's template content, kinds, AI flags, creation instants, and usage counters available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-webhooks` | Make an audit inventory of existing workspace webhook destinations and event configuration available as records, excluding sensitive delivery headers. This dataset does not register or renew notifications. | [Sync](/guides/syncs/sync-functions) |
+| `sync-workspace-tokens` | Make API-token inventory metadata for one selected workspace available as records using Master-key authority. Secret token values are deliberately excluded from replication. | [Sync](/guides/syncs/sync-functions) |
+| `sync-workspaces` | Make Master-key-associated workspace identities, access metadata, subscription summaries, and resource counts available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `add-campaign-target` | Add one LinkedIn profile to a campaign, with optional personalized custom variables. | [Tool](/guides/tools/customize-tools) |
+| `add-company-to-blacklist` | Add one LinkedIn company to the workspace blacklist. | [Tool](/guides/tools/customize-tools) |
+| `add-label-to-lead` | Associate an existing workspace label with a lead. | [Tool](/guides/tools/customize-tools) |
+| `add-message-reaction` | Add an emoji reaction to one conversation message on behalf of its owning account. | [Tool](/guides/tools/customize-tools) |
+| `add-profile-to-blacklist` | Blacklist a LinkedIn profile to prevent further interactions or campaign targeting. | [Tool](/guides/tools/customize-tools) |
+| `archive-campaign` | Archive a campaign and cancel all of its targets, keeping the campaign and its list. | [Tool](/guides/tools/customize-tools) |
+| `batch-add-campaign-targets` | Add up to 50 LinkedIn profiles to a campaign with individual personalization variables. | [Tool](/guides/tools/customize-tools) |
+| `batch-add-companies-to-blacklist` | Add up to 50 LinkedIn companies to the workspace blacklist in one native request. | [Tool](/guides/tools/customize-tools) |
+| `batch-add-profiles-to-blacklist` | Request workspace blacklisting for up to 50 LinkedIn profile URLs. | [Tool](/guides/tools/customize-tools) |
+| `batch-remove-campaign-targets` | Remove up to 100 explicitly identified target memberships from a campaign. | [Tool](/guides/tools/customize-tools) |
+| `batch-upsert-campaign-target-custom-variables` | Add or overwrite selected personalization values for up to 50 targets in one campaign. | [Tool](/guides/tools/customize-tools) |
+| `batch-upsert-list-lead-custom-variables` | Create or update personalization variables for up to 50 leads in one list through Aimfox's native multi-lead operation. | [Tool](/guides/tools/customize-tools) |
+| `create-campaign` | Create a campaign in INIT state, using an existing list or a new empty list. Schedule and connection flows must subsequently be configured in the Aimfox dashboard. | [Tool](/guides/tools/customize-tools) |
+| `create-client-login-token` | Generate a sensitive token for direct white-label client login by email. Requires a Master API key. | [Tool](/guides/tools/customize-tools) |
+| `create-label` | Create a workspace label with a chosen name and color. | [Tool](/guides/tools/customize-tools) |
+| `create-lead-note` | Create a text note associated with a workspace lead. | [Tool](/guides/tools/customize-tools) |
+| `create-list` | Create a new empty prospect list. Lead collection starts separately by creating a list source. | [Tool](/guides/tools/customize-tools) |
+| `create-list-source` | Create a source feeding a list and immediately start collecting matching LinkedIn profiles. Supports search, post, event, group, list, CRM, drip and Sales Navigator sources. | [Tool](/guides/tools/customize-tools) |
+| `create-login-token` | Generate a sensitive token for direct authentication at a whitelabel login page, optionally targeting re-login of an existing account. Requires a normal workspace API key. | [Tool](/guides/tools/customize-tools) |
+| `create-template` | Create a reusable note, InMail, or message template in the connected workspace. This saves content; it does not send a message. | [Tool](/guides/tools/customize-tools) |
+| `create-workspace` | Create a new workspace using a Master API-key connection and return its identity and initial administration summary. | [Tool](/guides/tools/customize-tools) |
+| `create-workspace-token` | Issue a named API token for a selected workspace using a Master API key, with explicit choice of read-only or read/write access. | [Tool](/guides/tools/customize-tools) |
+| `delete-campaign` | Delete a campaign and cancel all its targets while retaining its list. This cannot be undone through the API. | [Tool](/guides/tools/customize-tools) |
+| `delete-label` | Delete a workspace label, rather than removing it from just one lead. No API restore is documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-lead-note` | Delete one note from a lead. No restoration capability is documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-list` | Delete a prospect list and cancel any sources still collecting leads. All campaigns using it must already be archived. | [Tool](/guides/tools/customize-tools) |
+| `delete-message` | Delete one message from a conversation. Restoration and deletion visibility to other participants are not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-template` | Remove one saved template from the connected workspace. The documentation does not establish whether removal is reversible. | [Tool](/guides/tools/customize-tools) |
+| `delete-webhook` | Remove an existing workspace webhook configuration. This terminates that notification destination rather than creating or renewing a subscription. | [Tool](/guides/tools/customize-tools) |
+| `disable-campaign` | Pause an active campaign while keeping it available to resume. | [Tool](/guides/tools/customize-tools) |
+| `download-account-file` | Download the original bytes of a LinkedIn file using a connected LinkedIn account. | [Tool](/guides/tools/customize-tools) |
+| `enable-campaign` | Start or resume a ready campaign from INIT, CREATED, PAUSED or SCHEDULED. | [Tool](/guides/tools/customize-tools) |
+| `export-campaign-targets` | Export a bounded selection of up to 100 campaign targets as structured records for use outside Aimfox. | [Tool](/guides/tools/customize-tools) |
+| `get-account` | Get the LinkedIn profile details for a connected account. | [Tool](/guides/tools/customize-tools) |
+| `get-account-limits` | Get an account's Connect and InMail limits and effective warm-up state. | [Tool](/guides/tools/customize-tools) |
+| `get-campaign` | Get a campaign's lifecycle, targeting settings, schedule and template-variable configuration. | [Tool](/guides/tools/customize-tools) |
+| `get-campaign-metrics` | Get campaign interaction counts, optionally restricted to LinkedIn accounts. | [Tool](/guides/tools/customize-tools) |
+| `get-campaign-target-custom-variables` | Get one campaign target's custom-variable values and the provider's variable key catalog. | [Tool](/guides/tools/customize-tools) |
+| `get-conversation` | Get the messages returned for a known account conversation. | [Tool](/guides/tools/customize-tools) |
+| `get-interaction-analytics` | Get workspace interaction counts grouped by hour or day, optionally limited to accounts and a campaign. | [Tool](/guides/tools/customize-tools) |
+| `get-lead` | Retrieve a lead's detailed profile and associated workspace data, optionally restricted to specified workspace accounts. | [Tool](/guides/tools/customize-tools) |
+| `get-lead-conversation` | Resolve the conversation URN for a particular lead and LinkedIn account. | [Tool](/guides/tools/customize-tools) |
+| `get-lead-count` | Get the provider-reported total number of workspace leads matching optional criteria. | [Tool](/guides/tools/customize-tools) |
+| `get-lead-custom-variables` | Get custom variables and the campaign/flow context returned for a lead under one LinkedIn account. | [Tool](/guides/tools/customize-tools) |
+| `get-list` | Retrieve a list with its collection sources, associated campaign IDs and last-lead-added instant. | [Tool](/guides/tools/customize-tools) |
+| `get-list-custom-variables` | Retrieve a list's custom-variable keys, stored per-lead values and source-provided values. | [Tool](/guides/tools/customize-tools) |
+| `get-template` | Get one saved template, including its content, usage counters, and available lifecycle and provenance metadata. | [Tool](/guides/tools/customize-tools) |
+| `list-accounts` | List the workspace's connected LinkedIn accounts and their connection and license state. | [Tool](/guides/tools/customize-tools) |
+| `list-blacklisted-companies` | List one page of companies on the workspace blacklist. | [Tool](/guides/tools/customize-tools) |
+| `list-campaign-custom-variables` | List target-level custom-variable maps and the variable key catalog for a campaign. | [Tool](/guides/tools/customize-tools) |
+| `list-campaigns` | List workspace campaigns, optionally restricted to accounts and inbound or outbound outreach. | [Tool](/guides/tools/customize-tools) |
+| `list-cancelled-campaign-targets` | List cancelled targets and cancellation details for a campaign, oldest first. | [Tool](/guides/tools/customize-tools) |
+| `list-conversations` | Browse one provider-sized page of workspace conversations, with account, campaign, privacy and unread filters. | [Tool](/guides/tools/customize-tools) |
+| `list-labels` | List all labels in the workspace, including provider color values and reported counts. | [Tool](/guides/tools/customize-tools) |
+| `list-lead-facet-values` | List the available values and matching lead counts for one workspace-lead filter facet. | [Tool](/guides/tools/customize-tools) |
+| `list-lead-notes` | Retrieve all notes associated with one lead. | [Tool](/guides/tools/customize-tools) |
+| `list-list-sources` | Retrieve a list's collection sources with settings, state, progress and contributed lead counts. | [Tool](/guides/tools/customize-tools) |
+| `list-lists` | Retrieve workspace prospect lists with lead counts and the instant the last lead was added. | [Tool](/guides/tools/customize-tools) |
+| `list-recent-leads` | List the workspace's most recent campaign lead transitions with campaign context and profile summaries. | [Tool](/guides/tools/customize-tools) |
+| `list-templates` | List the connected workspace's reusable templates and their usage counters. | [Tool](/guides/tools/customize-tools) |
+| `list-webhooks` | Inspect the connected workspace's existing webhook destinations, event selections, and configuration without registering or renewing notifications. | [Tool](/guides/tools/customize-tools) |
+| `list-workspace-tokens` | List existing API tokens for one workspace using Master-key authority, including their access flags and sensitive token values when returned. | [Tool](/guides/tools/customize-tools) |
+| `list-workspaces` | List workspaces associated with the connection's Master API key, including access, subscription summaries, and resource counts. | [Tool](/guides/tools/customize-tools) |
+| `remove-campaign-target` | Remove one profile's target membership from a campaign. | [Tool](/guides/tools/customize-tools) |
+| `remove-campaign-targets-by-filter` | Remove campaign target memberships selected by a nonempty state, owner or keyword filter. | [Tool](/guides/tools/customize-tools) |
+| `remove-company-from-blacklist` | Remove a company's workspace blacklist membership without deleting the LinkedIn company. | [Tool](/guides/tools/customize-tools) |
+| `remove-label-from-lead` | Remove an existing label association from a lead, optionally restricted to LinkedIn accounts, without deleting the label or lead. | [Tool](/guides/tools/customize-tools) |
+| `remove-message-reaction` | Remove the acting account's specified emoji reaction from a conversation message, subject to validation of Aimfox's unreact behavior. | [Tool](/guides/tools/customize-tools) |
+| `remove-profile-from-blacklist` | Remove a LinkedIn profile's workspace blacklist membership. | [Tool](/guides/tools/customize-tools) |
+| `reply-to-conversation` | Send text, previously uploaded attachments or both to an existing conversation from its owning account. | [Tool](/guides/tools/customize-tools) |
+| `search-blacklisted-profiles` | Find workspace-blacklisted LinkedIn profiles, or enumerate them by omitting filters. | [Tool](/guides/tools/customize-tools) |
+| `search-campaign-targets` | Find campaign targets and filter counts, or enumerate the campaign audience without filters. | [Tool](/guides/tools/customize-tools) |
+| `search-leads` | Find matching workspace leads, or browse leads without filters, one page at a time. | [Tool](/guides/tools/customize-tools) |
+| `search-list-leads` | Find matching leads within a prospect list, or browse the list without filters, returning one page plus facet counts. | [Tool](/guides/tools/customize-tools) |
+| `send-conversation-message` | Send a first text message or uploaded attachments to LinkedIn recipients, reusing an existing conversation when present. Multiple recipients form one group conversation. | [Tool](/guides/tools/customize-tools) |
+| `send-conversation-voice-note` | Send exact audio bytes as a voice note to an existing conversation. Sales Navigator conversations are unsupported. | [Tool](/guides/tools/customize-tools) |
+| `send-initial-conversation-voice-note` | Start a conversation by sending audio bytes as its initial voice note to selected LinkedIn recipients. Sales Navigator conversations are unsupported. | [Tool](/guides/tools/customize-tools) |
+| `update-account-limits` | Partially update Connect and InMail limits or warm-up settings for a connected account. | [Tool](/guides/tools/customize-tools) |
+| `update-campaign` | Partially update a campaign's name, exclusion settings, InMail optimization or automatic labels without changing its lifecycle. | [Tool](/guides/tools/customize-tools) |
+| `update-conversation-read-status` | Mark an account conversation as read by setting its status to seen. | [Tool](/guides/tools/customize-tools) |
+| `update-label` | Partially update a workspace label's name or color while retaining its identity. | [Tool](/guides/tools/customize-tools) |
+| `update-lead-note` | Replace the text of an existing lead note without creating a new note. | [Tool](/guides/tools/customize-tools) |
+| `update-list` | Rename an existing prospect list without changing its identity, sources or lead membership. | [Tool](/guides/tools/customize-tools) |
+| `update-message` | Replace the text of an editable conversation message while retaining its message identity. | [Tool](/guides/tools/customize-tools) |
+| `update-template` | Partially modify a saved template's name, message body, or AI-template flag without changing its template kind. | [Tool](/guides/tools/customize-tools) |
+| `update-workspace-agency-seats` | Set a workspace's total Agency Plan seat allocation using a Master API key. The supplied count replaces the total; it is not an increment. | [Tool](/guides/tools/customize-tools) |
+| `update-workspace-lifetime-seats` | Set the total lifetime seat allocation for a workspace using a Master API key. The count replaces the total rather than adding seats. | [Tool](/guides/tools/customize-tools) |
+| `upload-conversation-file` | Upload exact file bytes for a subsequent conversation message and receive a single-use file ID. | [Tool](/guides/tools/customize-tools) |
+| `upsert-campaign-target-custom-variables` | Add or overwrite selected personalization variable values for one campaign target. | [Tool](/guides/tools/customize-tools) |
+| `upsert-list-lead-custom-variables` | Create or update named personalization variables for one lead in a list, matching by list and LinkedIn lead URN. | [Tool](/guides/tools/customize-tools) |

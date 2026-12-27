@@ -1,3 +1,73 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-usage` | Make the connected account's active-billing-period usage report available as a replicated record, including report scope, credit consumption, request counts, allocation, balance, and activity breakdown. This dataset represents active-period reports, not a complete historical usage ledger. | [Sync](/guides/syncs/sync-functions) |
+| `batch-create-competitor-engagement-analyses` | Queue native competitor-content engagement detection for up to 50 professional profiles in one shared analysis job. | [Tool](/guides/tools/customize-tools) |
+| `batch-create-social-validations` | Submit up to 10 public social profile or post URLs to the provider's native batch validator. Returns only the batch and target acknowledgements the provider actually supplies. | [Tool](/guides/tools/customize-tools) |
+| `create-buying-intent-request` | Queue discovery of people interested in products similar to one company, ranked for another company's ideal customer profile. Standard results cost 10 credits per person; lite results cost 5. | [Tool](/guides/tools/customize-tools) |
+| `create-company-discovery-request` | Queue open-web company discovery with independently evaluated requirements, requested extraction fields, exclusions, and a quality tier. A request costs 10 credits. | [Tool](/guides/tools/customize-tools) |
+| `create-company-employees-request` | Queue a bounded roster of public employee profiles for a company. Costs one credit per returned profile. | [Tool](/guides/tools/customize-tools) |
+| `create-company-engagements-request` | Queue one page of people engaging around a supported company page, with recency or top-engagement ordering. Costs five credits per returned person-engagement result. | [Tool](/guides/tools/customize-tools) |
+| `create-company-enrichment-request` | Queue company firmographic enrichment from a domain, email, phone, or company social URL. | [Tool](/guides/tools/customize-tools) |
+| `create-company-feature-check-request` | Queue research into whether a company's site has a specified feature, technology, or capability. Returns a request identifier, not a completed verdict. | [Tool](/guides/tools/customize-tools) |
+| `create-company-funding-request` | Queue research into a company's funding rounds and acquisition history using its name or domain. | [Tool](/guides/tools/customize-tools) |
+| `create-company-needs-request` | Queue analysis of a company's official filings for a requested pain point, challenge or topic, optionally restricted to a filing type. | [Tool](/guides/tools/customize-tools) |
+| `create-company-search-request` | Queue one page of natural-language company search with optional relevance scoring and query-fit insights. Returned companies cost one credit each. | [Tool](/guides/tools/customize-tools) |
+| `create-company-seller-check-request` | Queue verification of whether a company sells a specified product or service. | [Tool](/guides/tools/customize-tools) |
+| `create-competitor-engagement-analysis` | Queue competitor-content engagement detection for one professional profile. | [Tool](/guides/tools/customize-tools) |
+| `create-connection-mapping` | Queue follower-overlap analysis across supported social accounts. | [Tool](/guides/tools/customize-tools) |
+| `create-event-contact-discovery` | Queue discovery of people linked to an event, optionally narrowed by employer, location, role, or industry. | [Tool](/guides/tools/customize-tools) |
+| `create-investor-profile-request` | Queue research on an investor, VC firm, fund, or angel, including partners, investment thesis, typical checks and recent investments. | [Tool](/guides/tools/customize-tools) |
+| `create-keyword-people-discovery` | Queue discovery and enrichment of people matching keywords, optionally narrowed by location. | [Tool](/guides/tools/customize-tools) |
+| `create-lead-discovery` | Start a qualified-lead discovery job from a natural-language description. Returns a handle, not a completed list of leads. | [Tool](/guides/tools/customize-tools) |
+| `create-people-search-page` | Prepare one billable page of a new or existing people search. Returns a page handle for retrieving rows, not the rows themselves. | [Tool](/guides/tools/customize-tools) |
+| `create-person-article-search-request` | Queue research into articles, interviews, publications and press mentions about a person, disambiguated by company. | [Tool](/guides/tools/customize-tools) |
+| `create-person-email-lookup` | Queue lookup of a person's best verified business email from identifying information. | [Tool](/guides/tools/customize-tools) |
+| `create-person-enrichment` | Queue person profile enrichment with optional lite mode, social feeds, matching requirements, confidence scoring, and live employment refresh. | [Tool](/guides/tools/customize-tools) |
+| `create-person-enrichment-feedback` | Submit comments identifying incorrect or stale data in a prior person enrichment result. | [Tool](/guides/tools/customize-tools) |
+| `create-person-field-lookup` | Start a targeted enrichment job for selected person fields or social-profile keys, billed per requested unit. | [Tool](/guides/tools/customize-tools) |
+| `create-person-identification` | Queue likely person identity resolution from email, phone, social URL, or username. | [Tool](/guides/tools/customize-tools) |
+| `create-person-interest-analysis` | Queue inferred interests, affinities, and related social signals for an identified person. | [Tool](/guides/tools/customize-tools) |
+| `create-person-investigation` | Start an autonomous public-source OSINT investigation with an explicit effort tier. The account must first have OSINT access enabled. | [Tool](/guides/tools/customize-tools) |
+| `create-person-question` | Submit a natural-language question about an identified person and return its research request ID. | [Tool](/guides/tools/customize-tools) |
+| `create-person-research` | Start a comprehensive person-intelligence dossier combining enrichment, articles and AI-generated research. | [Tool](/guides/tools/customize-tools) |
+| `create-person-simulation` | Start an AI simulation predicting how an identified person might respond to a question. | [Tool](/guides/tools/customize-tools) |
+| `create-phone-lookup` | Start discovery of a person's mobile number using known identifiers. | [Tool](/guides/tools/customize-tools) |
+| `create-social-interaction-lookup` | Queue retrieval of replies, followers, following, or both follower directions for a supported social target. | [Tool](/guides/tools/customize-tools) |
+| `create-social-newsfeed` | Start retrieval of recent posts and engagement for a known social profile, with optional count and calendar-date filters. | [Tool](/guides/tools/customize-tools) |
+| `create-social-profile-discovery` | Create asynchronous discovery of a person's matching social accounts from an email, phone number, or known profile URL. A result can consume credits; an empty match set does not. | [Tool](/guides/tools/customize-tools) |
+| `create-social-profile-lookup` | Start resolution of one target-platform social profile from an email or a known social profile URL. | [Tool](/guides/tools/customize-tools) |
+| `create-social-validation` | Start validation of a public social profile or supported post, including screenshot and HTML artifact capture. | [Tool](/guides/tools/customize-tools) |
+| `create-web-people-discovery` | Queue open-web people discovery with natural-language match requirements, requested extraction fields, exclusions, and evidence citations. | [Tool](/guides/tools/customize-tools) |
+| `get-buying-intent-request` | Get intent-research status and ranked people with relevance reasons, professional context and intent-signal counts. | [Tool](/guides/tools/customize-tools) |
+| `get-company-discovery-request` | Get discovery status and ranked company matches with requirement evaluations, extracted values, source reasoning, and citations. | [Tool](/guides/tools/customize-tools) |
+| `get-company-employees-request` | Get an employee-roster request's status and its bounded public employee profiles. | [Tool](/guides/tools/customize-tools) |
+| `get-company-engagements-request` | Get engagement-research status or one stored page of people, professional context, interaction types, post timestamps and engagement counts. | [Tool](/guides/tools/customize-tools) |
+| `get-company-enrichment-request` | Get enrichment status and the available company firmographic profile, including contact, location, industry and funding summary fields. | [Tool](/guides/tools/customize-tools) |
+| `get-company-feature-check-request` | Get the current status and, when available, the feature verdict, confidence, and evidence for one feature-check request. | [Tool](/guides/tools/customize-tools) |
+| `get-company-funding-request` | Get funding-research status and funding rounds, investors, dates, valuations, estimate flags, and available acquisition details. | [Tool](/guides/tools/customize-tools) |
+| `get-company-needs-request` | Get needs-analysis status and filing-grounded topic highlights with calendar filing dates and source URLs. | [Tool](/guides/tools/customize-tools) |
+| `get-company-seller-check-request` | Get seller-check status and the completed sales verdict with confidence and evidence. | [Tool](/guides/tools/customize-tools) |
+| `get-competitor-engagement-analysis` | Get one single-profile or native multiple-profile analysis and its detected competitor-content engagements. | [Tool](/guides/tools/customize-tools) |
+| `get-connection-mapping` | Get the status and follower-overlap findings of one connection mapping job. | [Tool](/guides/tools/customize-tools) |
+| `get-event-contact-discovery` | Get an event discovery job and the people it found linked to that event. | [Tool](/guides/tools/customize-tools) |
+| `get-investor-profile-request` | Get investor research status and the available investor profile, bounded partner roster, thesis, typical check range and recent investments. | [Tool](/guides/tools/customize-tools) |
+| `get-lead-discovery` | Get the current state and available candidates from one lead discovery job. | [Tool](/guides/tools/customize-tools) |
+| `get-person-article-search-request` | Get article-research status and a bounded set of publications or press mentions with summaries, content types, keywords, dates and ranking context. | [Tool](/guides/tools/customize-tools) |
+| `get-person-email-lookup` | Get a queued email finder's state and best work email when available. | [Tool](/guides/tools/customize-tools) |
+| `get-person-enrichment` | Get an enrichment job and its available identity, contact, employment, social, and classification data. | [Tool](/guides/tools/customize-tools) |
+| `get-person-field-lookup` | Read the state and resolved fields of a targeted person lookup. | [Tool](/guides/tools/customize-tools) |
+| `get-person-identification` | Get an identity-resolution job and the likely person's identifying details when supplied. | [Tool](/guides/tools/customize-tools) |
+| `get-person-interest-analysis` | Get an interest-analysis job and its inferred signals, retaining supporting accounts and omitted-section meaning. | [Tool](/guides/tools/customize-tools) |
+| `get-person-investigation` | Read an OSINT investigation's state, structured public-source findings, and report-quality diagnostics, including diagnostics on failed runs. | [Tool](/guides/tools/customize-tools) |
+| `get-person-question` | Get the current state and, when available, the answer for a previously submitted person question. | [Tool](/guides/tools/customize-tools) |
+| `get-person-research` | Read deep research status and the resulting enrichment, article references and intelligence dossier. | [Tool](/guides/tools/customize-tools) |
+| `get-phone-lookup` | Read the current state and discovered mobile number of one phone lookup. | [Tool](/guides/tools/customize-tools) |
+| `get-social-interaction-lookup` | Get a social lookup's state and returned reply, follower, or following records. | [Tool](/guides/tools/customize-tools) |
+| `get-social-newsfeed` | Read one newsfeed job and its returned posts with engagement metrics. | [Tool](/guides/tools/customize-tools) |
+| `get-social-profile-discovery` | Get an existing discovery's current state and matching social accounts when complete. An empty completed account collection is a normal no-match result. | [Tool](/guides/tools/customize-tools) |
+| `get-social-profile-lookup` | Read a social-profile lookup and the resolved target-platform URL when found. | [Tool](/guides/tools/customize-tools) |
+| `get-social-validation` | Read social URL validation state, visibility evidence, and screenshot/HTML artifact URLs. | [Tool](/guides/tools/customize-tools) |
+| `get-usage` | Get credit consumption, request counts, allocation, remaining balance, and activity breakdown for the active billing period or a specified calendar month. Reports are workspace-wide for prepaid accounts and key-scoped for legacy manual billing; usage checks are free. | [Tool](/guides/tools/customize-tools) |
+| `get-web-people-discovery` | Get an open-web discovery job, its ranked people, criterion evaluations, extracted values, and source citations. | [Tool](/guides/tools/customize-tools) |

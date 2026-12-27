@@ -1,3 +1,4 @@
+import { defaultSchedulerConfig } from '@nangohq/scheduler';
 import { metrics } from '@nangohq/utils';
 
 import { logger } from './utils.js';
@@ -20,7 +21,8 @@ export function buildSchedulerConfig(envs: Envs): SchedulerConfig {
         limits: {
             groupTaskCap: envs.ORCHESTRATOR_TASK_CREATED_PER_GROUP_COUNT_MAX,
             expiringBatchSize: envs.ORCHESTRATOR_EXPIRING_TASKS_BATCH_SIZE,
-            recurringGroupMaxConcurrency: envs.SYNC_ENVIRONMENT_MAX_CONCURRENCY
+            recurringGroupMaxConcurrency: envs.SYNC_ENVIRONMENT_MAX_CONCURRENCY,
+            debounceKeyMaxTtlMs: defaultSchedulerConfig.limits.debounceKeyMaxTtlMs
         }
     };
 }

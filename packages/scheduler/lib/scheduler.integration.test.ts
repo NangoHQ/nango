@@ -5,10 +5,13 @@ import { nanoid } from '@nangohq/utils';
 import { defaultSchedulerConfig } from './config.js';
 import { getTestDbClient } from './db/helpers.test.js';
 import { isDuplicateTaskNameError, isScheduleLockedError, isScheduleTaskAlreadyRunningError, isTaskCapExceededError } from './errors.js';
+import { DEBOUNCE_KEYS_TABLE } from './models/debounceKeys.js';
 import * as groupOverrides from './models/groupOverrides.js';
 import * as schedules from './models/schedules.js';
+import { TASKS_TABLE } from './models/tasks.js';
 import { Scheduler } from './scheduler.js';
 
+import type { DBDebounceKey } from './models/debounceKeys.js';
 import type { TaskProps } from './models/tasks.js';
 import type { Schedule, ScheduleState, Task } from './types.js';
 
@@ -465,6 +468,267 @@ describe('Scheduler', () => {
         }
         await localScheduler.stop();
     });
+
+    describe('debounce', () => {
+        const ttlMs = 60_000;
+
+        async function debounceKey(key: string): Promise<DBDebounceKey | undefined> {
+            const rows = await dbClient.db.from<DBDebounceKey>(DEBOUNCE_KEYS_TABLE).where('key', key).select<DBDebounceKey[]>('*');
+            return rows[0];
+        }
+
+        async function debounceKeyRowVersion(key: string): Promise<string | undefined> {
+            const rows = await dbClient.db.from(DEBOUNCE_KEYS_TABLE).where('key', key).select<{ ctid: string }[]>(dbClient.db.raw('ctid::text'));
+            return rows[0]?.ctid;
+        }
+
+        async function tasksInGroup(groupKey: string): Promise<Task[]> {
+            return (await scheduler.searchTasks({ groupKey })).unwrap();
+        }
+
+        it('should create a task and no debounce key without the option', async () => {
+            const props = batchProps();
+            const res = (await scheduler.immediate(props)).unwrap();
+
+            expect(res.debounced).toBe(false);
+            expect(res.task).toMatchObject({ name: props.name, groupKey: props.groupKey, state: 'CREATED' });
+            expect(callbacks.CREATED).toHaveBeenCalledOnce();
+            expect(await dbClient.db.from(DEBOUNCE_KEYS_TABLE).where('task_id', res.task.id)).toStrictEqual([]);
+        });
+
+        it('should create a task that takes a free key', async () => {
+            const key = nanoid();
+            const props = batchProps();
+
+            const res = (await scheduler.immediate(props, { debounce: { key, ttlMs } })).unwrap();
+
+            expect(res.debounced).toBe(false);
+            expect(res.task).toMatchObject({ name: props.name, groupKey: props.groupKey, state: 'CREATED' });
+            expect(callbacks.CREATED).toHaveBeenCalledOnce();
+            const row = await debounceKey(key);
+            expect(row?.task_id).toBe(res.task.id);
+            const remainingMs = (row?.expires_at.getTime() ?? 0) - Date.now();
+            expect(remainingMs).toBeGreaterThan(ttlMs - 10_000);
+            expect(remainingMs).toBeLessThanOrEqual(ttlMs + 10_000);
+        });
+
+        it.each(['CREATED', 'STARTED', 'SUCCEEDED', 'FAILED', 'CANCELLED', 'EXPIRED'] as const)(
+            'should return the existing task when it is %s',
+            async (state) => {
+                const key = nanoid();
+                const groupKey = nanoid();
+                const first = (await scheduler.immediate(batchProps({ groupKey }), { debounce: { key, ttlMs } })).unwrap();
+                if (state !== 'CREATED') {
+                    (await scheduler.dequeue({ groupKeyPattern: groupKey, limit: 1 })).unwrap();
+                }
+                if (state === 'SUCCEEDED') {
+                    (await scheduler.succeed({ taskId: first.task.id, output: { foo: 'bar' } })).unwrap();
+                } else if (state === 'FAILED') {
+                    (await scheduler.fail({ taskId: first.task.id, error: { message: 'failure happened' } })).unwrap();
+                } else if (state === 'CANCELLED') {
+                    (await scheduler.cancel({ taskId: first.task.id, reason: { message: 'cancelled' } })).unwrap();
+                } else if (state === 'EXPIRED') {
+                    await dbClient.db.from(TASKS_TABLE).where('id', first.task.id).update({ state: 'EXPIRED' });
+                }
+                const claimed = await debounceKey(key);
+                const rowVersion = await debounceKeyRowVersion(key);
+                // Cancelling a started task creates an abort task in the same group.
+                const tasksBefore = await tasksInGroup(groupKey);
+                callbacks.CREATED.mockClear();
+
+                const second = (await scheduler.immediate(batchProps({ groupKey }), { debounce: { key, ttlMs } })).unwrap();
+
+                expect(second.debounced).toBe(true);
+                expect(second.task).toMatchObject({ id: first.task.id, name: first.task.name, retryKey: first.task.retryKey, state });
+                expect(callbacks.CREATED).not.toHaveBeenCalled();
+                expect(await tasksInGroup(groupKey)).toStrictEqual(tasksBefore);
+                expect(await debounceKey(key)).toStrictEqual(claimed);
+                expect(await debounceKeyRowVersion(key)).toBe(rowVersion);
+            }
+        );
+
+        it('should create a new task and move the key once the TTL has passed', async () => {
+            const key = nanoid();
+            const groupKey = nanoid();
+            const first = (await scheduler.immediate(batchProps({ groupKey }), { debounce: { key, ttlMs: 1 } })).unwrap();
+            await new Promise((resolve) => setTimeout(resolve, 20));
+
+            const second = (await scheduler.immediate(batchProps({ groupKey }), { debounce: { key, ttlMs } })).unwrap();
+
+            expect(second.debounced).toBe(false);
+            expect(second.task.id).not.toBe(first.task.id);
+            expect(await tasksInGroup(groupKey)).toHaveLength(2);
+            const row = await debounceKey(key);
+            expect(row?.task_id).toBe(second.task.id);
+            expect(row?.expires_at.getTime() ?? 0).toBeGreaterThan(Date.now());
+        });
+
+        it('should fail when the task that holds a live key no longer exists', async () => {
+            const key = nanoid();
+            const groupKey = nanoid();
+            const holderId = '00000000-0000-0000-0000-000000000000';
+            await dbClient.db.from<DBDebounceKey>(DEBOUNCE_KEYS_TABLE).insert({ key, task_id: holderId, expires_at: new Date(Date.now() + ttlMs) });
+
+            const result = await scheduler.immediate(batchProps({ groupKey }), { debounce: { key, ttlMs } });
+
+            expect(result.isErr() && result.error.message).toBe(`Debounce key '${key}' is held by a task that no longer exists`);
+            expect(callbacks.CREATED).not.toHaveBeenCalled();
+            expect(await tasksInGroup(groupKey)).toHaveLength(0);
+            expect((await debounceKey(key))?.task_id).toBe(holderId);
+        });
+
+        it('should not create a task with a TTL above the limit', async () => {
+            const key = nanoid();
+            const groupKey = nanoid();
+            const maxTtlMs = defaultSchedulerConfig.limits.debounceKeyMaxTtlMs;
+
+            const result = await scheduler.immediate(batchProps({ groupKey }), { debounce: { key, ttlMs: maxTtlMs + 1 } });
+
+            expect(result.isErr() && result.error.message).toBe(`Debounce TTL must be at most ${maxTtlMs} ms`);
+            expect(callbacks.CREATED).not.toHaveBeenCalled();
+            expect(await tasksInGroup(groupKey)).toHaveLength(0);
+            expect(await debounceKey(key)).toBeUndefined();
+        });
+
+        it('should accept a TTL at the limit', async () => {
+            const key = nanoid();
+
+            const res = (await scheduler.immediate(batchProps(), { debounce: { key, ttlMs: defaultSchedulerConfig.limits.debounceKeyMaxTtlMs } })).unwrap();
+
+            expect(res.debounced).toBe(false);
+            expect((await debounceKey(key))?.task_id).toBe(res.task.id);
+        });
+
+        it('should not start when a debounce key could outlive its task', () => {
+            const retentionMs = defaultSchedulerConfig.daemons.cleaningOlderThanDays * 24 * 60 * 60 * 1000;
+
+            expect(
+                () =>
+                    new Scheduler({
+                        db: dbClient.db,
+                        on: callbacks,
+                        onError: () => {},
+                        config: { ...defaultSchedulerConfig, limits: { ...defaultSchedulerConfig.limits, debounceKeyMaxTtlMs: retentionMs } }
+                    })
+            ).toThrow('limits.debounceKeyMaxTtlMs must be shorter than daemons.cleaningOlderThanDays');
+        });
+
+        it('should create one task per key', async () => {
+            const groupKey = nanoid();
+
+            const a = (await scheduler.immediate(batchProps({ groupKey }), { debounce: { key: nanoid(), ttlMs } })).unwrap();
+            const b = (await scheduler.immediate(batchProps({ groupKey }), { debounce: { key: nanoid(), ttlMs } })).unwrap();
+
+            expect(a.debounced).toBe(false);
+            expect(b.debounced).toBe(false);
+            expect(b.task.id).not.toBe(a.task.id);
+            expect(await tasksInGroup(groupKey)).toHaveLength(2);
+        });
+
+        it('should not run a schedule with a debounce key', async () => {
+            const key = nanoid();
+            const schedule = await recurring({ scheduler });
+
+            const result = await scheduler.immediate({ scheduleName: schedule.name, extra: {} }, { debounce: { key, ttlMs } });
+
+            expect(result.isErr() && result.error.message).toBe('Debounce is not supported for schedule runs');
+            expect(callbacks.CREATED).not.toHaveBeenCalled();
+            expect(await debounceKey(key)).toBeUndefined();
+        });
+
+        it('should not create a task that has both a debounce key and retries', async () => {
+            const key = nanoid();
+            const groupKey = nanoid();
+
+            const result = await scheduler.immediate(batchProps({ groupKey, retryMax: 1 }), { debounce: { key, ttlMs } });
+
+            expect(result.isErr() && result.error.message).toBe('Debounce is not supported for tasks with retries');
+            expect(callbacks.CREATED).not.toHaveBeenCalled();
+            expect(await tasksInGroup(groupKey)).toHaveLength(0);
+            expect(await debounceKey(key)).toBeUndefined();
+        });
+
+        it('should leave the key untouched when the group is at its task cap', async () => {
+            const localScheduler = new Scheduler({
+                db: dbClient.db,
+                on: callbacks,
+                onError: () => {},
+                config: { ...defaultSchedulerConfig, limits: { ...defaultSchedulerConfig.limits, groupTaskCap: 1 } }
+            });
+            try {
+                const key = nanoid();
+                const groupKey = nanoid();
+                (await localScheduler.immediate(batchProps({ groupKey }))).unwrap();
+
+                const result = await localScheduler.immediate(batchProps({ groupKey }), { debounce: { key, ttlMs } });
+
+                expect(result.isErr() && isTaskCapExceededError(result.error)).toBe(true);
+                expect(await debounceKey(key)).toBeUndefined();
+            } finally {
+                await localScheduler.stop();
+            }
+        });
+
+        it('should take the key when the cleanup deletes it while the claim waits on its row', async () => {
+            const key = nanoid();
+            const groupKey = nanoid();
+            await dbClient.db
+                .from<DBDebounceKey>(DEBOUNCE_KEYS_TABLE)
+                .insert({ key, task_id: '00000000-0000-0000-0000-000000000000', expires_at: new Date(Date.now() - 60_000) });
+            // The row lock makes the claim wait for the delete, whichever of the two reaches Postgres first.
+            const deleter = await dbClient.db.transaction();
+            await deleter.from(DEBOUNCE_KEYS_TABLE).where('key', key).forUpdate();
+            let deleted: Promise<void> | undefined;
+            const deleteOnClaim = ({ sql }: { sql: string }) => {
+                if (!deleted && sql.includes(DEBOUNCE_KEYS_TABLE) && sql.includes('ON CONFLICT')) {
+                    deleted = deleter
+                        .from(DEBOUNCE_KEYS_TABLE)
+                        .where('key', key)
+                        .del()
+                        .then(async () => {
+                            await deleter.commit();
+                        });
+                }
+            };
+            dbClient.db.on('query', deleteOnClaim);
+
+            try {
+                const res = (await scheduler.immediate(batchProps({ groupKey }), { debounce: { key, ttlMs } })).unwrap();
+
+                expect(deleted).toBeDefined();
+                await deleted;
+                expect(res.debounced).toBe(false);
+                expect(res.task).toMatchObject({ groupKey, state: 'CREATED' });
+                expect(await tasksInGroup(groupKey)).toHaveLength(1);
+                expect((await debounceKey(key))?.task_id).toBe(res.task.id);
+            } finally {
+                dbClient.db.off('query', deleteOnClaim);
+                if (!deleted) {
+                    await deleter.rollback();
+                }
+            }
+        });
+
+        it.each(['free', 'expired'] as const)('should create exactly one task for concurrent calls on a key that is %s', async (keyState) => {
+            const key = nanoid();
+            const groupKey = nanoid();
+            if (keyState === 'expired') {
+                (await scheduler.immediate(batchProps({ groupKey: nanoid() }), { debounce: { key, ttlMs: 1 } })).unwrap();
+                await new Promise((resolve) => setTimeout(resolve, 20));
+            }
+            callbacks.CREATED.mockClear();
+
+            const results = await Promise.all(Array.from({ length: 20 }, () => scheduler.immediate(batchProps({ groupKey }), { debounce: { key, ttlMs } })));
+
+            const created = results.map((r) => r.unwrap());
+            const tasks = await tasksInGroup(groupKey);
+            expect(tasks).toHaveLength(1);
+            expect(created.filter((c) => !c.debounced)).toHaveLength(1);
+            expect(new Set(created.map((c) => c.task.id))).toStrictEqual(new Set(tasks.map((t) => t.id)));
+            expect(callbacks.CREATED).toHaveBeenCalledOnce();
+            expect((await debounceKey(key))?.task_id).toBe(tasks[0]?.id);
+        });
+    });
 });
 
 function batchProps(overrides: Partial<TaskProps> = {}): Parameters<Scheduler['immediateBatch']>[0][number] {
@@ -502,7 +766,7 @@ async function at(
             retryKey: taskProps?.retryKey || null,
             startsAfter
         })
-    ).unwrap();
+    ).unwrap().task;
 }
 
 async function recurring({ scheduler, state = 'PAUSED' }: { scheduler: Scheduler; state?: Exclude<ScheduleState, 'DELETED'> }): Promise<Schedule> {
@@ -554,5 +818,5 @@ async function immediate(
             retryKey: props?.taskProps?.retryKey || null
         };
     }
-    return (await scheduler.immediate(taskProps)).unwrap();
+    return (await scheduler.immediate(taskProps)).unwrap().task;
 }

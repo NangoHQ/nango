@@ -37,6 +37,7 @@ export const triggerActionTool: ManagementMcpTool<TriggerActionOutput> = defineM
                 providerConfigKey: args.integration_id,
                 actionName: args.action_name,
                 input: args.input,
+                mcpInput: true,
                 isAsync: false,
                 retryMax: 0,
                 span

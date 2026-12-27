@@ -2,10 +2,13 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { createMemoryHistory, createRouter, RouterProvider } from '@tanstack/react-router';
 import { render } from 'vitest-browser-react';
 
+import { TooltipProvider } from '@nangohq/design-system';
+
 import { I18nProvider } from '@/lib/i18n';
 import { routeTree } from '@/lib/routes';
 import { useGlobal } from '@/lib/store';
 
+import type { ConnectSessionOutput } from '@nangohq/types';
 import type { RenderResult } from 'vitest-browser-react';
 
 type StorePatch = Partial<ReturnType<typeof useGlobal.getState>>;
@@ -18,7 +21,7 @@ const STORE_DEFAULTS: StorePatch = {
     integration: null,
     isDirty: false,
     isSingleIntegration: false,
-    session: null,
+    session: {} as ConnectSessionOutput,
     nango: null,
     apiURL: 'https://api.nango.dev',
     isEmbedded: false,
@@ -43,7 +46,9 @@ export async function renderApp({ route, seedStore }: { route: string; seedStore
     return render(
         <QueryClientProvider client={queryClient}>
             <I18nProvider defaultLanguage="en">
-                <RouterProvider router={router} />
+                <TooltipProvider>
+                    <RouterProvider router={router} />
+                </TooltipProvider>
             </I18nProvider>
         </QueryClientProvider>
     );

@@ -1,19 +1,9 @@
 import { ArrowUpRight, TriangleAlert } from 'lucide-react';
 import { useState } from 'react';
 
-import {
-    Alert,
-    AlertActions,
-    AlertButton,
-    AlertDescription,
-    AlertTitle,
-    CopyButton,
-    InputGroup,
-    InputGroupAddon,
-    InputGroupInput,
-    SecretInput
-} from '@nangohq/design-system';
+import { Alert, AlertActions, AlertButton, AlertDescription, AlertTitle, SecretInput } from '@nangohq/design-system';
 
+import { CopyInput } from '@/components/patterns/CopyInput';
 import { EditableInput } from '@/components/patterns/EditableInput';
 import { PERMISSION_DENIED_REASON, PermissionGate } from '@/components/patterns/PermissionGate';
 import { Switch } from '@/components/ui/Switch';
@@ -74,12 +64,7 @@ export const DeprecatedSettings: React.FC = () => {
             <SettingsCard title="Frontend credentials">
                 <SettingsRow label="Public key" htmlFor="public_key">
                     {canReadEnvironmentKey ? (
-                        <InputGroup>
-                            <InputGroupInput id="public_key" mono value={environment.public_key} readOnly />
-                            <InputGroupAddon align="inline-end">
-                                <CopyButton value={environment.public_key} />
-                            </InputGroupAddon>
-                        </InputGroup>
+                        <CopyInput id="public_key" mono value={environment.public_key} copyLabel="Copy public key" />
                     ) : (
                         <SecretInput id="public_key" value={environment.public_key} canReveal={false} disabledReason={PERMISSION_DENIED_REASON} />
                     )}

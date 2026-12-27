@@ -1,15 +1,12 @@
 import * as z from 'zod/v4';
 
 import { connectionIdSchema, providerConfigKeySchema, syncNameSchema } from '../../../helpers/validation.js';
+import { toolInputSchema } from '../input.js';
 
 export const triggerActionArgumentsSchema = z
     .object({
         action_name: syncNameSchema,
-        // Keep every JSON value valid while giving the MCP parameter an explicit type.
-        input: z
-            .json()
-            .meta({ type: ['object', 'array', 'string', 'number', 'boolean', 'null'] })
-            .optional(),
+        input: toolInputSchema,
         integration_id: providerConfigKeySchema,
         connection_id: connectionIdSchema
     })

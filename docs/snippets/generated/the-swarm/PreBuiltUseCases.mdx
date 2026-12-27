@@ -1,3 +1,31 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-companies` | Make enriched company summaries and team tags available as a replicated company dataset for the connection's team. | [Sync](/guides/syncs/sync-functions) |
+| `sync-company-posts` | Make post summaries for one explicitly configured LinkedIn company available as a replicated dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-profile-posts` | Make post summaries for one explicitly configured LinkedIn person available as a replicated dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-profiles` | Make stored person enrichment summaries, tags, and list memberships available as a replicated profile dataset for the connection's team. | [Sync](/guides/syncs/sync-functions) |
+| `sync-relationships` | Make the team's profile-to-connector relationship summaries available as a replicated relationship dataset. | [Sync](/guides/syncs/sync-functions) |
+| `add-connector-to-team` | Add one LinkedIn person as a connector to the authenticated team, optionally assigning a connector group. | [Tool](/guides/tools/customize-tools) |
+| `batch-add-connectors-to-team` | Add up to 100 LinkedIn people as connectors to the authenticated team using a native multiple-target request. | [Tool](/guides/tools/customize-tools) |
+| `batch-get-companies` | Get enrichment summaries for up to 100 company identifiers in one native fetch request, retaining provider match information and unresolved identifiers. | [Tool](/guides/tools/customize-tools) |
+| `batch-get-profiles` | Get stored enrichment summaries for up to 100 people using a native multiple-identifier fetch. | [Tool](/guides/tools/customize-tools) |
+| `create-child-team` | Create a new team under the authenticated team, optionally choosing an owner and a company for automatic network mapping. | [Tool](/guides/tools/customize-tools) |
+| `get-company` | Get an enriched company by a Swarm ID, LinkedIn company slug, or numeric LinkedIn company ID. | [Tool](/guides/tools/customize-tools) |
+| `get-credit-usage` | Get the authenticated team's credits already consumed in the current billing period. | [Tool](/guides/tools/customize-tools) |
+| `get-network-mapping-status` | Get the current state of a long-running partner network mapping task. | [Tool](/guides/tools/customize-tools) |
+| `get-profile` | Get a known person's stored profile enrichment, team tags, and list memberships. | [Tool](/guides/tools/customize-tools) |
+| `list-companies` | List one page of discoverable Swarm company IDs without supplying a search expression. | [Tool](/guides/tools/customize-tools) |
+| `list-company-posts` | List one page of LinkedIn posts published by a company. | [Tool](/guides/tools/customize-tools) |
+| `list-post-comments` | List one page of a LinkedIn post's comments, including supplied nested replies and reaction counts. | [Tool](/guides/tools/customize-tools) |
+| `list-post-reactions` | List one page of reactions to a LinkedIn post with reactor identity information. | [Tool](/guides/tools/customize-tools) |
+| `list-post-reshares` | List one page of posts that reshare a LinkedIn post, retaining resharing text, actors, media, and nested original content. | [Tool](/guides/tools/customize-tools) |
+| `list-profile-posts` | List one page of LinkedIn posts published by a person, including text, media, engagement counts, and nested reshared content. | [Tool](/guides/tools/customize-tools) |
+| `list-profiles` | List one page of discoverable profile IDs, optionally restricted to the team's connected network. | [Tool](/guides/tools/customize-tools) |
+| `list-relationships` | Browse one page of connected profiles and their connector relationships without writing a search query. | [Tool](/guides/tools/customize-tools) |
+| `map-company-network` | Request partner-permission network mapping for a company and profile search expression, returning either immediate relationship summaries or an asynchronous task identifier. | [Tool](/guides/tools/customize-tools) |
+| `refresh-profile` | Request up-to-date profile data for a LinkedIn profile slug and return a refreshed profile summary. | [Tool](/guides/tools/customize-tools) |
+| `search-companies` | Search the company index with an Elasticsearch expression and return one page of matching company IDs. | [Tool](/guides/tools/customize-tools) |
+| `search-profiles` | Search the person index with an Elasticsearch expression, optionally limiting matches to the team's network. | [Tool](/guides/tools/customize-tools) |
+| `search-relationships` | Find connected profiles matching a profile search expression and return their connectors, strengths, and connection evidence. | [Tool](/guides/tools/customize-tools) |

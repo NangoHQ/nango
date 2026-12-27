@@ -78,7 +78,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/tally/syncs/sync-folders/d3d2270c66f2c4a497142f52922df6e19d50300019fb7b5561eb875323e504e3.cjs",
+                "ts": "templates-zero/tally/syncs/sync-folders/d3d2270c66f2c4a497142f52922df6e19d50300019fb7b5561eb875323e504e3.ts"
+            }
         },
         {
             "type": "sync",
@@ -185,7 +189,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/tally/syncs/sync-form-questions/80acf35c35dd4eb73a80b42bb103bf0f3e48cb5d70dc7684d716045303c6f735.cjs",
+                "ts": "templates-zero/tally/syncs/sync-form-questions/80acf35c35dd4eb73a80b42bb103bf0f3e48cb5d70dc7684d716045303c6f735.ts"
+            }
         },
         {
             "type": "sync",
@@ -337,7 +345,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/tally/syncs/sync-form-submissions/c4c3f2f9ea9919b19d4f1547f901ca27ee9258b898e14040179e2c2a07cfdc17.cjs",
+                "ts": "templates-zero/tally/syncs/sync-form-submissions/c4c3f2f9ea9919b19d4f1547f901ca27ee9258b898e14040179e2c2a07cfdc17.ts"
+            }
         },
         {
             "type": "sync",
@@ -491,7 +503,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/tally/syncs/sync-forms/41990511918f897f7b14da0e7a002451a383ba3b185fa5a5417bdc6f22e0e78f.cjs",
+                "ts": "templates-zero/tally/syncs/sync-forms/41990511918f897f7b14da0e7a002451a383ba3b185fa5a5417bdc6f22e0e78f.ts"
+            }
         },
         {
             "type": "sync",
@@ -551,7 +567,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/tally/syncs/sync-organization-invites/6c231436cddf8cc389dd3c94f540fa1566322f19859d8f7e3b26de66c4e9d38e.cjs",
+                "ts": "templates-zero/tally/syncs/sync-organization-invites/6c231436cddf8cc389dd3c94f540fa1566322f19859d8f7e3b26de66c4e9d38e.ts"
+            }
         },
         {
             "type": "sync",
@@ -652,7 +672,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/tally/syncs/sync-organization-users/c3e2e216f82e632fe0e0f862458a9df66f31417615b9e729dea220e21b18ef38.cjs",
+                "ts": "templates-zero/tally/syncs/sync-organization-users/c3e2e216f82e632fe0e0f862458a9df66f31417615b9e729dea220e21b18ef38.ts"
+            }
         },
         {
             "type": "sync",
@@ -755,7 +779,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/tally/syncs/sync-webhook-events/e8b7d25bbac5152a8e287732467837b8915fce0b9da0a6277af3f15341ce9374.cjs",
+                "ts": "templates-zero/tally/syncs/sync-webhook-events/e8b7d25bbac5152a8e287732467837b8915fce0b9da0a6277af3f15341ce9374.ts"
+            }
         },
         {
             "type": "sync",
@@ -884,7 +912,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/tally/syncs/sync-webhooks/cb82407860fd71426f26f6b682f481c391baa967a3f0fca5bd63ba2b7cc5c4cd.cjs",
+                "ts": "templates-zero/tally/syncs/sync-webhooks/cb82407860fd71426f26f6b682f481c391baa967a3f0fca5bd63ba2b7cc5c4cd.ts"
+            }
         },
         {
             "type": "sync",
@@ -1114,7 +1146,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/tally/syncs/sync-workspaces/25c5ef8ce8c8ba02b863f45ddf01fc248d858feb7b87604c6fd74b7c14f3ffb9.cjs",
+                "ts": "templates-zero/tally/syncs/sync-workspaces/25c5ef8ce8c8ba02b863f45ddf01fc248d858feb7b87604c6fd74b7c14f3ffb9.ts"
+            }
         }
     ],
     "onEventScripts": {

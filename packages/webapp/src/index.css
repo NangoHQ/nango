@@ -90,6 +90,29 @@
     }
 }
 
+/* A table cell covered by a TableRowLink. Its controls sit above the link and keep their clicks. Text stays below it, so clicking text opens the row. */
+@utility table-row-link-cell {
+    position: relative;
+
+    &
+        :is(
+            a:not([data-slot='table-row-link']),
+            button,
+            input,
+            select,
+            textarea,
+            label,
+            [role='button'],
+            [role='switch'],
+            [role='checkbox'],
+            [role='combobox'],
+            [data-state]
+        ) {
+        position: relative;
+        z-index: 1;
+    }
+}
+
 /* Inset variant of focus-default, for full-bleed elements where an outset ring would clip against a container edge. */
 @utility focus-inset {
     @variant focus-visible {
@@ -270,6 +293,17 @@
     [data-viewport='desktop'],
     [data-viewport='desktop'] * {
         overscroll-behavior: none;
+    }
+
+    #main-content:focus,
+    #main-content h1:focus {
+        outline: none;
+    }
+
+    #main-content h1:focus-visible {
+        border-radius: var(--radius-ds-xs);
+        outline: 2px solid var(--color-focus-ring-default);
+        outline-offset: 2px;
     }
 
     [data-theme='dark'] {

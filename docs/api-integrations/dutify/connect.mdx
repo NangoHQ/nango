@@ -1,0 +1,52 @@
+---
+title: 'Dutify - How do I link my account?'
+sidebarTitle: 'Dutify'
+---
+
+## Overview
+
+To authenticate with Dutify, you need:
+
+1. **API Key** — a Dutify personal API key or workspace API key.
+
+This guide will show you how to create one.
+
+### Prerequisites
+
+- A Dutify account. If you don't have one, [sign up](https://cloud.dutify.ai/auth/signup); Dutify Cloud has a free plan and no credit card is needed.
+
+### Step 1: Create an API key
+
+You can use either kind of key:
+
+- **Personal API key** (starts with `du_live_`): belongs to your account and works across your workspaces.
+- **Workspace API key** (starts with `dw_live_`): bound to one workspace and limited to the products and scopes you choose for it.
+
+To create a personal API key:
+
+1. Sign in to [Dutify](https://cloud.dutify.ai/auth/signin) and click **Settings** at the bottom of the left sidebar.
+2. Under **Account**, open [Personal API keys](https://cloud.dutify.ai/settings/personal-api-keys) and click **Create key**.
+
+<img src="/api-integrations/dutify/personal_api_keys_page.png" alt="Dutify Personal API keys page with the Create key button"/>
+
+3. Enter a key name (for example, `nango-integration`) and choose the access level. **Read only** is enough for reading data; choose **All my permissions** or **Choose scopes** if your integration needs to write. Click **Create key**.
+
+<img src="/api-integrations/dutify/create_personal_api_key_dialog.png" alt="Dutify create personal API key dialog with the key name, access level and Create key button"/>
+
+4. In the **Save your API key** dialog, click **Copy key**, then **Done**. The key is shown only once.
+
+<img src="/api-integrations/dutify/copy_api_key.png" alt="Dutify Save your API key dialog with the new key and copy button"/>
+
+To create a workspace API key instead, open your workspace **Settings**, click **API Keys** under **General**, then click **Create workspace key** and choose the products and scopes the key can access. Copy the key from the **Save your workspace key** dialog with **Copy key**. It is shown only once.
+
+<img src="/api-integrations/dutify/workspace_integration_key_created.png" alt="Dutify Save your workspace key dialog with the Copy key button"/>
+
+### Step 2: Enter your API key in the Connect UI
+
+1. Open the form where you need to authenticate with Dutify.
+2. Enter your API key in the **API Key** field.
+3. Submit the form, and you should be successfully authenticated.
+
+<img src="/api-integrations/dutify/form.png" alt="Dutify Connect UI form with the API Key field" style={{maxWidth: "450px" }}/>
+
+You are now connected to Dutify.

@@ -181,7 +181,7 @@ export class Tasks<const Defs extends readonly AnyTaskDefinition[]> {
         if (res.isErr()) {
             return Err(res.error);
         }
-        return Ok({ taskId: res.value.id });
+        return Ok({ taskId: res.value.task.id });
     }
 
     /**

@@ -13,7 +13,7 @@ import type { RegistryDb } from '../../../services/db.js';
 import type { UploadApiErrorCode } from '../../../uploads/errors.js';
 import type { ClickHouseClient } from '@clickhouse/client';
 import type { ApiError, Endpoint } from '@nangohq/types';
-import type { EndpointRequest, EndpointResponse, Route, RouteHandler } from '@nangohq/utils';
+import type { ClickhouseMirror, EndpointRequest, EndpointResponse, Route, RouteHandler } from '@nangohq/utils';
 import type { NextFunction } from 'express';
 
 const path = '/v1/telemetry/uploads';
@@ -42,7 +42,26 @@ const validate = (req: EndpointRequest, res: EndpointResponse<PostUploads, Insta
         .catch(next);
 };
 
-const handler = ({ db, clickhouse }: { db: RegistryDb; clickhouse: ClickHouseClient }) => {
+interface Deps {
+    db: RegistryDb;
+    clickhouse: ClickHouseClient;
+    mirror: ClickhouseMirror<ClickHouseClient> | null;
+}
+
+async function mirrorUpload(
+    mirror: ClickhouseMirror<ClickHouseClient>,
+    { installationId, rows }: { installationId: string; rows: InstallationMetricRow[] }
+): Promise<void> {
+    if (!(await mirror.enabled())) {
+        return;
+    }
+    const inserted = await insertMetricsBatch(mirror.client, { installationId, rows, target: 'mirror' });
+    if (inserted.isErr()) {
+        logger.error(`Failed to mirror the upload of installation ${installationId}`, inserted.error);
+    }
+}
+
+const handler = ({ db, clickhouse, mirror }: Deps) => {
     return async (_req: EndpointRequest, res: EndpointResponse<PostUploads, InstallationLocals>): Promise<void> => {
         const installationId = res.locals.installation.uuid;
         const { installationId: named, managedVersion, rows } = res.locals.parsedBody;
@@ -52,6 +71,12 @@ const handler = ({ db, clickhouse }: { db: RegistryDb; clickhouse: ClickHouseCli
             return;
         }
 
+        if (mirror) {
+            // Detached so a slow mirror never holds back the response.
+            void mirrorUpload(mirror, { installationId, rows }).catch((err) =>
+                logger.error(`Failed to mirror the upload of installation ${installationId}`, err)
+            );
+        }
         const inserted = await insertMetricsBatch(clickhouse, { installationId, rows });
         if (inserted.isErr()) {
             sendUploadError(res, 'insert_failed', 'the upload could not be stored', { installationId, cause: inserted.error });
@@ -69,6 +94,6 @@ const handler = ({ db, clickhouse }: { db: RegistryDb; clickhouse: ClickHouseCli
     };
 };
 
-export const routeHandler = (deps: { db: RegistryDb; clickhouse: ClickHouseClient }): RouteHandler<PostUploads, InstallationLocals> => {
+export const routeHandler = (deps: Deps): RouteHandler<PostUploads, InstallationLocals> => {
     return { ...route, validate, handler: handler(deps) };
 };

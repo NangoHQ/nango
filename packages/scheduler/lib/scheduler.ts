@@ -13,7 +13,18 @@ import * as tasks from './models/tasks.js';
 import { logger, setLogger } from './utils/logger.js';
 
 import type { SchedulerConfig, SchedulerEvent } from './config.js';
-import type { AtProps, FromScheduleProps, ImmediateProps, Schedule, ScheduleProps, ScheduleState, Task, TaskState } from './types.js';
+import type {
+    AtProps,
+    CreatedTask,
+    FromScheduleProps,
+    ImmediateProps,
+    Schedule,
+    ScheduleProps,
+    ScheduleState,
+    Task,
+    TaskDebounceOptions,
+    TaskState
+} from './types.js';
 import type { Result, StrictLogger } from '@nangohq/utils';
 import type knex from 'knex';
 import type { JsonObject, JsonValue } from 'type-fest';
@@ -71,6 +82,9 @@ export class Scheduler {
         this.onCallbacks = on;
         this.db = db;
         this.config = config;
+        if (config.limits.debounceKeyMaxTtlMs >= config.daemons.cleaningOlderThanDays * 24 * 60 * 60 * 1000) {
+            throw new Error('limits.debounceKeyMaxTtlMs must be shorter than daemons.cleaningOlderThanDays');
+        }
         setLogger(injectedLogger ?? noopLogger);
 
         const safeOnEvent = (event: SchedulerEvent): void => {
@@ -200,7 +214,7 @@ export class Scheduler {
     /**
      * Schedule a task immediately
      * @param props - Scheduling properties or schedule name
-     * @returns Task
+     * @returns The task, and whether it is an existing task holding the debounce key
      * @example
      * const schedulingProps = {
      *         name: 'myName',
@@ -215,12 +229,20 @@ export class Scheduler {
      * };
      * const scheduled = await scheduler.immediate(schedulingProps);
      */
-    public async immediate(props: ImmediateProps | FromScheduleProps): Promise<Result<Task>> {
+    public async immediate(props: ImmediateProps | FromScheduleProps, opts?: { debounce?: TaskDebounceOptions | undefined }): Promise<Result<CreatedTask>> {
+        if (opts?.debounce && opts.debounce.ttlMs > this.config.limits.debounceKeyMaxTtlMs) {
+            return Err(new Error(`Debounce TTL must be at most ${this.config.limits.debounceKeyMaxTtlMs} ms`));
+        }
         if (!('scheduleName' in props)) {
-            return this.at({ ...props, startsAfter: new Date() });
+            const { result, events } = await this.db.transaction((trx) => this.insertTask(trx, { ...props, startsAfter: new Date(), scheduleId: null }, opts));
+            events.forEach((event) => this.onEvent(event));
+            return result;
+        }
+        if (opts?.debounce) {
+            return Err(new Error('Debounce is not supported for schedule runs'));
         }
         const events: SchedulerEvent[] = [];
-        const result = await this.db.transaction<Result<Task>>(async (trx) => {
+        const result = await this.db.transaction<Result<CreatedTask>>(async (trx) => {
             // The schedule must be locked before inserting the task so that concurrent calls and/or scheduling daemon don't attempt to mutate the schedule while we're inserting the task.
             // noWait so that concurrent runs for the same schedule fail immediately instead of piling up
             const getSchedules = await schedules.search(trx, { names: [props.scheduleName], limit: 1, forUpdate: true, noWait: true });
@@ -261,7 +283,7 @@ export class Scheduler {
      * @example
      * const scheduled = await scheduler.at({ ...props, startsAfter: addDays(new Date(), 30) });
      */
-    public async at(props: AtProps): Promise<Result<Task>> {
+    public async at(props: AtProps): Promise<Result<CreatedTask>> {
         const { result, events } = await this.db.transaction((trx) => this.insertTask(trx, { ...props, scheduleId: null }));
         events.forEach((event) => this.onEvent(event));
         return result;
@@ -270,21 +292,28 @@ export class Scheduler {
     /**
      * Create a single task within the given transaction and fire its state callback. A capped task
      * is never created, so it surfaces as an Err and a `task_dropped` event rather than a returned task.
+     * When another task holds the debounce key, that task is returned and nothing is created.
      * Events are returned (not emitted) so the caller can emit them only after the transaction
      * commits, never for work that ends up rolled back.
      */
-    private async insertTask(trx: knex.Knex, taskProps: tasks.TaskProps): Promise<{ result: Result<Task>; events: SchedulerEvent[] }> {
-        const createResult = await tasks.create(trx, [taskProps], { groupTaskCap: this.config.limits.groupTaskCap });
+    private async insertTask(
+        trx: knex.Knex,
+        taskProps: tasks.TaskProps,
+        opts?: { debounce?: TaskDebounceOptions | undefined }
+    ): Promise<{ result: Result<CreatedTask>; events: SchedulerEvent[] }> {
+        const createResult = await tasks.createOne(trx, taskProps, { groupTaskCap: this.config.limits.groupTaskCap, debounce: opts?.debounce });
         if (createResult.isErr()) {
             return { result: Err(createResult.error), events: [] };
         }
-        const task = createResult.value.created[0];
+        const { task, debounced, discarded } = createResult.value;
         if (!task) {
-            const events = createResult.value.discarded
+            const events = discarded
                 .filter((d) => d.reason === 'capped')
                 .map((d): SchedulerEvent => ({ type: 'task_dropped', groupKey: d.props.groupKey, count: 1, reason: 'task_cap' }));
-            const discarded = createResult.value.discarded[0];
-            return { result: Err(discarded?.error ?? new Error(`Failed to create task '${taskProps.name}'`)), events };
+            return { result: Err(discarded[0]?.error ?? new Error(`Failed to create task '${taskProps.name}'`)), events };
+        }
+        if (debounced) {
+            return { result: Ok({ task, debounced: true }), events: [] };
         }
         if (task.scheduleId) {
             const scheduleRes = await schedules.setLastScheduledTask(trx, [{ id: task.scheduleId, taskId: task.id, taskState: task.state }]);
@@ -296,7 +325,7 @@ export class Scheduler {
             }
         }
         this.onCallbacks[task.state](task);
-        return { result: Ok(task), events: [] };
+        return { result: Ok({ task, debounced: false }), events: [] };
     }
 
     /**
@@ -802,7 +831,7 @@ export class Scheduler {
             logger.error(`Failed to create abort task`, abortTask.error);
             return Err(abortTask.error);
         }
-        return abortTask;
+        return Ok(abortTask.value.task);
     }
 
     /**

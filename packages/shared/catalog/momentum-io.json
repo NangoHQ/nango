@@ -181,7 +181,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/momentum-io/syncs/sync-meetings/b55fa677ed9513f24b7f8a608ab183321f6c5214ec95e606a615010c129d28c6.cjs",
+                "ts": "templates-zero/momentum-io/syncs/sync-meetings/b55fa677ed9513f24b7f8a608ab183321f6c5214ec95e606a615010c129d28c6.ts"
+            }
         },
         {
             "type": "sync",
@@ -243,7 +247,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/momentum-io/syncs/sync-signal-definitions/d8ecae16c95b95917be99009a80b5f02a36d2aa07dc3acc3ed93bf3399519abb.cjs",
+                "ts": "templates-zero/momentum-io/syncs/sync-signal-definitions/d8ecae16c95b95917be99009a80b5f02a36d2aa07dc3acc3ed93bf3399519abb.ts"
+            }
         },
         {
             "type": "sync",
@@ -305,7 +313,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/momentum-io/syncs/sync-signal-prompts/dca12fa6929983cf42cff1bd9e3293d3f39d091f61f2e6673f6e4a77833e6d82.cjs",
+                "ts": "templates-zero/momentum-io/syncs/sync-signal-prompts/dca12fa6929983cf42cff1bd9e3293d3f39d091f61f2e6673f6e4a77833e6d82.ts"
+            }
         }
     ],
     "onEventScripts": {

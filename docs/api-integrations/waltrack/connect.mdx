@@ -1,0 +1,40 @@
+---
+title: 'Waltrack - How do I link my account?'
+sidebarTitle: 'Waltrack'
+---
+
+## Overview
+
+To authenticate with Waltrack, you need:
+
+1. **API Key** - A Waltrack personal API key that lets Nango call the Waltrack API on behalf of your account.
+
+This guide will show you how to create it.
+
+### Prerequisites
+
+- A Waltrack account. API access is available on the free plan, and no card is needed. [Sign up](https://www.waltrack.dev/signup) and confirm your email if you don't have one.
+
+### Step 1: Create an API key
+
+1. Log in to Waltrack, open the account menu, go to **Settings** and select [Extension & API](https://www.waltrack.dev/app/settings/api) in the sidebar.
+
+<img src="/api-integrations/waltrack/api_settings_page.png" alt="Extension & API selected in the Waltrack settings sidebar"/>
+
+2. Under **API keys**, type a name in the **Key name** field (for example, `nango`) and click **Create key**.
+
+<img src="/api-integrations/waltrack/create_api_key.png" alt="Key name field and Create key button under API keys on the Waltrack Extension & API page"/>
+
+3. In the **Your new API key** dialog, click **Copy**. The key starts with `wal_` and is shown only once, so store it before you close the dialog.
+
+<img src="/api-integrations/waltrack/copy_api_key.png" alt="Copy button in the Your new API key dialog in Waltrack"/>
+
+### Step 2: Enter your API key in the Connect UI
+
+1. Open the form where you need to authenticate with Waltrack.
+2. Enter your **API Key** in the designated field.
+3. Submit the form, and you should be successfully authenticated.
+
+<img src="/api-integrations/waltrack/form.png" alt="Waltrack connection form in Nango's Connect UI" style={{maxWidth: "450px" }}/>
+
+You are now connected to Waltrack.

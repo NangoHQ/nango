@@ -1,3 +1,104 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-contact-fields` | Make the team's custom-field definitions available as records so contact custom values can be interpreted by field ID and title. | [Sync](/guides/syncs/sync-functions) |
+| `sync-contacts` | A replicated dataset of team contacts with names, primary addresses, assignments, custom values and inbox-scoped consent. | [Sync](/guides/syncs/sync-functions) |
+| `sync-conversations` | A replicated collection of conversation metadata for configured inboxes and a member user's access context, including routing, lifecycle and participants. | [Sync](/guides/syncs/sync-functions) |
+| `sync-inboxes` | A replicated dataset of team inbox identities, phone numbers, user memberships and routing configuration. | [Sync](/guides/syncs/sync-functions) |
+| `sync-links` | A replicated dataset of team-owned tracked short links, their current destinations, attribution and latest click timestamps. | [Sync](/guides/syncs/sync-functions) |
+| `sync-lists` | Make team contact lists available with names, membership maps, archive state, ownership references, and timestamps. | [Sync](/guides/syncs/sync-functions) |
+| `sync-messages` | Make available team message content, routing context, delivery statuses, and failure details within Heymarket's exposed 12-month message-history window. | [Sync](/guides/syncs/sync-functions) |
+| `sync-opt-outs` | Make team opt-out state records available by phone and effective scope, retaining contact-origin restrictions and re-subscription state. | [Sync](/guides/syncs/sync-functions) |
+| `sync-surveys` | Make team survey definitions available, including names, type tokens, questions, and timestamps. | [Sync](/guides/syncs/sync-functions) |
+| `sync-tags` | Make the connected team's tag definitions available as records with names, colors, ownership, revisions, and available creation/update instants. | [Sync](/guides/syncs/sync-functions) |
+| `sync-teams` | Make the connected team's singleton record available, including member summaries and separate administrator/provider MCP disable settings. Each connection contributes its own team, not an organization-wide team directory. | [Sync](/guides/syncs/sync-functions) |
+| `sync-templates` | Make reusable team templates available with structured content, archive state, ownership, and available metadata, including archived templates where exposed by the provider. | [Sync](/guides/syncs/sync-functions) |
+| `sync-user-groups` | Make team user groups available with descriptions and coherent current-member IDs and member details; removed team users are excluded. | [Sync](/guides/syncs/sync-functions) |
+| `sync-users` | Make the connected team's basic user directory available as member records with IDs, display names, and provider role labels. This dataset does not claim email/phone detail unavailable from the directory source. | [Sync](/guides/syncs/sync-functions) |
+| `add-contacts-to-list` | Add existing contacts or phone/email contacts to one list without replacing its other members. | [Tool](/guides/tools/customize-tools) |
+| `archive-conversation` | Mark one conversation closed/archived and attribute the action to a user, without deleting it. | [Tool](/guides/tools/customize-tools) |
+| `archive-list` | Archive a live list while retaining its identity and membership. | [Tool](/guides/tools/customize-tools) |
+| `archive-template` | Mark a reusable team template as archived while retaining its identity and content. | [Tool](/guides/tools/customize-tools) |
+| `batch-create-contact-fields` | Create up to 100 team contact custom-field definitions in one native request. | [Tool](/guides/tools/customize-tools) |
+| `batch-create-contacts` | Create up to 25 contacts in a native batch and return successful records and explicitly reported failures. | [Tool](/guides/tools/customize-tools) |
+| `batch-create-links` | Create between one and five tracked short URLs in one request, with all-or-nothing validation. | [Tool](/guides/tools/customize-tools) |
+| `batch-delete-contacts` | Delete up to 25 contacts identified by UUID in a native batch. Recoverability is not documented. | [Tool](/guides/tools/customize-tools) |
+| `batch-get-opt-out-statuses` | Check opt-out status for up to 100 explicit phone numbers, optionally including members of a group target. | [Tool](/guides/tools/customize-tools) |
+| `batch-get-users` | Look up team users using multiple exact email addresses and phone numbers in one native request. Return the provider's matching memberships, not invented per-key outcomes. | [Tool](/guides/tools/customize-tools) |
+| `batch-opt-out-numbers` | Opt out up to 5,000 numbers in one native request, globally or for an inbox/user-derived scope, retaining aggregate counts and partial failures. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-contacts` | Partially modify up to 25 existing contacts using their explicit identifiers, with successful records and reported failures. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-users` | Modify up to 50 team users in one native request, including paired names, contact details, and team roles. Return the memberships actually reported by the provider without fabricating per-item success. | [Tool](/guides/tools/customize-tools) |
+| `batch-upsert-contacts` | Create up to 100 phone contacts or overwrite existing matching contacts through Heymarket's native batch operation. | [Tool](/guides/tools/customize-tools) |
+| `count-contacts` | Get the provider's count of all contacts in the connected team. | [Tool](/guides/tools/customize-tools) |
+| `count-conversations` | Get the provider's count of conversations matching an inbox and user selection without listing the records. | [Tool](/guides/tools/customize-tools) |
+| `count-lists` | Count live or archived lists matching visibility and optional exact-ID criteria, without downloading the lists. | [Tool](/guides/tools/customize-tools) |
+| `count-messages` | Count team messages created on or after a boundary, optionally within one inbox, subject to the endpoint's 12-month history limit. | [Tool](/guides/tools/customize-tools) |
+| `count-opt-outs` | Count team opt-out feed rows, including re-subscribed rows, either from the beginning or after a list continuation. | [Tool](/guides/tools/customize-tools) |
+| `create-contact` | Create a team contact using a phone number or one or more messaging channels, with optional profile, ownership, tags, and custom fields. | [Tool](/guides/tools/customize-tools) |
+| `create-contact-channel` | Create a phone, email, or other messaging channel on an existing contact identified by UUID. | [Tool](/guides/tools/customize-tools) |
+| `create-contact-field` | Create a custom-field definition for the team and return its ID and duplicate indicator when supplied. | [Tool](/guides/tools/customize-tools) |
+| `create-conversation-comment` | Create a private internal comment in a conversation instead of sending to the external contact. | [Tool](/guides/tools/customize-tools) |
+| `create-link` | Create a team-owned tracked short URL, optionally attributed to a conversation, broadcast or campaign step. | [Tool](/guides/tools/customize-tools) |
+| `create-list` | Create a contact list from existing contacts, phone numbers, or email addresses. Legacy phone entries can also carry first and last names. | [Tool](/guides/tools/customize-tools) |
+| `create-schedule` | Schedule a text, media, or email message for a future instant to an individual, existing conversation, group MMS, or list. | [Tool](/guides/tools/customize-tools) |
+| `create-tag` | Create a named tag in the connected team. | [Tool](/guides/tools/customize-tools) |
+| `create-template` | Create a reusable team message template containing text, files, and gallery media. Creation does not send a message. | [Tool](/guides/tools/customize-tools) |
+| `delete-contact` | Delete a contact by numeric ID or UUID. Recoverability and effects on related conversations are not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-contact-channel` | Remove a channel of a specified type from a contact identified by UUID, without deleting the contact itself. | [Tool](/guides/tools/customize-tools) |
+| `delete-link` | Delete one tracked link owned by the connected team. Recovery and post-deletion redirect behavior are not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-list` | Delete a contact list by ID, optionally removing specified contact associations before deletion. Recovery is not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-schedule` | Delete a scheduled-message resource. It cannot recall a message already sent, and recovery is not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-tag` | Delete a tag definition from the connected team. Recovery and the treatment of existing associations are not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-template` | Delete a reusable template definition from the connected team. Deletion recovery is not documented. | [Tool](/guides/tools/customize-tools) |
+| `get-contact` | Retrieve a contact by numeric ID, UUID, phone number, or external-service identity. | [Tool](/guides/tools/customize-tools) |
+| `get-contact-channel` | Retrieve a contact's channel of a specified type, including its address and integration metadata. | [Tool](/guides/tools/customize-tools) |
+| `get-contact-status` | Get a contact's blocking and subscription state, including global and inbox-scoped opt-out information. | [Tool](/guides/tools/customize-tools) |
+| `get-conversation` | Retrieve one conversation's identity, routing, lifecycle and member metadata. | [Tool](/guides/tools/customize-tools) |
+| `get-link` | Retrieve one tracked link by its identifier or short code, including destination and latest click metadata. | [Tool](/guides/tools/customize-tools) |
+| `get-list` | Get one contact list, including its membership representation and archive state. | [Tool](/guides/tools/customize-tools) |
+| `get-schedule` | Get a scheduled message's execution instant, content, list/conversation references, and campaign context. | [Tool](/guides/tools/customize-tools) |
+| `get-survey` | Get one survey's name, type, question, and timestamps by ID. | [Tool](/guides/tools/customize-tools) |
+| `get-tag` | Retrieve one team tag by its identifier. | [Tool](/guides/tools/customize-tools) |
+| `get-team` | Retrieve the connected team's identity, member summaries, and the separate administrator/provider MCP access-disable flags. | [Tool](/guides/tools/customize-tools) |
+| `get-template` | Retrieve one reusable team template with text, attachments, gallery content, and lifecycle metadata. | [Tool](/guides/tools/customize-tools) |
+| `get-user` | Look up one team user by an exact email address or E.164 phone number and return its membership details. | [Tool](/guides/tools/customize-tools) |
+| `get-user-group` | Retrieve one team user group and its current member directory by group ID. | [Tool](/guides/tools/customize-tools) |
+| `list-contact-channels` | List every channel associated with one contact. | [Tool](/guides/tools/customize-tools) |
+| `list-contact-fields` | List all custom-field definitions for the connected team, including IDs needed to read and write contact custom values. | [Tool](/guides/tools/customize-tools) |
+| `list-contacts` | Browse one page of contacts, optionally restricted to contacts updated since an instant. | [Tool](/guides/tools/customize-tools) |
+| `list-conversation-messages` | Return up to 50 recent messages for an inbox and target phone number, with an optional latest-time boundary. | [Tool](/guides/tools/customize-tools) |
+| `list-conversations` | Browse one page of conversations in selected inboxes, in the context of a user belonging to those inboxes. | [Tool](/guides/tools/customize-tools) |
+| `list-inboxes` | List the team's inboxes, phone numbers, member user IDs and widget/routing configuration. | [Tool](/guides/tools/customize-tools) |
+| `list-links` | Browse one page of the team's tracked short links, ordered by creation date. | [Tool](/guides/tools/customize-tools) |
+| `list-lists` | Return one page of live or archived contact lists, optionally restricted to IDs or a team member's visibility. | [Tool](/guides/tools/customize-tools) |
+| `list-messages` | Return one page of team messages with delivery status and failure details. This endpoint exposes at most the last 12 months of history. | [Tool](/guides/tools/customize-tools) |
+| `list-opt-outs` | Read one page of team opt-out feed rows, including live restrictions and re-subscribed rows. | [Tool](/guides/tools/customize-tools) |
+| `list-surveys` | Return one page of team surveys ordered newest-created first. | [Tool](/guides/tools/customize-tools) |
+| `list-tags` | Return one page of tags in the connected team, initially the most recent tags. | [Tool](/guides/tools/customize-tools) |
+| `list-templates` | Return one page of reusable team templates, optionally selecting an archive state. | [Tool](/guides/tools/customize-tools) |
+| `list-user-groups` | List the connected team's user groups with their current members, optionally selecting up to 200 group IDs. | [Tool](/guides/tools/customize-tools) |
+| `list-users` | Return the connected team's basic member directory with user IDs, display names, and role labels. Detailed email/phone membership lookups are separate. | [Tool](/guides/tools/customize-tools) |
+| `mark-conversation-read` | Mark one direct or group MMS conversation read for a specified user and inbox. | [Tool](/guides/tools/customize-tools) |
+| `mark-conversation-unread` | Mark one direct or group MMS conversation unread for a specified user and inbox. | [Tool](/guides/tools/customize-tools) |
+| `opt-in-number` | Remove removable opt-out restrictions for a number, while preserving contact-initiated restrictions. A scoped request can widen to a team-wide re-subscribe. | [Tool](/guides/tools/customize-tools) |
+| `opt-out-number` | Prevent messaging to a number team-wide or for specified inboxes, including numbers without a contact profile. | [Tool](/guides/tools/customize-tools) |
+| `reassign-conversation` | Assign one direct or group MMS conversation to another user. | [Tool](/guides/tools/customize-tools) |
+| `remove-contacts-from-list` | Remove selected contact memberships from one list without deleting the contacts themselves. | [Tool](/guides/tools/customize-tools) |
+| `reply-to-conversation` | Send a text or media reply in an existing Heymarket conversation. | [Tool](/guides/tools/customize-tools) |
+| `reply-to-email-conversation` | Send an email in an existing conversation's thread and recipient context. | [Tool](/guides/tools/customize-tools) |
+| `restore-conversation` | Mark one conversation open and attribute the action to a user. | [Tool](/guides/tools/customize-tools) |
+| `restore-list` | Return an archived list to the live list collection without creating a new list. | [Tool](/guides/tools/customize-tools) |
+| `restore-template` | Return an archived template to the non-archived state while retaining its identity and content. This does not restore a deleted template. | [Tool](/guides/tools/customize-tools) |
+| `search-lists` | Find contact lists by a keyword in their names, with optional team-member visibility. | [Tool](/guides/tools/customize-tools) |
+| `send-email-message` | Send a new email conversation with explicit To and optional Cc recipients, body, and signature choice. | [Tool](/guides/tools/customize-tools) |
+| `send-message` | Send a text or media message to an individual, a group MMS, or a list broadcast. | [Tool](/guides/tools/customize-tools) |
+| `toggle-message-visibility` | Invert a message's hidden flag once. This is a toggle, not a request to set a known visibility state. | [Tool](/guides/tools/customize-tools) |
+| `transfer-conversation` | Transfer one SMS conversation to another inbox. The destination must not already contain that conversation. | [Tool](/guides/tools/customize-tools) |
+| `update-contact-channel` | Replace the address for an existing channel type on a contact identified by UUID. | [Tool](/guides/tools/customize-tools) |
+| `update-contact-status` | Change a contact's explicit provider status: active, blocked, unblocked, subscribed, or unsubscribed, with optional inbox and acting-user scope for subscription changes. | [Tool](/guides/tools/customize-tools) |
+| `update-link` | Replace a tracked link's destination URL while keeping its existing short code and short URL. | [Tool](/guides/tools/customize-tools) |
+| `update-list` | Rename a list, change its client identifier, or replace its membership with an explicit set of contacts. | [Tool](/guides/tools/customize-tools) |
+| `update-schedule` | Partially modify a scheduled message's execution time, content, sender, inbox, or destination before execution. | [Tool](/guides/tools/customize-tools) |
+| `update-template` | Partially modify a reusable template's name, content, archive state, or caller reference while preserving omitted top-level fields. | [Tool](/guides/tools/customize-tools) |
+| `update-user` | Partially modify a team user's contact information, paired first/last name, or team role. Role changes may require administrator authority. | [Tool](/guides/tools/customize-tools) |

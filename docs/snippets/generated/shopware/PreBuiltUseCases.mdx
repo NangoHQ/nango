@@ -1,3 +1,106 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-categories` | Make category identities, hierarchy, visibility, and content available as a replicated dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-currencies` | Make configured currencies, exchange factors, and monetary rounding policies available as a replicated reference dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-customer-addresses` | Make saved customer address content and ownership available as a replicated dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-customer-groups` | Make customer-group names, price-display policy, and registration settings available as a replicated reference dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-customers` | Make customer contact, account-state, group, channel, language, and default-address references available as a replicated dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-media` | Make media identities, metadata, file availability, privacy, folder references, and file URLs available as a replicated dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-order-addresses` | Make stored order postal address snapshots available as replicated order-linked records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-order-deliveries` | Make delivery identities, order links, shipping assignments, states, tracking and delivery instants available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-order-line-items` | Make historical order line identities, labels, quantities, product references, hierarchy and prices available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-order-returns` | Make commercial return identities, original-order links, states, request instants, totals and comments available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-order-transactions` | Make payment transaction identities, order links, methods, states and calculated amounts available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-orders` | Make order identities, states, commercial context, totals and comments available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-product-manufacturers` | Make manufacturer identities, names, descriptions, portal URLs, and image references available as a replicated dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-product-media` | Make product gallery memberships available as records with association identities, product and media references, and display positions. | [Sync](/guides/syncs/sync-functions) |
+| `sync-product-reviews` | Make product reviews available as a replicated dataset with review text, ratings, visibility, and reviewer references. | [Sync](/guides/syncs/sync-functions) |
+| `sync-products` | Make product identities, names, inventory, base prices, and principal catalog references available as a replicated dataset in the default language context. | [Sync](/guides/syncs/sync-functions) |
+| `sync-promotions` | Make promotion identities, code modes, active flags, validity intervals, redemption caps, and usage counts available as a replicated configuration dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-property-group-options` | Make property group option identities, owning groups, labels, display metadata, custom fields, and timestamps available as a replicated collection in the default language context. | [Sync](/guides/syncs/sync-functions) |
+| `sync-property-groups` | Make product property-group identities, descriptions, display/sorting modes, positions, and storefront visibility settings available as a replicated dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-sales-channels` | Make sales channel identities, operating state, default resource references, Store API access configuration, business timezone, custom fields, and timestamps available as a replicated collection. | [Sync](/guides/syncs/sync-functions) |
+| `sync-taxes` | Make configured tax identities, names, base rates, display positions, custom fields, and timestamps available as a replicated collection. These records do not calculate address-specific taxes. | [Sync](/guides/syncs/sync-functions) |
+| `add-media-to-product` | Associate an existing media record with a product's gallery, optionally specifying its display position. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-order-addresses` | Replace up to 20 address assignments within one order using customer address-book entries. | [Tool](/guides/tools/customize-tools) |
+| `create-category` | Create a category with navigation, content, and product-assignment settings. | [Tool](/guides/tools/customize-tools) |
+| `create-customer` | Create a customer with a billing address and an optional separate shipping address. | [Tool](/guides/tools/customize-tools) |
+| `create-customer-address` | Create an additional saved address for an existing customer without changing default billing or shipping selections. | [Tool](/guides/tools/customize-tools) |
+| `create-media` | Create an empty media entity with metadata, privacy, and folder settings, ready for a later file upload. | [Tool](/guides/tools/customize-tools) |
+| `create-order-return` | Create a commercial return with explicit number, initial state and request instant, optionally with up to 50 returned lines. Does not itself promise a financial refund or stock adjustment. | [Tool](/guides/tools/customize-tools) |
+| `create-product` | Create a catalog product with its number, inventory, tax reference, and currency-specific prices. | [Tool](/guides/tools/customize-tools) |
+| `create-product-manufacturer` | Create a manufacturer or brand record for later product assignment. | [Tool](/guides/tools/customize-tools) |
+| `create-promotion` | Create a promotion with optional code usage, validity interval, redemption limits, discounts, and sales-channel assignments. | [Tool](/guides/tools/customize-tools) |
+| `create-property-group` | Create a product property group with display, sorting, filter visibility, and detail-page settings. | [Tool](/guides/tools/customize-tools) |
+| `create-property-group-option` | Create a named option in an existing property group, with optional display position, color, media, and custom fields. | [Tool](/guides/tools/customize-tools) |
+| `delete-category` | Delete an existing category rather than merely hiding it. | [Tool](/guides/tools/customize-tools) |
+| `delete-customer` | Delete a customer account rather than deactivate it. | [Tool](/guides/tools/customize-tools) |
+| `delete-customer-address` | Delete one saved address without deleting its customer account. | [Tool](/guides/tools/customize-tools) |
+| `delete-order` | Delete an order record, not merely cancel its lifecycle. No restore capability is established. | [Tool](/guides/tools/customize-tools) |
+| `delete-product` | Delete one catalog product rather than merely making it inactive. No restoration is promised. | [Tool](/guides/tools/customize-tools) |
+| `delete-product-manufacturer` | Delete one manufacturer record under the shop's relationship constraints; no restoration is promised. | [Tool](/guides/tools/customize-tools) |
+| `delete-promotion` | Delete one promotion resource rather than disabling it; no restoration is promised. | [Tool](/guides/tools/customize-tools) |
+| `delete-property-group` | Delete a property group under the shop's relationship constraints; no restoration is promised. | [Tool](/guides/tools/customize-tools) |
+| `delete-property-group-option` | Delete an existing property group option. Recovery and effects on dependent product associations are not documented; treat this as a destructive removal with no promised undo. | [Tool](/guides/tools/customize-tools) |
+| `get-category` | Get a category's identity, hierarchy, content, and navigation settings. | [Tool](/guides/tools/customize-tools) |
+| `get-currency` | Get one currency's identity, exchange factor, and monetary rounding settings by its known ID. | [Tool](/guides/tools/customize-tools) |
+| `get-customer` | Get a customer's contact details, account state, group, channel, and default address references. | [Tool](/guides/tools/customize-tools) |
+| `get-customer-address` | Get the content and owner of one saved customer address. | [Tool](/guides/tools/customize-tools) |
+| `get-customer-group` | Get a customer group's price-display and registration settings. | [Tool](/guides/tools/customize-tools) |
+| `get-media` | Get a media entity's file availability, metadata, privacy, folder, and resource URL. | [Tool](/guides/tools/customize-tools) |
+| `get-order` | Read an order's identity, commercial context, totals, state and comments. | [Tool](/guides/tools/customize-tools) |
+| `get-order-address` | Read an order-owned postal address snapshot, distinct from a customer address-book entry. | [Tool](/guides/tools/customize-tools) |
+| `get-order-delivery` | Read one delivery's shipping assignment, schedule, tracking codes and state. | [Tool](/guides/tools/customize-tools) |
+| `get-order-line-item` | Read a historical order line item's label, quantity, references and stored prices. | [Tool](/guides/tools/customize-tools) |
+| `get-order-return` | Read a commercial order return's identity, state, request instant, totals and comment. | [Tool](/guides/tools/customize-tools) |
+| `get-order-transaction` | Read a payment transaction's order, method, state, calculated amount and any returned capture/refund identifiers. | [Tool](/guides/tools/customize-tools) |
+| `get-product` | Get one product's catalog identity, inventory, base prices, and principal references. | [Tool](/guides/tools/customize-tools) |
+| `get-product-manufacturer` | Get a manufacturer or brand by its shop identifier. | [Tool](/guides/tools/customize-tools) |
+| `get-product-review` | Get one product review including its title, content, rating, visibility flag, and customer context. | [Tool](/guides/tools/customize-tools) |
+| `get-promotion` | Get a promotion's code configuration, active state, validity interval, redemption caps, and returned discount/channel metadata. | [Tool](/guides/tools/customize-tools) |
+| `get-property-group` | Get one property group's identity, description, and storefront presentation settings. | [Tool](/guides/tools/customize-tools) |
+| `get-property-group-option` | Get the identity, owning group, display metadata, custom fields, and timestamps of one property group option. | [Tool](/guides/tools/customize-tools) |
+| `get-sales-channel` | Get a sales channel's identity, operating state, default catalog and checkout references, Store API access key, and business timezone. | [Tool](/guides/tools/customize-tools) |
+| `get-tax` | Get one configured tax by its identifier, including its rate, display position, custom fields, and timestamps. This is a tax configuration lookup, not a tax calculation. | [Tool](/guides/tools/customize-tools) |
+| `list-categories` | Browse one page of categories, optionally matching a name, parent, or active state. | [Tool](/guides/tools/customize-tools) |
+| `list-currencies` | Browse one page of configured currencies, optionally matching ISO code or name. | [Tool](/guides/tools/customize-tools) |
+| `list-customer-addresses` | Browse one page of saved customer addresses, optionally restricted by owner, country, or city. | [Tool](/guides/tools/customize-tools) |
+| `list-customer-groups` | Browse one page of customer groups, optionally matching name or registration availability. | [Tool](/guides/tools/customize-tools) |
+| `list-customers` | Browse one page of customers, optionally matching email, customer number, group, channel, or account state. | [Tool](/guides/tools/customize-tools) |
+| `list-media` | Browse one page of media entities, optionally matching filename, folder, or privacy. | [Tool](/guides/tools/customize-tools) |
+| `list-order-addresses` | Browse one page of stored order addresses, optionally by owning order. | [Tool](/guides/tools/customize-tools) |
+| `list-order-deliveries` | Browse one page of deliveries, optionally by owning order or delivery state. | [Tool](/guides/tools/customize-tools) |
+| `list-order-line-items` | Browse one page of stored order lines, optionally by order or product. | [Tool](/guides/tools/customize-tools) |
+| `list-order-returns` | Browse one page of commercial returns, optionally by order, return number or state. | [Tool](/guides/tools/customize-tools) |
+| `list-order-transactions` | Browse one page of payment transactions, optionally by owning order or state. | [Tool](/guides/tools/customize-tools) |
+| `list-orders` | Browse one page of orders, optionally by exact order number or state. | [Tool](/guides/tools/customize-tools) |
+| `list-product-manufacturers` | Browse one page of manufacturers, optionally matching a name substring. | [Tool](/guides/tools/customize-tools) |
+| `list-product-media` | Browse one page of product-media associations, optionally restricted to a product or media record. | [Tool](/guides/tools/customize-tools) |
+| `list-product-reviews` | Browse one page of product reviews, optionally filtering product, customer, sales channel, or visibility. | [Tool](/guides/tools/customize-tools) |
+| `list-products` | Browse one page of products, optionally finding an exact product number or filtering name, manufacturer, parent, and active state. | [Tool](/guides/tools/customize-tools) |
+| `list-promotions` | Browse one page of promotions, optionally matching a shared code, name substring, or active state. | [Tool](/guides/tools/customize-tools) |
+| `list-property-group-options` | List one page of property group options, optionally restricted to a group and labels containing supplied text. | [Tool](/guides/tools/customize-tools) |
+| `list-property-groups` | Browse one page of property groups, optionally matching a name substring or storefront filter/detail visibility settings. | [Tool](/guides/tools/customize-tools) |
+| `list-sales-channels` | List one page of sales channel configuration records, optionally filtered by name, activation, maintenance state, or channel type. | [Tool](/guides/tools/customize-tools) |
+| `list-taxes` | List one page of configured taxes, optionally filtered by name or an exact base rate in the provider's numeric rate scale. | [Tool](/guides/tools/customize-tools) |
+| `move-category` | Move a category to another parent or to the root without creating another category. | [Tool](/guides/tools/customize-tools) |
+| `remove-media-from-product` | Remove one product-media gallery association by its association ID, rather than deleting a media file. | [Tool](/guides/tools/customize-tools) |
+| `update-category` | Partially modify a category's content, visibility, links, layout, and product-assignment settings. | [Tool](/guides/tools/customize-tools) |
+| `update-customer` | Partially change customer identity details, group, active state, language, and default address references. | [Tool](/guides/tools/customize-tools) |
+| `update-customer-address` | Partially edit a saved customer address without changing its identity or owner. | [Tool](/guides/tools/customize-tools) |
+| `update-order` | Partially change an order's comments, number and attribution codes without a lifecycle transition. | [Tool](/guides/tools/customize-tools) |
+| `update-order-address` | Replace an order billing or delivery address using a customer address-book entry. | [Tool](/guides/tools/customize-tools) |
+| `update-order-delivery` | Partially change tracking codes, shipping method and delivery schedule without a lifecycle transition. | [Tool](/guides/tools/customize-tools) |
+| `update-order-delivery-state` | Apply one delivery lifecycle action, optionally emailing its customer with existing attachments. | [Tool](/guides/tools/customize-tools) |
+| `update-order-state` | Apply an order lifecycle action and optionally notify its customer with document/media attachments. | [Tool](/guides/tools/customize-tools) |
+| `update-order-transaction-capture-refund` | Process an existing capture refund by refund ID, not create a refund or choose its amount. | [Tool](/guides/tools/customize-tools) |
+| `update-order-transaction-state` | Apply a transaction lifecycle action, optionally notifying the customer with existing attachments. | [Tool](/guides/tools/customize-tools) |
+| `update-product` | Partially modify an existing product's identity-preserving catalog, inventory, and pricing fields. | [Tool](/guides/tools/customize-tools) |
+| `update-product-manufacturer` | Partially change a manufacturer name, description, portal URL, or image reference. | [Tool](/guides/tools/customize-tools) |
+| `update-promotion` | Partially modify an existing promotion's active state, code settings, validity, priority, and redemption limits. | [Tool](/guides/tools/customize-tools) |
+| `update-property-group` | Partially change an existing property group's name, description, display and sorting choices, and storefront visibility settings. | [Tool](/guides/tools/customize-tools) |
+| `update-property-group-option` | Partially modify an existing property group option's label, owning group, display metadata, or selected custom fields. | [Tool](/guides/tools/customize-tools) |
+| `upload-media-file` | Attach or replace file content on an existing media entity using exact bytes or a reachable source URL. | [Tool](/guides/tools/customize-tools) |
+| `upload-media-from-url` | Create a media entity by having Shopware download a reachable file URL, with privacy, folder, and deduplication choices. | [Tool](/guides/tools/customize-tools) |

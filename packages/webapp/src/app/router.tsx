@@ -30,6 +30,7 @@ import { ConnectionShow } from '@/pages/Connection/Show';
 import { ShowRecordModel as ConnectionShowRecordModel } from '@/pages/Connection/ShowRecordModel';
 import { EnvironmentSettings } from '@/pages/Environment/Settings/Show';
 import { AgentGettingStarted } from '@/pages/GettingStarted/AgentGettingStarted';
+import { getFeatures } from '@/pages/Homepage/metrics';
 import { Homepage } from '@/pages/Homepage/Show';
 import { InstallationShow } from '@/pages/Installation/Show';
 import { CreateIntegration } from '@/pages/Integrations/Create';
@@ -261,11 +262,17 @@ const routes: RouteObject[] = [
                 path: '/:env',
                 children: [
                     {
-                        index: true,
-                        element: <Homepage />,
-                        handle: {
-                            breadcrumb: 'Metrics'
-                        }
+                        handle: { breadcrumb: 'Metrics' } as BreadcrumbHandle,
+                        children: [
+                            { index: true, element: <Homepage /> },
+                            {
+                                path: 'metrics/:metric',
+                                element: <Homepage />,
+                                handle: {
+                                    breadcrumb: (params) => getFeatures(params['env'] ?? '').find((feature) => feature.key === params['metric'])?.title
+                                } as BreadcrumbHandle
+                            }
+                        ]
                     },
                     {
                         path: 'catalog',

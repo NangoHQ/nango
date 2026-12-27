@@ -4181,7 +4181,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/google-docs/syncs/document-content-by-id/01aa5fad152029391fe2e03a680929b27cfaa5a9d72d97138ea164253d55e61a.cjs",
+                "ts": "templates-zero/google-docs/syncs/document-content-by-id/01aa5fad152029391fe2e03a680929b27cfaa5a9d72d97138ea164253d55e61a.ts"
+            }
         },
         {
             "type": "sync",
@@ -4290,7 +4294,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/google-docs/syncs/documents-from-drive-folders/f23dbb6714a0362c54b212aeff2b71adc585d7aa060ef915a7907018ec1ecfbd.cjs",
+                "ts": "templates-zero/google-docs/syncs/documents-from-drive-folders/f23dbb6714a0362c54b212aeff2b71adc585d7aa060ef915a7907018ec1ecfbd.ts"
+            }
         },
         {
             "type": "sync",
@@ -4374,7 +4382,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/google-docs/syncs/documents-from-drive-query/f813ce9aa8947ccb0e909f05f9df38445948170a0b64be77007dd6a159638376.cjs",
+                "ts": "templates-zero/google-docs/syncs/documents-from-drive-query/f813ce9aa8947ccb0e909f05f9df38445948170a0b64be77007dd6a159638376.ts"
+            }
         },
         {
             "type": "sync",
@@ -4453,7 +4465,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/google-docs/syncs/documents-from-shared-drives/627377d1d8a8188a022ac9eb577466da569ea6de2d73003393bc52ef97fe9f81.cjs",
+                "ts": "templates-zero/google-docs/syncs/documents-from-shared-drives/627377d1d8a8188a022ac9eb577466da569ea6de2d73003393bc52ef97fe9f81.ts"
+            }
         },
         {
             "type": "sync",
@@ -4532,7 +4548,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/google-docs/syncs/recent-documents/52a5dc692175810c0ebe5587ce14dddf226cd46486c6b70b65619c5822f1a199.cjs",
+                "ts": "templates-zero/google-docs/syncs/recent-documents/52a5dc692175810c0ebe5587ce14dddf226cd46486c6b70b65619c5822f1a199.ts"
+            }
         }
     ],
     "onEventScripts": {

@@ -1,15 +1,15 @@
-import { parseAsArrayOf, parseAsBoolean, parseAsInteger, parseAsString, parseAsStringEnum, parseAsStringLiteral, useQueryState, useQueryStates } from 'nuqs';
-import { useCallback, useEffect, useMemo } from 'react';
+import { parseAsArrayOf, parseAsString, parseAsStringEnum, parseAsStringLiteral, useQueryState } from 'nuqs';
+import { useMemo } from 'react';
 
 import { useSearchQueryState } from '@/hooks/useSearchQueryState';
+import { useTimeRangeQueryState } from '@/hooks/useTimeRangeQueryState';
 import { defaultLogsTimeRange } from '../../utils/logs';
-import { isLegacyTimeRange, parseTimeRange, timeRangeToParams } from '../../utils/timeRange';
+import { timeRangeToParams } from '../../utils/timeRange';
 import { statusValues, typesList } from './constants';
 
 import type { TimeRange } from '../../utils/timeRange';
 import type { LogsState, LogsType } from './constants';
 
-const timeRangeParams = { period: parseAsString, from: parseAsInteger, to: parseAsInteger, live: parseAsBoolean };
 const parseStates = parseAsArrayOf(parseAsStringLiteral<LogsState | 'all'>(['all', ...statusValues]), ',').withDefault([]);
 const parseTypes = parseAsArrayOf(parseAsStringEnum<LogsType | 'all'>(['all', ...typesList]), ',').withDefault([]);
 const parseIds = parseAsArrayOf(parseAsString, ',').withDefault([]);
@@ -28,20 +28,7 @@ export function linkWithTimeRange(range: TimeRange): string {
 }
 
 export function useLogsTimeRange() {
-    const [params, setParams] = useQueryStates(timeRangeParams);
-    const { period, from, to, live } = params;
-    const range = useMemo(() => parseTimeRange({ period, from, to, live }, defaultLogsTimeRange), [period, from, to, live]);
-    const setRange = useCallback((next: TimeRange) => setParams(timeRangeToParams(next)), [setParams]);
-
-    // Toolbar and list each parse the URL, so a range resolved against "now" goes back into it for both to share.
-    const needsNormalizing = isLegacyTimeRange(params);
-    useEffect(() => {
-        if (needsNormalizing) {
-            void setParams(timeRangeToParams(range), { history: 'replace' });
-        }
-    }, [needsNormalizing, range, setParams]);
-
-    return { range, setRange, isLive: range.kind === 'relative' };
+    return useTimeRangeQueryState(defaultLogsTimeRange);
 }
 
 /** Links written before empty meant "all" carry an explicit `all`, sometimes next to real values. */

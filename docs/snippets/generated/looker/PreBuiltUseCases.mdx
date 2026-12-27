@@ -1,3 +1,101 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-alerts` | Replicated business alert definitions visible to the connected user, including owners, schedules, conditions and enabled states. | [Sync](/guides/syncs/sync-functions) |
+| `sync-boards` | Replicated visible board catalog with titles, creator references, timestamps, and section display ordering. | [Sync](/guides/syncs/sync-functions) |
+| `sync-dashboard-elements` | Replicated elements belonging to visible active dashboards, with parent references, tile content, query/Look references and rich-editor configuration. | [Sync](/guides/syncs/sync-functions) |
+| `sync-dashboards` | Replicated catalog of visible active dashboards with detail metadata, lifecycle fields, folder references and query defaults. | [Sync](/guides/syncs/sync-functions) |
+| `sync-folders` | Make folder identities, hierarchy, special-folder flags, creation metadata, and access-control references available as replicated records, including personal folders. | [Sync](/guides/syncs/sync-functions) |
+| `sync-group-memberships` | Make direct user-to-group associations available as replicated membership records, excluding membership inherited through nested groups. | [Sync](/guides/syncs/sync-functions) |
+| `sync-groups` | Make group identities, names, membership management flags, counts and content access-control eligibility available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-lookml-explores` | Make accessible LookML Explores and their field catalogs available as records for query discovery. | [Sync](/guides/syncs/sync-functions) |
+| `sync-lookml-models` | Make accessible LookML model declarations, project associations, connection restrictions, and Explore summaries available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-looks` | Make saved Look identities, descriptions, query/folder/user references, sharing, lifecycle and creation/modification metadata available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-scheduled-plans` | Make scheduled report plans and their non-secret destination summaries available as records. Owner scope defaults to the connected user; all-user visibility requires see_schedules. | [Sync](/guides/syncs/sync-functions) |
+| `sync-users` | Make visible Looker user directory profiles available as replicated records, including account state, role and group references, and service-account distinctions. Sensitive fields depend on the connection user's visibility. | [Sync](/guides/syncs/sync-functions) |
+| `add-user-to-group` | Add an existing user directly to an existing group, potentially granting group-derived access. | [Tool](/guides/tools/customize-tools) |
+| `batch-get-users` | Get visible directory profiles for up to 100 known user IDs using Looker's native selected-ID collection lookup. Missing IDs are reported as not returned, without claiming whether they are nonexistent or inaccessible. | [Tool](/guides/tools/customize-tools) |
+| `copy-dashboard` | Create a copy of an existing dashboard in its current folder or a specified existing folder, preserving the original. | [Tool](/guides/tools/customize-tools) |
+| `create-alert` | Create a scheduled, threshold-based business alert for dashboard content, with email or Action Hub destinations. | [Tool](/guides/tools/customize-tools) |
+| `create-board` | Create a board with a title, description, and optional creator reference. | [Tool](/guides/tools/customize-tools) |
+| `create-dashboard` | Create a user-defined dashboard in an existing folder, with title and optional scalar query/display settings. | [Tool](/guides/tools/customize-tools) |
+| `create-dashboard-element` | Create a dashboard tile using text, existing query/Look references, rich content, or specialized element references. | [Tool](/guides/tools/customize-tools) |
+| `create-dashboard-render-task` | Start rendering a dashboard or LookML dashboard as PDF or an image, returning a task without waiting for rendering to finish. | [Tool](/guides/tools/customize-tools) |
+| `create-folder` | Create a named folder under an existing parent folder. | [Tool](/guides/tools/customize-tools) |
+| `create-group` | Create a Looker group as an administrator, optionally choosing whether it can be used in content access controls. | [Tool](/guides/tools/customize-tools) |
+| `create-look` | Save an existing query as a named Look in a folder, with optional description, ownership and sharing settings. | [Tool](/guides/tools/customize-tools) |
+| `create-look-query-task` | Start a saved Look's query asynchronously and return its query-task identifier without waiting for completion. | [Tool](/guides/tools/customize-tools) |
+| `create-look-render-task` | Start rendering a saved Look as a PNG or JPG image. | [Tool](/guides/tools/customize-tools) |
+| `create-one-off-scheduled-plan` | Copy an existing report plan into a new one-off plan, apply optional test changes, and request immediate execution without modifying the original. | [Tool](/guides/tools/customize-tools) |
+| `create-query` | Create an immutable Looker query definition, or return an existing identical definition, without running it. | [Tool](/guides/tools/customize-tools) |
+| `create-query-render-task` | Start rendering an existing query's visualization as PNG or JPG. | [Tool](/guides/tools/customize-tools) |
+| `create-query-task` | Submit a saved query for asynchronous execution and immediately return its task identity. | [Tool](/guides/tools/customize-tools) |
+| `create-sql-runner-query` | Create a SQL Runner query from ordinary SQL text and a model or database connection, without executing it. | [Tool](/guides/tools/customize-tools) |
+| `create-user` | Create a Looker user profile with optional account and locale settings. This does not by itself provision an email/password login or assign roles and normally requires user-administration authority. | [Tool](/guides/tools/customize-tools) |
+| `create-user-email-credential` | Create an email/password login credential for an existing user, with optional forced password reset at next login. Requires credential-administration authority and may be denied on Looker (Google Cloud core). | [Tool](/guides/tools/customize-tools) |
+| `delete-alert` | Delete a business alert and its scheduled condition configuration. Recovery is not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-board` | Delete a board. The documentation does not promise recovery or specify all nested deletion effects. | [Tool](/guides/tools/customize-tools) |
+| `delete-dashboard` | Soft-delete a dashboard by changing its deleted state, retaining a recoverable dashboard identity. | [Tool](/guides/tools/customize-tools) |
+| `delete-dashboard-permanently` | Permanently remove a dashboard. The dashboard cannot be recovered after this operation. | [Tool](/guides/tools/customize-tools) |
+| `delete-folder` | Delete a folder, its child folders, and the Looks and dashboards contained in it. No recovery guarantee is provided. | [Tool](/guides/tools/customize-tools) |
+| `delete-look` | Soft-delete a Look so it disappears from active listings while its saved data remains recoverable by an administrator. | [Tool](/guides/tools/customize-tools) |
+| `delete-look-permanently` | Irreversibly remove a saved Look from Looker's database. There is no undo. | [Tool](/guides/tools/customize-tools) |
+| `delete-scheduled-plan` | Delete a scheduled report plan irreversibly. Users can delete their own plans; administrators can delete other users' plans. | [Tool](/guides/tools/customize-tools) |
+| `delete-user` | Irreversibly delete a Looker user with administrative authority. Their content moves to Trash, public URLs stop working, and affected schedules and owned alerts are deleted. | [Tool](/guides/tools/customize-tools) |
+| `download-render-task-result` | Download the exact PDF, PNG, or JPG bytes produced by a completed render task. | [Tool](/guides/tools/customize-tools) |
+| `get-alert` | Get an alert's identity, condition, schedule, destinations, and visibility settings. | [Tool](/guides/tools/customize-tools) |
+| `get-board` | Get a board with its section ordering and visible item references. | [Tool](/guides/tools/customize-tools) |
+| `get-current-user` | Get the profile, account state, and role and group references for the user making this connection's API calls. | [Tool](/guides/tools/customize-tools) |
+| `get-dashboard` | Get a dashboard's metadata, lifecycle state, query defaults, and element/filter identities. | [Tool](/guides/tools/customize-tools) |
+| `get-folder` | Get one folder's identity, hierarchy, access-control reference, and current-user capabilities. | [Tool](/guides/tools/customize-tools) |
+| `get-group` | Get one group's name, membership-management flags, counts and content-control eligibility. | [Tool](/guides/tools/customize-tools) |
+| `get-inline-query-results` | Run a query from model, Explore, and field selections without requiring a separately prepared query id; return a task handle if execution is not ready promptly. | [Tool](/guides/tools/customize-tools) |
+| `get-look` | Get a Look's saved settings, lifecycle, sharing links, certification metadata and associated query context. | [Tool](/guides/tools/customize-tools) |
+| `get-look-results` | Return cached results for a saved Look, or its generated SQL, in a chosen format without starting an uncached long-running query. Use asynchronous Look execution for fresh data. | [Tool](/guides/tools/customize-tools) |
+| `get-lookml-explore` | Inspect an Explore's fields, joins, filters, and source metadata before constructing queries. | [Tool](/guides/tools/customize-tools) |
+| `get-lookml-model` | Get a model's project, connection restrictions, capabilities, and Explore summaries. | [Tool](/guides/tools/customize-tools) |
+| `get-query` | Get an immutable query definition by its id or share-URL slug; query results are not part of this definition. | [Tool](/guides/tools/customize-tools) |
+| `get-query-results` | Start a saved query and return results when ready within a short wait, otherwise return a query-task id. SQL format returns generated SQL without running the database query. | [Tool](/guides/tools/customize-tools) |
+| `get-query-task` | Get an asynchronous query task's current status and execution settings. | [Tool](/guides/tools/customize-tools) |
+| `get-query-task-results` | Retrieve completed asynchronous query results as parsed JSON, ordinary text, or exact workbook bytes. | [Tool](/guides/tools/customize-tools) |
+| `get-render-task` | Get a render task's status, source identifiers, output settings, timestamps, and elapsed durations. | [Tool](/guides/tools/customize-tools) |
+| `get-scheduled-plan` | Inspect a scheduled report plan's content, schedule, delivery settings, destinations, and run history. Administrative authority may be required for other users' plans. | [Tool](/guides/tools/customize-tools) |
+| `get-sql-runner-query-results` | Execute an existing, bounded SQL Runner query and return parsed JSON, text, or workbook bytes. Use only queries expected to finish within the two-minute tool budget. | [Tool](/guides/tools/customize-tools) |
+| `get-user` | Get a known user's directory profile and account metadata. Administrators and the user themselves can receive full details; other callers receive a restricted public profile. | [Tool](/guides/tools/customize-tools) |
+| `list-boards` | List boards visible to the connected user as one unpaginated collection. | [Tool](/guides/tools/customize-tools) |
+| `list-child-folders` | Browse one page of immediate child folders of a known parent. | [Tool](/guides/tools/customize-tools) |
+| `list-dashboard-elements` | List all elements on a known dashboard, including tile text, content references, notes, rich configuration and accessibility settings. | [Tool](/guides/tools/customize-tools) |
+| `list-dashboards` | List summaries of all active dashboards visible to the connection, excluding soft-deleted dashboards. | [Tool](/guides/tools/customize-tools) |
+| `list-folder-dashboards` | List dashboard metadata in one folder without recursively browsing child folders. | [Tool](/guides/tools/customize-tools) |
+| `list-folder-looks` | List active Looks directly in one folder, excluding trash. | [Tool](/guides/tools/customize-tools) |
+| `list-folders` | List folder metadata, including personal folders, in the provider's unpaginated collection. | [Tool](/guides/tools/customize-tools) |
+| `list-group-users` | List one page of users directly included in a group, not users inherited through nested groups. | [Tool](/guides/tools/customize-tools) |
+| `list-groups` | Browse one page of groups, optionally restricted to identifiers or content access-control eligibility. | [Tool](/guides/tools/customize-tools) |
+| `list-lookml-explores` | List the Explore summaries belonging to one LookML model. | [Tool](/guides/tools/customize-tools) |
+| `list-lookml-models` | List one page of accessible LookML models and their Explore summaries. | [Tool](/guides/tools/customize-tools) |
+| `list-looks` | List abbreviated metadata for all active Looks visible to the connected user, excluding soft-deleted Looks. | [Tool](/guides/tools/customize-tools) |
+| `list-scheduled-plans` | List scheduled report-delivery plans owned by the caller, another user, or all users, optionally for one dashboard. Cross-user listing requires see_schedules permission. | [Tool](/guides/tools/customize-tools) |
+| `list-user-roles` | List the roles associated with one user, optionally excluding roles inherited only through groups. Returns role permission-set and model-set details when available. | [Tool](/guides/tools/customize-tools) |
+| `list-users` | List one page of visible user directory profiles, optionally restricted to specified user IDs. | [Tool](/guides/tools/customize-tools) |
+| `move-dashboard` | Relocate an existing user-defined dashboard to an existing folder while retaining its dashboard ID. | [Tool](/guides/tools/customize-tools) |
+| `move-folder` | Relocate an existing folder to another parent while retaining its identity and contents. | [Tool](/guides/tools/customize-tools) |
+| `move-look` | Move an existing Look to another folder without copying it or replacing its saved query. | [Tool](/guides/tools/customize-tools) |
+| `remove-user-from-group` | Remove a user's direct association with a group without deleting either resource; effective access may be reduced. | [Tool](/guides/tools/customize-tools) |
+| `restore-dashboard` | Return a soft-deleted user-defined dashboard to active state while retaining its identity. Permanently deleted dashboards cannot be restored. | [Tool](/guides/tools/customize-tools) |
+| `restore-look` | Restore a soft-deleted Look to active use with administrator authority; permanently deleted Looks cannot be restored. | [Tool](/guides/tools/customize-tools) |
+| `search-alerts` | Return one page of visible business alerts filtered by state, frequency, last execution range, or condition outcome. Administrators can search across owners. | [Tool](/guides/tools/customize-tools) |
+| `search-dashboards` | Return one page of user-defined dashboards matching title, metadata, container, ownership, lifecycle or usage criteria. LookML dashboards are excluded. | [Tool](/guides/tools/customize-tools) |
+| `search-folders` | Find one page of folders matching names, hierarchy, creator, identifiers, or special root flags. | [Tool](/guides/tools/customize-tools) |
+| `search-looks` | Find one page of saved Looks by text, references, usage criteria or soft-deletion state. | [Tool](/guides/tools/customize-tools) |
+| `search-users` | Find one page of visible users by case-insensitive profile patterns, group membership, content access, or account attributes. Sensitive filters require permission to view complete user details. | [Tool](/guides/tools/customize-tools) |
+| `update-alert` | Partially update an alert's owner, visibility, threshold, enabled state, disabled reason, or enhancements. | [Tool](/guides/tools/customize-tools) |
+| `update-board` | Partially update a board's title, description, creator reference, or section display ordering. | [Tool](/guides/tools/customize-tools) |
+| `update-dashboard` | Partially update scalar dashboard metadata, query defaults, display settings and feature configuration without changing nested resources. | [Tool](/guides/tools/customize-tools) |
+| `update-dashboard-element` | Partially update a tile's text, content references, accessibility, notes, rich content or layout reference. | [Tool](/guides/tools/customize-tools) |
+| `update-folder` | Change an existing folder's name without changing its parent or contents. | [Tool](/guides/tools/customize-tools) |
+| `update-group` | Partially update a group's name or content access-control eligibility as an administrator. | [Tool](/guides/tools/customize-tools) |
+| `update-look` | Partially modify a Look's saved query reference, text, ownership, sharing, auto-run setting, or certification without changing its folder or lifecycle. | [Tool](/guides/tools/customize-tools) |
+| `update-scheduled-plan` | Partially modify a report plan, including owner, content, trigger, filters, presentation, or its complete destination list. Administrators may modify other users' plans. | [Tool](/guides/tools/customize-tools) |
+| `update-user` | Partially modify a user's profile, enabled/disabled state, locale, home folder, or supported user settings. Changing another user's settings generally requires user-administration authority. | [Tool](/guides/tools/customize-tools) |
+| `update-user-roles` | Replace the complete direct-role assignment list for one user with administrative authority. Roles inherited through groups are not removed; externally managed users may not allow direct changes. | [Tool](/guides/tools/customize-tools) |

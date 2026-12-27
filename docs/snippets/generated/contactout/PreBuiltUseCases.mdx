@@ -1,3 +1,37 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-campaigns` | Make the connected account's campaigns and their sequence steps available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-credit-usage` | Make the connected account's monthly API credit-usage records available, preserving reporting dates and the provider's prepaid or postpaid quota meanings. | [Sync](/guides/syncs/sync-functions) |
+| `sync-profiles` | Make a replicated collection of professional profiles matching configured company, title, and location criteria available, including readable histories, contact availability, and optionally revealed contacts. Search credits and requested contact credits apply. | [Sync](/guides/syncs/sync-functions) |
+| `add-recipient-to-campaign` | Enroll one email- or phone-identified recipient in a campaign, with optional personalization fields. | [Tool](/guides/tools/customize-tools) |
+| `batch-add-recipients-to-campaign` | Enroll up to 100 recipients in one campaign and return ContactOut's individual outcomes and aggregate counts. | [Tool](/guides/tools/customize-tools) |
+| `batch-get-companies` | Retrieve company information for up to 30 domains and identify domains without matches. | [Tool](/guides/tools/customize-tools) |
+| `batch-get-linkedin-contacts` | Retrieve database contact details for up to 100 regular LinkedIn profiles synchronously. | [Tool](/guides/tools/customize-tools) |
+| `batch-get-personal-email-hashes` | Get SHA-256 personal-email hashes for 5–100 unique LinkedIn profiles. Results are aggregate and do not associate individual hashes with particular profiles. | [Tool](/guides/tools/customize-tools) |
+| `batch-remove-recipients-from-campaign` | Remove up to 100 email-identified recipient memberships from a campaign, preserving partial outcomes. | [Tool](/guides/tools/customize-tools) |
+| `create-email-verification-job` | Submit up to 100 email addresses for asynchronous deliverability verification and return a job handle. | [Tool](/guides/tools/customize-tools) |
+| `create-linkedin-contact-job` | Submit up to 1,000 LinkedIn profiles for asynchronous contact lookup, including real-time work-email finding when available. | [Tool](/guides/tools/customize-tools) |
+| `disable-campaign` | Stop a running campaign without deleting the campaign or retracting sent messages. | [Tool](/guides/tools/customize-tools) |
+| `enable-campaign` | Start a draft campaign or resume a stopped campaign, allowing its configured outreach sequence to run. | [Tool](/guides/tools/customize-tools) |
+| `get-campaign` | Retrieve a campaign with sequence steps and optional performance statistics. | [Tool](/guides/tools/customize-tools) |
+| `get-company` | Retrieve company information for a known domain, returning null when no company matches. | [Tool](/guides/tools/customize-tools) |
+| `get-credit-usage` | Get email, phone, and search API credit usage for a selected month, or the provider's current month. Preserve the different quota meanings for prepaid and postpaid accounts. | [Tool](/guides/tools/customize-tools) |
+| `get-email-verification` | Check an email address's deliverability and return ContactOut's verification classification. | [Tool](/guides/tools/customize-tools) |
+| `get-email-verification-job` | Retrieve the current status and available address classifications from an asynchronous email verification job. | [Tool](/guides/tools/customize-tools) |
+| `get-linkedin-contact` | Retrieve email, optional phone, and GitHub contact details for one regular LinkedIn profile. | [Tool](/guides/tools/customize-tools) |
+| `get-linkedin-contact-job` | Retrieve an asynchronous LinkedIn contact job's status and available profile contact results. | [Tool](/guides/tools/customize-tools) |
+| `get-linkedin-profile` | Retrieve professional background for a regular LinkedIn profile, optionally excluding contact information. | [Tool](/guides/tools/customize-tools) |
+| `get-linkedin-profile-by-email` | Find the LinkedIn profile URL associated with a known email address. | [Tool](/guides/tools/customize-tools) |
+| `get-profile` | Find and enrich a person's professional profile using a LinkedIn URL, email, phone, or a name with supporting context. Optionally request contact information. | [Tool](/guides/tools/customize-tools) |
+| `get-profile-by-email` | Retrieve professional-profile details associated with an email address, optionally requesting its work email. | [Tool](/guides/tools/customize-tools) |
+| `get-profile-count` | Count profiles matching audience criteria and estimate how many have personal emails, work emails, or phone numbers. Requires a paid account and consumes no credits. | [Tool](/guides/tools/customize-tools) |
+| `get-profile-personal-email-availability` | Check whether ContactOut has a personal email for a LinkedIn profile, without consuming credits. Available only to paid users. | [Tool](/guides/tools/customize-tools) |
+| `get-profile-phone-availability` | Check whether ContactOut has a phone number for a LinkedIn profile without revealing it or consuming credits. Paid access is required. | [Tool](/guides/tools/customize-tools) |
+| `get-profile-work-email-availability` | Check whether a LinkedIn profile has a work email and inspect its provider-reported verification status without revealing the address or consuming credits. Paid access is required. | [Tool](/guides/tools/customize-tools) |
+| `list-campaigns` | Return one page of campaigns available to the connected account. | [Tool](/guides/tools/customize-tools) |
+| `list-decision-makers` | List key decision-maker profiles at a company identified by domain, company name, or LinkedIn URL, optionally revealing their contacts. | [Tool](/guides/tools/customize-tools) |
+| `remove-recipient-from-campaign` | Remove an email-identified recipient's membership from one campaign, without deleting a standalone contact. | [Tool](/guides/tools/customize-tools) |
+| `search-companies` | Find company profiles using attributes or LinkedIn company identifiers and return one provider-sized page. | [Tool](/guides/tools/customize-tools) |
+| `search-profiles` | Find professional profiles matching employment, education, location, skills, and contact-availability criteria. Return one page, optionally revealing contact details. | [Tool](/guides/tools/customize-tools) |

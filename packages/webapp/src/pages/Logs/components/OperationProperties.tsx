@@ -42,7 +42,7 @@ const Property: React.FC<PropertyProps> = ({ label, children, to, copy, filter }
         <dd
             className={cn(
                 'group/row relative -mx-2 flex min-h-7 min-w-0 items-center gap-2 rounded-ds-xs px-2 type-text-regular-sm text-text-default',
-                to && 'has-[a:hover]:bg-surface-panel-muted has-[a:focus-visible]:bg-surface-panel-muted'
+                (to || copy || filter) && 'pointer-fine:hover:bg-surface-panel-muted has-[:focus-visible]:bg-surface-panel-muted'
             )}
         >
             <div className="flex min-w-0 flex-1 items-center gap-1.5">{children}</div>

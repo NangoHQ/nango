@@ -1,4 +1,4 @@
-import { firstIntegrationProperties, productTracking } from '@nangohq/shared';
+import { productTracking } from '@nangohq/shared';
 import { getLogger } from '@nangohq/utils';
 
 import type { ModelErrorCategory } from './modelError.js';
@@ -122,25 +122,20 @@ export function trackIntegrationSetup(
         plan: ctx.plan,
         eventProperties: isUsableOutcome(outcome) ? { ...base, is_success: true } : { ...base, is_success: false, error_code: outcome }
     });
-    // Tracking off (no PostHog key: tests, self-hosted): no event, so no first-integration lookup either.
-    if (outcome === 'created' && productTracking.client) {
-        // Same first-integration claim as the dashboard, API and MCP paths, so the backfill and runtime count alike.
-        void firstIntegrationProperties(ctx.environment.id).then((first) => {
-            productTracking.track({
-                name: 'integrations:integration_create',
-                team: ctx.account,
-                environment: ctx.environment,
-                user: ctx.user,
-                plan: ctx.plan,
-                eventProperties: {
-                    provider: setup.provider,
-                    is_playground: true,
-                    source: 'playground',
-                    is_shared_credentials: setup.usesSharedCredentials ?? false,
-                    has_missing_fields: false,
-                    ...first
-                }
-            });
+    if (outcome === 'created') {
+        productTracking.track({
+            name: 'integrations:integration_create',
+            team: ctx.account,
+            environment: ctx.environment,
+            user: ctx.user,
+            plan: ctx.plan,
+            eventProperties: {
+                provider: setup.provider,
+                is_playground: true,
+                source: 'playground',
+                is_shared_credentials: setup.usesSharedCredentials ?? false,
+                has_missing_fields: false
+            }
         });
     }
 }

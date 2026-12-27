@@ -1,3 +1,92 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-asset-change-channels` | Make the partner's available asset change channels and their type metadata available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-asset-changes` | Make asset change notifications for one selected partner channel available as records, retaining lifecycle, type and source change identifiers. | [Sync](/guides/syncs/sync-functions) |
+| `sync-boards` | Make participating boards available as records containing metadata, asset memberships, asset discussions and direct board comments. | [Sync](/guides/syncs/sync-functions) |
+| `sync-collections` | Make the customer's applicable media collections and licensing metadata available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-countries` | Make Getty Images country names and ISO abbreviations available as reference records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-downloads` | Make personal or enabled company-wide download history available as records, including asset, offering, user and project metadata. | [Sync](/guides/syncs/sync-functions) |
+| `sync-events` | Make discoverable editorial event metadata available as records; event membership does not imply asset entitlement. | [Sync](/guides/syncs/sync-functions) |
+| `sync-file-registrations` | Make registered AI reference files available as records with identifiers, creation instants and previews. | [Sync](/guides/syncs/sync-functions) |
+| `sync-generation-history` | Make AI generation history available as records with prompts, options, provenance, user attribution and policy-blocked result information. Optionally include enabled company-wide history. | [Sync](/guides/syncs/sync-functions) |
+| `sync-images` | Make creative or editorial image records matching a configured phrase available as a dataset, not a global catalog mirror. | [Sync](/guides/syncs/sync-functions) |
+| `sync-orders` | Make orders referenced by the authenticated user's purchased assets available as records; not a complete account order ledger. | [Sync](/guides/syncs/sync-functions) |
+| `sync-products` | Make authenticated-user product entitlements, balances and lifecycle state available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-purchased-assets` | Make personal or enabled company purchase records available as a dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-selected-videos` | Sync selected videos. Make descriptive metadata, rights guidance and display renditions available as replicated records for an explicitly configured set of Getty Images video IDs. This is a selected-video dataset, not a replica of the Getty Images catalog or a licensing transaction. | [Sync](/guides/syncs/sync-functions) |
+| `sync-videos` | Make creative or editorial videos matching a configured phrase available as a catalog dataset. | [Sync](/guides/syncs/sync-functions) |
+| `acquire-extended-asset-licenses` | Acquire selected extended licenses for an already standard-licensed asset using personal or team iStock credits. | [Tool](/guides/tools/customize-tools) |
+| `add-asset-to-board` | Add an existing Getty asset to a board without creating or licensing media. | [Tool](/guides/tools/customize-tools) |
+| `archive-file-registration` | Archive a registered AI reference file. This is archival, not a documented permanent deletion. | [Tool](/guides/tools/customize-tools) |
+| `batch-add-assets-to-board` | Add up to 100 existing asset memberships to one board and return the provider's added and not-added results. | [Tool](/guides/tools/customize-tools) |
+| `batch-get-events` | Get metadata for up to 100 known events and explicit missing IDs. | [Tool](/guides/tools/customize-tools) |
+| `batch-get-images` | Get metadata and previews for up to 100 known images. | [Tool](/guides/tools/customize-tools) |
+| `batch-get-videos` | Get metadata for up to 100 known videos in one request, retaining the provider's explicit list of videos it could not find. | [Tool](/guides/tools/customize-tools) |
+| `batch-remove-assets-from-board` | Remove up to 100 specified asset memberships from one board using the native batch operation. | [Tool](/guides/tools/customize-tools) |
+| `batch-report-asset-usages` | Report 1–1,000 asset/date/count usage records under a unique transaction ID. Invalid asset IDs prevent recording any usages. | [Tool](/guides/tools/customize-tools) |
+| `confirm-asset-change-set` | Confirm receipt of a previously retrieved asset change set so the channel can advance. | [Tool](/guides/tools/customize-tools) |
+| `create-board` | Create a board for collecting and collaborating on Getty Images assets. | [Tool](/guides/tools/customize-tools) |
+| `create-board-asset-comment` | Create a comment about a specific asset within a board. | [Tool](/guides/tools/customize-tools) |
+| `create-board-comment` | Create a comment directly on a board. | [Tool](/guides/tools/customize-tools) |
+| `create-file-registration` | Upload and register a JPEG or PNG for AI reference or product-background generation. | [Tool](/guides/tools/customize-tools) |
+| `create-image-download` | Create an authorized image download URL using a selected product offering; this consumes download allowance or credits according to the customer's agreement. | [Tool](/guides/tools/customize-tools) |
+| `create-video-download` | Create an authorized video download URL using a selected offering and rendition, consuming allowance or credits according to the account agreement. | [Tool](/guides/tools/customize-tools) |
+| `delete-board` | Delete a board and its collaboration container without deleting Getty source assets. | [Tool](/guides/tools/customize-tools) |
+| `delete-board-asset-comment` | Delete a comment from one asset's discussion within a board. | [Tool](/guides/tools/customize-tools) |
+| `delete-board-comment` | Delete a comment directly attached to a board. | [Tool](/guides/tools/customize-tools) |
+| `enhance-image-prompt` | Expand a short image prompt into a more detailed descriptive prompt. | [Tool](/guides/tools/customize-tools) |
+| `extend-image` | Submit an image-extension request with percentages for one or more sides of a creative or generated image. | [Tool](/guides/tools/customize-tools) |
+| `generate-image-background` | Submit product-photo background generation using a CustomerProduct registered image and optional background reference and padding. | [Tool](/guides/tools/customize-tools) |
+| `generate-image-variations` | Submit a request for variations of one previously generated image. | [Tool](/guides/tools/customize-tools) |
+| `generate-images` | Submit a text-to-image generation request using an AI Generation license product. Returns a request ID rather than waiting indefinitely for images. | [Tool](/guides/tools/customize-tools) |
+| `generate-images-with-color-reference` | Submit image generation influenced by a reference image's palette, tone and color placement. | [Tool](/guides/tools/customize-tools) |
+| `generate-images-with-composition-reference` | Submit image generation influenced by a reference image's pose, object placement and depth. | [Tool](/guides/tools/customize-tools) |
+| `get-asset-change-set` | Retrieve one pending set of asset changes from a partner channel, without confirming receipt. | [Tool](/guides/tools/customize-tools) |
+| `get-board` | Get a board's metadata, permissions, links, assets, renditions and asset comments. | [Tool](/guides/tools/customize-tools) |
+| `get-current-customer` | Get the first, middle and last name of the authenticated Getty Images customer. | [Tool](/guides/tools/customize-tools) |
+| `get-event` | Get metadata for one event, including its child events. | [Tool](/guides/tools/customize-tools) |
+| `get-file-registration` | Get a registered file's identifier and preview renditions. | [Tool](/guides/tools/customize-tools) |
+| `get-generated-image-download` | Check prepared-download status and retrieve its URL and generated asset ID when ready. | [Tool](/guides/tools/customize-tools) |
+| `get-generation-history` | Get the historical prompt, options, provenance, user and results for one AI generation request. | [Tool](/guides/tools/customize-tools) |
+| `get-image` | Get a known image's descriptive metadata, preview links, dimensions and usage guidance. | [Tool](/guides/tools/customize-tools) |
+| `get-image-generation` | Check one image generation request and return pending or completed results, including blocked-image state and preview URLs. | [Tool](/guides/tools/customize-tools) |
+| `get-order` | Get order metadata, invoice reference, assets and structured notes. Requires Getty API-key enablement. | [Tool](/guides/tools/customize-tools) |
+| `get-video` | Get a video's descriptive metadata, usage restrictions, previews, and available download specifications without licensing or downloading it. | [Tool](/guides/tools/customize-tools) |
+| `list-asset-change-channels` | List the asset change channels available to the connected partner. | [Tool](/guides/tools/customize-tools) |
+| `list-board-comments` | List comments directly on a board and the current user's comment permissions. | [Tool](/guides/tools/customize-tools) |
+| `list-boards` | List one page of boards the current user owns or participates in, optionally filtered by relationship. | [Tool](/guides/tools/customize-tools) |
+| `list-collections` | List the media collections associated with the current customer's account. | [Tool](/guides/tools/customize-tools) |
+| `list-countries` | List country names and their two-letter and three-letter ISO codes. | [Tool](/guides/tools/customize-tools) |
+| `list-downloads` | List one page of the customer's previously downloaded assets, with optional time, product and company-wide filters. | [Tool](/guides/tools/customize-tools) |
+| `list-file-registrations` | List one page of registered AI reference files and their previews. | [Tool](/guides/tools/customize-tools) |
+| `list-generated-image-download-sizes` | List available download size names and pixel dimensions for one completed generated image. | [Tool](/guides/tools/customize-tools) |
+| `list-generation-history` | List one page of historical AI generation requests, optionally filtered by time, media, product or enabled company-wide access. | [Tool](/guides/tools/customize-tools) |
+| `list-image-downloads` | List personal or enabled company download history for one image. | [Tool](/guides/tools/customize-tools) |
+| `list-images-in-series` | List one page of creative images from the same series, usually the same shoot, as a known creative image. | [Tool](/guides/tools/customize-tools) |
+| `list-products` | List authenticated-user products, balances, state and download or AI-generation requirements. | [Tool](/guides/tools/customize-tools) |
+| `list-purchased-assets` | List one page of previously purchased images and videos for the user or enabled company scope. | [Tool](/guides/tools/customize-tools) |
+| `list-similar-images` | List one page of Getty's recommendations similar to a known image. | [Tool](/guides/tools/customize-tools) |
+| `list-similar-videos` | List one page of videos that Getty Images considers similar to a known video. | [Tool](/guides/tools/customize-tools) |
+| `list-video-downloads` | List previous downloads of one video by the connected customer, optionally including all users in the customer's company when the account is enabled for that access. | [Tool](/guides/tools/customize-tools) |
+| `list-videos-in-series` | List one page of creative videos in the same series as a known creative video. Editorial assets are not supported. | [Tool](/guides/tools/customize-tools) |
+| `match-image` | Identify a single Getty catalog image matching a source URL; restricted Image Match access is required. | [Tool](/guides/tools/customize-tools) |
+| `prepare-generated-image-download` | Begin preparing a generated image for licensed download at a selected size. A 4K request may incur a cost. | [Tool](/guides/tools/customize-tools) |
+| `redownload-generated-image` | Request a download URL for an already downloaded AI-generated asset using its generated asset ID and a selected product. | [Tool](/guides/tools/customize-tools) |
+| `refine-image` | Submit masked image refinement using a text prompt and one creative or generated source image. | [Tool](/guides/tools/customize-tools) |
+| `remove-asset-from-board` | Remove one asset's membership from a board, without deleting or revoking the source media. | [Tool](/guides/tools/customize-tools) |
+| `remove-image-background` | Submit background removal for one Getty creative image or previously generated image, producing a new generation request. | [Tool](/guides/tools/customize-tools) |
+| `replace-image-background` | Submit replacement of a creative or generated image's background using prompt text or a background color. | [Tool](/guides/tools/customize-tools) |
+| `report-asset-usage` | Report one asset's usage count on a calendar date with a unique transaction ID. | [Tool](/guides/tools/customize-tools) |
+| `search-affiliate-images` | Find images for affiliate presentation, including previews and destination links. | [Tool](/guides/tools/customize-tools) |
+| `search-affiliate-videos` | Find affiliate videos with still and motion previews and destination links. | [Tool](/guides/tools/customize-tools) |
+| `search-events` | Search or browse one page of events by phrase, segment and start range. | [Tool](/guides/tools/customize-tools) |
+| `search-images` | Find one page of creative, editorial or explicitly selected legacy blended images. | [Tool](/guides/tools/customize-tools) |
+| `search-images-by-artist` | Find one page of images credited to an artist, including previews and usage information. | [Tool](/guides/tools/customize-tools) |
+| `search-images-by-image` | Find a page of similar creative images from a catalog asset or temporary uploaded image. | [Tool](/guides/tools/customize-tools) |
+| `search-videos` | Find one page of creative or editorial videos using phrase, duration, format and event criteria. | [Tool](/guides/tools/customize-tools) |
+| `search-videos-by-artist` | Find one page of videos credited to an artist, with previews, attribution and usage information. | [Tool](/guides/tools/customize-tools) |
+| `search-videos-by-image` | Find similar creative videos from a catalog asset or temporary image/frame grab. | [Tool](/guides/tools/customize-tools) |
+| `update-board` | Partially update a board's name or description while retaining metadata fields the caller omits. | [Tool](/guides/tools/customize-tools) |
+| `upload-search-image` | Upload JPEG or PNG bytes to temporary Getty visual-search storage; uploads expire after 24 hours. | [Tool](/guides/tools/customize-tools) |

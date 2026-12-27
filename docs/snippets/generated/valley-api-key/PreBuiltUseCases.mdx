@@ -1,3 +1,104 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-campaign-prospects` | Sync campaign prospects: make API-visible campaign prospect records available with campaign context, contact and company details, ICP assessment and outreach state. Records represent prospects within campaigns, not global contacts. Enumeration is authority-scoped and limited by the campaign-list offset cap of 1,000. | [Sync](/guides/syncs/sync-functions) |
+| `sync-campaigns` | Make API-visible campaign records available with ownership, workspace and content references, lifecycle state, configuration and reported outreach metrics. Visibility follows the connection's Valley authority and API access boundaries. | [Sync](/guides/syncs/sync-functions) |
+| `sync-conversations` | Make workspace-visible active and archived conversation summaries available, including last-message and prospect context, not full thread history. | [Sync](/guides/syncs/sync-functions) |
+| `sync-do-not-contact-entries` | Make the prospect and company Do Not Contact entries of a selected workspace available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-message-templates` | Make visible message-template metadata available, including campaign type and owning workspace. Template content is not included by the source. | [Sync](/guides/syncs/sync-functions) |
+| `sync-monitored-profile-posts` | Make monitored LinkedIn posts and their provider engagement counts available as workspace- and monitoring-profile-qualified records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-monitored-profiles` | Make the connected member's active Warm List monitoring profiles available as workspace-qualified records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-outreach-messages` | Make workspace-visible outreach approval records available with message text, lifecycle, campaign, and prospect context. AI response drafts are a separate dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-prospect-list-memberships` | Make saved-list prospect memberships available with email and current workspace campaign, prior-contact, Do Not Contact, and availability status. | [Sync](/guides/syncs/sync-functions) |
+| `sync-prospect-lists` | Make saved prospect list metadata available for a workspace, including owner and originating play context, with role-dependent visibility. | [Sync](/guides/syncs/sync-functions) |
+| `sync-response-drafts` | Make workspace-visible AI response drafts and sent responses available with prospect reply context. Pending records represent a live queue, not an immutable ledger. | [Sync](/guides/syncs/sync-functions) |
+| `sync-warmlist-prospects` | Make the connected member's Warm List prospects and full engagement histories available as workspace-qualified records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-workspace-grants` | Make live API-only grants for a selected workspace available as records. Requires OWNER/ADMIN membership or a target-workspace key. | [Sync](/guides/syncs/sync-functions) |
+| `sync-workspace-members` | Make workspace membership records available for a selected workspace, separate from API-only grants. | [Sync](/guides/syncs/sync-functions) |
+| `sync-workspace-products` | Make workspace product context available as records, including pitch rules, Q&A, sharing and outreach guidance. | [Sync](/guides/syncs/sync-functions) |
+| `sync-workspaces` | Make accessible workspace records available, including the connection user's role and membership-versus-grant access. | [Sync](/guides/syncs/sync-functions) |
+| `sync-writing-styles` | Make writing styles available as records including status, rules, examples, timing, sharing and writing samples. | [Sync](/guides/syncs/sync-functions) |
+| `add-do-not-contact-entry` | Queue one LinkedIn person, company or school URL for workspace-wide blocking. | [Tool](/guides/tools/customize-tools) |
+| `add-monitored-profile` | Add one LinkedIn profile to a workspace's post-engagement monitoring. | [Tool](/guides/tools/customize-tools) |
+| `add-prospect-to-campaign` | Request enrollment of one person in a campaign by LinkedIn profile URL and return any asynchronous import job identifier. | [Tool](/guides/tools/customize-tools) |
+| `add-warmlist-prospect-to-campaign` | Queue one Warm List prospect to move into a campaign for outreach, returning queue and skip information. | [Tool](/guides/tools/customize-tools) |
+| `add-warmlist-prospect-to-do-not-contact` | Queue one Warm List prospect for addition to the Do Not Contact list. | [Tool](/guides/tools/customize-tools) |
+| `add-warmlist-prospects-to-campaign-by-filter` | Queue all Warm List prospects matching a native engagement-source filter to move into an outreach campaign. | [Tool](/guides/tools/customize-tools) |
+| `add-warmlist-prospects-to-do-not-contact-by-filter` | Queue every Warm List prospect matching a native engagement-source filter for Do Not Contact processing. | [Tool](/guides/tools/customize-tools) |
+| `add-workspace-grant` | Grant another user's API key MEMBER-level access on grant-aware endpoints without creating workspace membership. Requires OWNER/ADMIN membership or a target-workspace key. | [Tool](/guides/tools/customize-tools) |
+| `add-writing-sample` | Add pasted writing content or a website reference as a sample for a writing style. | [Tool](/guides/tools/customize-tools) |
+| `approve-outreach-message` | Approve a pending outreach draft for sending through Valley's outreach workflow. | [Tool](/guides/tools/customize-tools) |
+| `approve-response-draft` | Approve an AI response draft and immediately send it to the prospect, optionally replacing its text. | [Tool](/guides/tools/customize-tools) |
+| `archive-campaign` | Archive a campaign using Valley's one-way terminal lifecycle action. This is not a temporary pause and cannot be undone through this action. | [Tool](/guides/tools/customize-tools) |
+| `archive-conversation` | Move a conversation into the archived collection without deleting the conversation. | [Tool](/guides/tools/customize-tools) |
+| `batch-add-do-not-contact-entries` | Queue up to 500 LinkedIn person, company or school URLs for a workspace's Do Not Contact list. Acceptance does not mean blocking has already taken effect. | [Tool](/guides/tools/customize-tools) |
+| `batch-add-monitored-profiles` | Add up to five LinkedIn profiles to a workspace's post-engagement monitoring in one request. | [Tool](/guides/tools/customize-tools) |
+| `batch-add-warmlist-prospects-to-campaign` | Queue up to 100 explicitly selected Warm List prospects to move into one outreach campaign. | [Tool](/guides/tools/customize-tools) |
+| `batch-add-warmlist-prospects-to-do-not-contact` | Queue up to 100 explicitly selected Warm List prospects for the Do Not Contact list. | [Tool](/guides/tools/customize-tools) |
+| `batch-approve-outreach-messages` | Approve the pending outreach messages matching a workspace or campaign selection, returning an aggregate affected count. | [Tool](/guides/tools/customize-tools) |
+| `batch-archive-conversations` | Archive conversations selected by workspace, campaigns, prospect interest, ICP fit, and owner. | [Tool](/guides/tools/customize-tools) |
+| `batch-delete-warmlist-prospects` | Delete up to 100 explicitly selected Warm List prospects in one native request. | [Tool](/guides/tools/customize-tools) |
+| `batch-restore-conversations` | Restore archived conversations matching workspace, campaign, and prospect filters to the inbox. | [Tool](/guides/tools/customize-tools) |
+| `batch-unapprove-outreach-messages` | Withdraw approval from eligible outreach messages matching workspace, campaign, and prospect filters. | [Tool](/guides/tools/customize-tools) |
+| `batch-unschedule-outreach-messages` | Remove eligible outreach messages matching campaign and prospect filters from scheduling. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-conversations-read-status` | Assign read or unread status to conversations matching workspace, campaign, and prospect filters. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-outreach-messages-read-status` | Mark outreach messages matching workspace, campaign, prospect, and creation-date filters as read or unread. | [Tool](/guides/tools/customize-tools) |
+| `create-campaign` | Create an outreach campaign on your sending seat or, with suitable authority, an eligible teammate's seat. Configure its outreach type, content mode, source and optional automation settings. | [Tool](/guides/tools/customize-tools) |
+| `create-pitch-rule` | Create a DO or DON'T pitch rule on a workspace product. | [Tool](/guides/tools/customize-tools) |
+| `create-workspace-product` | Create product context for AI-generated outreach, including pain points, value propositions, proof and optional sharing. | [Tool](/guides/tools/customize-tools) |
+| `create-writing-style` | Create a PENDING writing style with optional tone rules, sequence instructions, Q&A and follow-up timing. | [Tool](/guides/tools/customize-tools) |
+| `delete-pitch-rule` | Delete one pitch rule from a workspace product without deleting the product. | [Tool](/guides/tools/customize-tools) |
+| `delete-warmlist-prospect` | Delete one prospect from a workspace's Warm List. Recovery and effects on other Valley resources are not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-warmlist-prospects-by-filter` | Delete all Warm List prospects matching a native engagement-source filter. Includes specialized low-ICP cleanup, including the documented website-intent source for that cleanup. | [Tool](/guides/tools/customize-tools) |
+| `delete-webhook` | Permanently delete an existing outbound webhook and stop Valley POSTing to its URL. There is no undo; workspace-scoped webhooks require administrator or owner authority. | [Tool](/guides/tools/customize-tools) |
+| `delete-writing-sample` | Delete one writing sample from a style without deleting the style or the original website. | [Tool](/guides/tools/customize-tools) |
+| `disable-webhook` | Pause delivery for an existing outbound webhook without deleting or reconfiguring the registration. Workspace-scoped webhooks require administrator or owner authority. | [Tool](/guides/tools/customize-tools) |
+| `get-campaign` | Get a campaign's identity, ownership, configuration references and reported outreach metrics by its ID. | [Tool](/guides/tools/customize-tools) |
+| `get-campaign-analytics` | Get activity buckets, prospect status counts and ICP-fit breakdowns for one campaign over a calendar-date range. | [Tool](/guides/tools/customize-tools) |
+| `get-current-user` | Get the connected user's profile and workspace memberships, including workspace roles. | [Tool](/guides/tools/customize-tools) |
+| `get-import-job` | Get the current state and individual item outcomes of a prospect import job, including provider error messages and timing. | [Tool](/guides/tools/customize-tools) |
+| `get-warmlist-overview` | Get the accessible Warm List workspaces, organized by engagement source, with monitored profiles and post references. | [Tool](/guides/tools/customize-tools) |
+| `get-warmlist-prospect` | Get one Warm List prospect with their full engagement history. | [Tool](/guides/tools/customize-tools) |
+| `get-warmlist-settings` | Get a workspace's Warm List settings, engagement configurations and owner. Administrators and owners may inspect another member's settings. | [Tool](/guides/tools/customize-tools) |
+| `get-warmlist-stats` | Get ICP-fit statistics for a workspace's warmlist, separated into profile viewers, followers and engagers, with optional fit, engagement and owner filters. | [Tool](/guides/tools/customize-tools) |
+| `get-webhook` | Inspect one existing outbound webhook's destination, triggers, scope, payload opt-ins and active state. | [Tool](/guides/tools/customize-tools) |
+| `get-workspace-analytics` | Get workspace outreach totals, campaign breakdowns and daily or weekly activity for a calendar-date range. Members see their own campaigns; admins and owners can see the workspace and optionally select an owner. | [Tool](/guides/tools/customize-tools) |
+| `get-workspace-product` | Get a workspace product's full outreach context, sharing scope and pitch rules. | [Tool](/guides/tools/customize-tools) |
+| `get-writing-style` | Get a writing style's rules, examples, follow-up timing, writing samples, status and sharing scope. | [Tool](/guides/tools/customize-tools) |
+| `list-campaign-prospects` | List one page of a campaign's prospects with optional provider text, status and ordering filters, including contact, company, fit and outreach state details. | [Tool](/guides/tools/customize-tools) |
+| `list-campaigns` | List one page of accessible campaigns, optionally scoped to a workspace or owner and ordered by creation time. | [Tool](/guides/tools/customize-tools) |
+| `list-conversations` | List one page of active or archived conversations, with prospect context and the last message. | [Tool](/guides/tools/customize-tools) |
+| `list-do-not-contact-entries` | List one page of prospect or company Do Not Contact entries for a workspace. | [Tool](/guides/tools/customize-tools) |
+| `list-message-templates` | List one page of message-template metadata, optionally filtered by workspace and campaign type. | [Tool](/guides/tools/customize-tools) |
+| `list-monitored-profile-posts` | List one page of a monitored profile's posts, with engagement counts, profile context and provider aggregate statistics. | [Tool](/guides/tools/customize-tools) |
+| `list-monitored-profiles` | List one page of active LinkedIn profiles monitored for post engagements in a workspace. | [Tool](/guides/tools/customize-tools) |
+| `list-outreach-messages` | List one page of outreach drafts by approval state, with prospect and campaign context. | [Tool](/guides/tools/customize-tools) |
+| `list-pitch-rules` | List the DO and DON'T pitch rules attached to a workspace product. | [Tool](/guides/tools/customize-tools) |
+| `list-prospect-list-prospects` | List one page of people on a saved prospect list with available email and current workspace campaign, contact, and Do Not Contact status. | [Tool](/guides/tools/customize-tools) |
+| `list-prospect-lists` | List one page of saved prospect lists, newest first, including owner and originating play context. | [Tool](/guides/tools/customize-tools) |
+| `list-response-drafts` | List one page of AI-drafted responses awaiting review or already sent, including the prospect reply context. | [Tool](/guides/tools/customize-tools) |
+| `list-warmlist-prospects` | List one page of Warm List prospects who viewed a profile, followed a page, or engaged with posts, with optional ICP and post filters. | [Tool](/guides/tools/customize-tools) |
+| `list-webhooks` | List one page of visible outbound webhooks, including paused registrations, without creating or changing notification delivery. | [Tool](/guides/tools/customize-tools) |
+| `list-workspace-grants` | List live API-only workspace grants. Requires OWNER or ADMIN membership, or a key for the target workspace. | [Tool](/guides/tools/customize-tools) |
+| `list-workspace-members` | List the members of a workspace, with their roles and profile details. | [Tool](/guides/tools/customize-tools) |
+| `list-workspace-products` | List one page of workspace product summaries used as context for AI-generated outreach. | [Tool](/guides/tools/customize-tools) |
+| `list-workspaces` | List one page of workspaces accessible to the connection, distinguishing membership from API-only grants. | [Tool](/guides/tools/customize-tools) |
+| `list-writing-style-presets` | List built-in writing style preset guidance, including DOs, DON'Ts and sample text. | [Tool](/guides/tools/customize-tools) |
+| `list-writing-styles` | List one page of writing style summaries available for AI-personalised campaigns. | [Tool](/guides/tools/customize-tools) |
+| `pause-campaign` | Pause a running campaign without terminally archiving it. | [Tool](/guides/tools/customize-tools) |
+| `remove-do-not-contact-record` | Lift exactly the blocking contributed by an external record, retaining independent opt-outs and manual blocks. Requires a workspace owner, admin or manager. | [Tool](/guides/tools/customize-tools) |
+| `remove-monitored-profile` | Remove a profile from monitoring and delete its associated post-engagement records. This does not delete the LinkedIn profile. | [Tool](/guides/tools/customize-tools) |
+| `remove-workspace-grant` | Revoke a user's API workspace grant without deleting workspace membership. Requires OWNER/ADMIN membership or a target-workspace key. | [Tool](/guides/tools/customize-tools) |
+| `restore-conversation` | Restore an archived conversation to the active inbox. | [Tool](/guides/tools/customize-tools) |
+| `resume-campaign` | Resume outreach processing for a paused campaign. | [Tool](/guides/tools/customize-tools) |
+| `start-campaign` | Start a campaign currently in Valley's TRAINING state. | [Tool](/guides/tools/customize-tools) |
+| `unapprove-outreach-message` | Withdraw approval from an eligible unsent outreach message without deleting its draft. | [Tool](/guides/tools/customize-tools) |
+| `unschedule-outreach-message` | Remove an eligible outreach message from its send schedule without deleting the draft. | [Tool](/guides/tools/customize-tools) |
+| `update-campaign` | Partially modify a campaign's name, daily outreach count, autopilot, request-withdrawal setting or re-engagement configuration. | [Tool](/guides/tools/customize-tools) |
+| `update-conversation-read-status` | Mark one conversation as read or unread. | [Tool](/guides/tools/customize-tools) |
+| `update-outreach-message` | Replace the body of an unsent outreach draft and optionally its InMail subject, including approved drafts not yet sent. | [Tool](/guides/tools/customize-tools) |
+| `update-pitch-rule` | Change an existing pitch rule's text, DO/DON'T polarity, or both. | [Tool](/guides/tools/customize-tools) |
+| `update-workspace-product` | Partially update a workspace product's outreach context and sharing, leaving omitted fields unchanged. | [Tool](/guides/tools/customize-tools) |
+| `update-writing-style` | Partially update writing style rules, sequence examples, category, timing and sharing. | [Tool](/guides/tools/customize-tools) |
+| `upsert-do-not-contact-record` | Create or replace blocking contributed by one external record. Requires a workspace owner, admin or manager; can stop matching prospects' in-flight campaigns at their next send. | [Tool](/guides/tools/customize-tools) |

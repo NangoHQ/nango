@@ -4498,7 +4498,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/hubspot/syncs/companies/68dff3523e74003d3ea465481c59e0a0ae01e850ab8850d3674eb41610a554ab.cjs",
+                "ts": "templates-zero/hubspot/syncs/companies/68dff3523e74003d3ea465481c59e0a0ae01e850ab8850d3674eb41610a554ab.ts"
+            }
         },
         {
             "type": "sync",
@@ -4569,7 +4573,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/hubspot/syncs/contacts/a0f6c2575df1c2b8bd93c77cd0b787916477365a1cbf397c433069f4f844ddf0.cjs",
+                "ts": "templates-zero/hubspot/syncs/contacts/a0f6c2575df1c2b8bd93c77cd0b787916477365a1cbf397c433069f4f844ddf0.ts"
+            }
         },
         {
             "type": "sync",
@@ -4652,7 +4660,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/hubspot/syncs/deals/9dfb4f3c177cdd335d919321f871273687c275461bd15f63280110b5b021763b.cjs",
+                "ts": "templates-zero/hubspot/syncs/deals/9dfb4f3c177cdd335d919321f871273687c275461bd15f63280110b5b021763b.ts"
+            }
         },
         {
             "type": "sync",
@@ -4726,7 +4738,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/hubspot/syncs/marketing-emails/6c52dbc224cf1bd6607ba4dd29ee1f1bfd0d2c6141b2d824efb6eee49bc26569.cjs",
+                "ts": "templates-zero/hubspot/syncs/marketing-emails/6c52dbc224cf1bd6607ba4dd29ee1f1bfd0d2c6141b2d824efb6eee49bc26569.ts"
+            }
         },
         {
             "type": "sync",
@@ -4795,7 +4811,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/hubspot/syncs/owners/bf182313c08f53b4c58416d1e70e0fe6137d468e7bdfecf5ed46e5bc7eb37585.cjs",
+                "ts": "templates-zero/hubspot/syncs/owners/bf182313c08f53b4c58416d1e70e0fe6137d468e7bdfecf5ed46e5bc7eb37585.ts"
+            }
         },
         {
             "type": "sync",
@@ -4869,7 +4889,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/hubspot/syncs/products/36be2a50800cfb35e953f8e66d994dee0af8e0c22344004e56333fd7eacdeb03.cjs",
+                "ts": "templates-zero/hubspot/syncs/products/36be2a50800cfb35e953f8e66d994dee0af8e0c22344004e56333fd7eacdeb03.ts"
+            }
         },
         {
             "type": "sync",
@@ -4961,7 +4985,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/hubspot/syncs/tasks/e3b4d919f03a7c545dac7f6e14201e474c2e5bc25b75e593f62e3bb525daad7b.cjs",
+                "ts": "templates-zero/hubspot/syncs/tasks/e3b4d919f03a7c545dac7f6e14201e474c2e5bc25b75e593f62e3bb525daad7b.ts"
+            }
         },
         {
             "type": "sync",
@@ -5035,7 +5063,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/hubspot/syncs/service-tickets/731fa4c7864b83ec5f72571e0d732b25287f8cd032448b8fa16c13fbd91b2663.cjs",
+                "ts": "templates-zero/hubspot/syncs/service-tickets/731fa4c7864b83ec5f72571e0d732b25287f8cd032448b8fa16c13fbd91b2663.ts"
+            }
         },
         {
             "type": "sync",
@@ -5100,7 +5132,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/hubspot/syncs/users/c683dc6991c21052eefb79c5d57b3299d65db66b039001502978f98476772a8e.cjs",
+                "ts": "templates-zero/hubspot/syncs/users/c683dc6991c21052eefb79c5d57b3299d65db66b039001502978f98476772a8e.ts"
+            }
         }
     ],
     "onEventScripts": {

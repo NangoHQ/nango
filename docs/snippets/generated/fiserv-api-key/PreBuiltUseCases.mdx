@@ -1,3 +1,71 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-adjustment-reference-data` | Replicate institution-valid financial-adjustment classification codes and their descriptions. | [Sync](/guides/syncs/sync-functions) |
+| `sync-adjustments` | Replicate the institution's staged financial adjustment records, including posting targets and financial values. | [Sync](/guides/syncs/sync-functions) |
+| `sync-disputes` | Replicate dispute case summaries with lifecycle, stage, amounts and merchant action deadlines. | [Sync](/guides/syncs/sync-functions) |
+| `sync-funding-rejects` | Replicate rejected funding records with status, merchant, original funding references and relevant calendar dates. | [Sync](/guides/syncs/sync-functions) |
+| `sync-payment-urls` | A replicated collection of hosted payment URL identities, order references, lifecycle states and expiration/transaction instants visible to the connected merchant. | [Sync](/guides/syncs/sync-functions) |
+| `batch-cancel-adjustments` | Request cancellation of up to 100 staged adjustments in a native batch. | [Tool](/guides/tools/customize-tools) |
+| `batch-create-adjustments` | Stage up to 100 financial adjustments in one native provider batch. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-adjustments` | Partially modify up to 100 eligible staged adjustments in a native request. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-funding-reject-statuses` | Change statuses for up to 100 original funding references in one native request. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-payment-tokens` | Update up to 100 stored payment tokens in one native request and return aggregate status and provider diagnostics. | [Tool](/guides/tools/customize-tools) |
+| `cancel-adjustment` | Cancel one staged adjustment before it is picked up for processing. | [Tool](/guides/tools/customize-tools) |
+| `cancel-dispute-action` | Request undo of a previously taken dispute action when Fiserv permits it. | [Tool](/guides/tools/customize-tools) |
+| `cancel-order-authorizations` | Cancel all preauthorization and incremental preauthorization transactions associated with an order. | [Tool](/guides/tools/customize-tools) |
+| `cancel-order-payment` | Request a VoidTransaction using an order reference rather than a payment transaction ID. | [Tool](/guides/tools/customize-tools) |
+| `cancel-payment` | Request cancellation of a previously submitted payment using a gateway transaction reference. | [Tool](/guides/tools/customize-tools) |
+| `cancel-payment-schedule` | Cancel a gateway-managed recurring payment schedule without refunding past payments. | [Tool](/guides/tools/customize-tools) |
+| `create-adjustment` | Stage a financial fee or adjustment against an active merchant account for later posting. | [Tool](/guides/tools/customize-tools) |
+| `create-bancontact-wip-payment-session` | Submit a new Checkout payment session using a saved Bancontact WIP token. | [Tool](/guides/tools/customize-tools) |
+| `create-bancontact-wip-registration-session` | Start a hosted Bancontact WIP token-registration session, optionally collecting a payment. | [Tool](/guides/tools/customize-tools) |
+| `create-checkout` | Create a hosted payment checkout and return its identifier and shopper redirect URL. | [Tool](/guides/tools/customize-tools) |
+| `create-dispute-action` | Take an action currently offered for a dispute event, with its required business data or evidence. | [Tool](/guides/tools/customize-tools) |
+| `create-dispute-note` | Create a text note on an existing dispute. | [Tool](/guides/tools/customize-tools) |
+| `create-order-capture` | Complete an authorization using its order reference rather than requiring a transaction ID. | [Tool](/guides/tools/customize-tools) |
+| `create-order-refund` | Request a referenced return using an order identifier and explicit amount. | [Tool](/guides/tools/customize-tools) |
+| `create-payment` | Originate a sale, preauthorization, standalone credit, forced ticket, or payer-authentication transaction using card, token, wallet, terminal, SEPA, or alternative-payment details. | [Tool](/guides/tools/customize-tools) |
+| `create-payment-authentication` | Initiate 3DS cardholder authentication for an existing gateway transaction. | [Tool](/guides/tools/customize-tools) |
+| `create-payment-capture` | Complete an existing payment preauthorization for an explicit amount, optionally as part of split shipment. | [Tool](/guides/tools/customize-tools) |
+| `create-payment-link` | Create a hosted checkout link for a sale, preauthorization, or zero-value authorization, with optional token creation. | [Tool](/guides/tools/customize-tools) |
+| `create-payment-refund` | Request a return against a previously processed payment for an explicit amount. | [Tool](/guides/tools/customize-tools) |
+| `create-payment-schedule` | Create a gateway-managed recurring payment schedule using a payment card or an existing order's payment source. | [Tool](/guides/tools/customize-tools) |
+| `create-payment-token` | Tokenize a card or protected payment-device source for later payments, optionally verifying the account first. | [Tool](/guides/tools/customize-tools) |
+| `create-payment-url` | Create a hosted payment URL for a chosen financial transaction and optional recurring-payment terms. | [Tool](/guides/tools/customize-tools) |
+| `delete-blik-alias` | Unregister a BLIK payment alias or token for a specified store, preventing its continued use as that registered alias. | [Tool](/guides/tools/customize-tools) |
+| `delete-payment-token` | Delete a stored payment token from the gateway's selected token namespace. | [Tool](/guides/tools/customize-tools) |
+| `delete-payment-url` | Delete a hosted payment URL using a URL identifier or associated order/transaction reference. | [Tool](/guides/tools/customize-tools) |
+| `download-dispute-document` | Download a dispute document's exact bytes, optionally requiring its stored format or requesting supported XML-to-JSON conversion. | [Tool](/guides/tools/customize-tools) |
+| `get-adjustment` | Retrieve one staged adjustment using its exact slip number and applicable posting-date context. | [Tool](/guides/tools/customize-tools) |
+| `get-card-information` | Look up issuer, brand, card function, product, and authentication capabilities using a payment card or a previously created payment token. | [Tool](/guides/tools/customize-tools) |
+| `get-checkout` | Retrieve a checkout's current payment outcome and transaction references. | [Tool](/guides/tools/customize-tools) |
+| `get-dispute` | Retrieve a dispute with current concurrency token, notes, documents, events and the actions currently available. | [Tool](/guides/tools/customize-tools) |
+| `get-exchange-rate` | Obtain a dynamic currency-conversion or dynamic-pricing quote for an amount in the merchant's base currency. | [Tool](/guides/tools/customize-tools) |
+| `get-order` | Retrieve an order's current details and associated transactions by order reference. | [Tool](/guides/tools/customize-tools) |
+| `get-payment` | Inquire about a payment using a gateway or merchant transaction reference. For some redirect payment methods, inquiry can also advance processing. | [Tool](/guides/tools/customize-tools) |
+| `get-payment-account-verification` | Verify the account behind a payment card or payment token, optionally including account-owner name and billing checks. Returns gateway and processor outcomes without claiming future payment approval. | [Tool](/guides/tools/customize-tools) |
+| `get-payment-card-verification` | Check card validity using the card-verification service's zero-value authorization. Use only where PSD2 is not mandatory; the provider recommends account verification for new integrations. | [Tool](/guides/tools/customize-tools) |
+| `get-payment-link` | Get a hosted payment link's activity, expiration and current payment result. | [Tool](/guides/tools/customize-tools) |
+| `get-payment-schedule` | Retrieve gateway recurring schedule details by the schedule's order reference. | [Tool](/guides/tools/customize-tools) |
+| `get-payment-token` | Retrieve a payment token's stored card and tokenization details without charging it. | [Tool](/guides/tools/customize-tools) |
+| `get-payment-url` | Retrieve the matching record for a known hosted payment URL within a supplied transaction time range. | [Tool](/guides/tools/customize-tools) |
+| `get-visa-mobile-payment` | Check the current processing status of a Visa Mobile payment by its order reference. | [Tool](/guides/tools/customize-tools) |
+| `list-adjustment-reference-data` | List institution-valid adjustment type, fee-sequence and status codes. | [Tool](/guides/tools/customize-tools) |
+| `list-adjustments` | Retrieve one filtered page of staged financial adjustments. | [Tool](/guides/tools/customize-tools) |
+| `list-disputes` | Browse one filtered page of merchant disputes. | [Tool](/guides/tools/customize-tools) |
+| `list-eligible-installment-plans` | List the provider's eligible installment plans for a purchase amount and card or saved payment token. | [Tool](/guides/tools/customize-tools) |
+| `list-funding-rejects` | Browse one page of rejected funding records with merchant, bank-account and original-payment details. | [Tool](/guides/tools/customize-tools) |
+| `list-payment-urls` | Retrieve one unpaginated gateway result of payment URLs in a time range, optionally filtered by order, merchant reference and lifecycle status. | [Tool](/guides/tools/customize-tools) |
+| `update-adjustment` | Partially modify a staged financial adjustment before processing. | [Tool](/guides/tools/customize-tools) |
+| `update-apm-order` | Refresh an alternative-payment order's customer-selected shipping and transaction details, including PayPal Express Checkout changes. | [Tool](/guides/tools/customize-tools) |
+| `update-apm-payment` | Supply additional payer/application data or recalculated checkout amounts for an existing alternative-payment transaction. | [Tool](/guides/tools/customize-tools) |
+| `update-funding-reject-status` | Change the status of a rejected funding amount using its original funding slip number. | [Tool](/guides/tools/customize-tools) |
+| `update-order-authorization` | Request an incremental or decremental authorization using an order reference without resupplying card data. | [Tool](/guides/tools/customize-tools) |
+| `update-payment-authentication` | Submit 3DS method or challenge completion data for an existing payment and continue processing. | [Tool](/guides/tools/customize-tools) |
+| `update-payment-authorization` | Request an incremental or decremental secondary preauthorization against an existing payment without resupplying the card. | [Tool](/guides/tools/customize-tools) |
+| `update-payment-details` | Supply payer and application information for an existing preauthorization transaction. | [Tool](/guides/tools/customize-tools) |
+| `update-payment-schedule` | Partially modify future recurring schedule settings while retaining settings not supplied by the caller. | [Tool](/guides/tools/customize-tools) |
+| `update-payment-token` | Update one stored token's card details or reuse setting using the gateway's native token-update request. | [Tool](/guides/tools/customize-tools) |
+| `upload-dispute-document` | Upload one evidence file and attach it to a dispute case. | [Tool](/guides/tools/customize-tools) |

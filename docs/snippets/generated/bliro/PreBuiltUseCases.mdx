@@ -1,3 +1,108 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-automation-rules` | Make all authenticated-user automation rules available as records, including generated ad-hoc rules and their lifecycle and template references. | [Sync](/guides/syncs/sync-functions) |
+| `sync-call-chats` | Make the authenticated user's chats and their persisted user/agent messages available for a configured set of calls. Each record represents one personal chat on a call. | [Sync](/guides/syncs/sync-functions) |
+| `sync-calls` | Make call identity, lifecycle, owner, title, and meeting-time metadata available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-integration-connections` | Make the authenticated user's integration connections available as records with instance metadata, destination status, and pin permissions. | [Sync](/guides/syncs/sync-functions) |
+| `sync-license-pools` | Make administrator-visible organization license capacity and stored assigned/reserved counts available as one record per license type. | [Sync](/guides/syncs/sync-functions) |
+| `sync-marketplace-templates` | Make the marketplace-shared template catalog available as records with display metadata, ownership, sharing and section references. | [Sync](/guides/syncs/sync-functions) |
+| `sync-organization-members` | Make organization members, pending invitations and reservation-only pending rows available as typed records, including license information only where visible. | [Sync](/guides/syncs/sync-functions) |
+| `sync-organization-template-relations` | Make organization template activation/default preferences and relation metadata available as records keyed by template. | [Sync](/guides/syncs/sync-functions) |
+| `sync-organization-templates` | Make templates referenced by the connected organization's template relations available as full template records with section references. | [Sync](/guides/syncs/sync-functions) |
+| `sync-template-relations` | Make the authenticated user's personal summary-template relations available as records, retaining default/active state, display metadata, sharing references, and copy provenance. | [Sync](/guides/syncs/sync-functions) |
+| `sync-template-sections` | Make reusable template sections accessible to the connected user and organization available with prompts, ownership and template associations. | [Sync](/guides/syncs/sync-functions) |
+| `sync-transcript-chunks` | Make the speaker-attributed transcript segments of one configured call available as records, preserving relative intervals and soft-deletion state. | [Sync](/guides/syncs/sync-functions) |
+| `add-member-license` | Assign one license type to an organization member. Requires organization administrator authority. | [Tool](/guides/tools/customize-tools) |
+| `add-organization-member` | Invite an email address to the organization or directly add an existing user, optionally reserving licenses. | [Tool](/guides/tools/customize-tools) |
+| `add-participant-to-call` | Add or resolve a participant in the call owner's scope, optionally attaching Salesforce or HubSpot identity data. | [Tool](/guides/tools/customize-tools) |
+| `add-template-section-to-template` | Associate one existing reusable section with a template without moving or copying the section. | [Tool](/guides/tools/customize-tools) |
+| `batch-add-template-sections-to-template` | Associate up to 50 existing reusable sections with one template using Bliro's native multiple-section operation. | [Tool](/guides/tools/customize-tools) |
+| `batch-delete-calls` | Permanently delete up to 50 owned calls in one native batch request. | [Tool](/guides/tools/customize-tools) |
+| `batch-remove-template-sections-from-template` | Remove up to 50 section associations from one template using the native multiple-section unlink task. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-call-groups` | Apply the same group-association additions and removals to up to 50 calls in a native batch. | [Tool](/guides/tools/customize-tools) |
+| `create-api-client` | Create the organization's API application client and grant its necessary permissions. This also changes the organization's stored API-client reference. | [Tool](/guides/tools/customize-tools) |
+| `create-automation-rule` | Create a user-scoped automation rule whose action creates an analysis artifact using a selected summary or analysis template. | [Tool](/guides/tools/customize-tools) |
+| `create-call` | Create a conversation or voice-memo call using a summary template and optional calendar and source metadata. | [Tool](/guides/tools/customize-tools) |
+| `create-call-analyses` | Generate analyses for a call using the organization's analysis templates. | [Tool](/guides/tools/customize-tools) |
+| `create-call-artifact` | Apply an automation rule to generate or regenerate a call artifact. AI processing continues in the background. | [Tool](/guides/tools/customize-tools) |
+| `create-call-artifacts` | Find and apply all automation rules matching a call, for manual reprocessing or debugging. | [Tool](/guides/tools/customize-tools) |
+| `create-call-share-token` | Create a share token for a call, regenerating the token if one already exists. Requires call edit permission and organization public sharing. | [Tool](/guides/tools/customize-tools) |
+| `create-call-summary` | Generate a new Markdown summary for a call that has transcript data. The authenticated user must own the call. | [Tool](/guides/tools/customize-tools) |
+| `create-license-reservation` | Reserve one license type for a live organization invitation. Requires organization administrator authority. | [Tool](/guides/tools/customize-tools) |
+| `create-template` | Create a summary template for the connected user or an organization, with chosen sections, display metadata and sharing. | [Tool](/guides/tools/customize-tools) |
+| `create-template-section` | Create a reusable summary section with a prompt, output format, owner and optional initial template associations. | [Tool](/guides/tools/customize-tools) |
+| `create-voice-call-intent` | Record a short-lived, single-use meeting prep or wrap-up intent for the authenticated user's next phone call. This selects the next call's context; it does not place a call. | [Tool](/guides/tools/customize-tools) |
+| `delete-api-client` | Remove the organization's API application client and its grant, and clear the organization's client reference. | [Tool](/guides/tools/customize-tools) |
+| `delete-automation-rule` | Soft-delete one automation rule belonging to the authenticated user. | [Tool](/guides/tools/customize-tools) |
+| `delete-call` | Permanently delete one owned call. | [Tool](/guides/tools/customize-tools) |
+| `delete-call-artifact` | Permanently delete an artifact and all its associated analyses from a call. | [Tool](/guides/tools/customize-tools) |
+| `delete-call-share-token` | Revoke a call's share token and invalidate existing share links without deleting the call. | [Tool](/guides/tools/customize-tools) |
+| `delete-current-user` | Delete the authenticated account. If the caller is the organization's only remaining active member, request organization deletion and background erasure of every member account. | [Tool](/guides/tools/customize-tools) |
+| `delete-template` | Delete a template subject to default, last-template, system-template and organization-administrator restrictions. | [Tool](/guides/tools/customize-tools) |
+| `delete-template-section` | Delete a reusable template section, rather than just removing it from one template. | [Tool](/guides/tools/customize-tools) |
+| `delete-transcript-chunk` | Soft-delete a transcript segment using Bliro's current deletion timestamp, retaining its identity and content. | [Tool](/guides/tools/customize-tools) |
+| `disable-current-user` | Suspend the authenticated organization member's account, retaining data but blocking login and API access until an organization administrator reactivates it. | [Tool](/guides/tools/customize-tools) |
+| `disable-organization-member` | Suspend an organization member's account while retaining their account and data. | [Tool](/guides/tools/customize-tools) |
+| `enable-organization-member` | Clear an organization member's account suspension as an administrator. | [Tool](/guides/tools/customize-tools) |
+| `get-account-deletion-eligibility` | Check whether deleting the authenticated account is currently allowed and whether it would also delete the organization. | [Tool](/guides/tools/customize-tools) |
+| `get-call` | Get an owned call's metadata, manual notes, generated summaries and analyses, and available transcript content. | [Tool](/guides/tools/customize-tools) |
+| `get-current-user` | Retrieve the authenticated Bliro user's profile and organization reference. | [Tool](/guides/tools/customize-tools) |
+| `get-current-user-licenses` | Read the authenticated user's freshly computed license types, preserving unknown state separately from having no licenses. | [Tool](/guides/tools/customize-tools) |
+| `get-dynamics-search-status` | Check whether Dataverse relevance search is enabled in the connected Dynamics environment. | [Tool](/guides/tools/customize-tools) |
+| `get-job` | Get a processing job's lifecycle, associated call, failures, result, and diagnostic data. | [Tool](/guides/tools/customize-tools) |
+| `get-job-status` | Get the current processing status of a job without waiting for completion. | [Tool](/guides/tools/customize-tools) |
+| `get-shared-call` | Read the minimized public call view authorized by a share token, including transcript visibility, analyses and artifacts. | [Tool](/guides/tools/customize-tools) |
+| `get-template` | Get a template owned by the connected user or organization, including section references, sharing and lifecycle metadata. | [Tool](/guides/tools/customize-tools) |
+| `get-template-section` | Get a reusable template section's prompt, format, ownership and associations by ID. | [Tool](/guides/tools/customize-tools) |
+| `import-prerecorded-call` | Import audio for asynchronous call transcription and summarization with explicit language, speaker, dictionary, output-format, and custom metadata choices. | [Tool](/guides/tools/customize-tools) |
+| `import-recorded-call` | Import existing audio as a voice-memo call and start automatic transcription and summarization without waiting for processing to finish. | [Tool](/guides/tools/customize-tools) |
+| `list-automation-rules` | List all automation rules scoped to the authenticated user, including ad-hoc rules derived from summary and analysis templates. | [Tool](/guides/tools/customize-tools) |
+| `list-call-chat-messages` | Return the persisted user and agent messages for a selected call chat. | [Tool](/guides/tools/customize-tools) |
+| `list-call-chats` | List one page of the authenticated user's chats on a call, with identifiers for selecting chat history or asking follow-up questions. | [Tool](/guides/tools/customize-tools) |
+| `list-call-previews` | List one page of call previews with participant-person, company, group, text, time, and delivery filters. | [Tool](/guides/tools/customize-tools) |
+| `list-calls` | List one page of accessible calls, optionally filtering by text, meeting times, contacts, records, and delivery status. | [Tool](/guides/tools/customize-tools) |
+| `list-dynamics-entities` | List available standard and custom entity definitions in the user's connected Microsoft Dynamics instance. | [Tool](/guides/tools/customize-tools) |
+| `list-dynamics-entity-fields` | List logical field names, localized labels, and the primary-ID indicator for one connected Dynamics entity. | [Tool](/guides/tools/customize-tools) |
+| `list-dynamics-environments` | List Dynamics 365 environments the authenticated user's connected Microsoft account can access. | [Tool](/guides/tools/customize-tools) |
+| `list-integration-connections` | List the authenticated user's integration connections, including instance selection permissions and destination status. | [Tool](/guides/tools/customize-tools) |
+| `list-license-pools` | List the connected organization's purchased, assigned, and reserved seats for every product license type. Requires organization administrator authority. | [Tool](/guides/tools/customize-tools) |
+| `list-marketplace-templates` | Browse templates shared with the marketplace, including metadata, section references and sharing state. | [Tool](/guides/tools/customize-tools) |
+| `list-organization-members` | List the connected organization's members, pending invitations and reservation-only pending rows, preserving visibility and license-state distinctions. | [Tool](/guides/tools/customize-tools) |
+| `list-organization-template-relations` | List template activation and default preferences for the connected organization, including available template metadata. | [Tool](/guides/tools/customize-tools) |
+| `list-salesforce-object-fields` | List an sObject's fields and the calling user's ability to set each field on create or update. | [Tool](/guides/tools/customize-tools) |
+| `list-salesforce-objects` | List writable standard and custom sObject definitions for a connected Salesforce instance. | [Tool](/guides/tools/customize-tools) |
+| `list-sap-entity-set-fields` | List SAP C4C entity-set fields, ordered key properties, and free-text search support for the active or an explicitly selected SAP instance. | [Tool](/guides/tools/customize-tools) |
+| `list-sap-entity-sets` | List SAP C4C OData entity-set definitions from the caller's active SAP configuration or an explicitly selected organization instance. | [Tool](/guides/tools/customize-tools) |
+| `list-shared-call-chat-messages` | Read the authenticated viewer's own persisted chat history on a shared call. | [Tool](/guides/tools/customize-tools) |
+| `list-shared-call-pending-jobs` | List the pending job paths for a token-shared call as an authenticated viewer. | [Tool](/guides/tools/customize-tools) |
+| `list-template-relations` | List the authenticated user's personal summary-template relations, including active/default state, display metadata, sharing references, and copy provenance. | [Tool](/guides/tools/customize-tools) |
+| `list-template-sections` | List reusable sections accessible in the user's scope, the organization's scope, or associated with a specific template. | [Tool](/guides/tools/customize-tools) |
+| `list-transcript-chunks` | List a call's speaker-attributed transcript segments, including timing and soft-deletion state. | [Tool](/guides/tools/customize-tools) |
+| `remove-all-license-reservations` | Release every seat reserved for an email on a pending row with no invitation behind it. Requires organization administrator authority. | [Tool](/guides/tools/customize-tools) |
+| `remove-crm-record-from-call-participant` | Remove one Salesforce or HubSpot record association from a participant in a call, with the provider's participant-membership consequences. | [Tool](/guides/tools/customize-tools) |
+| `remove-license-reservation` | Remove one reserved license type for a pending invitee, but not their final reserved type. Requires organization administrator authority. | [Tool](/guides/tools/customize-tools) |
+| `remove-member-license` | Remove a member's license assignment and return its seat to the organization pool. Requires organization administrator authority. | [Tool](/guides/tools/customize-tools) |
+| `remove-template-section-from-template` | Remove one existing section's association with a template without deleting the reusable section. | [Tool](/guides/tools/customize-tools) |
+| `restore-transcript-chunk` | Clear a transcript chunk's soft-deletion flag without changing its content or historical deletion timestamp. | [Tool](/guides/tools/customize-tools) |
+| `send-call-chat-message` | Ask Bliro a question in a call chat and return the agent's decoded response, or an explicitly incomplete response within the tool's time budget. | [Tool](/guides/tools/customize-tools) |
+| `send-shared-call-chat-message` | Ask Bliro about a token-shared call in the authenticated viewer's personal chat and return decoded answer text. | [Tool](/guides/tools/customize-tools) |
+| `update-active-integration-instance` | Select the authenticated user's active integration instance for one integration category. Organization-enforced pins require organization administrator authority to override. | [Tool](/guides/tools/customize-tools) |
+| `update-automation-rule` | Partially modify a personal artifact automation rule's name or referenced template while retaining the CREATE_ANALYSIS_ARTIFACT action. | [Tool](/guides/tools/customize-tools) |
+| `update-automation-rule-status` | Set a personal automation rule to enabled or paused when its current status is one of those editable states. | [Tool](/guides/tools/customize-tools) |
+| `update-call-analysis-feedback` | Record personal feedback for one analysis in a readable call, or mark it rated without a numeric rating. | [Tool](/guides/tools/customize-tools) |
+| `update-call-artifact-analysis` | Replace the value of one analysis tile in a call artifact, including Bliro's legacy call-analysis representation. | [Tool](/guides/tools/customize-tools) |
+| `update-call-groups` | Add and remove group associations for one call without replacing its other group memberships. | [Tool](/guides/tools/customize-tools) |
+| `update-call-participants` | Replace a call's participant membership with a complete list, preserving matched people's CRM identities. | [Tool](/guides/tools/customize-tools) |
+| `update-call-summary` | Replace an owned call's existing summary content with caller-authored Markdown. | [Tool](/guides/tools/customize-tools) |
+| `update-call-summary-template-preview` | Change the summary-template preview associated with a call. | [Tool](/guides/tools/customize-tools) |
+| `update-call-transcript-feedback` | Record the connected caller's personal transcript feedback on a readable call. | [Tool](/guides/tools/customize-tools) |
+| `update-current-user-settings` | Partially update the authenticated user's settings. Conversation languages are updated together, and task updates merge by task key rather than replacing the stored task collection. | [Tool](/guides/tools/customize-tools) |
+| `update-license-pool-capacity` | Set an organization license pool's absolute capacity to its current value or a higher value, creating the pool if absent. Requires organization administrator authority. | [Tool](/guides/tools/customize-tools) |
+| `update-organization-template-relation` | Partially update a template's active and default flags for the connected organization. | [Tool](/guides/tools/customize-tools) |
+| `update-shared-call-note` | Replace the authenticated viewer's personal note for a shared call using plain text or HTML. | [Tool](/guides/tools/customize-tools) |
+| `update-template` | Partially update a template's title, description, sharing or complete retained section order. | [Tool](/guides/tools/customize-tools) |
+| `update-template-relation` | Partially update personal summary-template settings. Title, description, and emoji changes also propagate to the related summary template; choosing a default affects other personal relations. | [Tool](/guides/tools/customize-tools) |
+| `update-template-section` | Partially update a reusable template section's title, prompt or output format. | [Tool](/guides/tools/customize-tools) |
+| `update-transcript-chunk` | Partially correct a transcript segment's text, speaker, relative interval or deletion metadata. | [Tool](/guides/tools/customize-tools) |

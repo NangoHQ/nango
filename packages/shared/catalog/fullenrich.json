@@ -194,7 +194,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/fullenrich/syncs/sync-companies/2ade7ea629b589870078d6c63f6cf10097fbd12ef611a4bb20f0eb85827f7dbc.cjs",
+                "ts": "templates-zero/fullenrich/syncs/sync-companies/2ade7ea629b589870078d6c63f6cf10097fbd12ef611a4bb20f0eb85827f7dbc.ts"
+            }
         },
         {
             "type": "sync",
@@ -526,7 +530,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/fullenrich/syncs/sync-people/348bac762b46095f02c450c8b5e1bf488854963967173b7d3687722f53e19345.cjs",
+                "ts": "templates-zero/fullenrich/syncs/sync-people/348bac762b46095f02c450c8b5e1bf488854963967173b7d3687722f53e19345.ts"
+            }
         }
     ],
     "onEventScripts": {

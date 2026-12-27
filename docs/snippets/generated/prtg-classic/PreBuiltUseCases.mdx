@@ -1,3 +1,52 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-device-system-information` | Make cached system-information inventories available as one record per accessible device and category, including the category's typed entries. | [Sync](/guides/syncs/sync-functions) |
+| `sync-devices` | Make accessible device identities, configured hosts, hierarchy references, and monitoring states available as a replicated collection. | [Sync](/guides/syncs/sync-functions) |
+| `sync-historic-sensor-readings` | Make historic raw monitoring readings available for explicitly selected sensors, preserving captions, numeric values, text and missing samples. | [Sync](/guides/syncs/sync-functions) |
+| `sync-monitoring-objects` | Make the accessible monitoring hierarchy, including probe, group, device, and sensor identities and available states, available as a replicated collection. | [Sync](/guides/syncs/sync-functions) |
+| `sync-reports` | Make accessible report definitions, periods, generation schedules, templates, destinations, and run times available as a replicated collection. | [Sync](/guides/syncs/sync-functions) |
+| `sync-sensors` | Make accessible sensor identities, hierarchy names, monitoring states, latest messages, readings, and priorities available as a replicated collection. | [Sync](/guides/syncs/sync-functions) |
+| `sync-tickets` | Make accessible tickets with subjects, assignees, lifecycle states, related monitoring objects, and modification times available as a replicated collection. | [Sync](/guides/syncs/sync-functions) |
+| `acknowledge-alarm` | Acknowledge an object's Down status and attach an operator message. | [Tool](/guides/tools/customize-tools) |
+| `add-object-to-report` | Add a group, device, or sensor to an existing report without moving or deleting the source object. | [Tool](/guides/tools/customize-tools) |
+| `delete-object-permanently` | Immediately and irreversibly delete an object and every subobject beneath it. | [Tool](/guides/tools/customize-tools) |
+| `download-sensor-graph` | Render a sensor graph with caller-selected dimensions, channels, and styling. Preset periods support PNG and SVG; a custom historic range supports PNG. | [Tool](/guides/tools/customize-tools) |
+| `export-historic-sensor-data` | Export one sensor's raw or averaged history for a window of at most 24 hours as an original CSV, XML, or JSON document. | [Tool](/guides/tools/customize-tools) |
+| `get-channel-settings` | Get a sensor channel's name, limit activation state, thresholds, and limit messages as typed settings. | [Tool](/guides/tools/customize-tools) |
+| `get-device` | Get a device's configured host, hierarchy, and monitoring state by its known ID. | [Tool](/guides/tools/customize-tools) |
+| `get-object-property` | Get one named property or setting of a supported PRTG object as its decoded textual value. | [Tool](/guides/tools/customize-tools) |
+| `get-object-status` | Get one runtime status-information column for a probe, group, device, or sensor, normalizing documented numeric and boolean values and retaining display text and formatting. | [Tool](/guides/tools/customize-tools) |
+| `get-sensor` | Get a sensor's type, effective scanning interval, and accumulated uptime information. | [Tool](/guides/tools/customize-tools) |
+| `get-sensor-graph-legend` | Get the channel IDs, names, units, and colors used in a sensor's graph. | [Tool](/guides/tools/customize-tools) |
+| `get-system-information-scan` | Get the outcome and available timing information of the latest device system-information scan for a category. | [Tool](/guides/tools/customize-tools) |
+| `get-ticket` | Get a ticket's subject, assignee, and current status by ID. | [Tool](/guides/tools/customize-tools) |
+| `list-devices` | List one page of devices and their hosts, hierarchy names, and monitoring states. | [Tool](/guides/tools/customize-tools) |
+| `list-historic-sensor-readings` | Get raw or averaged readings for one sensor in a bounded time window, with typed channel measurements. | [Tool](/guides/tools/customize-tools) |
+| `list-log-messages` | List one page of recent monitoring log messages in descending date order. | [Tool](/guides/tools/customize-tools) |
+| `list-monitoring-objects` | List monitoring objects from the sensor tree with their hierarchy and available status information. | [Tool](/guides/tools/customize-tools) |
+| `list-reports` | List one page of report definitions, their periods, schedules, templates, and configured email destinations. | [Tool](/guides/tools/customize-tools) |
+| `list-sensor-channels` | List one page of channel names and latest display readings for a sensor. | [Tool](/guides/tools/customize-tools) |
+| `list-sensor-values` | List one page of a sensor's value-table samples, preserving sample time spans and expanded channel readings. | [Tool](/guides/tools/customize-tools) |
+| `list-sensors` | List one page of sensors, optionally within a monitoring subtree and filtered by status or tags. | [Tool](/guides/tools/customize-tools) |
+| `list-stored-reports` | List one page of generated PDF files stored for a report definition. | [Tool](/guides/tools/customize-tools) |
+| `list-system-information-entries` | Read one page of cached system, hardware, process, service, software, or logged-on-user information for a device. | [Tool](/guides/tools/customize-tools) |
+| `list-ticket-edits` | List one page of a ticket's edit history, including added text, edit actions, and responsible users. | [Tool](/guides/tools/customize-tools) |
+| `list-tickets` | List one page of accessible tickets, optionally scoped to a monitoring object and filtered by one ticket criterion. | [Tool](/guides/tools/customize-tools) |
+| `list-toplists` | List one page of available Toplist descriptors, optionally scoped to a sensor. | [Tool](/guides/tools/customize-tools) |
+| `pause-object` | Pause a supported object indefinitely or for a chosen number of minutes, with an optional displayed message. | [Tool](/guides/tools/customize-tools) |
+| `refresh-system-information` | Request refreshed device system information. Although a category is selected, PRTG rescans all system-information tables. | [Tool](/guides/tools/customize-tools) |
+| `rename-object` | Replace the display name of a supported object, including administrative users and user groups. | [Tool](/guides/tools/customize-tools) |
+| `reorder-object` | Move an object's display position up, down, to the top, or to the bottom in the sensor tree. | [Tool](/guides/tools/customize-tools) |
+| `resume-object` | Resume a supported paused object, including a newly copied monitoring object. | [Tool](/guides/tools/customize-tools) |
+| `scan-sensor` | Request an immediate measurement of a sensor without waiting for scan completion. | [Tool](/guides/tools/customize-tools) |
+| `simulate-sensor-error` | Simulate an error on a sensor currently Up, Warning, Unusual, or Unknown for monitoring tests. | [Tool](/guides/tools/customize-tools) |
+| `start-auto-discovery` | Trigger auto-discovery for a group or device, optionally using a named device-template file. This can change the target's auto-discovery configuration. | [Tool](/guides/tools/customize-tools) |
+| `test-notification-template` | Trigger an existing notification template immediately for testing, using its configured notification actions and destinations. | [Tool](/guides/tools/customize-tools) |
+| `update-channel-settings` | Partially modify a sensor channel's name, limit thresholds, limit activation, and limit messages. | [Tool](/guides/tools/customize-tools) |
+| `update-object-inheritance` | Enable or disable inheritance for one supported object setting group, such as location, credentials, scanning interval, access rights, or channel unit. | [Tool](/guides/tools/customize-tools) |
+| `update-object-location` | Set an object's map-marker coordinates and optionally its displayed location name, without invoking a potentially long-running location-name lookup. | [Tool](/guides/tools/customize-tools) |
+| `update-object-priority` | Replace an object's priority with a value from one through five. | [Tool](/guides/tools/customize-tools) |
+| `update-object-property` | Replace one named string or numeric configuration property of a PRTG object without submitting other properties. | [Tool](/guides/tools/customize-tools) |
+| `update-toplist-property` | Replace one named string or numeric property of a sensor's Toplist. | [Tool](/guides/tools/customize-tools) |

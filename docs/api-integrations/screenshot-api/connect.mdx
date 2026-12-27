@@ -1,0 +1,35 @@
+---
+title: 'ScreenshotAPI.net - How do I link my account?'
+sidebarTitle: 'ScreenshotAPI.net'
+---
+
+## Overview
+
+To authenticate with ScreenshotAPI.net, you need:
+
+1. **API Key** - the API key of your ScreenshotAPI.net account.
+
+This guide shows you how to get it.
+
+### Prerequisites
+
+- A ScreenshotAPI.net account. API access is available on the Free plan, with no credit card. If you don't have an account, [sign up](https://app.screenshotapi.net/login?screen_hint=signup).
+
+### Step 1: Copy your API key
+
+1. [Log in](https://app.screenshotapi.net/login?screen_hint=login) to ScreenshotAPI.net and open the [Dashboard](https://app.screenshotapi.net/dashboard). Skip the welcome tour if it appears.
+2. In the **Settings** card, copy the value of the **API Key** field.
+
+<img src="/api-integrations/screenshot-api/dashboard_api_key.png" alt="ScreenshotAPI.net dashboard with the API Key field and the Roll API Key button in the Settings card"/>
+
+To issue a new key and revoke the old one, click **Roll API Key** in the same card.
+
+### Step 2: Enter your API key in the Connect UI
+
+1. Open the form where you need to authenticate with ScreenshotAPI.net.
+2. Enter your key in the **API Key** field.
+3. Submit the form. The connection is saved without checking the key: if the key is wrong, the first API request returns an authentication error.
+
+<img src="/api-integrations/screenshot-api/form.png" alt="ScreenshotAPI.net Connect UI form with the API Key field" style={{maxWidth: "450px" }}/>
+
+You are now connected to ScreenshotAPI.net.

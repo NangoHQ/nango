@@ -58,7 +58,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/glyphic/syncs/sync-call-tags/5143f936ad538d17e12ad58332e8881a06c1c563d364c26f5a4e1187a21f645f.cjs",
+                "ts": "templates-zero/glyphic/syncs/sync-call-tags/5143f936ad538d17e12ad58332e8881a06c1c563d364c26f5a4e1187a21f645f.ts"
+            }
         },
         {
             "type": "sync",
@@ -471,7 +475,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/glyphic/syncs/sync-calls/0c14054ea41f9948a6b2e197d00eeeeceec55e889b82e53c730158a55d01bf30.cjs",
+                "ts": "templates-zero/glyphic/syncs/sync-calls/0c14054ea41f9948a6b2e197d00eeeeceec55e889b82e53c730158a55d01bf30.ts"
+            }
         },
         {
             "type": "sync",
@@ -696,7 +704,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/glyphic/syncs/sync-forecast-submissions/fc045153afb119a2b4d3f6fb2436f319155788286193ea959c4509493ebd7d1f.cjs",
+                "ts": "templates-zero/glyphic/syncs/sync-forecast-submissions/fc045153afb119a2b4d3f6fb2436f319155788286193ea959c4509493ebd7d1f.ts"
+            }
         },
         {
             "type": "sync",
@@ -787,7 +799,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/glyphic/syncs/sync-playbook-versions/58e67e97235d8686285578a3f327ea72536ca893598737d619f5461798ee2bdd.cjs",
+                "ts": "templates-zero/glyphic/syncs/sync-playbook-versions/58e67e97235d8686285578a3f327ea72536ca893598737d619f5461798ee2bdd.ts"
+            }
         },
         {
             "type": "sync",
@@ -869,7 +885,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/glyphic/syncs/sync-playbooks/4d95d39cbf2841149290f051a496b12f5d8474a28ce5b01bece38f82679fdd90.cjs",
+                "ts": "templates-zero/glyphic/syncs/sync-playbooks/4d95d39cbf2841149290f051a496b12f5d8474a28ce5b01bece38f82679fdd90.ts"
+            }
         }
     ],
     "onEventScripts": {

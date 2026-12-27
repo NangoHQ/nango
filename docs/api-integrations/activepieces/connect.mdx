@@ -1,0 +1,42 @@
+---
+title: 'Activepieces - How do I link my account?'
+sidebarTitle: 'Activepieces'
+---
+
+## Overview
+
+To authenticate with Activepieces, you need:
+
+1. **API Key** - an Activepieces API key.
+
+This guide shows you how to create one.
+
+### Prerequisites
+
+- An Activepieces account with access to **Platform Admin**. API keys are created there.
+
+### Step 1: Create an API key
+
+1. Sign in to [Activepieces](https://cloud.activepieces.com).
+2. Click **Platform Admin** at the bottom of the left sidebar.
+3. Under **Developers**, open **API Keys** and click **New API Key**.
+
+<img src="/api-integrations/activepieces/api_keys_page.png" alt="Activepieces API Keys page under Platform Admin with the New API Key button"/>
+
+4. Enter a **Name** for the key, for example `Nango`, and click **Create**.
+
+<img src="/api-integrations/activepieces/create_api_key_dialog.png" alt="Activepieces Create API Key dialog with the Name field and the Create button"/>
+
+5. Copy the key from the **API Key Created** dialog, then click **Done**. Activepieces shows the key only once, so copy it now.
+
+<img src="/api-integrations/activepieces/api_key_created.png" alt="Activepieces API Key Created dialog with the copy button"/>
+
+### Step 2: Enter your API key in the Connect UI
+
+1. Open the form where you need to authenticate with Activepieces.
+2. Enter your **API Key** in the designated field.
+3. Click **Connect**. Nango checks the key with Activepieces and rejects it if it is wrong.
+
+<img src="/api-integrations/activepieces/form.png" alt="Nango Connect UI form for entering the Activepieces API key" style={{maxWidth: "450px" }}/>
+
+You are now connected to Activepieces.

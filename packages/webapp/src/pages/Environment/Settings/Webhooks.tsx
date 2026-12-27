@@ -225,7 +225,7 @@ const EventsCard: React.FC<{ env: string; settings: ApiWebhooks; canEdit: boolea
         <SettingsCard title="Events">
             {EVENT_GROUPS.map((group) => (
                 <div key={group.label} className="flex flex-col gap-1.5">
-                    <h3 className="type-label-sm uppercase text-text-muted">{group.label}</h3>
+                    <h3 className="type-label-caps text-text-muted">{group.label}</h3>
                     <div>
                         {group.events.map((event) => (
                             <div key={event.key} className="flex items-center gap-4 border-b border-border-muted py-2.5 last:border-b-0">
@@ -263,7 +263,7 @@ export const Webhooks: React.FC = () => {
     const environmentAndAccount = data?.environmentAndAccount;
 
     const { can } = usePermissions();
-    const canWriteWebhooks = can('environment:webhooks:update');
+    const canWriteWebhooks = can('environment:settings:update');
     const canReadSigningKey = can('environment:settings:read_secret');
     const canRotateSigningKey = can('environment:webhook_signing_key:rotate');
 

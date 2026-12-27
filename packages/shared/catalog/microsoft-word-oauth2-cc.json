@@ -1741,7 +1741,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/microsoft-word-oauth2-cc/syncs/word-documents/7b3b124e8fd7630dc1b1c3ce864f435c23abdfe57d9c0fa1df5e23dc6b229acf.cjs",
+                "ts": "templates-zero/microsoft-word-oauth2-cc/syncs/word-documents/7b3b124e8fd7630dc1b1c3ce864f435c23abdfe57d9c0fa1df5e23dc6b229acf.ts"
+            }
         }
     ],
     "onEventScripts": {

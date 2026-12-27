@@ -111,7 +111,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/ebay/syncs/sync-application-rate-limits/9053de8937176f4189476fd7c313c5db45e1d152557a3f0ca1dacf593e6c14f5.cjs",
+                "ts": "templates-zero/ebay/syncs/sync-application-rate-limits/9053de8937176f4189476fd7c313c5db45e1d152557a3f0ca1dacf593e6c14f5.ts"
+            }
         },
         {
             "type": "sync",
@@ -312,7 +316,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/ebay/syncs/sync-best-selling-products/612eda2e41a3f756e10f2df7d3318788fac5ad53ae3412b68ec18680897ed629.cjs",
+                "ts": "templates-zero/ebay/syncs/sync-best-selling-products/612eda2e41a3f756e10f2df7d3318788fac5ad53ae3412b68ec18680897ed629.ts"
+            }
         },
         {
             "type": "sync",
@@ -407,7 +415,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/ebay/syncs/sync-categories/cfc03433ea90f9eda49ecd1737ff511d73702abdc901d9f954045bcffc57d2e4.cjs",
+                "ts": "templates-zero/ebay/syncs/sync-categories/cfc03433ea90f9eda49ecd1737ff511d73702abdc901d9f954045bcffc57d2e4.ts"
+            }
         },
         {
             "type": "sync",
@@ -580,7 +592,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/ebay/syncs/sync-category-aspects/56046d931d75a20c62aba25957171074288b47f7212ff33bf1d143aa6e26660f.cjs",
+                "ts": "templates-zero/ebay/syncs/sync-category-aspects/56046d931d75a20c62aba25957171074288b47f7212ff33bf1d143aa6e26660f.ts"
+            }
         },
         {
             "type": "sync",
@@ -700,7 +716,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/ebay/syncs/sync-charities/333a96c8ae384abdbba03e47282e038f889beac073cc823ac1933a6e4d976fa0.cjs",
+                "ts": "templates-zero/ebay/syncs/sync-charities/333a96c8ae384abdbba03e47282e038f889beac073cc823ac1933a6e4d976fa0.ts"
+            }
         },
         {
             "type": "sync",
@@ -838,7 +858,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/ebay/syncs/sync-deal-items/f739a7041fd12a52ae3d33ad3676d6a29163fd326e8a5f99ebecc77bf4aa5620.cjs",
+                "ts": "templates-zero/ebay/syncs/sync-deal-items/f739a7041fd12a52ae3d33ad3676d6a29163fd326e8a5f99ebecc77bf4aa5620.ts"
+            }
         },
         {
             "type": "sync",
@@ -969,7 +993,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/ebay/syncs/sync-event-items/3856c9ac2e7a1b2e22a9a8c0a6f42d6376d9fc6a501465960553895ae14929d8.cjs",
+                "ts": "templates-zero/ebay/syncs/sync-event-items/3856c9ac2e7a1b2e22a9a8c0a6f42d6376d9fc6a501465960553895ae14929d8.ts"
+            }
         },
         {
             "type": "sync",
@@ -1107,7 +1135,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/ebay/syncs/sync-events/389e475b67248753f0abe38caa0deff0d51eef69bf5c3cd84f93918d47e6f9a6.cjs",
+                "ts": "templates-zero/ebay/syncs/sync-events/389e475b67248753f0abe38caa0deff0d51eef69bf5c3cd84f93918d47e6f9a6.ts"
+            }
         },
         {
             "type": "sync",
@@ -1256,7 +1288,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/ebay/syncs/sync-feed-files/5dbb4bc1d75dec190f94931d82c73ef8c2816ebbec47c8bb6573dc644d8e1969.cjs",
+                "ts": "templates-zero/ebay/syncs/sync-feed-files/5dbb4bc1d75dec190f94931d82c73ef8c2816ebbec47c8bb6573dc644d8e1969.ts"
+            }
         },
         {
             "type": "sync",
@@ -1358,7 +1394,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/ebay/syncs/sync-notification-topics/c450a9c75b7926f48020498aa3fc770209b97ad21f12c7d9048acf8e7f28d191.cjs",
+                "ts": "templates-zero/ebay/syncs/sync-notification-topics/c450a9c75b7926f48020498aa3fc770209b97ad21f12c7d9048acf8e7f28d191.ts"
+            }
         }
     ],
     "onEventScripts": {

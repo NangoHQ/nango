@@ -6959,7 +6959,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/wrike/syncs/comments/b5cb966ab702bf46264c69126d728854318630d2b0c7e01eef8959a0d17564ec.cjs",
+                "ts": "templates-zero/wrike/syncs/comments/b5cb966ab702bf46264c69126d728854318630d2b0c7e01eef8959a0d17564ec.ts"
+            }
         },
         {
             "type": "sync",
@@ -7141,7 +7145,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/wrike/syncs/contacts/1faa7d15dd24d5f0a3fd601dafaa5a125c17a94c715efc1230ca08eb1db2ff5d.cjs",
+                "ts": "templates-zero/wrike/syncs/contacts/1faa7d15dd24d5f0a3fd601dafaa5a125c17a94c715efc1230ca08eb1db2ff5d.ts"
+            }
         },
         {
             "type": "sync",
@@ -7295,7 +7303,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/wrike/syncs/folders/92b8fb487c99fddf24ad1b9a824ae9955c7c5190f083e870d0b7a02a9a40e671.cjs",
+                "ts": "templates-zero/wrike/syncs/folders/92b8fb487c99fddf24ad1b9a824ae9955c7c5190f083e870d0b7a02a9a40e671.ts"
+            }
         },
         {
             "type": "sync",
@@ -7471,7 +7483,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/wrike/syncs/tasks/4d4e8dd56de5ca2330c599ba4ef6456eb1612493b9d17b7622378f747478f007.cjs",
+                "ts": "templates-zero/wrike/syncs/tasks/4d4e8dd56de5ca2330c599ba4ef6456eb1612493b9d17b7622378f747478f007.ts"
+            }
         },
         {
             "type": "sync",
@@ -7585,7 +7601,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/wrike/syncs/timelogs/8261fe7af178a37ea82f00faef4783c775ffd6e1375eeb718ade957ced4be2c0.cjs",
+                "ts": "templates-zero/wrike/syncs/timelogs/8261fe7af178a37ea82f00faef4783c775ffd6e1375eeb718ade957ced4be2c0.ts"
+            }
         }
     ],
     "onEventScripts": {

@@ -3738,7 +3738,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/ashby/syncs/applications/f1b43a0f19d950cf252b0be559b081078b5c85fa2f2dfc1d4c763e82ac45088b.cjs",
+                "ts": "templates-zero/ashby/syncs/applications/f1b43a0f19d950cf252b0be559b081078b5c85fa2f2dfc1d4c763e82ac45088b.ts"
+            }
         },
         {
             "type": "sync",
@@ -3953,7 +3957,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/ashby/syncs/candidates/6a6f4f2c4e6afdcb0c8856c3a87d0398bd402f8713e63ab8d57ce9b0ea09727d.cjs",
+                "ts": "templates-zero/ashby/syncs/candidates/6a6f4f2c4e6afdcb0c8856c3a87d0398bd402f8713e63ab8d57ce9b0ea09727d.ts"
+            }
         },
         {
             "type": "sync",
@@ -4015,7 +4023,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/ashby/syncs/departments/df379e493cf3581d332c6ef253612039526b698d210e0c49116bf7b0e1ccad61.cjs",
+                "ts": "templates-zero/ashby/syncs/departments/df379e493cf3581d332c6ef253612039526b698d210e0c49116bf7b0e1ccad61.ts"
+            }
         },
         {
             "type": "sync",
@@ -4094,7 +4106,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/ashby/syncs/interviews/bfa9a337e6d183fed8f4a45acd67c906beb0e7b8f56ef444a75935f96437f48e.cjs",
+                "ts": "templates-zero/ashby/syncs/interviews/bfa9a337e6d183fed8f4a45acd67c906beb0e7b8f56ef444a75935f96437f48e.ts"
+            }
         },
         {
             "type": "sync",
@@ -4214,7 +4230,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/ashby/syncs/job-postings/6059f2788331ffff040fc38e1ef22cefd89f44ecbef67c39daab5c30d14243e0.cjs",
+                "ts": "templates-zero/ashby/syncs/job-postings/6059f2788331ffff040fc38e1ef22cefd89f44ecbef67c39daab5c30d14243e0.ts"
+            }
         },
         {
             "type": "sync",
@@ -4331,7 +4351,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/ashby/syncs/jobs/f0d245a48c64f940893464af0bd5b39eb02606d6d6fead37a09eef21f0e3a0a0.cjs",
+                "ts": "templates-zero/ashby/syncs/jobs/f0d245a48c64f940893464af0bd5b39eb02606d6d6fead37a09eef21f0e3a0a0.ts"
+            }
         },
         {
             "type": "sync",
@@ -4403,7 +4427,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/ashby/syncs/sources/55c92124d41e5f4f08b750a2e38a8cd1c88a27b440559d7881db8c3b8cf341ef.cjs",
+                "ts": "templates-zero/ashby/syncs/sources/55c92124d41e5f4f08b750a2e38a8cd1c88a27b440559d7881db8c3b8cf341ef.ts"
+            }
         },
         {
             "type": "sync",
@@ -4465,7 +4493,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/ashby/syncs/users/ff1d953ffec6a0f52e55365065bd73257a10c688381cc2a4fdb07daf2dcbc756.cjs",
+                "ts": "templates-zero/ashby/syncs/users/ff1d953ffec6a0f52e55365065bd73257a10c688381cc2a4fdb07daf2dcbc756.ts"
+            }
         }
     ],
     "onEventScripts": {

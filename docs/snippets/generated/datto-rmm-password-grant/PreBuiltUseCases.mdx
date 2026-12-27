@@ -1,3 +1,78 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-account-variables` | Make account variables and their returned value representations available as replicated records. Values can be sensitive. | [Sync](/guides/syncs/sync-functions) |
+| `sync-activity-logs` | Make account activity-log records and their site, device, and user references available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-alerts` | Make open and resolved account alerts, diagnostics, source references, and response history available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-components` | Make account component definitions and their variable metadata available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-device-alerts` | Make open and resolved alert records for one configured device available, retaining muted state, diagnostics, monitor-specific context, and response actions. | [Sync](/guides/syncs/sync-functions) |
+| `sync-device-audits` | Make existing generic-device hardware, OS, network, and peripheral audits available as device-keyed replicated records for class device. | [Sync](/guides/syncs/sync-functions) |
+| `sync-device-filters` | Make metadata for a selected default or custom device-filter catalog available as records. The custom catalog uses the user's administrator-role context. | [Sync](/guides/syncs/sync-functions) |
+| `sync-device-patch-policies` | Make patch-policy associations for one configured device available as records, including structured schedules, approval criteria, and reboot settings. | [Sync](/guides/syncs/sync-functions) |
+| `sync-device-patches` | Make the patch inventory and per-patch installation states of one configured device available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-device-software` | Make each generic device's audited software inventory available as one device-keyed record containing software entries. | [Sync](/guides/syncs/sync-functions) |
+| `sync-devices` | Make account-wide device inventory, lifecycle flags, timestamps, antivirus, and patch summaries available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-esxi-host-audits` | Make existing ESXi host audit records, including guest and datastore details, available as device-keyed replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-printer-audits` | Make printer audit records, page counts, marker supplies, and SNMP data available as device-keyed replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-site-alerts` | Make open and resolved alerts for a configured site available as replicated records, preserving source identity, lifecycle state, diagnostic context and response actions. | [Sync](/guides/syncs/sync-functions) |
+| `sync-site-device-filters` | Make administrator-visible saved device filters for a configured site available as replicated records. The connected user needs administrator role and site access. | [Sync](/guides/syncs/sync-functions) |
+| `sync-site-device-network-interfaces` | Make device-grouped network interface audit records for a configured site available as a replicated dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-site-devices` | Make device inventory for a configured site available as replicated records, including device identity, lifecycle flags, health summary and reporting instants. | [Sync](/guides/syncs/sync-functions) |
+| `sync-site-network-mappings` | Make site-to-Datto-Networking associations available as site-keyed replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-site-patches` | Make patch installation-status aggregates for a configured site available as replicated records, with one record per patch/status bucket rather than per patch alone. | [Sync](/guides/syncs/sync-functions) |
+| `sync-site-variables` | Make a configured site's variable IDs, names, provider-returned values and masking flags available as replicated records. Values may be sensitive or redacted. | [Sync](/guides/syncs/sync-functions) |
+| `sync-sites` | Make account sites, device counts, proxy settings, and linked company metadata available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-users` | Make account authentication-user profiles and access status available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `create-account-variable` | Create an account-wide variable with an explicit value and masking choice. | [Tool](/guides/tools/customize-tools) |
+| `create-device-quick-job` | Create a quick job that runs a selected account component on one device. Return the created job without waiting for device execution to finish. | [Tool](/guides/tools/customize-tools) |
+| `create-site` | Create a site in the connected account, optionally configuring its proxy and remote-access installation setting. | [Tool](/guides/tools/customize-tools) |
+| `create-site-variable` | Create a named site variable, with an explicit choice of whether its value is masked. | [Tool](/guides/tools/customize-tools) |
+| `delete-account-variable` | Delete one account variable by ID. No recovery or restore operation is documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-site-proxy-settings` | Delete a site's stored proxy configuration without deleting the site or its devices. | [Tool](/guides/tools/customize-tools) |
+| `delete-site-variable` | Delete an identified site variable and its stored value. | [Tool](/guides/tools/customize-tools) |
+| `get-account` | Get the connected account's identity, billing descriptor, device limit, and device counts. | [Tool](/guides/tools/customize-tools) |
+| `get-alert` | Get an alert's lifecycle, diagnostics, source, and response history by UID. | [Tool](/guides/tools/customize-tools) |
+| `get-device` | Get a device's inventory, connectivity, site, security, and patch-management information using either its UID or its numeric device ID. | [Tool](/guides/tools/customize-tools) |
+| `get-device-audit` | Get hardware, operating-system, network, and peripheral audit data for a device of class device. | [Tool](/guides/tools/customize-tools) |
+| `get-esxi-host-audit` | Get existing ESXi host audit data, including guests, datastores, processors, network adapters, and memory. | [Tool](/guides/tools/customize-tools) |
+| `get-job` | Get a known job's identity, name, lifecycle status, and creation time. | [Tool](/guides/tools/customize-tools) |
+| `get-job-output` | Get standard output or standard error for a job on a device, retaining the originating component for each text entry. | [Tool](/guides/tools/customize-tools) |
+| `get-job-results` | Get the current deployment result and component outcomes of a job on one device. | [Tool](/guides/tools/customize-tools) |
+| `get-pagination-settings` | Get the provider's default and maximum page size for collections other than alerts. | [Tool](/guides/tools/customize-tools) |
+| `get-printer-audit` | Get existing printer audit information, including page count, marker supplies, network interfaces, and SNMP metadata. | [Tool](/guides/tools/customize-tools) |
+| `get-request-rate-status` | Get account request-rate counters, limits, time-window size, and per-operation write status. | [Tool](/guides/tools/customize-tools) |
+| `get-site` | Get a site's configuration, device counts, portal link, and Autotask association by its UID. | [Tool](/guides/tools/customize-tools) |
+| `get-site-settings` | Get a site's general settings, non-secret proxy configuration, and mail-recipient notification preferences. | [Tool](/guides/tools/customize-tools) |
+| `get-system-status` | Get service status, version, and service start instant from the connected Datto RMM server. | [Tool](/guides/tools/customize-tools) |
+| `list-account-variables` | List one page of account variables, including their returned values and masking flags. | [Tool](/guides/tools/customize-tools) |
+| `list-activity-logs` | List one page of activity logs by time range, entity, category, action, site, user, and optional provider search expression. | [Tool](/guides/tools/customize-tools) |
+| `list-alerts` | List one page of open or resolved alerts across the connected account, optionally restricted by legacy muted state. | [Tool](/guides/tools/customize-tools) |
+| `list-components` | List one page of account components and their parameter definitions. | [Tool](/guides/tools/customize-tools) |
+| `list-device-alerts` | List one page of open or resolved alerts for a device, optionally selecting muted or unmuted alerts. | [Tool](/guides/tools/customize-tools) |
+| `list-device-filters` | List one page of default device filters or custom device filters for the user using the administrator role. | [Tool](/guides/tools/customize-tools) |
+| `list-device-patch-policies` | List one page of patch-management policies associated with a device, including approval criteria, schedules, power, and reboot settings. | [Tool](/guides/tools/customize-tools) |
+| `list-device-patches` | List one page of patches for a device, optionally restricted by installation or approval state. | [Tool](/guides/tools/customize-tools) |
+| `list-device-software` | List one page of software audited on a device of class device. | [Tool](/guides/tools/customize-tools) |
+| `list-devices` | List one page of account devices using an optional saved filter or partial-match inventory filters. | [Tool](/guides/tools/customize-tools) |
+| `list-job-components` | List one page of a known job's components and their variable values. | [Tool](/guides/tools/customize-tools) |
+| `list-site-alerts` | List one page of open or resolved alerts for a site, optionally restricted to muted or unmuted alerts. | [Tool](/guides/tools/customize-tools) |
+| `list-site-device-filters` | List one page of administrator-visible saved device filters for a site. | [Tool](/guides/tools/customize-tools) |
+| `list-site-device-network-interfaces` | List one page of site devices with their network interface audit records. | [Tool](/guides/tools/customize-tools) |
+| `list-site-devices` | List one page of a site's device inventory, optionally restricted by a saved device filter. | [Tool](/guides/tools/customize-tools) |
+| `list-site-network-mappings` | List one page of sites and their associated Datto Networking network IDs. | [Tool](/guides/tools/customize-tools) |
+| `list-site-patches` | List one page of patches aggregated across site devices, with separate installation-status buckets and their device counts. | [Tool](/guides/tools/customize-tools) |
+| `list-site-variables` | List one page of a site's variables, including their IDs, values as returned, and masking flags. | [Tool](/guides/tools/customize-tools) |
+| `list-sites` | List one page of sites, optionally matching a partial site name. | [Tool](/guides/tools/customize-tools) |
+| `list-users` | List one page of authentication users in the connected account. | [Tool](/guides/tools/customize-tools) |
+| `move-device` | Move an existing device from its current site to a specified target site. | [Tool](/guides/tools/customize-tools) |
+| `search-device-audits-by-mac-address` | Find all generic-device audit records returned for a MAC address. A MAC address can match more than one device. | [Tool](/guides/tools/customize-tools) |
+| `search-devices-by-mac-address` | Find all devices matching one MAC address, retaining multiple matches rather than choosing a device arbitrarily. | [Tool](/guides/tools/customize-tools) |
+| `update-account-variable` | Replace an account variable's name and value by ID. This does not expose a masking update. | [Tool](/guides/tools/customize-tools) |
+| `update-alert-status` | Resolve one alert without deleting its diagnostic history. | [Tool](/guides/tools/customize-tools) |
+| `update-api-keys` | Reset the connected user's API access and secret keys and return the replacement credentials. | [Tool](/guides/tools/customize-tools) |
+| `update-device-user-defined-fields` | Update or clear selected numbered user-defined fields on a device, preserving every field not supplied. | [Tool](/guides/tools/customize-tools) |
+| `update-device-warranty` | Replace a device's warranty calendar date or clear it explicitly. | [Tool](/guides/tools/customize-tools) |
+| `update-site` | Change selected site properties while retaining properties not supplied. | [Tool](/guides/tools/customize-tools) |
+| `update-site-variable` | Replace a site's variable name and value by its variable ID, without changing its masking setting. | [Tool](/guides/tools/customize-tools) |
+| `upsert-site-proxy-settings` | Create or replace the proxy configuration for one existing site. | [Tool](/guides/tools/customize-tools) |

@@ -1,0 +1,48 @@
+---
+title: 'Hjarni - How do I link my account?'
+sidebarTitle: 'Hjarni'
+---
+
+## Overview
+
+To authenticate with Hjarni, you need:
+
+1. **API Token** - A Hjarni token that lets Nango call the Hjarni API on behalf of your account. Both kinds work: a full-access token, which reaches everything you can reach, and an agent token, which reaches only the folders you give it.
+
+This guide will show you how to create one.
+
+### Prerequisites
+
+- A Hjarni account. If you don't have one, you can [sign up](https://hjarni.com/registration/new). Tokens and the REST API are available on every plan, Free included.
+
+### Step 1: Create an API token
+
+1. [Sign in to Hjarni](https://hjarni.com/session/new), open the account menu at the bottom left (your name) and click **Settings**.
+
+<img src="/api-integrations/hjarni/open_settings.png" alt="Hjarni account menu open at the bottom left with Settings highlighted"/>
+
+2. Open the **Connections** tab and scroll to **Agent and API tokens**.
+3. Enter a **Token name** (for example, `nango`) and choose the **Access**:
+    - **Everything I can reach** creates a full-access token.
+    - **Only what I choose** creates an agent token limited to the folders you pick.
+4. Click **Create token**.
+
+<img src="/api-integrations/hjarni/create_api_token.png" alt="Agent and API tokens section on the Hjarni Connections settings tab with a token name, the Access menu and the Create token button"/>
+
+5. Click **Copy** and store the token securely. It is shown only once.
+
+<img src="/api-integrations/hjarni/copy_api_token.png" alt="Copy your new token box in Hjarni with the Copy button"/>
+
+6. If you created an agent token, set each folder to **No access**, **Read** or **Write** on the page that opens, then click **Save access**.
+
+<img src="/api-integrations/hjarni/agent_token_created.png" alt="Hjarni agent token page with per-folder access and the Save access button"/>
+
+### Step 2: Enter your API token in the Connect UI
+
+1. Open the form where you need to authenticate with Hjarni.
+2. Enter your **API Token** in the designated field.
+3. Submit the form, and you should be successfully authenticated.
+
+<img src="/api-integrations/hjarni/form.png" alt="Hjarni connection form in Nango's Connect UI" style={{maxWidth: "450px" }}/>
+
+You are now connected to Hjarni.

@@ -22,6 +22,7 @@ import type { PostImpersonate } from './admin/http.api.js';
 import type { DeleteAgentSession, GetAgentSessionTools, PostAgentSessions } from './agent/api.js';
 import type { GetAgentSessionMcp, PostAgentSessionMcp } from './agent/mcp.api.js';
 import type { PostAgentPlaygroundChat } from './agent/playground.api.js';
+import type { PostAgentSignup } from './agentSignup/api.js';
 import type { EndpointMethod } from './api.js';
 import type { GetAuditTrail, GetAuditTrailExport } from './audit-trail/api.js';
 import type {
@@ -41,6 +42,7 @@ import type { PostCliTelemetry } from './cli/api.js';
 import type { GetPublicClientMetadata } from './clientMetadata/http.api.js';
 import type {
     DeleteConnectSession,
+    GetConnectProvider,
     GetConnectSession,
     PostConnectSessions,
     PostInternalConnectSessions,
@@ -121,13 +123,7 @@ import type {
     PostFunctionVariant,
     PostToolCall
 } from './functions/api.js';
-import type {
-    GetAgentGettingStarted,
-    GetGettingStarted,
-    PatchGettingStarted,
-    PostAgentGettingStartedDismiss,
-    PostAgentGettingStartedRestart
-} from './gettingStarted/api.js';
+import type { GetAgentGettingStarted, PostAgentGettingStartedDismiss, PostAgentGettingStartedRestart } from './gettingStarted/api.js';
 import type { GetInstallation } from './installation/api.js';
 import type {
     DeleteIntegration,
@@ -207,6 +203,7 @@ export type PublicApiEndpoints =
     | DeletePublicIntegration
     | PostConnectSessions
     | PostAgentSessions
+    | PostAgentSignup
     | GetAgentSessionTools
     | DeleteAgentSession
     | PostAgentSessionMcp
@@ -217,6 +214,7 @@ export type PublicApiEndpoints =
     | GetPublicConnections
     | GetPublicConnection
     | GetConnectSession
+    | GetConnectProvider
     | DeleteConnectSession
     | PostDeployInternal
     | PostPublicBillAuthorization
@@ -375,11 +373,9 @@ export type PrivateApiEndpoints =
     | GetSharedCredentialsProvider
     | PostSharedCredentialsProvider
     | PatchSharedCredentialsProvider
-    | GetGettingStarted
     | GetAgentGettingStarted
     | PostAgentGettingStartedRestart
     | PostAgentGettingStartedDismiss
-    | PatchGettingStarted
     | GetConnectUISettings
     | PutConnectUISettings
     | GetProviders

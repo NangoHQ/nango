@@ -1,3 +1,66 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-bucket-tasks` | A replicated collection of tasks in buckets of accessible plans, with normalized schedule, progress, priority, assignees, and categories. | [Sync](/guides/syncs/sync-functions) |
+| `sync-buckets` | Make accessible Planner bucket records available with their names, containing plans, and ordering hints. | [Sync](/guides/syncs/sync-functions) |
+| `sync-group-plans` | Make records of plans owned by a configured Microsoft 365 group available as a replicated dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-plan-buckets` | Make bucket metadata from a configured group-owned plan available as a replicated dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-plan-tasks` | A replicated dataset of tasks from one selected group-owned plan, including progress, scheduling, assignments, categories, and task descriptions. | [Sync](/guides/syncs/sync-functions) |
+| `sync-plans` | A replicated collection of accessible Planner plans with their titles, containers, and creation instants. | [Sync](/guides/syncs/sync-functions) |
+| `sync-tasks` | Make accessible Planner task records available as a replicated dataset containing identity, placement, schedule, progress, priority, assignee/category selections, ordering hints, and detail content. | [Sync](/guides/syncs/sync-functions) |
+| `sync-tasks-in-bucket` | Make core task records from a configured bucket available as a replicated dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-user-plans` | Make metadata for plans exposed through a selected user's Planner resource available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-user-tasks` | Make available Planner tasks from a configured user's task collection, with scheduling, assignment and category sets, detailed content, and the three board-format ordering resources. | [Sync](/guides/syncs/sync-functions) |
+| `create-bucket` | Create a named bucket in a Planner plan. | [Tool](/guides/tools/customize-tools) |
+| `create-plan` | Create a plan in a specified group or roster container. | [Tool](/guides/tools/customize-tools) |
+| `create-task` | Create a Planner task in a plan, with optional bucket, scheduling, progress, priority, assignees, and category selections. | [Tool](/guides/tools/customize-tools) |
+| `delete-bucket` | Delete a bucket. Do not assume its tasks are preserved or that deletion can be undone. | [Tool](/guides/tools/customize-tools) |
+| `delete-group-planner` | Delete the Planner navigation resource for a group. This is an administrative, destructive action; downstream effects and recovery are not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-plan` | Delete an existing plan. Treat the operation as destructive; recovery and cascading effects are not documented in the snapshot. | [Tool](/guides/tools/customize-tools) |
+| `delete-plan-details` | Delete the plan-details resource, targeting category-label and sharing details rather than deleting the plan. Recovery is not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-task` | Delete a task rather than merely completing it or removing an assignment. Recovery is not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-task-assigned-to-board-format` | Delete a task's assigned-to board-format resource, including its fallback and per-user ordering state. Recovery is not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-task-bucket-board-format` | Delete the bucket-view board-format resource associated with a task. Recovery and automatic recreation are not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-task-details` | Delete the task's detail resource, including its detail content, without requesting deletion of the base task. Recovery and automatic recreation behavior are not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-task-progress-board-format` | Delete a task's progress-view board-format resource, without requesting deletion or completion of the task. Recovery is not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-user-planner` | Delete the Planner navigation resource for a known user. This is not deletion of the directory user; downstream effects and recoverability are not documented. | [Tool](/guides/tools/customize-tools) |
+| `get-bucket` | Get one bucket by its identifier, without expanding its task collection. | [Tool](/guides/tools/customize-tools) |
+| `get-bucket-count` | Get Planner's count of accessible buckets, optionally restricted to a plan or search phrase. | [Tool](/guides/tools/customize-tools) |
+| `get-bucket-task-count` | Get the provider-reported number of tasks in a bucket without enumerating task records. | [Tool](/guides/tools/customize-tools) |
+| `get-group-plan-count` | Get the provider's count of plans in one group, optionally restricted by search phrases and a property filter. | [Tool](/guides/tools/customize-tools) |
+| `get-group-planner` | Get the Planner entry point associated with a Microsoft 365 group. | [Tool](/guides/tools/customize-tools) |
+| `get-plan` | Get a plan's identity, title, container, and creation time. | [Tool](/guides/tools/customize-tools) |
+| `get-plan-bucket-count` | Get the provider-reported number of buckets in a plan without enumerating bucket records. | [Tool](/guides/tools/customize-tools) |
+| `get-plan-count` | Get the number of plans visible to the connection, optionally matching a search phrase or property filter. | [Tool](/guides/tools/customize-tools) |
+| `get-plan-details` | Get a plan's category labels and sharing-user information. | [Tool](/guides/tools/customize-tools) |
+| `get-plan-task-count` | Get the provider's count of tasks in a group-owned plan, optionally restricted by search phrases and a property filter. | [Tool](/guides/tools/customize-tools) |
+| `get-planner` | Get the Planner service singleton's own identity. This is the service root, not a plan, task list, account-settings resource, or inventory of all Planner content. | [Tool](/guides/tools/customize-tools) |
+| `get-task` | Retrieve a task's title, plan and bucket placement, scheduling, progress, priority, assignees, categories, and ordering metadata. | [Tool](/guides/tools/customize-tools) |
+| `get-task-assigned-to-board-format` | Retrieve task ordering in the board grouped by assignee, including the fallback hint for unassigned tasks or missing per-user hints. | [Tool](/guides/tools/customize-tools) |
+| `get-task-bucket-board-format` | Retrieve a task's ordering format for the task board grouped by bucket. | [Tool](/guides/tools/customize-tools) |
+| `get-task-count` | Get the number of accessible tasks, optionally restricted to a plan or matching a search phrase or property filter. | [Tool](/guides/tools/customize-tools) |
+| `get-task-details` | Retrieve a task's description, checklist, external links, and preview selection. | [Tool](/guides/tools/customize-tools) |
+| `get-task-progress-board-format` | Retrieve a task's ordering format for the task board grouped by progress. | [Tool](/guides/tools/customize-tools) |
+| `get-user-plan-count` | Get Planner's native count of plans in a specified user's Planner plan collection, optionally narrowed by provider search and property filters. | [Tool](/guides/tools/customize-tools) |
+| `get-user-planner` | Get the Planner entry point for a known user. | [Tool](/guides/tools/customize-tools) |
+| `get-user-task-count` | Get Planner's native count of tasks in a user's task collection, or in a specified plan under that user's Planner route, optionally narrowed by provider search and property filters. | [Tool](/guides/tools/customize-tools) |
+| `list-bucket-tasks` | Browse one page of tasks in a known bucket, optionally matching a phrase or completion state. | [Tool](/guides/tools/customize-tools) |
+| `list-buckets` | Return one page of accessible buckets, optionally restricted to a plan or a search phrase. | [Tool](/guides/tools/customize-tools) |
+| `list-group-plans` | Browse one page of a group's plans, optionally matching a search phrase and ordering by title. | [Tool](/guides/tools/customize-tools) |
+| `list-plan-buckets` | Browse one page of buckets in a group-owned plan, optionally matching a provider search phrase. | [Tool](/guides/tools/customize-tools) |
+| `list-plan-tasks` | List one page of tasks in a plan, optionally narrowed by search phrases and common task properties. | [Tool](/guides/tools/customize-tools) |
+| `list-plans` | List one page of plans available through the connection, optionally matching a search phrase. | [Tool](/guides/tools/customize-tools) |
+| `list-tasks` | Browse one page of accessible Planner tasks, with optional plan, search, property filter, and ordering criteria. | [Tool](/guides/tools/customize-tools) |
+| `list-user-plans` | Browse one page of plans exposed through a user's Planner resource, optionally narrowed by a search phrase. | [Tool](/guides/tools/customize-tools) |
+| `list-user-tasks` | List one page of Planner tasks exposed through a specified user's Planner task collection, optionally narrowed by search and property filters. | [Tool](/guides/tools/customize-tools) |
+| `move-task` | Move an existing task into another bucket in the same plan, retaining its task identity and other task content. | [Tool](/guides/tools/customize-tools) |
+| `search-tasks` | Find one page of tasks matching a search phrase in a group-owned plan. | [Tool](/guides/tools/customize-tools) |
+| `update-bucket` | Partially update a bucket's name or ordering hint without changing its plan or task collection. | [Tool](/guides/tools/customize-tools) |
+| `update-plan` | Rename an existing plan without changing its container or child records. | [Tool](/guides/tools/customize-tools) |
+| `update-plan-details` | Partially update plan category labels and, when permitted, replace the plan's sharedWith user set. | [Tool](/guides/tools/customize-tools) |
+| `update-task` | Partially update a task's title, bucket placement, priority, progress, schedule, assignments, categories, or ordering hints without replacing unrelated fields. | [Tool](/guides/tools/customize-tools) |
+| `update-task-assigned-to-board-format` | Partially modify the fallback and per-assignee ordering of a task in the assigned-to board view without changing task assignments. | [Tool](/guides/tools/customize-tools) |
+| `update-task-bucket-board-format` | Modify the ordering format of one task in the bucket-grouped task board without moving it to another bucket. | [Tool](/guides/tools/customize-tools) |
+| `update-task-details` | Partially modify task description, preview choice, checklist entries, and external references. | [Tool](/guides/tools/customize-tools) |
+| `update-task-progress-board-format` | Modify a task's ordering format in the progress-grouped task board without changing completion. | [Tool](/guides/tools/customize-tools) |

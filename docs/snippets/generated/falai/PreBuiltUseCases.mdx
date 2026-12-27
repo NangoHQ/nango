@@ -1,3 +1,11 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-models` | Make the available model catalog accessible as records keyed by full model endpoint ID, with descriptive metadata where the catalog supplies it. | [Sync](/guides/syncs/sync-functions) |
+| `cancel-request` | Remove a queued model request or ask its running model app to stop work. Returns the provider's cancellation disposition, not a guarantee that a running app has stopped. | [Tool](/guides/tools/customize-tools) |
+| `get-request-result` | Get the structured output of a completed model request, or report its model-validation, cancellation, timeout, or execution failure. | [Tool](/guides/tools/customize-tools) |
+| `get-request-status` | Get a model request's current lifecycle state, queue position, execution duration, failure information, and optional runner logs. | [Tool](/guides/tools/customize-tools) |
+| `list-models` | List one page of available models and their endpoint IDs for use when submitting model requests. | [Tool](/guides/tools/customize-tools) |
+| `submit-request` | Submit model input for asynchronous execution and return the request identity and initial state. Supports both base models and nested endpoint paths, with optional queue, retry, storage, and app-owner controls. | [Tool](/guides/tools/customize-tools) |
+| `wait-for-request` | Wait for a model request to reach its terminal lifecycle state for at most 90 seconds, returning the latest status and optional logs even if execution is still ongoing. | [Tool](/guides/tools/customize-tools) |

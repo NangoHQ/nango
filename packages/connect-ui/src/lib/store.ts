@@ -44,7 +44,8 @@ export const useGlobal = create<State>((set) => ({
     nango: null,
     apiURL: 'https://api.nango.dev',
     isEmbedded: false,
-    isAuthLink: false,
+    // Not `false` like the others: an error screen can render before `Home` sets it.
+    isAuthLink: typeof window !== 'undefined' && window.self === window.top,
     detectClosedAuthWindow: false,
     isPreview: false,
     theme: null,

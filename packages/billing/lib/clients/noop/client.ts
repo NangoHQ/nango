@@ -1,4 +1,4 @@
-import { Ok } from '@nangohq/utils';
+import { Err, Ok } from '@nangohq/utils';
 
 import type {
     BillingClient,
@@ -68,6 +68,10 @@ export class NoopBillingClient implements BillingClient {
                 growthFeaturesPriceIntervalId: null
             })
         );
+    }
+
+    getPlanVersion(_subscriptionId: string): Promise<Result<number>> {
+        return Promise.resolve(Err(new Error('billing_disabled')));
     }
 
     getOverdueInvoices(_accountId: number): Promise<Result<BillingOverdueInvoices>> {

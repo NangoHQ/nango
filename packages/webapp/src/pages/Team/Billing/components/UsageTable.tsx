@@ -9,6 +9,7 @@ import type { ApiBillingUsageMetric, UsageMetric } from '@nangohq/types';
 export interface UsageTableRow {
     metric: UsageMetric;
     label: string;
+    isNew?: boolean;
     charge?: UsageRowCharge;
     currentPlanCharge?: UsageRowCharge;
     usage: number;
@@ -80,12 +81,7 @@ export const UsageTable: React.FC<UsageTableProps> = ({
     const planNamedCharges = rightmostHeader !== undefined;
     return (
         <div className={cn('w-full rounded border border-border-default overflow-hidden', usageTableGrid(variant, planNamedCharges))}>
-            <div
-                className={cn(
-                    usageRowCells,
-                    'items-center bg-surface-panel py-3 px-6 border-b border-border-default text-text-secondary type-label-xxs uppercase'
-                )}
-            >
+            <div className={cn(usageRowCells, 'items-center bg-surface-panel py-3 px-6 border-b border-border-default text-text-secondary type-label-caps')}>
                 <span>{legacy ? 'Legacy metric' : 'Metric'}</span>
                 {/* The caps figure and its bar are separate columns, so this header spans both. */}
                 <span className={cn(variant === 'caps' && 'col-span-2')}>{thisPeriod}</span>
@@ -114,6 +110,7 @@ export const UsageTable: React.FC<UsageTableProps> = ({
                     key={row.metric}
                     metric={row.metric}
                     label={row.label}
+                    isNew={row.isNew}
                     usage={row.usage}
                     limit={row.limit}
                     capsLoading={row.capsLoading}

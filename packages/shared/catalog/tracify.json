@@ -6646,7 +6646,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/tracify/syncs/kpis-channels/699d3081f1c864d3ab786749bf671224d689f9c845f54a071d9ce143298cb505.cjs",
+                "ts": "templates-zero/tracify/syncs/kpis-channels/699d3081f1c864d3ab786749bf671224d689f9c845f54a071d9ce143298cb505.ts"
+            }
         },
         {
             "type": "sync",
@@ -7370,7 +7374,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/tracify/syncs/kpis-discount-codes/0ac504145f4aad69b71620037bc981395155d16b5735cf6492475b8a05f48941.cjs",
+                "ts": "templates-zero/tracify/syncs/kpis-discount-codes/0ac504145f4aad69b71620037bc981395155d16b5735cf6492475b8a05f48941.ts"
+            }
         },
         {
             "type": "sync",
@@ -7452,7 +7460,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/tracify/syncs/kpis-nvr/48facd965c9775dee3ae802f4b6412ab7c400ac65021ab5f90f74ab09289202f.cjs",
+                "ts": "templates-zero/tracify/syncs/kpis-nvr/48facd965c9775dee3ae802f4b6412ab7c400ac65021ab5f90f74ab09289202f.ts"
+            }
         },
         {
             "type": "sync",
@@ -7874,7 +7886,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/tracify/syncs/kpis-overview/90a59b97081296c434af5c4700f689b386e59c5416c86a3e2012656b84a5ba64.cjs",
+                "ts": "templates-zero/tracify/syncs/kpis-overview/90a59b97081296c434af5c4700f689b386e59c5416c86a3e2012656b84a5ba64.ts"
+            }
         }
     ],
     "onEventScripts": {

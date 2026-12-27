@@ -1,3 +1,138 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-advertiser-conversions` | Make advertiser conversion and post-conversion event records available with cost, sale amount, event identity and attribution references. Reporting timezone and currency are explicit dataset configuration. | [Sync](/guides/syncs/sync-functions) |
+| `sync-advertiser-events` | Make network advertisers' global event definitions available with owner, name, state and creation/modification instants. | [Sync](/guides/syncs/sync-functions) |
+| `sync-advertiser-offers` | Make advertiser-visible offer records available with lifecycle state, currency, tracking and landing-page content, and creation and modification instants. | [Sync](/guides/syncs/sync-functions) |
+| `sync-advertisers` | Make network advertiser accounts available with ownership, lifecycle, attribution and reporting configuration, labels and modification instants. Does not replicate API keys or verification secrets. | [Sync](/guides/syncs/sync-functions) |
+| `sync-affiliate-clicks` | Make recorded affiliate clicks and their attribution, revenue, device, and geography available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-affiliate-conversions` | Make affiliate conversion and post-conversion event records available, retaining their record type and click attribution. | [Sync](/guides/syncs/sync-functions) |
+| `sync-affiliate-offers` | Make affiliate-visible offers and their affiliate-facing campaign details available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-affiliate-on-hold-conversions` | Make affiliate held-conversion and held-event lifecycle records available with underlying conversion references. | [Sync](/guides/syncs/sync-functions) |
+| `sync-affiliates` | Make affiliate account identities, lifecycle states, ownership, currency, labels, notes, and account timestamps available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-clicks` | Make network click attribution and traffic diagnostic records available as a replicated dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-conversion-uploads` | Make conversion CSV import tracking and processing details available as a replicated dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-conversions` | Make base conversion and post-conversion event records available as a replicated attribution and financial dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-domain-situations` | Make monitored-domain health states and incident/blocklist count summaries available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-forwarding-rules` | Make network offer forwarding rules available as records of activation, affiliate and incoming-URL scope, routing destinations, and timestamps. | [Sync](/guides/syncs/sync-functions) |
+| `sync-marketplace-connections` | Make marketplace connections available as records with partner/network identity, assigned affiliate identity, lifecycle status, and network name. | [Sync](/guides/syncs/sync-functions) |
+| `sync-marketplace-offers` | Make partner-runnable marketplace offers available with network-scoped identity, description, currency, tracking URL, status, and update time. | [Sync](/guides/syncs/sync-functions) |
+| `sync-offers` | Make network offers available as records containing ownership, lifecycle, visibility, currency, landing content, expiration, and creation/update instants. | [Sync](/guides/syncs/sync-functions) |
+| `sync-product-feeds` | Make network advertisers' configured product-feed records available with ownership, offer/affiliate associations, file references and validity information, without copying feed contents. | [Sync](/guides/syncs/sync-functions) |
+| `sync-remediation-tasks` | Make the connected network's customer-actionable Traffic Health remediation tasks available as records, including instructions, assignment, urgency, completion state, and originating incident. | [Sync](/guides/syncs/sync-functions) |
+| `sync-traffic-incidents` | Make uptime, SSL, DNS, and expiry incidents exposed by monitored tracking and conversion domains' Traffic Health situations available as records. The source domain situations describe open incidents; this is not a promise of a complete resolved-incident history. | [Sync](/guides/syncs/sync-functions) |
+| `sync-webhook-delivery-logs` | Sync webhook delivery logs. Make the delivery-attempt log records exposed for explicitly selected existing webhooks available as a diagnostic dataset. This does not promise complete historical retention and never creates or renews notification subscriptions. | [Sync](/guides/syncs/sync-functions) |
+| `sync-webhooks` | Make configurations of explicitly selected existing webhooks available as records. Selection is required because the available API does not enumerate webhook configurations; this dataset never creates or renews notification registrations. | [Sync](/guides/syncs/sync-functions) |
+| `batch-create-conversions` | Create up to 50 conversions sharing one offer, event, timestamp, and attributes, using either an affiliate/count or a list of click transaction IDs. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-advertisers` | Apply the same selected field changes to up to 50 advertisers using Everflow's native batch edit, including labels, billing, reporting visibility and attribution. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-affiliates` | Apply the same account status, manager, label, or tier changes to up to 50 affiliates through Everflow's native bulk edit. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-conversion-statuses` | Request the same approval or rejection status for up to 100 explicitly identified conversions. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-pending-affiliates` | Apply one account-state decision and optional assignments to up to 50 pending affiliate applications. | [Tool](/guides/tools/customize-tools) |
+| `copy-offer` | Create a paused copy of an existing offer, retaining its configuration and selected related settings. | [Tool](/guides/tools/customize-tools) |
+| `create-advertiser` | Create a network advertiser with account ownership, billing, attribution and optional initial portal users. Welcome email behavior is an explicit choice. | [Tool](/guides/tools/customize-tools) |
+| `create-advertiser-event` | Create an advertiser-level event definition, not a recorded conversion event. | [Tool](/guides/tools/customize-tools) |
+| `create-affiliate` | Create an affiliate account with billing configuration, optional initial users, labels, and contact information. | [Tool](/guides/tools/customize-tools) |
+| `create-affiliate-signup` | Submit affiliate self-registration to create an account pending network approval, including optional billing, promotional information, referrals, and configured custom fields. | [Tool](/guides/tools/customize-tools) |
+| `create-conversion` | Create one manual conversion, either attributed to an affiliate directly or tied to an existing click transaction for the offer. | [Tool](/guides/tools/customize-tools) |
+| `create-offer` | Create a network offer with explicit ownership, tracking, visibility, and base payout/revenue settings. New offers default to paused and private. | [Tool](/guides/tools/customize-tools) |
+| `create-product-feed` | Create an advertiser product feed from its name and feed URL. | [Tool](/guides/tools/customize-tools) |
+| `delete-product-feed` | Delete a configured product feed from an advertiser. The provider does not document a restore operation or whether deletion is recoverable. | [Tool](/guides/tools/customize-tools) |
+| `delete-webhook` | Permanently delete an existing webhook configuration by ID. This removes the notification registration rather than creating or renewing one. | [Tool](/guides/tools/customize-tools) |
+| `export-affiliate-conversions` | Submit a conversion/event export request in CSV or JSON. The result acknowledges the request only; this operation does not document downloadable content or export completion. | [Tool](/guides/tools/customize-tools) |
+| `export-affiliate-report` | Submit a grouped affiliate reporting export request in CSV or JSON and return an acknowledgment, not a completed export artifact. | [Tool](/guides/tools/customize-tools) |
+| `get-advertiser` | Get a network advertiser's account, attribution, billing and reporting-visibility configuration. | [Tool](/guides/tools/customize-tools) |
+| `get-advertiser-click` | Get a click by its transaction ID, including attribution context, tracking links, device identifiers, and numeric cost. | [Tool](/guides/tools/customize-tools) |
+| `get-advertiser-conversion` | Get one advertiser conversion or post-conversion event by its opaque conversion ID, including monetary and attribution context. | [Tool](/guides/tools/customize-tools) |
+| `get-advertiser-dashboard-summary` | Get advertiser dashboard metrics for today, yesterday, the current month and the previous month, with optional reporting and comparison periods. | [Tool](/guides/tools/customize-tools) |
+| `get-advertiser-offer` | Get an offer visible to the connected advertiser, including optional related creatives, revenue terms, targeting, performance and remaining caps. | [Tool](/guides/tools/customize-tools) |
+| `get-advertiser-performance-report` | Get grouped advertiser performance rows with dimension, exclusion and metric filters, optionally including an aggregate summary and time series. | [Tool](/guides/tools/customize-tools) |
+| `get-affiliate` | Get an affiliate's account details, optionally including billing and performance information. | [Tool](/guides/tools/customize-tools) |
+| `get-affiliate-click` | Get a click by its transaction identifier, including attribution, revenue, device, and geolocation details. | [Tool](/guides/tools/customize-tools) |
+| `get-affiliate-conversion` | Get an affiliate conversion by its identifier, including click attribution, monetary values, tracking data, and device context. | [Tool](/guides/tools/customize-tools) |
+| `get-affiliate-dashboard-summary` | Get affiliate dashboard metrics for today, yesterday, this month, and last month, with optional reporting and comparison dates. | [Tool](/guides/tools/customize-tools) |
+| `get-affiliate-impression-url` | Get the affiliate's impression-tracking URL for an offer and optional destination. | [Tool](/guides/tools/customize-tools) |
+| `get-affiliate-offer` | Get an offer's affiliate-facing details, destination URLs, payouts, creatives, caps, and terms. | [Tool](/guides/tools/customize-tools) |
+| `get-affiliate-on-hold-conversion` | Get a held conversion's lifecycle state, holding-period end, and underlying conversion details. | [Tool](/guides/tools/customize-tools) |
+| `get-affiliate-on-hold-summary` | Get held-conversion status counts and potential versus realized revenue for a calendar-date range. | [Tool](/guides/tools/customize-tools) |
+| `get-affiliate-performance-report` | Get affiliate performance grouped by day, offer, or selected dimensions, optionally including summary totals and daily performance. | [Tool](/guides/tools/customize-tools) |
+| `get-affiliate-post-conversion-report` | Get aggregated post-conversion event performance using one grouping dimension and an event pivot. | [Tool](/guides/tools/customize-tools) |
+| `get-affiliate-tracking-url` | Get the affiliate's click-tracking URL for an offer and optional destination. | [Tool](/guides/tools/customize-tools) |
+| `get-batch-advertiser-update-preview` | Preview field edits for up to 50 advertisers without changing accounts, returning current values, proposed values and provider validation messages. | [Tool](/guides/tools/customize-tools) |
+| `get-click` | Get a click by its transaction ID, including attribution, traffic diagnostics, and monetary values. | [Tool](/guides/tools/customize-tools) |
+| `get-conversion` | Get a conversion or event record by conversion ID, including status, financial values, attribution, and notes. | [Tool](/guides/tools/customize-tools) |
+| `get-conversion-summary` | Get status counts, financial totals, and average click-to-conversion time for a reporting range. | [Tool](/guides/tools/customize-tools) |
+| `get-conversion-upload` | Get the current processing details for one conversion CSV upload. | [Tool](/guides/tools/customize-tools) |
+| `get-domain-assignment-summary` | Get whether a tracking domain is active and assignable and how many offers, affiliates, and offer/affiliate combinations are assigned to it. | [Tool](/guides/tools/customize-tools) |
+| `get-domain-blocklist-incident` | Get a domain blocklist incident and the flagging vendor's listing details. Requires Traffic Health Premium with blocklist monitoring. | [Tool](/guides/tools/customize-tools) |
+| `get-domain-situation` | Get a monitored tracking or conversion domain's health, expiry, ownership, IP flags, incidents, remediation tasks, and aggregate counts. | [Tool](/guides/tools/customize-tools) |
+| `get-forwarding-rule` | Get one forwarding rule by ID from the network's forwarding-rule collection. | [Tool](/guides/tools/customize-tools) |
+| `get-ip-blocklist-incident` | Get a hosting-IP blocklist incident, its vendor's listing details, and an available delisting URL. Requires Traffic Health Premium with blacklist monitoring. | [Tool](/guides/tools/customize-tools) |
+| `get-marketplace-offer` | Get a runnable marketplace offer by its network and offer IDs, including partner payout entries and creative-bundle URL when available. | [Tool](/guides/tools/customize-tools) |
+| `get-mtti-report` | Get mean-time-to-install reporting for a date range with an explicit aggregation time unit. | [Tool](/guides/tools/customize-tools) |
+| `get-network-information` | Get the connected network's identity and default reporting timezone. | [Tool](/guides/tools/customize-tools) |
+| `get-offer` | Get a network offer's core configuration and financial entries by ID. | [Tool](/guides/tools/customize-tools) |
+| `get-offer-payout-revenue` | Get the complete payout/revenue entry collection for one network offer. | [Tool](/guides/tools/customize-tools) |
+| `get-performance-report` | Get a dimension-grouped performance report in one provider response, including standard and custom metrics. | [Tool](/guides/tools/customize-tools) |
+| `get-performance-summary` | Get network performance totals, including traffic, conversions, events, financial values, and rate metrics, for a reporting range. | [Tool](/guides/tools/customize-tools) |
+| `get-post-conversion-report` | Get an aggregated post-conversion event report pivoted by event name and one or two additional dimensions. | [Tool](/guides/tools/customize-tools) |
+| `get-product-feed` | Get one configured product feed by advertiser and feed ID without downloading its contents. | [Tool](/guides/tools/customize-tools) |
+| `get-remediation-task` | Get one Traffic Health remediation task's instructions, urgency, status, assignment, and originating incident. | [Tool](/guides/tools/customize-tools) |
+| `get-traffic-health-access` | Get the Traffic Health tier, premium feature availability, and monitored-domain quota for the connected network. | [Tool](/guides/tools/customize-tools) |
+| `get-traffic-health-summary` | Get network-wide domain and incident counts, vendor blocklist counts, and mean incident resolution time. | [Tool](/guides/tools/customize-tools) |
+| `get-traffic-incident` | Get one uptime, SSL, DNS, or expiry incident, including its contributing signals and linked remediation tasks. | [Tool](/guides/tools/customize-tools) |
+| `get-variance-report` | Compare grouped performance metrics across a current and previous reporting date range. | [Tool](/guides/tools/customize-tools) |
+| `get-webhook` | Inspect an existing webhook configuration, including its destination, triggering events, method, status, and descriptive metadata. Does not create or renew a delivery subscription. | [Tool](/guides/tools/customize-tools) |
+| `list-advertiser-blacklisted-affiliates` | List the affiliates blacklisted for a network advertiser. | [Tool](/guides/tools/customize-tools) |
+| `list-advertiser-events` | List an advertiser's event definitions and lifecycle state, not conversion event occurrences. | [Tool](/guides/tools/customize-tools) |
+| `list-advertiser-offers` | List one page of offers visible to the connected advertiser, including landing-page content, tracking links, lifecycle state, and cap settings. | [Tool](/guides/tools/customize-tools) |
+| `list-advertisers` | List the network's advertiser directory with IDs, names and account states in one unpaginated provider response. | [Tool](/guides/tools/customize-tools) |
+| `list-affiliate-clicks` | Return the provider's click collection for a bounded instant range and optional attribution filters. | [Tool](/guides/tools/customize-tools) |
+| `list-affiliate-conversions` | Return one page of affiliate conversion records, optionally including or selecting post-conversion events. | [Tool](/guides/tools/customize-tools) |
+| `list-affiliate-offers` | Return one page of offers visible to the connected affiliate, or only offers that affiliate can run. | [Tool](/guides/tools/customize-tools) |
+| `list-affiliate-on-hold-conversions` | Return one page of on-hold conversion lifecycle records, optionally including held post-conversion events. | [Tool](/guides/tools/customize-tools) |
+| `list-affiliates` | List one page of affiliates, optionally narrowed by name, account state, geography, account ownership, billing, labels, or recent traffic. | [Tool](/guides/tools/customize-tools) |
+| `list-browser-languages` | List browser-language identifiers, language codes, and names for targeting and reporting. | [Tool](/guides/tools/customize-tools) |
+| `list-browsers` | List supported browser identifiers and display names. | [Tool](/guides/tools/customize-tools) |
+| `list-cities` | List the city reference records available for geographic targeting. | [Tool](/guides/tools/customize-tools) |
+| `list-clicks` | List click records for a bounded instant range, optionally restricted by an attribution dimension or traffic outcome. | [Tool](/guides/tools/customize-tools) |
+| `list-connection-types` | List network connection-type identifiers and names for targeting and reporting. | [Tool](/guides/tools/customize-tools) |
+| `list-conversion-uploads` | List one page of conversion CSV upload tracking records. | [Tool](/guides/tools/customize-tools) |
+| `list-conversions` | List one page of conversions and/or events in a reporting date range, optionally filtered by dimension or text field. | [Tool](/guides/tools/customize-tools) |
+| `list-countries` | List country reference records and targeting IDs. | [Tool](/guides/tools/customize-tools) |
+| `list-currencies` | List currencies available in Everflow, including their codes, names, and symbols. | [Tool](/guides/tools/customize-tools) |
+| `list-device-brands` | List supported device brand identifiers and names for targeting and reporting. | [Tool](/guides/tools/customize-tools) |
+| `list-device-types` | List device-category identifiers and names, such as Phone, Tablet, and PC. | [Tool](/guides/tools/customize-tools) |
+| `list-dmas` | List designated market areas and their targeting codes. | [Tool](/guides/tools/customize-tools) |
+| `list-domain-mismatches` | List observed tracking-domain assignment mismatches for a domain, with optional reporting-window, assignment, offer, affiliate, and text filters. | [Tool](/guides/tools/customize-tools) |
+| `list-domain-situations` | List monitored domains with overall health state and active/resolved incident and blocklist counts. | [Tool](/guides/tools/customize-tools) |
+| `list-domain-usage` | List tracking domains with traffic-attributed offer/affiliate counts and performance metrics for an optional calendar reporting window. | [Tool](/guides/tools/customize-tools) |
+| `list-forwarding-rules` | List network offer forwarding rules, including their affiliate scope, incoming URL scope, and forwarding destinations. | [Tool](/guides/tools/customize-tools) |
+| `list-isp-trends` | List tracking-domain and ISP pairs whose clicks declined yesterday against each of the single days 7, 14, and 30 days earlier. Requires Traffic Health Premium. | [Tool](/guides/tools/customize-tools) |
+| `list-marketplace-connections` | List marketplace network connections, optionally restricted by connection status. | [Tool](/guides/tools/customize-tools) |
+| `list-marketplace-offers` | List one page of marketplace offers runnable by the connected partner, with optional discovery criteria. | [Tool](/guides/tools/customize-tools) |
+| `list-mobile-carriers` | List mobile carriers and the carrier codes used for targeting. | [Tool](/guides/tools/customize-tools) |
+| `list-offers` | List a lightweight page of offers owned by the connected network. | [Tool](/guides/tools/customize-tools) |
+| `list-os-versions` | List operating-system version identifiers, version labels, and their parent platforms. | [Tool](/guides/tools/customize-tools) |
+| `list-platforms` | List operating-system platform identifiers and names for targeting and reporting. | [Tool](/guides/tools/customize-tools) |
+| `list-product-feeds` | List product feeds configured for a network advertiser, including validity, offer and affiliate associations and file references. | [Tool](/guides/tools/customize-tools) |
+| `list-regions` | List geographic regions with their country references and targeting IDs. | [Tool](/guides/tools/customize-tools) |
+| `list-remediation-tasks` | List the network's customer-actionable Traffic Health remediation tasks, including instructions, urgency, lifecycle status, and originating incident. | [Tool](/guides/tools/customize-tools) |
+| `list-timezones` | List timezone IDs, IANA names, display names, and current UTC offsets. | [Tool](/guides/tools/customize-tools) |
+| `list-webhook-delivery-logs` | List the delivery-attempt logs exposed for an existing webhook, including parsed event payloads, response codes, success flags, and diagnostic text. | [Tool](/guides/tools/customize-tools) |
+| `search-advertiser-conversions` | Find one page of advertiser conversions or post-conversion events for a calendar reporting period, with attribution and text filters. | [Tool](/guides/tools/customize-tools) |
+| `search-advertisers` | Find one page of network advertisers by name, account state, labels, managers or business units. | [Tool](/guides/tools/customize-tools) |
+| `search-affiliate-offers` | Find one page of affiliate offers using field-specific terms and optional status, category, advertiser, and payout criteria. | [Tool](/guides/tools/customize-tools) |
+| `search-conversions-by-email` | Find conversion records associated with an email address in a reporting date range. | [Tool](/guides/tools/customize-tools) |
+| `search-offers` | Find network offers by text, targeting, ownership, lifecycle, organization, affiliate runnability, and integration criteria. | [Tool](/guides/tools/customize-tools) |
+| `update-advertiser` | Modify selected advertiser account, platform, address, reporting-visibility, attribution or billing fields while preserving omitted fields. | [Tool](/guides/tools/customize-tools) |
+| `update-affiliate` | Partially modify an affiliate's account, billing, contact, and label configuration while retaining unspecified settings. | [Tool](/guides/tools/customize-tools) |
+| `update-conversion-notes` | Replace a conversion's network-visible notes, or clear them with an empty string. | [Tool](/guides/tools/customize-tools) |
+| `update-conversion-payout-and-revenue` | Replace both payout and revenue amounts on a conversion or post-conversion event. | [Tool](/guides/tools/customize-tools) |
+| `update-conversion-sale-amount` | Replace the sale amount on a conversion or post-conversion event. | [Tool](/guides/tools/customize-tools) |
+| `update-conversion-status` | Request approval or rejection of one conversion by conversion ID. | [Tool](/guides/tools/customize-tools) |
+| `update-conversion-statuses-by-transaction` | Request approval or rejection of all eligible conversions and events linked to one click transaction. Invalid conversions are ignored. | [Tool](/guides/tools/customize-tools) |
+| `update-forwarding-rule` | Partially modify a forwarding rule's activation, scope, or destination while preserving omitted fields. | [Tool](/guides/tools/customize-tools) |
+| `update-offer` | Partially modify a network offer's core settings while preserving omitted settings and financial entries. | [Tool](/guides/tools/customize-tools) |
+| `update-offer-payout-revenue` | Replace an offer's complete payout/revenue entry collection, retaining explicitly identified entries and removing omitted entries. | [Tool](/guides/tools/customize-tools) |
+| `update-pending-affiliate` | Set a pending affiliate application's account state and optionally assign its manager, tier, traffic source, and internal notes. | [Tool](/guides/tools/customize-tools) |

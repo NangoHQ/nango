@@ -70,7 +70,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/etsy/syncs/sync-buyer-taxonomy-nodes/72d33b7f1526cc589a5f825d18e66f2644b3959f52843756cde9aefa9bd0c61f.cjs",
+                "ts": "templates-zero/etsy/syncs/sync-buyer-taxonomy-nodes/72d33b7f1526cc589a5f825d18e66f2644b3959f52843756cde9aefa9bd0c61f.ts"
+            }
         },
         {
             "type": "sync",
@@ -183,7 +187,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/etsy/syncs/sync-ledger-entries/21a4ad3af782ea9ab1152e84dfdbec07594dfff2f76ca1455f4f79a9907374ed.cjs",
+                "ts": "templates-zero/etsy/syncs/sync-ledger-entries/21a4ad3af782ea9ab1152e84dfdbec07594dfff2f76ca1455f4f79a9907374ed.ts"
+            }
         },
         {
             "type": "sync",
@@ -278,7 +286,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/etsy/syncs/sync-listing-files/c68585a5ac72d9a8e75c2187ea1c3e268b10a10999f584eb94bd214bce394698.cjs",
+                "ts": "templates-zero/etsy/syncs/sync-listing-files/c68585a5ac72d9a8e75c2187ea1c3e268b10a10999f584eb94bd214bce394698.ts"
+            }
         },
         {
             "type": "sync",
@@ -413,7 +425,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/etsy/syncs/sync-listing-images/307076acc8e8a5c7055ad9397ccc6472f1e318717bfa48f7e7624b24b4d7af47.cjs",
+                "ts": "templates-zero/etsy/syncs/sync-listing-images/307076acc8e8a5c7055ad9397ccc6472f1e318717bfa48f7e7624b24b4d7af47.ts"
+            }
         },
         {
             "type": "sync",
@@ -630,7 +646,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/etsy/syncs/sync-listing-inventories/9611884f8bebf111522c9992273988239959324b01e60ffd9b44ac6ab3a29e71.cjs",
+                "ts": "templates-zero/etsy/syncs/sync-listing-inventories/9611884f8bebf111522c9992273988239959324b01e60ffd9b44ac6ab3a29e71.ts"
+            }
         },
         {
             "type": "sync",
@@ -799,7 +819,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/etsy/syncs/sync-listing-personalization/3aa9054db9f61bd3c5ab45c9840de8f115a1d9c364acddff2fcc5a4759bf423f.cjs",
+                "ts": "templates-zero/etsy/syncs/sync-listing-personalization/3aa9054db9f61bd3c5ab45c9840de8f115a1d9c364acddff2fcc5a4759bf423f.ts"
+            }
         },
         {
             "type": "sync",
@@ -912,7 +936,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/etsy/syncs/sync-listing-properties/3558ca96c567f98a890657ff4757ec3c3509fac6b643a4913192399072723d37.cjs",
+                "ts": "templates-zero/etsy/syncs/sync-listing-properties/3558ca96c567f98a890657ff4757ec3c3509fac6b643a4913192399072723d37.ts"
+            }
         },
         {
             "type": "sync",
@@ -993,7 +1021,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/etsy/syncs/sync-listing-translations/6bb53558b53515ddbd72f2fbfd951d795e0c6303310b9fa55da4fba873e237a3.cjs",
+                "ts": "templates-zero/etsy/syncs/sync-listing-translations/6bb53558b53515ddbd72f2fbfd951d795e0c6303310b9fa55da4fba873e237a3.ts"
+            }
         },
         {
             "type": "sync",
@@ -1069,7 +1101,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/etsy/syncs/sync-listing-variation-images/08406eb1571325232724e7d249a5a3b6924a752d309615631986c08665ec8f8f.cjs",
+                "ts": "templates-zero/etsy/syncs/sync-listing-variation-images/08406eb1571325232724e7d249a5a3b6924a752d309615631986c08665ec8f8f.ts"
+            }
         },
         {
             "type": "sync",
@@ -1158,7 +1194,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/etsy/syncs/sync-listing-videos/968a2a5656a49fb7db3957c486da666def5a689469654a8f74e0d62bf78c9eec.cjs",
+                "ts": "templates-zero/etsy/syncs/sync-listing-videos/968a2a5656a49fb7db3957c486da666def5a689469654a8f74e0d62bf78c9eec.ts"
+            }
         },
         {
             "type": "sync",
@@ -1319,7 +1359,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/etsy/syncs/sync-payments/5773b2fa58ca7bc736fe1162950a6edcc8c0a1681c0bd61596e2d0bfa7920d32.cjs",
+                "ts": "templates-zero/etsy/syncs/sync-payments/5773b2fa58ca7bc736fe1162950a6edcc8c0a1681c0bd61596e2d0bfa7920d32.ts"
+            }
         },
         {
             "type": "sync",
@@ -1407,7 +1451,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/etsy/syncs/sync-processing-profiles/c8d60d6bdfac4b185b60ddc2737ccc62453659da3905342f861f0be3434bc854.cjs",
+                "ts": "templates-zero/etsy/syncs/sync-processing-profiles/c8d60d6bdfac4b185b60ddc2737ccc62453659da3905342f861f0be3434bc854.ts"
+            }
         },
         {
             "type": "sync",
@@ -1477,7 +1525,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/etsy/syncs/sync-production-partners/3197189ec1de6593968e0c68f9bba129c31ed120714408af2f242baa932e758a.cjs",
+                "ts": "templates-zero/etsy/syncs/sync-production-partners/3197189ec1de6593968e0c68f9bba129c31ed120714408af2f242baa932e758a.ts"
+            }
         },
         {
             "type": "sync",
@@ -1697,7 +1749,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/etsy/syncs/sync-receipts/7b55719edad8de29b61630db35596ecd777d76efddf59a25e9893c3e0005dff4.cjs",
+                "ts": "templates-zero/etsy/syncs/sync-receipts/7b55719edad8de29b61630db35596ecd777d76efddf59a25e9893c3e0005dff4.ts"
+            }
         },
         {
             "type": "sync",
@@ -1785,7 +1841,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/etsy/syncs/sync-return-policies/4929f02ae24945cffd41abe1a541a97a1a0f24849080837771ded84a98b56fc2.cjs",
+                "ts": "templates-zero/etsy/syncs/sync-return-policies/4929f02ae24945cffd41abe1a541a97a1a0f24849080837771ded84a98b56fc2.ts"
+            }
         },
         {
             "type": "sync",
@@ -1855,7 +1915,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/etsy/syncs/sync-seller-taxonomy-nodes/774f2d19aabb009b717ddeac358691ff247f2f044f424c77bebc2eb180de0357.cjs",
+                "ts": "templates-zero/etsy/syncs/sync-seller-taxonomy-nodes/774f2d19aabb009b717ddeac358691ff247f2f044f424c77bebc2eb180de0357.ts"
+            }
         },
         {
             "type": "sync",
@@ -1963,7 +2027,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/etsy/syncs/sync-shipping-carriers/f3e8d4337a1976d5dd5de6947bd854dbf56e018e9479d49e2e616f4844c21aef.cjs",
+                "ts": "templates-zero/etsy/syncs/sync-shipping-carriers/f3e8d4337a1976d5dd5de6947bd854dbf56e018e9479d49e2e616f4844c21aef.ts"
+            }
         },
         {
             "type": "sync",
@@ -2132,7 +2200,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/etsy/syncs/sync-shipping-profile-destinations/bd34b354bd033b46fb0d41112d1e6002e5be67eeab3b2e0ddec78b2b1315526d.cjs",
+                "ts": "templates-zero/etsy/syncs/sync-shipping-profile-destinations/bd34b354bd033b46fb0d41112d1e6002e5be67eeab3b2e0ddec78b2b1315526d.ts"
+            }
         },
         {
             "type": "sync",
@@ -2303,7 +2375,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/etsy/syncs/sync-shipping-profile-upgrades/396d6a6ddbce602a19324ba98c612289ea7516988346ff55ca09bdfdc77773ab.cjs",
+                "ts": "templates-zero/etsy/syncs/sync-shipping-profile-upgrades/396d6a6ddbce602a19324ba98c612289ea7516988346ff55ca09bdfdc77773ab.ts"
+            }
         },
         {
             "type": "sync",
@@ -2409,7 +2485,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/etsy/syncs/sync-shipping-profiles/7ed4663cd5b435b11a63188fe2c59333a4762fec85059bba9c3922c052520acb.cjs",
+                "ts": "templates-zero/etsy/syncs/sync-shipping-profiles/7ed4663cd5b435b11a63188fe2c59333a4762fec85059bba9c3922c052520acb.ts"
+            }
         },
         {
             "type": "sync",
@@ -2488,7 +2568,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/etsy/syncs/sync-shop-holiday-preferences/ebc83875ddcb044a618ad21d0ab3d5238990eacf33158a1f534e4c308a63f635.cjs",
+                "ts": "templates-zero/etsy/syncs/sync-shop-holiday-preferences/ebc83875ddcb044a618ad21d0ab3d5238990eacf33158a1f534e4c308a63f635.ts"
+            }
         },
         {
             "type": "sync",
@@ -2668,7 +2752,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/etsy/syncs/sync-shop-listings/c0aa293f6419bac54710cad382d8a7053d2c8edb39b2c5805676ccdb133a7553.cjs",
+                "ts": "templates-zero/etsy/syncs/sync-shop-listings/c0aa293f6419bac54710cad382d8a7053d2c8edb39b2c5805676ccdb133a7553.ts"
+            }
         },
         {
             "type": "sync",
@@ -2782,7 +2870,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/etsy/syncs/sync-shop-reviews/379d1c87c6f3920865bc3ca22ceb3adbd3396465d9626e4b8205b55aa09e2982.cjs",
+                "ts": "templates-zero/etsy/syncs/sync-shop-reviews/379d1c87c6f3920865bc3ca22ceb3adbd3396465d9626e4b8205b55aa09e2982.ts"
+            }
         },
         {
             "type": "sync",
@@ -2862,7 +2954,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/etsy/syncs/sync-shop-sections/11a971602fa5f0ba648fc7aaf6b7da62548d60bc92f4cca31ed711791cb0ecd0.cjs",
+                "ts": "templates-zero/etsy/syncs/sync-shop-sections/11a971602fa5f0ba648fc7aaf6b7da62548d60bc92f4cca31ed711791cb0ecd0.ts"
+            }
         },
         {
             "type": "sync",
@@ -3049,7 +3145,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/etsy/syncs/sync-shops/325e1dc7805ca49fcea8ad2ab1b4974fd16ae797a5e0318addb74fd744fc6dc9.cjs",
+                "ts": "templates-zero/etsy/syncs/sync-shops/325e1dc7805ca49fcea8ad2ab1b4974fd16ae797a5e0318addb74fd744fc6dc9.ts"
+            }
         },
         {
             "type": "sync",
@@ -3297,7 +3397,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/etsy/syncs/sync-transactions/a0a644380420c65cd54ce994f441f4b092b9157955984bef9d699ffc032950a9.cjs",
+                "ts": "templates-zero/etsy/syncs/sync-transactions/a0a644380420c65cd54ce994f441f4b092b9157955984bef9d699ffc032950a9.ts"
+            }
         },
         {
             "type": "sync",
@@ -3395,7 +3499,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/etsy/syncs/sync-user-addresses/7de3807f934fa9b46d3a302cf3d9d9ec40f6015680c13a6defe5a73555b9a1ae.cjs",
+                "ts": "templates-zero/etsy/syncs/sync-user-addresses/7de3807f934fa9b46d3a302cf3d9d9ec40f6015680c13a6defe5a73555b9a1ae.ts"
+            }
         }
     ],
     "onEventScripts": {

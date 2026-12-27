@@ -54,7 +54,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/asana-scim/syncs/sync-teams/aee889484c5fb2a7c0a090b62796a99b420b05f78b281d5323ed80cbd8dba596.cjs",
+                "ts": "templates-zero/asana-scim/syncs/sync-teams/aee889484c5fb2a7c0a090b62796a99b420b05f78b281d5323ed80cbd8dba596.ts"
+            }
         },
         {
             "type": "sync",
@@ -299,7 +303,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/asana-scim/syncs/sync-users/5964c14aadd404be785e68f74f42f421afd89474a187f2e2e4f359430c6978aa.cjs",
+                "ts": "templates-zero/asana-scim/syncs/sync-users/5964c14aadd404be785e68f74f42f421afd89474a187f2e2e4f359430c6978aa.ts"
+            }
         }
     ],
     "onEventScripts": {

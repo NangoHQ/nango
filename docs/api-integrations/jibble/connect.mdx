@@ -1,0 +1,46 @@
+---
+title: 'Jibble - How do I link my account?'
+sidebarTitle: 'Jibble'
+---
+
+## Overview
+
+To authenticate with Jibble, you need:
+
+1. **Client ID** and **Client Secret** — the API Key ID and API Key Secret of a Jibble API key.
+
+This guide will show you how to get them.
+
+### Prerequisites
+
+- A Jibble account that is the owner of your organization. Only organization owners can create API credentials.
+
+### Step 1: Create API credentials
+
+1. Log in to [Jibble](https://web.jibble.io/) as the organization owner.
+2. Go to **Settings** > **Organization** and open the [API Credentials](https://web.jibble.io/organization/api) tab.
+3. Click **Create New Secret**.
+
+<img src="/api-integrations/jibble/api_credentials_tab.png" alt="Jibble API Credentials tab under Organization settings with the Create New Secret button"/>
+
+4. Enter a name for the API key and click **Save**.
+
+<img src="/api-integrations/jibble/create_api_key_dialog.png" alt="Jibble Create New API Key panel with a name field and a Save button"/>
+
+5. Copy the **API Key ID** (your Client ID) and the **API Key Secret** (your Client Secret).
+
+<img src="/api-integrations/jibble/api_key_created.png" alt="Jibble dialog showing the new API Key ID and API Key Secret with Copy buttons"/>
+
+<Note>
+Jibble only shows the API Key Secret once. Save it somewhere secure before closing the dialog.
+</Note>
+
+### Step 2: Enter your credentials in the Connect UI
+
+1. Open the form where you need to authenticate with Jibble.
+2. Enter your **Client ID** and **Client Secret**.
+3. Submit the form. Nango requests an access token from Jibble with these credentials, so wrong credentials are rejected.
+
+<img src="/api-integrations/jibble/form.png" alt="Nango Connect UI form with Client ID and Client Secret fields" style={{maxWidth: "450px" }}/>
+
+You are now connected to Jibble.

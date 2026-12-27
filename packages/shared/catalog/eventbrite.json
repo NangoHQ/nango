@@ -118,7 +118,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/eventbrite/syncs/sync-attendees/e5b6398342a314c8c4425d3e7b9c212a82f215e9ce4dd4e694d93ffa84d6302a.cjs",
+                "ts": "templates-zero/eventbrite/syncs/sync-attendees/e5b6398342a314c8c4425d3e7b9c212a82f215e9ce4dd4e694d93ffa84d6302a.ts"
+            }
         },
         {
             "type": "sync",
@@ -199,7 +203,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/eventbrite/syncs/sync-categories/2a76071aebeecacb2bf6334e3d9d7f9a37f6123c19e7ac69b47d5ea723cc37be.cjs",
+                "ts": "templates-zero/eventbrite/syncs/sync-categories/2a76071aebeecacb2bf6334e3d9d7f9a37f6123c19e7ac69b47d5ea723cc37be.ts"
+            }
         },
         {
             "type": "sync",
@@ -285,7 +293,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/eventbrite/syncs/sync-custom-questions/28299cd6e6245692c845ee73784e3c312f2b71a4e267a17dd49522f78c37a2c3.cjs",
+                "ts": "templates-zero/eventbrite/syncs/sync-custom-questions/28299cd6e6245692c845ee73784e3c312f2b71a4e267a17dd49522f78c37a2c3.ts"
+            }
         },
         {
             "type": "sync",
@@ -359,7 +371,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/eventbrite/syncs/sync-default-questions/0441f644f9a367548b2cf8341c7236764cc98d81be17ab0092138b5f3aab52fb.cjs",
+                "ts": "templates-zero/eventbrite/syncs/sync-default-questions/0441f644f9a367548b2cf8341c7236764cc98d81be17ab0092138b5f3aab52fb.ts"
+            }
         },
         {
             "type": "sync",
@@ -566,7 +582,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/eventbrite/syncs/sync-discounts/a4785ae4e87432888f3dbf0c86fbc6672d1e02254a589cc61e0769de6f1f17ba.cjs",
+                "ts": "templates-zero/eventbrite/syncs/sync-discounts/a4785ae4e87432888f3dbf0c86fbc6672d1e02254a589cc61e0769de6f1f17ba.ts"
+            }
         },
         {
             "type": "sync",
@@ -648,7 +668,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/eventbrite/syncs/sync-event-series/d3e41a899935599c69a8954055839ef13018d571a48420ec9a75d9cc84acb731.cjs",
+                "ts": "templates-zero/eventbrite/syncs/sync-event-series/d3e41a899935599c69a8954055839ef13018d571a48420ec9a75d9cc84acb731.ts"
+            }
         },
         {
             "type": "sync",
@@ -726,7 +750,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/eventbrite/syncs/sync-event-teams/64ad9b6e9ef2cea42dc5d4d42a20e9bac35671a2843073506120ef98166845f3.cjs",
+                "ts": "templates-zero/eventbrite/syncs/sync-event-teams/64ad9b6e9ef2cea42dc5d4d42a20e9bac35671a2843073506120ef98166845f3.ts"
+            }
         },
         {
             "type": "sync",
@@ -866,7 +894,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/eventbrite/syncs/sync-events/2c2c770342ad45252b45590a8319f46c67f089cd734525eeac97cdc21bc0f784.cjs",
+                "ts": "templates-zero/eventbrite/syncs/sync-events/2c2c770342ad45252b45590a8319f46c67f089cd734525eeac97cdc21bc0f784.ts"
+            }
         },
         {
             "type": "sync",
@@ -992,7 +1024,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/eventbrite/syncs/sync-fee-rates/ef1c7a22691b6042dded0d8d536485074173c2a1895da0c97845c885af65abfe.cjs",
+                "ts": "templates-zero/eventbrite/syncs/sync-fee-rates/ef1c7a22691b6042dded0d8d536485074173c2a1895da0c97845c885af65abfe.ts"
+            }
         },
         {
             "type": "sync",
@@ -1045,7 +1081,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/eventbrite/syncs/sync-formats/e6b8d1ee3cae8183dd4c8431d43a84903f44afe7df568a664f3ee369d45b396a.cjs",
+                "ts": "templates-zero/eventbrite/syncs/sync-formats/e6b8d1ee3cae8183dd4c8431d43a84903f44afe7df568a664f3ee369d45b396a.ts"
+            }
         },
         {
             "type": "sync",
@@ -1143,7 +1183,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/eventbrite/syncs/sync-inventory-tiers/2cb87c8f91f0f39e7860c1a2a8e13dea15e6b7f0b1a06942f1761a02f0be1ecb.cjs",
+                "ts": "templates-zero/eventbrite/syncs/sync-inventory-tiers/2cb87c8f91f0f39e7860c1a2a8e13dea15e6b7f0b1a06942f1761a02f0be1ecb.ts"
+            }
         },
         {
             "type": "sync",
@@ -1347,7 +1391,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/eventbrite/syncs/sync-orders/171efc7a95b2c554efef4c6a1ac3a07315844a6b01ecde0482c65a6dd4c1b577.cjs",
+                "ts": "templates-zero/eventbrite/syncs/sync-orders/171efc7a95b2c554efef4c6a1ac3a07315844a6b01ecde0482c65a6dd4c1b577.ts"
+            }
         },
         {
             "type": "sync",
@@ -1413,7 +1461,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/eventbrite/syncs/sync-organization-roles/57c246d93264aac955beb0f9334652e79ca1da2ea92e5df7389020e8ff0fc1ac.cjs",
+                "ts": "templates-zero/eventbrite/syncs/sync-organization-roles/57c246d93264aac955beb0f9334652e79ca1da2ea92e5df7389020e8ff0fc1ac.ts"
+            }
         },
         {
             "type": "sync",
@@ -1471,7 +1523,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/eventbrite/syncs/sync-organizations/5988de3f5d7d95b939d37670f1c4f9405cbbe70a76cac56d13bc03e186b19076.cjs",
+                "ts": "templates-zero/eventbrite/syncs/sync-organizations/5988de3f5d7d95b939d37670f1c4f9405cbbe70a76cac56d13bc03e186b19076.ts"
+            }
         },
         {
             "type": "sync",
@@ -1543,7 +1599,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/eventbrite/syncs/sync-seat-maps/6a4eba861157fa0a084066e54e60dd30c441120455896a9591fd83e7032a3109.cjs",
+                "ts": "templates-zero/eventbrite/syncs/sync-seat-maps/6a4eba861157fa0a084066e54e60dd30c441120455896a9591fd83e7032a3109.ts"
+            }
         },
         {
             "type": "sync",
@@ -1596,7 +1656,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/eventbrite/syncs/sync-subcategories/03f58ded31a3fa5c62fa0f50ebb0cc81808b16aa08d470cb120a8e22ce90c01d.cjs",
+                "ts": "templates-zero/eventbrite/syncs/sync-subcategories/03f58ded31a3fa5c62fa0f50ebb0cc81808b16aa08d470cb120a8e22ce90c01d.ts"
+            }
         },
         {
             "type": "sync",
@@ -1693,7 +1757,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/eventbrite/syncs/sync-team-attendees/46d4a8956c3e40e7f0bc98440e1a0f30066e5747b41166be44512817a926113d.cjs",
+                "ts": "templates-zero/eventbrite/syncs/sync-team-attendees/46d4a8956c3e40e7f0bc98440e1a0f30066e5747b41166be44512817a926113d.ts"
+            }
         },
         {
             "type": "sync",
@@ -1817,7 +1885,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/eventbrite/syncs/sync-ticket-classes/7aadbb3b376f4f78da937c5b15ee681c933a48bf86b911fb9a777cdf24d012e2.cjs",
+                "ts": "templates-zero/eventbrite/syncs/sync-ticket-classes/7aadbb3b376f4f78da937c5b15ee681c933a48bf86b911fb9a777cdf24d012e2.ts"
+            }
         },
         {
             "type": "sync",
@@ -1921,7 +1993,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/eventbrite/syncs/sync-ticket-groups/74cbe41cb941a8844624a388ef942432d53a6108ae634b9099ed2d1108d43cd0.cjs",
+                "ts": "templates-zero/eventbrite/syncs/sync-ticket-groups/74cbe41cb941a8844624a388ef942432d53a6108ae634b9099ed2d1108d43cd0.ts"
+            }
         },
         {
             "type": "sync",
@@ -2030,7 +2106,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/eventbrite/syncs/sync-venues/7064677f8af87ea231eec85074df03f28b2b6443eb5652b18b1d2d120177b8ad.cjs",
+                "ts": "templates-zero/eventbrite/syncs/sync-venues/7064677f8af87ea231eec85074df03f28b2b6443eb5652b18b1d2d120177b8ad.ts"
+            }
         }
     ],
     "onEventScripts": {

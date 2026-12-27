@@ -4316,7 +4316,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/chargebee/syncs/coupon-sets/7e8560e547788fc5b4e70f01e55bb12ae118ce801f89ef5b46aa1e06ad4db8ef.cjs",
+                "ts": "templates-zero/chargebee/syncs/coupon-sets/7e8560e547788fc5b4e70f01e55bb12ae118ce801f89ef5b46aa1e06ad4db8ef.ts"
+            }
         },
         {
             "type": "sync",
@@ -4395,7 +4399,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/chargebee/syncs/credit-notes/e82415bef75c91c221e69fda4396d84ecb05ebaf3817df3104e3bacfd4302e6a.cjs",
+                "ts": "templates-zero/chargebee/syncs/credit-notes/e82415bef75c91c221e69fda4396d84ecb05ebaf3817df3104e3bacfd4302e6a.ts"
+            }
         },
         {
             "type": "sync",
@@ -4453,7 +4461,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/chargebee/syncs/customers/e2fef9cb4c3b01617a6d5582f4358195ea91d21caa3ef952235269f905536984.cjs",
+                "ts": "templates-zero/chargebee/syncs/customers/e2fef9cb4c3b01617a6d5582f4358195ea91d21caa3ef952235269f905536984.ts"
+            }
         },
         {
             "type": "sync",
@@ -4524,7 +4536,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/chargebee/syncs/events/5b6aa81a57a6f701efbc908f8dc4df756c52049958a7a2512377162d577e403e.cjs",
+                "ts": "templates-zero/chargebee/syncs/events/5b6aa81a57a6f701efbc908f8dc4df756c52049958a7a2512377162d577e403e.ts"
+            }
         },
         {
             "type": "sync",
@@ -4696,7 +4712,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/chargebee/syncs/invoices/a9ee05808bb3b2dc4c74a8d553af469e149fe9fa91e0e20a2fa1737ba54516de.cjs",
+                "ts": "templates-zero/chargebee/syncs/invoices/a9ee05808bb3b2dc4c74a8d553af469e149fe9fa91e0e20a2fa1737ba54516de.ts"
+            }
         },
         {
             "type": "sync",
@@ -4760,7 +4780,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/chargebee/syncs/item-families/9942a25461852f1ac40611df72eb381daf17a1112db225d094cb4337480dd5b5.cjs",
+                "ts": "templates-zero/chargebee/syncs/item-families/9942a25461852f1ac40611df72eb381daf17a1112db225d094cb4337480dd5b5.ts"
+            }
         },
         {
             "type": "sync",
@@ -4879,7 +4903,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/chargebee/syncs/item-prices/0fe21a746de0cfb4f4e7243a73cfca41397c921798afb5934396e8b9bb762f70.cjs",
+                "ts": "templates-zero/chargebee/syncs/item-prices/0fe21a746de0cfb4f4e7243a73cfca41397c921798afb5934396e8b9bb762f70.ts"
+            }
         },
         {
             "type": "sync",
@@ -4997,7 +5025,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/chargebee/syncs/items/d7da4f6dd53991daa119e8df6db0cdd88d719a2c189d52b34ae25d5576a8b1ee.cjs",
+                "ts": "templates-zero/chargebee/syncs/items/d7da4f6dd53991daa119e8df6db0cdd88d719a2c189d52b34ae25d5576a8b1ee.ts"
+            }
         },
         {
             "type": "sync",
@@ -5111,7 +5143,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/chargebee/syncs/subscriptions/1caa56584d34346ff711e6591adc73976500f8e1583a35b741d7cce7d3154bc2.cjs",
+                "ts": "templates-zero/chargebee/syncs/subscriptions/1caa56584d34346ff711e6591adc73976500f8e1583a35b741d7cce7d3154bc2.ts"
+            }
         },
         {
             "type": "sync",
@@ -5278,7 +5314,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/chargebee/syncs/transactions/df3fe03730ab340a773e16d3993e1cd78a342a3c0cb8d09972b50baa146418fe.cjs",
+                "ts": "templates-zero/chargebee/syncs/transactions/df3fe03730ab340a773e16d3993e1cd78a342a3c0cb8d09972b50baa146418fe.ts"
+            }
         }
     ],
     "onEventScripts": {

@@ -144,7 +144,7 @@ jobs:
             - uses: actions/setup-node@v4
               if: needs.should-run.outputs.should_skip != 'true'
               with:
-                  node-version: '22.23.4'
+                  node-version: '22.24.0'
                   registry-url: 'https://npm.pkg.github.com'
                   scope: '@nangohq'
                   always-auth: true

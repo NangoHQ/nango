@@ -1,3 +1,72 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-boards` | Make company boards, privacy settings, and post counts available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-categories` | Make board categories and their parent relationships available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-changelog-entries` | Make changelog drafts, scheduled entries, and published entries available with content and associations in the provider's default language. | [Sync](/guides/syncs/sync-functions) |
+| `sync-comments` | Make portal comments, content, visibility, thread references, and reactions available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-companies` | Make company profiles, spend, membership counts, and custom fields available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-groups` | Make idea-organizing groups and their hierarchy available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-ideas` | Make ideas, their descriptions, hierarchy, ownership, status, and provenance available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-insights` | Make idea-linked feedback insights, provenance, priority values, and associated identities available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-opportunities` | Make CRM opportunities linked to Canny posts available as replicated records with their pipeline state, value, and idea associations. | [Sync](/guides/syncs/sync-functions) |
+| `sync-posts` | Make Canny posts available as records with content, lifecycle, reference IDs, custom fields and linked issues. | [Sync](/guides/syncs/sync-functions) |
+| `sync-status-changes` | Make post status-change events available with the changed-to status, actor and attached comment. | [Sync](/guides/syncs/sync-functions) |
+| `sync-tags` | Make board-specific Canny tags available with their names, board references and post counts. | [Sync](/guides/syncs/sync-functions) |
+| `sync-users` | Make workspace end-users available with identity, profile, activity and company association data when returned. | [Sync](/guides/syncs/sync-functions) |
+| `sync-votes` | Make Canny vote records available as a replicated dataset with post, board, and voter relationships, administrator attribution, priority, creation time, and available Zendesk source context. | [Sync](/guides/syncs/sync-functions) |
+| `add-jira-issue-to-post` | Link a Jira issue to a Canny post using an installed and configured Canny Jira integration. | [Tool](/guides/tools/customize-tools) |
+| `add-tag-to-post` | Associate an existing board tag with a post; an already assigned tag is a no-op. | [Tool](/guides/tools/customize-tools) |
+| `create-category` | Create a board-specific category, optionally nested beneath another category. | [Tool](/guides/tools/customize-tools) |
+| `create-changelog-entry` | Create a changelog entry as a draft, publish it immediately, or schedule its publication. | [Tool](/guides/tools/customize-tools) |
+| `create-comment` | Create a top-level portal comment on a post, optionally internal or image-only. | [Tool](/guides/tools/customize-tools) |
+| `create-post` | Create a board post attributed to an existing user, optionally recording an admin acting on their behalf. | [Tool](/guides/tools/customize-tools) |
+| `create-tag` | Create a tag for a board, returning the existing tag when Canny considers it already present. | [Tool](/guides/tools/customize-tools) |
+| `create-vote` | Create a user's vote on a post, optionally attributed to an administrator or dated to its original creation in another system. Success also covers a vote that already exists. | [Tool](/guides/tools/customize-tools) |
+| `delete-category` | Delete a category that has no subcategories. No recovery operation is documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-comment` | Delete one portal comment. No restore capability is documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-company` | Delete a company by its original application identifier. No restore capability is documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-idea` | Delete an existing idea. Recovery and effects on linked records are not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-post` | Delete an existing Canny post. Recovery and effects on linked records are not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-user` | Delete a user and all their comments and votes. Their posts are deleted if they have no other engagement; otherwise the user is removed as author. | [Tool](/guides/tools/customize-tools) |
+| `delete-vote` | Delete the vote associated with a post and voter. An already absent vote is also a successful outcome. | [Tool](/guides/tools/customize-tools) |
+| `get-board` | Get the details and privacy settings of one board. | [Tool](/guides/tools/customize-tools) |
+| `get-category` | Get one category with its board and parent references. | [Tool](/guides/tools/customize-tools) |
+| `get-comment` | Get a portal comment's content, thread relationships, visibility, and reactions. | [Tool](/guides/tools/customize-tools) |
+| `get-group` | Get a group by either its Canny ID or unique URL name. | [Tool](/guides/tools/customize-tools) |
+| `get-idea` | Get an idea by its Canny ID or unique URL name. | [Tool](/guides/tools/customize-tools) |
+| `get-insight` | Get one feedback insight by its Canny identifier. | [Tool](/guides/tools/customize-tools) |
+| `get-post` | Get a post by its Canny ID or by its board and URL name. | [Tool](/guides/tools/customize-tools) |
+| `get-tag` | Get an existing board-specific tag by Canny ID. | [Tool](/guides/tools/customize-tools) |
+| `get-user` | Get a Canny user by exactly one of Canny ID, application user ID or email. | [Tool](/guides/tools/customize-tools) |
+| `get-vote` | Get one vote, including its post and voter references, creation time, priority, administrator attribution, and available Zendesk source details. | [Tool](/guides/tools/customize-tools) |
+| `list-boards` | List all boards belonging to the connected company. | [Tool](/guides/tools/customize-tools) |
+| `list-categories` | List one page of categories, newest first, optionally restricted to a board. | [Tool](/guides/tools/customize-tools) |
+| `list-changelog-entries` | List one page of changelog entries with label, type, ordering, and translation choices. | [Tool](/guides/tools/customize-tools) |
+| `list-comments` | List one newest-first page of portal comments with post, board, author, or company restrictions. | [Tool](/guides/tools/customize-tools) |
+| `list-companies` | List one creation-date-ordered page of companies, optionally restricted to a segment. | [Tool](/guides/tools/customize-tools) |
+| `list-groups` | List one page of groups used to organize ideas in the company. | [Tool](/guides/tools/customize-tools) |
+| `list-ideas` | List one page of ideas with parent, field-filter, and ordering choices. | [Tool](/guides/tools/customize-tools) |
+| `list-insights` | List one page of feedback insights, optionally restricted to an idea. | [Tool](/guides/tools/customize-tools) |
+| `list-opportunities` | List one page of CRM opportunities linked to Canny posts, including idea and post associations. | [Tool](/guides/tools/customize-tools) |
+| `list-posts` | List one page of posts with optional text search, board, author, company, tag and status filters. | [Tool](/guides/tools/customize-tools) |
+| `list-status-changes` | List one newest-first page of post status changes, optionally restricted to a board. | [Tool](/guides/tools/customize-tools) |
+| `list-tags` | List one newest-first page of tags, optionally for one board. | [Tool](/guides/tools/customize-tools) |
+| `list-users` | List one page of workspace end-users using Canny's cursor pagination. | [Tool](/guides/tools/customize-tools) |
+| `list-votes` | List one page of votes, newest first, optionally restricted to a board, post, voter, or users linked to a company. | [Tool](/guides/tools/customize-tools) |
+| `merge-ideas` | Merge one source idea into another destination idea, attributing the action to a user. | [Tool](/guides/tools/customize-tools) |
+| `merge-posts` | Merge one source post into a destination post, recording the user who performs the merge. | [Tool](/guides/tools/customize-tools) |
+| `move-post` | Move an existing post to another board. | [Tool](/guides/tools/customize-tools) |
+| `remove-jira-issue-from-post` | Remove a Jira issue association from a Canny post without deleting the issue or post. | [Tool](/guides/tools/customize-tools) |
+| `remove-tag-from-post` | Remove one tag association from a post without deleting either resource. | [Tool](/guides/tools/customize-tools) |
+| `remove-user-from-company` | Remove a user's company association, excluding that user's votes from the company's spend attribution. | [Tool](/guides/tools/customize-tools) |
+| `reply-to-comment` | Reply to an existing portal comment, resolving its post automatically. | [Tool](/guides/tools/customize-tools) |
+| `search-companies` | Find companies by name, optionally within a segment, using Canny's nonpaginated search. | [Tool](/guides/tools/customize-tools) |
+| `search-ideas` | Find ideas matching a text query in a single nonpaginated provider search response. | [Tool](/guides/tools/customize-tools) |
+| `send-feedback` | Submit a call transcript or chat conversation to Autopilot for asynchronous feature-request extraction and deduplication. Each request uses one Autopilot credit. | [Tool](/guides/tools/customize-tools) |
+| `update-company` | Partially update company details using the identifier supplied when the company was created. Other company-syncing integrations may overwrite these changes. | [Tool](/guides/tools/customize-tools) |
+| `update-post` | Partially update a post's content, ETA, images, custom fields or owner. Owner changes require an authorized acting admin. | [Tool](/guides/tools/customize-tools) |
+| `update-post-category` | Assign a category or subcategory to a post, or clear its category. | [Tool](/guides/tools/customize-tools) |
+| `update-post-status` | Change a post's status as an admin, optionally attaching a comment and notifying non-admin voters. | [Tool](/guides/tools/customize-tools) |
+| `upsert-user` | Create an end-user when no matching account exists, or update supplied profile data and add company associations for an existing user. | [Tool](/guides/tools/customize-tools) |

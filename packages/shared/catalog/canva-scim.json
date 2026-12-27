@@ -53,7 +53,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/canva-scim/syncs/sync-groups/ecb66f9022f0b8997880b2208029ba429eef0cbbfa6a68f7f9979967ea2827c2.cjs",
+                "ts": "templates-zero/canva-scim/syncs/sync-groups/ecb66f9022f0b8997880b2208029ba429eef0cbbfa6a68f7f9979967ea2827c2.ts"
+            }
         },
         {
             "type": "sync",
@@ -162,7 +166,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/canva-scim/syncs/sync-users/e334a9f4a3de6ac3155ff6a32e13efd37d184a847449f1004f32467012b2f490.cjs",
+                "ts": "templates-zero/canva-scim/syncs/sync-users/e334a9f4a3de6ac3155ff6a32e13efd37d184a847449f1004f32467012b2f490.ts"
+            }
         }
     ],
     "onEventScripts": {

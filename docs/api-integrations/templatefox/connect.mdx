@@ -1,0 +1,41 @@
+---
+title: 'TemplateFox - How do I link my account?'
+sidebarTitle: 'TemplateFox'
+---
+
+## Overview
+
+To authenticate with TemplateFox, you need:
+
+1. **API Key** - a TemplateFox API key. Keys start with `sk_`.
+
+This guide shows you how to create one.
+
+### Prerequisites
+
+- A TemplateFox account. You can [sign in or sign up](https://app.templatefox.com/signin) with Google or an emailed sign-in link. The Free plan includes REST API access.
+
+### Step 1: Create an API key
+
+1. Sign in to the [TemplateFox dashboard](https://app.templatefox.com/dashboard).
+2. In the left sidebar, click **API**.
+
+<img src="/api-integrations/templatefox/dashboard_api_menu.png" alt="TemplateFox dashboard with the API item in the left sidebar"/>
+
+3. Click **Create API Key**, enter a name, for example `Nango`, and click **Create**.
+
+<img src="/api-integrations/templatefox/create_api_key_dialog.png" alt="TemplateFox Create API Key dialog with the key name field and the Create button"/>
+
+4. In the **API Key Created** dialog, click **Copy** to copy the key, then click **Done**. The full key is shown only once, so store it somewhere safe.
+
+<img src="/api-integrations/templatefox/api_key_created.png" alt="TemplateFox API Key Created dialog with the Copy button next to the API key"/>
+
+### Step 2: Enter your API key in the Connect UI
+
+1. Open the form where you need to authenticate with TemplateFox.
+2. Enter your **API Key** in the designated field.
+3. Click **Connect**. Nango checks the key with TemplateFox and rejects it if it is wrong.
+
+<img src="/api-integrations/templatefox/form.png" alt="Nango Connect UI form for entering the TemplateFox API key" style={{maxWidth: "450px" }}/>
+
+You are now connected to TemplateFox.

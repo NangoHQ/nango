@@ -1,3 +1,74 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-base-order-line-items` | Make base-order line records available with their variant references, quantities, prices and deletion timestamps. | [Sync](/guides/syncs/sync-functions) |
+| `sync-base-orders` | Make fulfilled and upcoming base orders available, excluding orders created directly through Shopify checkout. | [Sync](/guides/syncs/sync-functions) |
+| `sync-billing-attempts` | Make billing-attempt records available for subscription billing reconciliation. | [Sync](/guides/syncs/sync-functions) |
+| `sync-cancellation-questions` | Make cancellation-question records available, including secondary-question relationships, visibility and retention-strategy references. | [Sync](/guides/syncs/sync-functions) |
+| `sync-cancellation-survey-results` | Make cancellation survey results available with subscription, question and retention-strategy references. | [Sync](/guides/syncs/sync-functions) |
+| `sync-memberships` | Make membership records available with lifecycle, validity, trial and lifetime attributes. | [Sync](/guides/syncs/sync-functions) |
+| `sync-order-line-items` | Make commerce order-line records available with historical text, quantities, monetary totals and order/subscription joins. | [Sync](/guides/syncs/sync-functions) |
+| `sync-orders` | Make commerce order records available with lifecycle, financial totals and joins to subscribers, base orders and order lines. | [Sync](/guides/syncs/sync-functions) |
+| `sync-products` | Make product records and returned variant summaries available with Prive and Shopify identifiers. | [Sync](/guides/syncs/sync-functions) |
+| `sync-subscribers` | Make subscriber identity and contact records available with Prive and Shopify identifiers. | [Sync](/guides/syncs/sync-functions) |
+| `sync-subscription-activities` | Make subscription audit records available with event time, initiator, target and before/after payloads. | [Sync](/guides/syncs/sync-functions) |
+| `sync-subscription-discount-codes` | Make subscription-associated discount records available with target, modifier, usage and lifecycle information. | [Sync](/guides/syncs/sync-functions) |
+| `sync-subscription-lines` | Make subscription-line records available with parent-subscription and variant references, quantity, price, custom attributes, delivery-schedule state, and lifecycle timestamps. | [Sync](/guides/syncs/sync-functions) |
+| `sync-subscriptions` | Make subscription contract records available with subscriber identity, lifecycle state, billing and delivery cadences, next scheduled instants and line references. | [Sync](/guides/syncs/sync-functions) |
+| `sync-swap-and-add-on-options` | Make the merchant's swap and add-on catalog available with product identity, entry-point visibility and one-time add-on discounts. | [Sync](/guides/syncs/sync-functions) |
+| `sync-webhooks` | Make an inventory of existing webhook registrations available with destination, event topic and timestamps. This dataset does not register or renew notification delivery. | [Sync](/guides/syncs/sync-functions) |
+| `add-discount-code-to-subscription` | Apply an eligible discount code to a subscription and return its discount association. | [Tool](/guides/tools/customize-tools) |
+| `create-billing-attempt` | Create a PROCESS_NOW billing attempt, moving the subscription's next delivery date to now without affecting future delivery dates. | [Tool](/guides/tools/customize-tools) |
+| `create-cancellation-survey-result` | Record a subscription's selected cancellation question and optional free-text reason. This records survey data; it does not promise subscription cancellation. | [Tool](/guides/tools/customize-tools) |
+| `create-lifetime-membership` | Create a lifetime membership for an email belonging to an existing Shopify customer. | [Tool](/guides/tools/customize-tools) |
+| `create-one-time-add-on` | Create a one-time product add-on for one upcoming subscription order. | [Tool](/guides/tools/customize-tools) |
+| `create-subscriber-portal-login-token` | Request a portal-login credential for a subscriber. Treat any returned token as sensitive access material. | [Tool](/guides/tools/customize-tools) |
+| `create-subscription-line` | Create a product-variant line on an existing subscription, with a selling plan, initial custom attributes, and optional price override and delivery cadence. | [Tool](/guides/tools/customize-tools) |
+| `create-subscription-line-schedule` | Create an order-relative delivery cadence for an existing subscription line. | [Tool](/guides/tools/customize-tools) |
+| `delete-one-time-add-on` | Delete an existing one-time add-on from its upcoming order. Recovery or permanent storage deletion is not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-subscription-line` | Delete an existing product line from its subscription. Recovery or restoration is not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-webhook` | Remove an existing webhook registration so it no longer remains registered for future event notifications. | [Tool](/guides/tools/customize-tools) |
+| `get-orders-count` | Get the provider's order count, optionally restricted by subscription or commerce-order status. | [Tool](/guides/tools/customize-tools) |
+| `get-subscriber` | Get one subscriber by its Prive identifier. | [Tool](/guides/tools/customize-tools) |
+| `get-subscription` | Get a subscription's identity, lifecycle, cadence, delivery details, lines, discounts, and upcoming orders. | [Tool](/guides/tools/customize-tools) |
+| `get-subscription-billing-attempt-count` | Get Prive's count of billing attempts for one subscription. | [Tool](/guides/tools/customize-tools) |
+| `get-subscription-cadence-update-preview` | Get available billing and delivery cadence update previews and their line pricing context without changing the subscription. | [Tool](/guides/tools/customize-tools) |
+| `get-subscription-count` | Get the provider's subscription count, optionally narrowed by subscriber, lifecycle status or variant. | [Tool](/guides/tools/customize-tools) |
+| `get-webhook` | Inspect an existing webhook's destination, topic and timestamps without registering notifications. | [Tool](/guides/tools/customize-tools) |
+| `list-base-order-line-items` | Browse one page of line items belonging to base orders, including upcoming orders. | [Tool](/guides/tools/customize-tools) |
+| `list-base-orders` | Browse fulfilled and upcoming base orders; orders created directly through Shopify checkout are excluded. | [Tool](/guides/tools/customize-tools) |
+| `list-billing-attempts` | Browse one page of billing attempts and their processing or billing-error information, optionally for one subscription. | [Tool](/guides/tools/customize-tools) |
+| `list-cancellation-survey-results` | Browse one page of recorded cancellation survey responses. | [Tool](/guides/tools/customize-tools) |
+| `list-memberships` | Browse memberships, optionally narrowed by subscriber identifiers or email. | [Tool](/guides/tools/customize-tools) |
+| `list-order-line-items` | Browse one page of commerce order line items with quantities, historical product text and monetary totals. | [Tool](/guides/tools/customize-tools) |
+| `list-orders` | Browse one page of processed, refunded or partially refunded orders with financial totals and related record identifiers. | [Tool](/guides/tools/customize-tools) |
+| `list-products` | Browse products and their variant information, optionally filtered by product title or Shopify product identifier. | [Tool](/guides/tools/customize-tools) |
+| `list-subscriber-payment-methods` | List the Shopify payment instruments available for one Prive subscriber, preserving card, PayPal and Shop Pay distinctions. | [Tool](/guides/tools/customize-tools) |
+| `list-subscriber-subscriptions` | List one subscriber's subscriptions, including lifecycle, cadence, payment references, line summaries and upcoming orders. | [Tool](/guides/tools/customize-tools) |
+| `list-subscribers` | Browse or look up subscribers by Prive identifier, email or Shopify identifier. | [Tool](/guides/tools/customize-tools) |
+| `list-subscription-activities` | Browse subscription audit activities with initiator, target and before/after event data. | [Tool](/guides/tools/customize-tools) |
+| `list-subscription-discount-codes` | Browse discounts associated with subscriptions, including target, modifier, usage and cycle limits. | [Tool](/guides/tools/customize-tools) |
+| `list-subscription-lines` | Browse one page of subscription lines, optionally including deleted lines and filtering by creation or update time. | [Tool](/guides/tools/customize-tools) |
+| `list-subscription-swap-and-add-on-options` | List swap and add-on choices available in the context of one subscription. | [Tool](/guides/tools/customize-tools) |
+| `list-swap-and-add-on-options` | List one page of the merchant's swap and add-on option catalog, including product identity and entry-point eligibility. | [Tool](/guides/tools/customize-tools) |
+| `list-webhooks` | Inspect one page of existing webhook registrations for the merchant. | [Tool](/guides/tools/customize-tools) |
+| `remove-discount-code-from-subscription` | Remove a discount code association from a subscription without deleting the merchant's discount code itself. | [Tool](/guides/tools/customize-tools) |
+| `send-subscription-payment-method-update-email` | Ask Prive to email the subscription's subscriber a payment method reset request. | [Tool](/guides/tools/customize-tools) |
+| `test-webhook` | Request a test of an existing webhook registration. | [Tool](/guides/tools/customize-tools) |
+| `update-one-time-add-on` | Replace the variant and quantity of an existing one-time add-on. | [Tool](/guides/tools/customize-tools) |
+| `update-subscriber` | Partially update a subscriber's name, email or phone fields, preserving omitted editable fields through a read-and-merge. | [Tool](/guides/tools/customize-tools) |
+| `update-subscription-cadence` | Update a subscription's billing and delivery cadences and matching line cadences. Lines without matching cadences are left unchanged by Prive. | [Tool](/guides/tools/customize-tools) |
+| `update-subscription-custom-attributes` | Merge or replace subscription custom attributes, with an explicit choice to retain or discard unmentioned keys. | [Tool](/guides/tools/customize-tools) |
+| `update-subscription-delivery-address` | Replace the editable delivery address and contact fields of a subscription. | [Tool](/guides/tools/customize-tools) |
+| `update-subscription-line-custom-attributes` | Merge custom attributes into a subscription line or replace its complete attribute set, including clearing it. | [Tool](/guides/tools/customize-tools) |
+| `update-subscription-line-price` | Replace the current price value of an existing subscription line. | [Tool](/guides/tools/customize-tools) |
+| `update-subscription-line-quantity` | Replace the quantity on an existing subscription line with a value of at least one. | [Tool](/guides/tools/customize-tools) |
+| `update-subscription-line-schedule` | Replace the delivery interval and initial skipped-order offset on an existing subscription-line schedule. | [Tool](/guides/tools/customize-tools) |
+| `update-subscription-line-variant` | Replace a subscription line's product variant, optionally selecting a different subscription-offer option. | [Tool](/guides/tools/customize-tools) |
+| `update-subscription-next-billing-and-delivery-dates` | Reschedule a subscription's next billing and delivery instants, optionally recording a pause-related change and an anchor value. | [Tool](/guides/tools/customize-tools) |
+| `update-subscription-offer-option` | Select a Prive offer option for an existing subscription. | [Tool](/guides/tools/customize-tools) |
+| `update-subscription-payment-method` | Select an existing Shopify payment method for a subscription. | [Tool](/guides/tools/customize-tools) |
+| `update-subscription-shipping-option` | Change a subscription's shipping option and fixed shipping price in its contract currency. | [Tool](/guides/tools/customize-tools) |
+| `update-subscription-status` | Change a subscription to an explicit lifecycle status, including pausing, activating, cancelling, expiring or marking it failed. | [Tool](/guides/tools/customize-tools) |
+| `update-upcoming-order-skip-status` | Skip or unskip a projected upcoming subscription order. Merchant automations can also affect other upcoming orders. | [Tool](/guides/tools/customize-tools) |

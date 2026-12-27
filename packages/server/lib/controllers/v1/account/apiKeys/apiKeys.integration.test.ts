@@ -23,6 +23,28 @@ describe('Account API keys endpoints', () => {
         shouldBeProtected(res);
     });
 
+    it('should create an account key with an IP allowlist only when the plan has the feature', async () => {
+        const create = async (plan: { has_api_key_ip_allowlist: boolean }) => {
+            const { user } = await seeders.seedAccountEnvAndUser({ plan });
+            const session = await authenticateUser(api, user);
+            return await api.fetch('/api/v1/account/api-keys', {
+                method: 'POST',
+                body: { display_name: 'Restricted', allowed_ips: ['203.0.113.7'] },
+                session
+            });
+        };
+
+        const created = await create({ has_api_key_ip_allowlist: true });
+        expect(created.res.status).toBe(200);
+        isSuccess(created.json);
+        expect(created.json.data.allowed_ips).toEqual(['203.0.113.7']);
+
+        const rejected = await create({ has_api_key_ip_allowlist: false });
+        expect(rejected.res.status).toBe(403);
+        isError(rejected.json);
+        expect(rejected.json.error.code).toBe('feature_disabled');
+    });
+
     it('should create and list a readable full-access account key', async () => {
         const { apiKey: environmentApiKey, user } = await seeders.seedAccountEnvAndUser();
         const session = await authenticateUser(api, user);
@@ -56,6 +78,7 @@ describe('Account API keys endpoints', () => {
             scopes: ['account:*'],
             secret: createdKey.secret,
             last_used_at: null,
+            allowed_ips: [],
             created_at: createdKey.created_at
         });
         expect(list.json.data.some((key) => key.id === environmentApiKey.id)).toBe(false);

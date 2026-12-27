@@ -287,7 +287,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/wappalyzer/syncs/sync-lead-lists/2358bc284b1183ae28542832b72a3e865a7db795c63ec77863b057a5dcd0bd76.cjs",
+                "ts": "templates-zero/wappalyzer/syncs/sync-lead-lists/2358bc284b1183ae28542832b72a3e865a7db795c63ec77863b057a5dcd0bd76.ts"
+            }
         },
         {
             "type": "sync",
@@ -375,7 +379,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/wappalyzer/syncs/sync-suppression-lists/832b0ee99dde53bc5ac373c5870dfffdd7be6e3c5e05c0685d6a356e79890484.cjs",
+                "ts": "templates-zero/wappalyzer/syncs/sync-suppression-lists/832b0ee99dde53bc5ac373c5870dfffdd7be6e3c5e05c0685d6a356e79890484.ts"
+            }
         }
     ],
     "onEventScripts": {

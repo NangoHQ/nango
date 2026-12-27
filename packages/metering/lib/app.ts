@@ -3,10 +3,10 @@ import './tracer.js';
 import * as cron from 'node-cron';
 
 import { auditClickhouseClient, ClickhouseAuditStore, migrate as migrateAudit } from '@nangohq/audit';
-import { destroy as destroyFeatureFlags, initialize as initializeFeatureFlags } from '@nangohq/feature-flags';
+import { destroy as destroyFeatureFlags, getFlags, initialize as initializeFeatureFlags } from '@nangohq/feature-flags';
 import { DefaultTransport } from '@nangohq/pubsub';
 import { Clickhouse, getUsageTracker, migrate as migrateUsage } from '@nangohq/usage';
-import { AUDIT_CONSUMER_WRITE_TIMEOUT_FRACTION_OF_VISIBILITY, metrics, once, report } from '@nangohq/utils';
+import { AUDIT_CONSUMER_WRITE_TIMEOUT_FRACTION_OF_VISIBILITY, clickhouseMirror, metrics, once, report } from '@nangohq/utils';
 
 import { billingEventsS3DLQMonitorCron } from './crons/billingEventsS3DLQMonitor.js';
 import { billingEventsS3ExportCron } from './crons/billingEventsS3Export.js';
@@ -71,17 +71,18 @@ try {
     const auditQueueUrl = envs.NANGO_PUBSUB_SNS_SQS_CONFIG.queueUrls?.['audit:audit'];
     // Audit events only reach SQS when the publisher targets SNS, which is the `sns-sqs` transport alone —
     // under `activemq` or `migration` the producer publishes to ActiveMQ, so there would be nothing to poll.
+    const auditWriteTimeoutMs = Math.floor(envs.NANGO_AUDIT_CONSUMER_VISIBILITY_TIMEOUT_SECONDS * 1000 * AUDIT_CONSUMER_WRITE_TIMEOUT_FRACTION_OF_VISIBILITY);
     const auditProc =
         envs.NANGO_PUBSUB_TRANSPORT === 'sns-sqs' && envs.CLICKHOUSE_URL && auditQueueUrl
             ? new AuditProcessor({
                   queueUrl: auditQueueUrl,
-                  store: new ClickhouseAuditStore(
-                      auditClickhouseClient(envs.CLICKHOUSE_URL, {
-                          requestTimeoutMs: Math.floor(
-                              envs.NANGO_AUDIT_CONSUMER_VISIBILITY_TIMEOUT_SECONDS * 1000 * AUDIT_CONSUMER_WRITE_TIMEOUT_FRACTION_OF_VISIBILITY
-                          )
-                      })
-                  ),
+                  store: new ClickhouseAuditStore(auditClickhouseClient(envs.CLICKHOUSE_URL, { requestTimeoutMs: auditWriteTimeoutMs }), {
+                      mirror: clickhouseMirror(
+                          envs.CLICKHOUSE_MIRROR_URL,
+                          (url) => auditClickhouseClient(url, { requestTimeoutMs: auditWriteTimeoutMs }),
+                          () => getFlags().isClickhouseMirrorEnabled()
+                      )
+                  }),
                   concurrency: envs.NANGO_AUDIT_CONSUMER_CONCURRENCY,
                   maxMessages: envs.NANGO_AUDIT_CONSUMER_MAX_MESSAGES,
                   waitTimeSeconds: envs.NANGO_AUDIT_CONSUMER_WAIT_TIME_SECONDS,

@@ -21,7 +21,7 @@ This guide will walk you through generating and finding these credentials within
 ### Step 1: Finding your Tenant ID
 
 1. Your Tenant ID can be found in the **Tenant ID** field on the [Overview page](https://aad.portal.azure.com/#view/Microsoft_AAD_IAM/ActiveDirectoryMenuBlade/~/Overview) within your Azure account.
-<img src="/integrations/all/microsoft-business-central/tenant_id.png" />
+<img src="/api-integrations/microsoft-business-central/tenant_id.png" />
 
 ### Step 2: Finding your Environment URL
 
@@ -31,21 +31,21 @@ Sign in to your Finance and Operations environment, then copy its domain from th
 
 1. Navigate to the [Azure portal home page](https://portal.azure.com/#home) and sign in using the credentials of an administrator.
 2. Select **App registrations**.
-<img src="/integrations/all/microsoft-business-central/app_registration.png" />
+<img src="/api-integrations/microsoft-business-central/app_registration.png" />
 3. Select **New registration**.
-<img src="/integrations/all/microsoft-business-central/new_registration.png" />
+<img src="/api-integrations/microsoft-business-central/new_registration.png" />
 4. In the **Register an application** section, enter a meaningful application name to display to users. Select who can use this application based on your environment and click **Register**.
-<img src="/integrations/all/sharepoint-online-oauth2-cc/register_new_app.png" />
+<img src="/api-integrations/sharepoint-online-oauth2-cc/register_new_app.png" />
 5. Once you have registered your application, your **Client ID** will be displayed in the **Application (client) ID** field within the **Essentials**.
-<img src="/integrations/all/sharepoint-online-oauth2-cc/client_id.png" />
+<img src="/api-integrations/sharepoint-online-oauth2-cc/client_id.png" />
 
 ### Step 4: Generating your Client Secret
 
 1. After registering a new app in the [step above](#step-3-generating-your-client-id), navigate to **Certificates & secrets** under **Manage**, and click **New client secret**.
 2. A pop-up modal will appear, prompting you to enter your secret's **Description** and **Expires** values. Fill these then click on **Add**.
-<img src="/integrations/all/sharepoint-online-oauth2-cc/client_secret.png" />
+<img src="/api-integrations/sharepoint-online-oauth2-cc/client_secret.png" />
 3. Once completed, your **Client Secret** will be generated. This value can be found in the **Value** field within the **Client Secrets** table.
-<img src="/integrations/all/sharepoint-online-oauth2-cc/gen_client_secret.png" />
+<img src="/api-integrations/sharepoint-online-oauth2-cc/gen_client_secret.png" />
 4. After generating the **Client Secret**, you must grant the registered application the necessary permissions. Navigate to **API permissions**, select **Add a permission**, select **APIs my organization uses**, and search for **Microsoft Dynamics ERP** (app ID URI `Microsoft.ERP`).
 5. From the displayed list, choose **Application permissions** (not Delegated permissions — there is no signed-in user in this flow), select the required permissions, click **Add permissions**, then select **Grant admin consent for [tenant]**.
 <img src="/api-integrations/microsoft-dynamics-365-finance-and-operations-cc/permissions.png" />

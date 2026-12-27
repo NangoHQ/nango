@@ -2,6 +2,7 @@ import type { Principal } from '@nangohq/authz';
 import type {
     AgentSession,
     ApiKeyPrincipal,
+    AuthModeType,
     ConnectSession,
     DBAPISecret,
     DBEnvironment,
@@ -62,6 +63,9 @@ export interface RequestLocals {
     sandboxTokenDryrunId?: string;
     sandboxTokenDeploymentId?: string;
     analyticsSessionId?: string;
+
+    oauthAttempt?: { account: DBTeam; environment: DBEnvironment; providerConfigKey: string; authMode: AuthModeType; isConnectSession: boolean };
+    authOutcome?: { isSuccess: boolean; errorCode?: string };
 }
 
 /** RequestLocals with a full environment. Task-token routes must not use this: they have no secrets. */

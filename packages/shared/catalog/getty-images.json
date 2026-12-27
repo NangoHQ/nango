@@ -66,7 +66,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/getty-images/syncs/sync-asset-change-channels/212658d9cca6372954ed2e093850f398cab77663b4d0c4cdc0e9bf9c53510c93.cjs",
+                "ts": "templates-zero/getty-images/syncs/sync-asset-change-channels/212658d9cca6372954ed2e093850f398cab77663b4d0c4cdc0e9bf9c53510c93.ts"
+            }
         },
         {
             "type": "sync",
@@ -162,7 +166,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/getty-images/syncs/sync-asset-changes/b6bc00c35cd879cae144624f2c150a75ab9a8748715ebb13df05d717b1521806.cjs",
+                "ts": "templates-zero/getty-images/syncs/sync-asset-changes/b6bc00c35cd879cae144624f2c150a75ab9a8748715ebb13df05d717b1521806.ts"
+            }
         },
         {
             "type": "sync",
@@ -430,7 +438,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/getty-images/syncs/sync-boards/b747abd5bdc19d86612fdb7ecba00205828b65ba8d5eb65deddec78a67494c95.cjs",
+                "ts": "templates-zero/getty-images/syncs/sync-boards/b747abd5bdc19d86612fdb7ecba00205828b65ba8d5eb65deddec78a67494c95.ts"
+            }
         },
         {
             "type": "sync",
@@ -512,7 +524,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/getty-images/syncs/sync-collections/c1aa60b3622f11c49fa5da5484c97585f1607ced32120ecc9bcaaa22bbd9dcb2.cjs",
+                "ts": "templates-zero/getty-images/syncs/sync-collections/c1aa60b3622f11c49fa5da5484c97585f1607ced32120ecc9bcaaa22bbd9dcb2.ts"
+            }
         },
         {
             "type": "sync",
@@ -572,7 +588,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/getty-images/syncs/sync-countries/489e4a7ed0bec0004987ff2c0e1f080a65be93fc13ab6e1f973f2aa739516d70.cjs",
+                "ts": "templates-zero/getty-images/syncs/sync-countries/489e4a7ed0bec0004987ff2c0e1f080a65be93fc13ab6e1f973f2aa739516d70.ts"
+            }
         },
         {
             "type": "sync",
@@ -793,7 +813,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/getty-images/syncs/sync-downloads/6d3c4803bc2c52fec1b967b85187fa770826ee2da3bf8d228c6f41a3c378473a.cjs",
+                "ts": "templates-zero/getty-images/syncs/sync-downloads/6d3c4803bc2c52fec1b967b85187fa770826ee2da3bf8d228c6f41a3c378473a.ts"
+            }
         },
         {
             "type": "sync",
@@ -889,7 +913,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/getty-images/syncs/sync-events/c4ded8b63c77d41b5cd8123a18fa50667e5134aa5bc49b73e6721d667579645c.cjs",
+                "ts": "templates-zero/getty-images/syncs/sync-events/c4ded8b63c77d41b5cd8123a18fa50667e5134aa5bc49b73e6721d667579645c.ts"
+            }
         },
         {
             "type": "sync",
@@ -981,7 +1009,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/getty-images/syncs/sync-file-registrations/246f80e85ed1620224a9b44e2aef10fcc5fb9abafde61946e9d3c04685878828.cjs",
+                "ts": "templates-zero/getty-images/syncs/sync-file-registrations/246f80e85ed1620224a9b44e2aef10fcc5fb9abafde61946e9d3c04685878828.ts"
+            }
         },
         {
             "type": "sync",
@@ -1259,7 +1291,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/getty-images/syncs/sync-generation-history/604500920247fb7bfd11f4c172d7a09b08b16ec41ccb2e2c1c1e39d772c98db4.cjs",
+                "ts": "templates-zero/getty-images/syncs/sync-generation-history/604500920247fb7bfd11f4c172d7a09b08b16ec41ccb2e2c1c1e39d772c98db4.ts"
+            }
         },
         {
             "type": "sync",
@@ -1396,7 +1432,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/getty-images/syncs/sync-images/e34ae43fcda8a20814750599437bc5e5518f7416eb5e7b3276ca31c2aff6b79a.cjs",
+                "ts": "templates-zero/getty-images/syncs/sync-images/e34ae43fcda8a20814750599437bc5e5518f7416eb5e7b3276ca31c2aff6b79a.ts"
+            }
         },
         {
             "type": "sync",
@@ -1475,7 +1515,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/getty-images/syncs/sync-orders/de68671b1822de7040fb7de0dcb84a1759e4fca884a010fa92c89aad8a37ef68.cjs",
+                "ts": "templates-zero/getty-images/syncs/sync-orders/de68671b1822de7040fb7de0dcb84a1759e4fca884a010fa92c89aad8a37ef68.ts"
+            }
         },
         {
             "type": "sync",
@@ -1579,7 +1623,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/getty-images/syncs/sync-products/2b843371a8dabd4a03169d67dba79d2e8fc2a4a9b3efd2f5374be04d1b9250b2.cjs",
+                "ts": "templates-zero/getty-images/syncs/sync-products/2b843371a8dabd4a03169d67dba79d2e8fc2a4a9b3efd2f5374be04d1b9250b2.ts"
+            }
         },
         {
             "type": "sync",
@@ -1680,7 +1728,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/getty-images/syncs/sync-purchased-assets/5f36a4096f9d5b9320767592cb462147c94240bad5a3c255c9edbb5ff8336b85.cjs",
+                "ts": "templates-zero/getty-images/syncs/sync-purchased-assets/5f36a4096f9d5b9320767592cb462147c94240bad5a3c255c9edbb5ff8336b85.ts"
+            }
         },
         {
             "type": "sync",
@@ -2011,7 +2063,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/getty-images/syncs/sync-selected-videos/2616e59612fc36c926f4d3c16193ae9a027773cc894601ee22002b899ba2fda8.cjs",
+                "ts": "templates-zero/getty-images/syncs/sync-selected-videos/2616e59612fc36c926f4d3c16193ae9a027773cc894601ee22002b899ba2fda8.ts"
+            }
         },
         {
             "type": "sync",
@@ -2140,7 +2196,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/getty-images/syncs/sync-videos/d7805faf2fa0063e629d31e7af5fcc99b794e8eb62ab47a8d03a286539fe01fa.cjs",
+                "ts": "templates-zero/getty-images/syncs/sync-videos/d7805faf2fa0063e629d31e7af5fcc99b794e8eb62ab47a8d03a286539fe01fa.ts"
+            }
         }
     ],
     "onEventScripts": {

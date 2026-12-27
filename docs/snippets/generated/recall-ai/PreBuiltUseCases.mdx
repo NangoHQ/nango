@@ -1,3 +1,121 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-bots` | Make workspace bot records available with their names, join times, application metadata, lifecycle diagnostics, and associated recording identifiers. | [Sync](/guides/syncs/sync-functions) |
+| `sync-calendar-events` | Sync calendar events accessible through Recall calendar connections, including removed-event state, original source data, meeting information, and bot associations. Coverage is a limited moving calendar window, not a full historical archive. | [Sync](/guides/syncs/sync-functions) |
+| `sync-calendars` | Make available Recall calendar connection identity, source platform, connection status and history, without replicating OAuth secrets. | [Sync](/guides/syncs/sync-functions) |
+| `sync-desktop-sdk-uploads` | A dataset of Desktop SDK upload lifecycle records, custom metadata, creation and state timestamps, and associated recording IDs. SDK authorization tokens are excluded. | [Sync](/guides/syncs/sync-functions) |
+| `sync-google-login-groups` | Make available Google login group identity, sign-in policy and member login references without replicating member credentials. | [Sync](/guides/syncs/sync-functions) |
+| `sync-google-logins` | Make available Google signed-in bot login identity, group membership, certificate and round-robin eligibility without replicating private signing keys. | [Sync](/guides/syncs/sync-functions) |
+| `sync-meeting-direct-connects` | A dataset of Meeting Direct Connect records with lifecycle status, source identifiers, custom metadata and associated recording IDs, excluding source credentials. | [Sync](/guides/syncs/sync-functions) |
+| `sync-meeting-metadata-artifacts` | A dataset of captured meeting metadata artifacts with titles, Zoom meeting identifiers, parent recording metadata, custom metadata, and processing status. | [Sync](/guides/syncs/sync-functions) |
+| `sync-mixed-audio-artifacts` | Maintain a replicated collection of mixed audio artifact records, including recording references, processing status, metadata, format, and provider download links. Audio bytes are not part of this dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-mixed-video-artifacts` | Make mixed video artifact records available with recording context, lifecycle status, metadata, format, and download links, not video bytes. | [Sync](/guides/syncs/sync-functions) |
+| `sync-participant-events-artifacts` | A dataset of participant events artifacts, status, custom metadata, parent recording references, and current download links for participants, events, and speaker timelines. | [Sync](/guides/syncs/sync-functions) |
+| `sync-realtime-endpoints` | A dataset of existing recording realtime endpoints with destination, event names, status, custom metadata, and recording references. Contains no subscription registration interface. | [Sync](/guides/syncs/sync-functions) |
+| `sync-recordings` | A dataset of recording lifecycle records with capture timestamps, expiration, custom metadata, source IDs, realtime endpoint IDs, and media shortcut summaries. | [Sync](/guides/syncs/sync-functions) |
+| `sync-separate-audio-artifacts` | Maintain a replicated collection of participant-separated audio artifact records with recording references, status, metadata, format, and provider links to audio parts. Individual parts and audio bytes are not records in this dataset. Download links expire and are refreshed on subsequent scans. | [Sync](/guides/syncs/sync-functions) |
+| `sync-separate-video-artifacts` | Make participant-separated video artifact records available with recording context, status, metadata, format, and parts-manifest links, not video bytes. | [Sync](/guides/syncs/sync-functions) |
+| `sync-transcript-artifacts` | Make transcript artifact metadata, lifecycle status, source recording context, and download links available as a replicated dataset. Transcript text and provider-source files are not embedded. | [Sync](/guides/syncs/sync-functions) |
+| `sync-zoom-oauth-apps` | Make Recall's Zoom OAuth app registration identities, authorization levels, and webhook validation state available as a dataset. Client and webhook secrets are excluded. | [Sync](/guides/syncs/sync-functions) |
+| `sync-zoom-oauth-credentials` | Make the workspace's Zoom OAuth credential metadata, health, Zoom identities and meeting synchronization status available as a replicated dataset. Authorization codes and access tokens are not included. | [Sync](/guides/syncs/sync-functions) |
+| `cancel-scheduled-bot` | Cancel a scheduled bot before it is dispatched by deleting its scheduled bot record. | [Tool](/guides/tools/customize-tools) |
+| `create-bot` | Create a bot to join a meeting now or at a scheduled instant, with recording, platform access, chat, leave, and media-output choices. | [Tool](/guides/tools/customize-tools) |
+| `create-calendar` | Create a Recall calendar connection using credentials for a Google Calendar or Microsoft Outlook account. This creates an integration resource, not a new calendar at Google or Microsoft. | [Tool](/guides/tools/customize-tools) |
+| `create-desktop-sdk-upload` | Prepare a Desktop SDK upload token and placeholder recording with selected capture outputs and retention. Does not start audio/video capture or register external notifications. | [Tool](/guides/tools/customize-tools) |
+| `create-google-login` | Create a Google signed-in bot login in a login group using an existing Google Workspace account and SSO signing material. | [Tool](/guides/tools/customize-tools) |
+| `create-google-login-group` | Create a group that controls when bots use Google sign-in and holds the Google logins available for selection. | [Tool](/guides/tools/customize-tools) |
+| `create-meeting-direct-connect` | Create a Meeting Direct Connect for Zoom RTMS or Google Meet Media API capture, with selected recording outputs and retention. Does not configure external realtime notification endpoints. | [Tool](/guides/tools/customize-tools) |
+| `create-transcript-artifact` | Submit a completed recording for asynchronous transcription, including re-transcription with a selected provider. Returns the transcript artifact immediately, not a completed transcript or delivery guarantee. | [Tool](/guides/tools/customize-tools) |
+| `create-zoom-oauth-app` | Create a Recall registration for an existing Zoom OAuth app using its authorization level and credentials. This does not create a Zoom Marketplace app or register notification delivery. | [Tool](/guides/tools/customize-tools) |
+| `create-zoom-oauth-credential` | Create a Zoom OAuth credential for an existing Zoom OAuth app, using Recall-managed authorization data or a customer-managed access-token callback. | [Tool](/guides/tools/customize-tools) |
+| `delete-bot-media` | Irreversibly delete all recording media stored by Recall for a completed bot. | [Tool](/guides/tools/customize-tools) |
+| `delete-calendar` | Delete and disconnect a Recall calendar connection, making its Recall calendar and event records unqueryable and cleaning up future scheduled bot associations. | [Tool](/guides/tools/customize-tools) |
+| `delete-google-login` | Delete a Recall Google login resource so it is no longer available as a configured bot login. This does not delete the Google account. | [Tool](/guides/tools/customize-tools) |
+| `delete-google-login-group` | Delete a Recall Google login group. Deletion may affect member login configuration and future bots using that group; no restore is documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-meeting-metadata-artifact` | Delete one captured meeting metadata artifact. No restore capability is offered. | [Tool](/guides/tools/customize-tools) |
+| `delete-mixed-audio-artifact` | Delete one mixed audio artifact. The provider does not document a restoration guarantee or the timing of underlying content removal. | [Tool](/guides/tools/customize-tools) |
+| `delete-mixed-video-artifact` | Delete a mixed video artifact. Recovery is not documented; this is not a recoverable trash action. | [Tool](/guides/tools/customize-tools) |
+| `delete-participant-events-artifact` | Delete one participant events artifact rather than an individual event or participant. No restore capability is offered. | [Tool](/guides/tools/customize-tools) |
+| `delete-recording` | Permanently delete a recording and its associated Recall recording media, including backups. Does not delete third-party transcription-provider data or data governed by separate retention policies. | [Tool](/guides/tools/customize-tools) |
+| `delete-separate-audio-artifact` | Delete one participant-separated audio artifact. Restoration, physical-erasure timing, and individual part-removal timing are not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-separate-video-artifact` | Delete a participant-separated video artifact. Recovery is not documented; this is not a recoverable trash action. | [Tool](/guides/tools/customize-tools) |
+| `delete-transcript-artifact` | Delete one transcript artifact. Recovery is not established; do not treat this as a recoverable trash operation. | [Tool](/guides/tools/customize-tools) |
+| `delete-zoom-oauth-app` | Delete a Zoom OAuth app registration from Recall. This can disrupt dependent Zoom integrations; recovery and cascading effects are not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-zoom-oauth-credential` | Delete a Zoom OAuth credential from Recall. No restore operation is documented; the effects on existing meetings and Zoom-side authorization are not specified. | [Tool](/guides/tools/customize-tools) |
+| `get-billing-usage` | Get total bot usage in seconds for the connected workspace over optional exact timestamp bounds. Usage attribution can vary by range and billing-provider availability, so the result is not an invoice or a guaranteed final billed amount. | [Tool](/guides/tools/customize-tools) |
+| `get-bot` | Get a bot's display information, meeting identity, lifecycle diagnostics, recording summaries, and media references. | [Tool](/guides/tools/customize-tools) |
+| `get-calendar` | Get one Recall calendar connection's state and history without exposing its secrets. | [Tool](/guides/tools/customize-tools) |
+| `get-calendar-access-token` | Obtain the sensitive OAuth access token for the source account behind a Recall calendar connection, with its expiration instant. | [Tool](/guides/tools/customize-tools) |
+| `get-calendar-event` | Get a calendar event's source data, meeting information, and bot associations by Recall event ID. | [Tool](/guides/tools/customize-tools) |
+| `get-desktop-sdk-upload` | Get a Desktop SDK upload's current state, token, metadata, and associated recording ID. | [Tool](/guides/tools/customize-tools) |
+| `get-google-login` | Get a Google signed-in bot login's configuration without exposing its private signing key. | [Tool](/guides/tools/customize-tools) |
+| `get-google-login-group` | Get a Google login group's sign-in policy and member login identifiers. | [Tool](/guides/tools/customize-tools) |
+| `get-meeting-direct-connect` | Get one direct meeting media connection's current state, source identifiers, metadata, and associated recording IDs. | [Tool](/guides/tools/customize-tools) |
+| `get-meeting-metadata-artifact` | Get the captured title, Zoom metadata, processing status, and custom metadata of one meeting metadata artifact. | [Tool](/guides/tools/customize-tools) |
+| `get-mixed-audio-artifact` | Get the current state, metadata, recording reference, and download link for one mixed audio artifact. | [Tool](/guides/tools/customize-tools) |
+| `get-mixed-video-artifact` | Get one mixed video artifact's current status, metadata, recording context, and file link. | [Tool](/guides/tools/customize-tools) |
+| `get-participant-events-artifact` | Get one participant events artifact, its status, metadata, and download links. | [Tool](/guides/tools/customize-tools) |
+| `get-realtime-endpoint` | Inspect one existing realtime endpoint and its current configuration and status without registering or renewing delivery. | [Tool](/guides/tools/customize-tools) |
+| `get-recording` | Get one recording's lifecycle state, source IDs, timestamps, custom metadata, and media shortcut availability. | [Tool](/guides/tools/customize-tools) |
+| `get-separate-audio-artifact` | Get the current participant-separated audio artifact record, including its status, metadata, recording reference, and link to all audio parts. | [Tool](/guides/tools/customize-tools) |
+| `get-separate-video-artifact` | Get a participant-separated video artifact's status, metadata, recording context, format, and parts-manifest link. | [Tool](/guides/tools/customize-tools) |
+| `get-transcript-artifact` | Get a transcript artifact's status, recording context, metadata, and transcript download links. | [Tool](/guides/tools/customize-tools) |
+| `get-zoom-oauth-app` | Get one Zoom OAuth app registration stored in Recall, including its client and webhook secrets and validation state. | [Tool](/guides/tools/customize-tools) |
+| `get-zoom-oauth-credential` | Get a Zoom OAuth credential's health, linked Zoom identities, and meeting synchronization status. | [Tool](/guides/tools/customize-tools) |
+| `get-zoom-oauth-credential-access-token` | Get the access token and expiration instant for a Zoom OAuth credential. The result contains a secret suitable for authorized Zoom API use. | [Tool](/guides/tools/customize-tools) |
+| `list-bots` | List one page of bots in the connected workspace, optionally filtered by meeting, scheduled join dates, platform, status, or metadata. | [Tool](/guides/tools/customize-tools) |
+| `list-calendar-events` | List one page of events in a connected calendar, including meeting details and associated bots. | [Tool](/guides/tools/customize-tools) |
+| `list-calendars` | List one page of Recall calendar connections and their connection state, without returning credentials. | [Tool](/guides/tools/customize-tools) |
+| `list-desktop-sdk-uploads` | List one page of Desktop SDK uploads with capture/upload status, associated recording IDs, metadata, and SDK tokens. | [Tool](/guides/tools/customize-tools) |
+| `list-google-login-groups` | List one page of Google login groups with sign-in policy and member login identifiers. | [Tool](/guides/tools/customize-tools) |
+| `list-google-logins` | List one page of Google signed-in bot logins with account identity, group membership and round-robin eligibility, without private keys. | [Tool](/guides/tools/customize-tools) |
+| `list-meeting-direct-connects` | List existing Meeting Direct Connects with source identifiers, lifecycle state, metadata, and associated recording IDs. | [Tool](/guides/tools/customize-tools) |
+| `list-meeting-metadata-artifacts` | List one page of captured meeting metadata artifacts, optionally restricted to a recording, creation interval, or processing state. | [Tool](/guides/tools/customize-tools) |
+| `list-mixed-audio-artifacts` | List one page of mixed audio artifacts, optionally restricted by recording, creation-time bounds, or processing status. | [Tool](/guides/tools/customize-tools) |
+| `list-mixed-video-artifacts` | List one page of mixed video artifacts with processing status, recording context, metadata, and download links. | [Tool](/guides/tools/customize-tools) |
+| `list-participant-events-artifacts` | List one page of participant events artifacts and their participant, event, and speaker-timeline download links. | [Tool](/guides/tools/customize-tools) |
+| `list-realtime-endpoints` | Inspect one page of existing recording realtime endpoints, their destination, event types, status, and metadata. Does not register or renew subscriptions. | [Tool](/guides/tools/customize-tools) |
+| `list-recordings` | List one page of recordings with lifecycle status, source references, timestamps, and available media shortcuts. | [Tool](/guides/tools/customize-tools) |
+| `list-separate-audio-artifacts` | List one page of participant-separated audio artifacts, optionally filtered by recording, creation time, or processing status. | [Tool](/guides/tools/customize-tools) |
+| `list-separate-video-artifacts` | List one page of participant-separated video artifacts, optionally by recording, status, or creation interval. | [Tool](/guides/tools/customize-tools) |
+| `list-transcript-artifacts` | List one page of transcript artifacts, optionally restricted to a recording, creation interval, or processing status. | [Tool](/guides/tools/customize-tools) |
+| `list-zoom-meeting-credential-mappings` | List one page of Zoom meeting-to-OAuth-credential mappings used to select credentials for automatic join-token retrieval. | [Tool](/guides/tools/customize-tools) |
+| `list-zoom-oauth-app-logs` | List one page of Zoom OAuth app warning and error log messages for troubleshooting. | [Tool](/guides/tools/customize-tools) |
+| `list-zoom-oauth-apps` | List one page of Zoom OAuth app registrations stored in Recall, including identity and webhook validation state but not secrets. | [Tool](/guides/tools/customize-tools) |
+| `list-zoom-oauth-credential-logs` | List one page of Zoom OAuth credential warnings and errors for debugging, optionally filtered by credential and creation time. | [Tool](/guides/tools/customize-tools) |
+| `list-zoom-oauth-credentials` | List one page of Zoom OAuth credentials, optionally filtered by app, Zoom identity, health, synchronization state, and creation time. | [Tool](/guides/tools/customize-tools) |
+| `pause-bot-recording` | Pause the bot's current recording while leaving the bot in the meeting. | [Tool](/guides/tools/customize-tools) |
+| `pin-bot-participant` | Pin a participant's video for the bot's separate H.264 video stream. | [Tool](/guides/tools/customize-tools) |
+| `play-bot-audio` | Play a short prerecorded MP3 clip into a bot's live meeting, such as an alert or consent notice. | [Tool](/guides/tools/customize-tools) |
+| `reconnect-calendar` | Request reconnection of an existing disconnected calendar using its stored credentials. | [Tool](/guides/tools/customize-tools) |
+| `remove-bot-from-calendar-event` | Remove the scheduling link between a calendar event and its bot. A shared bot is retained for other linked events; an unshared scheduled bot is deleted. | [Tool](/guides/tools/customize-tools) |
+| `remove-bot-from-call` | Irreversibly remove an active bot from its meeting. | [Tool](/guides/tools/customize-tools) |
+| `resume-bot-recording` | Resume a bot's paused recording rather than start or restart a recording. | [Tool](/guides/tools/customize-tools) |
+| `revalidate-zoom-oauth-credential` | Manually check a Zoom OAuth credential's validity and allow Recall to re-enable it if functional, including credentials disabled after repeated errors. | [Tool](/guides/tools/customize-tools) |
+| `schedule-bot-for-calendar-event` | Schedule or replace the bot configuration for a calendar event, with an explicit workspace-scoped deduplication key. Returns bot associations, not a guarantee of meeting attendance or recording. | [Tool](/guides/tools/customize-tools) |
+| `send-bot-chat-message` | Send ordinary text into the bot's meeting chat with a chosen recipient and optional pinning. | [Tool](/guides/tools/customize-tools) |
+| `start-bot-media` | Start outputting a webpage's audio and video into a meeting through the bot's camera, screenshare, or both. | [Tool](/guides/tools/customize-tools) |
+| `start-bot-recording` | Start recording the bot's meeting, restarting the current recording if one is already in progress. Supplied recording configuration overrides the bot's prior configuration moving forward. | [Tool](/guides/tools/customize-tools) |
+| `start-bot-screenshare` | Start the bot's screenshare using an exact JPEG image. | [Tool](/guides/tools/customize-tools) |
+| `start-bot-video` | Output a static JPEG image as the bot's camera video. | [Tool](/guides/tools/customize-tools) |
+| `stop-bot-media` | Stop webpage media output on explicitly selected camera or screenshare channels. | [Tool](/guides/tools/customize-tools) |
+| `stop-bot-recording` | End the bot's current recording without removing the bot or deleting captured media. | [Tool](/guides/tools/customize-tools) |
+| `stop-bot-video` | Stop the bot's static camera video output without removing it from the meeting. | [Tool](/guides/tools/customize-tools) |
+| `sync-zoom-oauth-credential-meetings` | Request an asynchronous resync of meetings accessible through a Zoom OAuth credential for debugging. Returns acknowledgment without waiting for the meeting resync to finish. | [Tool](/guides/tools/customize-tools) |
+| `unpin-bot-participant` | Clear the bot's current participant video pin for its separate H.264 stream. | [Tool](/guides/tools/customize-tools) |
+| `update-calendar` | Partially update a Recall calendar connection, including credential rotation and metadata replacement. | [Tool](/guides/tools/customize-tools) |
+| `update-google-login` | Partially modify or completely replace a Google login's account, group, SSO material and round-robin eligibility. | [Tool](/guides/tools/customize-tools) |
+| `update-google-login-group` | Partially modify or completely replace a Google login group's name and sign-in policy without changing its identity or directly editing membership. | [Tool](/guides/tools/customize-tools) |
+| `update-meeting-metadata-artifact` | Replace the custom metadata map on a meeting metadata artifact. Does not edit the captured meeting title or Zoom data. | [Tool](/guides/tools/customize-tools) |
+| `update-mixed-audio-artifact` | Replace the custom metadata of one mixed audio artifact without changing its audio format, content, or parent recording. | [Tool](/guides/tools/customize-tools) |
+| `update-mixed-video-artifact` | Replace a mixed video artifact's metadata without changing video content or its source recording. | [Tool](/guides/tools/customize-tools) |
+| `update-participant-events-artifact` | Replace custom metadata on a participant events artifact without editing participants, events, or speaker-timeline content. | [Tool](/guides/tools/customize-tools) |
+| `update-realtime-endpoint` | Replace the custom metadata map of an existing realtime endpoint. Does not create, renew, redirect, or change event delivery subscriptions. | [Tool](/guides/tools/customize-tools) |
+| `update-recording` | Replace a recording's custom metadata. Does not change media, capture lifecycle, retention, or timestamps. | [Tool](/guides/tools/customize-tools) |
+| `update-scheduled-bot` | Partially modify a scheduled bot before dispatch, including its meeting, join time, name, metadata, recording policy, chat, platform access, and output settings. Calendar V2 bots must be changed through their calendar-event scheduling workflow instead. | [Tool](/guides/tools/customize-tools) |
+| `update-separate-audio-artifact` | Replace a participant-separated audio artifact's custom metadata without changing its audio parts, format, or parent recording. | [Tool](/guides/tools/customize-tools) |
+| `update-separate-video-artifact` | Replace a participant-separated video artifact's metadata without changing its video parts, format, or source recording. | [Tool](/guides/tools/customize-tools) |
+| `update-transcript-artifact` | Replace a transcript artifact's metadata without editing its transcript text, provider settings, or recording. | [Tool](/guides/tools/customize-tools) |
+| `update-zoom-oauth-app` | Replace one or both stored secrets for a Zoom OAuth app registration in Recall without changing its client ID or authorization level. | [Tool](/guides/tools/customize-tools) |

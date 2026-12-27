@@ -15,6 +15,7 @@ import type { ServiceResponse } from '../models/Generic.js';
 import type { Config as ProviderConfig } from '../models/index.js';
 import type { LogContextStateless } from '@nangohq/logs';
 import type { DBConnectionDecrypted, OAuth2Credentials, Provider, ProviderCustom, ProviderOAuth2 } from '@nangohq/types';
+import type { IncomingMessage } from 'node:http';
 import type { AccessToken, ModuleOptions, WreckHttpOptions } from 'simple-oauth2';
 import type { Merge } from 'type-fest';
 
@@ -211,9 +212,15 @@ export async function getFreshOAuth2Credentials({
         if (Boom.isBoom(err)) {
             const data: unknown = err.data;
             const rawPayload = data && typeof data === 'object' && 'payload' in data ? data.payload : undefined;
-            const errorPayload = (rawPayload instanceof Buffer ? rawPayload.toString() : rawPayload) || err.message;
+            // When the body can't be read, e.g. a provider's HTML error page, wreck throws its own 406 but keeps the provider's response on `res`.
+            const providerResponse = data && typeof data === 'object' && 'res' in data ? (data.res as IncomingMessage | undefined) : undefined;
+            const statusCode = providerResponse?.statusCode ?? err.output.statusCode;
+            const contentType = providerResponse?.headers?.['content-type'];
+            const body = rawPayload instanceof Buffer ? rawPayload.toString() : rawPayload;
+            const responseSummary = providerResponse ? ` (HTTP ${statusCode}${contentType ? `, ${contentType}` : ''})` : '';
+            const errorPayload = body || `${err.message}${responseSummary}`;
             const payload = {
-                dataMessage: errorPayload ?? err.message
+                dataMessage: errorPayload
             };
             void logCtx.http(`POST ${url}`, {
                 level: 'error',
@@ -223,8 +230,8 @@ export async function getFreshOAuth2Credentials({
                     url,
                     headers: redactHeaders({ headers: simpleOAuth2ClientConfig.http.headers, valuesToFilter: [config.oauth_client_secret] })
                 },
-                response: { code: err.output.statusCode, headers: err.output.headers as Record<string, any> },
-                meta: { body: errorPayload ?? err.message }
+                response: { code: statusCode, headers: contentType ? { 'content-type': contentType } : {} },
+                meta: { body: errorPayload }
             });
             nangoErr = new NangoError(`refresh_token_external_error`, payload);
         } else {

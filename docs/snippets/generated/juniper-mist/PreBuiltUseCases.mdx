@@ -1,3 +1,92 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-alarms` | Organization alarm records with incident lifecycle, operator acknowledgement, severity, affected devices, and incident times. | [Sync](/guides/syncs/sync-functions) |
+| `sync-device-statistics` | High-level runtime health records for organization APs, switches, and gateways, including connection state, uptime, traffic, resource usage, and configuration state. | [Sync](/guides/syncs/sync-functions) |
+| `sync-devices` | Organization device identity directory containing MAC addresses and display names for managed or monitored APs, switches, and gateways. | [Sync](/guides/syncs/sync-functions) |
+| `sync-guest-authorizations` | Guest access records with network, identity, authorization state, duration, authentication method, and expiry. | [Sync](/guides/syncs/sync-functions) |
+| `sync-inventory-devices` | Claimed organization inventory with assignment, connection state, hardware identity, management mode, and Virtual Chassis relationships; claim secrets excluded. | [Sync](/guides/syncs/sync-functions) |
+| `sync-nac-clients` | Organization NAC client identity, latest access decision, policy match, certificate, and EDR posture records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-organization-events` | Organization operational events, including integration sync failures and CA certificate activity. | [Sync](/guides/syncs/sync-functions) |
+| `sync-organizations` | Organization identity, support-access setting, MSP ownership, groups, and administrator session configuration for a selected organization. | [Sync](/guides/syncs/sync-functions) |
+| `sync-site-alarms` | Make site alarms, including Marvis detections, acknowledgment state and resolution metadata available as alarm records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-site-device-statistics` | Make available device health, inventory metadata, and performance summaries for a configured site and device type. Each record represents one device's provider-reported statistics, not a historical time-series sample. | [Sync](/guides/syncs/sync-functions) |
+| `sync-site-devices` | Make AP, switch and gateway configuration identity, placement and administrative overrides available for a selected site. | [Sync](/guides/syncs/sync-functions) |
+| `sync-site-sle-scores` | Per-site SLE score records for a selected service and explicit reporting window, retaining effective window and aggregation interval. | [Sync](/guides/syncs/sync-functions) |
+| `sync-site-statistics` | Make organization site device and client counts available as site-keyed records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-site-system-events` | Make site system-event observations and associated device, radio-change and provisioning context available as event records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-site-wireless-client-sessions` | Make site wireless-session records with connection times, duration and network associations available. | [Sync](/guides/syncs/sync-functions) |
+| `sync-site-wireless-clients` | Make site wireless-client observations, latest identity values and observed network associations available as client records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-sites` | Organization site configuration records with location, local timezone, groups, and policy/template associations. | [Sync](/guides/syncs/sync-functions) |
+| `sync-system-events` | Organization administrative and system-change event records with parsed metadata and UTC occurrence instants. | [Sync](/guides/syncs/sync-functions) |
+| `sync-tickets` | Make organization support ticket metadata and text discussion available as ticket records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-wan-clients` | Organization WAN client identities, network membership, observed addresses/hostnames, and DHCP lease times. | [Sync](/guides/syncs/sync-functions) |
+| `sync-wired-clients` | Organization wired client identities, authentication state, DHCP identity, and observed attachment ports. | [Sync](/guides/syncs/sync-functions) |
+| `sync-wireless-client-sessions` | Historical wireless session records with client, AP, network, connection/disconnection instants, duration, and classification. | [Sync](/guides/syncs/sync-functions) |
+| `sync-wireless-clients` | Organization wireless client identities, observed networks and sites, latest association details, and latest Marvis Client classification. | [Sync](/guides/syncs/sync-functions) |
+| `sync-wlans` | Make organization WLAN identity, broadcast state, security mode, VLAN and targeting metadata available without credentials. | [Sync](/guides/syncs/sync-functions) |
+| `acknowledge-alarm` | Acknowledge an organization alarm, optionally recording an operator note. Acknowledgement does not resolve the underlying incident. | [Tool](/guides/tools/customize-tools) |
+| `acknowledge-site-alarm` | Acknowledge a site alarm with an optional intent note; acknowledgment does not resolve the underlying issue. | [Tool](/guides/tools/customize-tools) |
+| `assign-device-to-site` | Assign one inventory device to a site, optionally choosing Mist configuration management and preventing AP reassignment. | [Tool](/guides/tools/customize-tools) |
+| `batch-acknowledge-alarms` | Submit a native acknowledgement request for up to 100 alarms with one optional operator note. | [Tool](/guides/tools/customize-tools) |
+| `batch-assign-devices-to-site` | Assign up to 100 inventory devices to one site in a native request. | [Tool](/guides/tools/customize-tools) |
+| `batch-claim-inventory-devices` | Claim inventory using up to 20 device claim codes or order activation codes. | [Tool](/guides/tools/customize-tools) |
+| `batch-delete-inventory-devices` | Delete up to 100 organization inventory records in one native request; no undo is promised. | [Tool](/guides/tools/customize-tools) |
+| `batch-downgrade-inventory-devices-to-jsi` | Request JSI management mode for up to 100 inventory devices. | [Tool](/guides/tools/customize-tools) |
+| `batch-unassign-devices-from-site` | Remove site assignments for up to 100 inventory devices without requesting inventory deletion. | [Tool](/guides/tools/customize-tools) |
+| `batch-upgrade-inventory-devices-to-mist` | Request Mist management mode for up to 100 inventory devices, not a firmware upgrade. | [Tool](/guides/tools/customize-tools) |
+| `claim-inventory-device` | Claim inventory using one device claim code or order activation code. An order code may add multiple devices. | [Tool](/guides/tools/customize-tools) |
+| `create-site` | Create a site with location, local timezone, group membership, and optional policy or template associations. | [Tool](/guides/tools/customize-tools) |
+| `create-ticket` | Open an organization support ticket with a subject, category, optional requester email, and initial discussion. | [Tool](/guides/tools/customize-tools) |
+| `create-ticket-comment` | Append a text comment to an existing support ticket. | [Tool](/guides/tools/customize-tools) |
+| `create-wlan` | Create an organization WLAN with explicit authentication, radio bands, VLAN behavior and deployment targeting. | [Tool](/guides/tools/customize-tools) |
+| `delete-inventory-device` | Delete one device's organization inventory record. Recoverability and effects on device configuration are not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-site` | Delete a Mist site. Associated-resource effects and recovery are not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-wlan` | Delete an organization WLAN configuration. Recovery and downstream propagation are not documented. | [Tool](/guides/tools/customize-tools) |
+| `downgrade-inventory-device-to-jsi` | Request the inventory management-mode transition to JSI for one device. This is not a firmware downgrade. | [Tool](/guides/tools/customize-tools) |
+| `get-current-account` | Identify the connected administrator or organization API token and its organization, site, group and MSP privileges. | [Tool](/guides/tools/customize-tools) |
+| `get-guest-authorization` | Get the current authorization record for a guest MAC address. | [Tool](/guides/tools/customize-tools) |
+| `get-organization` | Get an organization's identity, ownership, support access, and administrator session settings. | [Tool](/guides/tools/customize-tools) |
+| `get-site` | Get one site's location, timezone, template associations and group membership. | [Tool](/guides/tools/customize-tools) |
+| `get-site-device` | Get one AP, switch or gateway's identity, placement and core administrative configuration. | [Tool](/guides/tools/customize-tools) |
+| `get-site-device-statistics` | Get the current health, inventory metadata, and performance summary of one device at a site. | [Tool](/guides/tools/customize-tools) |
+| `get-ticket` | Get a support ticket's status, discussion, and attachment metadata. | [Tool](/guides/tools/customize-tools) |
+| `get-wlan` | Get an organization WLAN's identity, authentication mode, VLAN, broadcast behavior and deployment targets. | [Tool](/guides/tools/customize-tools) |
+| `list-device-statistics` | List one page of device identity, connection health, configuration state, uptime, traffic, and resource-utilization summaries. | [Tool](/guides/tools/customize-tools) |
+| `list-devices` | List the organization's device MAC addresses and display names. | [Tool](/guides/tools/customize-tools) |
+| `list-guest-authorizations` | List organization guest authorization records, identities, networks, and expiration instants. | [Tool](/guides/tools/customize-tools) |
+| `list-inventory-devices` | List one page of claimed inventory, including assignment, connection, and Virtual Chassis identity. | [Tool](/guides/tools/customize-tools) |
+| `list-site-device-statistics` | List one page of device health, inventory metadata, and performance statistics at a site, filtered by device type and connection status. | [Tool](/guides/tools/customize-tools) |
+| `list-site-devices` | List one page of configured devices of a selected type in a site. | [Tool](/guides/tools/customize-tools) |
+| `list-site-sle-scores` | Compare one page of per-site Wi-Fi, wired, or WAN Service-Level Expectation scores over a requested time window. | [Tool](/guides/tools/customize-tools) |
+| `list-site-statistics` | List one page of sites with aggregate managed-device and client counts for an organization. | [Tool](/guides/tools/customize-tools) |
+| `list-sites` | List one page of sites with location, timezone, groups, and policy/template associations. | [Tool](/guides/tools/customize-tools) |
+| `list-tickets` | List the support tickets returned for an organization and time window. | [Tool](/guides/tools/customize-tools) |
+| `list-wlans` | List one page of organization WLAN configuration summaries. | [Tool](/guides/tools/customize-tools) |
+| `locate-device` | Start LED blinking to identify an access point, switch, or one Virtual Chassis member physically. AP locating persists until explicitly stopped; switch locating has a bounded duration. | [Tool](/guides/tools/customize-tools) |
+| `restart-device` | Request a device reboot, optionally targeting an SRX or SSR HA node or one Virtual Chassis member. This disrupts service and returns after request acknowledgement, not after recovery. | [Tool](/guides/tools/customize-tools) |
+| `search-alarms` | Search one page of organization alarms, including Marvis detections, acknowledgement details, affected entities, and resolution state. | [Tool](/guides/tools/customize-tools) |
+| `search-devices` | Search one page of APs, switches, or gateways by identity, radio, power, LLDP, configuration, HA, or EVPN attributes. | [Tool](/guides/tools/customize-tools) |
+| `search-inventory-devices` | Find one page of inventory devices using wildcard identity, assignment, status, model, and Virtual Chassis criteria. | [Tool](/guides/tools/customize-tools) |
+| `search-nac-clients` | Investigate one page of NAC clients by identity, access decision, policy, endpoint posture, certificate expiry, and network context. | [Tool](/guides/tools/customize-tools) |
+| `search-organization-events` | Find one page of organization-level integration and certificate events. | [Tool](/guides/tools/customize-tools) |
+| `search-site-alarms` | Search one page of a site's alarms by category, severity, type, acknowledgment and time, including Marvis detections. | [Tool](/guides/tools/customize-tools) |
+| `search-site-devices` | Search one page of site device observations by identity, software, radio, LLDP, power, tunnel and cluster attributes. | [Tool](/guides/tools/customize-tools) |
+| `search-site-system-events` | Search one page of site system events with event type, time window and ordering. | [Tool](/guides/tools/customize-tools) |
+| `search-site-wireless-client-sessions` | Search one page of site wireless sessions with connection times, duration, AP, network and manufacturer. | [Tool](/guides/tools/customize-tools) |
+| `search-site-wireless-clients` | Search one page of wireless clients observed at a site, by identity, AP, SSID, VLAN, device attributes and time window. | [Tool](/guides/tools/customize-tools) |
+| `search-sites` | Find sites by name, country, identifiers, enabled features, and automatic-upgrade settings. | [Tool](/guides/tools/customize-tools) |
+| `search-system-events` | Investigate one page of organization system and administrative-change events, with decoded event metadata. | [Tool](/guides/tools/customize-tools) |
+| `search-wan-clients` | Find one page of WAN client records by network, hostname, IP address, MAC address, manufacturer, and time. | [Tool](/guides/tools/customize-tools) |
+| `search-wired-clients` | Find wired clients and their switch or gateway attachment points, authentication state, and DHCP identity. | [Tool](/guides/tools/customize-tools) |
+| `search-wireless-client-sessions` | Investigate one page of historical Wi-Fi connection sessions with connection times, duration, AP, WLAN, and client classification. | [Tool](/guides/tools/customize-tools) |
+| `search-wireless-clients` | Find Wi-Fi clients by identity, network, AP, radio band, PPSK, and time window. | [Tool](/guides/tools/customize-tools) |
+| `start-device-ping` | Start an asynchronous ping from an AP, switch, or SSR to an IP address or hostname and return its command-session identifier. This tool does not return ping replies or establish reachability. | [Tool](/guides/tools/customize-tools) |
+| `unassign-device-from-site` | Remove one device's site assignment while retaining its organization inventory record. | [Tool](/guides/tools/customize-tools) |
+| `update-guest-authorization` | Partially modify a guest's authorization, duration, WLAN, or registration identity. Disabling authorization can revoke network access. | [Tool](/guides/tools/customize-tools) |
+| `update-site` | Partially update site location, identity, timezone, template associations and site-group membership. | [Tool](/guides/tools/customize-tools) |
+| `update-site-device` | Partially modify an AP, switch or gateway's administrative overrides and placement, including applicable management and CLI settings. | [Tool](/guides/tools/customize-tools) |
+| `update-ticket` | Modify a support ticket's subject, category, requester email or lifecycle status without intentionally replacing its discussion. | [Tool](/guides/tools/customize-tools) |
+| `update-wlan` | Partially modify WLAN broadcast, VLAN, authentication and deployment settings while retaining omitted configuration. | [Tool](/guides/tools/customize-tools) |
+| `upgrade-inventory-device-to-mist` | Request the inventory management-mode transition to Mist for one device. This is not a firmware upgrade. | [Tool](/guides/tools/customize-tools) |

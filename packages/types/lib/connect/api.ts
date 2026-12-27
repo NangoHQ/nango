@@ -1,6 +1,7 @@
 import type { ApiEndpoint } from '../api.js';
 import type { ConnectUISettings } from '../connectUISettings/dto.js';
 import type { ApiEndUser } from '../endUser/index.js';
+import type { ApiProvider } from '../providers/api.js';
 
 export interface ConnectSessionInput {
     allowed_integrations?: string[] | undefined;
@@ -115,6 +116,17 @@ export type GetConnectSession = ApiEndpoint<{
     };
 }>;
 
+// Internal, used by Connect UI only.
+export type GetConnectProvider = ApiEndpoint<{
+    Audit: { kind: 'no-audit'; reason: 'non-auditable' };
+    Method: 'GET';
+    Path: '/connect/providers/:provider';
+    Params: { provider: string };
+    Success: {
+        data: ApiProvider;
+    };
+}>;
+
 export type DeleteConnectSession = ApiEndpoint<{
     Audit: { kind: 'no-audit'; reason: 'non-auditable' };
     Method: 'DELETE';
@@ -157,9 +169,10 @@ export type PostPublicConnectTelemetry = ApiEndpoint<{
             | 'click:finish'
             | 'click:outside'
             | 'popup:blocked_by_browser'
-            | 'popup:closed_early';
+            | 'popup:closed_early'
+            | 'view:invalid_field';
         timestamp: Date;
-        dimensions?: { integration?: string | undefined } | undefined;
+        dimensions?: { integration?: string | undefined; field?: string | undefined } | undefined;
     };
     // We use sendBeacon, it expects no response
     Success: never;

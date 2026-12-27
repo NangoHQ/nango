@@ -1,3 +1,20 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-companies` | Make the FullEnrich searchable company-profile dataset available as company records, including firmographics, locations, technologies and professional-network references. Access to this dataset can consume provider credits. | [Sync](/guides/syncs/sync-functions) |
+| `sync-people` | Make FullEnrich's searchable professional-person profiles available as records, including education, skills, languages and employment history. This dataset excludes email/phone enrichment and can consume provider credits. | [Sync](/guides/syncs/sync-functions) |
+| `batch-enrich-contacts` | Submit up to 100 contacts in one asynchronous enrichment job, with independently selected email/phone categories per contact. Returns a job ID, not fabricated per-contact successes. | [Tool](/guides/tools/customize-tools) |
+| `batch-reverse-lookup-contacts` | Submit 1–100 email addresses in one asynchronous reverse-lookup job to identify associated professional profiles. | [Tool](/guides/tools/customize-tools) |
+| `enrich-contact` | Submit one contact for asynchronous email and/or phone enrichment and return the enrichment job ID. This starts credit-consuming work; it does not wait for enrichment to finish. | [Tool](/guides/tools/customize-tools) |
+| `get-company` | Get a company by its FullEnrich ID, domain, or professional-network identifier. Domain and professional-network lookups return the provider's best match and can consume credits. | [Tool](/guides/tools/customize-tools) |
+| `get-contact-enrichment` | Get the current state and available results of a known contact-enrichment job, including email candidates, phone quality information and any matched person identity. | [Tool](/guides/tools/customize-tools) |
+| `get-contact-reverse-lookup` | Get the state and available matched professional profiles from a known reverse-email lookup job. | [Tool](/guides/tools/customize-tools) |
+| `get-credit-balance` | Get the credits currently spendable by the connected API key, including any lower key-specific consumption limit. | [Tool](/guides/tools/customize-tools) |
+| `get-person` | Get a person's professional profile by FullEnrich ID, professional-network identifier, or name and employer context. Requests can consume credits. | [Tool](/guides/tools/customize-tools) |
+| `list-companies` | Browse one unfiltered page of FullEnrich company profiles. Requests can consume credits. | [Tool](/guides/tools/customize-tools) |
+| `list-people` | Browse one unfiltered page of FullEnrich professional profiles. Requests can consume credits. | [Tool](/guides/tools/customize-tools) |
+| `reverse-lookup-contact` | Submit one email address for asynchronous person-profile identification and return the job ID. Does not wait for completion or send an email. | [Tool](/guides/tools/customize-tools) |
+| `search-companies` | Find one page of company profiles using inclusion, exclusion, exact-text and numeric-range criteria. Requests can consume credits. | [Tool](/guides/tools/customize-tools) |
+| `search-people` | Find one page of people by profile attributes, current or past employment, employer firmographics and job-change criteria. Requests can consume credits. | [Tool](/guides/tools/customize-tools) |
+| `verify-api-key` | Verify the connected FullEnrich API key and identify its workspace. | [Tool](/guides/tools/customize-tools) |

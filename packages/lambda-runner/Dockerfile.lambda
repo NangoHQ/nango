@@ -91,26 +91,9 @@ RUN rm -rf \
       /var/lang/bin/npx \
       /var/lang/bin/corepack
 
-# Do not use root to run the app
-# BUT it does not work with secret mount (could not find a solution yet)
-# TODO: fix this
-# USER node
-
 WORKDIR ${LAMBDA_TASK_ROOT}
 
-# Copy Datadog Lambda Extension to final image
-COPY --from=public.ecr.aws/datadog/lambda-extension:89 /opt/. /opt/
-
 # Code
-# COPY --from=build --chown=node:node /app/tmp /app/nango
 COPY --from=build /app/tmp ${LAMBDA_TASK_ROOT}
 
-ARG git_hash
-
-ENV DD_LAMBDA_HANDLER="packages/lambda-runner/dist/index.handler"
-ENV DD_VERSION=$git_hash
-ENV DD_GIT_COMMIT_SHA=$git_hash
-ENV DD_GIT_REPOSITORY_URL=https://github.com/NangoHQ/nango
-RUN rm node_modules/datadog-lambda-js/dist/handler.js
-CMD ["node_modules/datadog-lambda-js/dist/handler.handler"]
-
+CMD ["packages/lambda-runner/dist/index.handler"]

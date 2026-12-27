@@ -47,7 +47,7 @@ const {
 
 vi.mock('@nangohq/database', async () => {
     const actual: typeof DatabaseModule = await vi.importActual('@nangohq/database');
-    return { ...actual, default: { knex: {} } };
+    return { ...actual, default: { knex: { transaction: (run: (trx: unknown) => Promise<unknown>) => run({}) } } };
 });
 
 vi.mock('@nangohq/logs', () => ({
@@ -77,7 +77,8 @@ vi.mock('../clients/publisher.client.js', () => ({
 
 vi.mock('../hooks/hooks.js', () => ({
     connectionCreated: mockConnectionCreated,
-    connectionCreationFailed: mockConnectionCreationFailed
+    connectionCreationFailed: mockConnectionCreationFailed,
+    prepareConnectionCreatedWebhook: vi.fn()
 }));
 
 vi.mock('../services/connectSession.service.js', () => ({
@@ -139,6 +140,7 @@ describe('AppAuthController.connect', () => {
         await appAuthController.connect(req, res, next);
 
         expect(mockUpsertConnection).toHaveBeenCalledWith(
+            expect.anything(),
             expect.objectContaining({
                 webhookUrlOverride: 'https://override.example.com/hook',
                 connectionConfig: expect.objectContaining({
@@ -149,6 +151,7 @@ describe('AppAuthController.connect', () => {
             })
         );
         expect(mockUpsertConnection).toHaveBeenCalledWith(
+            expect.anything(),
             expect.objectContaining({ connectionConfig: expect.not.objectContaining({ webhook_url: expect.anything() }) })
         );
         // The route middleware records the event, so what this handler owes it is the upsert outcome and

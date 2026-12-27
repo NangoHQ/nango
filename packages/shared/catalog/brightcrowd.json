@@ -390,7 +390,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/brightcrowd/syncs/book-analytics/90ab0ffd6399f7dfce032f48cefb79ab24b6efc8c9b1f2a060734ab8be7874e5.cjs",
+                "ts": "templates-zero/brightcrowd/syncs/book-analytics/90ab0ffd6399f7dfce032f48cefb79ab24b6efc8c9b1f2a060734ab8be7874e5.ts"
+            }
         },
         {
             "type": "sync",
@@ -895,7 +899,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/brightcrowd/syncs/books/a2db1ac5afb3ec1a55621de565f5c042c5469334452aeb417e6a0b92087dafe1.cjs",
+                "ts": "templates-zero/brightcrowd/syncs/books/a2db1ac5afb3ec1a55621de565f5c042c5469334452aeb417e6a0b92087dafe1.ts"
+            }
         },
         {
             "type": "sync",
@@ -1421,7 +1429,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/brightcrowd/syncs/books-by-id/56b12c97b706bca7187d87b669ff83d05e91ee8c1de8f06df41aeb6a70940468.cjs",
+                "ts": "templates-zero/brightcrowd/syncs/books-by-id/56b12c97b706bca7187d87b669ff83d05e91ee8c1de8f06df41aeb6a70940468.ts"
+            }
         },
         {
             "type": "sync",
@@ -1863,7 +1875,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/brightcrowd/syncs/pages/17fe0276fb9e998bc5554f1b4f50a17757991e7e86e5593fd834555886a4da22.cjs",
+                "ts": "templates-zero/brightcrowd/syncs/pages/17fe0276fb9e998bc5554f1b4f50a17757991e7e86e5593fd834555886a4da22.ts"
+            }
         }
     ],
     "onEventScripts": {

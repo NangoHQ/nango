@@ -1,3 +1,55 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-custom-fields` | Make the account's member custom-field definitions available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-group-members` | Make account group-to-member associations available, including each member's email and names for joining and display. | [Sync](/guides/syncs/sync-functions) |
+| `sync-groups` | Make account group records available with their visibility, dynamic status, and member and mailing counts. | [Sync](/guides/syncs/sync-functions) |
+| `sync-mailing-recipients` | Make mailing-to-recipient report memberships available across scheduled, sent, and archived mailings. Each record represents a recipient in one report cohort, so the same recipient can have several overlapping cohort records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-mailings` | Make scheduled, sent, and archived mailing summaries available, preserving lifecycle collection, sender, recipient count, and provider-local scheduling and lifecycle times. | [Sync](/guides/syncs/sync-functions) |
+| `sync-members` | Make subscribed member profiles available as records, including both active members in groups and orphan members without groups. | [Sync](/guides/syncs/sync-functions) |
+| `sync-templates` | Make reusable templates available as records containing their title and HTML and plain-text bodies. | [Sync](/guides/syncs/sync-functions) |
+| `add-member-to-group` | Add a member to one group without requesting replacement of other memberships. | [Tool](/guides/tools/customize-tools) |
+| `batch-add-groups-to-member` | Add up to 100 group associations to one member in one native request, without replacing existing memberships. | [Tool](/guides/tools/customize-tools) |
+| `batch-delete-members` | Submit up to 100 members for asynchronous deletion by ID or email address. Returns a batch receipt; deletion recoverability is not documented. | [Tool](/guides/tools/customize-tools) |
+| `batch-unsubscribe-members` | Submit up to 100 members for asynchronous unsubscription by member ID or email address. Returns a batch receipt rather than completed unsubscriptions. | [Tool](/guides/tools/customize-tools) |
+| `batch-upsert-members` | Submit up to 100 members for asynchronous creation or update by email, optionally adding them to groups. Returns a batch receipt, not a guarantee that member changes have completed. | [Tool](/guides/tools/customize-tools) |
+| `create-api-token` | Create an API token associated with the connected account and return its secret, identifier, and provider-supplied expiration information. | [Tool](/guides/tools/customize-tools) |
+| `create-group` | Create a new static group with an explicit name and public/private choice. | [Tool](/guides/tools/customize-tools) |
+| `create-mailing` | Create an email mailing scheduled to start sending to specified groups. This is not draft creation: successful submission can lead to email being sent at the scheduled time. | [Tool](/guides/tools/customize-tools) |
+| `create-member` | Create a member with profile values and optional initial group memberships, without requesting subscription confirmation. | [Tool](/guides/tools/customize-tools) |
+| `create-template` | Create a reusable template with a title and at least one HTML or plain-text body. | [Tool](/guides/tools/customize-tools) |
+| `delete-api-token` | Permanently revoke an API token so that it can no longer authenticate API requests. | [Tool](/guides/tools/customize-tools) |
+| `delete-group` | Delete a group by ID. Recoverability is not documented; this is distinct from removing all members while keeping the group. | [Tool](/guides/tools/customize-tools) |
+| `delete-mailing` | Delete a mailing only if it has not already been sent. No restoration is promised. | [Tool](/guides/tools/customize-tools) |
+| `delete-member` | Delete a member by ID or email. Recovery after deletion is not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-template` | Delete one template by ID. Restoration is not documented. | [Tool](/guides/tools/customize-tools) |
+| `get-batch` | Get a submitted member batch's current processing state and any provider-reported successes and errors. | [Tool](/guides/tools/customize-tools) |
+| `get-connection-status` | Check API access and identify the connected Cyberimpact account and user. | [Tool](/guides/tools/customize-tools) |
+| `get-group` | Get a known group's name, visibility, dynamic status, and counts. | [Tool](/guides/tools/customize-tools) |
+| `get-mailing` | Get a mailing's content, sender, recipient groups, lifecycle state, tracked links, and provider-reported statistics. | [Tool](/guides/tools/customize-tools) |
+| `get-member` | Retrieve a member profile using a member ID or email address. | [Tool](/guides/tools/customize-tools) |
+| `get-member-consent` | Retrieve consent classification, relationship basis, dates and evidence for a member. | [Tool](/guides/tools/customize-tools) |
+| `get-template` | Retrieve a template's title, HTML body and plain-text body by ID. | [Tool](/guides/tools/customize-tools) |
+| `get-unsubscribed-member` | Retrieve an unsubscribed member's stored profile and unsubscription date using their email. | [Tool](/guides/tools/customize-tools) |
+| `list-bounced-members` | List one page of members whose last mailing produced a hard bounce, with optional bounced and updated calendar-date filters. | [Tool](/guides/tools/customize-tools) |
+| `list-custom-fields` | List the custom fields configured in the account and their value types. | [Tool](/guides/tools/customize-tools) |
+| `list-group-members` | List one page of members belonging to a group, optionally filtered by joined or updated calendar-date ranges. | [Tool](/guides/tools/customize-tools) |
+| `list-groups` | List one page of account groups, including visibility, dynamic status, and membership and mailing counts. | [Tool](/guides/tools/customize-tools) |
+| `list-mailing-recipients` | List one page of a mailing's recipients, optionally selecting delivered, opened, clicked, bounced, stopped, or unsubscribed recipients and filtering by recipient group. | [Tool](/guides/tools/customize-tools) |
+| `list-mailings` | List one page of scheduled, sent, or archived mailings, optionally restricted to a recipient group. Sent results exclude archived mailings. | [Tool](/guides/tools/customize-tools) |
+| `list-member-groups` | List one page of groups that a member belongs to. | [Tool](/guides/tools/customize-tools) |
+| `list-member-mailings` | List one page of mailings received by a member, including opened state and provider timing values. | [Tool](/guides/tools/customize-tools) |
+| `list-members` | List one page of subscribed members, optionally filtering membership status and joined or updated calendar dates. | [Tool](/guides/tools/customize-tools) |
+| `list-templates` | List one page of template summaries with optional ordering. | [Tool](/guides/tools/customize-tools) |
+| `list-unsubscribed-members` | List one page of members who unsubscribed from account mailings, optionally filtered by unsubscribe and update dates. | [Tool](/guides/tools/customize-tools) |
+| `remove-all-members-from-group` | Remove every membership from a specified group while keeping the group. This is an association-removal task, not member deletion or unsubscription. | [Tool](/guides/tools/customize-tools) |
+| `remove-member-from-group` | Remove one member's association with a group without deleting either resource. | [Tool](/guides/tools/customize-tools) |
+| `send-member-opt-in` | Send an opt-in email, creating the member if needed and adding them to selected groups. | [Tool](/guides/tools/customize-tools) |
+| `unsubscribe-member` | Unsubscribe a member from account mailings and indicate whether this is a new unsubscription. | [Tool](/guides/tools/customize-tools) |
+| `update-group` | Change a static group's specified attributes, or explicitly replace its editable representation. Dynamic groups cannot be edited or replaced through the API. | [Tool](/guides/tools/customize-tools) |
+| `update-member` | Modify selected member profile attributes, leaving unspecified attributes untouched. | [Tool](/guides/tools/customize-tools) |
+| `update-member-consent` | Record a member's relationship basis and supporting consent details, subject to provider restrictions on overriding existing consent. | [Tool](/guides/tools/customize-tools) |
+| `update-member-groups` | Replace the complete group-membership set of one member with the specified groups. | [Tool](/guides/tools/customize-tools) |
+| `update-member-replacing-profile` | Replace a member's editable profile; unspecified profile attributes reset to default empty values. | [Tool](/guides/tools/customize-tools) |
+| `update-template` | Replace a template's title and body content; omitted editable attributes reset to default empty values. | [Tool](/guides/tools/customize-tools) |

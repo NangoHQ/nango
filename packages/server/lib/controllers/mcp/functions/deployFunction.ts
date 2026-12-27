@@ -30,9 +30,10 @@ export const deployFunctionTool = defineManagementMcpTool<typeof deployFunctionA
         idempotentHint: false,
         openWorldHint: true
     },
-    async handler({ args, environment, customerApiKeyId }) {
+    async handler({ args, environment, plan, customerApiKeyId }) {
         const result = await functionDeploymentService.deployFunction({
             environment,
+            plan,
             body: { type: 'function', ...args },
             ...(customerApiKeyId ? { parentCustomerApiKeyId: customerApiKeyId } : {})
         });

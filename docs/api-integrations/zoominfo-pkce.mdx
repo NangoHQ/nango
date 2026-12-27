@@ -1,0 +1,87 @@
+---
+title: 'ZoomInfo (PKCE)'
+sidebarTitle: 'ZoomInfo (PKCE)'
+description: 'Integrate your application with the ZoomInfo GTM API using OAuth'
+---
+
+## 🚀 Quickstart
+
+Connect to ZoomInfo with Nango and see data flow in 2 minutes.
+
+<Steps>
+    <Step id="create-integration" title="Create the integration">
+    In Nango ([free signup](https://app.nango.dev)), go to the **Integrations** tab -> _Configure New Integration_ -> _ZoomInfo (PKCE)_. Enter the client ID and client secret of [your ZoomInfo app](/api-integrations/zoominfo-pkce/how-to-register-your-own-zoominfo-pkce-api-oauth-app). Leave the integration's scopes empty, or list exactly the scopes selected on the app.
+    </Step>
+    <Step id="authorize-zoominfo" title="Authorize ZoomInfo">
+    Go to the **Connections** tab -> _Add Test Connection_ -> _Authorize_, then sign in to ZoomInfo and consent. Later, you'll let your users do the same directly from your app.
+    </Step>
+    <Step id="call-zoominfo-api" title="Call the ZoomInfo API">
+    Let's make your first request to the ZoomInfo API (get the current user's API usage and limits). Replace the placeholders below with your [Environment API key](/reference/backend/http-api/api-keys), integration ID (from the **Integrations** tab), and connection ID (from the **Connections** tab):
+    <Tabs>
+        <Tab title="cURL">
+
+            ```bash
+            curl "https://api.nango.dev/proxy/data/v1/users/usage" \
+              -H "Authorization: Bearer <NANGO-API-KEY>" \
+              -H "Provider-Config-Key: <INTEGRATION-ID>" \
+              -H "Connection-Id: <CONNECTION-ID>"
+            ```
+
+        </Tab>
+
+        <Tab title="Node">
+
+        Install Nango's backend SDK with `npm i @nangohq/node`. Then run:
+
+        ```typescript
+        import { Nango } from '@nangohq/node';
+
+        const nango = new Nango({ apiKey: '<NANGO-API-KEY>' });
+
+        const res = await nango.get({
+            endpoint: '/data/v1/users/usage',
+            providerConfigKey: '<INTEGRATION-ID>',
+            connectionId: '<CONNECTION-ID>'
+        });
+
+        console.log(JSON.stringify(res.data, null, 2));
+        ```
+        </Tab>
+
+    </Tabs>
+
+    Or fetch credentials with the [Node SDK](/reference/backend/backend-sdk/node#get-a-connection-with-credentials) or [API](/reference/backend/http-api/connections/get).
+
+    ✅ You're connected! Check the **Logs** tab in Nango to inspect requests.
+    </Step>
+
+    <Step id="implement-in-app" title="Implement Nango in your app">
+        Follow our [Auth implementation guide](/guides/auth/overview) to integrate Nango in your app.
+
+        To obtain your own credentials, follow the setup guide linked below.
+    </Step>
+</Steps>
+
+## 📚 ZoomInfo (PKCE) integration guides
+
+Nango-maintained guides for common use cases.
+
+- [How to register your own ZoomInfo OAuth app](/api-integrations/zoominfo-pkce/how-to-register-your-own-zoominfo-pkce-api-oauth-app)
+Register an API app with ZoomInfo and obtain credentials to connect it to Nango
+
+Official docs: [ZoomInfo API docs](https://docs.gtm.ai/reference/api-overview)
+
+## 🧩 Pre-built syncs & tools for ZoomInfo (PKCE)
+
+Explore Nango-provided tools in your dashboard. Extend and customize them to fit your needs.
+
+import PreBuiltUseCases from "/snippets/generated/zoominfo-pkce/PreBuiltUseCases.mdx"
+
+<PreBuiltUseCases />
+
+## API gotchas
+
+- Leave the integration's scopes empty, or list exactly the scopes selected on your ZoomInfo app. ZoomInfo refreshes a token with all of the app's scopes, so a connection granted fewer scopes fails to refresh with `access_denied` ("Some of the scopes requested for the refresh request were not granted in the original authorize request").
+- To connect with a ZoomInfo username and password instead of a user's sign-in and consent, use the `zoominfo` integration: its base URL is `https://api.zoominfo.com`, so it also reaches endpoints outside `/gtm`.
+
+---

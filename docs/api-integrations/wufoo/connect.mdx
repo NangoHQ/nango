@@ -1,0 +1,43 @@
+---
+title: 'Wufoo - How do I link my account?'
+sidebarTitle: 'Wufoo'
+---
+
+## Overview
+
+To authenticate with Wufoo, you need:
+
+1. **Account subdomain** - The part of your Wufoo address before `.wufoo.com`.
+2. **API Key** - The API key of your Wufoo user.
+
+This guide will show you how to find both.
+
+### Prerequisites
+
+- A [Wufoo](https://www.wufoo.com/) account. You can [sign up](https://secure.wufoo.com/signup/37/register/) for free.
+
+### Step 1: Find your account subdomain
+
+1. [Log in](https://www.wufoo.com/login/) to your Wufoo account. You land in the Form Manager.
+2. Look at the address in your browser: it has the form `https://<subdomain>.wufoo.com/...`. Your account subdomain is the `<subdomain>` part. For example, for `https://fishbowl.wufoo.com`, enter `fishbowl`.
+
+### Step 2: Copy your API key
+
+1. In the Form Manager, open the **More** (⋯) menu on any form and choose **API information**. If you have no forms yet, click **Create Form**, start from scratch, add any field and save the form first: the menu item only shows on a form.
+
+<img src="/api-integrations/wufoo/form_more_api_information.png" alt="Wufoo Form Manager with the More menu of a form open and API information highlighted"/>
+
+2. Copy the value next to **API Key** at the top of the page, including the dashes (format `XXXX-XXXX-XXXX-XXXX`). Don't click **Reset**: it rotates the key.
+
+<img src="/api-integrations/wufoo/api_information_key.png" alt="Wufoo API Information page with the API Key field highlighted at the top"/>
+
+### Step 3: Enter your credentials in the Connect UI
+
+1. Open the form where you need to authenticate with Wufoo.
+2. Enter your **Account subdomain** (for example `fishbowl`, without `https://` or `.wufoo.com`).
+3. Enter your **API Key**, including the dashes. You don't need a password: Nango sends the one Wufoo expects.
+4. Submit the form. Nango checks the key with Wufoo, and you should be successfully authenticated.
+
+<img src="/api-integrations/wufoo/form.png" alt="Wufoo connection form in the Nango Connect UI with Account subdomain and API Key fields" style={{maxWidth: "450px" }}/>
+
+You are now connected to Wufoo.

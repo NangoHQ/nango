@@ -1,0 +1,43 @@
+---
+title: 'DocuPotion - How do I link my account?'
+sidebarTitle: 'DocuPotion'
+---
+
+## Overview
+
+To authenticate with DocuPotion, you need:
+
+1. **API Key** - your DocuPotion API key.
+
+This guide shows you how to create it.
+
+### Prerequisites
+
+- A DocuPotion account. Every plan includes the REST API, and the free trial needs no credit card; [sign up here](https://app.docupotion.com/register).
+
+### Step 1: Create an API key
+
+1. Sign in to [DocuPotion](https://app.docupotion.com/login) and click **Integrations** in the sidebar.
+2. Click the **API** row.
+
+<img src="/api-integrations/docupotion/integrations_api_entry.png" alt="DocuPotion Integrations page with the API row"/>
+
+3. Click **Create API key**.
+
+<img src="/api-integrations/docupotion/create_api_key.png" alt="DocuPotion API settings with the Create API key button"/>
+
+4. Copy the key in the **Your new API key** dialog. It starts with `sk_` and is shown only once. Then click **I've copied it**.
+
+<img src="/api-integrations/docupotion/api_key_created.png" alt="DocuPotion dialog showing the new API key to copy"/>
+
+Each account has one API key. Creating a new one replaces the old key.
+
+### Step 2: Enter your API key in the Connect UI
+
+1. Open the form where you need to authenticate with DocuPotion.
+2. Enter your **API Key** in the designated field.
+3. Submit the form. Nango checks the key with DocuPotion and rejects it if it is wrong.
+
+<img src="/api-integrations/docupotion/form.png" alt="Nango Connect UI form for entering the DocuPotion API key" style={{maxWidth: "450px" }}/>
+
+You are now connected to DocuPotion.

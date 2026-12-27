@@ -198,7 +198,6 @@ class Lambda {
                     new PutFunctionEventInvokeConfigCommand({
                         FunctionName: pvResult.FunctionName,
                         Qualifier: envs.LAMBDA_FUNCTION_ALIAS,
-                        // Same five minutes as the task token buffer. A queued invoke that waits longer is dropped.
                         MaximumEventAgeInSeconds: TASK_TOKEN_DISPATCH_BUFFER_SECS,
                         ...(envs.LAMBDA_FAILURE_DESTINATION
                             ? {
@@ -281,10 +280,6 @@ class Lambda {
                 NANGO_TELEMETRY_SDK: String(envs.NANGO_TELEMETRY_SDK),
                 DD_ENV: envs.DD_ENV || '',
                 DD_SITE: envs.DD_SITE || '',
-                DD_PROFILING_ENABLED: String(node.isProfilingEnabled),
-                DD_APM_TRACING_ENABLED: String(node.isTracingEnabled),
-                DD_TRACE_ENABLED: String(node.isTracingEnabled || node.isProfilingEnabled),
-                DD_API_KEY_SECRET_ARN: envs.DD_API_KEY_SECRET_ARN || '',
                 NANGO_PROXY_BASE_URL_OVERRIDE_ENABLED: String(envs.NANGO_PROXY_BASE_URL_OVERRIDE_ENABLED),
                 ...(envs.NANGO_PROXY_BASE_URL_OVERRIDE_DENYLIST.length > 0
                     ? { NANGO_PROXY_BASE_URL_OVERRIDE_DENYLIST: JSON.stringify(envs.NANGO_PROXY_BASE_URL_OVERRIDE_DENYLIST) }

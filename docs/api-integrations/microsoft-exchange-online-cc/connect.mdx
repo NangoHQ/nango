@@ -21,13 +21,13 @@ This guide will show you how to get them.
 ### Step 1: Register an app in Microsoft Entra ID
 
 1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) and open **App registrations**.
-<img src="/integrations/all/microsoft-business-central/app_registration.png" />
+<img src="/api-integrations/microsoft-business-central/app_registration.png" />
 2. Select **New registration**.
-<img src="/integrations/all/microsoft-business-central/new_registration.png" />
+<img src="/api-integrations/microsoft-business-central/new_registration.png" />
 3. Enter a name for your app, select **Accounts in this organizational directory only**, and select **Register**.
-<img src="/integrations/all/sharepoint-online-oauth2-cc/register_new_app.png" />
+<img src="/api-integrations/sharepoint-online-oauth2-cc/register_new_app.png" />
 4. On the app's **Overview** page, copy the **Application (client) ID** and the **Directory (tenant) ID**. These are your **Client ID** and **Tenant ID**.
-<img src="/integrations/all/sharepoint-online-oauth2-cc/client_id.png" />
+<img src="/api-integrations/sharepoint-online-oauth2-cc/client_id.png" />
 
 ### Step 2: Add the Exchange API permission
 
@@ -47,9 +47,9 @@ The API permission lets your app get a token; an Exchange role decides what it c
 
 1. In your app, go to **Certificates & secrets** > **New client secret**.
 2. Enter a description and an expiry, then select **Add**.
-<img src="/integrations/all/sharepoint-online-oauth2-cc/client_secret.png" />
+<img src="/api-integrations/sharepoint-online-oauth2-cc/client_secret.png" />
 3. Copy the secret's **Value**. This is your **Client Secret**.
-<img src="/integrations/all/sharepoint-online-oauth2-cc/gen_client_secret.png" />
+<img src="/api-integrations/sharepoint-online-oauth2-cc/gen_client_secret.png" />
 
 <Note>
 Microsoft only shows the secret value once. Save it somewhere secure before leaving the page. When the secret expires, create a new one and update it in Nango.

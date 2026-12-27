@@ -1,3 +1,23 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-stored-payment-methods` | Make a merchant and shopper's stored-payment token summaries available as records. | [Sync](/guides/syncs/sync-functions) |
+| `cancel-payment` | Request cancellation of an authorised, uncaptured payment using its Adyen PSP reference or your original payment reference. | [Tool](/guides/tools/customize-tools) |
+| `capture-payment` | Request full or partial capture of an authorised payment, with optional platform split instructions. | [Tool](/guides/tools/customize-tools) |
+| `create-payment` | Initiate a checkout payment using an existing stored payment method or an issuer-based redirect payment method, returning the immediate result and any required shopper action. | [Tool](/guides/tools/customize-tools) |
+| `create-payment-link` | Create a Pay by Link page for a specified payment amount, with expiry, reuse, presentation, and payment-method choices. | [Tool](/guides/tools/customize-tools) |
+| `create-payment-session` | Create an embedded Drop-in/Components session or Hosted Checkout session for a specified payment. | [Tool](/guides/tools/customize-tools) |
+| `create-stored-payment-method` | Store a shopper's card details as a reusable payment token. Requires the API tokenise payment details role. | [Tool](/guides/tools/customize-tools) |
+| `delete-stored-payment-method` | Delete a stored payment token so it can no longer be used in payment requests. Requires the API tokenise payment details role. | [Tool](/guides/tools/customize-tools) |
+| `expire-payment-link` | Force an existing payment link to expire so shoppers cannot use it for new payments. | [Tool](/guides/tools/customize-tools) |
+| `forward-stored-payment-details` | Ask Adyen to forward stored card details or network tokens to a specified third-party API and return that API's response. | [Tool](/guides/tools/customize-tools) |
+| `get-merchant-account` | Get one merchant account and its processing and settlement configuration. | [Tool](/guides/tools/customize-tools) |
+| `get-payment-link` | Read a payment link's URL, amount, status, expiry, and page configuration. | [Tool](/guides/tools/customize-tools) |
+| `get-payment-session-result` | Resolve the payment session result returned by Drop-in or Components into its session status and authorised payment references. | [Tool](/guides/tools/customize-tools) |
+| `list-payment-methods` | Get the payment methods available for one transaction context, including brands, issuers, application choices, and checkout configuration. | [Tool](/guides/tools/customize-tools) |
+| `list-stored-payment-methods` | List reusable payment tokens and their summaries for one merchant and shopper. Requires the API tokenise payment details role. | [Tool](/guides/tools/customize-tools) |
+| `refund-payment` | Request a full or partial refund of captured funds, with optional reason, PayPal capture reference, store, and refund line items. | [Tool](/guides/tools/customize-tools) |
+| `reverse-payment` | Request full reversal: cancel an uncaptured payment or refund a captured payment. | [Tool](/guides/tools/customize-tools) |
+| `send-terminal-request` | Send an exact structured Terminal API command to a payment device, choosing asynchronous dispatch acknowledgment or a synchronous Terminal API result. | [Tool](/guides/tools/customize-tools) |
+| `update-payment-authorised-amount` | Increase or decrease the total authorised amount of an uncaptured payment, optionally using synchronous authorisation-adjustment data. | [Tool](/guides/tools/customize-tools) |

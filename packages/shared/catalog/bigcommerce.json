@@ -7177,7 +7177,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/bigcommerce/syncs/brands/9cc96723f73360a311fd0eb23454eff3a26b81be545127890be2736734c8c9d2.cjs",
+                "ts": "templates-zero/bigcommerce/syncs/brands/9cc96723f73360a311fd0eb23454eff3a26b81be545127890be2736734c8c9d2.ts"
+            }
         },
         {
             "type": "sync",
@@ -7280,7 +7284,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/bigcommerce/syncs/categories/869c0171d4272e6956821cc74060dfaa9ee0c0166a0af4f23627d196e1772d5d.cjs",
+                "ts": "templates-zero/bigcommerce/syncs/categories/869c0171d4272e6956821cc74060dfaa9ee0c0166a0af4f23627d196e1772d5d.ts"
+            }
         },
         {
             "type": "sync",
@@ -7406,7 +7414,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/bigcommerce/syncs/channel-listings/b9dd908246ff520fec5c2fdbedae0543b3008dfbb62eabb3590ed39df0fbd6b9.cjs",
+                "ts": "templates-zero/bigcommerce/syncs/channel-listings/b9dd908246ff520fec5c2fdbedae0543b3008dfbb62eabb3590ed39df0fbd6b9.ts"
+            }
         },
         {
             "type": "sync",
@@ -7483,7 +7495,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/bigcommerce/syncs/channels/153fc84115ceaa0ba5cd4d95e8d0aa3d9142e87dbaad0034d39e822699194763.cjs",
+                "ts": "templates-zero/bigcommerce/syncs/channels/153fc84115ceaa0ba5cd4d95e8d0aa3d9142e87dbaad0034d39e822699194763.ts"
+            }
         },
         {
             "type": "sync",
@@ -7590,7 +7606,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/bigcommerce/syncs/coupons/1d8caf81445d0e84351773c0dee55f580d824df59ca2da7c51071663a6f5e67d.cjs",
+                "ts": "templates-zero/bigcommerce/syncs/coupons/1d8caf81445d0e84351773c0dee55f580d824df59ca2da7c51071663a6f5e67d.ts"
+            }
         },
         {
             "type": "sync",
@@ -7673,7 +7693,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/bigcommerce/syncs/customers/49ac1cfafc256adeaf3fcf2285af2faa77cda7fb0eedf6d8f6766bf97c441c4d.cjs",
+                "ts": "templates-zero/bigcommerce/syncs/customers/49ac1cfafc256adeaf3fcf2285af2faa77cda7fb0eedf6d8f6766bf97c441c4d.ts"
+            }
         },
         {
             "type": "sync",
@@ -7749,7 +7773,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/bigcommerce/syncs/orders/4a4d3fe00e665715fede9ec4bfd19afd05126aa69bb0d22cb102d1ba9ffdd9f2.cjs",
+                "ts": "templates-zero/bigcommerce/syncs/orders/4a4d3fe00e665715fede9ec4bfd19afd05126aa69bb0d22cb102d1ba9ffdd9f2.ts"
+            }
         },
         {
             "type": "sync",
@@ -7888,7 +7916,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/bigcommerce/syncs/products/59fabc21fd643d8dfb2d5c7defa3ffed5255406bdae0bdaecdc4ce63f5fe2be9.cjs",
+                "ts": "templates-zero/bigcommerce/syncs/products/59fabc21fd643d8dfb2d5c7defa3ffed5255406bdae0bdaecdc4ce63f5fe2be9.ts"
+            }
         },
         {
             "type": "sync",
@@ -7966,7 +7998,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/bigcommerce/syncs/subscribers/aebdf0db732b4fd9a9b40a5d051f29e81771eb0aa1b672529ed6501d2ca32e58.cjs",
+                "ts": "templates-zero/bigcommerce/syncs/subscribers/aebdf0db732b4fd9a9b40a5d051f29e81771eb0aa1b672529ed6501d2ca32e58.ts"
+            }
         },
         {
             "type": "sync",
@@ -8087,7 +8123,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/bigcommerce/syncs/variants/5ded485b5176a70d3aedd142ae2e0d928b45db305f880eaa1ec1edaacff615d1.cjs",
+                "ts": "templates-zero/bigcommerce/syncs/variants/5ded485b5176a70d3aedd142ae2e0d928b45db305f880eaa1ec1edaacff615d1.ts"
+            }
         },
         {
             "type": "sync",
@@ -8171,7 +8211,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/bigcommerce/syncs/wishlists/8ad43c7f923d180aa5f385b12f2bc7ac1adba37a2a32ef42990b30dcfb47c89b.cjs",
+                "ts": "templates-zero/bigcommerce/syncs/wishlists/8ad43c7f923d180aa5f385b12f2bc7ac1adba37a2a32ef42990b30dcfb47c89b.ts"
+            }
         }
     ],
     "onEventScripts": {

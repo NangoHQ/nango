@@ -5908,7 +5908,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/mailchimp/syncs/audiences/6d3d6b322792a37a7e2878a2b6af972ffc93f2b060eaf33deb56652c2e46c09b.cjs",
+                "ts": "templates-zero/mailchimp/syncs/audiences/6d3d6b322792a37a7e2878a2b6af972ffc93f2b060eaf33deb56652c2e46c09b.ts"
+            }
         },
         {
             "type": "sync",
@@ -5982,7 +5986,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/mailchimp/syncs/automations/446895bbdfd42d79936892c33750872eea7df78df6a2b9dd6a9ac5361779ee2b.cjs",
+                "ts": "templates-zero/mailchimp/syncs/automations/446895bbdfd42d79936892c33750872eea7df78df6a2b9dd6a9ac5361779ee2b.ts"
+            }
         },
         {
             "type": "sync",
@@ -6145,7 +6153,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/mailchimp/syncs/members/1034235d0eedd96fc45642ee4d1d461ba39fc54641ceee2e844d099e919ac799.cjs",
+                "ts": "templates-zero/mailchimp/syncs/members/1034235d0eedd96fc45642ee4d1d461ba39fc54641ceee2e844d099e919ac799.ts"
+            }
         },
         {
             "type": "sync",
@@ -6219,7 +6231,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/mailchimp/syncs/segments/fddbd34864e1d58c74deb4233c5b9a9211e244ce72e5e02dec94af5776145fb9.cjs",
+                "ts": "templates-zero/mailchimp/syncs/segments/fddbd34864e1d58c74deb4233c5b9a9211e244ce72e5e02dec94af5776145fb9.ts"
+            }
         },
         {
             "type": "sync",
@@ -6330,7 +6346,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/mailchimp/syncs/stores/227429f28ddbb71e1ff6b13d325a3573f589247c94e0adb22c11f9d275cddf31.cjs",
+                "ts": "templates-zero/mailchimp/syncs/stores/227429f28ddbb71e1ff6b13d325a3573f589247c94e0adb22c11f9d275cddf31.ts"
+            }
         }
     ],
     "onEventScripts": {

@@ -1,3 +1,146 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-account-companies` | Account company directory records with multiple addresses, external identifiers, status and audit instants. | [Sync](/guides/syncs/sync-functions) |
+| `sync-account-projects` | Administrative construction-project records with account ownership, platform, lifecycle state, purpose and estimated dates. | [Sync](/guides/syncs/sync-functions) |
+| `sync-account-users` | Account-scoped member-directory records with identity, membership state, default company, and audit instants. | [Sync](/guides/syncs/sync-functions) |
+| `sync-assets` | Project-scoped asset records, including category, status, custom values, activity state, and audit metadata visible to the connection's user. | [Sync](/guides/syncs/sync-functions) |
+| `sync-budgets` | Project budget records with hierarchy, quantities, monetary metrics, and ERP integration metadata. | [Sync](/guides/syncs/sync-functions) |
+| `sync-change-order-types` | Project-scoped change-order type definitions, including project names, type keys and behavioral classifications. | [Sync](/guides/syncs/sync-functions) |
+| `sync-contracts` | A replicated collection of accessible project contracts with supplier references, accounting amounts, workflow state, and ERP identifiers. | [Sync](/guides/syncs/sync-functions) |
+| `sync-cost-items` | Project cost item records with accounting phases, quantities, budget and contract associations, workflow states, and ERP identifiers. | [Sync](/guides/syncs/sync-functions) |
+| `sync-folders` | Folder metadata within a selected project subtree, including parent relationships, visibility, names, timestamps, and Forma descriptions. | [Sync](/guides/syncs/sync-functions) |
+| `sync-form-templates` | Accessible project form templates with classification, active/archived/deleted state, and PDF or current-layout references. | [Sync](/guides/syncs/sync-functions) |
+| `sync-form-values` | Persisted answered non-tabular fields for a selected form, retaining answer types, signature content, deletion flags, and update provenance. | [Sync](/guides/syncs/sync-functions) |
+| `sync-forms` | Project form metadata with template references, assignments, workflow states, business dates, native layouts or PDF references, and distinct server/client creation times. | [Sync](/guides/syncs/sync-functions) |
+| `sync-hub-projects` | Active document-project records visible in Autodesk hubs, with project type, root-folder reference and browser link. | [Sync](/guides/syncs/sync-functions) |
+| `sync-hubs` | Make hubs accessible to the connected user available as identity and name records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-issue-attachments` | Attachment reference metadata for a selected issue, preserving source storage, attached versus latest file versions, size, and deletion state. | [Sync](/guides/syncs/sync-functions) |
+| `sync-issue-comments` | Make the comments of a configured construction issue available as records with author and creation information. | [Sync](/guides/syncs/sync-functions) |
+| `sync-issue-types` | Make a construction project's issue categories and subtypes available with their active states. | [Sync](/guides/syncs/sync-functions) |
+| `sync-item-versions` | Make the version histories of configured Data Management items available as file-version records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-items` | Make file items within configured Data Management folders available with their folder, tip-version identity, filename and lifecycle flags. | [Sync](/guides/syncs/sync-functions) |
+| `sync-model-object-properties` | Make object names, source identifiers and nested properties from configured translated model views available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-model-views` | Make the viewables of configured translated designs available with names, view kinds and master-view flags. | [Sync](/guides/syncs/sync-functions) |
+| `sync-photos` | Make project photos and videos visible to the connected user available as metadata records with authenticated asset references. | [Sync](/guides/syncs/sync-functions) |
+| `sync-project-companies` | Project-associated partner companies, retaining account company identity and the Autodesk member-group identity used for RFIs and Issues. | [Sync](/guides/syncs/sync-functions) |
+| `sync-project-users` | Project-scoped memberships with user identity, activation state, represented company, roles and product access for accessible projects. | [Sync](/guides/syncs/sync-functions) |
+| `sync-reviews` | ACC approval-review records with workflow, archive state, initiator and current-step metadata; excludes unsupported BIM 360 projects. | [Sync](/guides/syncs/sync-functions) |
+| `sync-rfi-comments` | Discussion comment records for accessible ACC RFIs, with text, source and authorship metadata. Requires user context and data:read. | [Sync](/guides/syncs/sync-functions) |
+| `sync-rfis` | Accessible ACC RFI records with workflow state, assignments, question, final response and response due instant. Requires user context and data:read. | [Sync](/guides/syncs/sync-functions) |
+| `sync-submittal-items` | Sync submittal items: visible ACC submittal item records with distinct internal/UI/custom identifiers, workflow state, schedule dates and assignments. Requires user context; draft visibility is manager-restricted. Voided items are excluded by the provider default. | [Sync](/guides/syncs/sync-functions) |
+| `add-issue-attachment` | Associate one already-uploaded OSS file with an issue; does not upload file bytes. | [Tool](/guides/tools/customize-tools) |
+| `add-user-to-project` | Assign a user identified by email to a project, including product access, roles and represented company. Requires appropriate project administration authority. | [Tool](/guides/tools/customize-tools) |
+| `batch-add-issue-attachments` | Associate up to 100 already-uploaded OSS files with one issue in a native multiple-attachment request. | [Tool](/guides/tools/customize-tools) |
+| `batch-create-assets` | Create up to 25 assets in one project using Autodesk's native batch operation. | [Tool](/guides/tools/customize-tools) |
+| `batch-delete-assets` | Soft-delete up to 50 assets in one project, retaining their records but making them inactive. | [Tool](/guides/tools/customize-tools) |
+| `batch-get-assets` | Get up to 50 known asset IDs from one project and identify IDs not returned, without treating omission as proof of deletion. | [Tool](/guides/tools/customize-tools) |
+| `batch-get-model-object-properties` | Get the provider-returned property records for up to 100 known object IDs in one model view, using the native multiple-ID query. | [Tool](/guides/tools/customize-tools) |
+| `copy-item` | Copy a specific BIM 360 Docs item version into a new item in another folder of the same project and account. | [Tool](/guides/tools/customize-tools) |
+| `copy-version` | Copy an existing BIM 360 file version into a new current version of another existing item within the same project, preserving the source version. | [Tool](/guides/tools/customize-tools) |
+| `create-account-project` | Create a construction project in an account, optionally copying a project template's products and settings. Requires account administration authority. | [Tool](/guides/tools/customize-tools) |
+| `create-account-user` | Create a member-directory user in an account. This does not invite the user or grant project membership. | [Tool](/guides/tools/customize-tools) |
+| `create-asset` | Create one project asset using a category-compatible status and custom attributes. | [Tool](/guides/tools/customize-tools) |
+| `create-budget` | Create a root or child project budget with planned quantities and ERP metadata. Project administrators may explicitly override locked budgeting. | [Tool](/guides/tools/customize-tools) |
+| `create-company` | Create a partner company in an account with its trade, contact address and external identifiers. | [Tool](/guides/tools/customize-tools) |
+| `create-contract` | Create a contract with supplier, currency, workflow, retention, and external ERP metadata in a project. | [Tool](/guides/tools/customize-tools) |
+| `create-cost-item` | Create a project cost item with accounting amounts, quantities, budget/contract references, and optional immutable change-order association. | [Tool](/guides/tools/customize-tools) |
+| `create-folder` | Create a folder under an existing project folder, inheriting the provider's parent-folder settings and permissions. | [Tool](/guides/tools/customize-tools) |
+| `create-form` | Create a draft form from an accessible template, optionally preserving an externally assigned ID and original creation time. | [Tool](/guides/tools/customize-tools) |
+| `create-issue` | Create a construction issue with its initial lifecycle state, subtype, optional assignment, dates and custom fields. | [Tool](/guides/tools/customize-tools) |
+| `create-issue-comment` | Create a text comment on a construction issue. | [Tool](/guides/tools/customize-tools) |
+| `create-item` | Create a versioned file item and its first version from an already uploaded storage object. | [Tool](/guides/tools/customize-tools) |
+| `create-object-upload-urls` | Create an object-upload session or obtain fresh signed URLs for parts of an existing session. Only the application that owns the bucket can use this direct S3 workflow. | [Tool](/guides/tools/customize-tools) |
+| `create-review` | Initiate a review of selected file versions using an existing approval workflow, optionally overriding participants and approved-file copy destination. ACC projects only. | [Tool](/guides/tools/customize-tools) |
+| `create-rfi` | Create an ACC request for information in a caller-selected initial workflow status. Requires creator or manager workflow authority and user context. | [Tool](/guides/tools/customize-tools) |
+| `create-rfi-comment` | Post a discussion comment on an ACC RFI. Requires user context; this is not the RFI's final official response. | [Tool](/guides/tools/customize-tools) |
+| `create-storage-location` | Reserve an OSS storage placeholder for a new document item in a folder or a new version of an existing item. Does not upload file content. | [Tool](/guides/tools/customize-tools) |
+| `create-submittal-item` | Create a submittal item with its initial workflow state, assignments, scheduling dates, watchers, and optional review template. Requires user context and an ACC/Forma project; BIM 360 projects are not supported. | [Tool](/guides/tools/customize-tools) |
+| `create-translation-job` | Submit an asynchronous translation of an uploaded design into requested derivative formats, including thumbnails and selected OBJ geometry. Returns acceptance, not completed derivatives. | [Tool](/guides/tools/customize-tools) |
+| `create-version` | Create a new version of an existing file item from an already uploaded OSS storage object, optionally establishing external-file references. | [Tool](/guides/tools/customize-tools) |
+| `delete-asset` | Soft-delete one asset, making it inactive while retaining its record. This does not permanently erase its content. | [Tool](/guides/tools/customize-tools) |
+| `delete-folder` | Recoverably delete a BIM 360 Docs or Forma folder by hiding it from the UI and regular Data Management responses; permanent deletion is not supported. | [Tool](/guides/tools/customize-tools) |
+| `delete-issue-attachment` | Delete a specific issue attachment reference. This does not promise deletion of its source OSS file or a supported restore operation. | [Tool](/guides/tools/customize-tools) |
+| `delete-item` | Delete a BIM 360 Document Management file through its version lifecycle rather than deleting its OSS bytes. Exact deletion-marker and recovery semantics require validation against the provider's deletion workflow. | [Tool](/guides/tools/customize-tools) |
+| `get-account-project` | Get administrative metadata for a construction project by ID. | [Tool](/guides/tools/customize-tools) |
+| `get-account-user` | Get one account directory user's identity, membership, and contact details. | [Tool](/guides/tools/customize-tools) |
+| `get-asset` | Get one asset by its provider ID, optionally including inactive soft-deleted records. | [Tool](/guides/tools/customize-tools) |
+| `get-budget` | Get one project budget's identity, planned quantities, financial totals, and ERP integration state. | [Tool](/guides/tools/customize-tools) |
+| `get-change-order` | Get one change-order instance with financial states, collaborators, custom attributes, and optional comments. | [Tool](/guides/tools/customize-tools) |
+| `get-company` | Get a partner company's account details, contact address, trade and external identifiers. | [Tool](/guides/tools/customize-tools) |
+| `get-contract` | Get a project's contract, including supplier references, financial totals, and ERP integration state. | [Tool](/guides/tools/customize-tools) |
+| `get-cost-item` | Get an individual cost item's accounting amounts, quantities, linked resources, workflow states, and ERP metadata. | [Tool](/guides/tools/customize-tools) |
+| `get-derivative-download-access` | Get a temporary derivative download URL, required signed-cookie credentials, expiration, and file metadata. | [Tool](/guides/tools/customize-tools) |
+| `get-folder` | Get a document folder's name, parent, visibility, timestamps, and project-specific metadata. | [Tool](/guides/tools/customize-tools) |
+| `get-form` | Get one form's current metadata by ID, including its template, assignment, PDF/layout reference, and latest submitter signature. | [Tool](/guides/tools/customize-tools) |
+| `get-hub` | Get a hub's identity, name, storage region, resource type, and optional Fusion collection reference. | [Tool](/guides/tools/customize-tools) |
+| `get-hub-project` | Get a document project's identity, browser link and root-folder reference within its hub. | [Tool](/guides/tools/customize-tools) |
+| `get-issue` | Get a construction issue's content, assignment, dates, location, custom attributes and permitted updates. | [Tool](/guides/tools/customize-tools) |
+| `get-item` | Get a Data Management item's identity, folder, tip version, file name, deletion and lock state. | [Tool](/guides/tools/customize-tools) |
+| `get-item-tip-version` | Get the latest version of a Data Management item, including filename, storage and derivative references. | [Tool](/guides/tools/customize-tools) |
+| `get-model-object-properties` | Get the properties of one translation-local object in a translated model view. | [Tool](/guides/tools/customize-tools) |
+| `get-model-object-tree` | Get a translated model view's object hierarchy, optionally restricted to a subtree or one level of children. | [Tool](/guides/tools/customize-tools) |
+| `get-object-download-url` | Get temporary download access for an OSS object, including single-URL fallback or chunk URLs and conditional unchanged results. | [Tool](/guides/tools/customize-tools) |
+| `get-photo` | Get one project's photo or video metadata and authenticated asset URLs, with optional short-lived signed URLs. | [Tool](/guides/tools/customize-tools) |
+| `get-project-user` | Get a user's membership, role assignments and product access in one project. | [Tool](/guides/tools/customize-tools) |
+| `get-review` | Get an approval review's state, initiator and current-step responsibilities. Not compatible with BIM 360 projects. | [Tool](/guides/tools/customize-tools) |
+| `get-rfi` | Get detailed ACC RFI information, including assignment, response and permitted actions for the acting user. | [Tool](/guides/tools/customize-tools) |
+| `get-submittal-item` | Get an ACC submittal item's content, assignments, dates and currently permitted workflow actions. | [Tool](/guides/tools/customize-tools) |
+| `get-translation-manifest` | Get a design's translation progress, derivative formats, resources and diagnostic messages. | [Tool](/guides/tools/customize-tools) |
+| `get-version` | Get one known Data Management file version, including its identity, file metadata, storage reference, schema extension, and audit timestamps. | [Tool](/guides/tools/customize-tools) |
+| `list-account-companies` | List one page of account companies with name, trade, ERP, tax, update-time and sorting criteria. | [Tool](/guides/tools/customize-tools) |
+| `list-account-projects` | List one page of construction projects in an account, including status and administrative metadata. | [Tool](/guides/tools/customize-tools) |
+| `list-account-users` | List one page of users in an account's member directory. | [Tool](/guides/tools/customize-tools) |
+| `list-assets` | List one page of visible project assets, optionally finding matches by searchable text, category, status, location, update interval, and custom attributes. | [Tool](/guides/tools/customize-tools) |
+| `list-budgets` | List one page of project budgets, with code, hierarchy, ERP, and modification filters. | [Tool](/guides/tools/customize-tools) |
+| `list-change-order-types` | List the project's configured change-order types and their behavioral classification, rather than change-order instances. | [Tool](/guides/tools/customize-tools) |
+| `list-contracts` | List one page of project contracts, optionally narrowed by contract codes, statuses, or external-system identifiers. | [Tool](/guides/tools/customize-tools) |
+| `list-cost-items` | List one page of project cost items with budget, contract, change-order, and ERP filters. | [Tool](/guides/tools/customize-tools) |
+| `list-folder-contents` | List one page of immediate child folders and items, with latest-version file names attached to item records. | [Tool](/guides/tools/customize-tools) |
+| `list-form-templates` | List one page of accessible form templates, their availability, PDF/layout references, and user/group permissions. | [Tool](/guides/tools/customize-tools) |
+| `list-form-values` | List one page of persisted answered non-tabular form fields, with typed values and decoded signature SVG. | [Tool](/guides/tools/customize-tools) |
+| `list-forms` | List one page of project forms, optionally matching exact text, templates, states, locations, or business dates. | [Tool](/guides/tools/customize-tools) |
+| `list-hub-projects` | List one page of active document projects in a hub across supported Autodesk project products. | [Tool](/guides/tools/customize-tools) |
+| `list-hubs` | List hubs accessible to the connected user, optionally matching a name fragment. | [Tool](/guides/tools/customize-tools) |
+| `list-issue-attachments` | List attachment references associated with one issue, including storage and attached-version identifiers. | [Tool](/guides/tools/customize-tools) |
+| `list-issue-comments` | Return one page of comments on a construction issue. | [Tool](/guides/tools/customize-tools) |
+| `list-issue-types` | Return one page of project issue categories, including their subtypes and active states. | [Tool](/guides/tools/customize-tools) |
+| `list-issues` | Return one page of project issues, optionally filtered by status, assignee, location, subtype, deleted state, or title/display-ID text. | [Tool](/guides/tools/customize-tools) |
+| `list-item-versions` | Return one page of versions belonging to a Data Management item. | [Tool](/guides/tools/customize-tools) |
+| `list-model-object-properties` | Return the provider's unpaginated property collection for one translated model view, in object-ID order and subject to the normal resource-size limit. | [Tool](/guides/tools/customize-tools) |
+| `list-model-views` | List the viewables of a source design already translated to SVF or SVF2. | [Tool](/guides/tools/customize-tools) |
+| `list-photos` | Return one page of project photos or videos visible to the connected user, with optional title, type, actor and time filters. | [Tool](/guides/tools/customize-tools) |
+| `list-project-companies` | List one page of partner companies in a project, including their project assignment identity used for RFIs and Issues. | [Tool](/guides/tools/customize-tools) |
+| `list-project-top-folders` | List the highest-level folders accessible to the acting user within a document project. | [Tool](/guides/tools/customize-tools) |
+| `list-project-users` | List one page of users and their membership and product access in a project. | [Tool](/guides/tools/customize-tools) |
+| `list-reviews` | List one filtered page of project approval reviews, including archived reviews when explicitly requested. Not available for BIM 360 projects. | [Tool](/guides/tools/customize-tools) |
+| `list-rfi-comments` | List one page of comments on an ACC RFI using user-context authorization. | [Tool](/guides/tools/customize-tools) |
+| `list-rfis` | Browse one page of visible RFIs in an ACC project without a text search. | [Tool](/guides/tools/customize-tools) |
+| `list-submittal-items` | List one page of visible ACC submittal items, optionally matching text and workflow criteria. Draft visibility is manager-only; void items are excluded by default. | [Tool](/guides/tools/customize-tools) |
+| `move-folder` | Relocate a BIM 360 Docs or Forma folder to another folder in the same project without creating a copy. | [Tool](/guides/tools/customize-tools) |
+| `remove-user-from-project` | Remove a user's membership from one project without deleting the account-wide user identity. Requires administration authority. | [Tool](/guides/tools/customize-tools) |
+| `restore-folder` | Restore a recoverably deleted BIM 360 Docs or Forma folder, optionally choosing a new name to resolve a conflict. | [Tool](/guides/tools/customize-tools) |
+| `restore-item` | Restore a supported deleted BIM 360 file item using a known retained non-deletion version as the content source. The restore workflow and its applicability require validation against the provider's deletion-and-restoration documentation. | [Tool](/guides/tools/customize-tools) |
+| `search-account-users` | Find one page of account directory users by name, email, or default company name, with explicit match controls. | [Tool](/guides/tools/customize-tools) |
+| `search-folder-contents` | Find accessible latest file versions in a folder and its subfolders using optional exact name and MIME-type criteria. | [Tool](/guides/tools/customize-tools) |
+| `search-model-object-properties` | Return one filtered page of model objects and selected properties using name, identifier, text-property or numeric-property criteria. | [Tool](/guides/tools/customize-tools) |
+| `search-rfis` | Find one page of ACC RFIs matching text and structured criteria, with user-context authorization. | [Tool](/guides/tools/customize-tools) |
+| `update-account-user` | Partially update an account user's active state or default company. Status changes are not allowed while the user is pending or not_invited. | [Tool](/guides/tools/customize-tools) |
+| `update-budget` | Partially update budget details, planned or actual quantities and prices, calculation lock, locations, or ERP integration state. Administrators may override locked budgeting. | [Tool](/guides/tools/customize-tools) |
+| `update-change-order` | Partially update change-order content, owner and firms, collaborators, schedule proposal, exchange rate or ERP state. RFQ/SCO exchange-rate updates also affect their related cost items. | [Tool](/guides/tools/customize-tools) |
+| `update-company` | Partially update a partner company's specified account attributes without replacing omitted fields. | [Tool](/guides/tools/customize-tools) |
+| `update-contract` | Partially modify a contract's business metadata, workflow state, financial configuration, or ERP integration state, including unlocking an ERP-locked contract. | [Tool](/guides/tools/customize-tools) |
+| `update-cost-item` | Partially update cost item amounts, quantities, associations, classification, and ERP state, including clearing an ERP lock. | [Tool](/guides/tools/customize-tools) |
+| `update-folder` | Partially update a folder's name or Forma-only description without moving, deleting, or restoring it. | [Tool](/guides/tools/customize-tools) |
+| `update-form` | Partially edit a non-PDF form's details, assignment, workflow status, and submitter signature. Workflow effects depend on current state and reviewer permissions. | [Tool](/guides/tools/customize-tools) |
+| `update-issue` | Partially modify an existing issue's title, subtype, lifecycle state, description, schedule, assignment or watchers. | [Tool](/guides/tools/customize-tools) |
+| `update-item` | Replace the display name of a supported Data Management item. This is not supported for BIM 360 Docs or Forma Data Management and does not rename a file version. | [Tool](/guides/tools/customize-tools) |
+| `update-object-upload` | Assemble an already transferred object's parts into OSS and optionally validate its size and ETags. Returns either the completed object or actionable validation diagnostics. | [Tool](/guides/tools/customize-tools) |
+| `update-project-user` | Partially update a project member's email, represented company, roles or specified product access. Requires project administration authority. | [Tool](/guides/tools/customize-tools) |
+| `update-rfi` | Partially update an ACC RFI's content, due instant, classification or current-state assignees without transitioning its workflow. | [Tool](/guides/tools/customize-tools) |
+| `update-rfi-closure` | Close an ACC RFI while submitting its final official response, selected earlier responses and already-uploaded official-response attachments. | [Tool](/guides/tools/customize-tools) |
+| `update-rfi-status` | Move an ACC RFI to a permitted non-closed workflow status with explicit next assignees. | [Tool](/guides/tools/customize-tools) |
+| `update-submittal-item` | Partially update permitted content, assignment, schedule and administrative attributes of an ACC submittal item without changing its workflow state. | [Tool](/guides/tools/customize-tools) |
+| `update-submittal-item-status` | Move an ACC submittal item to a permitted workflow state, including review, closure/distribution or voiding, with required assignments and response data. | [Tool](/guides/tools/customize-tools) |
+| `update-version` | Rename an existing version in place in supported Data Management projects. This operation is not supported for BIM 360 or Forma projects. | [Tool](/guides/tools/customize-tools) |

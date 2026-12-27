@@ -4,7 +4,7 @@ openapi: 'PATCH /environments/{environmentUuid}'
 ---
 
 <Info>
-  Requires an [Account API key](/reference/backend/http-api/api-keys#account-api-keys) with the `account:environments:update` scope.
+  Requires an [Account API key](/reference/backend/http-api/api-keys#account-api-keys) with the `account:environments:update` scope, or an [Environment API key](/reference/backend/http-api/api-keys#environment-api-keys) with the `environment:settings:update` scope. An Environment API key can only update its own environment.
 </Info>
 
 Partially update environment settings. Omitted fields, including fields inside `webhooks`, retain their existing values.

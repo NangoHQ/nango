@@ -1,3 +1,47 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-multi-invoices` | Make multi-invoices available as billing records with lifecycle status, calendar dates, monetary totals and nested constituent invoices. | [Sync](/guides/syncs/sync-functions) |
+| `sync-order-messages` | Make the message records for one configured order available as a replicated dataset, preserving sender identity, text, visibility, and source creation-time meaning. | [Sync](/guides/syncs/sync-functions) |
+| `sync-orders` | Make customer transportation orders available as records with UUID identity, lifecycle, vehicle, schedule, routing, price, and provider references. | [Sync](/guides/syncs/sync-functions) |
+| `sync-qualifications` | Make customer qualification definitions available as records with names, provider value types, maximums and defaults. | [Sync](/guides/syncs/sync-functions) |
+| `batch-cancel-orders` | Attempt cancellation of up to 25 orders using a common reason; aggregate acceptance does not establish individual cancellations. | [Tool](/guides/tools/customize-tools) |
+| `batch-create-orders` | Create up to 10 independent single transportation orders using native batching, preserving positional failure results. | [Tool](/guides/tools/customize-tools) |
+| `batch-get-orders` | Get current status and commercial summaries for up to 25 known order UUIDs. | [Tool](/guides/tools/customize-tools) |
+| `batch-import-cars` | Import up to 50 externally supplied car records at one Onlogist location. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-orders-to-paid` | Record up to 25 APPROVED orders as paid without initiating payments. | [Tool](/guides/tools/customize-tools) |
+| `cancel-order` | Cancel an eligible order with a required reason and explicit empty-ride classification. | [Tool](/guides/tools/customize-tools) |
+| `create-costcenter` | Create a costcenter or return the existing costcenter with exactly the same code. | [Tool](/guides/tools/customize-tools) |
+| `create-location` | Create a transportation location or reuse one with exactly the same name and address. Configure its contact, visibility, and order-status email preferences. | [Tool](/guides/tools/customize-tools) |
+| `create-order` | Create a single, roundtrip, bundle, or trailer transportation order with commercial options and optional PDFs. | [Tool](/guides/tools/customize-tools) |
+| `create-order-complaint` | Create a complaint about the service provider handling an order. | [Tool](/guides/tools/customize-tools) |
+| `create-order-damage-report` | Record a damage report against an order using a description of what happened. | [Tool](/guides/tools/customize-tools) |
+| `create-order-rating` | Create a satisfaction, cleanliness or driver-manners rating for an order. | [Tool](/guides/tools/customize-tools) |
+| `delete-order-message` | Delete an internal message from an order. Messages visible to the service provider are not eligible for this operation. | [Tool](/guides/tools/customize-tools) |
+| `download-handover-report` | Download the exact binary handover protocol attached to an order. | [Tool](/guides/tools/customize-tools) |
+| `download-order-protocol-images` | Download handover or takeover images as an original ZIP archive, optionally requesting plain-text entry names. | [Tool](/guides/tools/customize-tools) |
+| `download-order-receipt-attachment` | Download the original binary attachment for a receipt belonging to an order. | [Tool](/guides/tools/customize-tools) |
+| `download-takeover-report` | Download an order's original takeover report attachment. | [Tool](/guides/tools/customize-tools) |
+| `get-order` | Get an order's transportation state, routing, billing information, receipts, and price offers. | [Tool](/guides/tools/customize-tools) |
+| `get-order-cancellation-info` | Check current cancellation eligibility, fine and roundtrip association. | [Tool](/guides/tools/customize-tools) |
+| `get-order-location` | Get the last known GPS position and observation time for a tracked order. | [Tool](/guides/tools/customize-tools) |
+| `get-order-protocol` | Get structured handover or takeover protocol data for an order. | [Tool](/guides/tools/customize-tools) |
+| `get-qualification` | Get one customer qualification by its known identifier. | [Tool](/guides/tools/customize-tools) |
+| `import-car` | Import one externally supplied car record at an Onlogist location. | [Tool](/guides/tools/customize-tools) |
+| `list-multi-invoices` | List multi-invoices and their constituent invoices for a calendar-date range, preserving tax classifications and monetary breakdowns. | [Tool](/guides/tools/customize-tools) |
+| `list-order-changes` | List sparse changed-property records for scheduled orders since a supplied instant. These are change projections, not complete orders. | [Tool](/guides/tools/customize-tools) |
+| `list-order-messages` | List all messages for one scheduled order, including internal visibility information when supplied. | [Tool](/guides/tools/customize-tools) |
+| `list-orders` | List one page of orders in a lifecycle status, ordered by ONLOGIST ID. | [Tool](/guides/tools/customize-tools) |
+| `list-qualifications` | List all qualification definitions configured for the calling customer. | [Tool](/guides/tools/customize-tools) |
+| `restore-order-before-update` | Revert previously applied scheduled changes in SCHEDULED_PENDING_REJECTED. | [Tool](/guides/tools/customize-tools) |
+| `send-order-message` | Post a message to a scheduled order, either visible to the service provider or marked internal. | [Tool](/guides/tools/customize-tools) |
+| `update-order` | Modify an order in IN_BUYNOW, SCHEDULED, or SCHEDULED_PENDING_REJECTED, optionally adding a PDF. Price may only increase while placing. | [Tool](/guides/tools/customize-tools) |
+| `update-order-price-offer-to-accepted` | Accept a specific price offer for an order while supplying the observed offer price as a stale-price check. | [Tool](/guides/tools/customize-tools) |
+| `update-order-price-offer-to-rejected` | Reject a price offer for an order and provide a rejection reason. | [Tool](/guides/tools/customize-tools) |
+| `update-order-to-approved` | Approve an order and all receipts for billing. | [Tool](/guides/tools/customize-tools) |
+| `update-order-to-arrived` | Mark arrival, optionally initiating settlement with a reduced-price proposal. | [Tool](/guides/tools/customize-tools) |
+| `update-order-to-declined` | Decline an order and all its receipts for billing with a reason. | [Tool](/guides/tools/customize-tools) |
+| `update-order-to-paid` | Record an APPROVED order as paid without initiating a money transfer. | [Tool](/guides/tools/customize-tools) |
+| `upload-handover-report` | Attach a PDF handover protocol to a scheduled order, optionally supplying structured mileage and takeover/handover data. Valid complete mileage data causes Onlogist to set the sub-status to DELIVERED. | [Tool](/guides/tools/customize-tools) |
+| `upload-takeover-report` | Upload a takeover PDF and optional structured plate, odometer and pickup-time data for a scheduled order. | [Tool](/guides/tools/customize-tools) |

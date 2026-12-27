@@ -2096,7 +2096,9 @@ const result = await nango.callTool(
 | --- | --- |
 | `{ connectionId, name }` | Connection ID and tool name. |
 | `{ input? }` | Tool input. Send `{}` for a tool that takes no input. |
-| `headers?` | Optional `{ 'provider-config-key': integrationId }`; required when multiple integrations share the connection ID. |
+| `headers?` | Optional `{ 'provider-config-key': integrationId }`; required when multiple integrations share the connection ID. Optional `{ 'nango-dedup-key': key }` to run the tool at most once per key within 24 hours. |
+
+With `nango-dedup-key`, another call with the same key does not run the tool. It fails with a 409 once the first call has ended. `getDedupKeyOriginalCall(err)` returns the first call's result from that error, or `null` for any other error. See [Avoid duplicate tool calls](/guides/tools/overview#avoid-duplicate-tool-calls).
 
 Use a Nango Environment API key with `environment:tools:call`.
 

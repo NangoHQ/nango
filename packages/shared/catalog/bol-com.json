@@ -96,7 +96,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/bol-com/syncs/sync-delivery-promise-profiles/8f6d18171b162fff0fdb891b4d9c02ccb51935a389c7c75a51a9668f9fd84c4f.cjs",
+                "ts": "templates-zero/bol-com/syncs/sync-delivery-promise-profiles/8f6d18171b162fff0fdb891b4d9c02ccb51935a389c7c75a51a9668f9fd84c4f.ts"
+            }
         },
         {
             "type": "sync",
@@ -168,7 +172,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/bol-com/syncs/sync-event-notification-subscriptions/620f6b06817b799a6729fcc58144d33f11252a952edf726fd612e9f6cd68979c.cjs",
+                "ts": "templates-zero/bol-com/syncs/sync-event-notification-subscriptions/620f6b06817b799a6729fcc58144d33f11252a952edf726fd612e9f6cd68979c.ts"
+            }
         },
         {
             "type": "sync",
@@ -233,7 +241,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/bol-com/syncs/sync-inventory/5b7baf2e54f57c2313bcdc4d851250e7a601122a19e10d0d7431c89b4c47688c.cjs",
+                "ts": "templates-zero/bol-com/syncs/sync-inventory/5b7baf2e54f57c2313bcdc4d851250e7a601122a19e10d0d7431c89b4c47688c.ts"
+            }
         },
         {
             "type": "sync",
@@ -465,7 +477,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/bol-com/syncs/sync-invoice-requests/a0e812b43ff4a09adf4cf71aafb7d901cf0c2829ab4148ef1ca3bbb710a8b5ce.cjs",
+                "ts": "templates-zero/bol-com/syncs/sync-invoice-requests/a0e812b43ff4a09adf4cf71aafb7d901cf0c2829ab4148ef1ca3bbb710a8b5ce.ts"
+            }
         },
         {
             "type": "sync",
@@ -542,7 +558,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/bol-com/syncs/sync-invoices/8c0c1b66f0457ea6defde8855d06d838b183e2ebdbb7a5390befadbf5147f03e.cjs",
+                "ts": "templates-zero/bol-com/syncs/sync-invoices/8c0c1b66f0457ea6defde8855d06d838b183e2ebdbb7a5390befadbf5147f03e.ts"
+            }
         },
         {
             "type": "sync",
@@ -729,7 +749,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/bol-com/syncs/sync-offers/89608e4eb088bd3d55f51a06bba01e65304b9ede81d3bfe23fe9f79cfad3f26b.cjs",
+                "ts": "templates-zero/bol-com/syncs/sync-offers/89608e4eb088bd3d55f51a06bba01e65304b9ede81d3bfe23fe9f79cfad3f26b.ts"
+            }
         },
         {
             "type": "sync",
@@ -976,7 +1000,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/bol-com/syncs/sync-orders/e169acd0e3a58013d1c54c4ff24a6028d002b248bccc53e4ed0dfab761dbd5d6.cjs",
+                "ts": "templates-zero/bol-com/syncs/sync-orders/e169acd0e3a58013d1c54c4ff24a6028d002b248bccc53e4ed0dfab761dbd5d6.ts"
+            }
         },
         {
             "type": "sync",
@@ -1064,7 +1092,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/bol-com/syncs/sync-product-categories/891136be9bda9374c025ee9239c22e6fe6c6b15782cc890231e7c8a82f6f9b20.cjs",
+                "ts": "templates-zero/bol-com/syncs/sync-product-categories/891136be9bda9374c025ee9239c22e6fe6c6b15782cc890231e7c8a82f6f9b20.ts"
+            }
         },
         {
             "type": "sync",
@@ -1241,7 +1273,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/bol-com/syncs/sync-products/673cdd1d7447c596bf5a9c3881c5d72c706595aa696b037c125a3f2ba28935f4.cjs",
+                "ts": "templates-zero/bol-com/syncs/sync-products/673cdd1d7447c596bf5a9c3881c5d72c706595aa696b037c125a3f2ba28935f4.ts"
+            }
         },
         {
             "type": "sync",
@@ -1369,7 +1405,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/bol-com/syncs/sync-promotions/95eb204057497d25abae487d69ba84a88764656adc804e117ae98bc575a252c9.cjs",
+                "ts": "templates-zero/bol-com/syncs/sync-promotions/95eb204057497d25abae487d69ba84a88764656adc804e117ae98bc575a252c9.ts"
+            }
         },
         {
             "type": "sync",
@@ -1824,7 +1864,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/bol-com/syncs/sync-replenishments/98cc729c940aefb6a358a9675084a5569a8d71a288090b26fdab6112a54b7bf1.cjs",
+                "ts": "templates-zero/bol-com/syncs/sync-replenishments/98cc729c940aefb6a358a9675084a5569a8d71a288090b26fdab6112a54b7bf1.ts"
+            }
         },
         {
             "type": "sync",
@@ -1981,7 +2025,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/bol-com/syncs/sync-returns/7a382e3e21378991ff88029ac99a12255539ce72cce6d71029c7f5fe5dd537cb.cjs",
+                "ts": "templates-zero/bol-com/syncs/sync-returns/7a382e3e21378991ff88029ac99a12255539ce72cce6d71029c7f5fe5dd537cb.ts"
+            }
         },
         {
             "type": "sync",
@@ -2087,7 +2135,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/bol-com/syncs/sync-shipments/dd5141c9481b1f60824a87936babecf929bb97f705bc2c0e8e9b18e28a2215b3.cjs",
+                "ts": "templates-zero/bol-com/syncs/sync-shipments/dd5141c9481b1f60824a87936babecf929bb97f705bc2c0e8e9b18e28a2215b3.ts"
+            }
         }
     ],
     "onEventScripts": {

@@ -1,3 +1,110 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-configuration-audit-logs` | Replicated configuration audit events for the default tailnet, including actor, target, attempted changes, and failure details. | [Sync](/guides/syncs/sync-functions) |
+| `sync-contacts` | Make the connected default tailnet's account, support, and security contact records available, including configured and fallback emails and pending-verification state. | [Sync](/guides/syncs/sync-functions) |
+| `sync-device-invites` | Make external device-sharing invite records available for explicitly selected devices, including sensitive acceptance links, email attempts, and acceptance state. | [Sync](/guides/syncs/sync-functions) |
+| `sync-device-posture-attributes` | A dataset of each tailnet device's built-in and custom posture values with optional attribute expiries. | [Sync](/guides/syncs/sync-functions) |
+| `sync-devices` | A replicated inventory of tailnet devices, including identity, authorization, key expiry, routes, posture status, and connectivity. | [Sync](/guides/syncs/sync-functions) |
+| `sync-keys` | Replicated metadata for active keys and trust credentials in the connection's default tailnet, excluding all secret material. | [Sync](/guides/syncs/sync-functions) |
+| `sync-network-flow-logs` | Replicated network flow log records for the default tailnet, preserving reporting nodes, observation intervals, and virtual, subnet, exit, and physical traffic categories. | [Sync](/guides/syncs/sync-functions) |
+| `sync-oauth-apps` | Make OAuth app registrations in the connection's tailnet available as records, excluding client secrets. | [Sync](/guides/syncs/sync-functions) |
+| `sync-posture-integrations` | Make the connected default tailnet's configured device posture integrations and latest provider synchronization status available as records, without credential secrets. | [Sync](/guides/syncs/sync-functions) |
+| `sync-service-hosts` | Make Service-to-device hosting relationships in the connection's tailnet available with configuration and approval state. | [Sync](/guides/syncs/sync-functions) |
+| `sync-services` | Make configured Services in the connection's tailnet available as inventory records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-tailnets` | Make the connection's organization tailnets, including original and API-only tailnets, available as inventory records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-user-invites` | Make the connected tailnet's open, not-yet-accepted user invitations available as records, including role, inviter, optional email, sensitive acceptance URL and last email-attempt time. | [Sync](/guides/syncs/sync-functions) |
+| `sync-users` | Make users associated with the connected tailnet available as records, including members and shared users, their roles, access states, profiles and activity. | [Sync](/guides/syncs/sync-functions) |
+| `sync-webhooks` | Make existing webhook endpoint configurations available as records, including destinations, subscribed event names and configuration timestamps. Signing secrets are excluded. | [Sync](/guides/syncs/sync-functions) |
+| `approve-user` | Approve a pending user's access to the tailnet. Already-approved users and tailnets without user approval enabled are unchanged. | [Tool](/guides/tools/customize-tools) |
+| `authorize-device` | Authorize a new device or reauthorize a previously deauthorized device on a tailnet requiring device approval. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-device-posture-attributes` | Set or delete multiple custom posture attributes across devices in one tailnet using the provider's native batch update. | [Tool](/guides/tools/customize-tools) |
+| `create-auth-key` | Create a machine auth key for enrolling devices in the default tailnet. Its secret is available only at creation. | [Tool](/guides/tools/customize-tools) |
+| `create-federated-identity` | Create an OIDC federated identity trust credential for the default tailnet. | [Tool](/guides/tools/customize-tools) |
+| `create-oauth-app` | Create an OAuth app with permitted redirects, granted scopes, and optional custom device attribute permissions. Returns the client secret only available at creation. | [Tool](/guides/tools/customize-tools) |
+| `create-oauth-client` | Create an OAuth client trust credential for the default tailnet. | [Tool](/guides/tools/customize-tools) |
+| `create-posture-integration` | Configure a device posture integration for a tailnet. Only one integration per provider is supported, and the caller must have feature-settings write authority and the provider credentials. | [Tool](/guides/tools/customize-tools) |
+| `create-tailnet` | Create an API-only tailnet in an organization and return its one-time OAuth client credentials. API-only tailnets have no human users and do not appear in the admin console. | [Tool](/guides/tools/customize-tools) |
+| `deauthorize-device` | Revoke a device's approval on a tailnet requiring device authorization without deleting the device. | [Tool](/guides/tools/customize-tools) |
+| `delete-device` | Delete a device belonging to the requesting user's tailnet. Shared-in devices cannot be deleted by this operation. | [Tool](/guides/tools/customize-tools) |
+| `delete-device-invite` | Delete one device-sharing invite. This acts on the invitation, not the shared device itself. | [Tool](/guides/tools/customize-tools) |
+| `delete-device-posture-attribute` | Delete one user-managed custom posture attribute from a device without deleting the device. | [Tool](/guides/tools/customize-tools) |
+| `delete-key` | Delete an auth key, API access token, OAuth client, or federated identity in the default tailnet, revoking its future use. | [Tool](/guides/tools/customize-tools) |
+| `delete-oauth-app` | Delete an OAuth app registration from a tailnet. | [Tool](/guides/tools/customize-tools) |
+| `delete-posture-integration` | Delete one configured device posture integration. This removes Tailscale's integration configuration, not devices or the external provider's account. | [Tool](/guides/tools/customize-tools) |
+| `delete-service` | Delete a Service configuration from a tailnet. | [Tool](/guides/tools/customize-tools) |
+| `delete-tailnet` | Delete a tailnet together with all its users, devices, and configuration. | [Tool](/guides/tools/customize-tools) |
+| `delete-user` | Delete a user from their tailnet. This is not suspension; this contract offers no recovery of the deleted user. | [Tool](/guides/tools/customize-tools) |
+| `delete-webhook` | Delete an existing webhook endpoint registration, removing its configuration for future event notifications. No restore operation is offered. | [Tool](/guides/tools/customize-tools) |
+| `disable-device-key-expiry` | Disable automatic expiration of a device key while retaining its original expiry time for future re-enabling. | [Tool](/guides/tools/customize-tools) |
+| `disable-log-streaming` | Delete the existing streaming configuration for one log type, stopping its configured external delivery. | [Tool](/guides/tools/customize-tools) |
+| `enable-device-key-expiry` | Enable device key expiration at the original expiry time retained before expiration was disabled. | [Tool](/guides/tools/customize-tools) |
+| `expire-device-key` | Expire a device's node key so the device must reauthenticate before connecting to the tailnet. | [Tool](/guides/tools/customize-tools) |
+| `get-contact` | Get the configured email and verification state for one tailnet contact role. | [Tool](/guides/tools/customize-tools) |
+| `get-device` | Get a device's identity, connectivity, authorization, key-expiry, routing, and posture information. | [Tool](/guides/tools/customize-tools) |
+| `get-device-invite` | Get one external device-sharing invite, its acceptance state, and its shareable URL. | [Tool](/guides/tools/customize-tools) |
+| `get-device-posture-attributes` | Get all built-in and custom posture attributes for one device, with each attribute's optional expiry. | [Tool](/guides/tools/customize-tools) |
+| `get-dns-configuration` | Get the default tailnet's complete DNS configuration, including resolver exit-node behavior. | [Tool](/guides/tools/customize-tools) |
+| `get-dns-preferences` | Get whether MagicDNS is active for the default tailnet. | [Tool](/guides/tools/customize-tools) |
+| `get-key` | Get metadata for an auth key, API access token, OAuth client, or federated identity without recovering its secret. | [Tool](/guides/tools/customize-tools) |
+| `get-log-streaming-configuration` | Inspect existing log streaming destination configuration for configuration audit logs or network flow logs. | [Tool](/guides/tools/customize-tools) |
+| `get-log-streaming-status` | Get publishing activity, errors, counters, and moving-average rates for an existing log stream. | [Tool](/guides/tools/customize-tools) |
+| `get-oauth-app` | Get an OAuth app's registration, scope grants, redirects, and attribute permissions. The secret cannot be retrieved. | [Tool](/guides/tools/customize-tools) |
+| `get-or-create-aws-external-id` | Obtain an AWS external ID and Tailscale AWS account ID for configuring an IAM trust policy, creating an ID when necessary. | [Tool](/guides/tools/customize-tools) |
+| `get-policy-file` | Get the tailnet policy file as editable HuJSON text, with diagnostics and its revision when available. | [Tool](/guides/tools/customize-tools) |
+| `get-posture-integration` | Get a configured device posture integration and its latest provider synchronization status, excluding its secret. | [Tool](/guides/tools/customize-tools) |
+| `get-service` | Get a Service's assigned IP addresses, exposed ports, tags, label, and comment. | [Tool](/guides/tools/customize-tools) |
+| `get-service-host-approval` | Get a Service's approval status on one device, including whether it was auto-approved. | [Tool](/guides/tools/customize-tools) |
+| `get-split-dns` | Get the default tailnet's split DNS domain-to-nameserver settings. | [Tool](/guides/tools/customize-tools) |
+| `get-tailnet-settings` | Get tailnet feature, routing, approval, security, logging, HTTPS, and external-policy settings. | [Tool](/guides/tools/customize-tools) |
+| `get-user` | Get a user's profile, relationship, role, access state and connection activity by user ID. | [Tool](/guides/tools/customize-tools) |
+| `get-user-invite` | Get the role, email information and any acceptance link for a specific user invitation. | [Tool](/guides/tools/customize-tools) |
+| `get-webhook` | Get an existing webhook endpoint's destination, event subscriptions and configuration metadata without changing it. | [Tool](/guides/tools/customize-tools) |
+| `list-configuration-audit-logs` | Read chronological configuration audit events in a short, explicit time window, with optional actor, target, and event filters. | [Tool](/guides/tools/customize-tools) |
+| `list-contacts` | List the account, support, and security contacts configured for a tailnet, including email verification state. | [Tool](/guides/tools/customize-tools) |
+| `list-device-invites` | List all external sharing invites for one device, including acceptance state and shareable URLs. | [Tool](/guides/tools/customize-tools) |
+| `list-device-routes` | List a device's subnet routes and distinguish advertised routes from administrator-enabled routes. | [Tool](/guides/tools/customize-tools) |
+| `list-devices` | List devices in a tailnet, optionally restricting results by exact matches on simple device properties. | [Tool](/guides/tools/customize-tools) |
+| `list-dns-nameservers` | List the default tailnet's global DNS nameserver addresses. | [Tool](/guides/tools/customize-tools) |
+| `list-dns-search-paths` | List the default tailnet's DNS search domains. | [Tool](/guides/tools/customize-tools) |
+| `list-keys` | List active auth keys, API tokens, and trust credentials visible in the default tailnet. | [Tool](/guides/tools/customize-tools) |
+| `list-network-flow-logs` | Read chronological network flow log records for a short time window. | [Tool](/guides/tools/customize-tools) |
+| `list-oauth-apps` | List OAuth app registrations in a tailnet without exposing secrets. | [Tool](/guides/tools/customize-tools) |
+| `list-posture-integrations` | List all configured device posture integrations in a tailnet with their latest provider synchronization status, excluding secrets. | [Tool](/guides/tools/customize-tools) |
+| `list-service-hosts` | List devices hosting a Service with their configuration and approval states. | [Tool](/guides/tools/customize-tools) |
+| `list-services` | List Services configured in a tailnet, including those shown in the advertised Services tab. | [Tool](/guides/tools/customize-tools) |
+| `list-tailnets` | List one page of tailnets in an organization, including its original and API-only tailnets. | [Tool](/guides/tools/customize-tools) |
+| `list-user-invites` | List open, not-yet-accepted user invitations for the connected tailnet. | [Tool](/guides/tools/customize-tools) |
+| `list-users` | List users associated with the connected tailnet, optionally filtering by relationship type and role. | [Tool](/guides/tools/customize-tools) |
+| `list-webhooks` | List existing webhook endpoints and their event subscriptions for the connected tailnet without creating or changing notification delivery. | [Tool](/guides/tools/customize-tools) |
+| `preview-rule-matches` | Preview which rules in a proposed policy apply to a user or IP-and-port destination without saving the policy. | [Tool](/guides/tools/customize-tools) |
+| `resend-contact-verification-email` | Request another verification email for a tailnet contact whose verification is pending. | [Tool](/guides/tools/customize-tools) |
+| `restore-user` | Restore a suspended user's access to their tailnet. This does not promise recovery of a deleted user. | [Tool](/guides/tools/customize-tools) |
+| `rotate-webhook-secret` | Generate a new signing secret for an existing webhook endpoint. This changes signing credentials, not its destination or event subscriptions. | [Tool](/guides/tools/customize-tools) |
+| `suspend-user` | Suspend a user's access to their tailnet without using the user-deletion action. Suspended access can be restored with Restore user. | [Tool](/guides/tools/customize-tools) |
+| `test-policy-file` | Run explicit access-control tests against the current live tailnet policy without modifying it. | [Tool](/guides/tools/customize-tools) |
+| `test-webhook` | Queue a test event for an existing webhook endpoint. Success means queued, not delivered or verified by the receiver. | [Tool](/guides/tools/customize-tools) |
+| `update-contact` | Replace one tailnet contact role's configured email. Tailscale sends a verification email when the address changes. | [Tool](/guides/tools/customize-tools) |
+| `update-device-ipv4-address` | Replace a device's Tailscale IPv4 address with a specific address, breaking existing connections to that machine. | [Tool](/guides/tools/customize-tools) |
+| `update-device-name` | Replace a device's Tailscale name, or reset it to be generated from its OS hostname. | [Tool](/guides/tools/customize-tools) |
+| `update-device-routes` | Replace the complete list of a device's administrator-enabled subnet routes without changing its advertised routes. | [Tool](/guides/tools/customize-tools) |
+| `update-device-tags` | Replace a device's identity tags with a new list of tags defined in the tailnet policy. | [Tool](/guides/tools/customize-tools) |
+| `update-dns-configuration` | Replace the default tailnet's complete DNS configuration. This is complete replacement, not a patch. | [Tool](/guides/tools/customize-tools) |
+| `update-dns-nameservers` | Replace the default tailnet's complete global DNS nameserver address list. | [Tool](/guides/tools/customize-tools) |
+| `update-dns-preferences` | Update the MagicDNS preference for the default tailnet without replacing other DNS sections. | [Tool](/guides/tools/customize-tools) |
+| `update-dns-search-paths` | Replace the default tailnet's entire DNS search-domain list. | [Tool](/guides/tools/customize-tools) |
+| `update-federated-identity` | Replace the configurable matching rules and grants of an existing federated identity. | [Tool](/guides/tools/customize-tools) |
+| `update-oauth-app` | Replace an OAuth app's editable registration without regenerating its secret. | [Tool](/guides/tools/customize-tools) |
+| `update-oauth-client` | Replace the configurable grants, owner tags, and purpose label of an existing OAuth client. | [Tool](/guides/tools/customize-tools) |
+| `update-policy-file` | Replace the entire tailnet policy file using HuJSON text, optionally conditional on a revision or an untouched default policy. | [Tool](/guides/tools/customize-tools) |
+| `update-posture-integration` | Partially modify an existing device posture integration, retaining omitted configuration values and retaining the current secret unless a new one is supplied. | [Tool](/guides/tools/customize-tools) |
+| `update-service` | Partially modify an existing Service, including its name or IPv4 address, while preserving omitted configuration and its IPv6 address. | [Tool](/guides/tools/customize-tools) |
+| `update-service-host-approval` | Approve or revoke approval for a Service on a specific hosting device. | [Tool](/guides/tools/customize-tools) |
+| `update-split-dns` | Modify selected split DNS domains or explicitly replace the complete split DNS map. | [Tool](/guides/tools/customize-tools) |
+| `update-tailnet-settings` | Partially modify tailnet feature, routing, approval, security, logging, HTTPS, and external-policy settings. | [Tool](/guides/tools/customize-tools) |
+| `update-user-role` | Replace the role assigned to a tailnet user, including specialized administrator roles or owner when authorized. | [Tool](/guides/tools/customize-tools) |
+| `upsert-device-posture-attribute` | Create or replace the value of one custom posture attribute on a device, optionally setting its expiry and adding an audit comment. | [Tool](/guides/tools/customize-tools) |
+| `upsert-service` | Create a Service if its name is absent, or replace its editable configuration if it already exists, while managing address preservation internally. | [Tool](/guides/tools/customize-tools) |
+| `validate-aws-trust-policy` | Validate that Tailscale can assume an AWS IAM role with, and only with, the specified external ID. | [Tool](/guides/tools/customize-tools) |
+| `validate-policy-file` | Validate a proposed tailnet policy and run its policy tests without changing the live policy. | [Tool](/guides/tools/customize-tools) |

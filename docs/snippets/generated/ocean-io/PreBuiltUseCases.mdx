@@ -1,3 +1,48 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-companies` | Make Ocean's company discovery records available as a replicated company dataset, identified by domain. | [Sync](/guides/syncs/sync-functions) |
+| `sync-exclusion-lists` | Make the connected organization's exclusion-list metadata available as records: list identity, membership type, optional display name and creation time. This dataset does not represent list membership. | [Sync](/guides/syncs/sync-functions) |
+| `sync-people` | Make Ocean's professional person profiles available as a replicated dataset, preserving person identity and employer references. | [Sync](/guides/syncs/sync-functions) |
+| `sync-posts` | Make posts from selected LinkedIn company pages and person profiles available as a dataset, including content, media, nested reshares, and engagement counts. | [Sync](/guides/syncs/sync-functions) |
+| `sync-segmentations` | Make selected segmentations available as records containing processing state, segment memberships, defining traits, and CRM metrics. | [Sync](/guides/syncs/sync-functions) |
+| `add-domain-to-segmentation-fit-list` | Add one company domain as a positive or negative example to steer an existing segmentation's future results. | [Tool](/guides/tools/customize-tools) |
+| `add-item-to-exclusion-list` | Add one company domain or personal LinkedIn handle to an existing exclusion list, or create a list containing that item. | [Tool](/guides/tools/customize-tools) |
+| `batch-add-domains-to-segmentation-fit-list` | Append up to 100 company domains to one positive or negative example list of an existing segmentation. | [Tool](/guides/tools/customize-tools) |
+| `batch-add-items-to-exclusion-list` | Add up to 10,000 company domains or personal LinkedIn handles to an existing or newly created exclusion list. | [Tool](/guides/tools/customize-tools) |
+| `batch-create-company-warmups` | Check up to 500 company domains and trigger data gathering for missing companies, returning the immediate availability and preparation assessment. | [Tool](/guides/tools/customize-tools) |
+| `batch-get-companies` | Look up up to 1,000 company domains in one native request, returning matched profiles, redirect mappings, provider counts, and the charge. | [Tool](/guides/tools/customize-tools) |
+| `batch-get-domain-segments` | Attribute up to 1000 company domains to their closest segments in one completed segmentation. | [Tool](/guides/tools/customize-tools) |
+| `batch-get-people` | Look up up to 1,000 person identifiers in one native batch, returning matched profiles, provider counts and credits charged. | [Tool](/guides/tools/customize-tools) |
+| `batch-remove-items-from-exclusion-list` | Remove up to 10,000 membership values from an exclusion list while retaining the list and underlying company/person records. | [Tool](/guides/tools/customize-tools) |
+| `create-company-warmup` | Check a company domain's availability and request data gathering if missing. The result reports current preparation status, not completed crawling. | [Tool](/guides/tools/customize-tools) |
+| `create-exclusion-list` | Create a named or unnamed company-domain or people-handle exclusion list. | [Tool](/guides/tools/customize-tools) |
+| `create-segmentation` | Start an asynchronous segmentation of company domains, optionally guided by good-fit and poor-fit examples and scoring features. | [Tool](/guides/tools/customize-tools) |
+| `delete-exclusion-list` | Delete an exclusion list and all its membership entries. No restoration mechanism is documented. | [Tool](/guides/tools/customize-tools) |
+| `get-company` | Get an enriched company profile by its domain, following provider-recognized domain redirects and reporting the credit charge. | [Tool](/guides/tools/customize-tools) |
+| `get-company-enrichment` | Match known company attributes, optionally supplemented by people, and return an enriched company profile with the credits charged. | [Tool](/guides/tools/customize-tools) |
+| `get-credit-balance` | Get remaining standard, email, phone and preview credits, plus the remaining daily request allowance and reset duration. | [Tool](/guides/tools/customize-tools) |
+| `get-data-fields` | Get Ocean's reference catalog of searchable industries, technologies, regions, departments, sub-departments and seniorities without consuming credits. | [Tool](/guides/tools/customize-tools) |
+| `get-domain-segment` | Evaluate one company domain against a successfully completed segmentation and return its matching segment and score. | [Tool](/guides/tools/customize-tools) |
+| `get-exclusion-list` | Get an exclusion list's metadata, total member count and up to its first 20,000 member values. | [Tool](/guides/tools/customize-tools) |
+| `get-person` | Get an enriched person by an Ocean person ID or LinkedIn handle, with the reported lookup charge. | [Tool](/guides/tools/customize-tools) |
+| `get-person-enrichment` | Match known person attributes and optional company context to return an enriched person profile and its reported credit charge. This tool does not initiate background email or phone revelation. | [Tool](/guides/tools/customize-tools) |
+| `get-segmentation` | Get a segmentation's current status and its segments, scoring traits, and available CRM metrics. | [Tool](/guides/tools/customize-tools) |
+| `list-company-posts` | List one page of posts from a company's LinkedIn page, including content, media, reshares, and engagement counts. | [Tool](/guides/tools/customize-tools) |
+| `list-exclusion-lists` | List all exclusion-list summaries belonging to the connected organization. | [Tool](/guides/tools/customize-tools) |
+| `list-person-posts` | List one page of a person's LinkedIn posts, with content, media, reshares, and engagement counts. | [Tool](/guides/tools/customize-tools) |
+| `list-post-comments` | List one page of LinkedIn post comments with commenters, engagement counts, and a bounded number of nested replies. | [Tool](/guides/tools/customize-tools) |
+| `list-post-reactions` | List one page of reactions to a LinkedIn post, optionally filtered by provider reaction type. | [Tool](/guides/tools/customize-tools) |
+| `list-post-reshares` | List one page of LinkedIn posts that reshare a specified post, retaining reshare commentary, actors, media, and nested originals. | [Tool](/guides/tools/customize-tools) |
+| `remove-item-from-exclusion-list` | Remove one company domain or personal LinkedIn handle from an existing exclusion list without deleting the list or underlying record. | [Tool](/guides/tools/customize-tools) |
+| `search-companies` | Find companies using company attributes, example domains, and optional criteria for their employees. Return one page with relevance and domain availability information. | [Tool](/guides/tools/customize-tools) |
+| `search-company-previews` | Preview company discovery with ranked summary records and a total match count. Available only to enterprise API customers. | [Tool](/guides/tools/customize-tools) |
+| `search-company-suggestions` | Find company suggestions from the beginning of a company name or domain, optionally restricted by country and suitability for lookalike search. | [Tool](/guides/tools/customize-tools) |
+| `search-job-title-suggestions` | Find supported job-title suggestions from a title prefix. | [Tool](/guides/tools/customize-tools) |
+| `search-keyword-suggestions` | Find keyword suggestions from a keyword prefix. | [Tool](/guides/tools/customize-tools) |
+| `search-location-suggestions` | Find location suggestions and their search filter codes for company or person discovery. | [Tool](/guides/tools/customize-tools) |
+| `search-people` | Find people by professional criteria, known person identifiers, employer domains, or example LinkedIn handles. Return one page of usable professional profiles. | [Tool](/guides/tools/customize-tools) |
+| `search-people-previews` | Preview matching people with limited person information, company summaries, and ranking. Enterprise API access is required. | [Tool](/guides/tools/customize-tools) |
+| `search-skill-suggestions` | Find supported skill suggestions from a skill-name prefix. | [Tool](/guides/tools/customize-tools) |
+| `update-exclusion-list` | Replace an exclusion list's display name without changing its type or members. | [Tool](/guides/tools/customize-tools) |

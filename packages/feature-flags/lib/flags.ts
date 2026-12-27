@@ -102,6 +102,10 @@ export function buildFlags(client: FeatureFlagsClient) {
         allowUnauthorizedAirtableWebhook(accountUuid: string) {
             return client.isEnabled('allow-unauthorized-airtable-webhook', { targetingKey: accountUuid, accountUuid }, false);
         },
+        /** Whether this account can assign environment roles. Default `false`. */
+        hasEnvironmentRoles(accountUuid: string) {
+            return client.isEnabled('environment-roles', { targetingKey: accountUuid, accountUuid }, false);
+        },
         isAgentPlaygroundEnabled(accountUuid: string) {
             return client.isEnabled('agent-playground', { targetingKey: accountUuid, accountUuid }, false);
         },
@@ -128,6 +132,13 @@ export function buildFlags(client: FeatureFlagsClient) {
             return client.isEnabled('v1-passthrough', { targetingKey: accountUuid, accountUuid }, true);
         },
         /**
+         * Whether this account can still create connections with its deprecated public key.
+         * Deprecation: default `true`; on cloud, Unleash turns it off per account.
+         */
+        isPublicKeyConnectionAllowed(accountUuid: string) {
+            return client.isEnabled('allow-public-key-connection', { targetingKey: accountUuid, accountUuid }, true);
+        },
+        /**
          * Whether the legacy Connection MCP server is available for this account.
          */
         isConnectionMcpEnabled(accountUuid: string) {
@@ -141,11 +152,18 @@ export function buildFlags(client: FeatureFlagsClient) {
             return client.isEnabled('github-app-connection-credentials', {}, false);
         },
         /**
-         * Whether the template catalog is read from `catalog.json` and one file per provider, loaded on demand,
-         * instead of loading all of `flows.zero.json`. Global. Default `false`.
+         * Whether the "connection created" and "connection deleted" webhooks of this account are written with the
+         * connection change and retried for 24 hours, instead of sent once by the request. Default `false`.
          */
-        isCatalogIndexFileEnabled() {
-            return client.isEnabled('catalog-index-file', {}, false);
+        isAtLeastOnceWebhooksEnabled(accountUuid: string) {
+            return client.isEnabled('at-least-once-webhooks', { targetingKey: accountUuid, accountUuid }, false);
+        },
+        /**
+         * Whether writes also go to the ClickHouse cluster named by `CLICKHOUSE_MIRROR_URL`. Global. Default `true`;
+         * turning it off is the kill switch, no deploy needed.
+         */
+        isClickhouseMirrorEnabled() {
+            return client.isEnabled('clickhouse-mirror-writes', {}, true);
         }
     };
 }

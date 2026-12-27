@@ -315,7 +315,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/haileyhr/syncs/sync-casual-employments/5ca2dd59f5fa76fce7075bb3e39852612a2bf3668c1107c3883635918054063f.cjs",
+                "ts": "templates-zero/haileyhr/syncs/sync-casual-employments/5ca2dd59f5fa76fce7075bb3e39852612a2bf3668c1107c3883635918054063f.ts"
+            }
         },
         {
             "type": "sync",
@@ -388,7 +392,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/haileyhr/syncs/sync-certificates/30534a137d4092c6732b8248c5bfad603c83a3d0f1a058c0fff768582102a060.cjs",
+                "ts": "templates-zero/haileyhr/syncs/sync-certificates/30534a137d4092c6732b8248c5bfad603c83a3d0f1a058c0fff768582102a060.ts"
+            }
         },
         {
             "type": "sync",
@@ -477,7 +485,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/haileyhr/syncs/sync-certifications/3206565564077f3735b441f3f27675e8dadf83edf695a2b534357104d6d2105b.cjs",
+                "ts": "templates-zero/haileyhr/syncs/sync-certifications/3206565564077f3735b441f3f27675e8dadf83edf695a2b534357104d6d2105b.ts"
+            }
         },
         {
             "type": "sync",
@@ -624,7 +636,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/haileyhr/syncs/sync-competences/8852a35d3d46c52ee04c8bd89c30ba268528b8b20c5f283648898ea146d4f3b5.cjs",
+                "ts": "templates-zero/haileyhr/syncs/sync-competences/8852a35d3d46c52ee04c8bd89c30ba268528b8b20c5f283648898ea146d4f3b5.ts"
+            }
         },
         {
             "type": "sync",
@@ -709,7 +725,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/haileyhr/syncs/sync-education-sessions/5d84016a893df4e646bd120c9dd9966ccf3763c44dd57ae5c9650d5fea9a818a.cjs",
+                "ts": "templates-zero/haileyhr/syncs/sync-education-sessions/5d84016a893df4e646bd120c9dd9966ccf3763c44dd57ae5c9650d5fea9a818a.ts"
+            }
         },
         {
             "type": "sync",
@@ -764,7 +784,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/haileyhr/syncs/sync-educations/31d4146594575179ef2ff6661e186a8e6ebdcb906ba19fac814e580c234645da.cjs",
+                "ts": "templates-zero/haileyhr/syncs/sync-educations/31d4146594575179ef2ff6661e186a8e6ebdcb906ba19fac814e580c234645da.ts"
+            }
         },
         {
             "type": "sync",
@@ -830,7 +854,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/haileyhr/syncs/sync-employee-competences/36717045a97da19bdfc1ef1d4b61a0038fb415855b268a00a822691e3fed571d.cjs",
+                "ts": "templates-zero/haileyhr/syncs/sync-employee-competences/36717045a97da19bdfc1ef1d4b61a0038fb415855b268a00a822691e3fed571d.ts"
+            }
         },
         {
             "type": "sync",
@@ -878,7 +906,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/haileyhr/syncs/sync-employee-document-folders/b1280e84dc467092de8be80667264c0f41974501dab58261a97f6a632c94a76f.cjs",
+                "ts": "templates-zero/haileyhr/syncs/sync-employee-document-folders/b1280e84dc467092de8be80667264c0f41974501dab58261a97f6a632c94a76f.ts"
+            }
         },
         {
             "type": "sync",
@@ -1415,7 +1447,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/haileyhr/syncs/sync-employees/49ff859ef5148c32368a362bc921086c0a54f5c60fea23828158130eb085f15b.cjs",
+                "ts": "templates-zero/haileyhr/syncs/sync-employees/49ff859ef5148c32368a362bc921086c0a54f5c60fea23828158130eb085f15b.ts"
+            }
         },
         {
             "type": "sync",
@@ -1762,7 +1798,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/haileyhr/syncs/sync-employments/e5a792ba79428967a80933a5a86fb98bc85e59d18412b576bb169a89a8658ddb.cjs",
+                "ts": "templates-zero/haileyhr/syncs/sync-employments/e5a792ba79428967a80933a5a86fb98bc85e59d18412b576bb169a89a8658ddb.ts"
+            }
         },
         {
             "type": "sync",
@@ -1952,7 +1992,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/haileyhr/syncs/sync-job-ads/6dd3335b97fd5c70ad8f590e26322c9170b5ecfaff8d335afe91b726b21f4aae.cjs",
+                "ts": "templates-zero/haileyhr/syncs/sync-job-ads/6dd3335b97fd5c70ad8f590e26322c9170b5ecfaff8d335afe91b726b21f4aae.ts"
+            }
         },
         {
             "type": "sync",
@@ -2086,7 +2130,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/haileyhr/syncs/sync-public-employee-directories/5d40427e5f01416efc2f08ade80da2145f82bf20e284239fca0a51d14d519a6c.cjs",
+                "ts": "templates-zero/haileyhr/syncs/sync-public-employee-directories/5d40427e5f01416efc2f08ade80da2145f82bf20e284239fca0a51d14d519a6c.ts"
+            }
         },
         {
             "type": "sync",
@@ -2237,7 +2285,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/haileyhr/syncs/sync-reported-time/46afeb32dedfd8f67e230b8bc10c90adad8441e51c94b89be057a6d2e2da3f84.cjs",
+                "ts": "templates-zero/haileyhr/syncs/sync-reported-time/46afeb32dedfd8f67e230b8bc10c90adad8441e51c94b89be057a6d2e2da3f84.ts"
+            }
         },
         {
             "type": "sync",
@@ -2443,7 +2495,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/haileyhr/syncs/sync-salaries/ce6ae6afcd7e94ee34971a85d267227bf12e4096e0a2ad74d27c727d9d36f2fe.cjs",
+                "ts": "templates-zero/haileyhr/syncs/sync-salaries/ce6ae6afcd7e94ee34971a85d267227bf12e4096e0a2ad74d27c727d9d36f2fe.ts"
+            }
         },
         {
             "type": "sync",
@@ -2491,7 +2547,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/haileyhr/syncs/sync-salary-types/e882d21cda273a40209eedb068b3bfb546d30a14fbcc7e95df65e1d87eab4a62.cjs",
+                "ts": "templates-zero/haileyhr/syncs/sync-salary-types/e882d21cda273a40209eedb068b3bfb546d30a14fbcc7e95df65e1d87eab4a62.ts"
+            }
         },
         {
             "type": "sync",
@@ -2600,7 +2660,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/haileyhr/syncs/sync-time-off/a3122c23a9302eb71e8ffa6c4c8a91d0c0c49dac882ec297a74f62fd7eaada41.cjs",
+                "ts": "templates-zero/haileyhr/syncs/sync-time-off/a3122c23a9302eb71e8ffa6c4c8a91d0c0c49dac882ec297a74f62fd7eaada41.ts"
+            }
         }
     ],
     "onEventScripts": {

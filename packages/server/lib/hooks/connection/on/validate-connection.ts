@@ -1,6 +1,7 @@
 import db from '@nangohq/database';
 import { connectionService, functionConfigService, getFunctionMaxConcurrency, onEventScriptService } from '@nangohq/shared';
 import { Err, Ok } from '@nangohq/utils';
+import { webhookDeliveriesService } from '@nangohq/webhooks';
 
 import { envs } from '../../../env.js';
 import { getOrchestrator } from '../../../utils/utils.js';
@@ -125,7 +126,10 @@ export async function handleValidateConnectionFailure({
     const message = getValidateConnectionFailureMessage(error);
 
     if (operation === 'creation') {
-        await connectionService.hardDelete(connection.id);
+        await db.knex.transaction(async (trx) => {
+            (await webhookDeliveriesService.removePending(trx, { environmentId: environment.id, connectionId: connection.id })).unwrap();
+            await connectionService.hardDelete(connection.id, trx);
+        });
     } else if (operation === 'override') {
         await connectionService.markConnectionAuthFailed({ id: connection.id });
         await reconnectionFailed({

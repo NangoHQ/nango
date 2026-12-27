@@ -1,3 +1,93 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-access-review-reports` | Make generated report metadata available with its campaign reference, state, output format, and checksums. Time-limited download links are intentionally not durable dataset fields. | [Sync](/guides/syncs/sync-functions) |
+| `sync-access-reviews` | Make campaign identity, lifecycle, policy, instructions, and key schedule instants available as replicated access review records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-app-entitlements` | Make entitlement definitions available with app-qualified resource references, request policies, risk/compliance labels, grant counts, and lifecycle timestamps. | [Sync](/guides/syncs/sync-functions) |
+| `sync-app-resource-types` | Make resource-type definitions for a configured app available with their display names, associated traits and lifecycle instants. | [Sync](/guides/syncs/sync-functions) |
+| `sync-app-resources` | Make app-resource inventory available with composite identity, hierarchy, connector profile, NHI classifications, AI-agent metadata and credential lifecycle metadata. | [Sync](/guides/syncs/sync-functions) |
+| `sync-app-users` | Make app-account inventory available with correlated C1 identities, account classifications, lifecycle status, connector profiles and NHI/AI-agent metadata. | [Sync](/guides/syncs/sync-functions) |
+| `sync-apps` | Make app identities, owner references, policies, per-seat costs, and lifecycle timestamps available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-findings` | Make finding records available with workflow, assignment, subject, risk, detection evidence and lifecycle metadata. | [Sync](/guides/syncs/sync-functions) |
+| `sync-grants` | Make app-account-to-entitlement grant relationships available with source entitlements, originating task references, and binding lifecycle instants. | [Sync](/guides/syncs/sync-functions) |
+| `sync-past-grants` | Make historical revoked-grant records available with the account, entitlement, and grant/revocation instants. | [Sync](/guides/syncs/sync-functions) |
+| `sync-request-catalog-entitlements` | Replicated catalog-to-requestable-entitlement relationships with discovery metadata. | [Sync](/guides/syncs/sync-functions) |
+| `sync-request-catalogs` | Replicated catalog identities, publication/visibility settings, metadata, enrollment behavior, member count, and lifecycle instants. | [Sync](/guides/syncs/sync-functions) |
+| `sync-tasks` | Replicated grant, revoke, certification, offboarding, action, and finding tasks with lifecycle, outcome, target, and current-step context. | [Sync](/guides/syncs/sync-functions) |
+| `sync-users` | Replicated identity users with contact, organization, lifecycle, roles, managers, delegation, and structured profile attributes. | [Sync](/guides/syncs/sync-functions) |
+| `add-app-entitlement-to-request-catalog` | Make an existing entitlement requestable in a catalog, optionally creating requests for catalog users. | [Tool](/guides/tools/customize-tools) |
+| `add-manual-member-to-app-entitlement` | Submit one ConductorOne user for manually managed membership in an app entitlement, returning processing identity or the provider's user-specific rejection. | [Tool](/guides/tools/customize-tools) |
+| `add-user-to-app-entitlement-owners` | Add one C1 user as an ownership source for an entitlement and role without replacing other owners. | [Tool](/guides/tools/customize-tools) |
+| `add-user-to-app-owners` | Add one C1 user as an ownership source for an app and role without replacing the other sources. | [Tool](/guides/tools/customize-tools) |
+| `batch-add-app-entitlements-to-request-catalog` | Make up to 25 existing entitlements requestable in one catalog using the native multiple-target operation. | [Tool](/guides/tools/customize-tools) |
+| `batch-add-manual-members-to-app-entitlement` | Submit up to 100 ConductorOne users for manually managed membership in one entitlement, returning the processing action and only the failures actually reported. | [Tool](/guides/tools/customize-tools) |
+| `batch-remove-app-entitlements-from-request-catalog` | Remove up to 25 requestable associations from one catalog using native multiple-target removal. | [Tool](/guides/tools/customize-tools) |
+| `create-access-review` | Create an access review campaign with a name, review policy, and owners, optionally copying an existing campaign's scope. | [Tool](/guides/tools/customize-tools) |
+| `create-app` | Create a manually managed app without a connector, with optional owners, policies, per-seat cost, and connector adoption matching. | [Tool](/guides/tools/customize-tools) |
+| `create-app-entitlement` | Create a custom app permission, group, or role, including request policies, resource references, risk, emergency access settings, and initial owners. | [Tool](/guides/tools/customize-tools) |
+| `create-grant-task` | Request entitlement access for an explicit identity user or application account, with optional duration, emergency flow, structured answers, and provenance. | [Tool](/guides/tools/customize-tools) |
+| `create-offboarding-task` | Start an authorized offboarding workflow to remove a user's access across applications. | [Tool](/guides/tools/customize-tools) |
+| `create-request-catalog` | Create a request catalog with publication, visibility, bundle, and enrollment settings. | [Tool](/guides/tools/customize-tools) |
+| `create-revoke-task` | Start entitlement revocation for an explicit identity user or application account. | [Tool](/guides/tools/customize-tools) |
+| `create-task-comment` | Post ordinary-text discussion on a task without changing lifecycle state. | [Tool](/guides/tools/customize-tools) |
+| `delete-access-review` | Transition a campaign and its dependent objects to the deleted state. Recovery is not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-app` | Delete an app from ConductorOne. Recovery and dependent-object effects are not documented; this is not a downstream account deletion tool. | [Tool](/guides/tools/customize-tools) |
+| `delete-app-entitlement` | Delete an entitlement definition from its app. This is distinct from removing one user's membership; restoration and downstream cleanup are not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-request-catalog` | Delete a catalog. Recovery and effects on existing access are not documented; this is not an explicit revocation workflow. | [Tool](/guides/tools/customize-tools) |
+| `get-access-review` | Get a campaign's identity, lifecycle state, policy, review instructions, and schedule instants. | [Tool](/guides/tools/customize-tools) |
+| `get-app` | Get an app's identity, ownership references, policies, cost, and lifecycle timestamps. | [Tool](/guides/tools/customize-tools) |
+| `get-app-entitlement` | Get an app entitlement's identity, resource references, policies, risk and lifecycle information. | [Tool](/guides/tools/customize-tools) |
+| `get-app-resource` | Get one inventory resource by its app, resource type and resource ID, including identity, hierarchy, profile and specialized traits. | [Tool](/guides/tools/customize-tools) |
+| `get-app-resource-type` | Get one resource type by app and resource-type ID. | [Tool](/guides/tools/customize-tools) |
+| `get-finding` | Get a finding's current workflow state, assignment, risk, target and detection evidence by ID. | [Tool](/guides/tools/customize-tools) |
+| `get-request-catalog` | Get catalog settings, visibility requirements, membership count, and lifecycle information. | [Tool](/guides/tools/customize-tools) |
+| `get-task` | Get task status, targets, available actions, current policy-step context, and inherited revocation targets. | [Tool](/guides/tools/customize-tools) |
+| `get-user` | Get identity user contact, organizational, lifecycle, role, manager, delegation, and profile details. | [Tool](/guides/tools/customize-tools) |
+| `list-access-review-reports` | List one page of generated campaign reports, including status, format, checksums, and time-limited download URLs. | [Tool](/guides/tools/customize-tools) |
+| `list-access-reviews` | Browse one page of access review campaign summaries. | [Tool](/guides/tools/customize-tools) |
+| `list-app-entitlement-user-owners` | List one page of user ownership sources for an app entitlement, optionally for one ownership role. | [Tool](/guides/tools/customize-tools) |
+| `list-app-entitlements` | Browse one page of entitlement definitions within an app. | [Tool](/guides/tools/customize-tools) |
+| `list-app-resource-types` | List one page of resource types for an app, such as groups or roles. | [Tool](/guides/tools/customize-tools) |
+| `list-app-resources` | List one page of inventory resources within a specified app and resource type. | [Tool](/guides/tools/customize-tools) |
+| `list-app-user-entitlements` | Browse one page of entitlements associated with a particular app account. | [Tool](/guides/tools/customize-tools) |
+| `list-app-user-owners` | List one page of user ownership sources for an app, optionally restricted to one ownership role. | [Tool](/guides/tools/customize-tools) |
+| `list-app-users` | List one page of accounts in an app, optionally limited to accounts correlated with one C1 identity user. | [Tool](/guides/tools/customize-tools) |
+| `list-apps` | Browse one page of app summaries. | [Tool](/guides/tools/customize-tools) |
+| `list-request-catalog-entitlements` | Browse one page of requestable entitlements in a specified catalog. | [Tool](/guides/tools/customize-tools) |
+| `list-request-catalogs` | Browse one page of request catalogs available to the connection. | [Tool](/guides/tools/customize-tools) |
+| `list-tasks` | Browse one page of tasks without requiring search criteria. | [Tool](/guides/tools/customize-tools) |
+| `list-users` | Browse one page of ConductorOne identity users. | [Tool](/guides/tools/customize-tools) |
+| `remove-app-entitlement-from-request-catalog` | Remove an entitlement's requestable association from a catalog without deleting the entitlement resource. | [Tool](/guides/tools/customize-tools) |
+| `remove-finding-suppression` | Invoke the provider's deprecated suppression-specific unsuppress action on an existing finding. | [Tool](/guides/tools/customize-tools) |
+| `remove-member-from-app-entitlement` | Remove an app account's membership using the entitlement's resource-specific behavior, optionally creating an access-profile revoke task. | [Tool](/guides/tools/customize-tools) |
+| `remove-user-from-app-entitlement-owners` | Remove one direct user ownership source from an entitlement role. | [Tool](/guides/tools/customize-tools) |
+| `remove-user-from-app-owners` | Remove one user's ownership source from an app role without deleting the user or the app. | [Tool](/guides/tools/customize-tools) |
+| `restore-finding` | Request that an existing finding return to open workflow state. | [Tool](/guides/tools/customize-tools) |
+| `search-app-entitlements` | Find one page of entitlements across apps using text, exact alias/name, owner, risk, compliance, account, resource, automation, and campaign criteria. | [Tool](/guides/tools/customize-tools) |
+| `search-app-resources` | Search one page of resources across apps, including ownership gaps, NHI classifications, agent lifecycle, credential aging and open findings. | [Tool](/guides/tools/customize-tools) |
+| `search-app-users` | Search one page of app accounts across apps using identity, account type, status, domain, NHI, AI-agent and finding criteria. | [Tool](/guides/tools/customize-tools) |
+| `search-apps` | Find one page of apps using fuzzy text, case-insensitive display name, policy, app, or directory filters. | [Tool](/guides/tools/customize-tools) |
+| `search-findings` | Search one small page of findings using text, lifecycle, severity, detector, target, assignment and app-owner criteria. | [Tool](/guides/tools/customize-tools) |
+| `search-grant-events` | Search one chronological page of grant and revoke events using app, user, entitlement and time criteria. | [Tool](/guides/tools/customize-tools) |
+| `search-grants` | Find one page of user-to-entitlement bindings with app/account references, source entitlements, originating task, and grant lifecycle instants. | [Tool](/guides/tools/customize-tools) |
+| `search-past-grants` | Search one page of historical grants that have been revoked, retaining grant and revocation instants. | [Tool](/guides/tools/customize-tools) |
+| `search-requestable-entitlements` | Find entitlements available to the signed-in principal through open catalogs, including associated access bindings. | [Tool](/guides/tools/customize-tools) |
+| `search-tasks` | Find one page of tasks by text, subject, assignment, application, review, lifecycle, outcome, policy-step, and time criteria. | [Tool](/guides/tools/customize-tools) |
+| `search-users` | Find identity users by email, fuzzy name/email, organization, role, source, status, or delegation criteria. | [Tool](/guides/tools/customize-tools) |
+| `update-access-review` | Partially modify a campaign's descriptive settings, review instructions, policy, deadline, and supported app/user scope selections. | [Tool](/guides/tools/customize-tools) |
+| `update-app` | Partially update app metadata, policies, request defaults, and administrative provisioning and ownership settings. | [Tool](/guides/tools/customize-tools) |
+| `update-app-entitlement` | Partially modify an entitlement's metadata, request policies, risk/compliance settings, maximum grant duration, and typed provisioning configuration. | [Tool](/guides/tools/customize-tools) |
+| `update-app-entitlement-owners` | Replace all ownership sources for one app entitlement and ownership role. | [Tool](/guides/tools/customize-tools) |
+| `update-app-owners` | Replace the ownership sources for one app and ownership role, including directly assigned users and entitlement-based sources. | [Tool](/guides/tools/customize-tools) |
+| `update-app-user` | Partially update an app account's type and correlated C1 identity user. Other account fields cannot be changed by this operation. | [Tool](/guides/tools/customize-tools) |
+| `update-finding-assignee` | Assign a finding to a C1 identity user or explicitly clear its assignee. | [Tool](/guides/tools/customize-tools) |
+| `update-finding-resolution` | Manually resolve a finding and optionally record a resolution reason. | [Tool](/guides/tools/customize-tools) |
+| `update-finding-risk-acceptance` | Record risk acceptance for a finding with a justification and an optional expiration instant. | [Tool](/guides/tools/customize-tools) |
+| `update-finding-snooze` | Snooze one finding until a specified instant and record the reason. | [Tool](/guides/tools/customize-tools) |
+| `update-finding-suppression` | Suppress a finding and optionally record why it should no longer be actively triaged. | [Tool](/guides/tools/customize-tools) |
+| `update-request-catalog` | Partially modify catalog settings, visibility requirements, metadata, and enrollment policies. | [Tool](/guides/tools/customize-tools) |
+| `update-task-approval` | Submit approval of a specified task policy step, optionally attaching a reason. | [Tool](/guides/tools/customize-tools) |
+| `update-task-assignees` | Replace assignees of the active approval, provision, or form step with an allowed user set. | [Tool](/guides/tools/customize-tools) |
+| `update-task-closure` | Request asynchronous workflow closure. An active provision step can cause closure to no-op. | [Tool](/guides/tools/customize-tools) |
+| `update-task-denial` | Deny a specified policy step; multi-step policies may route to fallback rather than finalize the outcome. | [Tool](/guides/tools/customize-tools) |

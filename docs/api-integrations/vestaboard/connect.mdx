@@ -1,0 +1,41 @@
+---
+title: 'Vestaboard - How do I link my account?'
+sidebarTitle: 'Vestaboard'
+---
+
+## Overview
+
+To authenticate with Vestaboard, you need:
+
+1. **Cloud API Token** — a token for the Vestaboard you want to connect.
+
+This guide will show you how to get it.
+
+### Prerequisites
+
+- A Vestaboard account at [web.vestaboard.com](https://web.vestaboard.com/) with a board. Each token works for one board only.
+
+### Step 1: Create a Cloud API token
+
+1. Sign in to [web.vestaboard.com](https://web.vestaboard.com/) and select the board you want to connect. In the mobile app, go to **Settings** -> **Advanced Settings** instead.
+2. Open the **API** tab. On the **Cloud API** sub-tab, click **Create Your First Token** (or **Create New Token** if you already have tokens).
+
+<img src="/api-integrations/vestaboard/api_tab_create_token.png" alt="Vestaboard API tab with the Create Your First Token button"/>
+
+3. Enter a token name and select the permissions your integration needs: **Read** to read messages, **Write** to post them. Keep **Read** selected: Nango reads the board's current message to check the token. Then click **Create Token**.
+
+<img src="/api-integrations/vestaboard/create_token_dialog.png" alt="Vestaboard Create API Token dialog with the token name, the Read and Write permissions and the Create Token button"/>
+
+4. Click **Copy Token** and store the token somewhere safe. Vestaboard never shows it again.
+
+<img src="/api-integrations/vestaboard/token_created_copy.png" alt="Vestaboard Token Created dialog with the Copy Token button"/>
+
+### Step 2: Enter your Cloud API token in the Connect UI
+
+1. Open the form where you need to authenticate with Vestaboard.
+2. Paste the token you copied in Step 1 into the **Cloud API Token** field.
+3. Submit the form.
+
+<img src="/api-integrations/vestaboard/form.png" alt="Vestaboard Connect UI form with the Cloud API Token field" style={{maxWidth: "450px" }}/>
+
+Nango checks the token when you submit the form and rejects it if Vestaboard does not accept it.

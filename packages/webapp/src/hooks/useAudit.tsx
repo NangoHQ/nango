@@ -2,7 +2,9 @@ import { useInfiniteQuery } from '@tanstack/react-query';
 
 import { APIError, apiFetch } from '../utils/api';
 import { downloadBlob } from '../utils/download';
+import { resolveTimeRange, serializeTimeRange } from '../utils/timeRange';
 
+import type { TimeRange } from '../utils/timeRange';
 import type { AuditAction, AuditResource, GetAuditTrail, GetAuditTrailExport } from '@nangohq/types';
 
 interface AuditTrailFilters {
@@ -29,15 +31,34 @@ function auditFilterParams(filters: AuditTrailFilters): URLSearchParams {
     return params;
 }
 
-export function useApiGetAuditTrail(filters: AuditTrailFilters, options?: { enabled?: boolean }) {
-    return useInfiniteQuery<GetAuditTrail['Success'], APIError, { pages: GetAuditTrail['Success'][] }, unknown[], string | null>({
+function toWindow({ from, to }: { from: Date; to: Date }): AuditTrailWindow {
+    return { from: from.toISOString(), to: to.toISOString() };
+}
+
+interface AuditTrailQuery {
+    range: TimeRange;
+    resources: AuditResource[];
+    actions: AuditAction[];
+}
+
+interface AuditTrailWindow {
+    from: string;
+    to: string;
+}
+
+type AuditTrailPage = GetAuditTrail['Success'] & { window: AuditTrailWindow };
+
+export function useApiGetAuditTrail({ range, resources, actions }: AuditTrailQuery, options?: { enabled?: boolean }) {
+    return useInfiniteQuery<AuditTrailPage, APIError, { pages: AuditTrailPage[] }, unknown[], (AuditTrailWindow & { cursor: string }) | null>({
         enabled: options?.enabled ?? true,
-        queryKey: ['audit-trail:infinite', filters.from ?? null, filters.to ?? null, filters.resources ?? null, filters.actions ?? null],
+        queryKey: ['audit-trail:infinite', serializeTimeRange(range), resources, actions],
         queryFn: async ({ pageParam, signal }) => {
-            const params = auditFilterParams(filters);
+            // Older pages reuse the first page's window, or a sliding `from` would skip events at the boundary.
+            const pageWindow = pageParam ? { from: pageParam.from, to: pageParam.to } : toWindow(resolveTimeRange(range));
+            const params = auditFilterParams({ ...pageWindow, resources, actions });
             params.append('showTotal', 'true');
             if (pageParam) {
-                params.append('cursor', pageParam);
+                params.append('cursor', pageParam.cursor);
             }
 
             const qs = params.toString();
@@ -46,10 +67,10 @@ export function useApiGetAuditTrail(filters: AuditTrailFilters, options?: { enab
             if (res.status !== 200 || 'error' in json) {
                 throw new APIError({ res, json });
             }
-            return json;
+            return { ...json, window: pageWindow };
         },
         initialPageParam: null,
-        getNextPageParam: (lastPage) => lastPage.pagination.nextCursor,
+        getNextPageParam: (lastPage) => (lastPage.pagination.nextCursor ? { ...lastPage.window, cursor: lastPage.pagination.nextCursor } : null),
         refetchOnWindowFocus: false
     });
 }

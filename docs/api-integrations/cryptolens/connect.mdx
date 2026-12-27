@@ -1,0 +1,45 @@
+---
+title: 'Devolens (Cryptolens) - How do I link my account?'
+sidebarTitle: 'Devolens (Cryptolens)'
+---
+
+## Overview
+
+To authenticate with Devolens (Cryptolens), you need:
+
+1. **Access Token** — a Devolens access token.
+
+This guide will show you how to get it.
+
+### Prerequisites
+
+- A Devolens account. You can [sign up](https://app.cryptolens.io/Account/Register) for a 30-day free trial, no credit card required.
+
+### Step 1: Create an access token
+
+1. Sign in to the [Devolens dashboard](https://app.cryptolens.io/Account/Login).
+2. Open **Account** in the sidebar, then click **Access Tokens**.
+
+<img src="/api-integrations/cryptolens/account_menu_access_tokens.png" alt="Devolens dashboard sidebar with the Account section expanded and Access Tokens highlighted"/>
+
+3. Click **Create New Access Token**.
+4. Enter a **Name** (up to 30 characters), then tick the permissions your integration needs, such as **Get Products**, **Get Keys** and **Get Key**. All permissions start unchecked, and the token can only call the methods you allow. Set the **Product Lock**, **Key Lock** and **Feature Lock** if you want to limit the token further.
+5. Click **Create Access Token**.
+
+<img src="/api-integrations/cryptolens/create_access_token_form.png" alt="Devolens new access token form with the permission checkboxes, Product Lock, Key Lock, Feature Lock and the Create Access Token button"/>
+
+6. Click the copy button in the **Your token is** banner right away. It is shown only once and cannot be retrieved later.
+
+<img src="/api-integrations/cryptolens/access_token_created.png" alt="Devolens Access Tokens page with the Your token is banner and its copy button"/>
+
+<Note>
+The QuickStart access token shown under **Credentials** on the dashboard's QuickStart page also works, but it only has the **Activate** and **GetKey** permissions.
+</Note>
+
+### Step 2: Enter your access token in the Connect UI
+
+1. Open the form where you need to authenticate with Devolens (Cryptolens).
+2. Paste the token you copied in Step 1 into the **Access Token** field.
+3. Submit the form. Nango checks the token before saving the connection and rejects a wrong one. Tokens without the **Get Products** permission, such as the QuickStart access token, are still accepted.
+
+<img src="/api-integrations/cryptolens/form.png" alt="Devolens (Cryptolens) Connect UI form with the Access Token field" style={{maxWidth: "450px" }}/>

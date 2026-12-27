@@ -1,3 +1,53 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-applicant-fields` | Replicated applicant-form field associations for job postings, with custom names, choices, visibility, and per-form requirements. | [Sync](/guides/syncs/sync-functions) |
+| `sync-branches` | Replicated branch directory with location, regional settings, historical-state flags, and modification instants. | [Sync](/guides/syncs/sync-functions) |
+| `sync-business-units` | Replicated organizational business functions and their descriptive and historical-state information. | [Sync](/guides/syncs/sync-functions) |
+| `sync-candidate-source-categories` | Replicated directory of recruiting source categories and their provider applicant-profile counts. | [Sync](/guides/syncs/sync-functions) |
+| `sync-candidate-sources` | Replicated directory of default and custom candidate sources, with provider applicant-profile counts. | [Sync](/guides/syncs/sync-functions) |
+| `sync-departments` | Replicated department directory with historical-state flags and modification instants. | [Sync](/guides/syncs/sync-functions) |
+| `sync-employee-fields` | Replicated employee-form field and section metadata, including permissions and group applicability. Requires HR Partner, Admin, or Account Admin authority. | [Sync](/guides/syncs/sync-functions) |
+| `sync-employees` | Replicated core employee directory with organization assignments, lifecycle flags, custom values, and employment dates. Requires HR Partner, Admin, or Account Admin authority. | [Sync](/guides/syncs/sync-functions) |
+| `sync-job-posting-fields` | Replicated job-posting form metadata with custom-field names, access flags, and configured choices. | [Sync](/guides/syncs/sync-functions) |
+| `sync-job-postings` | Replicated job posting catalog with content, employment terms, salary ranges, application links, custom values, and organization references. | [Sync](/guides/syncs/sync-functions) |
+| `sync-levels` | Replicated organizational job-level directory, including historical-state flags. | [Sync](/guides/syncs/sync-functions) |
+| `sync-roles` | Make valid organizational roles, privilege descriptions, and the system-default/custom distinction available as records. Requires an HR Partner, Admin, or Account Admin connection user. | [Sync](/guides/syncs/sync-functions) |
+| `sync-sub-departments` | Make organizational sub-department reference records and their current or historical validity flags available. | [Sync](/guides/syncs/sync-functions) |
+| `sync-teams` | Make employee team reference records, names, and historical validity flags available. | [Sync](/guides/syncs/sync-functions) |
+| `sync-time-off-requests` | Make organizational time-off request records, leave-day quantities, dates, and lifecycle information available. Requires HR Partner, Admin, or Account Admin privileges. | [Sync](/guides/syncs/sync-functions) |
+| `sync-time-off-types` | Make configured time-off types, eligibility settings, and automatic-approval settings available. The connection user needs HR Partner, Admin, or Account Admin privileges. | [Sync](/guides/syncs/sync-functions) |
+| `sync-user-functions` | Make configured employee user-function options, labels, and dropdown positions available as reference records. | [Sync](/guides/syncs/sync-functions) |
+| `cancel-time-off-request` | Cancel a time-off request raised by the connection user, retaining the request record with cancelled status. | [Tool](/guides/tools/customize-tools) |
+| `create-applicant` | Create a new candidate application for a job posting, including contact details, configured applicant values, and optional resume, cover-letter, or portfolio files. | [Tool](/guides/tools/customize-tools) |
+| `create-candidate-source` | Create a custom recruiting candidate source. | [Tool](/guides/tools/customize-tools) |
+| `create-employee-field` | Create a custom text or number employee-form field in an existing section. Requires HR Partner, Admin, or Account Admin authority. | [Tool](/guides/tools/customize-tools) |
+| `create-new-hire` | Create a prospective employee's new hire record with contact, employment, organization, and onboarding information. | [Tool](/guides/tools/customize-tools) |
+| `create-time-off-request` | Create a time-off request with a reason and optional employee notifications and calendar effects. | [Tool](/guides/tools/customize-tools) |
+| `get-employee` | Get an employee by record ID, optionally including additional employee information. Requires HR Partner, Admin, or Account Admin authority. | [Tool](/guides/tools/customize-tools) |
+| `get-job-posting` | Get a job posting and its available application, custom-field, location, and requisition details. | [Tool](/guides/tools/customize-tools) |
+| `get-new-hire` | Retrieve a known new hire's onboarding record, optionally including related organizational, personal, and compensation information. | [Tool](/guides/tools/customize-tools) |
+| `get-time-off-request` | Retrieve one time-off request and its dates, calculated leave days, and lifecycle information. Requires HR Partner, Admin, or Account Admin privileges. | [Tool](/guides/tools/customize-tools) |
+| `get-time-off-type` | Retrieve a configured time-off type by its known identifier, including eligibility and automatic-approval settings. | [Tool](/guides/tools/customize-tools) |
+| `list-applicant-fields` | List fields of the applicant form associated with one job posting, including choices, visibility, and per-form requiredness. | [Tool](/guides/tools/customize-tools) |
+| `list-branches` | List one page of organizational branches, including historical branches returned by Freshteam. | [Tool](/guides/tools/customize-tools) |
+| `list-business-units` | List one page of organizational business units. | [Tool](/guides/tools/customize-tools) |
+| `list-candidate-source-categories` | List configured recruiting source categories. | [Tool](/guides/tools/customize-tools) |
+| `list-candidate-sources` | List default and custom recruiting candidate sources. | [Tool](/guides/tools/customize-tools) |
+| `list-departments` | List one page of organizational departments, including any historical departments returned. | [Tool](/guides/tools/customize-tools) |
+| `list-employee-fields` | List one page of default and custom employee-form fields and sections. Requires HR Partner, Admin, or Account Admin authority. | [Tool](/guides/tools/customize-tools) |
+| `list-employees` | List one page of employee records with exact-match organizational, identity, lifecycle, and modification filters. Requires HR Partner, Admin, or Account Admin authority. | [Tool](/guides/tools/customize-tools) |
+| `list-job-posting-fields` | List default and custom job-posting form metadata, including access flags and configured choices. | [Tool](/guides/tools/customize-tools) |
+| `list-job-postings` | List one page of job postings with exact-match status, title, employment, and location filters. | [Tool](/guides/tools/customize-tools) |
+| `list-levels` | List one page of organizational job bands or levels. | [Tool](/guides/tools/customize-tools) |
+| `list-roles` | List one page of valid organizational roles and their privilege descriptions. Requires an HR Partner, Admin, or Account Admin connection user. | [Tool](/guides/tools/customize-tools) |
+| `list-sub-departments` | List one page of organizational sub-departments, including their historical deleted flags. | [Tool](/guides/tools/customize-tools) |
+| `list-teams` | List one page of configured employee teams, retaining historical deleted teams. | [Tool](/guides/tools/customize-tools) |
+| `list-time-off-requests` | List one page of employees' time-off requests, optionally filtered by state, employee, type, applicant location, or exact start/end dates. Requires HR Partner, Admin, or Account Admin privileges. | [Tool](/guides/tools/customize-tools) |
+| `list-time-off-types` | List one page of configured time-off types and their eligibility and approval settings. Requires an HR Partner, Admin, or Account Admin connection user. | [Tool](/guides/tools/customize-tools) |
+| `list-user-functions` | List configured user functions, their labels, and positions in the employee Function dropdown. | [Tool](/guides/tools/customize-tools) |
+| `send-employee-portal-invitation` | Send a portal activation invitation to an employee's saved official email address. Requires HR Partner, Admin, or Account Admin authority. | [Tool](/guides/tools/customize-tools) |
+| `update-employee` | Partially update an employee's identity, roles, organizational assignments, and configured custom values. Requires HR Partner, Admin, or Account Admin authority. | [Tool](/guides/tools/customize-tools) |
+| `update-new-hire` | Partially modify a new hire's contact, employment, organizational, or onboarding information. Omitted fields and null values retain their existing values. | [Tool](/guides/tools/customize-tools) |
+| `update-time-off-request-approval` | Approve a known time-off request. Requires an HR Partner, Admin, Reporting Manager, or Account Admin connection user with authority over the request. | [Tool](/guides/tools/customize-tools) |

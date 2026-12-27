@@ -122,7 +122,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/firecrawl/syncs/sync-agent-runs/ead020c174e0a3975090e8361cb700c40eadd4a84ab871798513f8bac353dc98.cjs",
+                "ts": "templates-zero/firecrawl/syncs/sync-agent-runs/ead020c174e0a3975090e8361cb700c40eadd4a84ab871798513f8bac353dc98.ts"
+            }
         },
         {
             "type": "sync",
@@ -184,7 +188,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/firecrawl/syncs/sync-api-activity/621224c8d0c70b1dd393d25910783f9827a85ceb058ec9abd31f7542e3afe1ef.cjs",
+                "ts": "templates-zero/firecrawl/syncs/sync-api-activity/621224c8d0c70b1dd393d25910783f9827a85ceb058ec9abd31f7542e3afe1ef.ts"
+            }
         },
         {
             "type": "sync",
@@ -276,7 +284,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/firecrawl/syncs/sync-crawls/b79377ba7aff99b93bff08d98773dc7080bc5f5e791ca722e816ddfdc00390df.cjs",
+                "ts": "templates-zero/firecrawl/syncs/sync-crawls/b79377ba7aff99b93bff08d98773dc7080bc5f5e791ca722e816ddfdc00390df.ts"
+            }
         },
         {
             "type": "sync",
@@ -335,83 +347,11 @@
                     }
                 }
             },
-            "features": []
-        },
-        {
-            "type": "sync",
-            "description": "Sync extractions: discover recent extraction jobs and hydrate their structured results from the 24-hour activity view.",
-            "auto_start": true,
-            "endpoints": [],
-            "input": null,
-            "name": "sync-extractions",
-            "output": [
-                "Extractions"
-            ],
-            "runs": "every 15 minutes",
-            "scopes": [],
-            "sync_type": "full",
-            "track_deletes": false,
-            "usedModels": [
-                "Extractions"
-            ],
-            "version": "1.0.0",
-            "webhookSubscriptions": [],
-            "json_schema": {
-                "definitions": {
-                    "Extractions": {
-                        "type": "object",
-                        "properties": {
-                            "id": {
-                                "type": "string",
-                                "description": "Extraction job identifier."
-                            },
-                            "data": {
-                                "description": "Structured extraction output when supplied by the provider.",
-                                "type": "object",
-                                "properties": {},
-                                "additionalProperties": {}
-                            },
-                            "status": {
-                                "description": "Current extraction lifecycle state.",
-                                "type": "string"
-                            },
-                            "target": {
-                                "description": "Activity's submitted target hint, possibly null; not a reconstructed full URL list.",
-                                "type": [
-                                    "string",
-                                    "null"
-                                ]
-                            },
-                            "createdAt": {
-                                "description": "Job creation instant from activity metadata, in UTC.",
-                                "type": "string",
-                                "format": "date-time",
-                                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
-                            },
-                            "expiresAt": {
-                                "description": "Result expiration instant in UTC.",
-                                "type": "string",
-                                "format": "date-time",
-                                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
-                            },
-                            "tokensUsed": {
-                                "description": "Completed extraction token consumption when available.",
-                                "type": "integer",
-                                "minimum": -9007199254740991,
-                                "maximum": 9007199254740991
-                            }
-                        },
-                        "required": [
-                            "id"
-                        ],
-                        "additionalProperties": false,
-                        "description": "Discoverable extraction jobs and their structured results; recent discovery is limited to the activity source's 24-hour view."
-                    }
-                }
-            },
-            "features": [
-                "checkpoints"
-            ]
+            "features": [],
+            "location": {
+                "js": "templates-zero/firecrawl/syncs/sync-credit-usage-periods/8a93f91f3e4f3c9117fa289ee6bde7b41102c92470fa9e0e35957a6fecd9eb14.cjs",
+                "ts": "templates-zero/firecrawl/syncs/sync-credit-usage-periods/8a93f91f3e4f3c9117fa289ee6bde7b41102c92470fa9e0e35957a6fecd9eb14.ts"
+            }
         },
         {
             "type": "sync",
@@ -486,7 +426,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/firecrawl/syncs/sync-interact-sessions/4de287de3bba95b2a368d13f5f238613230c903e1f73f11cba7e237fb8075036.cjs",
+                "ts": "templates-zero/firecrawl/syncs/sync-interact-sessions/4de287de3bba95b2a368d13f5f238613230c903e1f73f11cba7e237fb8075036.ts"
+            }
         },
         {
             "type": "sync",
@@ -701,7 +645,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/firecrawl/syncs/sync-monitor-checks/5134c0dacd8b988601956aab791674871a9f0406c549a01fd5fce3640092953c.cjs",
+                "ts": "templates-zero/firecrawl/syncs/sync-monitor-checks/5134c0dacd8b988601956aab791674871a9f0406c549a01fd5fce3640092953c.ts"
+            }
         },
         {
             "type": "sync",
@@ -907,7 +855,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/firecrawl/syncs/sync-monitors/a501934dd35bf09bf7af9f3dedbe2f47342402662bc923d8973fd796a161381a.cjs",
+                "ts": "templates-zero/firecrawl/syncs/sync-monitors/a501934dd35bf09bf7af9f3dedbe2f47342402662bc923d8973fd796a161381a.ts"
+            }
         },
         {
             "type": "sync",
@@ -966,7 +918,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/firecrawl/syncs/sync-token-usage-periods/ed792f8bced66e7dda88e791eed360dc4863c28c1c0f6809678a751047c19afa.cjs",
+                "ts": "templates-zero/firecrawl/syncs/sync-token-usage-periods/ed792f8bced66e7dda88e791eed360dc4863c28c1c0f6809678a751047c19afa.ts"
+            }
         }
     ],
     "onEventScripts": {
@@ -2004,192 +1960,6 @@
             "location": {
                 "js": "templates-zero/firecrawl/tools/create-crawl/34ddd6af3ffd228b01cd3c16ef071dcce8e494fb17052941d52f99b809671b0c.cjs",
                 "ts": "templates-zero/firecrawl/tools/create-crawl/34ddd6af3ffd228b01cd3c16ef071dcce8e494fb17052941d52f99b809671b0c.ts"
-            }
-        },
-        {
-            "type": "tool",
-            "name": "create-extraction",
-            "integrationId": "firecrawl",
-            "description": "Start asynchronous LLM-based structured extraction from supplied URLs or URL globs.",
-            "trigger": {
-                "kind": "http"
-            },
-            "requires": {
-                "connection": true,
-                "outbound": true,
-                "invoke": false
-            },
-            "capabilities": {
-                "usesRecords": false,
-                "usesCheckpoints": false,
-                "usesMetadata": false,
-                "usesOutbound": true,
-                "usesInvoke": false
-            },
-            "limits": {
-                "concurrency": {
-                    "perConnection": "max"
-                }
-            },
-            "input_schema_ref": "#/definitions/FunctionInput_firecrawl_createextraction",
-            "output_schema_ref": "#/definitions/FunctionOutput_firecrawl_createextraction",
-            "model_schema_refs": [],
-            "metadata_schema_ref": null,
-            "checkpoint_schema_ref": null,
-            "json_schema": {
-                "definitions": {
-                    "FunctionInput_firecrawl_createextraction": {
-                        "type": "object",
-                        "properties": {
-                            "urls": {
-                                "minItems": 1,
-                                "type": "array",
-                                "items": {
-                                    "type": "string",
-                                    "minLength": 1,
-                                    "description": "A target URL or provider URL glob, passed unchanged to Firecrawl."
-                                },
-                                "description": "Target URL strings or provider URL globs, such as https://example.com/*; glob syntax is intentionally not constrained as a plain URI."
-                            },
-                            "proxy": {
-                                "description": "Proxy strategy for target-page scraping; provider default auto.",
-                                "type": "string",
-                                "enum": [
-                                    "basic",
-                                    "enhanced",
-                                    "auto"
-                                ]
-                            },
-                            "prompt": {
-                                "description": "Ordinary-language instructions describing the desired extracted data.",
-                                "type": "string"
-                            },
-                            "schema": {
-                                "description": "JSON Schema defining the desired structured result.",
-                                "type": "object",
-                                "properties": {},
-                                "additionalProperties": {}
-                            },
-                            "country": {
-                                "description": "ISO alpha-2 target-page location; default US.",
-                                "type": "string",
-                                "pattern": "^[A-Z]{2}$"
-                            },
-                            "headers": {
-                                "description": "Headers sent to target pages, including caller-provided cookies when necessary.",
-                                "type": "object",
-                                "propertyNames": {
-                                    "type": "string"
-                                },
-                                "additionalProperties": {
-                                    "type": "string",
-                                    "description": "Header value sent to target pages."
-                                }
-                            },
-                            "languages": {
-                                "description": "Preferred target-page locales in priority order.",
-                                "type": "array",
-                                "items": {
-                                    "type": "string",
-                                    "description": "A preferred target-page language or locale."
-                                }
-                            },
-                            "redactPii": {
-                                "description": "Redact PII in scraped markdown using default provider settings.",
-                                "type": "boolean"
-                            },
-                            "showSources": {
-                                "default": false,
-                                "description": "Ask the provider to include extraction source information in the result.",
-                                "type": "boolean"
-                            },
-                            "storeInCache": {
-                                "description": "Allow storage in Firecrawl's page index/cache; sensitive options can force false.",
-                                "type": "boolean"
-                            },
-                            "ignoreSitemap": {
-                                "default": false,
-                                "description": "Ignore sitemap.xml during scanning.",
-                                "type": "boolean"
-                            },
-                            "enableWebSearch": {
-                                "default": false,
-                                "description": "Use web search to find additional data beyond the supplied website scan.",
-                                "type": "boolean"
-                            },
-                            "onlyMainContent": {
-                                "description": "Use only main page content; provider default true.",
-                                "type": "boolean"
-                            },
-                            "ignoreInvalidUrls": {
-                                "default": true,
-                                "description": "Skip invalid entries and report them rather than failing the whole submission.",
-                                "type": "boolean"
-                            },
-                            "includeSubdomains": {
-                                "default": true,
-                                "description": "Scan subdomains of supplied URLs.",
-                                "type": "boolean"
-                            },
-                            "cacheMaxAgeSeconds": {
-                                "description": "Maximum reusable cached-page age in seconds, with millisecond precision; provider default 172800 seconds.",
-                                "type": "number",
-                                "minimum": 0,
-                                "multipleOf": 0.001
-                            },
-                            "checkPromptInjection": {
-                                "description": "Scan content before LLM extraction; can reject unsafe content and adds credits when run.",
-                                "type": "boolean"
-                            }
-                        },
-                        "required": [
-                            "urls"
-                        ],
-                        "additionalProperties": false,
-                        "description": "Targets and structured-data extraction instructions for one asynchronous Firecrawl extraction."
-                    },
-                    "FunctionOutput_firecrawl_createextraction": {
-                        "type": "object",
-                        "properties": {
-                            "id": {
-                                "type": "string",
-                                "description": "Extraction job identifier to retrieve later."
-                            },
-                            "invalidUrls": {
-                                "description": "Invalid submitted entries when skipping is enabled; [] means none, null is preserved, and omission means not reported.",
-                                "anyOf": [
-                                    {
-                                        "type": "array",
-                                        "items": {
-                                            "type": "string",
-                                            "description": "An invalid submitted URL entry reported by Firecrawl."
-                                        }
-                                    },
-                                    {
-                                        "type": "null"
-                                    }
-                                ]
-                            }
-                        },
-                        "required": [
-                            "id"
-                        ],
-                        "additionalProperties": false,
-                        "description": "Acknowledgement of one extraction job, not completed results or per-URL success confirmations."
-                    }
-                }
-            },
-            "tags": {
-                "read_only_hint": "false",
-                "destructive_hint": "false",
-                "idempotent_hint": "false",
-                "instructions": "Use for structured data extraction from known pages or website patterns. Provide ordinary prompt text and optionally a JSON Schema. This returns an extraction ID rather than waiting; use `get-extraction` afterward. For open-ended agent research use `create-agent-run`. Invalid URL entries can be skipped when ignoreInvalidUrls is true; inspect invalidUrls in the acknowledgement."
-            },
-            "filePath": "./firecrawl/tools/create-extraction.ts",
-            "version": "7f67ee76d8831a9ee580bf253656b45d5cfc077d9ba5b189ef8723a9f02a6d37",
-            "location": {
-                "js": "templates-zero/firecrawl/tools/create-extraction/7f67ee76d8831a9ee580bf253656b45d5cfc077d9ba5b189ef8723a9f02a6d37.cjs",
-                "ts": "templates-zero/firecrawl/tools/create-extraction/7f67ee76d8831a9ee580bf253656b45d5cfc077d9ba5b189ef8723a9f02a6d37.ts"
             }
         },
         {
@@ -5729,112 +5499,6 @@
         },
         {
             "type": "tool",
-            "name": "get-extraction",
-            "integrationId": "firecrawl",
-            "description": "Get an extraction job's current state, structured data, expiry and completed token usage.",
-            "trigger": {
-                "kind": "http"
-            },
-            "requires": {
-                "connection": true,
-                "outbound": true,
-                "invoke": false
-            },
-            "capabilities": {
-                "usesRecords": false,
-                "usesCheckpoints": false,
-                "usesMetadata": false,
-                "usesOutbound": true,
-                "usesInvoke": false
-            },
-            "limits": {
-                "concurrency": {
-                    "perConnection": "max"
-                }
-            },
-            "input_schema_ref": "#/definitions/FunctionInput_firecrawl_getextraction",
-            "output_schema_ref": "#/definitions/FunctionOutput_firecrawl_getextraction",
-            "model_schema_refs": [],
-            "metadata_schema_ref": null,
-            "checkpoint_schema_ref": null,
-            "json_schema": {
-                "definitions": {
-                    "FunctionInput_firecrawl_getextraction": {
-                        "type": "object",
-                        "properties": {
-                            "extractionId": {
-                                "type": "string",
-                                "format": "uuid",
-                                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$",
-                                "description": "Extraction job identifier belonging to this team."
-                            }
-                        },
-                        "required": [
-                            "extractionId"
-                        ],
-                        "additionalProperties": false,
-                        "description": "Identifies the extraction job whose current state to read."
-                    },
-                    "FunctionOutput_firecrawl_getextraction": {
-                        "type": "object",
-                        "properties": {
-                            "id": {
-                                "type": "string",
-                                "description": "Requested extraction identifier."
-                            },
-                            "data": {
-                                "description": "Provider structured extraction output, including requested source evidence when returned; omitted if absent.",
-                                "type": "object",
-                                "properties": {},
-                                "additionalProperties": {}
-                            },
-                            "status": {
-                                "type": "string",
-                                "enum": [
-                                    "completed",
-                                    "processing",
-                                    "failed",
-                                    "cancelled"
-                                ],
-                                "description": "Current extraction lifecycle state."
-                            },
-                            "expiresAt": {
-                                "description": "Result expiration instant normalized to UTC.",
-                                "type": "string",
-                                "format": "date-time",
-                                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
-                            },
-                            "tokensUsed": {
-                                "description": "Tokens used by a completed extraction; omitted when not available.",
-                                "type": "integer",
-                                "minimum": -9007199254740991,
-                                "maximum": 9007199254740991
-                            }
-                        },
-                        "required": [
-                            "id",
-                            "status"
-                        ],
-                        "additionalProperties": false,
-                        "description": "Current extraction state, available structured output, expiration, and completed token usage."
-                    }
-                }
-            },
-            "tags": {
-                "read_only_hint": "true",
-                "destructive_hint": "false",
-                "idempotent_hint": "true",
-                "instructions": "Use extractionId from `create-extraction` or an extract entry in `list-api-activity`. This reads current state once and does not wait for completion. Use data as completed output only when status is completed. Token usage is only available on completed jobs."
-            },
-            "filePath": "./firecrawl/tools/get-extraction.ts",
-            "version": "c306caf0d4f343e002f840c5dbaed97a29364dcfc4264e9463580a0efd717132",
-            "location": {
-                "js": "templates-zero/firecrawl/tools/get-extraction/c306caf0d4f343e002f840c5dbaed97a29364dcfc4264e9463580a0efd717132.cjs",
-                "ts": "templates-zero/firecrawl/tools/get-extraction/c306caf0d4f343e002f840c5dbaed97a29364dcfc4264e9463580a0efd717132.ts"
-            }
-        },
-        {
-            "type": "tool",
             "name": "get-monitor",
             "integrationId": "firecrawl",
             "description": "Get a monitor's stored targets, schedule, lifecycle, relevance goal, and credit estimate.",
@@ -7627,7 +7291,7 @@
                             "items"
                         ],
                         "additionalProperties": false,
-                        "description": "One page of recent job metadata with an optional continuation."
+                        "description": "One page of recent team API jobs and its continuation, when available."
                     }
                 }
             },
@@ -7635,13 +7299,13 @@
                 "read_only_hint": "true",
                 "destructive_hint": "false",
                 "idempotent_hint": "true",
-                "instructions": "Use this to discover recent job IDs. Use `get-agent-run`, `get-crawl`, or `get-extraction` for a job's results. Pass nextCursor back as cursor with the same endpoint filter to continue. This is a rolling 24-hour activity view, not a permanent audit log."
+                "instructions": "Use this to discover recent job IDs. Use `get-agent-run` or `get-crawl` for a job's results. Pass nextCursor back as cursor with the same endpoint filter to continue. This is a rolling 24-hour activity view, not a permanent audit log."
             },
             "filePath": "./firecrawl/tools/list-api-activity.ts",
-            "version": "d6bc4344e11ccb040d3f949d846a223a8ce11846750a8826ca1cab0c4a3bc9bc",
+            "version": "5432bf07170d3bbacba480a423c43285015f2c60d7a70f6c1ffe6f09d1965ba9",
             "location": {
-                "js": "templates-zero/firecrawl/tools/list-api-activity/d6bc4344e11ccb040d3f949d846a223a8ce11846750a8826ca1cab0c4a3bc9bc.cjs",
-                "ts": "templates-zero/firecrawl/tools/list-api-activity/d6bc4344e11ccb040d3f949d846a223a8ce11846750a8826ca1cab0c4a3bc9bc.ts"
+                "js": "templates-zero/firecrawl/tools/list-api-activity/5432bf07170d3bbacba480a423c43285015f2c60d7a70f6c1ffe6f09d1965ba9.cjs",
+                "ts": "templates-zero/firecrawl/tools/list-api-activity/5432bf07170d3bbacba480a423c43285015f2c60d7a70f6c1ffe6f09d1965ba9.ts"
             }
         },
         {

@@ -1,0 +1,59 @@
+---
+title: 'Kaleido - How do I link my account?'
+sidebarTitle: 'Kaleido'
+---
+
+## Overview
+
+To authenticate with Kaleido, you need:
+
+1. **Region** - The Kaleido console host for the region your resources are in.
+2. **API Key** - An API key generated in the Kaleido console.
+
+This guide will show you how to find each of them.
+
+### Prerequisites
+
+- A Kaleido account. If you don't have one, [sign up](https://console.kaleido.io/signup); Kaleido offers a free plan.
+
+### Step 1: Find your region
+
+Kaleido runs a separate API host per region:
+
+| Region | Host |
+| --- | --- |
+| AWS US | `console.kaleido.io` |
+| AWS EU | `console-eu.kaleido.io` |
+| AWS Sydney | `console-ap.kaleido.io` |
+| AWS Seoul | `console-ko.kaleido.io` |
+| Azure US | `console-us1.kaleido.io` |
+
+Your **Region** is the host of the region your Kaleido resources (such as nodes and services) were provisioned in. Resources can be in a different region than the console you sign in at, so pick the host by where the resources are, not by the console's address.
+
+### Step 2: Generate an API key
+
+1. Sign in to the Kaleido console for your region, for example [https://console.kaleido.io](https://console.kaleido.io).
+2. Click the account icon at the bottom of the left sidebar, choose **Profile Settings**, then select the **API Keys** tab.
+
+<img src="/api-integrations/kaleido/profile_api_keys_tab.png" alt="Kaleido console Profile Settings page with the API Keys tab highlighted"/>
+
+3. Click **Generate New API Key**, enter a name (for example `nango`) and click **Generate**. The key is scoped to one organization: if you belong to several, select the organization that owns the resources you'll call before generating the key.
+
+<img src="/api-integrations/kaleido/new_api_key_dialog.png" alt="Kaleido New API Key dialog with a name entered and the Generate button highlighted"/>
+
+4. Click the copy button in the **New API Key** dialog to copy your key.
+
+<img src="/api-integrations/kaleido/api_key_created.png" alt="Kaleido New API Key dialog with the copy button highlighted and a Save your key warning"/>
+
+<Tip>Kaleido shows the API key only once. Copy it right away and store it securely.</Tip>
+
+### Step 3: Enter your credentials in the Connect UI
+
+1. Open the form where you need to authenticate with Kaleido.
+2. Select your **Region** from Step 1.
+3. Paste your **API Key** from Step 2.
+4. Submit the form. Nango checks the key with Kaleido and rejects it if it is wrong or revoked.
+
+<img src="/api-integrations/kaleido/form.png" alt="Kaleido connection form in Nango's Connect UI with the Region and API Key fields" style={{maxWidth: "450px" }}/>
+
+You are now connected to Kaleido.

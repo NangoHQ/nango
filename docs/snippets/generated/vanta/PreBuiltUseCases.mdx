@@ -1,3 +1,114 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-active-users` | Make active Vanta users available as records for identity and ownership joins. | [Sync](/guides/syncs/sync-functions) |
+| `sync-background-checks` | Make a registered connector resource's background-check inventory available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-controls` | Make Vanta control metadata, ownership, custom fields and compliance/evidence summaries available as replicated control records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-custom-resources` | Make a registered connector resource's custom inventory records available as a replicated dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-documents` | Make evidence document requirements, sensitivity, upload status, renewal settings and deactivation metadata available as replicated records; file bytes are not included. | [Sync](/guides/syncs/sync-functions) |
+| `sync-frameworks` | Make the framework catalog and program membership, lifecycle status, assessment tiers and progress summaries available as replicated framework records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-groups` | Make personnel-group metadata, provenance, personnel counts and points of contact available as replicated group records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-integration-resources` | Make connected integration inventory available with namespace, audit scope, ownership, and security attributes. | [Sync](/guides/syncs/sync-functions) |
+| `sync-integrations` | Make connected integrations and their connection health available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-issues` | Make visible standard issues and POAMs available with ownership, lifecycle, narratives, dates, and mappings. | [Sync](/guides/syncs/sync-functions) |
+| `sync-macos-user-computers` | Make a connector registration's detailed macOS host-security inventory available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-monitored-computers` | Make Vanta Device Monitor and Vanta-built MDM computer compliance records available; excludes partner/customer-built inventory. | [Sync](/guides/syncs/sync-functions) |
+| `sync-package-vulnerabilities` | Make a connector registration's package-vulnerability inventory available with severity, component references, and remediation. | [Sync](/guides/syncs/sync-functions) |
+| `sync-people` | Make people available with employment, leave, groups, provenance, and detailed task summaries. | [Sync](/guides/syncs/sync-functions) |
+| `sync-policies` | Make policy metadata, compliance state, version lifecycle and approved document links available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-risk-scenarios` | Make visible standard and available enterprise risks available with assessments, ownership, archive/review states and custom fields. | [Sync](/guides/syncs/sync-functions) |
+| `sync-test-entities` | Make failing and deactivated test entities available with their parent test, detection time, and suppression reason. Passing entities are not represented by this source. | [Sync](/guides/syncs/sync-functions) |
+| `sync-tests` | Make compliance tests available as records with their outcome, explanations, ownership, version, and remediation summary. | [Sync](/guides/syncs/sync-functions) |
+| `sync-trust-center-access-requests` | Make access requests for a configured Trust Center available with requester details and requested resource access. | [Sync](/guides/syncs/sync-functions) |
+| `sync-trust-center-viewers` | Make the configured Trust Center's viewer records available, including the selected removed-viewer population, access grants, NDA details, and associations. | [Sync](/guides/syncs/sync-functions) |
+| `sync-user-accounts` | Make a registered connector application's user-account inventory available, including Vanta-retained deactivated accounts and authentication posture. | [Sync](/guides/syncs/sync-functions) |
+| `sync-user-security-training-statuses` | Make connector-provided user security training status records available for a registered resource, including course, trainee, framework, and completion details. | [Sync](/guides/syncs/sync-functions) |
+| `sync-vendor-findings` | Make vendor findings available with vendor, review and document references, risk handling, and remediation details. | [Sync](/guides/syncs/sync-functions) |
+| `sync-vendors` | Make vendor records available with lifecycle status, risk and ownership, contract metadata, custom fields, approval decisions, and available engagement relationships. | [Sync](/guides/syncs/sync-functions) |
+| `sync-vulnerabilities` | Make Vanta vulnerability findings available as records, including scanner context, scores, detection instants, remediation deadlines, fixes, and deactivation metadata. | [Sync](/guides/syncs/sync-functions) |
+| `sync-vulnerability-remediations` | Make Vanta remediation history available as records linking vulnerabilities and vulnerable assets to detection, SLA deadline, and remediation instants. | [Sync](/guides/syncs/sync-functions) |
+| `sync-vulnerable-assets` | Make Vanta's vulnerable asset inventory available as records with scanner identities, network attributes, image metadata, and tags. | [Sync](/guides/syncs/sync-functions) |
+| `sync-windows-user-computers` | Make the connected application's submitted Windows user computer inventory available as records for a selected registered resource definition, preserving device and security evidence. | [Sync](/guides/syncs/sync-functions) |
+| `add-trust-center-viewer` | Grant a person access to a Trust Center with selected NDA, resource, expiration, and Customer Trust Account settings. | [Tool](/guides/tools/customize-tools) |
+| `approve-trust-center-access-request` | Approve one access request, optionally overriding requested access, resources, NDA requirements, and expiration. | [Tool](/guides/tools/customize-tools) |
+| `batch-disable-vulnerability-monitoring` | Stop monitoring up to 50 vulnerabilities with individual reasons and reactivation conditions, returning each provider-reported outcome. | [Tool](/guides/tools/customize-tools) |
+| `batch-enable-vulnerability-monitoring` | Resume monitoring for 1–50 vulnerabilities and return the provider's individual outcomes. | [Tool](/guides/tools/customize-tools) |
+| `batch-offboard-people` | Complete offboarding for up to 100 eligible ex-employees with individual attribution and outcomes. | [Tool](/guides/tools/customize-tools) |
+| `batch-replace-background-checks` | Replace the complete background-check inventory for a connector resource. Previously submitted checks omitted from this snapshot are deleted in Vanta. | [Tool](/guides/tools/customize-tools) |
+| `batch-replace-custom-resources` | Replace a connector's complete custom-resource inventory; omitted prior records are deleted in Vanta. | [Tool](/guides/tools/customize-tools) |
+| `batch-replace-macos-user-computers` | Replace a connector registration's complete macOS inventory, deleting omitted previous computers. | [Tool](/guides/tools/customize-tools) |
+| `batch-replace-package-vulnerabilities` | Replace a connector registration's complete package-vulnerability inventory, deleting omitted prior records. | [Tool](/guides/tools/customize-tools) |
+| `batch-replace-user-accounts` | Replace the complete user-account inventory for one registered connector resource. Accounts omitted from this complete snapshot are deactivated in Vanta, not merely left unchanged. | [Tool](/guides/tools/customize-tools) |
+| `batch-replace-user-security-training-statuses` | Replace the complete training-status inventory for a registered connector resource. Existing records omitted from the snapshot are deleted in Vanta. | [Tool](/guides/tools/customize-tools) |
+| `batch-replace-windows-user-computers` | Replace the connected application's entire Windows user computer inventory for a registered resource definition. Computers omitted from this complete snapshot are deleted in Vanta. | [Tool](/guides/tools/customize-tools) |
+| `create-custom-control` | Create a custom compliance control, optionally mapping it to framework sections and custom fields. | [Tool](/guides/tools/customize-tools) |
+| `create-custom-document` | Create a custom evidence document requirement with explicit renewal cadence, reminder window and sensitivity. | [Tool](/guides/tools/customize-tools) |
+| `create-risk-scenario` | Create a standard or entitled enterprise risk with assessment, ownership, categories, and custom fields. | [Tool](/guides/tools/customize-tools) |
+| `create-vendor` | Create a vendor with optional risk, ownership, contract, authentication, framework-scope, and custom-field metadata. | [Tool](/guides/tools/customize-tools) |
+| `delete-document` | Delete a document requirement by its Vanta ID. Recovery and effects on existing file uploads are not established. | [Tool](/guides/tools/customize-tools) |
+| `delete-vendor` | Delete a vendor by ID. The documentation does not establish recoverability; treat this as destructive rather than an archive action. | [Tool](/guides/tools/customize-tools) |
+| `deny-trust-center-access-request` | Deny an access request, optionally recording a reason and emailing the requester. | [Tool](/guides/tools/customize-tools) |
+| `disable-control` | Deactivate a custom or Vanta library control; this is not a promise of permanent deletion. | [Tool](/guides/tools/customize-tools) |
+| `disable-test-entity` | Deactivate one tested item with a required reason, indefinitely or until a specified instant. | [Tool](/guides/tools/customize-tools) |
+| `disable-vulnerability-monitoring` | Stop Vanta monitoring one vulnerability, with a reason and caller-selected reactivation conditions. This does not remediate or delete the finding. | [Tool](/guides/tools/customize-tools) |
+| `download-document-file` | Download the exact bytes of an uploaded evidence file, returned as base64 with its reported media type. | [Tool](/guides/tools/customize-tools) |
+| `enable-test-entity` | Reactivate one deactivated tested item; the change may apply at the next test run. | [Tool](/guides/tools/customize-tools) |
+| `enable-vulnerability-monitoring` | Resume Vanta monitoring for one deactivated vulnerability without changing its identity or claiming it is remediated. | [Tool](/guides/tools/customize-tools) |
+| `get-control` | Get a control's metadata, evidence counts and compliance status. | [Tool](/guides/tools/customize-tools) |
+| `get-document` | Get an evidence document's metadata, renewal settings, subscribers and deactivation state. | [Tool](/guides/tools/customize-tools) |
+| `get-framework` | Get a framework, its categorized control mappings and optionally its flat hierarchical requirements for your program or the published catalog. | [Tool](/guides/tools/customize-tools) |
+| `get-group` | Get one personnel group's metadata and point of contact. | [Tool](/guides/tools/customize-tools) |
+| `get-integration` | Get a connected integration and its connection health. | [Tool](/guides/tools/customize-tools) |
+| `get-integration-resource` | Get inventory metadata and security attributes for one integration resource. | [Tool](/guides/tools/customize-tools) |
+| `get-issue` | Get one standard issue or POAM with its narratives, ownership, dates, and relationships. | [Tool](/guides/tools/customize-tools) |
+| `get-monitored-computer` | Get one monitored computer's compliance outcomes, report time, identifiers, and owner. | [Tool](/guides/tools/customize-tools) |
+| `get-person` | Get a person's employment, leave, groups, provenance, and detailed compliance-task summaries. | [Tool](/guides/tools/customize-tools) |
+| `get-policy` | Get policy metadata, compliance state, version lifecycle, and approved document links. | [Tool](/guides/tools/customize-tools) |
+| `get-risk-scenario` | Get a standard or enterprise risk by Risk ID or object ID, including scoring and review details. | [Tool](/guides/tools/customize-tools) |
+| `get-test` | Retrieve one compliance test by its Vanta ID. | [Tool](/guides/tools/customize-tools) |
+| `get-trust-center-access-request` | Retrieve requester details and requested access for one Trust Center access request. | [Tool](/guides/tools/customize-tools) |
+| `get-user` | Retrieve a Vanta user's ID, email, display name, and active flag. | [Tool](/guides/tools/customize-tools) |
+| `get-vendor` | Retrieve one vendor's metadata, risk posture, contract details, and available engagement relationships. | [Tool](/guides/tools/customize-tools) |
+| `get-vulnerability` | Get a vulnerability's scanner findings, remediation deadline, fix details, and monitoring deactivation metadata by its Vanta ID. | [Tool](/guides/tools/customize-tools) |
+| `get-vulnerable-asset` | Get a vulnerable asset by Vanta ID, including its scanner-specific identities, network details, image metadata, and tags. | [Tool](/guides/tools/customize-tools) |
+| `list-active-users` | List one page of active Vanta users and their IDs. | [Tool](/guides/tools/customize-tools) |
+| `list-background-checks` | List the background-check inventory for a registered connector resource. | [Tool](/guides/tools/customize-tools) |
+| `list-control-documents` | List one page of evidence documents linked to a control. | [Tool](/guides/tools/customize-tools) |
+| `list-control-tests` | List one page of tests linked to a control, including failures, remediation and deactivation state. | [Tool](/guides/tools/customize-tools) |
+| `list-controls` | List one page of compliance controls, optionally restricted to frameworks. | [Tool](/guides/tools/customize-tools) |
+| `list-custom-resources` | List custom inventory records for a registered connector resource. | [Tool](/guides/tools/customize-tools) |
+| `list-document-uploads` | List one page of file-upload metadata for an evidence document. | [Tool](/guides/tools/customize-tools) |
+| `list-documents` | List one page of evidence documents, optionally filtered by framework and upload status. | [Tool](/guides/tools/customize-tools) |
+| `list-framework-controls` | List one page of compliance controls associated with a framework. | [Tool](/guides/tools/customize-tools) |
+| `list-frameworks` | List one page of frameworks in your program or across Vanta's available catalog, with optional lifecycle status and progress. | [Tool](/guides/tools/customize-tools) |
+| `list-group-people` | List a group's people with identity, employment, leave and aggregate task status. | [Tool](/guides/tools/customize-tools) |
+| `list-groups` | List one page of personnel groups with provenance, membership count and point of contact. | [Tool](/guides/tools/customize-tools) |
+| `list-integration-resources` | List one page of inventory for an integration and resource kind, with connection, ownership, description, and scope filters. | [Tool](/guides/tools/customize-tools) |
+| `list-integrations` | List one page of connected integrations with resource kinds and connection health. | [Tool](/guides/tools/customize-tools) |
+| `list-issues` | List one page of visible issues and POAMs with text, classification, ownership, relationship, time, and ordering criteria. | [Tool](/guides/tools/customize-tools) |
+| `list-macos-user-computers` | List the single-response macOS inventory for a connector resource registration. | [Tool](/guides/tools/customize-tools) |
+| `list-monitored-computers` | List one page of Vanta Device Monitor or Vanta-built MDM computer compliance records. | [Tool](/guides/tools/customize-tools) |
+| `list-package-vulnerabilities` | List the connector-ingested package vulnerabilities for a resource registration. | [Tool](/guides/tools/customize-tools) |
+| `list-people` | List one page of people with employment, leave, provenance, and detailed compliance-task summaries. | [Tool](/guides/tools/customize-tools) |
+| `list-policies` | List one page of policies with compliance status, version state, and approved document links. | [Tool](/guides/tools/customize-tools) |
+| `list-risk-scenarios` | List one page of standard or enterprise risks with ownership, category, scoring, treatment, review and text filters. | [Tool](/guides/tools/customize-tools) |
+| `list-test-entities` | List one page of failing or deactivated tested items for a compliance test. | [Tool](/guides/tools/customize-tools) |
+| `list-tests` | List one page of compliance tests, optionally filtered by outcome, framework, integration, control, owner, category, or rollout state. | [Tool](/guides/tools/customize-tools) |
+| `list-trust-center-access-requests` | List one page of access requests for a specified Trust Center. | [Tool](/guides/tools/customize-tools) |
+| `list-trust-center-viewers` | List one page of Trust Center viewers with granted resources, NDA information, and access expiration. | [Tool](/guides/tools/customize-tools) |
+| `list-user-accounts` | List the connector application's user-account resources for a registered resource type, including deactivated accounts retained by Vanta. | [Tool](/guides/tools/customize-tools) |
+| `list-user-security-training-statuses` | List one unpaginated collection of connector-provided training completion records for a registered resource. | [Tool](/guides/tools/customize-tools) |
+| `list-vendor-findings` | List one page of a vendor's findings, optionally restricted to a security review and/or document. | [Tool](/guides/tools/customize-tools) |
+| `list-vendors` | List one page of vendors, optionally matching a partial name and one or more lifecycle statuses. | [Tool](/guides/tools/customize-tools) |
+| `list-vulnerabilities` | List one page of vulnerabilities, optionally filtered by scanner, asset, severity, fix availability, monitoring status, deadline, or text. | [Tool](/guides/tools/customize-tools) |
+| `list-vulnerability-remediations` | List one page of vulnerability remediation records, optionally filtered by scanner, severity, on-time status, and remediation time. | [Tool](/guides/tools/customize-tools) |
+| `list-vulnerable-assets` | List one page of assets monitored for vulnerabilities, optionally filtered by query, scanner, asset type, or external account. | [Tool](/guides/tools/customize-tools) |
+| `list-windows-user-computers` | List Windows user computer records submitted by the connected application for a registered resource definition, including endpoint security evidence. | [Tool](/guides/tools/customize-tools) |
+| `offboard-person` | Complete eligible ex-employee offboarding with explicit completion attribution; marks unmonitored accounts deactivated. | [Tool](/guides/tools/customize-tools) |
+| `remove-trust-center-viewer` | Revoke one viewer's access to a Trust Center, without deleting the Trust Center or its resources. | [Tool](/guides/tools/customize-tools) |
+| `update-control` | Partially modify a control's supported metadata without intentionally changing omitted fields. | [Tool](/guides/tools/customize-tools) |
+| `update-person` | Partially update paired given/family names, employment start instant, or both. | [Tool](/guides/tools/customize-tools) |
+| `update-vendor` | Partially modify a vendor's metadata, ownership, risk, contract, authentication, framework scope, and custom fields. Lifecycle status is changed separately. | [Tool](/guides/tools/customize-tools) |
+| `update-vendor-status` | Change a vendor's lifecycle status to managed, archived, or in procurement without deleting the vendor. | [Tool](/guides/tools/customize-tools) |
+| `upload-document-file` | Upload exact file bytes as evidence for an existing document requirement. | [Tool](/guides/tools/customize-tools) |

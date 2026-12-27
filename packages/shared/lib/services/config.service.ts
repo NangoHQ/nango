@@ -1,7 +1,6 @@
 import db from '@nangohq/database';
 import { Err, isCloud, nanoid, Ok } from '@nangohq/utils';
 
-import { gettingStartedService } from '../index.js';
 import { deleteByConfigId as deleteSyncConfigByConfigId, deleteSyncFilesForConfig } from '../services/sync/config/config.service.js';
 import { getEncryptionManager } from '../utils/encryption.manager.js';
 import { NangoError } from '../utils/error.js';
@@ -18,6 +17,7 @@ import type {
     DBCreateIntegration,
     DBIntegrationCrypted,
     IntegrationConfig,
+    IntegrationConfigForProxy,
     Provider,
     Result,
     SharedCredentials
@@ -30,8 +30,8 @@ interface ValidationRule {
 }
 
 class ConfigService {
-    async getIdByProviderConfigKey(environment_id: number, providerConfigKey: string): Promise<number | null> {
-        const result = await db.knex
+    async getIdByProviderConfigKey(environment_id: number, providerConfigKey: string, trx: Knex = db.knex): Promise<number | null> {
+        const result = await trx
             .select('id')
             .from<ProviderConfig>(`_nango_configs`)
             .where({ unique_key: providerConfigKey, environment_id, deleted: false })
@@ -245,8 +245,6 @@ class ConfigService {
         // TODO: might be useless since we are dropping the data after a while
         await deleteSyncConfigByConfigId(id);
 
-        await gettingStartedService.deleteMetaByIntegrationId(db.knex, id);
-
         const updated = await db.knex.from<ProviderConfig>(`_nango_configs`).where({ id, deleted: false }).update({ deleted: true, deleted_at: new Date() });
         if (updated <= 0) {
             return false;
@@ -362,6 +360,22 @@ class ConfigService {
             isValid: (config) => !!config.custom?.['private_key']
         }
     ];
+
+    providerNeedsClientSecretForProxy(provider: Provider): boolean {
+        if (provider.auth_mode === 'OAUTH1') {
+            return true;
+        }
+        const templates = [...Object.values(provider.proxy?.headers ?? {}), ...Object.values(provider.proxy?.query ?? {})];
+        return templates.some((value) => typeof value === 'string' && value.includes('${clientSecret}'));
+    }
+
+    toRunnerIntegrationConfig(providerConfig: ProviderConfig): IntegrationConfigForProxy {
+        return {
+            oauth_client_id: providerConfig.oauth_client_id,
+            oauth_client_secret: providerConfig.shared_credentials_id ? null : providerConfig.oauth_client_secret,
+            custom: providerConfig.custom
+        };
+    }
 
     validateProviderConfig(authMode: AuthModeType, providerConfig: ProviderConfig, provider?: Provider): string[] {
         if (providerConfig.shared_credentials_id) {

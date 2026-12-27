@@ -2,6 +2,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { ExternalLinkIcon } from 'lucide-react';
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
+import { useSearchParams } from 'react-router-dom';
 import z from 'zod';
 
 import {
@@ -44,6 +45,7 @@ export const AppAuthCreateForm: React.FC<{ provider: ApiProviderListItem; onSubm
     });
 
     const [loading, setLoading] = useState(false);
+    const [searchParams] = useSearchParams();
 
     const onCreatePreProvisioned = async () => {
         setLoading(true);
@@ -77,18 +79,16 @@ export const AppAuthCreateForm: React.FC<{ provider: ApiProviderListItem; onSubm
     };
 
     return (
-        <Navigation defaultValue={provider.preConfigured ? 'template' : 'custom'} orientation="horizontal">
+        <Navigation defaultValue={provider.preConfigured && searchParams.get('app') !== 'custom' ? 'template' : 'custom'} orientation="horizontal">
             <NavigationList>
                 {provider.preConfigured ? (
                     <NavigationTrigger value="template">Nango-managed app</NavigationTrigger>
                 ) : (
                     <Tooltip>
                         <TooltipTrigger asChild>
-                            <span>
-                                <NavigationTrigger value="template" disabled>
-                                    Nango-managed app
-                                </NavigationTrigger>
-                            </span>
+                            <NavigationTrigger value="template" disabled>
+                                Nango-managed app
+                            </NavigationTrigger>
                         </TooltipTrigger>
                         <TooltipContent side="bottom">Nango doesn&apos;t have a managed app for this API yet</TooltipContent>
                     </Tooltip>

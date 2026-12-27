@@ -1,0 +1,51 @@
+---
+title: 'Transloadit - How do I link my account?'
+sidebarTitle: 'Transloadit'
+---
+
+## Overview
+
+To authenticate with Transloadit, you need:
+
+1. **Auth Key** and **Auth Secret** — the credentials of a Transloadit Auth Key.
+
+This guide will show you how to get them.
+
+### Prerequisites
+
+- A Transloadit account. The free Community plan includes API access.
+
+### Step 1: Create an Auth Key
+
+1. Log in to [Transloadit](https://transloadit.com/c/) and open your Workspace.
+2. In the left sidebar, click **Credentials**.
+
+<img src="/api-integrations/transloadit/open_credentials.png" alt="Transloadit Workspace sidebar with Credentials highlighted"/>
+
+3. Under **Auth Keys**, click **New Auth Key**.
+
+<img src="/api-integrations/transloadit/new_auth_key.png" alt="Transloadit Credentials page with the New Auth Key button"/>
+
+4. Enter a **Description**, keep **Purpose** set to **Custom**, and tick the scopes your integration needs (for example, the **Read** scope under **Full Access**). Then click **Create Auth Key**.
+
+<img src="/api-integrations/transloadit/create_auth_key_form.png" alt="Transloadit New Auth Key form with scopes and the Create Auth Key button"/>
+
+5. Copy the **Auth Key** (`TRANSLOADIT_KEY`) and the **Auth Secret** (`TRANSLOADIT_SECRET`).
+
+<img src="/api-integrations/transloadit/auth_key_created.png" alt="Transloadit dialog showing the new Auth Key and Auth Secret"/>
+
+<Note>
+Transloadit only shows the Auth Secret once. Save it somewhere secure before closing the dialog.
+</Note>
+
+The access token Nango requests gets all the scopes of your Auth Key, so the key's scopes decide which endpoints the connection can call. For example, listing Assemblies needs `assemblies:read`.
+
+### Step 2: Enter your credentials in the Connect UI
+
+1. Open the form where you need to authenticate with Transloadit.
+2. Enter your **Auth Key** and **Auth Secret**.
+3. Submit the form. Nango requests an access token from Transloadit, so wrong credentials are rejected right away.
+
+<img src="/api-integrations/transloadit/form.png" alt="Nango Connect UI form with Auth Key and Auth Secret fields" style={{maxWidth: "450px" }}/>
+
+You are now connected to Transloadit.

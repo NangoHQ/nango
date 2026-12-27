@@ -137,7 +137,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/fellow/syncs/sync-action-items/ce05a48c5b91b56bfe1b17c2780cb6f280f44ff43431731bf32d1af1e4e3c5b2.cjs",
+                "ts": "templates-zero/fellow/syncs/sync-action-items/ce05a48c5b91b56bfe1b17c2780cb6f280f44ff43431731bf32d1af1e4e3c5b2.ts"
+            }
         },
         {
             "type": "sync",
@@ -302,7 +306,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/fellow/syncs/sync-notes/d5d2de059b482f4b33f453c16b398a44d60ead0fad1c78821f566c9833f11e64.cjs",
+                "ts": "templates-zero/fellow/syncs/sync-notes/d5d2de059b482f4b33f453c16b398a44d60ead0fad1c78821f566c9833f11e64.ts"
+            }
         },
         {
             "type": "sync",
@@ -403,7 +411,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/fellow/syncs/sync-recording-uploads/a77aa4bfabd83365b730f343bd8205e8c118cb2d767bf9e5fda2839dfcc69ac1.cjs",
+                "ts": "templates-zero/fellow/syncs/sync-recording-uploads/a77aa4bfabd83365b730f343bd8205e8c118cb2d767bf9e5fda2839dfcc69ac1.ts"
+            }
         },
         {
             "type": "sync",
@@ -815,7 +827,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/fellow/syncs/sync-recordings/64916cf5b62a5be9712422b942ec0bfbc5e177047eff857fb6b216167de2db27.cjs",
+                "ts": "templates-zero/fellow/syncs/sync-recordings/64916cf5b62a5be9712422b942ec0bfbc5e177047eff857fb6b216167de2db27.ts"
+            }
         },
         {
             "type": "sync",
@@ -906,7 +922,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/fellow/syncs/sync-webhooks/165c6420604fd71ed83281744e853e202ab98a7b066b9e6387b7095c8042ca2c.cjs",
+                "ts": "templates-zero/fellow/syncs/sync-webhooks/165c6420604fd71ed83281744e853e202ab98a7b066b9e6387b7095c8042ca2c.ts"
+            }
         }
     ],
     "onEventScripts": {

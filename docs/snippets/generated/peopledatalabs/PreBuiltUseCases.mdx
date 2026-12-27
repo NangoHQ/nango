@@ -1,3 +1,29 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-companies` | Make core company profiles from the PDL Company Dataset available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-job-postings` | Make core PDL job-posting records available as a replicated collection, subject to Job Posting Search beta access and licensing. | [Sync](/guides/syncs/sync-functions) |
+| `sync-people` | Make core person contact and professional records from selected PDL datasets available as a replicated collection. | [Sync](/guides/syncs/sync-functions) |
+| `autocomplete-field-values` | Suggest canonical field values and their available-record counts from a text prefix. | [Tool](/guides/tools/customize-tools) |
+| `batch-enrich-companies` | Enrich 1–100 known companies in one request and return ordered individual outcomes. | [Tool](/guides/tools/customize-tools) |
+| `batch-enrich-people` | Enrich 1–100 known people and return input-correlated matching outcomes. | [Tool](/guides/tools/customize-tools) |
+| `batch-get-people` | Retrieve data for up to 100 known person IDs with per-request billing and outcomes. | [Tool](/guides/tools/customize-tools) |
+| `clean-company` | Resolve a company name, website, or social profile to canonical company information for use in search criteria or local data normalization. | [Tool](/guides/tools/customize-tools) |
+| `clean-location` | Parse a raw location into canonical geographic components. | [Tool](/guides/tools/customize-tools) |
+| `clean-school` | Resolve school names, websites, or profiles into canonical school information. | [Tool](/guides/tools/customize-tools) |
+| `enrich-company` | Match a known company and return company information with match confidence and matched inputs. | [Tool](/guides/tools/customize-tools) |
+| `enrich-ip-address` | Look up the company associated with an IP address, optionally including IP location, premium network metadata, and person-role attributes. | [Tool](/guides/tools/customize-tools) |
+| `enrich-job-title` | Normalize a job title and return contextually similar titles and relevant skills. | [Tool](/guides/tools/customize-tools) |
+| `enrich-person` | Match a known person using identity evidence and return core contact, professional, and social-profile data with likelihood. | [Tool](/guides/tools/customize-tools) |
+| `get-company` | Get core company information by a known PDL company ID or LinkedIn slug. | [Tool](/guides/tools/customize-tools) |
+| `get-job-posting` | Get one known job posting by its exact persistent ID. Requires Job Posting Search beta access. | [Tool](/guides/tools/customize-tools) |
+| `get-person` | Retrieve available person data for a known PDL person ID and report whether the lookup was billed. | [Tool](/guides/tools/customize-tools) |
+| `identify-people` | Return up to 20 ranked possible people matching partial identity evidence. | [Tool](/guides/tools/customize-tools) |
+| `list-companies` | Browse one page of companies without constructing search criteria. | [Tool](/guides/tools/customize-tools) |
+| `list-job-postings` | Browse one page of job postings, newest observed first. Requires Job Posting Search beta access. | [Tool](/guides/tools/customize-tools) |
+| `list-people` | Browse one page of person records in selected PDL datasets without writing a query. | [Tool](/guides/tools/customize-tools) |
+| `list-person-changes` | List one page of person additions, updates, deletions, merges, or opt-outs between consecutive supported dataset releases. | [Tool](/guides/tools/customize-tools) |
+| `search-companies` | Find one page of companies using a SQL predicate while retaining explicit query logic. | [Tool](/guides/tools/customize-tools) |
+| `search-job-postings-by-criteria` | Find one page of postings using typed Boolean combinations of exact, phrase, presence and range criteria, including fields not exposed by the simple search. Requires beta access. | [Tool](/guides/tools/customize-tools) |
+| `search-people` | Find one page of people matching an explicit SQL predicate in selected person datasets. | [Tool](/guides/tools/customize-tools) |

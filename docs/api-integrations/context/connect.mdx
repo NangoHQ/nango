@@ -1,0 +1,41 @@
+---
+title: 'Context.dev - How do I link my account?'
+sidebarTitle: 'Context.dev'
+---
+
+## Overview
+
+To authenticate with Context.dev, you need:
+
+1. **API Key** — a Context.dev secret API key.
+
+This guide will show you how to get it.
+
+### Prerequisites
+
+- A Context.dev account. The Free plan includes 1,000 credits a month with no credit card required. [Sign up](https://www.context.dev/signup) if you don't have one.
+
+### Step 1: Create an API key
+
+1. Sign in to [Context.dev](https://www.context.dev/dashboard), then click **API Keys** under **Workspace** in the sidebar.
+2. Click **Create API key**.
+
+<img src="/api-integrations/context/api_keys_page.png" alt="Context.dev API Keys page with the Create API key button"/>
+
+3. Enter a name for the key, then choose **Full access**, or **Restricted** with only the permissions your integration needs. Click **Create key**.
+
+<img src="/api-integrations/context/create_api_key_dialog.png" alt="Context.dev Create API key dialog with a name, the Full access and Restricted permission options, and the Create key button"/>
+
+4. In the **Your new API key** dialog, click the copy button. The key starts with `ctxt_secret_`.
+
+<img src="/api-integrations/context/api_key_created.png" alt="Context.dev Your new API key dialog with the copy button next to the key"/>
+
+### Step 2: Enter your API key in the Connect UI
+
+1. Open the form where you need to authenticate with Context.dev.
+2. Paste the API key you copied in Step 1 into the **API Key** field.
+3. Submit the form. Nango checks the key with a request to Context.dev before saving the connection, and rejects a wrong or disabled key.
+
+<img src="/api-integrations/context/form.png" alt="Context.dev Connect UI form with the API Key field" style={{maxWidth: "450px" }}/>
+
+You are now connected to Context.dev.

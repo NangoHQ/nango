@@ -1,3 +1,58 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-air-quality-history` | Make hourly Universal/local AQI and pollutant concentration records available for a configured location. | [Sync](/guides/syncs/sync-functions) |
+| `sync-weather-alerts` | Make public weather alert records intersecting one configured location available as a replicated dataset, including authority attribution and safety text. | [Sync](/guides/syncs/sync-functions) |
+| `sync-weather-history` | Make hourly weather observations available for a configured location, including temperature, wind, humidity and precipitation. | [Sync](/guides/syncs/sync-functions) |
+| `batch-get-elevations` | Get elevations for up to512 discrete locations in one native request. | [Tool](/guides/tools/customize-tools) |
+| `batch-get-nearest-roads` | Find nearest road-segment matches for up to 100 independent coordinates in one native request. | [Tool](/guides/tools/customize-tools) |
+| `batch-get-travel-distances` | Compute travel distance and duration for every combination of supplied origins and destinations, with actual per-pair route status. | [Tool](/guides/tools/customize-tools) |
+| `batch-search-panoramas` | Find nearest Street View panorama IDs for up to 100 locations, with ordered no-imagery results. | [Tool](/guides/tools/customize-tools) |
+| `create-aerial-video` | Queue rendering for a US postal address, or return the existing video's metadata. The tool returns the queue result, not a finished render. | [Tool](/guides/tools/customize-tools) |
+| `create-map-tile-session` | Create a reusable display configuration and session token for 2D map tiles or Street View tiles. | [Tool](/guides/tools/customize-tools) |
+| `download-air-quality-heatmap-tile` | Download one current air-quality PNG tile for an index and color palette. | [Tool](/guides/tools/customize-tools) |
+| `download-map-tile` | Download one roadmap, satellite, or terrain image tile using an existing display-session configuration. | [Tool](/guides/tools/customize-tools) |
+| `download-panorama-thumbnail` | Download a framed JPEG Street View thumbnail with required panorama attribution. | [Tool](/guides/tools/customize-tools) |
+| `download-panorama-tile` | Download one Street View panorama tile at zoom 0–5, with its required attribution. | [Tool](/guides/tools/customize-tools) |
+| `download-solar-geotiff` | Download original binary image data for a known Solar asset ID, retaining its geospatial raster representation. | [Tool](/guides/tools/customize-tools) |
+| `download-weather-map-tile` | Download one experimental US or European precipitation nowcast raster tile for map overlay. | [Tool](/guides/tools/customize-tools) |
+| `get-address-geocode` | Find coordinates and structured address information for address text, preserving multiple possible matches. | [Tool](/guides/tools/customize-tools) |
+| `get-address-validation` | Validate and standardize a postal address, returning a validation verdict, component findings, geocoding information and optional USPS findings. | [Tool](/guides/tools/customize-tools) |
+| `get-aerial-video` | Retrieve aerial-video status and short-lived playback links by video ID or US postal address. | [Tool](/guides/tools/customize-tools) |
+| `get-aerial-video-metadata` | Retrieve video identity, rendering state, duration, and imagery capture date without requesting playback links. | [Tool](/guides/tools/customize-tools) |
+| `get-air-quality-forecast` | Get the air-quality forecast for the hour containing a specified instant at a point. | [Tool](/guides/tools/customize-tools) |
+| `get-building-solar-insights` | Find the nearest building centroid and return imagery context, solar potential, roof/panel models and optional detected existing arrays. | [Tool](/guides/tools/customize-tools) |
+| `get-current-air-quality` | Get current hourly AQI scores, pollutant concentrations and population-specific recommendations at a point. | [Tool](/guides/tools/customize-tools) |
+| `get-current-weather` | Get current weather and past-24-hour changes at a geographic point. | [Tool](/guides/tools/customize-tools) |
+| `get-destination-parking` | Get experimental parking types, typical parking difficulty and associated facilities for a destination; not live parking-space inventory. | [Tool](/guides/tools/customize-tools) |
+| `get-device-location` | Estimate device coordinates and an accuracy radius from WiFi and cell observations, with explicit request-IP fallback control. | [Tool](/guides/tools/customize-tools) |
+| `get-location-geocode` | Find addresses and place identifiers associated with a coordinate, optionally filtering result type and granularity. | [Tool](/guides/tools/customize-tools) |
+| `get-map-viewport` | Retrieve imagery maximum-zoom rectangles and required map attribution for a geographic viewport and display session. | [Tool](/guides/tools/customize-tools) |
+| `get-nearest-road` | Find nearest road-segment matches for one independent coordinate. | [Tool](/guides/tools/customize-tools) |
+| `get-panorama` | Get Street View metadata by panorama ID or nearest coordinates, including dimensions, attribution and adjacent links. | [Tool](/guides/tools/customize-tools) |
+| `get-path-elevations` | Get elevations at equidistant points along a path including endpoints, rather than just at vertices. | [Tool](/guides/tools/customize-tools) |
+| `get-place` | Retrieve identifying, geographic, contact, rating, opening, and lifecycle information for a selected place. | [Tool](/guides/tools/customize-tools) |
+| `get-place-geocode` | Get geographic location and address information for a known Google place identifier. | [Tool](/guides/tools/customize-tools) |
+| `get-place-insights` | Count places or return matching place IDs within a circle, region or polygon, filtered by type, status, price and rating. | [Tool](/guides/tools/customize-tools) |
+| `get-place-photo` | Get a short-lived renderable Places photo URL sized within chosen pixel bounds while preserving aspect ratio. | [Tool](/guides/tools/customize-tools) |
+| `get-road-matched-path` | Match up to 100 sequential GPS points to the most likely traveled roads, optionally adding interpolated road geometry. | [Tool](/guides/tools/customize-tools) |
+| `get-routes` | Calculate a primary trip route and optional alternatives, with intermediate stops, waypoint optimization, route geometry, and navigation instructions. | [Tool](/guides/tools/customize-tools) |
+| `get-solar-data-layers` | Get temporary GeoTIFF links for elevation, imagery, roof masks, sunlight flux and shade around a point. | [Tool](/guides/tools/customize-tools) |
+| `get-time-zone` | Look up time zone identity, localized name, and standard/daylight-saving UTC offsets for a location at an instant. | [Tool](/guides/tools/customize-tools) |
+| `get-travel-distance` | Calculate travel distance, duration, optional traffic duration and available transit fare for one origin/destination pair using legacy Distance Matrix. | [Tool](/guides/tools/customize-tools) |
+| `list-air-quality-forecasts` | Get one page of hourly air-quality forecasts for an inclusive range within the forecast horizon of up to 96 hours. | [Tool](/guides/tools/customize-tools) |
+| `list-air-quality-history` | Get one page of hourly air-quality readings for a location and time selection within the past 30 days. | [Tool](/guides/tools/customize-tools) |
+| `list-daily-weather-forecasts` | Get one page of up to ten days of daily weather, preserving local display dates, day/night parts and sun/moon events. | [Tool](/guides/tools/customize-tools) |
+| `list-hourly-weather-forecasts` | Get one page of hourly weather starting from the current hour across up to240 hours. | [Tool](/guides/tools/customize-tools) |
+| `list-minute-precipitation-forecasts` | Get one page of experimental minute-level precipitation segments over an approximately six-hour prediction timeframe. | [Tool](/guides/tools/customize-tools) |
+| `list-pollen-forecasts` | Get one page of daily pollen-type and species forecasts for up to five days, including advice and optional plant descriptions. | [Tool](/guides/tools/customize-tools) |
+| `list-weather-alerts` | Return one page of public weather alerts whose affected areas intersect a location, including authoritative safety instructions. | [Tool](/guides/tools/customize-tools) |
+| `list-weather-history` | Get one page of historical hourly weather for a location, covering up to the most recent 24 hours. | [Tool](/guides/tools/customize-tools) |
+| `search-destinations` | Resolve a place, street address or precise coordinate into destinations, entrances, landmarks and road-side navigation points. | [Tool](/guides/tools/customize-tools) |
+| `search-nearby-places` | Find places within a geographic circle with included and excluded type filters and optional routing summaries. | [Tool](/guides/tools/customize-tools) |
+| `search-place-candidates` | Find candidate places from a name, address, or international phone number using the legacy candidate-matching service. | [Tool](/guides/tools/customize-tools) |
+| `search-place-predictions` | Suggest places and optionally search queries as a user types, preserving prediction identity and relevance order. | [Tool](/guides/tools/customize-tools) |
+| `search-place-query-predictions-legacy` | Suggest legacy geographic search queries from partial user text, with optional location bias. | [Tool](/guides/tools/customize-tools) |
+| `search-places` | Find places by text with opening, rating, price, geographic, EV, and along-route filters, returning one page of results. | [Tool](/guides/tools/customize-tools) |
+| `send-address-validation-feedback` | Report which address version was used, or that the transaction was abandoned, after a validation sequence concludes. | [Tool](/guides/tools/customize-tools) |

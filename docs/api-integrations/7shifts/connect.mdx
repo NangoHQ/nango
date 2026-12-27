@@ -1,0 +1,43 @@
+---
+title: '7shifts - How do I link my account?'
+sidebarTitle: '7shifts'
+---
+
+## Overview
+
+To authenticate with 7shifts, you need:
+
+1. **Access Token** - A 7shifts access token that gives access to your 7shifts company.
+
+This guide will show you how to create one.
+
+### Prerequisites
+
+- A 7shifts account with company admin access. Any company admin can create an access token, with no approval step. You can [sign up](https://www.7shifts.com/signup/) for a 14-day free trial with no credit card.
+
+### Step 1: Create an access token
+
+1. Log in to [7shifts](https://app.7shifts.com) as a company admin.
+2. In the left navigation, open **Settings** -> **Developer Tools** and stay on the **Access tokens** tab. Click **Create access token**.
+
+<img src="/api-integrations/7shifts/developer_tools_create_token.png" alt="Create access token button on the Access tokens tab of 7shifts Developer Tools"/>
+
+3. Enter a descriptive name in **Access token name** (for example, `nango`), pick an active company admin under **Technical contact**, then click **Create Access Token**.
+
+<img src="/api-integrations/7shifts/create_access_token_dialog.png" alt="Create access token dialog with the token name and technical contact fields"/>
+
+4. The new token appears in the **Access tokens** table. Click the copy icon on its row to copy the access token.
+
+<img src="/api-integrations/7shifts/access_token_created.png" alt="New access token listed in the 7shifts Access tokens table with its copy icon"/>
+
+<Note>Access tokens give admin-level access to your company and cannot be scoped. Tokens with no activity for more than 6 months are deleted automatically.</Note>
+
+### Step 2: Enter your access token in the Connect UI
+
+1. Open the form where you need to authenticate with 7shifts.
+2. Enter your **Access Token** in the designated field.
+3. Submit the form, and you should be successfully authenticated.
+
+<img src="/api-integrations/7shifts/form.png" alt="7shifts connection form in Nango's Connect UI" style={{maxWidth: "450px" }}/>
+
+You are now connected to 7shifts.

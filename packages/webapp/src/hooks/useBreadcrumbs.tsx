@@ -1,5 +1,8 @@
 import { useMatches, useSearchParams } from 'react-router-dom';
 
+import { useForwardGettingStarted } from '@/pages/GettingStarted/returnToGettingStarted';
+import { useStore } from '@/store';
+
 export interface BreadcrumbHandle {
     breadcrumb?: string | ((params: Record<string, string | undefined>, searchParams: URLSearchParams) => React.ReactNode);
 }
@@ -7,13 +10,19 @@ export interface BreadcrumbHandle {
 export interface BreadcrumbItem {
     label: React.ReactNode;
     path: string;
+    state?: unknown;
 }
 
 export function useBreadcrumbs(): BreadcrumbItem[] {
     const matches = useMatches();
     const [searchParams] = useSearchParams();
+    const forwardGettingStarted = useForwardGettingStarted();
+    const env = useStore((state) => state.env);
 
     const breadcrumbs: BreadcrumbItem[] = [];
+    if (forwardGettingStarted) {
+        breadcrumbs.push({ label: 'Getting started', path: `/${env}/getting-started` });
+    }
 
     matches.forEach((match) => {
         const handle = match.handle as BreadcrumbHandle | undefined;
@@ -38,7 +47,8 @@ export function useBreadcrumbs(): BreadcrumbItem[] {
 
         breadcrumbs.push({
             label: breadcrumb,
-            path
+            path,
+            state: forwardGettingStarted
         });
     });
 

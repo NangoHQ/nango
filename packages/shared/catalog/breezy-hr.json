@@ -153,7 +153,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/breezy-hr/syncs/sync-candidate-activities/36311e7659aa557deb8ce971a63983d297d25e5be84a76a3c3d73574b5c56ec8.cjs",
+                "ts": "templates-zero/breezy-hr/syncs/sync-candidate-activities/36311e7659aa557deb8ce971a63983d297d25e5be84a76a3c3d73574b5c56ec8.ts"
+            }
         },
         {
             "type": "sync",
@@ -378,7 +382,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/breezy-hr/syncs/sync-candidate-assessments/d6e999daf7613faa4138eee71f6cdd66f9e0113e52b399ba0d81b67df7cbb9b0.cjs",
+                "ts": "templates-zero/breezy-hr/syncs/sync-candidate-assessments/d6e999daf7613faa4138eee71f6cdd66f9e0113e52b399ba0d81b67df7cbb9b0.ts"
+            }
         },
         {
             "type": "sync",
@@ -527,7 +535,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/breezy-hr/syncs/sync-candidate-background-checks/3d2c72a655339e98db9e7bbad67c4c508e30170b4bf84ceb50b9cc2b05861801.cjs",
+                "ts": "templates-zero/breezy-hr/syncs/sync-candidate-background-checks/3d2c72a655339e98db9e7bbad67c4c508e30170b4bf84ceb50b9cc2b05861801.ts"
+            }
         },
         {
             "type": "sync",
@@ -719,7 +731,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/breezy-hr/syncs/sync-candidate-conversation-activities/49e9d5df528c022f10ffea9373263f6abd8105c3a3913f72b64946bf8037576e.cjs",
+                "ts": "templates-zero/breezy-hr/syncs/sync-candidate-conversation-activities/49e9d5df528c022f10ffea9373263f6abd8105c3a3913f72b64946bf8037576e.ts"
+            }
         },
         {
             "type": "sync",
@@ -876,7 +892,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/breezy-hr/syncs/sync-candidate-custom-fields/1450794021c137d813c5a5fdfa09443b055e6327caaa835d5c3debd110603f7f.cjs",
+                "ts": "templates-zero/breezy-hr/syncs/sync-candidate-custom-fields/1450794021c137d813c5a5fdfa09443b055e6327caaa835d5c3debd110603f7f.ts"
+            }
         },
         {
             "type": "sync",
@@ -1005,7 +1025,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/breezy-hr/syncs/sync-candidate-documents/0eb40fe9faddb9f5d41a768f113ab638d82fa1178ddc1b10fbe29178297faed5.cjs",
+                "ts": "templates-zero/breezy-hr/syncs/sync-candidate-documents/0eb40fe9faddb9f5d41a768f113ab638d82fa1178ddc1b10fbe29178297faed5.ts"
+            }
         },
         {
             "type": "sync",
@@ -1345,7 +1369,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/breezy-hr/syncs/sync-candidate-questionnaires/66bb03626f097d31027208ccec3108cbd46c75fd2b7cbbed0f805efcdba95c6e.cjs",
+                "ts": "templates-zero/breezy-hr/syncs/sync-candidate-questionnaires/66bb03626f097d31027208ccec3108cbd46c75fd2b7cbbed0f805efcdba95c6e.ts"
+            }
         },
         {
             "type": "sync",
@@ -1538,7 +1566,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/breezy-hr/syncs/sync-candidates/cbbc62785534bb8e228dfb154e6d905e3e83976d7d6c8bad81afa0bfbcaf6aa4.cjs",
+                "ts": "templates-zero/breezy-hr/syncs/sync-candidates/cbbc62785534bb8e228dfb154e6d905e3e83976d7d6c8bad81afa0bfbcaf6aa4.ts"
+            }
         },
         {
             "type": "sync",
@@ -1603,7 +1635,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/breezy-hr/syncs/sync-categories/623348171c02ac5c7e53bfcbaba8a9ee0d4606bf9f20c85b3ea860be38800881.cjs",
+                "ts": "templates-zero/breezy-hr/syncs/sync-categories/623348171c02ac5c7e53bfcbaba8a9ee0d4606bf9f20c85b3ea860be38800881.ts"
+            }
         },
         {
             "type": "sync",
@@ -1672,7 +1708,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/breezy-hr/syncs/sync-companies/4bb05f9deef44a0fbd40e3f91ffdec4778ca0e9d9fd02ae9dc15a58a38c938ca.cjs",
+                "ts": "templates-zero/breezy-hr/syncs/sync-companies/4bb05f9deef44a0fbd40e3f91ffdec4778ca0e9d9fd02ae9dc15a58a38c938ca.ts"
+            }
         },
         {
             "type": "sync",
@@ -1774,7 +1814,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/breezy-hr/syncs/sync-custom-field-definitions/f6ea7ecde58f81986631a90c76537a64b80b265db0722ba2c862308b9d635165.cjs",
+                "ts": "templates-zero/breezy-hr/syncs/sync-custom-field-definitions/f6ea7ecde58f81986631a90c76537a64b80b265db0722ba2c862308b9d635165.ts"
+            }
         },
         {
             "type": "sync",
@@ -1839,7 +1883,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/breezy-hr/syncs/sync-departments/a96b4ffb9ad64d004fb72e39f65833e0ed184ed1ea6775c710fcbabbee48c681.cjs",
+                "ts": "templates-zero/breezy-hr/syncs/sync-departments/a96b4ffb9ad64d004fb72e39f65833e0ed184ed1ea6775c710fcbabbee48c681.ts"
+            }
         },
         {
             "type": "sync",
@@ -1893,7 +1941,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/breezy-hr/syncs/sync-message-templates/0036be1b85cff11c67c05851ec54e011a80a328980baa01d483874085fd6c9a8.cjs",
+                "ts": "templates-zero/breezy-hr/syncs/sync-message-templates/0036be1b85cff11c67c05851ec54e011a80a328980baa01d483874085fd6c9a8.ts"
+            }
         },
         {
             "type": "sync",
@@ -2018,7 +2070,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/breezy-hr/syncs/sync-pipelines/15654bda45763e98bf5f5585623644ecd70902f2a348382045ac5fd634044a37.cjs",
+                "ts": "templates-zero/breezy-hr/syncs/sync-pipelines/15654bda45763e98bf5f5585623644ecd70902f2a348382045ac5fd634044a37.ts"
+            }
         },
         {
             "type": "sync",
@@ -2130,7 +2186,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/breezy-hr/syncs/sync-position-activities/65a683f37aed6dc12beb2cb30ea8d5d0263ee57f366faa79cc965e491036383e.cjs",
+                "ts": "templates-zero/breezy-hr/syncs/sync-position-activities/65a683f37aed6dc12beb2cb30ea8d5d0263ee57f366faa79cc965e491036383e.ts"
+            }
         },
         {
             "type": "sync",
@@ -2212,7 +2272,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/breezy-hr/syncs/sync-position-custom-fields/174d8a562b2b2379b737d738220f7392faedcff5eed820bf4255e5f396051e6b.cjs",
+                "ts": "templates-zero/breezy-hr/syncs/sync-position-custom-fields/174d8a562b2b2379b737d738220f7392faedcff5eed820bf4255e5f396051e6b.ts"
+            }
         },
         {
             "type": "sync",
@@ -2311,7 +2375,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/breezy-hr/syncs/sync-position-team-members/f4a42394ea2cd333da30e7ec3223153cb02935eae5253892711474391fae1ca8.cjs",
+                "ts": "templates-zero/breezy-hr/syncs/sync-position-team-members/f4a42394ea2cd333da30e7ec3223153cb02935eae5253892711474391fae1ca8.ts"
+            }
         },
         {
             "type": "sync",
@@ -2484,7 +2552,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/breezy-hr/syncs/sync-positions/2bfd8c5239a9dd37ebfb4117f1447ff363c5647b395cdeb93df8acd1d347d56e.cjs",
+                "ts": "templates-zero/breezy-hr/syncs/sync-positions/2bfd8c5239a9dd37ebfb4117f1447ff363c5647b395cdeb93df8acd1d347d56e.ts"
+            }
         },
         {
             "type": "sync",
@@ -2664,7 +2736,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/breezy-hr/syncs/sync-questionnaires/9335ba1753179fc660a4a192144cb178fa1d53e4457d0e7f030749766be47727.cjs",
+                "ts": "templates-zero/breezy-hr/syncs/sync-questionnaires/9335ba1753179fc660a4a192144cb178fa1d53e4457d0e7f030749766be47727.ts"
+            }
         },
         {
             "type": "sync",
@@ -2879,7 +2955,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/breezy-hr/syncs/sync-webhook-endpoints/5300b1e47e14347883b5365aeccdeaefc4d3be7a8a1fe3cba76f7714f57ea52f.cjs",
+                "ts": "templates-zero/breezy-hr/syncs/sync-webhook-endpoints/5300b1e47e14347883b5365aeccdeaefc4d3be7a8a1fe3cba76f7714f57ea52f.ts"
+            }
         }
     ],
     "onEventScripts": {

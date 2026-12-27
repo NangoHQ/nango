@@ -30,7 +30,8 @@ describe('buildSchedulerConfig', () => {
             limits: {
                 groupTaskCap: 8888,
                 expiringBatchSize: 555,
-                recurringGroupMaxConcurrency: 77
+                recurringGroupMaxConcurrency: 77,
+                debounceKeyMaxTtlMs: 24 * 60 * 60 * 1000
             }
         });
     });

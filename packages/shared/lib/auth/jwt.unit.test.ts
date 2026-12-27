@@ -309,3 +309,117 @@ describe('createCredentials', () => {
         }
     });
 });
+
+describe('createCredentials with an encrypted Snowflake private key', () => {
+    const provider = getProvider('snowflake-jwt') as ProviderJwt;
+    const passphrase = 'correct horse battery staple';
+    const { privateKey: encryptedKey, publicKey } = generateKeyPairSync('rsa', {
+        modulusLength: 2048,
+        publicKeyEncoding: { type: 'spki', format: 'pem' },
+        privateKeyEncoding: { type: 'pkcs8', format: 'pem', cipher: 'aes-256-cbc', passphrase }
+    });
+    const baseCredentials = { accountIdentifier: 'MYORG-MYACCOUNT', userName: 'MYUSER', privateKey: encryptedKey };
+
+    it('decrypts the key with the passphrase and signs a JWT verifiable with the public key', () => {
+        const res = createCredentials({
+            config: 'snowflake-jwt',
+            provider,
+            dynamicCredentials: { ...baseCredentials, privateKeyPassphrase: passphrase },
+            connectionConfig: { subdomain: 'myorg-myaccount' }
+        });
+
+        expect(res.isOk()).toBe(true);
+        if (res.isOk()) {
+            const verified = jsonwebtoken.verify(res.value.token!, publicKey, { algorithms: ['RS256'] }) as Record<string, any>;
+            expect(verified['sub']).toBe('MYORG-MYACCOUNT.MYUSER');
+            expect(verified['iss']).toMatch(/^MYORG-MYACCOUNT\.MYUSER\.SHA256:/);
+            expect(res.value['privateKey']).toBe(encryptedKey);
+        }
+    });
+
+    it('accepts the encrypted key with escaped newlines', () => {
+        const res = createCredentials({
+            config: 'snowflake-jwt',
+            provider,
+            dynamicCredentials: { ...baseCredentials, privateKey: encryptedKey.replace(/\n/g, '\\n'), privateKeyPassphrase: passphrase },
+            connectionConfig: { subdomain: 'myorg-myaccount' }
+        });
+
+        expect(res.isOk()).toBe(true);
+    });
+
+    it('returns an error when the passphrase is missing', () => {
+        const res = createCredentials({ config: 'snowflake-jwt', provider, dynamicCredentials: { ...baseCredentials } });
+
+        expect(res.isErr()).toBe(true);
+        if (res.isErr()) {
+            expect(res.error.message).toContain('privateKeyPassphrase');
+        }
+    });
+
+    it('returns an error when the passphrase is wrong', () => {
+        const res = createCredentials({
+            config: 'snowflake-jwt',
+            provider,
+            dynamicCredentials: { ...baseCredentials, privateKeyPassphrase: 'wrong' }
+        });
+
+        expect(res.isErr()).toBe(true);
+        if (res.isErr()) {
+            expect(res.error.message).toContain('passphrase');
+        }
+    });
+
+    it('decrypts a 3DES-encrypted key, the format Snowflake documents (openssl pkcs8 -topk8 -v2 des3)', () => {
+        const { privateKey: des3Key, publicKey: des3PublicKey } = generateKeyPairSync('rsa', {
+            modulusLength: 2048,
+            publicKeyEncoding: { type: 'spki', format: 'pem' },
+            privateKeyEncoding: { type: 'pkcs8', format: 'pem', cipher: 'des-ede3-cbc', passphrase }
+        });
+        const res = createCredentials({
+            config: 'snowflake-jwt',
+            provider,
+            dynamicCredentials: { ...baseCredentials, privateKey: des3Key, privateKeyPassphrase: passphrase },
+            connectionConfig: { subdomain: 'myorg-myaccount' }
+        });
+
+        expect(res.isOk()).toBe(true);
+        if (res.isOk()) {
+            const verified = jsonwebtoken.verify(res.value.token!, des3PublicKey, { algorithms: ['RS256'] }) as Record<string, any>;
+            expect(verified['sub']).toBe('MYORG-MYACCOUNT.MYUSER');
+        }
+    });
+
+    it('reports a malformed key body instead of blaming the passphrase', () => {
+        const res = createCredentials({
+            config: 'snowflake-jwt',
+            provider,
+            dynamicCredentials: {
+                ...baseCredentials,
+                privateKey: '-----BEGIN ENCRYPTED PRIVATE KEY-----\nnot*base64!\n-----END ENCRYPTED PRIVATE KEY-----',
+                privateKeyPassphrase: passphrase
+            }
+        });
+
+        expect(res.isErr()).toBe(true);
+        if (res.isErr()) {
+            expect(res.error.message).toContain('invalid characters');
+            expect(res.error.message).not.toContain('passphrase');
+        }
+    });
+
+    it('ignores the passphrase for an unencrypted key', () => {
+        const { privateKey } = generateKeyPairSync('rsa', {
+            modulusLength: 2048,
+            publicKeyEncoding: { type: 'spki', format: 'pem' },
+            privateKeyEncoding: { type: 'pkcs8', format: 'pem' }
+        });
+        const res = createCredentials({
+            config: 'snowflake-jwt',
+            provider,
+            dynamicCredentials: { ...baseCredentials, privateKey, privateKeyPassphrase: 'unused' }
+        });
+
+        expect(res.isOk()).toBe(true);
+    });
+});

@@ -1,4 +1,4 @@
-import { HeadObjectCommand, S3Client } from '@aws-sdk/client-s3';
+import { HeadObjectCommand, PutObjectCommand, S3Client } from '@aws-sdk/client-s3';
 import tracer from 'dd-trace';
 import * as cron from 'node-cron';
 
@@ -9,13 +9,13 @@ import { getLogger, metrics } from '@nangohq/utils';
 import { envs } from '../env.js';
 
 import type { Lock } from '@nangohq/kvstore';
+import type { ClickHouseClient } from '@nangohq/usage';
 
 const logger = getLogger('cron.billingEventsS3Export');
 // Minute-of-the-hour to fire on (0–59). -1 disables the cron entirely.
 // See CRON_BILLING_EVENTS_S3_HOURLY_EXPORT_MINUTE in packages/utils/lib/environment/parse.ts.
 const cronMinute = envs.CRON_BILLING_EVENTS_S3_HOURLY_EXPORT_MINUTE;
 const bucket = envs.BILLING_EVENTS_S3_BUCKET;
-const roleArn = envs.BILLING_EVENTS_S3_WRITER_ROLE_ARN;
 const region = envs.BILLING_EVENTS_S3_REGION;
 
 const LOCK_KEY = 'lock:cron:billingEventsS3Export';
@@ -32,7 +32,10 @@ export interface MetricSpec {
     eventName:
         | 'proxy'
         | 'function_executions'
+        | 'sync_executions'
+        | 'tool_calls'
         | 'data_transfer'
+        | 'sync_data_transfer'
         | 'webhook_forwards'
         | 'billable_actions'
         | 'monthly_active_records'
@@ -76,6 +79,43 @@ export const METRICS: MetricSpec[] = [
                 ) AS properties
             FROM ${database}.daily_function_executions_v2
             WHERE day = toDate('${day}')
+            GROUP BY account_id, day
+        `
+    },
+    {
+        eventName: 'sync_executions',
+        select: (day, database) => `
+            SELECT
+                account_id, day,
+                map(
+                    'count',                     toFloat64(SUM(value)),
+                    'telemetry.durationMs',      toFloat64(SUM(duration_ms)),
+                    'telemetry.durationSeconds', toFloat64(SUM(duration_seconds)),
+                    'telemetry.customLogs',      toFloat64(SUM(custom_logs)),
+                    'telemetry.compute',         toFloat64(SUM(compute_gbms))
+                ) AS properties
+            FROM ${database}.daily_function_executions_v2
+            WHERE day = toDate('${day}')
+              AND function_type IN ('sync', 'webhook')
+            GROUP BY account_id, day
+        `
+    },
+    {
+        eventName: 'tool_calls',
+        select: (day, database) => `
+            SELECT
+                account_id, day,
+                map('count', toFloat64(SUM(value))) AS properties
+            FROM (
+                SELECT account_id, day, value
+                FROM ${database}.daily_function_executions_v2
+                WHERE day = toDate('${day}')
+                  AND function_type IN ('action', 'function')
+                UNION ALL
+                SELECT account_id, day, value
+                FROM ${database}.daily_tool_calls
+                WHERE day = toDate('${day}')
+            )
             GROUP BY account_id, day
         `
     },
@@ -176,6 +216,25 @@ export const METRICS: MetricSpec[] = [
             WHERE day = toDate('${day}')
             GROUP BY account_id, day
         `
+    },
+    {
+        eventName: 'sync_data_transfer',
+        select: (day, database) => `
+            SELECT
+                account_id, day,
+                map(
+                    'count',                        toFloat64(SUM(egressed_bytes)),
+                    'server.get_/records',          toFloat64(SUMIf(egressed_bytes, source = 'server.get_/records')),
+                    'runner.proxy',                 toFloat64(SUMIf(egressed_bytes, source = 'runner.proxy')),
+                    'runner.uncontrolled_fetch',    toFloat64(SUMIf(egressed_bytes, source = 'runner.uncontrolled_fetch')),
+                    'runner.persist_customer_logs', toFloat64(SUMIf(egressed_bytes, source = 'runner.persist_customer_logs')),
+                    'runner.persist_records',       toFloat64(SUMIf(egressed_bytes, source = 'runner.persist_records'))
+                ) AS properties
+            FROM ${database}.daily_billable_data_transfer
+            WHERE day = toDate('${day}')
+              AND (is_sync_traffic OR source = 'server.get_/records')
+            GROUP BY account_id, day
+        `
     }
 ];
 
@@ -184,8 +243,8 @@ export function billingEventsS3ExportCron(): void {
         logger.info(`Skipping (CRON_BILLING_EVENTS_S3_HOURLY_EXPORT_MINUTE=${cronMinute})`);
         return;
     }
-    if (!bucket || !roleArn) {
-        logger.warning(`Skipping (BILLING_EVENTS_S3_BUCKET or BILLING_EVENTS_S3_WRITER_ROLE_ARN not set)`);
+    if (!bucket) {
+        logger.warning(`Skipping (BILLING_EVENTS_S3_BUCKET not set)`);
         return;
     }
     if (!envs.CLICKHOUSE_URL) {
@@ -205,6 +264,10 @@ export async function exec(): Promise<void> {
     await tracer.trace<Promise<void>>('nango.cron.billingEventsS3Export', async () => {
         logger.info(`Starting`);
         await withLock(async () => {
+            if (!bucket) {
+                logger.error(`BILLING_EVENTS_S3_BUCKET not set`);
+                return;
+            }
             const client = clickhouseClient();
             if (!client) {
                 logger.error(`Clickhouse client not configured`);
@@ -226,13 +289,7 @@ export async function exec(): Promise<void> {
                         }
                         step = 'export';
                         logger.info(`Exporting ${metric.eventName} for day=${day}`);
-                        // ClickHouse populates `written_rows` in the X-ClickHouse-Summary
-                        // response header once the multipart upload to S3 is complete
-                        // (INSERT INTO FUNCTION s3(...) is atomic — the object either
-                        // exists fully or not at all), so on the success path this row
-                        // count matches the line count in the S3 file exactly.
-                        const res = await client.command({ query: exportSql({ metric, day, key }) });
-                        const writtenRows = Number(res.summary?.written_rows ?? 0);
+                        const writtenRows = await exportMetric({ client, s3, bucket, metric, day, key });
                         logger.info(`Exported ${metric.eventName} for day=${day} (rows=${writtenRows})`);
                         metrics.increment(metrics.Types.BILLING_USAGE_CLICKHOUSE_S3_EXPORT_FILE_RESULT, 1, {
                             metric: metric.eventName,
@@ -307,12 +364,29 @@ async function withLock(fn: () => Promise<void>): Promise<void> {
     }
 }
 
-/**
- * Returns the SELECT that produces Orb-shaped rows for one metric and one day.
- * Used both as the body of the `INSERT INTO FUNCTION s3(...)` envelope at
- * production runtime, and directly by the integration test (querying it via
- * `client.query` and asserting on the rows).
- */
+export async function exportMetric({
+    client,
+    s3,
+    bucket,
+    metric,
+    day,
+    key,
+    database = DEFAULT_DATABASE
+}: {
+    client: ClickHouseClient;
+    s3: Pick<S3Client, 'send'>;
+    bucket: string;
+    metric: MetricSpec;
+    day: string;
+    key: string;
+    database?: string;
+}): Promise<number> {
+    const result = await client.query({ query: metricRowsSql({ metric, day, database }), format: 'JSONEachRow' });
+    const body = await result.text();
+    await s3.send(new PutObjectCommand({ Bucket: bucket, Key: key, Body: body }));
+    return body.split('\n').length - 1;
+}
+
 export function metricRowsSql({ metric, day, database = DEFAULT_DATABASE }: { metric: MetricSpec; day: string; database?: string }): string {
     return `
         SELECT
@@ -332,21 +406,6 @@ export function metricRowsSql({ metric, day, database = DEFAULT_DATABASE }: { me
 function objectKey({ day, eventName }: { day: string; eventName: string }): string {
     const dayCompact = day.replace(/-/g, '');
     return `${dayCompact}/${eventName}.jsonl`;
-}
-
-function exportSql({ metric, day, key }: { metric: MetricSpec; day: string; key: string }): string {
-    const url = `https://${bucket}.s3.amazonaws.com/${key}`;
-
-    // Argument order matters: ClickHouse 25.8+ docs show s3(url, format, extra_credentials(...)).
-    // Reversing the last two raises a syntax error.
-    return `
-        INSERT INTO FUNCTION s3(
-            '${url}',
-            'JSONEachRow',
-            extra_credentials(role_arn = '${roleArn}')
-        )
-        ${metricRowsSql({ metric, day })}
-    `;
 }
 
 function yesterdayUTC(): string {

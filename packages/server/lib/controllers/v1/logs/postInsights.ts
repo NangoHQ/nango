@@ -9,7 +9,7 @@ import type { PostInsights } from '@nangohq/types';
 
 const validation = z
     .object({
-        type: z.enum(['sync:run', 'action', 'tool', 'proxy', 'webhook:incoming', 'auth:create_connection'])
+        type: z.enum(['sync:run', 'action', 'tool', 'proxy', 'webhook:incoming', 'webhook:forward', 'auth:create_connection'])
     })
     .strict();
 

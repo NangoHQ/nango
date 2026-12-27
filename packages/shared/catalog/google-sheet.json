@@ -2156,7 +2156,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/google-sheet/syncs/rows/7eacdd1314ed4d62343b572823f0303e21827267d3b556cc832422ff003eb57d.cjs",
+                "ts": "templates-zero/google-sheet/syncs/rows/7eacdd1314ed4d62343b572823f0303e21827267d3b556cc832422ff003eb57d.ts"
+            }
         },
         {
             "type": "sync",
@@ -2248,7 +2252,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/google-sheet/syncs/worksheets/760e2a4d90522ed8cd795cf30cc682acc61b8dbd226a98f8f5b490b55d72eb56.cjs",
+                "ts": "templates-zero/google-sheet/syncs/worksheets/760e2a4d90522ed8cd795cf30cc682acc61b8dbd226a98f8f5b490b55d72eb56.ts"
+            }
         }
     ],
     "onEventScripts": {

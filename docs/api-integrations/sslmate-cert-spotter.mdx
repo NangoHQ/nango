@@ -1,0 +1,82 @@
+---
+title: 'SSLMate Cert Spotter API'
+sidebarTitle: 'SSLMate Cert Spotter API'
+description: 'Integrate your application with the SSLMate Cert Spotter API'
+---
+
+## 🚀 Quickstart
+
+Connect to SSLMate Cert Spotter API with Nango and see data flow in 2 minutes.
+
+<Steps>
+    <Step id="create-integration" title="Create the integration">
+    In Nango ([free signup](https://app.nango.dev)), go to **Integrations** -> _Configure New Integration_ -> _SSLMate Cert Spotter API_.
+    </Step>
+    <Step id="authorize-sslmate-cert-spotter" title="Authorize SSLMate Cert Spotter API">
+    Go to **Connections** -> _Add Test Connection_ -> _Authorize_, then enter your SSLMate API key. Later, you'll let your users do the same directly from your app.
+    </Step>
+    <Step id="call-sslmate-cert-spotter-api" title="Call the SSLMate Cert Spotter API">
+    Let's make your first request to the Cert Spotter API to list certificate issuances for a domain. Replace the placeholders below with your [Environment API key](/reference/backend/http-api/api-keys), integration ID, and connection ID:
+    <Tabs>
+        <Tab title="cURL">
+
+            ```bash
+            curl "https://api.nango.dev/proxy/v1/issuances?domain=example.com" \
+              -H "Authorization: Bearer <NANGO-API-KEY>" \
+              -H "Provider-Config-Key: <INTEGRATION-ID>" \
+              -H "Connection-Id: <CONNECTION-ID>"
+            ```
+
+        </Tab>
+
+        <Tab title="Node">
+
+        Install Nango's backend SDK with `npm i @nangohq/node`. Then run:
+
+        ```typescript
+        import { Nango } from '@nangohq/node';
+
+        const nango = new Nango({ apiKey: '<NANGO-API-KEY>' });
+
+        const res = await nango.get({
+            endpoint: '/v1/issuances',
+            params: { domain: 'example.com' },
+            providerConfigKey: '<INTEGRATION-ID>',
+            connectionId: '<CONNECTION-ID>'
+        });
+
+        console.log(res.data);
+        ```
+        </Tab>
+    </Tabs>
+
+    Or fetch credentials with the [Node SDK](/reference/backend/backend-sdk/node#get-a-connection-with-credentials) or [API](/reference/backend/http-api/connections/get).
+
+    ✅ You're connected! Check the **Logs** tab in Nango to inspect requests.
+    </Step>
+
+    <Step id="implement-in-app" title="Implement Nango in your app">
+        Follow our [quickstart](/getting-started/quickstart) to integrate Nango in your app.
+    </Step>
+</Steps>
+
+## 📚 SSLMate Cert Spotter API integration guides
+
+- [How do I link my account?](/api-integrations/sslmate-cert-spotter/connect)  
+Create an API key to connect your SSLMate account.
+
+Official docs: [Certificate Transparency Search API v1](https://sslmate.com/help/reference/ct_search_api_v1)
+
+## 🧩 Pre-built syncs & tools for SSLMate Cert Spotter API
+
+Explore Nango-provided tools in your dashboard. Extend and customize them to fit your needs.
+
+import PreBuiltUseCases from "/snippets/generated/sslmate-cert-spotter/PreBuiltUseCases.mdx"
+
+<PreBuiltUseCases />
+
+## API gotchas
+
+- Nango sends the key in the `Authorization: Bearer <key>` header on every call. Calls that need it another way, such as HTTP Basic auth with the key as username and an empty password, can read it from the connection's credentials (`credentials.apiKey`) and send it as the `Authorization: Basic` header (base64 of `<key>:`) on the request themselves. See [Certificate Transparency Search API v1](https://sslmate.com/help/reference/ct_search_api_v1).
+
+---

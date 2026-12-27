@@ -760,7 +760,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/recruiterflow/syncs/candidate-activity-types/22b79a38875a781dafb9b69f7842d77b12d33899920418c54786da970fe96c7b.cjs",
+                "ts": "templates-zero/recruiterflow/syncs/candidate-activity-types/22b79a38875a781dafb9b69f7842d77b12d33899920418c54786da970fe96c7b.ts"
+            }
         },
         {
             "type": "sync",
@@ -971,7 +975,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/recruiterflow/syncs/candidates/9d58966d74beb530abfc0881a901f113bddbf8e30d4c174d557f5fd4293b54c6.cjs",
+                "ts": "templates-zero/recruiterflow/syncs/candidates/9d58966d74beb530abfc0881a901f113bddbf8e30d4c174d557f5fd4293b54c6.ts"
+            }
         },
         {
             "type": "sync",
@@ -1024,7 +1032,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/recruiterflow/syncs/employment-types/73bbc038a49836e787ba6c32ee6a40fb9745c944b532dd5b3f4fc9c731a3d481.cjs",
+                "ts": "templates-zero/recruiterflow/syncs/employment-types/73bbc038a49836e787ba6c32ee6a40fb9745c944b532dd5b3f4fc9c731a3d481.ts"
+            }
         },
         {
             "type": "sync",
@@ -1081,7 +1093,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/recruiterflow/syncs/job-departments/7b2bb3f95196211a97b8385a9963d4a44a61c5c76cb165105d2431dbb60b3156.cjs",
+                "ts": "templates-zero/recruiterflow/syncs/job-departments/7b2bb3f95196211a97b8385a9963d4a44a61c5c76cb165105d2431dbb60b3156.ts"
+            }
         },
         {
             "type": "sync",
@@ -1134,7 +1150,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/recruiterflow/syncs/job-remote-statuses/5e980927127ab0f719e7faad39d91cb681dfebcac8cafd3d0b119595a0397697.cjs",
+                "ts": "templates-zero/recruiterflow/syncs/job-remote-statuses/5e980927127ab0f719e7faad39d91cb681dfebcac8cafd3d0b119595a0397697.ts"
+            }
         },
         {
             "type": "sync",
@@ -1187,7 +1207,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/recruiterflow/syncs/job-stage-names/02243c3cdf0052006c1b0522becd52cfc0bcb5b658b81bd588154dcecbf45710.cjs",
+                "ts": "templates-zero/recruiterflow/syncs/job-stage-names/02243c3cdf0052006c1b0522becd52cfc0bcb5b658b81bd588154dcecbf45710.ts"
+            }
         },
         {
             "type": "sync",
@@ -1244,7 +1268,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/recruiterflow/syncs/job-statuses/77bf03854dc07c429d133faa6f6d6ea5909901ceb8275ad4088f66d3e886e653.cjs",
+                "ts": "templates-zero/recruiterflow/syncs/job-statuses/77bf03854dc07c429d133faa6f6d6ea5909901ceb8275ad4088f66d3e886e653.ts"
+            }
         },
         {
             "type": "sync",
@@ -1481,7 +1509,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/recruiterflow/syncs/jobs/5ad8800cb2f799c94a2381ba59b7d20410e78ae02eeaee9b8b8120052e59a0f6.cjs",
+                "ts": "templates-zero/recruiterflow/syncs/jobs/5ad8800cb2f799c94a2381ba59b7d20410e78ae02eeaee9b8b8120052e59a0f6.ts"
+            }
         },
         {
             "type": "sync",
@@ -1563,7 +1595,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/recruiterflow/syncs/locations/32f37cd60852c09860a502cc2edbec185c08994d870fb642755d8c6fee4a9928.cjs",
+                "ts": "templates-zero/recruiterflow/syncs/locations/32f37cd60852c09860a502cc2edbec185c08994d870fb642755d8c6fee4a9928.ts"
+            }
         },
         {
             "type": "sync",
@@ -1631,7 +1667,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/recruiterflow/syncs/organization-locations/fa6f93d8f85ca7f408927f3273ebc6cc9282499c6209a135aab20389fa2b2cdd.cjs",
+                "ts": "templates-zero/recruiterflow/syncs/organization-locations/fa6f93d8f85ca7f408927f3273ebc6cc9282499c6209a135aab20389fa2b2cdd.ts"
+            }
         },
         {
             "type": "sync",
@@ -1705,7 +1745,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/recruiterflow/syncs/users/c382512a0fb8c32d79920e53f001b13b856b3ca6be2a3dc31b38fbe380030a8a.cjs",
+                "ts": "templates-zero/recruiterflow/syncs/users/c382512a0fb8c32d79920e53f001b13b856b3ca6be2a3dc31b38fbe380030a8a.ts"
+            }
         }
     ],
     "onEventScripts": {

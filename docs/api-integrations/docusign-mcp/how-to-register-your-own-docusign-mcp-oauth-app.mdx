@@ -1,0 +1,45 @@
+---
+title: 'How to register your own Docusign MCP OAuth app'
+sidebarTitle: 'Docusign MCP setup'
+description: 'Create a Docusign app and integration key for the hosted MCP server and connect it to Nango'
+---
+
+This guide shows you how to create a Docusign app to get the client ID (integration key) and client secret Nango needs for the Docusign hosted MCP server. Docusign's MCP server does not let Nango register a client, so you register the app yourself.
+
+<Steps>
+  <Step id="create-account" title="Create an account">
+    If you don't already have one, create a free [Docusign developer account](https://www.docusign.com/developers/sandbox). It works with the demo MCP server (`https://mcp-d.docusign.com/mcp`).
+  </Step>
+  <Step id="create-app" title="Create an app and integration key">
+    1. In Docusign, open **Admin**, then under **Integrations** in the left sidebar click **Apps and Keys**.
+    2. Click **Add App and Integration Key**, enter an app name (e.g. "My MCP Client") and click **Create App**.
+
+    <img src="/api-integrations/docusign-mcp/apps_and_keys_add_app.png" alt="Apps and Keys page in Docusign Admin with the Add App and Integration Key button" />
+  </Step>
+  <Step id="configure-oauth-settings" title="Configure OAuth settings">
+    1. On the app page, copy the **Integration Key**: this is your client ID.
+    2. Under **Integration Type**, pick the type that fits your use. Docusign warns that this choice can't be changed later.
+    3. Under **Authentication** > **User Application**, leave **Is your application able to securely store a client secret?** set to **Yes** (Authorization Code Grant).
+    4. Click **Add Secret Key** and copy the secret right away: this is your client secret.
+    5. Under **Additional settings** > **Redirect URIs**, click **Add URI** and enter `https://api.nango.dev/oauth/callback` (or your own [custom callback URL](/guides/auth/setup#custom-oauth-callback-url-optional)).
+    6. Click **Save**.
+
+    <img src="/api-integrations/docusign-mcp/add_redirect_uri.png" alt="Docusign app settings with the Add Secret Key button and the Redirect URIs field under Additional settings" />
+  </Step>
+  <Step id="go-live" title="Go live for production (optional)">
+    A key created in a developer account works with the demo hosts (`account-d.docusign.com`, `mcp-d.docusign.com`). To connect production accounts (`account.docusign.com`, `mcp.docusign.com`):
+
+    1. Promote the key with Docusign's [Go-Live](https://developers.docusign.com/platform/go-live) process. It copies the integration key to production and needs a paid production Docusign account.
+    2. Go-Live does not copy secrets and redirect URIs. In the production account's **Apps and Keys**, add a secret key and the same redirect URI again: `https://api.nango.dev/oauth/callback` (or your own [custom callback URL](/guides/auth/setup#custom-oauth-callback-url-optional)).
+    3. Submit Docusign's MCP allowlisting form for the integration key, as described in [Limitations and workarounds](https://developers.docusign.com/platform/mcp-server/limitations-workarounds).
+
+    Use a separate Nango integration for production, with the production secret.
+  </Step>
+  <Step id="next" title="Next">
+    Enter the **Integration Key** as the client ID and the secret key as the client secret in the integration settings in Nango. Nango requests the `signature` scope, which the eSignature tools need; add the scopes of the other Docusign APIs your MCP tools use, listed in [Authentication and scopes](https://developers.docusign.com/platform/mcp-server/authentication-scopes). Then follow the [_Quickstart_](/getting-started/quickstart) to connect your first account.
+  </Step>
+</Steps>
+
+For more details, see [Docusign MCP server custom connectors](https://developers.docusign.com/platform/mcp-server/custom-connectors).
+
+---

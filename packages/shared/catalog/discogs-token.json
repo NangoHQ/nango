@@ -1733,7 +1733,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/discogs-token/syncs/collection/7b910a3e727ac87e09024578261c7cf6e5972d83c9d59a8af5b3dd0afe8f5c97.cjs",
+                "ts": "templates-zero/discogs-token/syncs/collection/7b910a3e727ac87e09024578261c7cf6e5972d83c9d59a8af5b3dd0afe8f5c97.ts"
+            }
         },
         {
             "type": "sync",
@@ -1840,7 +1844,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/discogs-token/syncs/contributions/c6c6ba9d387a3ae7a76900f92f2399059178d6c4a4de04cdd121b4f6f8bd4f54.cjs",
+                "ts": "templates-zero/discogs-token/syncs/contributions/c6c6ba9d387a3ae7a76900f92f2399059178d6c4a4de04cdd121b4f6f8bd4f54.ts"
+            }
         },
         {
             "type": "sync",
@@ -1941,7 +1949,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/discogs-token/syncs/inventory/5691abe30523e8a7e3af7de4893de47eb53dfd69bfadeb3687c0cd44a6ce7a2c.cjs",
+                "ts": "templates-zero/discogs-token/syncs/inventory/5691abe30523e8a7e3af7de4893de47eb53dfd69bfadeb3687c0cd44a6ce7a2c.ts"
+            }
         },
         {
             "type": "sync",
@@ -2060,7 +2072,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/discogs-token/syncs/lists/93b8b750aa1624c032237695cc958637524b7dee4a11bf9a4e71e3e29aefe2f3.cjs",
+                "ts": "templates-zero/discogs-token/syncs/lists/93b8b750aa1624c032237695cc958637524b7dee4a11bf9a4e71e3e29aefe2f3.ts"
+            }
         },
         {
             "type": "sync",
@@ -2169,7 +2185,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/discogs-token/syncs/orders/698d6f0004b922a0c1bdfd295e8c85deb078d82cb14dd79c353aa3095244d734.cjs",
+                "ts": "templates-zero/discogs-token/syncs/orders/698d6f0004b922a0c1bdfd295e8c85deb078d82cb14dd79c353aa3095244d734.ts"
+            }
         },
         {
             "type": "sync",
@@ -2270,7 +2290,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/discogs-token/syncs/profile/418561e4f207312d6863475b25973f55994b5fcd0f57bfd618dfb9fc2b7d9f66.cjs",
+                "ts": "templates-zero/discogs-token/syncs/profile/418561e4f207312d6863475b25973f55994b5fcd0f57bfd618dfb9fc2b7d9f66.ts"
+            }
         },
         {
             "type": "sync",
@@ -2353,7 +2377,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/discogs-token/syncs/submissions/80619f659c86861bd50cd8ce6d91815470844196c6da3d4f1e859365d866a946.cjs",
+                "ts": "templates-zero/discogs-token/syncs/submissions/80619f659c86861bd50cd8ce6d91815470844196c6da3d4f1e859365d866a946.ts"
+            }
         },
         {
             "type": "sync",
@@ -2416,7 +2444,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/discogs-token/syncs/wantlist/d383c284372b60ef4c7d77fef89e469186950d9393c334659e6396261bfc76df.cjs",
+                "ts": "templates-zero/discogs-token/syncs/wantlist/d383c284372b60ef4c7d77fef89e469186950d9393c334659e6396261bfc76df.ts"
+            }
         }
     ],
     "onEventScripts": {
