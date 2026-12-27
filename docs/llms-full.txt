@@ -17253,6 +17253,7 @@ Use these slugs to construct provider-specific docs URLs only when needed.
 | `paycor` | Paycor | OAUTH2 | [docs](https://nango.dev/docs/api-integrations/paycor.md) | [connect](https://nango.dev/docs/api-integrations/paycor/connect.md) |  | hr |
 | `paycor-sandbox` | Paycor (Sandbox) | OAUTH2 | [docs](https://nango.dev/docs/api-integrations/paycor-sandbox.md) | [connect](https://nango.dev/docs/api-integrations/paycor-sandbox/connect.md) |  | hr |
 | `payfit` | Payfit | OAUTH2 | [docs](https://nango.dev/docs/api-integrations/payfit.md) |  |  | hr |
+| `payload-cms` | Payload CMS | API_KEY | [docs](https://nango.dev/docs/api-integrations/payload-cms.md) | [connect](https://nango.dev/docs/api-integrations/payload-cms/connect.md) |  | cms |
 | `paylocity` | Paylocity (Weblink) | OAUTH2_CC | [docs](https://nango.dev/docs/api-integrations/paylocity.md) | [connect](https://nango.dev/docs/api-integrations/paylocity/connect.md) |  | hr |
 | `paylocity-nextgen` | Paylocity (NextGen) | OAUTH2_CC | [docs](https://nango.dev/docs/api-integrations/paylocity-nextgen.md) | [connect](https://nango.dev/docs/api-integrations/paylocity-nextgen/connect.md) |  | hr |
 | `paypal` | Paypal | OAUTH2 | [docs](https://nango.dev/docs/api-integrations/paypal.md) |  |  | payment |

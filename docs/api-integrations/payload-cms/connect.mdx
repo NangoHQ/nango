@@ -1,0 +1,45 @@
+---
+title: 'Payload CMS - How do I link my account?'
+sidebarTitle: 'Payload CMS'
+---
+
+## Overview
+
+To authenticate with Payload CMS, you need:
+
+1. **Domain** — the domain where your Payload app is hosted.
+2. **Auth collection slug** — the slug of the collection that has API keys enabled, usually `users`.
+3. **API key** — a key generated for a user in that collection.
+
+Nango sends requests with the header `Authorization: <auth collection slug> API-Key <API key>`, as described in the [Payload API keys documentation](https://payloadcms.com/docs/authentication/api-keys).
+
+### Prerequisites
+
+- A Payload 3 app served over HTTPS, with the REST API at the default `/api` path.
+- An auth collection with API keys enabled (`auth: { useAPIKey: true }` in the collection config). A developer of the app can enable this.
+
+### Step 1: Find your Payload domain
+
+Open your Payload admin panel and look at the URL in your browser. The domain is the part between `https://` and the first `/`. For example, for `https://cms.example.com/admin`, the domain is `cms.example.com`.
+
+### Step 2: Find your auth collection slug
+
+In the admin panel, open the collection that holds the user that will own the API key. The slug is the last part of the URL, for example `users` in `https://cms.example.com/admin/collections/users`.
+
+If you create the connection through the API, pass the slug as `authCollection` in the connection config, even when it is `users`.
+
+### Step 3: Generate an API key
+
+1. In the admin panel, open the user that the integration should act as, or create a dedicated one.
+2. Check **Enable API Key**.
+3. Copy the generated API key and save the user.
+
+The key has the same permissions as the user that owns it, so give that user only the access your integration needs.
+
+### Step 4: Enter your credentials in the Connect UI
+
+1. Open the form where you need to authenticate with Payload CMS.
+2. Enter your **Domain**, **Auth Collection Slug** and **API Key** in the designated fields.
+3. Submit the form. Nango checks the key with your Payload app and connects it if it is valid.
+
+You are now connected to Payload CMS.

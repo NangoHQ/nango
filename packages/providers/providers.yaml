@@ -36766,6 +36766,49 @@ paylocity-nextgen:
             example: S2222
             order: 2
 
+payload-cms:
+    display_name: Payload CMS
+    categories:
+        - cms
+    auth_mode: API_KEY
+    proxy:
+        base_url: https://${connectionConfig.domain}
+        headers:
+            authorization: ${connectionConfig.authCollection} API-Key ${apiKey}
+        verification:
+            method: GET
+            endpoints:
+                - /api/payload-preferences
+    docs: https://nango.dev/docs/api-integrations/payload-cms
+    docs_connect: https://nango.dev/docs/api-integrations/payload-cms/connect
+    connection_config:
+        domain:
+            type: string
+            title: Domain
+            description: The domain where your Payload app is hosted, without https://.
+            example: cms.example.com
+            format: hostname
+            pattern: '^([a-zA-Z0-9]([a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?\.)+[a-zA-Z]{2,}$'
+            prefix: https://
+            order: 1
+            doc_section: '#step-1-find-your-payload-domain'
+        authCollection:
+            type: string
+            title: Auth Collection Slug
+            description: The slug of the Payload collection that has API keys enabled.
+            example: users
+            default_value: users
+            pattern: '^[a-z0-9-]{1,40}$'
+            order: 2
+            doc_section: '#step-2-find-your-auth-collection-slug'
+    credentials:
+        apiKey:
+            type: string
+            title: API Key
+            description: The API key generated for a user in your Payload auth collection.
+            secret: true
+            doc_section: '#step-3-generate-an-api-key'
+
 paylocity:
     display_name: Paylocity (Weblink)
     categories:
