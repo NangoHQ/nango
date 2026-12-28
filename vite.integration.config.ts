@@ -41,8 +41,7 @@ const shared = {
     // Vitest 4 dropped dist/** from its defaultExclude, so compiled test files
     // built into packages/*/dist get collected and run as duplicates. Re-add it.
     exclude: [...defaultExclude, '**/dist/**'],
-    // tests/catalog: tests read a fixture catalog, not the one integration-templates writes into packages/shared.
-    setupFiles: ['./tests/setupFiles.ts', './tests/catalog/store.ts'],
+    setupFiles: './tests/setupFiles.ts',
     testTimeout: 20000,
     hookTimeout: 20000,
     env: {
@@ -74,7 +73,7 @@ export default defineConfig({
         // Same suite, split into two filesets that differ only in `isolate`. globalSetup stays
         // at the root so one set of containers is started for the run and shared by both,
         // rather than each fileset spinning up its own Postgres and Elasticsearch.
-        globalSetup: ['./tests/setup.ts', './tests/catalog/setup.ts'],
+        globalSetup: './tests/setup.ts',
         projects: [
             {
                 test: {

@@ -85,7 +85,7 @@ describe(`GET ${route}`, () => {
             setup_guide_url: expect.any(String),
             default_scopes: [],
             setup: expect.toBeOneOf([{ type: 'nango-managed-app', scopes: expect.any(Array) }, { type: 'required' }]),
-            // Its catalog actions and syncs
+            // The catalog's add-attendee, create-event and settings actions count as tools; its syncs are calendar-events and settings
             function_counts: { tool: 3, sync: 2 }
         });
     });

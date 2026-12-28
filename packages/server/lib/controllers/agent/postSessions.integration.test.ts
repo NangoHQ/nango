@@ -149,7 +149,7 @@ describe(`POST ${endpoint}`, () => {
         // The sync on notion is not a tool, and reddit has no connection so the default toolset leaves it out.
         expect(res.json.data.toolset).toStrictEqual({
             notion: { connected: true, tools_pinned: 0, tools_searchable: 2 },
-            // Its deployed action, and the catalog's action and tool
+            // send_message, deployed above, and the catalog's get-channel-info action and search-messages tool
             slack: { connected: true, tools_pinned: 0, tools_searchable: 3 }
         });
 
