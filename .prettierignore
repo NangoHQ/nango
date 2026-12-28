@@ -12,3 +12,5 @@ docs/**
 # Written by integration-templates as is: formatting them would change the hashes in catalog.json
 packages/shared/catalog.json
 packages/shared/catalog/
+# The tests' fixture catalog: formatting would change the hashes in its catalog.json too
+tests/catalog/fixture/

@@ -1,3 +1,5 @@
+import { fileURLToPath } from 'node:url';
+
 import { vi } from 'vitest';
 
 /** What the factory uses of the store module, which the source and the build each declare. */
@@ -7,17 +9,22 @@ interface StoreModule {
 }
 
 /**
- * Points the catalog store at the fixture catalog (./providers.ts), instead of the catalog integration-templates
- * writes into packages/shared. Both copies of the module are mocked: shared's own tests import its source, and every
- * other package imports @nangohq/shared's build.
+ * Points the catalog store at the fixture catalog (./fixture), instead of the catalog integration-templates writes into
+ * packages/shared. Both copies of the module are mocked: shared's own tests import its source, and every other package
+ * imports @nangohq/shared's build.
  */
 async function withFixtureCatalog<T extends StoreModule>(importOriginal: () => Promise<T>): Promise<T> {
-    const { writeFixtureCatalog } = await import('./write.js');
     const original = await importOriginal();
     return Object.assign({}, original, {
-        catalogStore: new original.CatalogStore({ dir: writeFixtureCatalog(), maxProviders: 200, maxBytes: 64 * 1024 * 1024 })
+        catalogStore: new original.CatalogStore({ dir: fileURLToPath(new URL('fixture', import.meta.url)), maxProviders: 200, maxBytes: 64 * 1024 * 1024 })
     });
 }
 
-vi.mock(import('../../packages/shared/lib/services/catalog/store.js'), withFixtureCatalog);
-vi.mock(import('../../packages/shared/dist/services/catalog/store.js'), withFixtureCatalog);
+/**
+ * Vitest registers mocks per test file. Call this from a setup file, which runs again before every test file: a module
+ * imported once and cached, like this one, would only register the mock for the first file in a shared module registry.
+ */
+export function mockCatalogStore(): void {
+    vi.doMock(import('../../packages/shared/lib/services/catalog/store.js'), withFixtureCatalog);
+    vi.doMock(import('../../packages/shared/dist/services/catalog/store.js'), withFixtureCatalog);
+}

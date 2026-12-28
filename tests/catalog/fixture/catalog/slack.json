@@ -1,0 +1,107 @@
+{
+    "providerConfigKey": "slack",
+    "sdkVersion": "0.72.6",
+    "onEventScripts": {
+        "post-connection-creation": [],
+        "pre-connection-deletion": [],
+        "validate-connection": []
+    },
+    "syncs": [],
+    "actions": [
+        {
+            "type": "action",
+            "endpoint": null,
+            "features": [],
+            "name": "get-channel-info",
+            "description": "Get information about a channel.",
+            "input": "ActionInput_slack_getchannelinfo",
+            "output": [
+                "ActionOutput_slack_getchannelinfo"
+            ],
+            "scopes": [
+                "channels:read"
+            ],
+            "usedModels": [
+                "ActionInput_slack_getchannelinfo",
+                "ActionOutput_slack_getchannelinfo"
+            ],
+            "version": "1.0.0",
+            "json_schema": {
+                "definitions": {
+                    "ActionInput_slack_getchannelinfo": {
+                        "type": "object",
+                        "properties": {
+                            "channel": {
+                                "type": "string"
+                            }
+                        },
+                        "required": [
+                            "channel"
+                        ],
+                        "additionalProperties": false
+                    },
+                    "ActionOutput_slack_getchannelinfo": {
+                        "type": "object"
+                    }
+                }
+            }
+        }
+    ],
+    "functions": [
+        {
+            "type": "tool",
+            "name": "search-messages",
+            "description": "Search messages.",
+            "tags": {},
+            "trigger": {
+                "kind": "http"
+            },
+            "requires": {
+                "connection": true,
+                "outbound": true,
+                "invoke": false
+            },
+            "capabilities": {
+                "usesRecords": false,
+                "usesOutbound": true,
+                "usesCheckpoints": false,
+                "usesMetadata": false,
+                "usesInvoke": false
+            },
+            "limits": {
+                "concurrency": {
+                    "perConnection": "max"
+                }
+            },
+            "input_schema_ref": "#/definitions/FunctionInput_slack_searchmessages",
+            "output_schema_ref": "#/definitions/FunctionOutput_slack_searchmessages",
+            "model_schema_refs": [],
+            "metadata_schema_ref": null,
+            "checkpoint_schema_ref": null,
+            "json_schema": {
+                "definitions": {
+                    "FunctionInput_slack_searchmessages": {
+                        "type": "object",
+                        "properties": {
+                            "query": {
+                                "type": "string"
+                            }
+                        },
+                        "required": [
+                            "query"
+                        ],
+                        "additionalProperties": false
+                    },
+                    "FunctionOutput_slack_searchmessages": {
+                        "type": "object"
+                    }
+                }
+            },
+            "version": "8888888888888888888888888888888888888888888888888888888888888888",
+            "location": {
+                "js": "templates-zero/slack/tools/search-messages/8888888888888888888888888888888888888888888888888888888888888888.cjs",
+                "ts": "templates-zero/slack/tools/search-messages/8888888888888888888888888888888888888888888888888888888888888888.ts"
+            }
+        }
+    ]
+}
