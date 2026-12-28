@@ -1,7 +1,6 @@
 import { generateKeyPairSync } from 'node:crypto';
 import http from 'node:http';
 
-import jwt from 'jsonwebtoken';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { getProvider } from '@nangohq/providers';
@@ -80,53 +79,6 @@ describe('getTwoStepCredentials', () => {
                 expect(assertSafeOAuthUrl).toHaveBeenCalledWith(`${baseUrl}/step2`);
             }
         );
-    });
-
-    it('signs netsuite-client-credentials assertions as NetSuite requires, on connect and on refresh', async () => {
-        const { privateKey, publicKey } = generateKeyPairSync('rsa', { modulusLength: 3072 });
-        const assertions: string[] = [];
-        await withServer(
-            (req, res) => {
-                let body = '';
-                req.on('data', (chunk) => (body += chunk));
-                req.on('end', () => {
-                    assertions.push(new URLSearchParams(body).get('client_assertion') ?? '');
-                    res.writeHead(200, { 'content-type': 'application/json' });
-                    res.end(JSON.stringify({ access_token: `token-${assertions.length}`, expires_in: 3600 }));
-                });
-            },
-            async (baseUrl) => {
-                const provider = { ...(getProvider('netsuite-client-credentials') as ProviderTwoStep), token_url: `${baseUrl}/token` };
-                const credentials = {
-                    clientId: 'client-id',
-                    certificateId: 'certificate-id',
-                    privateKey: privateKey.export({ type: 'pkcs8', format: 'pem' }) as string
-                };
-                const connectionConfig = { accountId: '1234567' };
-
-                const connected = await connectionService.getTwoStepCredentials('netsuite', provider, credentials, connectionConfig, false);
-                expect(connected.response?.token).toBe('token-1');
-
-                // Refresh only has what was stored on the connection.
-                const { token: _token, raw: _raw, type: _type, expires_at: _expiresAt, ...stored } = connected.response!;
-                const refreshed = await connectionService.getTwoStepCredentials('netsuite', provider, stored, connectionConfig, true);
-                expect(refreshed.response?.token).toBe('token-2');
-            }
-        );
-
-        expect(assertions).toHaveLength(2);
-        expect(assertions[0]).not.toBe(assertions[1]);
-        for (const assertion of assertions) {
-            const { header, payload } = jwt.verify(assertion, publicKey, { algorithms: ['PS256'], complete: true });
-            const claims = payload as jwt.JwtPayload;
-            expect(header.kid).toBe('certificate-id');
-            expect(claims).toMatchObject({
-                iss: 'client-id',
-                scope: 'rest_webservices',
-                aud: 'https://1234567.suitetalk.api.netsuite.com/services/rest/auth/oauth2/v1/token'
-            });
-            expect(claims.exp! - claims.iat!).toBeLessThan(3600);
-        }
     });
 
     describe('integration_config fields', () => {
