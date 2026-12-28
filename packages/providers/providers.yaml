@@ -33926,8 +33926,8 @@ netsuite-client-credentials:
         privateKey:
             type: string
             title: Private Key
-            description: The RSA private key (PEM format) matching the certificate registered in NetSuite.
-            example: "-----BEGIN PRIVATE KEY-----\nMIIEvQ...\n-----END PRIVATE KEY-----"
+            description: The 3072 or 4096-bit RSA private key (PEM format) matching the certificate registered in NetSuite.
+            example: "-----BEGIN PRIVATE KEY-----\nMIIJQ...\n-----END PRIVATE KEY-----"
             secret: true
         assertion:
             type: string
