@@ -34,23 +34,24 @@ This guide will walk you through finding each of these values.
 4. Save the integration.
 5. Copy the **Client ID** displayed after saving — you won't be able to retrieve it again.
 
-#### Step 3: Generate an RSA key pair
+#### Step 3: Generate a private key and certificate
 
-Generate a 2048-bit (or larger) RSA key pair:
+NetSuite requires an X.509 certificate with a 3072-bit or 4096-bit RSA key. Generate both:
 
 ```bash
-openssl genrsa -out private_key.pem 2048
-openssl rsa -in private_key.pem -pubout -out public_key.pem
+openssl req -x509 -newkey rsa:4096 -sha256 -nodes -days 730 -subj "/CN=nango" -keyout private_key.pem -out certificate.pem
 ```
 
-Keep `private_key.pem` secure — you'll paste it into the **Private Key** field. The `public_key.pem` is uploaded to NetSuite in the next step.
+Keep `private_key.pem` secure — you'll paste it into the **Private Key** field. You'll upload `certificate.pem` to NetSuite in the next step.
+
+<Note>NetSuite certificates are valid for two years at most. Before yours expires, register a new one and reconnect with the new Certificate ID and private key.</Note>
 
 #### Step 4: Register the certificate and get your Certificate ID
 
 1. Navigate to **Setup** → **Integration** → **Manage Authentication** → **OAuth 2.0 Client Credentials (M2M) Setup**.
 2. Click **Create New**.
 3. In the popup, select the **entity** (the user this integration runs as), **role**, and **application** (the integration you created in step 2).
-4. Upload your `public_key.pem`.
+4. Upload your `certificate.pem`.
 5. Click **Save** and copy the **Certificate ID** displayed.
 
 #### Step 5: Find your Account ID
@@ -62,7 +63,7 @@ You can also find it under **Setup** → **Company** → **Company Information**
 #### Step 6: Enter your credentials in the Connect UI
 
 1. Open the form where you need to authenticate with NetSuite.
-2. Enter your **Account ID**, **Client ID**, **Certificate ID**, and paste the full contents of `private_key.pem` (including the `-----BEGIN RSA PRIVATE KEY-----` header and footer) into the **Private Key** field.
+2. Enter your **Account ID**, **Client ID**, **Certificate ID**, and paste the full contents of `private_key.pem` (including the `-----BEGIN PRIVATE KEY-----` header and footer) into the **Private Key** field.
 3. Submit the form.
 
 <img src="/api-integrations/netsuite-client-credentials/form.png" alt="NetSuite Client Credentials connection form" style={{maxWidth: "450px" }}/>

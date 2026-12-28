@@ -33895,13 +33895,15 @@ netsuite-client-credentials:
         content-type: application/x-www-form-urlencoded
     assertion:
         type: jwt
-        key: ${assertionOption.privateKey}
-        lifetimeInSeconds: 3600
+        singleUse: true
+        key: ${credentials.privateKey}
+        lifetimeInSeconds: 300
         header:
-            alg: RS256
+            alg: PS256
             kid: ${credentials.certificateId}
         payload:
             iss: ${credentials.clientId}
+            scope: rest_webservices
             aud: https://${connectionConfig.accountId}.suitetalk.api.netsuite.com/services/rest/auth/oauth2/v1/token
             jti: ${random}
     token_response:
@@ -33921,6 +33923,12 @@ netsuite-client-credentials:
             title: Certificate ID
             description: The ID of the certificate registered in your NetSuite integration.
             example: HRril7Vwkk********************eWT2Fgks
+        privateKey:
+            type: string
+            title: Private Key
+            description: The 3072 or 4096-bit RSA private key (PEM format) matching the certificate registered in NetSuite.
+            example: "-----BEGIN PRIVATE KEY-----\nMIIJQ...\n-----END PRIVATE KEY-----"
+            secret: true
         assertion:
             type: string
             title: ''
@@ -33932,12 +33940,6 @@ netsuite-client-credentials:
             title: Account ID
             description: Your NetSuite Account ID (e.g. 1234567 or 1234567_SB1 for sandbox).
             example: '1234567'
-    assertion_option:
-        privateKey:
-            type: string
-            title: Private Key
-            description: The RSA private key (PEM format) used to sign the JWT assertion.
-            example: "-----BEGIN RSA PRIVATE KEY-----\nMIIEow...\n-----END RSA PRIVATE KEY-----"
 
 neverbounce:
     display_name: NeverBounce
