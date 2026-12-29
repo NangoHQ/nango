@@ -16132,6 +16132,7 @@ Use these slugs to construct provider-specific docs URLs only when needed.
 | `autobound` | Autobound | API_KEY | [docs](https://nango.dev/docs/api-integrations/autobound.md) | [connect](https://nango.dev/docs/api-integrations/autobound/connect.md) |  | marketing |
 | `autodesk` | Autodesk | OAUTH2 | [docs](https://nango.dev/docs/api-integrations/autodesk.md) |  |  | design |
 | `autom` | Autom | API_KEY | [docs](https://nango.dev/docs/api-integrations/autom.md) | [connect](https://nango.dev/docs/api-integrations/autom/connect.md) |  | search |
+| `automatio` | Automatio | API_KEY | [docs](https://nango.dev/docs/api-integrations/automatio.md) | [connect](https://nango.dev/docs/api-integrations/automatio/connect.md) |  | dev-tools, search |
 | `autosana` | Autosana | API_KEY | [docs](https://nango.dev/docs/api-integrations/autosana.md) | [connect](https://nango.dev/docs/api-integrations/autosana/connect.md) |  | dev-tools |
 | `autotask` | AutoTask | API_KEY | [docs](https://nango.dev/docs/api-integrations/autotask.md) | [connect](https://nango.dev/docs/api-integrations/autotask/connect.md) |  | support, ticketing |
 | `autumn` | Autumn | API_KEY | [docs](https://nango.dev/docs/api-integrations/autumn.md) | [connect](https://nango.dev/docs/api-integrations/autumn/connect.md) |  | payment |
