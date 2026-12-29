@@ -16784,6 +16784,40 @@ dutify:
             example: du_live_Kp4T****************w9Zq
             doc_section: '#step-1-create-an-api-key'
 
+dynamic-document-api:
+    display_name: Dynamic Document API
+    categories:
+        - productivity
+        - dev-tools
+    auth_mode: API_KEY
+    proxy:
+        base_url: https://api.dynamicdocumentapi.com
+        headers:
+            authorization: Bearer ${apiKey}
+        retry:
+            after:
+                - 'retry-after'
+        paginate:
+            type: cursor
+            cursor_path_in_response: next_cursor
+            cursor_name_in_request: cursor
+            limit_name_in_request: limit
+            response_path: data
+        verification:
+            method: GET
+            endpoints:
+                - /v1/templates?limit=1
+    docs: https://nango.dev/docs/api-integrations/dynamic-document-api
+    docs_connect: https://nango.dev/docs/api-integrations/dynamic-document-api/connect
+    credentials:
+        apiKey:
+            type: string
+            title: API Key
+            description: A test or live API key from your Dynamic Document API dashboard.
+            pattern: '^dda_(live|test)_[A-Za-z0-9]{24}_[A-Za-z0-9]{40}$'
+            example: dda_test_01J9ZK0P2R4T6V8X0Z2B4D6F_************************************aB3x
+            doc_section: '#step-1-create-an-api-key'
+
 dynamic-mockups:
     display_name: Dynamic Mockups
     categories:

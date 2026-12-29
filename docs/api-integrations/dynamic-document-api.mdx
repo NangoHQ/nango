@@ -1,0 +1,92 @@
+---
+title: 'Dynamic Document API'
+sidebarTitle: 'Dynamic Document API'
+description: 'Integrate your application with Dynamic Document API to create PDFs and images'
+---
+
+## 🚀 Quickstart
+
+Connect to Dynamic Document API with Nango and see data flow in 2 minutes.
+
+<Steps>
+    <Step id="create-integration" title="Create the integration">
+    In Nango ([free signup](https://app.nango.dev)), go to **Integrations** -> _Configure New Integration_ -> _Dynamic Document API_.
+    </Step>
+    <Step id="authorize-dynamic-document-api" title="Authorize Dynamic Document API">
+    Go to **Connections** -> _Add Test Connection_ -> _Authorize_, then enter your Dynamic Document API key. Later, you'll let your users do the same directly from your app.
+    </Step>
+    <Step id="call-dynamic-document-api" title="Call the Dynamic Document API">
+    Let's render your first PDF from HTML and JSON data. Replace the placeholders below with your [Environment API key](/reference/backend/http-api/api-keys), integration ID, and connection ID:
+    <Tabs>
+        <Tab title="cURL">
+
+            ```bash
+            curl -X POST "https://api.nango.dev/proxy/v1/pdf/from-html" \
+              -H "Authorization: Bearer <NANGO-API-KEY>" \
+              -H "Provider-Config-Key: <INTEGRATION-ID>" \
+              -H "Connection-Id: <CONNECTION-ID>" \
+              -H "Content-Type: application/json" \
+              -d '{"html": "<h1>Hello {{ name }}</h1>", "data": {"name": "Harbor Lane Studio"}}'
+            ```
+
+        </Tab>
+
+        <Tab title="Node">
+
+        Install Nango's backend SDK with `npm i @nangohq/node`. Then run:
+
+        ```typescript
+        import { Nango } from '@nangohq/node';
+
+        const nango = new Nango({ apiKey: '<NANGO-API-KEY>' });
+
+        const res = await nango.post({
+            endpoint: '/v1/pdf/from-html',
+            providerConfigKey: '<INTEGRATION-ID>',
+            connectionId: '<CONNECTION-ID>',
+            data: {
+                html: '<h1>Hello {{ name }}</h1>',
+                data: { name: 'Harbor Lane Studio' }
+            }
+        });
+
+        console.log(res.data.files[0].url);
+        ```
+        </Tab>
+    </Tabs>
+
+    The response is a render object. `files[0].url` is a signed link to the PDF.
+
+    Or fetch credentials with the [Node SDK](/reference/backend/backend-sdk/node#get-a-connection-with-credentials) or [API](/reference/backend/http-api/connections/get).
+
+    ✅ You're connected! Check the **Logs** tab in Nango to inspect requests.
+    </Step>
+
+    <Step id="implement-in-app" title="Implement Nango in your app">
+        Follow our [quickstart](/getting-started/quickstart) to integrate Nango in your app.
+    </Step>
+</Steps>
+
+## 📚 Dynamic Document API integration guides
+
+- [How do I link my account?](/api-integrations/dynamic-document-api/connect)  
+Create an API key in the Dynamic Document API dashboard.
+
+Official docs: [Dynamic Document API docs](https://dynamicdocumentapi.com/docs)
+
+## 🧩 Pre-built syncs & tools for Dynamic Document API
+
+Explore Nango-provided tools in your dashboard. Extend and customize them to fit your needs.
+
+import PreBuiltUseCases from "/snippets/generated/dynamic-document-api/PreBuiltUseCases.mdx"
+
+<PreBuiltUseCases />
+
+## API gotchas
+
+- A test key renders for free, adds a "TEST" watermark and deletes the files after 24 hours. A live key uses the renders of the workspace.
+- File links are signed and expire after one hour by default. Set `delivery.expires_in` (60 seconds to 7 days) or download the file right away.
+- Send `"mode": "async"` with a `webhook.url` for long documents. The API then answers before the PDF is ready.
+- Keys have scopes. A request outside them fails with `403 insufficient_scope`.
+
+---
