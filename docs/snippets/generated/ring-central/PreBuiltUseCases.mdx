@@ -1,64 +1,20 @@
+### Contacts
+
+| Function name | Description | Type |
+| - | - | - |
+| `contacts` | Fetches the list of external contacts from RingCentral | [Sync](/guides/syncs/sync-functions) |
+
+### Users
+
+| Function name | Description | Type |
+| - | - | - |
+| `users` | Fetches the list of users from RingCentral | [Sync](/guides/syncs/sync-functions) |
+
 ### Others
 
 | Function name | Description | Type |
 | - | - | - |
-| `sync-call-queues` | Replicated company queues with activation state and service-level settings. | [Sync](/guides/syncs/sync-functions) |
-| `sync-call-records` | Replicated connected-account call records with outcomes, endpoints, durations and recording references. | [Sync](/guides/syncs/sync-functions) |
-| `sync-chats` | Make available the connected user's chats and discoverable public teams, including membership references and team lifecycle metadata. | [Sync](/guides/syncs/sync-functions) |
-| `sync-directory-entries` | Make available corporate directory contacts from an account and optionally its federation, including contact numbers, assignments and custom fields. | [Sync](/guides/syncs/sync-functions) |
-| `sync-extensions` | Make available account extensions, including service extensions, with core contact, assignment, visibility and permission metadata. | [Sync](/guides/syncs/sync-functions) |
-| `sync-messages` | Mailbox messages for the connected user, including ordinary subject text, participant numbers, lifecycle, transport state and attachment metadata. | [Sync](/guides/syncs/sync-functions) |
-| `sync-personal-contacts` | Make available one extension's personal contacts with names, communication slots, postal addresses, notes and source availability. | [Sync](/guides/syncs/sync-functions) |
-| `sync-phone-numbers` | Company and extension phone numbers assigned to the connected account, retaining assignment and porting information. | [Sync](/guides/syncs/sync-functions) |
-| `sync-posts` | Make available readable Team Messaging posts across the connected user's chats and discoverable public teams. Includes message content, membership events, mentions, author references, and structured attachment metadata; does not join teams or include original attachment file bytes. | [Sync](/guides/syncs/sync-functions) |
-| `sync-video-meetings` | Make available the connected user's default video meeting history collection, including call and bridge identity, participants, rights, summaries and embedded recording availability. | [Sync](/guides/syncs/sync-functions) |
-| `add-team-member` | Add one person to a team. The connected user must be a team administrator. | [Tool](/guides/tools/customize-tools) |
-| `cancel-ringout-call` | Cancel a known two-legged RingOut call. | [Tool](/guides/tools/customize-tools) |
-| `create-bridge` | Create a user's video bridge as the host, delegate or Super Admin. | [Tool](/guides/tools/customize-tools) |
-| `create-personal-contact` | Create a contact in an extension's personal address book with distinct email, phone, fax and postal address slots. | [Tool](/guides/tools/customize-tools) |
-| `create-post` | Publish text and/or existing File, Note, Event or Card attachments into a Team Messaging chat. | [Tool](/guides/tools/customize-tools) |
-| `create-ringout-call` | Initiate a two-legged RingOut call, calling a caller endpoint and then a destination endpoint. | [Tool](/guides/tools/customize-tools) |
-| `create-team` | Create a named team with a chosen visibility and optional initial members. | [Tool](/guides/tools/customize-tools) |
-| `delete-message` | Delete one mailbox message, optionally purging it and all attachments immediately. | [Tool](/guides/tools/customize-tools) |
-| `delete-personal-contact` | Delete one contact from a personal address book. Recoverability and retention are not guaranteed. | [Tool](/guides/tools/customize-tools) |
-| `download-call-recording` | Download original recording audio as base64, bounded to 1 MiB of source bytes and less than 2 MB output. | [Tool](/guides/tools/customize-tools) |
-| `download-message-attachment` | Download the original bytes of one mailbox attachment up to 1,000,000 bytes. | [Tool](/guides/tools/customize-tools) |
-| `get-account` | Get account identity, lifecycle state, operator, service plans, and effective account limits. | [Tool](/guides/tools/customize-tools) |
-| `get-call-record` | Get one company or user call record with detailed legs, billing, delegation and recording references. | [Tool](/guides/tools/customize-tools) |
-| `get-call-recording` | Get recording format, duration and authenticated content reference without audio download. | [Tool](/guides/tools/customize-tools) |
-| `get-call-session` | Get current live session state and party IDs for call controls. | [Tool](/guides/tools/customize-tools) |
-| `get-chat` | Get a chat's category, membership references, topic, and lifecycle information. | [Tool](/guides/tools/customize-tools) |
-| `get-default-bridge` | Get a user's default personal meeting bridge and joining information. | [Tool](/guides/tools/customize-tools) |
-| `get-extension` | Get an extension's profile, lifecycle state, regional preferences, permissions and service availability. Omit identifiers for the connected user's extension. | [Tool](/guides/tools/customize-tools) |
-| `get-message` | Get a mailbox message's content summary, participants, lifecycle, and attachment metadata by ID. | [Tool](/guides/tools/customize-tools) |
-| `get-personal-contact` | Get one contact from a personal address book, preserving its communication and postal address slots. | [Tool](/guides/tools/customize-tools) |
-| `get-ringout-call-status` | Get the current overall and per-leg status of a known RingOut call. | [Tool](/guides/tools/customize-tools) |
-| `get-user-presence` | Get an extension's aggregate availability, published presence settings, and optional active call details. | [Tool](/guides/tools/customize-tools) |
-| `get-video-meeting` | Get a video meeting history record including participants, rights, summaries and embedded recording availability. | [Tool](/guides/tools/customize-tools) |
-| `list-account-phone-numbers` | List one page of company and extension phone numbers assigned to the connected account. | [Tool](/guides/tools/customize-tools) |
-| `list-active-calls` | Get one page of company calls in progress, newest start first. | [Tool](/guides/tools/customize-tools) |
-| `list-call-queue-members` | Get one page of a queue's member extensions. | [Tool](/guides/tools/customize-tools) |
-| `list-call-queues` | Get one company call-queue page, optionally filtered by member extension. | [Tool](/guides/tools/customize-tools) |
-| `list-call-records` | Get one company or user call-history page with outcomes, endpoints, durations and recording references. | [Tool](/guides/tools/customize-tools) |
-| `list-chats` | List one page of chats the connected user belongs to and public teams they can join. | [Tool](/guides/tools/customize-tools) |
-| `list-directory-entries` | List one page of corporate directory entries, optionally including federated accounts and narrowed by extension category or site. | [Tool](/guides/tools/customize-tools) |
-| `list-extension-phone-numbers` | List one page of numbers usable by an extension, including company-level numbers and sending features. | [Tool](/guides/tools/customize-tools) |
-| `list-extensions` | List one page of user and non-user extensions in an account, with administrative contact and assignment information. | [Tool](/guides/tools/customize-tools) |
-| `list-messages` | List one page of messages in an extension mailbox with optional message, participant, conversation, and time filters. | [Tool](/guides/tools/customize-tools) |
-| `list-personal-contacts` | List one page of an extension's personal address book, optionally filtered by name prefix or phone numbers. | [Tool](/guides/tools/customize-tools) |
-| `list-posts` | List one page of posts in a Team Messaging chat. | [Tool](/guides/tools/customize-tools) |
-| `list-teams` | List one page of the connected user's active and archived teams and public teams they can join. | [Tool](/guides/tools/customize-tools) |
-| `list-user-presences` | List one page of presence summaries for account extensions. | [Tool](/guides/tools/customize-tools) |
-| `list-video-meetings` | List one page of the connected user's video meeting history, optionally filtered by text, access category and an inclusive start-time interval. | [Tool](/guides/tools/customize-tools) |
-| `move-call-party` | Transfer an answered or held party to a phone number, extension, voicemail or park orbit. | [Tool](/guides/tools/customize-tools) |
-| `reply-sms` | Reply with text to the sender of an inbound mailbox SMS, deriving the reply sender from the addressed account number when unambiguous. | [Tool](/guides/tools/customize-tools) |
-| `search-directory-entries` | Search one page of corporate directory contacts using text, selected fields, account/site/department/state/category filters and ordering, including authorized administrative-only or external hybrid contacts. | [Tool](/guides/tools/customize-tools) |
-| `send-fax` | Submit a document for fax transmission to one or more recipients immediately or at a specified instant. The result establishes submission state, not recipient delivery. | [Tool](/guides/tools/customize-tools) |
-| `send-mms` | Send a media message with one to 10 attachments and optional text from an authorized MMS-capable number. | [Tool](/guides/tools/customize-tools) |
-| `send-sms` | Send a text message from an authorized SMS-capable number to one or more phone-number recipients. | [Tool](/guides/tools/customize-tools) |
-| `update-extension` | Partially modify extension profile, assignment, lifecycle, regional preferences and call-queue service-level settings. Administrative changes require appropriate account authority and can trigger welcome email. | [Tool](/guides/tools/customize-tools) |
-| `update-message-read-status` | Mark one mailbox message Read or Unread without changing its content. | [Tool](/guides/tools/customize-tools) |
-| `update-personal-contact` | Partially modify a personal contact while preserving unspecified writable values through a read-modify-write. | [Tool](/guides/tools/customize-tools) |
-| `update-post` | Replace the text of an existing Team Messaging post without replacing attachments. | [Tool](/guides/tools/customize-tools) |
-| `update-user-presence` | Partially update a regular user's published status, custom message, DnD mode and presence-monitoring settings. | [Tool](/guides/tools/customize-tools) |
-| `upsert-conversation` | Open the conversation for a particular set of people, creating it when it does not exist. A different participant set identifies a different conversation. | [Tool](/guides/tools/customize-tools) |
+| `create-contact` | Creates a new external contact in RingCentral. | [Tool](/guides/tools/customize-tools) |
+| `create-user` | Creates a user in RingCentral | [Tool](/guides/tools/customize-tools) |
+| `delete-user` | Deletes a user in RingCentral | [Tool](/guides/tools/customize-tools) |
+| `get-company-info` | Retrieves information about the current RingCentral account/company. | [Tool](/guides/tools/customize-tools) |

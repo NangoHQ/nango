@@ -1276,67 +1276,6 @@
         },
         {
             "type": "sync",
-            "description": "Make the account's mailing reports available as replicated records, including nested split-test version reports.",
-            "auto_start": true,
-            "endpoints": [],
-            "input": null,
-            "name": "sync-reports",
-            "output": [
-                "Reports"
-            ],
-            "runs": "every hour",
-            "scopes": [],
-            "sync_type": "full",
-            "track_deletes": false,
-            "usedModels": [
-                "Reports"
-            ],
-            "version": "1.0.0",
-            "webhookSubscriptions": [],
-            "json_schema": {
-                "definitions": {
-                    "Reports": {
-                        "type": "object",
-                        "properties": {
-                            "id": {
-                                "type": "string",
-                                "description": "Opaque report ID; nested versions retain their own report IDs."
-                            },
-                            "name": {
-                                "description": "Report or mailing name when supplied; omitted otherwise.",
-                                "type": "string"
-                            },
-                            "subject": {
-                                "description": "Mailing subject as ordinary Unicode text when supplied; omitted otherwise.",
-                                "type": "string"
-                            },
-                            "versions": {
-                                "description": "Complete nested split-test version reports when supplied; explicit empty arrays are retained.",
-                                "type": "array",
-                                "items": {
-                                    "$ref": "#"
-                                }
-                            }
-                        },
-                        "required": [
-                            "id"
-                        ],
-                        "additionalProperties": false,
-                        "description": "An account mailing report, including its split-test version reports when supplied.",
-                        "$id": "urn:nango:cleverreach:reports"
-                    }
-                }
-            },
-            "features": [
-                "checkpoints"
-            ],
-            "location": {
-                "js": "templates-zero/cleverreach/syncs/sync-reports/29799454bb0d2fc7137969aae8a6ea9261e95e10d1edb6b6809d9f47b80d9ff5.cjs",
-                "ts": "templates-zero/cleverreach/syncs/sync-reports/29799454bb0d2fc7137969aae8a6ea9261e95e10d1edb6b6809d9f47b80d9ff5.ts"
-            }
-        },
-        {
-            "type": "sync",
             "description": "Make the account's supertag/source entries and available counts accessible as replicated records.",
             "auto_start": true,
             "endpoints": [],
@@ -5087,6 +5026,74 @@
         },
         {
             "type": "tool",
+            "name": "disable-connection-token",
+            "integrationId": "cleverreach",
+            "description": "Revoke the OAuth token used by the current connection. Subsequent API calls with that token will no longer work.",
+            "trigger": {
+                "kind": "http"
+            },
+            "requires": {
+                "connection": true,
+                "outbound": true,
+                "invoke": false
+            },
+            "capabilities": {
+                "usesRecords": false,
+                "usesCheckpoints": false,
+                "usesMetadata": false,
+                "usesOutbound": true,
+                "usesInvoke": false
+            },
+            "limits": {
+                "concurrency": {
+                    "perConnection": "max"
+                }
+            },
+            "input_schema_ref": "#/definitions/FunctionInput_cleverreach_disableconnectiontoken",
+            "output_schema_ref": "#/definitions/FunctionOutput_cleverreach_disableconnectiontoken",
+            "model_schema_refs": [],
+            "metadata_schema_ref": null,
+            "checkpoint_schema_ref": null,
+            "json_schema": {
+                "definitions": {
+                    "FunctionInput_cleverreach_disableconnectiontoken": {
+                        "type": "object",
+                        "properties": {},
+                        "additionalProperties": false,
+                        "description": "Revoke the current connection token without supplying a token value or token ID."
+                    },
+                    "FunctionOutput_cleverreach_disableconnectiontoken": {
+                        "type": "object",
+                        "properties": {
+                            "revoked": {
+                                "type": "boolean",
+                                "const": true,
+                                "description": "The provider confirmed revocation of the token used for this request, not all account authorizations."
+                            }
+                        },
+                        "required": [
+                            "revoked"
+                        ],
+                        "additionalProperties": false,
+                        "description": "Acknowledgment that the token used by the current connection was revoked."
+                    }
+                }
+            },
+            "tags": {
+                "read_only_hint": "false",
+                "destructive_hint": "true",
+                "idempotent_hint": "false",
+                "instructions": "Use only when intentionally invalidating the token used by this connection. No token value or token ID is needed. This is the last usable API call with that token; other tools using it will stop working. It does not revoke a separately specified token or promise to remove every authorization for the account. Do not retry an uncertain result automatically."
+            },
+            "filePath": "./cleverreach/tools/disable-connection-token.ts",
+            "version": "7f35b457765e94cdda775285a13a28ba39a446b1586dc3e4ccf925c82d782ac9",
+            "location": {
+                "js": "templates-zero/cleverreach/tools/disable-connection-token/7f35b457765e94cdda775285a13a28ba39a446b1586dc3e4ccf925c82d782ac9.cjs",
+                "ts": "templates-zero/cleverreach/tools/disable-connection-token/7f35b457765e94cdda775285a13a28ba39a446b1586dc3e4ccf925c82d782ac9.ts"
+            }
+        },
+        {
+            "type": "tool",
             "name": "disable-group-receiver",
             "integrationId": "cleverreach",
             "description": "Set a receiver to inactive in an identified group without deleting the receiver.",
@@ -8077,98 +8084,6 @@
             "location": {
                 "js": "templates-zero/cleverreach/tools/get-receiver-email-validation/797275bb55ef56a740b566f57b70ca87b700cc3cd0fb3c7a354d8adcb3760af0.cjs",
                 "ts": "templates-zero/cleverreach/tools/get-receiver-email-validation/797275bb55ef56a740b566f57b70ca87b700cc3cd0fb3c7a354d8adcb3760af0.ts"
-            }
-        },
-        {
-            "type": "tool",
-            "name": "get-report",
-            "integrationId": "cleverreach",
-            "description": "Get a mailing report by its report or mailing ID, retaining nested split-test versions.",
-            "trigger": {
-                "kind": "http"
-            },
-            "requires": {
-                "connection": true,
-                "outbound": true,
-                "invoke": false
-            },
-            "capabilities": {
-                "usesRecords": false,
-                "usesCheckpoints": false,
-                "usesMetadata": false,
-                "usesOutbound": true,
-                "usesInvoke": false
-            },
-            "limits": {
-                "concurrency": {
-                    "perConnection": "max"
-                }
-            },
-            "input_schema_ref": "#/definitions/FunctionInput_cleverreach_getreport",
-            "output_schema_ref": "#/definitions/FunctionOutput_cleverreach_getreport",
-            "model_schema_refs": [],
-            "metadata_schema_ref": null,
-            "checkpoint_schema_ref": null,
-            "json_schema": {
-                "definitions": {
-                    "FunctionInput_cleverreach_getreport": {
-                        "type": "object",
-                        "properties": {
-                            "reportId": {
-                                "type": "string",
-                                "minLength": 1,
-                                "description": "Opaque report or mailing ID; use the parent ID for a split test."
-                            }
-                        },
-                        "required": [
-                            "reportId"
-                        ],
-                        "additionalProperties": false,
-                        "description": "Identifies the mailing report to retrieve."
-                    },
-                    "FunctionOutput_cleverreach_getreport": {
-                        "type": "object",
-                        "properties": {
-                            "id": {
-                                "type": "string",
-                                "description": "Opaque report identifier, also usable as a mailing ID where documented."
-                            },
-                            "name": {
-                                "description": "Report or mailing name when available; omitted otherwise.",
-                                "type": "string"
-                            },
-                            "subject": {
-                                "description": "Mailing subject as ordinary Unicode text when available; omitted otherwise.",
-                                "type": "string"
-                            },
-                            "versions": {
-                                "description": "Nested complete reports for split-test versions; omitted when not supplied, with empty arrays preserved.",
-                                "type": "array",
-                                "items": {
-                                    "$ref": "urn:nango:cleverreach:get-report:report"
-                                }
-                            }
-                        },
-                        "required": [
-                            "id"
-                        ],
-                        "additionalProperties": false,
-                        "description": "A mailing report with any nested split-test version reports.",
-                        "$id": "urn:nango:cleverreach:get-report:report"
-                    }
-                }
-            },
-            "tags": {
-                "read_only_hint": "true",
-                "destructive_hint": "false",
-                "idempotent_hint": "true",
-                "instructions": "Obtain a report ID from `list-reports`. Use this for report details, `get-report-statistics` for analytics, or `list-report-receivers` for engagement audiences. For split-test details, get the parent report and read its versions; do not get a version directly."
-            },
-            "filePath": "./cleverreach/tools/get-report.ts",
-            "version": "ff4be7305e69c1a9e28a3b312405632df2cce580894c9bba077e733679cde495",
-            "location": {
-                "js": "templates-zero/cleverreach/tools/get-report/ff4be7305e69c1a9e28a3b312405632df2cce580894c9bba077e733679cde495.cjs",
-                "ts": "templates-zero/cleverreach/tools/get-report/ff4be7305e69c1a9e28a3b312405632df2cce580894c9bba077e733679cde495.ts"
             }
         },
         {
@@ -13243,184 +13158,6 @@
             "location": {
                 "js": "templates-zero/cleverreach/tools/update-group/f3e402f1434b125a187da83232266ba2488b536c81785131ae7e5c699a78c7f7.cjs",
                 "ts": "templates-zero/cleverreach/tools/update-group/f3e402f1434b125a187da83232266ba2488b536c81785131ae7e5c699a78c7f7.ts"
-            }
-        },
-        {
-            "type": "tool",
-            "name": "update-group-filter",
-            "integrationId": "cleverreach",
-            "description": "Partially update a saved filter's name, rule combination or complete rule set.",
-            "trigger": {
-                "kind": "http"
-            },
-            "requires": {
-                "connection": true,
-                "outbound": true,
-                "invoke": false
-            },
-            "capabilities": {
-                "usesRecords": false,
-                "usesCheckpoints": false,
-                "usesMetadata": false,
-                "usesOutbound": true,
-                "usesInvoke": false
-            },
-            "limits": {
-                "concurrency": {
-                    "perConnection": "max"
-                }
-            },
-            "input_schema_ref": "#/definitions/FunctionInput_cleverreach_updategroupfilter",
-            "output_schema_ref": "#/definitions/FunctionOutput_cleverreach_updategroupfilter",
-            "model_schema_refs": [],
-            "metadata_schema_ref": null,
-            "checkpoint_schema_ref": null,
-            "json_schema": {
-                "definitions": {
-                    "FunctionInput_cleverreach_updategroupfilter": {
-                        "type": "object",
-                        "properties": {
-                            "name": {
-                                "description": "Replacement name; omission preserves current name.",
-                                "type": "string",
-                                "minLength": 1
-                            },
-                            "rules": {
-                                "description": "Complete replacement rules, not a patch to individual rules; omission preserves existing rules.",
-                                "minItems": 1,
-                                "type": "array",
-                                "items": {
-                                    "type": "object",
-                                    "properties": {
-                                        "field": {
-                                            "type": "string",
-                                            "minLength": 1,
-                                            "description": "Built-in receiver field or attribute name."
-                                        },
-                                        "value": {
-                                            "description": "Condition scalar; built-in timestamp fields require explicit-offset RFC 3339 text or zero sentinel. Omit for valueless comparisons; empty string is meaningful.",
-                                            "anyOf": [
-                                                {
-                                                    "type": "string"
-                                                },
-                                                {
-                                                    "type": "number"
-                                                },
-                                                {
-                                                    "type": "boolean"
-                                                }
-                                            ]
-                                        },
-                                        "comparison": {
-                                            "type": "string",
-                                            "enum": [
-                                                "equals",
-                                                "notEquals",
-                                                "lessThan",
-                                                "greaterThan",
-                                                "isEmpty",
-                                                "isNotEmpty",
-                                                "contains",
-                                                "startsWith",
-                                                "endsWith",
-                                                "isMale",
-                                                "isFemale"
-                                            ],
-                                            "description": "Comparison to evaluate for the field."
-                                        }
-                                    },
-                                    "required": [
-                                        "field",
-                                        "comparison"
-                                    ],
-                                    "additionalProperties": false,
-                                    "description": "One condition in the saved filter."
-                                }
-                            },
-                            "groupId": {
-                                "type": "string",
-                                "minLength": 1,
-                                "description": "Group owning the filter."
-                            },
-                            "filterId": {
-                                "type": "string",
-                                "minLength": 1,
-                                "description": "Opaque saved filter ID."
-                            },
-                            "operator": {
-                                "description": "Replacement rule combination; omission preserves current choice.",
-                                "type": "string",
-                                "enum": [
-                                    "AND",
-                                    "OR"
-                                ]
-                            }
-                        },
-                        "required": [
-                            "groupId",
-                            "filterId"
-                        ],
-                        "additionalProperties": false,
-                        "description": "Saved group filter to update and at least one replacement field.",
-                        "anyOf": [
-                            {
-                                "required": [
-                                    "name"
-                                ],
-                                "properties": {
-                                    "name": true
-                                }
-                            },
-                            {
-                                "required": [
-                                    "operator"
-                                ],
-                                "properties": {
-                                    "operator": true
-                                }
-                            },
-                            {
-                                "required": [
-                                    "rules"
-                                ],
-                                "properties": {
-                                    "rules": true
-                                }
-                            }
-                        ]
-                    },
-                    "FunctionOutput_cleverreach_updategroupfilter": {
-                        "type": "object",
-                        "properties": {
-                            "id": {
-                                "type": "string",
-                                "description": "Saved filter whose update was accepted."
-                            },
-                            "groupId": {
-                                "type": "string",
-                                "description": "Group owning the filter."
-                            }
-                        },
-                        "required": [
-                            "id",
-                            "groupId"
-                        ],
-                        "additionalProperties": false,
-                        "description": "Identifiers of the group and saved filter after an accepted update."
-                    }
-                }
-            },
-            "tags": {
-                "read_only_hint": "false",
-                "destructive_hint": "true",
-                "idempotent_hint": "false",
-                "instructions": "Inspect the definition with `get-group-filter` first. Supplied rules replace the whole rule set; omitted fields stay unchanged. Changes alter the audience matched by this saved filter, not receiver records."
-            },
-            "filePath": "./cleverreach/tools/update-group-filter.ts",
-            "version": "66e19b476183d2c8be651498a4295aad1092c92b2aa54c1c322967890a1e510b",
-            "location": {
-                "js": "templates-zero/cleverreach/tools/update-group-filter/66e19b476183d2c8be651498a4295aad1092c92b2aa54c1c322967890a1e510b.cjs",
-                "ts": "templates-zero/cleverreach/tools/update-group-filter/66e19b476183d2c8be651498a4295aad1092c92b2aa54c1c322967890a1e510b.ts"
             }
         },
         {

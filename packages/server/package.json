@@ -52,7 +52,7 @@
         "@nangohq/utils": "file:../utils",
         "@nangohq/webhooks": "file:../webhooks",
         "@posthog/mcp": "0.23.0",
-        "@workos-inc/node": "6.2.0",
+        "@workos-inc/node": "9.3.1",
         "ai": "7.1.17",
         "axios": "1.22.0",
         "body-parser": "2.4.0",
@@ -72,7 +72,7 @@
         "ip-address": "10.7.5",
         "json-bigint": "1.0.0",
         "jsonwebtoken": "9.0.3",
-        "knex": "3.1.0",
+        "knex": "3.2.9",
         "lodash-es": "4.18.1",
         "multer": "2.5.0",
         "node-cron": "4.6.0",
@@ -114,7 +114,7 @@
         "nodemon": "3.1.10",
         "type-fest": "4.41.0",
         "typescript": "5.8.3",
-        "undici": "6.29.2",
+        "undici": "7.30.4",
         "vitest": "4.1.12"
     }
 }

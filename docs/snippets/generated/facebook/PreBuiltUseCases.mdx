@@ -2,28 +2,26 @@
 
 | Function name | Description | Type |
 | - | - | - |
-| `sync-business-owned-pages` | Make Pages owned by one configured business available with ownership context, identity, and display name. | [Sync](/guides/syncs/sync-functions) |
-| `sync-businesses` | Make available businesses associated with the connected person and that person's permitted roles on each business. | [Sync](/guides/syncs/sync-functions) |
-| `sync-comment-threads` | Make accessible comment threads available as one record per selected parent, retaining comments whose Facebook IDs are withheld. | [Sync](/guides/syncs/sync-functions) |
-| `sync-managed-pages` | Make available the connected person's managed Pages, categories and Page tasks, excluding all access tokens. | [Sync](/guides/syncs/sync-functions) |
-| `sync-page-feed-posts` | Make accessible posts from configured Page feeds available with feed membership, text, creation time, and reported publication state. This is not an exhaustive archive. | [Sync](/guides/syncs/sync-functions) |
-| `sync-page-roles` | Make available people's Page-scoped identities, names, and task assignments across the connected person's managed Pages on which they have MANAGE authority. | [Sync](/guides/syncs/sync-functions) |
-| `sync-post-reactions` | Make available visible reaction profiles and reaction types for selected posts accessible to the connected person. | [Sync](/guides/syncs/sync-functions) |
-| `sync-published-posts` | Make available published-post summaries for selected Facebook Pages, subject to Facebook's visibility rules and approximately 600 ranked published posts per year. | [Sync](/guides/syncs/sync-functions) |
-| `sync-user-permissions` | Make available the connected person's reported Facebook permission names and grant statuses. | [Sync](/guides/syncs/sync-functions) |
-| `batch-get-graph-nodes` | Read up to 50 known Graph nodes with a common scalar-field projection using the native batch API. | [Tool](/guides/tools/customize-tools) |
-| `get-comment` | Get an accessible comment's text, author reference, reply relationship, counts, and viewer capabilities. | [Tool](/guides/tools/customize-tools) |
-| `get-graph-node` | Read a known Graph node using a structured field-selection tree, including bounded nested edge expansions. | [Tool](/guides/tools/customize-tools) |
-| `get-page` | Get a Facebook Page's identity, description, contact information and location. | [Tool](/guides/tools/customize-tools) |
-| `get-post` | Get the text, publication information and available presentation details of a post accessible to the connected user. | [Tool](/guides/tools/customize-tools) |
-| `list-business-owned-pages` | List one page of Facebook Pages owned by a specified business. | [Tool](/guides/tools/customize-tools) |
-| `list-businesses` | List one page of businesses associated with the connected person, including their permitted roles. | [Tool](/guides/tools/customize-tools) |
-| `list-comments` | List one page of accessible comments or replies, preserving level filtering, ordering metadata, and visibility-limited counts. | [Tool](/guides/tools/customize-tools) |
-| `list-managed-pages` | List one page of Facebook Pages the connected person can perform tasks on, including Page categories and available tasks, without returning access tokens. | [Tool](/guides/tools/customize-tools) |
-| `list-page-feed-posts` | List one page of accessible posts in a Page's feed, including Page, visitor, and tagged interactions Facebook returns. | [Tool](/guides/tools/customize-tools) |
-| `list-page-roles` | List one response page of people and their task assignments on a Facebook Page. The connected person must have MANAGE authority on that Page. | [Tool](/guides/tools/customize-tools) |
-| `list-post-reactions` | List one page of visible profiles and their reaction types for a post, with aggregate reaction information when Facebook supplies it. | [Tool](/guides/tools/customize-tools) |
-| `list-published-posts` | List one page of a Page's ranked published posts visible to the connected user. | [Tool](/guides/tools/customize-tools) |
-| `list-user-permissions` | List one page of the connected person's Facebook permission grants, optionally filtered by permission name or grant status. | [Tool](/guides/tools/customize-tools) |
-| `update-shared-url-metadata` | Ask Facebook to re-scrape metadata for a URL shared in a post or comment. | [Tool](/guides/tools/customize-tools) |
-| `upload-album-photo` | Create a photo in an accessible album from an Internet-hosted image, with caption, accessibility text, and publication controls. | [Tool](/guides/tools/customize-tools) |
+| `create-page-photo` | Publish a photo to a Facebook Page. | [Tool](/guides/tools/customize-tools) |
+| `create-page-post` | Publish a post to a Facebook Page feed. | [Tool](/guides/tools/customize-tools) |
+| `create-page-video` | Publish a video to a Facebook Page. | [Tool](/guides/tools/customize-tools) |
+| `create-post-comment` | Create a comment on a Facebook post | [Tool](/guides/tools/customize-tools) |
+| `create-scheduled-page-post` | Schedule a future post on a Facebook Page | [Tool](/guides/tools/customize-tools) |
+| `delete-comment` | Delete a Facebook comment by comment ID | [Tool](/guides/tools/customize-tools) |
+| `delete-post` | Delete a Facebook Page post by post ID | [Tool](/guides/tools/customize-tools) |
+| `get-comment` | Retrieve a Facebook comment by comment ID. | [Tool](/guides/tools/customize-tools) |
+| `get-page-app-subscriptions` | Retrieve app subscriptions configured on a Facebook Page | [Tool](/guides/tools/customize-tools) |
+| `get-page` | Retrieve Facebook Page metadata by page ID | [Tool](/guides/tools/customize-tools) |
+| `get-post` | Retrieve a Facebook post by post ID | [Tool](/guides/tools/customize-tools) |
+| `get-user-profile` | Retrieve the authenticated Facebook user profile or another accessible user object. | [Tool](/guides/tools/customize-tools) |
+| `list-page-posts` | List posts from a Facebook Page feed. | [Tool](/guides/tools/customize-tools) |
+| `list-page-scheduled-posts` | List scheduled posts for a Facebook Page | [Tool](/guides/tools/customize-tools) |
+| `list-page-videos` | List videos published on a Facebook Page | [Tool](/guides/tools/customize-tools) |
+| `list-post-comments` | List comments on a Facebook post with pagination support | [Tool](/guides/tools/customize-tools) |
+| `list-user-pages` | List Facebook Pages the authenticated user can access | [Tool](/guides/tools/customize-tools) |
+| `subscribe-app-to-page` | Subscribe the app to receive updates for a Facebook Page | [Tool](/guides/tools/customize-tools) |
+| `unsubscribe-app-from-page` | Remove the app subscription from a Facebook Page | [Tool](/guides/tools/customize-tools) |
+| `page-posts` | Sync posts from Facebook Pages the connection can access. | [Sync](/guides/syncs/sync-functions) |
+| `page-scheduled-posts` | Sync scheduled unpublished posts for Facebook Pages in scope | [Sync](/guides/syncs/sync-functions) |
+| `page-videos` | Sync videos published on Facebook Pages in scope. | [Sync](/guides/syncs/sync-functions) |
+| `pages` | Sync Facebook Pages the authenticated user can access | [Sync](/guides/syncs/sync-functions) |

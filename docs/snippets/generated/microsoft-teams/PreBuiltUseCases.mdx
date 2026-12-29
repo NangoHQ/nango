@@ -2,106 +2,38 @@
 
 | Function name | Description | Type |
 | - | - | - |
-| `sync-associated-teams` | Make associated-team information available for one configured Microsoft Entra user, separately from joined-team membership. | [Sync](/guides/syncs/sync-functions) |
-| `sync-channel-messages` | Root posts and replies in a configured channel, with thread relationships, stored content, sender names, links, and lifecycle timestamps. | [Sync](/guides/syncs/sync-functions) |
-| `sync-channel-tabs` | Pinned tab instances in a configured channel, with their typed configuration and associated catalog app IDs when supplied. | [Sync](/guides/syncs/sync-functions) |
-| `sync-channels` | Channels owned by a configured team, including channel identity, membership model, links, and archive state. | [Sync](/guides/syncs/sync-functions) |
-| `sync-chats` | Chat metadata for chats the connected user participates in, including category, group topic, tenant, link, and creation and membership-change instants. | [Sync](/guides/syncs/sync-functions) |
-| `sync-deleted-teams` | Make the connection's accessible deleted-team identifier inventory available as records. | [Sync](/guides/syncs/sync-functions) |
-| `sync-incoming-channels` | Incoming channel associations for a configured receiving team, preserving channel identity and receiving-team context without assuming ownership. | [Sync](/guides/syncs/sync-functions) |
-| `sync-open-shift-requests` | A selected team's employee requests for open shifts, with workflow state and manager decisions. | [Sync](/guides/syncs/sync-functions) |
-| `sync-shift-offer-requests` | A selected team's shift offer requests, including shift and employee references, workflow states, and decision messages. | [Sync](/guides/syncs/sync-functions) |
-| `sync-shift-swap-requests` | A dataset of a configured team's shift swap requests, including shift references, workflow state and decision messages. | [Sync](/guides/syncs/sync-functions) |
-| `sync-shifts` | A selected team's assigned employee shifts with draft/shared versions, detailed activities, assignment references and staged-deletion state. | [Sync](/guides/syncs/sync-functions) |
-| `sync-team-app-installations` | Make installation identity, catalog identity, installed version, and consented resource-specific permissions available for selected teams. | [Sync](/guides/syncs/sync-functions) |
-| `sync-team-members` | Make memberships of configured teams available as records with team context, opaque membership identifiers, role qualifiers, and available user references. | [Sync](/guides/syncs/sync-functions) |
-| `sync-team-operations` | Make provider-exposed asynchronous operation records available for selected teams, including state, targets, timestamps, and reported errors. | [Sync](/guides/syncs/sync-functions) |
-| `sync-teams` | An organization team directory dataset containing team identity, descriptive properties, visibility and archived state. | [Sync](/guides/syncs/sync-functions) |
-| `sync-times-off` | A dataset of a configured team's scheduled absences, retaining draft/shared versions and staged-deletion state. | [Sync](/guides/syncs/sync-functions) |
-| `sync-user-chat-messages` | Make message body content and lifecycle metadata available for a configured chat in a user's context. | [Sync](/guides/syncs/sync-functions) |
-| `add-member-to-chat` | Add a directory user to a chat with explicit role qualifiers and an optional history visibility boundary. | [Tool](/guides/tools/customize-tools) |
-| `add-member-to-team` | Add an existing directory user to a team as a member or owner. This creates a membership association, not a user account or guest invitation. | [Tool](/guides/tools/customize-tools) |
-| `add-pinned-chat-message` | Pin an existing message in its chat by creating a pin association, without copying its content. | [Tool](/guides/tools/customize-tools) |
-| `archive-team` | Submit archiving of a team to restrict most edits while retaining team identity. Returns acceptance, not asynchronous completion. | [Tool](/guides/tools/customize-tools) |
-| `copy-team` | Submit creation of a new team and corresponding group by copying selected parts of an existing team. The source is retained and completion can occur later. | [Tool](/guides/tools/customize-tools) |
-| `create-channel` | Create a standard, private, or shared channel in a group-backed team with optional initial membership and layout. | [Tool](/guides/tools/customize-tools) |
-| `create-channel-tab` | Create and pin a configured tab for an app already installed in a team. | [Tool](/guides/tools/customize-tools) |
-| `create-chat` | Create a one-to-one or group chat with explicitly selected directory users. | [Tool](/guides/tools/customize-tools) |
-| `create-day-note` | Create a day note with a calendar date and draft and/or shared text or HTML. | [Tool](/guides/tools/customize-tools) |
-| `create-open-shift` | Create an unassigned open shift in a scheduling group, retaining draft/shared versions and activities. | [Tool](/guides/tools/customize-tools) |
-| `create-open-shift-request` | Create the connected employee's request for an open shift; this does not directly assign the shift. | [Tool](/guides/tools/customize-tools) |
-| `create-scheduling-group` | Create a logical employee scheduling group with a name, membership and optional external code. | [Tool](/guides/tools/customize-tools) |
-| `create-team` | Submit creation of a team with a template, name and explicit visibility, returning a receipt without waiting for provisioning. | [Tool](/guides/tools/customize-tools) |
-| `create-time-off-reason` | Create a reason usable in a team's time-off requests and scheduled absences. | [Tool](/guides/tools/customize-tools) |
-| `create-time-off-request` | Submit a time-off request for the connected sender in a team's schedule. Submission is not approval or publication of an absence. | [Tool](/guides/tools/customize-tools) |
-| `delete-channel` | Delete a channel from its team; this does not promise permanent erasure or a restoration facility. | [Tool](/guides/tools/customize-tools) |
-| `delete-open-shift` | Delete an open shift; shared-schedule deletion can remain staged until the schedule is shared. | [Tool](/guides/tools/customize-tools) |
-| `delete-shift` | Remove a shift from a team's schedule. Removal of a shared shift can remain staged until schedule sharing. | [Tool](/guides/tools/customize-tools) |
-| `delete-time-off` | Remove a scheduled absence from a team's schedule. Shared removal can remain staged until schedule sharing. | [Tool](/guides/tools/customize-tools) |
-| `delete-time-off-request` | Delete a time-off request record, without promising cancellation of an associated scheduled absence. | [Tool](/guides/tools/customize-tools) |
-| `disable-scheduling-group` | Mark a scheduling group inactive while retaining it and its existing shifts. | [Tool](/guides/tools/customize-tools) |
-| `disable-time-off-reason` | Make a time-off reason inactive without deleting its record or existing time-off associations. | [Tool](/guides/tools/customize-tools) |
-| `get-channel` | Get the properties of a channel by team and channel ID. | [Tool](/guides/tools/customize-tools) |
-| `get-channel-files-folder` | Get channel files-folder location and metadata without listing or downloading files. | [Tool](/guides/tools/customize-tools) |
-| `get-channel-message` | Get a root channel post's stored content, sender, attachment references, and lifecycle properties. | [Tool](/guides/tools/customize-tools) |
-| `get-channel-message-reply` | Get a single reply within an identified channel thread. | [Tool](/guides/tools/customize-tools) |
-| `get-channel-tab` | Get a pinned channel tab instance and its configuration. | [Tool](/guides/tools/customize-tools) |
-| `get-chat` | Get metadata for a known chat without retrieving messages. | [Tool](/guides/tools/customize-tools) |
-| `get-chat-member` | Get one chat membership's display name, role qualifiers, and shared-history boundary. | [Tool](/guides/tools/customize-tools) |
-| `get-chat-message` | Get the body, sender, attachment metadata, and lifecycle instants of one chat message. | [Tool](/guides/tools/customize-tools) |
-| `get-day-note` | Get one schedule day note, preserving its calendar date and separate draft and shared bodies. | [Tool](/guides/tools/customize-tools) |
-| `get-open-shift` | Get an open shift with draft/shared versions, available slots, activities and staged-deletion state. | [Tool](/guides/tools/customize-tools) |
-| `get-open-shift-request` | Get one employee request for an open shift and its workflow decisions. | [Tool](/guides/tools/customize-tools) |
-| `get-primary-channel` | Get a team's default channel without knowing its channel ID or matching a display name. | [Tool](/guides/tools/customize-tools) |
-| `get-schedule` | Get a team's workforce schedule configuration and provisioning state, without expanding child collections. | [Tool](/guides/tools/customize-tools) |
-| `get-scheduling-group` | Get a scheduling group's name, external code, membership and active state. | [Tool](/guides/tools/customize-tools) |
-| `get-shift` | Get an assigned shift, including its separate draft and shared versions and their activities. | [Tool](/guides/tools/customize-tools) |
-| `get-shift-offer-request` | Get one shift offer request and its sender, recipient, and manager decision details. | [Tool](/guides/tools/customize-tools) |
-| `get-shift-swap-request` | Get one shift swap request, including both shift references and sender, recipient and manager action context. | [Tool](/guides/tools/customize-tools) |
-| `get-team` | Get a team's properties and member, guest, messaging and fun settings without expanding unrelated resources. | [Tool](/guides/tools/customize-tools) |
-| `get-team-app-installation` | Inspect an app installed in a team, its installed version, and its consented resource-specific permissions. | [Tool](/guides/tools/customize-tools) |
-| `get-team-member` | Get one team membership by its opaque membership ID, including role qualifiers and available directory-user references. | [Tool](/guides/tools/customize-tools) |
-| `get-team-operation` | Inspect one background team operation's current status, target, and failure details without waiting for completion. | [Tool](/guides/tools/customize-tools) |
-| `get-time-off` | Get a scheduled absence, including its user, draft and shared versions and staged-deletion state. | [Tool](/guides/tools/customize-tools) |
-| `get-time-off-reason` | Get one time-off reason's name, icon, external identifier and active state. | [Tool](/guides/tools/customize-tools) |
-| `get-time-off-request` | Get a time-off request's requested interval, current workflow state and manager action context. | [Tool](/guides/tools/customize-tools) |
-| `get-user-chat` | Read a chat's metadata and available user viewpoint without fetching its messages. | [Tool](/guides/tools/customize-tools) |
-| `get-user-teamwork-settings` | Get a user's Microsoft Teams-specific locale and region, independently of Office locale settings. | [Tool](/guides/tools/customize-tools) |
-| `list-channel-message-replies` | List one page of replies to a particular root channel post. | [Tool](/guides/tools/customize-tools) |
-| `list-channel-messages` | List one page of root channel posts, excluding replies, optionally matching a native search phrase. | [Tool](/guides/tools/customize-tools) |
-| `list-chat-messages` | List one page of messages in a chat, optionally matching a provider search phrase. | [Tool](/guides/tools/customize-tools) |
-| `list-chats` | List one page of chats the connected user participates in. | [Tool](/guides/tools/customize-tools) |
-| `list-day-notes` | List one page of a team's schedule day notes with their draft and shared bodies. | [Tool](/guides/tools/customize-tools) |
-| `list-deleted-teams` | Read one page of deleted-team identifiers accessible to the connection for administrative inspection. | [Tool](/guides/tools/customize-tools) |
-| `list-open-shift-requests` | List one page of employee requests for open shifts and their manager decision details. | [Tool](/guides/tools/customize-tools) |
-| `list-open-shifts` | List one page of unassigned open shifts with distinct draft/shared details and available slot counts. | [Tool](/guides/tools/customize-tools) |
-| `list-shift-offer-requests` | List one page of requests to offer assigned shifts to other employees, including workflow decisions. | [Tool](/guides/tools/customize-tools) |
-| `list-shift-swap-requests` | List one page of a team's shift swap requests and their workflow context. | [Tool](/guides/tools/customize-tools) |
-| `list-shifts` | List one page of assigned employee shifts with draft/shared versions, activities and staged-deletion state. | [Tool](/guides/tools/customize-tools) |
-| `list-team-members` | List one page of a team's memberships, including names, role qualifiers, and available directory-user references. | [Tool](/guides/tools/customize-tools) |
-| `list-teams` | List one page of teams in the organization, optionally restricted by a name prefix. | [Tool](/guides/tools/customize-tools) |
-| `list-time-off-reasons` | List one page of reasons in a team's schedule, including inactive reasons unless filtered. | [Tool](/guides/tools/customize-tools) |
-| `list-time-off-requests` | List one page of time-off requests in a team's schedule, with requested intervals and workflow context. | [Tool](/guides/tools/customize-tools) |
-| `list-times-off` | List one page of scheduled time-off records, preserving separate draft and shared versions. | [Tool](/guides/tools/customize-tools) |
-| `list-user-chat-messages` | Read one page of chat messages with body content, sender identities, attachment references, and lifecycle timestamps. | [Tool](/guides/tools/customize-tools) |
-| `list-user-chats` | Read one page of chats a specified user participates in, including accessible federated chats. | [Tool](/guides/tools/customize-tools) |
-| `remove-channel-tab` | Unpin a tab instance from a channel without uninstalling its app or claiming deletion of underlying content. | [Tool](/guides/tools/customize-tools) |
-| `remove-member-from-chat` | Remove one membership association from a chat without deleting the directory user or chat messages. | [Tool](/guides/tools/customize-tools) |
-| `remove-member-from-team` | Remove a team membership without deleting the user account or team. Optionally condition removal on a provider-issued ETag. | [Tool](/guides/tools/customize-tools) |
-| `remove-pinned-chat-message` | Remove a pin association from a chat without deleting or editing the message. | [Tool](/guides/tools/customize-tools) |
-| `reply-to-channel-message` | Post a text or HTML reply to an existing root channel post as the connected user. | [Tool](/guides/tools/customize-tools) |
-| `restore-team-from-archive` | Submit restoration of an archived team's messaging and editing abilities according to tenant and team settings. This does not restore a deleted team. | [Tool](/guides/tools/customize-tools) |
-| `send-channel-message` | Post a new text or HTML message to a channel as the connected user. | [Tool](/guides/tools/customize-tools) |
-| `send-chat-message` | Send ordinary text or HTML, with optional linked files or structured cards, to an existing chat's members. | [Tool](/guides/tools/customize-tools) |
-| `update-channel` | Partially update a channel's name, description, or supported conversation layout without replacing membership or messages. | [Tool](/guides/tools/customize-tools) |
-| `update-channel-message` | Partially edit a channel post's body, subject, summary, or importance with delegated user access. | [Tool](/guides/tools/customize-tools) |
-| `update-channel-tab` | Partially update a pinned tab's name or replace its complete configuration. | [Tool](/guides/tools/customize-tools) |
-| `update-chat` | Replace a group chat's topic without replacing its members or messages. | [Tool](/guides/tools/customize-tools) |
-| `update-chat-message` | Partially modify an existing chat message's body or sender-side policy response where permitted. | [Tool](/guides/tools/customize-tools) |
-| `update-shared-schedule` | Publish draft shifts, open shifts, and time off in a time range to the team's shared schedule. | [Tool](/guides/tools/customize-tools) |
-| `update-team` | Partially modify a team's descriptive properties, visibility and member, guest, messaging or fun settings. | [Tool](/guides/tools/customize-tools) |
-| `update-team-member` | Promote an existing team member to owner or demote an owner to ordinary member without removing the membership or editing the user's account. | [Tool](/guides/tools/customize-tools) |
-| `update-time-off` | Partially modify a scheduled absence's user or draft/shared details while preserving omitted values. | [Tool](/guides/tools/customize-tools) |
-| `update-time-off-reason` | Partially modify a reason's name, icon, external code or active state while preserving omitted properties. | [Tool](/guides/tools/customize-tools) |
-| `update-user-chat-visibility-to-hidden` | Hide one chat for a user without deleting its messages or changing membership. | [Tool](/guides/tools/customize-tools) |
-| `upsert-schedule` | Create a team's schedule if absent or replace its writable configuration. New schedule provisioning may continue in the background. | [Tool](/guides/tools/customize-tools) |
+| `add-team-member` | Add a member to a team | [Tool](/guides/tools/customize-tools) |
+| `create-channel-message` | Post a root message in a channel | [Tool](/guides/tools/customize-tools) |
+| `create-channel-tab` | Add a tab to a channel. | [Tool](/guides/tools/customize-tools) |
+| `create-channel` | Create a channel in a team. | [Tool](/guides/tools/customize-tools) |
+| `create-chat-message` | Send a message in a chat | [Tool](/guides/tools/customize-tools) |
+| `create-chat` | Create a one-on-one or group chat. | [Tool](/guides/tools/customize-tools) |
+| `create-team` | Create a team from a template or existing group. | [Tool](/guides/tools/customize-tools) |
+| `delete-channel` | Delete a channel from a team | [Tool](/guides/tools/customize-tools) |
+| `get-channel-message` | Retrieve a channel message by ID. | [Tool](/guides/tools/customize-tools) |
+| `get-channel` | Retrieve a channel by ID. | [Tool](/guides/tools/customize-tools) |
+| `get-chat-message` | Retrieve a chat message by ID. | [Tool](/guides/tools/customize-tools) |
+| `get-chat` | Retrieve a chat by ID. | [Tool](/guides/tools/customize-tools) |
+| `get-team` | Retrieve a team by ID. | [Tool](/guides/tools/customize-tools) |
+| `list-channel-messages` | List root messages in a channel. | [Tool](/guides/tools/customize-tools) |
+| `list-channel-replies` | List replies under a channel message thread | [Tool](/guides/tools/customize-tools) |
+| `list-channel-tabs` | List tabs configured on a channel. | [Tool](/guides/tools/customize-tools) |
+| `list-channels` | List channels in a team. | [Tool](/guides/tools/customize-tools) |
+| `list-chat-members` | List members in a chat | [Tool](/guides/tools/customize-tools) |
+| `list-chat-messages` | List messages in a chat. | [Tool](/guides/tools/customize-tools) |
+| `list-chats` | List chats for a user. | [Tool](/guides/tools/customize-tools) |
+| `list-joined-teams` | List teams the user has joined | [Tool](/guides/tools/customize-tools) |
+| `list-team-members` | List members in a team. | [Tool](/guides/tools/customize-tools) |
+| `remove-team-member` | Remove a member from a team. | [Tool](/guides/tools/customize-tools) |
+| `reply-to-channel-message` | Reply to a channel message thread. | [Tool](/guides/tools/customize-tools) |
+| `update-channel` | Update mutable channel properties. | [Tool](/guides/tools/customize-tools) |
+| `channel-message-replies` | Sync replies for selected channel message threads | [Sync](/guides/syncs/sync-functions) |
+| `channel-messages` | Sync root channel messages for selected channels | [Sync](/guides/syncs/sync-functions) |
+| `chat-members` | Sync member rosters for chats | [Sync](/guides/syncs/sync-functions) |
+| `chat-messages` | Sync chat messages across user chats. | [Sync](/guides/syncs/sync-functions) |
+| `chats` | Sync chats available to the user. | [Sync](/guides/syncs/sync-functions) |
+| `joined-teams` | Sync the teams joined by a user | [Sync](/guides/syncs/sync-functions) |
+| `org-units` | Sync Microsoft 365 or Entra groups used as organizational units | [Sync](/guides/syncs/sync-functions) |
+| `team-channels` | Sync channels for selected teams. | [Sync](/guides/syncs/sync-functions) |
+| `team-members` | Sync team membership rosters | [Sync](/guides/syncs/sync-functions) |
+| `users` | Sync directory users relevant to Microsoft Teams workspaces | [Sync](/guides/syncs/sync-functions) |

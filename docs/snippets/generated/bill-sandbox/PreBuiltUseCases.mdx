@@ -1,63 +1,12 @@
+### Users
+
+| Function name | Description | Type |
+| - | - | - |
+| `users` | Fetches a list of users from Bill sandbox | [Sync](/guides/syncs/sync-functions) |
+
 ### Others
 
 | Function name | Description | Type |
 | - | - | - |
-| `sync-bills` | Make the connected organization's vendor bills available as records containing financial balances, invoice details, line items, accounting references, lifecycle and approval states, payment allocations, and assigned approvers when available. | [Sync](/guides/syncs/sync-functions) |
-| `sync-credit-memos` | Replicate the connected organization's credit memos, including line details, accounting classifications, archive state and invoice usage. | [Sync](/guides/syncs/sync-functions) |
-| `sync-customer-contacts` | Replicate separate contact profiles across all customers in the connected organization, retaining contact details, parent identity and archive state. | [Sync](/guides/syncs/sync-functions) |
-| `sync-customers` | Replicate customers in the connected organization, including invoicing preferences, contact names, effective addresses, balances, and archive and charge-authorization states. | [Sync](/guides/syncs/sync-functions) |
-| `sync-invoices` | Make organization invoices available with lifecycle, dates, balances, line items, payments, and accounting references. | [Sync](/guides/syncs/sync-functions) |
-| `sync-payments` | Vendor payment records with monetary values, vendor and bill references, independent lifecycle states and processing dates. | [Sync](/guides/syncs/sync-functions) |
-| `sync-received-payments` | Customer received-payment records with invoice allocations, lifecycle, local-currency amounts and unapplied balances. | [Sync](/guides/syncs/sync-functions) |
-| `sync-recurring-bills` | Make the organization's recurring bill templates available as records with schedules, line items, lifecycle state, and stored payment references. | [Sync](/guides/syncs/sync-functions) |
-| `sync-vendor-credits` | Make the organization's vendor credits available as records with lines, ledger classifications, lifecycle, application status and bill/payment usage. | [Sync](/guides/syncs/sync-functions) |
-| `sync-vendors` | Make the connected organization's vendor directory available as records, including contact, address, archival, billing, network, and automatic-payment information. Bank credentials and tax identifier values are excluded. | [Sync](/guides/syncs/sync-functions) |
-| `approve-bill` | Record the connected user's approval of one bill. This can advance the bill toward eligibility for payment but does not submit a payment. | [Tool](/guides/tools/customize-tools) |
-| `archive-bill` | Archive an existing bill without deleting its identity. The bill can subsequently be restored. | [Tool](/guides/tools/customize-tools) |
-| `archive-customer` | Archive a customer without permanently deleting their identity; the customer can be restored. | [Tool](/guides/tools/customize-tools) |
-| `archive-invoice` | Archive an existing invoice without permanently deleting it. | [Tool](/guides/tools/customize-tools) |
-| `archive-vendor` | Move an existing vendor into the archived lifecycle state without deleting its identity. The vendor can later be restored. | [Tool](/guides/tools/customize-tools) |
-| `cancel-payment` | Request cancellation of a vendor payment that has not started processing. | [Tool](/guides/tools/customize-tools) |
-| `charge-customer` | Initiate a customer bank-account charge allocated to one or more invoices. | [Tool](/guides/tools/customize-tools) |
-| `create-bill` | Create an accounts-payable bill for a vendor, with invoice details, line items, accounting classifications, and optional vendor credits. | [Tool](/guides/tools/customize-tools) |
-| `create-credit-memo` | Create customer credit with ordered goods, service and percentage-adjustment lines. Creating credit does not itself apply it to an invoice. | [Tool](/guides/tools/customize-tools) |
-| `create-customer` | Create a customer with invoicing, contact, and address information. | [Tool](/guides/tools/customize-tools) |
-| `create-customer-contact` | Create a separate customer contact and enable that contact to sign in to BILL to view invoices, pay, and manage their account. | [Tool](/guides/tools/customize-tools) |
-| `create-invoice` | Create an invoice for an existing customer or create a customer alongside it, with optional tax, credit, accounting classifications, card fees, and email. | [Tool](/guides/tools/customize-tools) |
-| `create-payment` | Schedule a vendor payment against an existing bill or create a bill with the payment. | [Tool](/guides/tools/customize-tools) |
-| `create-recurring-bill` | Create a recurring bill template for a vendor, with calendar scheduling, accounting line items, and optional automatic payment. | [Tool](/guides/tools/customize-tools) |
-| `create-vendor` | Create a vendor with contact, address, billing, and non-secret payment information. This does not create a bank account or send a payment. | [Tool](/guides/tools/customize-tools) |
-| `create-vendor-credit` | Create a credit for a vendor with credit lines and optional ledger classifications. | [Tool](/guides/tools/customize-tools) |
-| `deny-bill` | Record the connected user's denial of one bill in its approval workflow. This is not deletion or payment cancellation. | [Tool](/guides/tools/customize-tools) |
-| `get-bill` | Get one bill's persisted financial details, invoice, accounting classifications, line items, payments, and assigned approvers. | [Tool](/guides/tools/customize-tools) |
-| `get-credit-memo` | Get a credit memo, its line items, accounting classifications, and invoice usage. | [Tool](/guides/tools/customize-tools) |
-| `get-customer` | Get the current customer record, including invoicing preferences, addresses, balance, and charge-authorization state. | [Tool](/guides/tools/customize-tools) |
-| `get-invoice` | Get an invoice's balances, lifecycle, line items, applied payments, and accounting classifications. | [Tool](/guides/tools/customize-tools) |
-| `get-invoice-payment-link` | Obtain a hosted invoice payment URL for a customer not connected to the organization in the BILL network. | [Tool](/guides/tools/customize-tools) |
-| `get-payment` | Read a vendor payment's lifecycle, amounts, bill allocations and void requests. | [Tool](/guides/tools/customize-tools) |
-| `get-received-payment` | Read a received customer payment, including invoice allocations, unapplied funds, fees and stored account information. | [Tool](/guides/tools/customize-tools) |
-| `get-recurring-bill` | Get a recurring bill template, including its schedule, stored payment account references, and line items. | [Tool](/guides/tools/customize-tools) |
-| `get-vendor` | Get a vendor's contact, billing, payment-readiness, accounting, and automatic-payment information. | [Tool](/guides/tools/customize-tools) |
-| `get-vendor-credit` | Get an existing vendor credit with its line items and recorded bill/payment usage. | [Tool](/guides/tools/customize-tools) |
-| `list-bills` | Browse one page of vendor bills, optionally filtered by vendor, lifecycle, payment state, date ranges, or accounting references and ordered by supported bill fields. | [Tool](/guides/tools/customize-tools) |
-| `list-credit-memos` | List one page of credit memos with optional customer, lifecycle, reference, date and application-status filters. | [Tool](/guides/tools/customize-tools) |
-| `list-customer-contacts` | Browse one page of a customer's separate contacts, optionally filtered by archive state. | [Tool](/guides/tools/customize-tools) |
-| `list-customers` | Browse one page of customers or find customers by exact, prefix, or fuzzy name and customer-account reference. | [Tool](/guides/tools/customize-tools) |
-| `list-invoices` | Browse one page of invoices, optionally narrowed by customer, lifecycle, payment status, or modification time. | [Tool](/guides/tools/customize-tools) |
-| `list-payments` | Return one page of vendor payments, optionally restricted by vendor, lifecycle status or external reference. | [Tool](/guides/tools/customize-tools) |
-| `list-pending-bill-approvals` | List bills waiting for approval by the connected BILL user. The user needs Administrator, Accountant, Approver, or equivalent bill approval authority; AP & AR sync-token sign-in is unsupported. | [Tool](/guides/tools/customize-tools) |
-| `list-received-payments` | Return one page of received customer payments with optional customer, status and reference filters. | [Tool](/guides/tools/customize-tools) |
-| `list-recurring-bills` | List one page of recurring bill templates, optionally narrowed by vendor, template IDs, or archived state. | [Tool](/guides/tools/customize-tools) |
-| `list-vendor-credits` | Browse one page of vendor credits, optionally filtered by vendor, lifecycle, status and date bounds. | [Tool](/guides/tools/customize-tools) |
-| `list-vendor-payment-options` | List available and unavailable stored bank and card funding options, estimated fees and dates for a vendor payment amount. | [Tool](/guides/tools/customize-tools) |
-| `list-vendors` | Return one page of vendors, optionally filtered by name, archival state, country, entity type, currency, or update time. Name matching can be exact, prefix, or fuzzy. | [Tool](/guides/tools/customize-tools) |
-| `record-ar-payment` | Record one payment received outside BILL, allocating it to one or more invoices for the same customer and retaining any unapplied remainder as customer credit. | [Tool](/guides/tools/customize-tools) |
-| `record-offline-bill-payment` | Record a payment already made outside BILL and allocate it to one or more bills for one vendor. This records accounting information; BILL does not transfer funds. | [Tool](/guides/tools/customize-tools) |
-| `send-invoice` | Email an existing invoice to one or more recipients, including resending it as a payment reminder. | [Tool](/guides/tools/customize-tools) |
-| `update-bill` | Partially modify a bill's details or existing line items while preserving their identities, with explicit control over approval-policy rematching. | [Tool](/guides/tools/customize-tools) |
-| `update-customer` | Partially update customer invoicing, contact-name, and address details without replacing the entire customer. | [Tool](/guides/tools/customize-tools) |
-| `update-customer-contact` | Partially update an existing customer contact's profile and primary or alternate contact details. | [Tool](/guides/tools/customize-tools) |
-| `update-invoice` | Partially modify invoice details or existing invoice lines while retaining line identities and membership. | [Tool](/guides/tools/customize-tools) |
-| `update-recurring-bill` | Partially update a recurring bill template and existing line item details without changing line identities. | [Tool](/guides/tools/customize-tools) |
-| `update-vendor` | Partially modify a vendor's contact, billing, accounting, payment-purpose, or automatic-payment settings. Enabling auto-pay authorizes BILL to pay this vendor automatically when bills are created. | [Tool](/guides/tools/customize-tools) |
-| `void-payment` | Request a void and credit or a void and reissue for a vendor payment that has started processing. | [Tool](/guides/tools/customize-tools) |
+| `create-user` | Creates a user in Bill. | [Tool](/guides/tools/customize-tools) |
+| `disable-user` | Archive an existing user in Bill | [Tool](/guides/tools/customize-tools) |

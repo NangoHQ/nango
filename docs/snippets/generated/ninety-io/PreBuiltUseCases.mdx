@@ -2,58 +2,33 @@
 
 | Function name | Description | Type |
 | - | - | - |
-| `sync-accountability-chart-seats` | Primary company accountability-chart Seats, including reporting relationships, responsibility summaries, and holders. Personal and shared charts are excluded. | [Sync](/guides/syncs/sync-functions) |
-| `sync-headlines` | Sync headlines: Company Headline records with Team, owner, HTML body, and discussion/archive state. Requires Owner/Admin authority; excludes Cascading Messages and records on deleted or archived Teams. | [Sync](/guides/syncs/sync-functions) |
-| `sync-issues` | Company Issues with ownership, classification, stored priority, HTML description, lifecycle state and comments. Company source access requires Owner/Admin authority. | [Sync](/guides/syncs/sync-functions) |
-| `sync-measurables` | Make active company Measurables available with Team/Scorecard membership and stored score records supplied by the source. Includes confidential Measurables and requires Owner or Admin authority; smart values are manual overrides, not calculated results. | [Sync](/guides/syncs/sync-functions) |
-| `sync-meetings` | Concluded company Meetings with HTML notes, opening roster, submitted ratings, solve metrics and worked-item references. Company source access requires Owner/Admin authority; upcoming schedules are separate resources. | [Sync](/guides/syncs/sync-functions) |
-| `sync-milestones` | Company Milestones with parent Rock context, distinct Milestone and parent Team references, owner, due/completion instants and available detail fields. Company source access requires Owner/Admin authority. | [Sync](/guides/syncs/sync-functions) |
-| `sync-rocks` | Make visible Rocks available as records with ownership, Team associations, planning details and lifecycle state. | [Sync](/guides/syncs/sync-functions) |
-| `sync-teams` | Make Teams available to the connection user for creating or querying work available as records, preserving actual membership separately from elevated-role visibility. | [Sync](/guides/syncs/sync-functions) |
-| `sync-todos` | Make available To-Dos from membership teams and the credential user's own personal work, including assignment, lifecycle state, due instants and comments. This is not administrator company-wide coverage and excludes other people's personal work. | [Sync](/guides/syncs/sync-functions) |
-| `sync-users` | Make available active and deactivated company users with identity, company role, activation state and all team identifiers. Read-level permissions are required. | [Sync](/guides/syncs/sync-functions) |
-| `archive-rock` | Archive a Rock without deleting its identity or content. | [Tool](/guides/tools/customize-tools) |
-| `create-cascading-message` | Create a Cascading Message on one Team and notify its followers. | [Tool](/guides/tools/customize-tools) |
-| `create-headline` | Create a Headline on one Team and notify its followers. | [Tool](/guides/tools/customize-tools) |
-| `create-issue` | Create a Team Issue with an owner, classification, priority, HTML description and optional link to a To-Do, Rock or Milestone. | [Tool](/guides/tools/customize-tools) |
-| `create-issue-comment` | Append one comment to an Issue and return its full comment list. | [Tool](/guides/tools/customize-tools) |
-| `create-milestone` | Create a Milestone under a Rock assigned to the User represented by the connection. Ninety derives the owner and company from that User. | [Tool](/guides/tools/customize-tools) |
-| `create-rock` | Create a Rock owned by the user represented by the connection, optionally linking it to an existing work item. | [Tool](/guides/tools/customize-tools) |
-| `create-todo` | Create a personal or team To-Do with optional assignment, due date, recurrence and business-item association. | [Tool](/guides/tools/customize-tools) |
-| `create-todo-comment` | Append one comment as the credential-associated user and return the complete resulting comment list. | [Tool](/guides/tools/customize-tools) |
-| `delete-issue-permanently` | Permanently delete one Issue. | [Tool](/guides/tools/customize-tools) |
-| `delete-rock` | Soft-delete a Rock and clear its linked-item associations. No undelete capability is promised. | [Tool](/guides/tools/customize-tools) |
-| `delete-todo` | Permanently delete one To-Do rather than archive it. | [Tool](/guides/tools/customize-tools) |
-| `get-accountability-chart` | Get the company's primary accountability chart with reporting relationships, responsibilities, and Seat holders. | [Tool](/guides/tools/customize-tools) |
-| `get-issue` | Get one Issue with its ownership, classification, priority, lifecycle state, HTML description and comments. | [Tool](/guides/tools/customize-tools) |
-| `get-measurable-score` | Get a Measurable's score, effective goal and note for the period containing a calendar date. | [Tool](/guides/tools/customize-tools) |
-| `get-meeting` | Get a concluded Meeting's notes, opening roster, submitted ratings, metrics and the work it discussed or created. | [Tool](/guides/tools/customize-tools) |
-| `get-milestone` | Get one Milestone with its parent Rock, Team, owner, due instant, completion state and followers. | [Tool](/guides/tools/customize-tools) |
-| `get-next-meeting` | Get a Team's soonest near-term upcoming Meeting schedule, agenda sections and active Team roster. | [Tool](/guides/tools/customize-tools) |
-| `get-rock` | Get a known Rock's ownership, planning, lifecycle and timing details. | [Tool](/guides/tools/customize-tools) |
-| `get-team-scorecard` | Get a Team's ordered Scorecard groups, Measurables and displayed scores for a period window or a calendar-date-selected period. | [Tool](/guides/tools/customize-tools) |
-| `get-team-vto` | Get a team's visible Vision/Traction Organizer and leadership context, limited to Core Values, Core Focus, 1-Year Plan and 3-Year Picture. | [Tool](/guides/tools/customize-tools) |
-| `get-todo` | Get a known To-Do with assignment, lifecycle state, due instant and comments. | [Tool](/guides/tools/customize-tools) |
-| `get-user` | Get a company user's identity, company role and all team membership identifiers. | [Tool](/guides/tools/customize-tools) |
-| `list-cascading-messages` | List one page of a Team's Cascading Messages or the administrative company-wide list. | [Tool](/guides/tools/customize-tools) |
-| `list-headlines` | List one page of a Team's Headlines, or the administrative company-wide Headline list. | [Tool](/guides/tools/customize-tools) |
-| `list-issues` | List one cursor-paginated page of company Issue summaries. Requires company Owner/Admin authority. | [Tool](/guides/tools/customize-tools) |
-| `list-measurables` | List one page of active company Measurables with stored scores in an inclusive calendar window. Requires Owner or Admin authority and includes confidential Measurables. | [Tool](/guides/tools/customize-tools) |
-| `list-meetings` | List one page of concluded Meetings for a Team or, for Owners/Admins, across the company, with ratings and meeting metrics. | [Tool](/guides/tools/customize-tools) |
-| `list-milestones` | List one cursor-paginated page of company Milestone summaries with parent Rock and owner information. Requires Owner/Admin authority. | [Tool](/guides/tools/customize-tools) |
-| `list-rock-milestones` | List the Milestones belonging to a known Rock in one unpaginated result. | [Tool](/guides/tools/customize-tools) |
-| `list-rocks` | List one page of company-wide Rock summaries, with optional lifecycle and text filters. Requires company Owner or Admin authority. | [Tool](/guides/tools/customize-tools) |
-| `list-seats` | List one page of company Accountability Chart Seats with hierarchy references and ordered responsibilities. Requires company Owner or Admin authority. | [Tool](/guides/tools/customize-tools) |
-| `list-team-users` | List a team's users in name order, including activation state, company roles and all memberships. | [Tool](/guides/tools/customize-tools) |
-| `list-teams` | List the connection user's member Teams or every Team available for creating and querying work, retaining actual membership separately. | [Tool](/guides/tools/customize-tools) |
-| `list-todos` | Return one page of team or personal To-Dos with assignment, text, lifecycle and inclusive UTC due-date filters. | [Tool](/guides/tools/customize-tools) |
-| `list-users` | List company users with activation state, company role and all team identifiers, optionally matching primary email. | [Tool](/guides/tools/customize-tools) |
-| `search-issues` | Find one page of Issues by Teams, classification and text, returning full available Issue fields and comments. | [Tool](/guides/tools/customize-tools) |
-| `search-measurables` | Find one page of visible Measurable metadata by Team, owner, cadence and text, without score history. | [Tool](/guides/tools/customize-tools) |
-| `search-rocks` | Find one de-duplicated page of visible Rocks by Team, owners, status, level, planning horizon or text. | [Tool](/guides/tools/customize-tools) |
-| `update-issue` | Partially update an Issue's title, owning Team, classification, priority, HTML description or resolution state. | [Tool](/guides/tools/customize-tools) |
-| `update-measurable-score` | Partially update or clear the value, note or custom goal for the period containing a calendar date. | [Tool](/guides/tools/customize-tools) |
-| `update-milestone` | Partially update a Milestone's title, description, due instant, completion, owner or complete follower list. | [Tool](/guides/tools/customize-tools) |
-| `update-rock` | Partially modify a Rock's content, owner, Teams, planning dates or tracking status. | [Tool](/guides/tools/customize-tools) |
-| `update-todo` | Partially change To-Do fields, assignment, due instant, recurrence, completion or archive state. | [Tool](/guides/tools/customize-tools) |
-| `upsert-measurable-score` | Create or replace the numeric score for one Measurable and canonical period key. | [Tool](/guides/tools/customize-tools) |
+| `create-issue` | Create an issue for a team. | [Tool](/guides/tools/customize-tools) |
+| `create-milestone` | Create a milestone linked to a rock | [Tool](/guides/tools/customize-tools) |
+| `create-rock` | Create a rock assigned to the authenticated user. | [Tool](/guides/tools/customize-tools) |
+| `create-todo` | Create a to-do (personal or team-based). | [Tool](/guides/tools/customize-tools) |
+| `delete-issue` | Permanently delete an issue. | [Tool](/guides/tools/customize-tools) |
+| `delete-rock` | Soft-delete a rock. | [Tool](/guides/tools/customize-tools) |
+| `delete-scorecard-note` | Delete a measurable's note for a period. | [Tool](/guides/tools/customize-tools) |
+| `delete-scorecard-score` | Delete a measurable's score for a period. | [Tool](/guides/tools/customize-tools) |
+| `delete-todo` | Delete a to-do. | [Tool](/guides/tools/customize-tools) |
+| `get-issue` | Retrieve a single issue by id. | [Tool](/guides/tools/customize-tools) |
+| `get-milestone` | Retrieve a single milestone by id. | [Tool](/guides/tools/customize-tools) |
+| `get-rock` | Retrieve a single rock by id. | [Tool](/guides/tools/customize-tools) |
+| `get-todo` | Retrieve a single to-do by id. | [Tool](/guides/tools/customize-tools) |
+| `get-user` | Retrieve a single user by id. | [Tool](/guides/tools/customize-tools) |
+| `list-issues` | Query issues with filtering by team, interval, and search text. | [Tool](/guides/tools/customize-tools) |
+| `list-rocks` | Query rocks grouped by team with filtering and pagination. | [Tool](/guides/tools/customize-tools) |
+| `list-scorecard-kpis` | Query measurables (KPIs) with filtering. | [Tool](/guides/tools/customize-tools) |
+| `list-teams` | List teams visible to the authenticated user. | [Tool](/guides/tools/customize-tools) |
+| `list-todos` | Query to-dos (personal or team-based) with filtering options. | [Tool](/guides/tools/customize-tools) |
+| `update-issue` | Partially update an issue. | [Tool](/guides/tools/customize-tools) |
+| `update-milestone` | Partially update a milestone. | [Tool](/guides/tools/customize-tools) |
+| `update-rock` | Partially update a rock. | [Tool](/guides/tools/customize-tools) |
+| `update-todo` | Partially update a to-do. | [Tool](/guides/tools/customize-tools) |
+| `upsert-scorecard-note` | Create or update a measurable's note for a period. | [Tool](/guides/tools/customize-tools) |
+| `upsert-scorecard-score` | Create or update a measurable's score for a period. | [Tool](/guides/tools/customize-tools) |
+| `issues` | Sync issues. | [Sync](/guides/syncs/sync-functions) |
+| `rocks` | Sync rocks (quarterly goals), including their nested milestones | [Sync](/guides/syncs/sync-functions) |
+| `scorecard-kpis` | Sync scorecard measurable (KPI) definitions. | [Sync](/guides/syncs/sync-functions) |
+| `teams` | Sync teams visible to the connected user. | [Sync](/guides/syncs/sync-functions) |
+| `todos` | Sync to-dos (personal and team-based). | [Sync](/guides/syncs/sync-functions) |

@@ -1,64 +1,14 @@
+### Categories
+
+| Function name | Description | Type |
+| - | - | - |
+| `categories` | List all categories | [Sync](/guides/syncs/sync-functions) |
+
 ### Others
 
 | Function name | Description | Type |
 | - | - | - |
-| `sync-categories` | Make visible category identity, descriptions, presentation, counts, child references, and available group permissions available as records. | [Sync](/guides/syncs/sync-functions) |
-| `sync-group-members` | Sync group members: member and owner associations for selected groups, with user identity and membership addition time. | [Sync](/guides/syncs/sync-functions) |
-| `sync-groups` | Visible group records with profile, membership access rules, and category notification defaults. | [Sync](/guides/syncs/sync-functions) |
-| `sync-posts` | Accessible forum posts with source markup, rendered HTML, author and topic context, revision, and deletion state. | [Sync](/guides/syncs/sync-functions) |
-| `sync-private-messages` | Conversation summaries for an authorized user's general or sent private-message mailbox, including unread context and participant references. | [Sync](/guides/syncs/sync-functions) |
-| `sync-tags` | Make visible tag catalog identities, display text, usage counts, and synonym targets available as replicated records. | [Sync](/guides/syncs/sync-functions) |
-| `sync-topics` | Make visible topic identities, titles, category references, activity metrics, and lifecycle flags available as replicated records. | [Sync](/guides/syncs/sync-functions) |
-| `sync-user-actions` | Make available activity actions across the site's users as records with feed-owner, actor, target, topic, and post context. Requires an administrative connection that can enumerate users and read their activity; this dataset is not a private-message or audit-log completeness guarantee. | [Sync](/guides/syncs/sync-functions) |
-| `sync-user-badges` | Make earned badge grants across the site's users available as records, including recipient identity and available badge and granting-user details. Requires a connection whose API key and API username can list users through the administration API and read their badge grants. | [Sync](/guides/syncs/sync-functions) |
-| `sync-users` | Make site users' identity, activation, roles, trust level, and administrative action eligibility available as replicated records. Requires administrative access. | [Sync](/guides/syncs/sync-functions) |
-| `add-group-member` | Add one existing user to a group without requesting replacement of other members. | [Tool](/guides/tools/customize-tools) |
-| `batch-get-topic-posts` | Get up to 50 selected post IDs from one topic and identify requested IDs absent from the response. | [Tool](/guides/tools/customize-tools) |
-| `create-category` | Create a category with optional presentation, hierarchy, group permissions, form-template associations, and localized names. | [Tool](/guides/tools/customize-tools) |
-| `create-group` | Create a group with profile, admission, membership, appearance, and category notification settings. Normally requires administrator authority. | [Tool](/guides/tools/customize-tools) |
-| `create-invite` | Create an email invitation or a redeemable invitation link, optionally granting group access and linking to a topic. | [Tool](/guides/tools/customize-tools) |
-| `create-topic` | Create a public forum topic and its first post, optionally associating an external URL or identifier. | [Tool](/guides/tools/customize-tools) |
-| `create-user` | Create a user with an implementation-generated random password, optional activation and approval choices, site registration fields, and external identities. The generated password is never returned. | [Tool](/guides/tools/customize-tools) |
-| `delete-post` | Apply Discourse's initial non-force deletion to one post, without requesting permanent destruction. | [Tool](/guides/tools/customize-tools) |
-| `delete-topic` | Delete a topic using the site's topic-removal operation. Recovery and retention are not guaranteed. | [Tool](/guides/tools/customize-tools) |
-| `flag-post` | Submit a documented moderation flag for a post, optionally flagging its entire topic. | [Tool](/guides/tools/customize-tools) |
-| `get-category` | Get a category's identity, presentation, posting configuration, group permissions, and available localized names. | [Tool](/guides/tools/customize-tools) |
-| `get-group` | Get a group's profile, access rules, and category notification settings by ID or name. | [Tool](/guides/tools/customize-tools) |
-| `get-post` | Get one post's source markup, rendered content, topic context, revision state, permissions, and action availability. | [Tool](/guides/tools/customize-tools) |
-| `get-site` | Get site branding, visible categories and groups, and the connected user's principal site capabilities. | [Tool](/guides/tools/customize-tools) |
-| `get-tag` | Get one named tag's catalog metadata. | [Tool](/guides/tools/customize-tools) |
-| `get-topic` | Get a topic by its Discourse ID or external ID, including its initial rendered posts and available post IDs. | [Tool](/guides/tools/customize-tools) |
-| `get-user` | Get a user profile by username, external ID, or identity-provider external ID, including avatar choices and profile-edit eligibility. | [Tool](/guides/tools/customize-tools) |
-| `grant-badge-to-user` | Award a badge to a user by badge ID or name, optionally associating a visible post or topic and suppressing this grant's notification. | [Tool](/guides/tools/customize-tools) |
-| `invite-to-topic` | Invite one existing username or one email address to a topic. | [Tool](/guides/tools/customize-tools) |
-| `like-post` | Like a post as the connection's configured API username and return the provider's action summary. | [Tool](/guides/tools/customize-tools) |
-| `list-badges` | List the administrative badge catalog, including grant eligibility, presentation, and automation metadata. | [Tool](/guides/tools/customize-tools) |
-| `list-categories` | List visible categories and optionally their subcategories, with presentation, counts, and access context. | [Tool](/guides/tools/customize-tools) |
-| `list-category-topics` | List one provider page of visible topics in a known category, resolving its slug internally. | [Tool](/guides/tools/customize-tools) |
-| `list-group-members` | List one page of a named group's members and the separately reported group owners. | [Tool](/guides/tools/customize-tools) |
-| `list-groups` | List one provider-sized page of groups visible to the acting user. | [Tool](/guides/tools/customize-tools) |
-| `list-latest-topics` | List one page of the latest-topic collection with optional metric ordering. | [Tool](/guides/tools/customize-tools) |
-| `list-notifications` | List one page of notifications for the connection's configured acting user. | [Tool](/guides/tools/customize-tools) |
-| `list-post-replies` | List the provider-returned replies to one post with rendered content and topic-local reply context. | [Tool](/guides/tools/customize-tools) |
-| `list-posts` | List one provider-sized page of the latest accessible posts across topics. | [Tool](/guides/tools/customize-tools) |
-| `list-private-messages` | List one page of an authorized user's private-message conversation summaries, choosing the general or sent mailbox. | [Tool](/guides/tools/customize-tools) |
-| `list-tags` | List the visible tag catalog with usage counts and synonym targets when available. | [Tool](/guides/tools/customize-tools) |
-| `list-top-topics` | List one page of top-ranked visible topics for a selected ranking period. | [Tool](/guides/tools/customize-tools) |
-| `list-topics-by-tag` | List one provider page of visible topics associated with a named tag. | [Tool](/guides/tools/customize-tools) |
-| `list-user-actions` | List one page of a user's activity actions using a native Discourse action filter, retaining actor, target, topic, and post context. | [Tool](/guides/tools/customize-tools) |
-| `list-user-badges` | List a user's earned badge grants with available badge and granting-user names resolved from the same response. | [Tool](/guides/tools/customize-tools) |
-| `list-users` | List one administrative page of users, optionally filtered by account flag, email, or IP address. | [Tool](/guides/tools/customize-tools) |
-| `mark-notification-read` | Mark one notification belonging to the connection's configured API username as read. | [Tool](/guides/tools/customize-tools) |
-| `remove-group-member` | Remove one user's association with a group without deleting the user's account. | [Tool](/guides/tools/customize-tools) |
-| `reply-to-topic` | Create a reply in an accessible public or private-message topic, optionally targeting a particular post number. | [Tool](/guides/tools/customize-tools) |
-| `search-forum` | Search accessible posts, users, categories, tags, and groups with ordinary text or optional Discourse search expressions. | [Tool](/guides/tools/customize-tools) |
-| `send-private-message` | Start a private-message conversation with a subject, source-markup body, and explicit recipients. | [Tool](/guides/tools/customize-tools) |
-| `silence-user` | Apply an administrative user silence until a specified instant, optionally sending an email message or applying a provider post action. | [Tool](/guides/tools/customize-tools) |
-| `suspend-user` | Apply an administrative user suspension until a calendar date, optionally sending an email message or applying a provider post action. | [Tool](/guides/tools/customize-tools) |
-| `update-category` | Partially update category presentation, hierarchy, permissions, templates, or localized names. Supplied collections replace their respective collections. | [Tool](/guides/tools/customize-tools) |
-| `update-post` | Replace a post's source body, optionally recording an edit reason and suppressing topic bumping when authorized. | [Tool](/guides/tools/customize-tools) |
-| `update-topic` | Partially update a topic's title or category without replacing its posts. | [Tool](/guides/tools/customize-tools) |
-| `update-topic-notification-level` | Change the configured API user's notification preference for one topic. | [Tool](/guides/tools/customize-tools) |
-| `update-topic-status` | Change one topic status flag: close or reopen replies, archive or unarchive, change visibility, or pin or unpin. | [Tool](/guides/tools/customize-tools) |
-| `update-user` | Partially update a user's display name or supplied external identity associations without changing username or email. | [Tool](/guides/tools/customize-tools) |
-| `upload-file` | Upload a file for use in a Discourse post, avatar, profile background, user card background, or custom emoji, and return the resulting upload metadata. | [Tool](/guides/tools/customize-tools) |
+| `create-category` | Create a category in discourse | [Tool](/guides/tools/customize-tools) |
+| `create-topic` | Create a new topic in discourse | [Tool](/guides/tools/customize-tools) |
+| `update-topic-status` | Update the status of a topic | [Tool](/guides/tools/customize-tools) |
+| `active-users` | Fetches a list of active users from Discourse. | [Sync](/guides/syncs/sync-functions) |

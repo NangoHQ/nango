@@ -2,60 +2,29 @@
 
 | Function name | Description | Type |
 | - | - | - |
-| `sync-drive-items` | Metadata for files, folders and packages within a selected Business drive or folder subtree, without binary content. | [Sync](/guides/syncs/sync-functions) |
-| `sync-group-drives` | A catalog of drive identities and document-library metadata belonging to one selected group. | [Sync](/guides/syncs/sync-functions) |
-| `sync-list-items` | A dataset of list-item identities, column values, and content-type metadata for one selected drive's document library. | [Sync](/guides/syncs/sync-functions) |
-| `sync-shared-list-items` | A dataset of list-item identities, native column values, and content-type metadata for one selected shared list. | [Sync](/guides/syncs/sync-functions) |
-| `sync-user-drive-items` | Sync user drive items: A replicated metadata collection of items contained in a configured user's selected drive, excluding file bytes. | [Sync](/guides/syncs/sync-functions) |
-| `sync-user-drives` | A replicated catalog of drives available in a configured user's context. | [Sync](/guides/syncs/sync-functions) |
-| `add-drive-item-recipients` | Grant recipients access to one item and optionally request sharing-invitation email. | [Tool](/guides/tools/customize-tools) |
-| `add-followed-drive-item` | Add a drive item to the connected user's followed items without changing its content. | [Tool](/guides/tools/customize-tools) |
-| `add-group-drive-item-recipients` | Grant recipients access to one group drive file or folder and optionally request notification email. | [Tool](/guides/tools/customize-tools) |
-| `add-sharing-link-access` | Grant recipients access to the existing sharing link represented by a shared-resource identifier. | [Tool](/guides/tools/customize-tools) |
-| `add-user-drive-item-recipients` | Grant recipients access to one drive item and optionally send sharing-invitation email. | [Tool](/guides/tools/customize-tools) |
-| `cancel-drive-item-checkout` | Release a document checkout and discard changes made while it was checked out. The connected user must own the checkout. | [Tool](/guides/tools/customize-tools) |
-| `copy-drive-item` | Submit a request to copy an item or a folder's children to a destination folder, preserving the source. Acknowledgment does not guarantee completion. | [Tool](/guides/tools/customize-tools) |
-| `create-drive-item-check-in` | Check in a checked-out document to make its version available to others. | [Tool](/guides/tools/customize-tools) |
-| `create-drive-item-checkout` | Create a document checkout that prevents other users from editing and keeps the connected user's changes private until check-in. | [Tool](/guides/tools/customize-tools) |
-| `create-drive-item-sharing-link` | Create or reuse a drive-item sharing link with a chosen access scope, expiration, recipients and notification behavior. | [Tool](/guides/tools/customize-tools) |
-| `create-user-drive-folder` | Create an empty folder in a selected parent folder of a user's drive. | [Tool](/guides/tools/customize-tools) |
-| `create-user-drive-item-upload-session` | Prepare a client-managed resumable upload for an item or the drive-root action target; this does not transfer or commit file bytes. | [Tool](/guides/tools/customize-tools) |
-| `create-user-drive-text-file` | Create a text file in a selected folder, preserving the supplied Unicode text and line endings. | [Tool](/guides/tools/customize-tools) |
-| `delete-drive-item` | Delete a file or folder from its drive. Folder deletion also affects its contained items; recovery depends on retention and recycle-bin policies. | [Tool](/guides/tools/customize-tools) |
-| `delete-drive-item-permission` | Delete a permission to revoke that grant or sharing link without deleting the item. | [Tool](/guides/tools/customize-tools) |
-| `delete-sharing-link-permission` | Delete the permission underlying a sharing link, revoking access through that link without deleting the shared item. | [Tool](/guides/tools/customize-tools) |
-| `delete-user-drive-item` | Delete a file or folder from a user's drive; recovery depends on the provider's recycle-bin and retention behavior. | [Tool](/guides/tools/customize-tools) |
-| `download-drive-item-version` | Download the exact bytes of a historical file version up to 1 MiB, returned as base64. | [Tool](/guides/tools/customize-tools) |
-| `download-user-drive-item` | Download a file's current exact bytes, up to 1 MiB, as standard base64. | [Tool](/guides/tools/customize-tools) |
-| `get-drive-item` | Get a file or folder's metadata without downloading its content. | [Tool](/guides/tools/customize-tools) |
-| `get-drive-item-list-item` | Get the SharePoint document-library list item and its column values associated with a drive item. | [Tool](/guides/tools/customize-tools) |
-| `get-drive-item-preview` | Get a drive item's preview link or structured preview form information without opening a browser session. | [Tool](/guides/tools/customize-tools) |
-| `get-followed-drive-item` | Get a known item through the connected user's followed-items relationship. | [Tool](/guides/tools/customize-tools) |
-| `get-group-default-drive` | Get the default document-library drive for a known Microsoft 365 group. | [Tool](/guides/tools/customize-tools) |
-| `get-shared-list-item-drive-item` | Get the file or folder metadata corresponding to a shared document-library list item. | [Tool](/guides/tools/customize-tools) |
-| `get-sharing-link-permission` | Inspect the permission underlying a known shared-resource identifier. | [Tool](/guides/tools/customize-tools) |
-| `get-user-drive` | Get the default OneDrive of a specified user. | [Tool](/guides/tools/customize-tools) |
-| `get-user-drive-item-preview` | Get preview launch information for a file, without opening a browser session or downloading its content. | [Tool](/guides/tools/customize-tools) |
-| `get-user-drive-item-thumbnail-set` | Get the available image variants of one identified thumbnail set. | [Tool](/guides/tools/customize-tools) |
-| `get-user-drive-root` | Get the root folder's identifier and metadata for a selected user's drive. | [Tool](/guides/tools/customize-tools) |
-| `get-user-drive-special-folder` | Get a common OneDrive folder using its provider special-folder identifier. | [Tool](/guides/tools/customize-tools) |
-| `list-drive-item-changes` | Read one page from a drive or folder's change collection, using an existing change token or requesting a starting marker. | [Tool](/guides/tools/customize-tools) |
-| `list-drive-items` | List one page of immediate children of a drive root, folder, or package. | [Tool](/guides/tools/customize-tools) |
-| `list-group-drive-item-versions` | List one page of historical version metadata for a group drive file, without downloading its content. | [Tool](/guides/tools/customize-tools) |
-| `list-group-drives` | List one page of drives belonging to a known group, optionally matching provider search or filter criteria. | [Tool](/guides/tools/customize-tools) |
-| `list-user-drive-item-permissions` | List one page of access grants visible to the connection for a drive item. | [Tool](/guides/tools/customize-tools) |
-| `list-user-drive-item-thumbnail-sets` | List one page of thumbnail sets and their available image URLs for a drive item. | [Tool](/guides/tools/customize-tools) |
-| `list-user-drive-item-versions` | List one page of a drive item's previous versions and their modification and publication metadata. | [Tool](/guides/tools/customize-tools) |
-| `list-user-drive-items` | List one page of drive-item metadata, either across the drive or within a selected folder. | [Tool](/guides/tools/customize-tools) |
-| `list-user-drives` | List one page of drives available to a specified user, optionally restricted by a search phrase. | [Tool](/guides/tools/customize-tools) |
-| `move-drive-item` | Move a drive item to a different folder in the same drive, optionally renaming it. | [Tool](/guides/tools/customize-tools) |
-| `move-user-drive-item` | Move a file or folder to another folder in the same drive, optionally renaming it. | [Tool](/guides/tools/customize-tools) |
-| `remove-followed-drive-item` | Remove the connected user's following relationship without deleting the item. | [Tool](/guides/tools/customize-tools) |
-| `restore-user-drive-item-version` | Make a previous version's contents current by creating a new version while preserving existing versions. | [Tool](/guides/tools/customize-tools) |
-| `search-drive-items` | Find drive items matching a text query in a specified drive and return one page of metadata, preserving references to originals in other drives. | [Tool](/guides/tools/customize-tools) |
-| `update-drive-item` | Partially update a drive item's name or client file-system timestamps without replacing its content. | [Tool](/guides/tools/customize-tools) |
-| `update-drive-item-permission` | Partially update an existing item permission's role or expiration without changing its principal. | [Tool](/guides/tools/customize-tools) |
-| `update-group-drive-item` | Partially update a group drive item's name or client file-system timestamps without uploading file content. | [Tool](/guides/tools/customize-tools) |
-| `update-list-item-fields` | Partially update named column values on a document-library list item without replacing its file content. | [Tool](/guides/tools/customize-tools) |
-| `update-user-drive-item` | Partially update a drive item's name or client filesystem timestamps without replacing file content. | [Tool](/guides/tools/customize-tools) |
-| `update-user-drive-item-permission` | Change the role set of an existing editable permission without changing its principal or creating a new grant. | [Tool](/guides/tools/customize-tools) |
+| `copy-item` | Copy a file or folder to another location | [Tool](/guides/tools/customize-tools) |
+| `create-folder` | Create a folder in OneDrive. | [Tool](/guides/tools/customize-tools) |
+| `create-sharing-link` | Create a share link for a file or folder. | [Tool](/guides/tools/customize-tools) |
+| `create-upload-session` | Start a resumable upload for a large file. | [Tool](/guides/tools/customize-tools) |
+| `delete-item` | Delete a file or folder. | [Tool](/guides/tools/customize-tools) |
+| `delete-permission` | Remove a sharing permission from an item | [Tool](/guides/tools/customize-tools) |
+| `get-drive` | Retrieve the user drive metadata. | [Tool](/guides/tools/customize-tools) |
+| `get-item` | Retrieve a file or folder by ID or path | [Tool](/guides/tools/customize-tools) |
+| `get-permission` | Retrieve a sharing permission on an item | [Tool](/guides/tools/customize-tools) |
+| `invite-recipients` | Grant item access to recipients and optionally send invitations. | [Tool](/guides/tools/customize-tools) |
+| `list-children` | List items under a folder | [Tool](/guides/tools/customize-tools) |
+| `list-drives` | List drives available to the authenticated user. | [Tool](/guides/tools/customize-tools) |
+| `list-permissions` | List sharing permissions on an item | [Tool](/guides/tools/customize-tools) |
+| `list-recent-items` | List recently used items from the user drive. | [Tool](/guides/tools/customize-tools) |
+| `list-shared-items` | List items shared with the user. | [Tool](/guides/tools/customize-tools) |
+| `list-versions` | List versions for a file. | [Tool](/guides/tools/customize-tools) |
+| `move-item` | Move or rename a file or folder | [Tool](/guides/tools/customize-tools) |
+| `search-items` | Search drive items by keyword | [Tool](/guides/tools/customize-tools) |
+| `update-item` | Update mutable file or folder metadata. | [Tool](/guides/tools/customize-tools) |
+| `upload-small-file` | Upload a small file in a single request. | [Tool](/guides/tools/customize-tools) |
+| `drive-items` | Sync the OneDrive file and folder hierarchy using drive root delta. | [Sync](/guides/syncs/sync-functions) |
+| `folder-children` | Sync children for selected folders | [Sync](/guides/syncs/sync-functions) |
+| `recent-items` | Sync recently used drive items from OneDrive | [Sync](/guides/syncs/sync-functions) |
+| `shared-items` | Sync items shared with the user | [Sync](/guides/syncs/sync-functions) |
+| `user-files-selection` | Sync selected OneDrive files from metadata | [Sync](/guides/syncs/sync-functions) |
+| `user-files` | Sync file metadata from the user OneDrive | [Sync](/guides/syncs/sync-functions) |

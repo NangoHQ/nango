@@ -16,7 +16,7 @@ import { flags, zodErrorToHTTP } from '@nangohq/utils';
 import { webhookUrlSchema } from '../helpers/validation.js';
 import { noteConnectionUpsert } from '../hooks/auditConnection.js';
 import { preConnectionDeletion } from '../hooks/connection/on/pre-connection-deletion.js';
-import { connectionCreated as connectionCreatedHook, connectionRefreshSuccess } from '../hooks/hooks.js';
+import { connectionCreated as connectionCreatedHook, connectionRefreshSuccess, prepareConnectionCreatedWebhook } from '../hooks/hooks.js';
 import { slackService } from '../services/slack.js';
 import { requireEnvironment } from '../utils/asyncWrapper.js';
 import { getOrchestrator } from '../utils/utils.js';
@@ -82,21 +82,24 @@ class ConnectionController {
                 return;
             }
 
-            const preDeletionHook = () =>
-                preConnectionDeletion({
-                    team: account,
-                    environment,
-                    connection,
-                    logContextGetter
-                });
-            await connectionService.deleteConnection({
+            await preConnectionDeletion({
+                team: account,
+                environment,
                 connection,
-                providerConfigKey: integration_key,
-                environmentId: info!.environmentId,
-                orchestrator,
-                slackService,
-                preDeletionHook
+                logContextGetter
             });
+            await db.knex.transaction(async (trx) => {
+                const count = await connectionService.deleteConnection(trx, {
+                    connection,
+                    providerConfigKey: integration_key,
+                    environmentId: info!.environmentId,
+                    deletedAt: new Date()
+                });
+                if (count > 0) {
+                    await connectionService.deleteFunctionsOfConnection(trx, { connection, orchestrator });
+                }
+            });
+            await connectionService.afterConnectionDeleted({ connection, environmentId: info!.environmentId, orchestrator, slackService });
 
             // Kill all notifications associated with this env
             await slackService.closeAllOpenNotificationsForEnv(environment.id);
@@ -219,6 +222,13 @@ class ConnectionController {
                 return;
             }
 
+            const queueCreatedWebhook = await prepareConnectionCreatedWebhook({
+                account,
+                environment,
+                providerConfig: integration,
+                auth_mode: provider.auth_mode,
+                endUser: undefined
+            });
             let updatedConnection: ConnectionUpsertResponse | undefined;
 
             let runHook = false;
@@ -294,22 +304,28 @@ class ConnectionController {
                         },
                         account,
                         integration,
-                        logContextGetter
+                        logContextGetter,
+                        { webhookQueued: Boolean(queueCreatedWebhook) }
                     );
                 };
 
-                const [imported] = await connectionService.importOAuthConnection({
+                const upsertParams: Parameters<typeof connectionService.importOAuthConnection>[1] = {
                     connectionId,
                     providerConfigKey: provider_config_key,
                     metadata,
                     environment,
                     connectionConfig,
                     webhookUrlOverride,
-                    parsedRawCredentials: oAuthCredentials,
-                    connectionCreatedHook: connCreatedHook
+                    parsedRawCredentials: oAuthCredentials
+                };
+                const [imported] = await db.knex.transaction(async (trx) => {
+                    const upserted = await connectionService.importOAuthConnection(trx, upsertParams);
+                    await queueCreatedWebhook?.(trx, upserted);
+                    return upserted;
                 });
 
                 if (imported) {
+                    connCreatedHook(imported);
                     updatedConnection = imported;
                 }
             } else if (provider.auth_mode === 'OAUTH2_CC') {
@@ -366,22 +382,28 @@ class ConnectionController {
                         },
                         account,
                         integration,
-                        logContextGetter
+                        logContextGetter,
+                        { webhookQueued: Boolean(queueCreatedWebhook) }
                     );
                 };
 
-                const [imported] = await connectionService.importOAuthConnection({
+                const upsertParams: Parameters<typeof connectionService.importOAuthConnection>[1] = {
                     connectionId,
                     providerConfigKey: provider_config_key,
                     metadata,
                     environment,
                     connectionConfig,
                     webhookUrlOverride,
-                    parsedRawCredentials: oAuthCredentials,
-                    connectionCreatedHook: connCreatedHook
+                    parsedRawCredentials: oAuthCredentials
+                };
+                const [imported] = await db.knex.transaction(async (trx) => {
+                    const upserted = await connectionService.importOAuthConnection(trx, upsertParams);
+                    await queueCreatedWebhook?.(trx, upserted);
+                    return upserted;
                 });
 
                 if (imported) {
+                    connCreatedHook(imported);
                     updatedConnection = imported;
                 }
             } else if (provider.auth_mode === 'OAUTH1') {
@@ -424,22 +446,28 @@ class ConnectionController {
                         },
                         account,
                         integration,
-                        logContextGetter
+                        logContextGetter,
+                        { webhookQueued: Boolean(queueCreatedWebhook) }
                     );
                 };
 
-                const [imported] = await connectionService.importOAuthConnection({
+                const upsertParams: Parameters<typeof connectionService.importOAuthConnection>[1] = {
                     connectionId,
                     providerConfigKey: provider_config_key,
                     metadata,
                     environment,
                     connectionConfig: { ...connection_config },
                     webhookUrlOverride,
-                    parsedRawCredentials: oAuthCredentials,
-                    connectionCreatedHook: connCreatedHook
+                    parsedRawCredentials: oAuthCredentials
+                };
+                const [imported] = await db.knex.transaction(async (trx) => {
+                    const upserted = await connectionService.importOAuthConnection(trx, upsertParams);
+                    await queueCreatedWebhook?.(trx, upserted);
+                    return upserted;
                 });
 
                 if (imported) {
+                    connCreatedHook(imported);
                     updatedConnection = imported;
                 }
             } else if (provider.auth_mode === 'BASIC') {
@@ -476,21 +504,27 @@ class ConnectionController {
                         },
                         account,
                         integration,
-                        logContextGetter
+                        logContextGetter,
+                        { webhookQueued: Boolean(queueCreatedWebhook) }
                     );
                 };
-                const [imported] = await connectionService.importApiAuthConnection({
+                const upsertParams: Parameters<typeof connectionService.importApiAuthConnection>[1] = {
                     connectionId,
                     providerConfigKey: provider_config_key,
                     metadata,
                     environment,
                     credentials,
                     connectionConfig: { ...connection_config },
-                    webhookUrlOverride,
-                    connectionCreatedHook: connCreatedHook
+                    webhookUrlOverride
+                };
+                const [imported] = await db.knex.transaction(async (trx) => {
+                    const upserted = await connectionService.importApiAuthConnection(trx, upsertParams);
+                    await queueCreatedWebhook?.(trx, upserted);
+                    return upserted;
                 });
 
                 if (imported) {
+                    connCreatedHook(imported);
                     updatedConnection = imported;
                 }
             } else if (provider.auth_mode === 'API_KEY') {
@@ -526,22 +560,28 @@ class ConnectionController {
                         },
                         account,
                         integration,
-                        logContextGetter
+                        logContextGetter,
+                        { webhookQueued: Boolean(queueCreatedWebhook) }
                     );
                 };
 
-                const [imported] = await connectionService.importApiAuthConnection({
+                const upsertParams: Parameters<typeof connectionService.importApiAuthConnection>[1] = {
                     connectionId,
                     providerConfigKey: provider_config_key,
                     metadata,
                     environment,
                     connectionConfig: { ...connection_config },
                     webhookUrlOverride,
-                    credentials,
-                    connectionCreatedHook: connCreatedHook
+                    credentials
+                };
+                const [imported] = await db.knex.transaction(async (trx) => {
+                    const upserted = await connectionService.importApiAuthConnection(trx, upsertParams);
+                    await queueCreatedWebhook?.(trx, upserted);
+                    return upserted;
                 });
 
                 if (imported) {
+                    connCreatedHook(imported);
                     updatedConnection = imported;
                 }
             } else if (provider.auth_mode === 'APP') {
@@ -579,7 +619,7 @@ class ConnectionController {
                     return;
                 }
 
-                const [imported] = await connectionService.upsertConnection({
+                const upsertParams: Parameters<typeof connectionService.upsertConnection>[1] = {
                     connectionId,
                     providerConfigKey: provider_config_key,
                     parsedRawCredentials: credentialsRes.value,
@@ -587,6 +627,11 @@ class ConnectionController {
                     webhookUrlOverride,
                     environmentId: environment.id,
                     metadata
+                };
+                const [imported] = await db.knex.transaction(async (trx) => {
+                    const upserted = await connectionService.upsertConnection(trx, upsertParams);
+                    await queueCreatedWebhook?.(trx, upserted);
+                    return upserted;
                 });
 
                 if (imported) {
@@ -626,7 +671,7 @@ class ConnectionController {
                     return;
                 }
 
-                const [imported] = await connectionService.upsertAuthConnection({
+                const upsertParams: Parameters<typeof connectionService.upsertAuthConnection>[1] = {
                     connectionId,
                     providerConfigKey: provider_config_key,
                     credentials: tbaCredentials,
@@ -639,6 +684,11 @@ class ConnectionController {
                     metadata: metadata ?? null,
                     config,
                     environment
+                };
+                const [imported] = await db.knex.transaction(async (trx) => {
+                    const upserted = await connectionService.upsertAuthConnection(trx, upsertParams);
+                    await queueCreatedWebhook?.(trx, upserted);
+                    return upserted;
                 });
 
                 if (imported) {
@@ -646,13 +696,18 @@ class ConnectionController {
                     updatedConnection = imported;
                 }
             } else if (provider.auth_mode === 'NONE') {
-                const [imported] = await connectionService.upsertUnauthConnection({
+                const upsertParams: Parameters<typeof connectionService.upsertUnauthConnection>[1] = {
                     connectionId,
                     providerConfigKey: provider_config_key,
                     environment,
                     metadata,
                     connectionConfig: { ...connection_config },
                     webhookUrlOverride
+                };
+                const [imported] = await db.knex.transaction(async (trx) => {
+                    const upserted = await connectionService.upsertUnauthConnection(trx, upsertParams);
+                    await queueCreatedWebhook?.(trx, upserted);
+                    return upserted;
                 });
 
                 if (imported) {
@@ -684,7 +739,8 @@ class ConnectionController {
                     },
                     account,
                     integration,
-                    logContextGetter
+                    logContextGetter,
+                    { webhookQueued: Boolean(queueCreatedWebhook) }
                 );
             }
 

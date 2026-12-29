@@ -2,88 +2,52 @@
 
 | Function name | Description | Type |
 | - | - | - |
-| `sync-entities` | Replicated accessible entity records with identity, hierarchy, relationship types, state and custom property values. | [Sync](/guides/syncs/sync-functions) |
-| `sync-groups` | Replicated accessible SCIM groups with identity-provider identifiers and returned user membership. | [Sync](/guides/syncs/sync-functions) |
-| `sync-obligation-instances` | Replicated accessible obligation occurrences with source linkage, calendar due dates, assignee, lifecycle and custom values. Requires triggered obligations enabled. | [Sync](/guides/syncs/sync-functions) |
-| `sync-obligations` | Replicated accessible source obligations, retaining contract context, cadence, lifecycle and custom values. | [Sync](/guides/syncs/sync-functions) |
-| `sync-records` | Make accessible contract records available with metadata, relationships, amendment values, attachment descriptors and lifecycle status. | [Sync](/guides/syncs/sync-functions) |
-| `sync-users` | Make SCIM user identities, administrative active state and provisioning profiles available as a replicated dataset. | [Sync](/guides/syncs/sync-functions) |
-| `sync-workflow-schemas` | Published workflow launch schemas, including template identity, permissions, recursive field types, requirements, defaults, and choices. | [Sync](/guides/syncs/sync-functions) |
-| `sync-workflow-signers` | Make signer rosters, delegates, and signature states available as one record per visible workflow. | [Sync](/guides/syncs/sync-functions) |
-| `sync-workflow-turns` | Make workflow negotiation turns available with party, responsible user, source, and start/end instants. | [Sync](/guides/syncs/sync-functions) |
-| `sync-workflows` | Accessible workflows with lifecycle state, business attributes, current property metadata, roles, record references, and launch and modification instants. | [Sync](/guides/syncs/sync-functions) |
-| `cancel-record-auto-renewal` | Cancel automatic renewal of a contract record without deleting the contract. | [Tool](/guides/tools/customize-tools) |
-| `cancel-workflow` | Cancel a workflow with an explanatory activity comment; this is a lifecycle change rather than resource deletion. | [Tool](/guides/tools/customize-tools) |
-| `cancel-workflow-signature-request` | Cancel a workflow's in-flight signature request with a reason and optional cancellation-email suppression. | [Tool](/guides/tools/customize-tools) |
-| `create-entity` | Create an entity with a name, optional parent, relationship type, state and custom properties. | [Tool](/guides/tools/customize-tools) |
-| `create-obligation` | Create a standalone source obligation on a contract using a configured obligation type and existing property definitions. | [Tool](/guides/tools/customize-tools) |
-| `create-record` | Create a record with metadata and optional links, hierarchy and amendment derivation settings. | [Tool](/guides/tools/customize-tools) |
-| `create-workflow` | Launch a workflow synchronously from a published template and structured launch-form values. | [Tool](/guides/tools/customize-tools) |
-| `create-workflow-asynchronously` | Submit a new workflow launch from a template and return its job identifier without waiting for launch completion. | [Tool](/guides/tools/customize-tools) |
-| `create-workflow-comment` | Post a new top-level workflow activity comment, optionally mentioning users and adding them as participants. | [Tool](/guides/tools/customize-tools) |
-| `create-workflow-signature-schedule` | Schedule a workflow's configured signature request and optionally remind the Signature Coordinator before sending. | [Tool](/guides/tools/customize-tools) |
-| `delete-entity` | Delete an entity. Recoverability and effects on dependent relationships are not documented; no restoration is promised. | [Tool](/guides/tools/customize-tools) |
-| `delete-record` | Delete an existing contract record; recovery and cascading effects are not documented. | [Tool](/guides/tools/customize-tools) |
-| `delete-record-attachment` | Delete one attachment from a record without deleting the record. | [Tool](/guides/tools/customize-tools) |
-| `delete-webhook` | Delete an existing webhook registration without deleting the business resources whose events it monitored. No restoration operation is documented. | [Tool](/guides/tools/customize-tools) |
-| `delete-workflow-signature-schedule` | Remove a future signature-send schedule without deleting the workflow or its documents. | [Tool](/guides/tools/customize-tools) |
-| `disable-webhook` | Stop triggering notifications for an existing webhook while retaining its identity, destination, and event selection. | [Tool](/guides/tools/customize-tools) |
-| `download-record-attachment` | Download the exact bytes of one record attachment, up to 1 MiB. | [Tool](/guides/tools/customize-tools) |
-| `download-workflow-document` | Download the exact bytes of one workflow document, up to 1 MiB, by document key. | [Tool](/guides/tools/customize-tools) |
-| `get-entity` | Get an entity's identity, hierarchy, state and custom properties by internal or readable ID. | [Tool](/guides/tools/customize-tools) |
-| `get-obligation` | Get a source obligation or instance, including cadence, lifecycle, source relationship and custom values. | [Tool](/guides/tools/customize-tools) |
-| `get-record` | Get one record's metadata, relationships, attachment descriptors and lifecycle information. | [Tool](/guides/tools/customize-tools) |
-| `get-record-prediction-status` | Get whether Smart Import predictions for one record are pending, ready or errored. | [Tool](/guides/tools/customize-tools) |
-| `get-records-schema` | Get the company's record types, metadata definitions, attachment keys and link definitions. | [Tool](/guides/tools/customize-tools) |
-| `get-token-user` | Get the user, company and granted scopes associated with the connection's OAuth token. | [Tool](/guides/tools/customize-tools) |
-| `get-user` | Get a SCIM user's profile, provisioning attributes and administrative active state. | [Tool](/guides/tools/customize-tools) |
-| `get-webhook` | Get an existing webhook's event selection, destination, lifecycle status, and delivery-failure information. | [Tool](/guides/tools/customize-tools) |
-| `get-webhook-verification-key` | Retrieve Ironclad's existing verification key for webhook security implementations. This does not register a destination, rotate a key, or verify an individual notification. | [Tool](/guides/tools/customize-tools) |
-| `get-workflow` | Get one workflow's lifecycle, business attributes, field definitions, role assignments, record references, and approval and signature states. | [Tool](/guides/tools/customize-tools) |
-| `get-workflow-comment` | Get one activity comment with author, mentions, reply context, reactions, and origin attribution. | [Tool](/guides/tools/customize-tools) |
-| `get-workflow-create-job` | Get a launch job's current state, created-workflow summary, or failure details including any workflow already created before failure. | [Tool](/guides/tools/customize-tools) |
-| `get-workflow-schema` | Get a published template's launch fields, defaults, options, and permissions. | [Tool](/guides/tools/customize-tools) |
-| `get-workflow-signature-status` | Get the Sign-step request state, routing, provider, signer details, outside-signing requirements, and scheduled send. | [Tool](/guides/tools/customize-tools) |
-| `import-record` | Create a record from a file using Smart Import, optionally within an existing import and optionally creating a record type. | [Tool](/guides/tools/customize-tools) |
-| `list-entities` | List one page of accessible entities, optionally matching text and a property formula. | [Tool](/guides/tools/customize-tools) |
-| `list-entity-relationship-types` | List company entity relationship types and their assignment keys. | [Tool](/guides/tools/customize-tools) |
-| `list-import-prediction-statuses` | Return prediction-processing statuses for the records in one Smart Import. | [Tool](/guides/tools/customize-tools) |
-| `list-obligation-instances` | List one page of a source obligation's occurrences, ordered by due date with undated instances last. Requires triggered obligations enabled. | [Tool](/guides/tools/customize-tools) |
-| `list-obligations` | List one page of accessible source obligations, optionally filtered and with first-occurrence previews. | [Tool](/guides/tools/customize-tools) |
-| `list-record-ids` | Return one page of accessible record identifiers without record metadata. | [Tool](/guides/tools/customize-tools) |
-| `list-records` | Return one page of accessible contract records with optional metadata, text, type and modification filters. | [Tool](/guides/tools/customize-tools) |
-| `list-users` | Return one page of SCIM user profiles and administrative active state, optionally filtered. | [Tool](/guides/tools/customize-tools) |
-| `list-webhooks` | List one page of existing company webhook registrations, including their destinations, event selections, status, and delivery health. | [Tool](/guides/tools/customize-tools) |
-| `list-workflow-approval-requests` | List one page of current and historical approval requests with assignee details and review duration metrics. | [Tool](/guides/tools/customize-tools) |
-| `list-workflow-approvals` | List triggered approval groups, their reviewers and states, with workflow role assignments. | [Tool](/guides/tools/customize-tools) |
-| `list-workflow-comments` | List one page of activity comments with authors, reply context, mentions, reactions, and source attribution. | [Tool](/guides/tools/customize-tools) |
-| `list-workflow-documents` | List documents included in or excluded from a workflow signature packet, retaining packet order and current version metadata. | [Tool](/guides/tools/customize-tools) |
-| `list-workflow-email-threads` | List one page of workflow email activity, preserving inbound/outbound direction, message content, recipients, attachment references and open observations. | [Tool](/guides/tools/customize-tools) |
-| `list-workflow-ids` | List one lightweight page of visible workflow identifiers with optional status, template, update-time, text, and attribute-formula filters. | [Tool](/guides/tools/customize-tools) |
-| `list-workflow-participants` | List one page of workflow participants, optionally restricted to a user's email address. | [Tool](/guides/tools/customize-tools) |
-| `list-workflow-role-eligible-assignees` | List one page of users eligible for a workflow role and its configured default assignee when present. | [Tool](/guides/tools/customize-tools) |
-| `list-workflow-schemas` | List published workflow launch schemas with field requirements, defaults, choices, and permissions. | [Tool](/guides/tools/customize-tools) |
-| `list-workflow-signers` | List a workflow's signer roster, delegates, and signature states as one unpaginated result. | [Tool](/guides/tools/customize-tools) |
-| `list-workflow-turns` | List one page of a workflow's negotiation turns with party, responsible user, source, and start/end instants. | [Tool](/guides/tools/customize-tools) |
-| `list-workflows` | Browse one page of accessible workflows, optionally restricted by status, template, or modification time. | [Tool](/guides/tools/customize-tools) |
-| `move-workflow-to-review` | Return a Workflow Designer workflow from the Sign step to the Review step. | [Tool](/guides/tools/customize-tools) |
-| `remove-workflow-signer` | Remove a signing role's signer from the workflow packet without deleting the person's Ironclad account. | [Tool](/guides/tools/customize-tools) |
-| `reply-workflow-comment` | Post an activity reply associated with an existing comment in the same workflow. | [Tool](/guides/tools/customize-tools) |
-| `restore-paused-workflow` | Resume a paused workflow with an explanatory comment and optionally add mentioned users as participants. | [Tool](/guides/tools/customize-tools) |
-| `search-workflows` | Find one page of workflows by free text and optional attribute formula, combined with lifecycle and template filters. | [Tool](/guides/tools/customize-tools) |
-| `send-workflow-signature-request` | Send a workflow's configured signature packet to its configured signers using its provider and routing. | [Tool](/guides/tools/customize-tools) |
-| `send-workflow-signer-reminder` | Request a signature reminder email; Adobe Sign reminds all unsigned signers rather than only the selected role. | [Tool](/guides/tools/customize-tools) |
-| `update-entity` | Partially change an entity's name, state, parent, relationship assignment and custom values. | [Tool](/guides/tools/customize-tools) |
-| `update-obligation` | Partially update a source obligation or instance, automatically resolving instance context. Source fields and instance-only fields retain their documented constraints. | [Tool](/guides/tools/customize-tools) |
-| `update-record` | Modify selected record metadata and relationships without replacing the full metadata set. | [Tool](/guides/tools/customize-tools) |
-| `update-record-metadata-replacement` | Replace a record's complete metadata set, name and type, optionally setting hierarchy and amendment derivations. | [Tool](/guides/tools/customize-tools) |
-| `update-webhook` | Partially modify an existing webhook's event selection or HTTPS destination without requesting creation or a lifecycle transition. | [Tool](/guides/tools/customize-tools) |
-| `update-workflow-approval` | Approve or reset an assigned workflow approver role to pending during Review while its group is active. | [Tool](/guides/tools/customize-tools) |
-| `update-workflow-attributes` | Partially set or clear non-document workflow attributes during Review, optionally explaining the changes. | [Tool](/guides/tools/customize-tools) |
-| `update-workflow-role-assignment` | Assign a workflow role to an eligible user. Role-to-role configuration may reassign both roles. | [Tool](/guides/tools/customize-tools) |
-| `update-workflow-signature-schedule` | Partially change a future signature request's send instant or coordinator reminder, including removing the reminder. | [Tool](/guides/tools/customize-tools) |
-| `update-workflow-signer` | Replace a signing role's assignment with an internal user or an external person's name and email, optionally changing outside-signing behavior. | [Tool](/guides/tools/customize-tools) |
-| `update-workflow-to-paused` | Pause an active workflow and post an explanatory activity comment. | [Tool](/guides/tools/customize-tools) |
-| `upload-record-attachment` | Upload file bytes to a record at a selected attachment key. | [Tool](/guides/tools/customize-tools) |
-| `upload-workflow-document` | Upload a file to a workflow document attribute, appending a document or creating a new version of an existing draft. | [Tool](/guides/tools/customize-tools) |
-| `upload-workflow-signed-document` | Upload original signed-document bytes to a workflow in Sign, indicating either full completion or the signing roles already completed. | [Tool](/guides/tools/customize-tools) |
+| `cancel-workflow` | Cancel an in-progress workflow. | [Tool](/guides/tools/customize-tools) |
+| `create-entity` | Create a new entity (e.g. a counterparty company, customer, vendor, or partner record). | [Tool](/guides/tools/customize-tools) |
+| `create-record` | Create a new standalone record | [Tool](/guides/tools/customize-tools) |
+| `create-webhook` | Register a webhook subscription for one or more Ironclad event types. | [Tool](/guides/tools/customize-tools) |
+| `create-workflow-async` | Launch a new contract workflow asynchronously and poll until completion. | [Tool](/guides/tools/customize-tools) |
+| `create-workflow-comment` | Post a comment on a workflow | [Tool](/guides/tools/customize-tools) |
+| `create-workflow` | Launch a new contract workflow synchronously from a workflow schema/template. | [Tool](/guides/tools/customize-tools) |
+| `delete-entity` | Delete an entity. | [Tool](/guides/tools/customize-tools) |
+| `delete-record` | Delete a record. | [Tool](/guides/tools/customize-tools) |
+| `delete-webhook` | Delete a webhook | [Tool](/guides/tools/customize-tools) |
+| `download-workflow-document` | Download the binary content of a specific workflow document. | [Tool](/guides/tools/customize-tools) |
+| `export-records-xlsx` | Download an XLSX export of records for a given record type and set of properties | [Tool](/guides/tools/customize-tools) |
+| `get-entity` | Get a single entity by id. | [Tool](/guides/tools/customize-tools) |
+| `get-record` | Get a single record by id. | [Tool](/guides/tools/customize-tools) |
+| `get-sign-status` | Get the signature status of a workflow that has reached its Sign step. | [Tool](/guides/tools/customize-tools) |
+| `get-webhook-verification-key` | Get the public key used to verify incoming webhook payload signatures. | [Tool](/guides/tools/customize-tools) |
+| `get-webhook` | Get a single webhook by id. | [Tool](/guides/tools/customize-tools) |
+| `get-workflow-async-job-status` | Check the status of an asynchronous workflow-creation job and retrieve the created workflow once done. | [Tool](/guides/tools/customize-tools) |
+| `get-workflow-schema` | Get the full field schema for a single workflow template. | [Tool](/guides/tools/customize-tools) |
+| `get-workflow` | Get full details of a single workflow, including its current schema and attribute values. | [Tool](/guides/tools/customize-tools) |
+| `list-approval-requests` | List the individual approval request events for a workflow | [Tool](/guides/tools/customize-tools) |
+| `list-eligible-assignees` | List users eligible to be assigned to a given workflow role. | [Tool](/guides/tools/customize-tools) |
+| `list-entities` | List entities. | [Tool](/guides/tools/customize-tools) |
+| `list-entity-relationship-types` | List the entity type schemas configured in this tenant with their property definitions. | [Tool](/guides/tools/customize-tools) |
+| `list-records-metadata` | Get the full schema of record types and properties configured in this tenant. | [Tool](/guides/tools/customize-tools) |
+| `list-records` | List contract records | [Tool](/guides/tools/customize-tools) |
+| `list-webhooks` | List registered webhooks. | [Tool](/guides/tools/customize-tools) |
+| `list-workflow-approvals` | Get the approval-group/role structure and current approval state for a workflow. | [Tool](/guides/tools/customize-tools) |
+| `list-workflow-comments` | List comments on a workflow. | [Tool](/guides/tools/customize-tools) |
+| `list-workflow-documents` | List documents attached to a workflow (draft, signature packet, signed copy, etc.). | [Tool](/guides/tools/customize-tools) |
+| `list-workflow-participants` | List internal users participating in a workflow. | [Tool](/guides/tools/customize-tools) |
+| `list-workflow-schemas` | List the workflow templates/schemas available to launch new workflows from. | [Tool](/guides/tools/customize-tools) |
+| `list-workflow-signatures` | List the signers and their per-signer signature status on a workflow's signature packet. | [Tool](/guides/tools/customize-tools) |
+| `list-workflow-turn-history` | List the turn-by-turn history of a workflow. | [Tool](/guides/tools/customize-tools) |
+| `list-workflows` | List contract workflows. | [Tool](/guides/tools/customize-tools) |
+| `pause-workflow` | Pause an in-progress workflow | [Tool](/guides/tools/customize-tools) |
+| `replace-record` | Replace a record's full properties object. | [Tool](/guides/tools/customize-tools) |
+| `resume-workflow` | Resume a paused workflow. | [Tool](/guides/tools/customize-tools) |
+| `revert-to-review-workflow` | Send a workflow at its Sign step back to the Review step. | [Tool](/guides/tools/customize-tools) |
+| `run-record-action` | Execute a tenant-configured contract action against a record | [Tool](/guides/tools/customize-tools) |
+| `send-signature-request` | Send the signature packet to signers for a workflow at its Sign step. | [Tool](/guides/tools/customize-tools) |
+| `update-approval-status` | Set the approval status (approved or pending) of an approval role on a workflow. | [Tool](/guides/tools/customize-tools) |
+| `update-entity` | Update an entity's name or properties. | [Tool](/guides/tools/customize-tools) |
+| `update-record-name` | Rename a record without touching its property values. | [Tool](/guides/tools/customize-tools) |
+| `update-webhook` | Update a webhook's target URL or subscribed events. | [Tool](/guides/tools/customize-tools) |
+| `update-workflow-attributes` | Set or clear attribute values on a workflow that is still at its Review step | [Tool](/guides/tools/customize-tools) |
+| `entities` | Sync entities (counterparty companies, customers, vendors, partners, etc.). | [Sync](/guides/syncs/sync-functions) |
+| `records` | Sync contract records (structured metadata objects, independent of any workflow). | [Sync](/guides/syncs/sync-functions) |
+| `workflows` | Sync contract workflows. | [Sync](/guides/syncs/sync-functions) |

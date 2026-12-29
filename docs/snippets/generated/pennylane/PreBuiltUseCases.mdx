@@ -2,63 +2,155 @@
 
 | Function name | Description | Type |
 | - | - | - |
-| `sync-customer-invoices` | Customer invoice and credit-note records with exact totals, dates, lifecycle state and customer references. | [Sync](/guides/syncs/sync-functions) |
-| `sync-customers` | Company and individual customers with identity, invoice recipients, billing addresses, and payment preferences. | [Sync](/guides/syncs/sync-functions) |
-| `sync-ledger-accounts` | Make the chart of accounts, tax regimes, enabled state, and lettering eligibility available as records. | [Sync](/guides/syncs/sync-functions) |
-| `sync-ledger-entries` | Make ledger entry summaries, dates, accounting states, analytical allocations, and primary-file metadata available as records. Entry lines are a separate dataset. | [Sync](/guides/syncs/sync-functions) |
-| `sync-ledger-entry-lines` | Make ledger entry lines, exact amounts, accounting references, analytical allocations, and lettering membership available as records. | [Sync](/guides/syncs/sync-functions) |
-| `sync-products` | Make product records available with exact prices, VAT classifications, accounting assignments, archival instants and typed custom values. | [Sync](/guides/syncs/sync-functions) |
-| `sync-quotes` | Replicate quote identities, customer references, financial totals, document text and lifecycle state. | [Sync](/guides/syncs/sync-functions) |
-| `sync-supplier-invoices` | Replicate supplier invoice financial totals, dates, references and accounting/payment/electronic lifecycle state. | [Sync](/guides/syncs/sync-functions) |
-| `sync-suppliers` | Supplier identities, contact details, accounting references, and payment settings for the selected company. | [Sync](/guides/syncs/sync-functions) |
-| `sync-transactions` | Bank transactions with exact euro and transaction-currency values, accounting and counterparty references, category allocations, and expense metadata for the selected company. | [Sync](/guides/syncs/sync-functions) |
-| `add-transaction-match-to-customer-invoice` | Associate one bank transaction with one non-draft customer invoice for reconciliation. | [Tool](/guides/tools/customize-tools) |
-| `add-transaction-match-to-supplier-invoice` | Associate one bank transaction with one supplier invoice for reconciliation. | [Tool](/guides/tools/customize-tools) |
-| `create-customer` | Create a company or individual customer with billing details, invoice recipients, and payment preferences. | [Tool](/guides/tools/customize-tools) |
-| `create-customer-contact` | Create a contact person under a customer, separately from the customer's invoice recipients. | [Tool](/guides/tools/customize-tools) |
-| `create-customer-invoice` | Create a draft/finalized invoice or credit note using product-based or explicit lines. | [Tool](/guides/tools/customize-tools) |
-| `create-customer-invoice-from-quote` | Create an invoice inheriting an existing quote's customer, lines and other data. | [Tool](/guides/tools/customize-tools) |
-| `create-ledger-entry` | Create a balanced accounting entry with a journal and up to 1,000 lines. | [Tool](/guides/tools/customize-tools) |
-| `create-product` | Create a product with exact pricing, VAT classification, optional accounting assignment and custom values. | [Tool](/guides/tools/customize-tools) |
-| `create-quote` | Create a customer quote with product-based or explicitly priced lines, discounts, sections and document text. | [Tool](/guides/tools/customize-tools) |
-| `create-supplier` | Create a supplier with optional contact, accounting, and payment settings, without collecting bank account details. | [Tool](/guides/tools/customize-tools) |
-| `delete-draft-customer-invoice` | Delete a draft invoice or draft credit note; finalized documents are ineligible and recovery is undocumented. | [Tool](/guides/tools/customize-tools) |
-| `get-customer` | Get a company or individual customer's identity, billing, invoice-recipient, and payment details. | [Tool](/guides/tools/customize-tools) |
-| `get-customer-invoice` | Get an invoice or credit note with exact totals, document text, references and e-invoicing state. | [Tool](/guides/tools/customize-tools) |
-| `get-ledger-entry` | Get a ledger entry with its lines, accounting state, analytical allocations, and primary file. | [Tool](/guides/tools/customize-tools) |
-| `get-product` | Get one product's prices, tax classification, accounting assignment and custom values. | [Tool](/guides/tools/customize-tools) |
-| `get-quote` | Get a quote's financial totals, text, presentation settings and lifecycle state. | [Tool](/guides/tools/customize-tools) |
-| `get-supplier` | Retrieve one supplier's identity, contact, accounting, and payment settings. | [Tool](/guides/tools/customize-tools) |
-| `get-supplier-invoice` | Get supplier invoice financial, accounting, payment, import-origin and electronic lifecycle details. | [Tool](/guides/tools/customize-tools) |
-| `get-transaction` | Retrieve a bank transaction's amounts, references, reconciliation requirements, categories, and expense metadata. | [Tool](/guides/tools/customize-tools) |
-| `import-customer-invoice` | Import an original invoice/credit-note PDF/image with exact accounting amounts, optionally initiating Factur-X conversion. | [Tool](/guides/tools/customize-tools) |
-| `import-supplier-invoice` | Import explicit financial data as a supplier invoice using a previously uploaded attachment. | [Tool](/guides/tools/customize-tools) |
-| `list-bank-accounts` | Browse one page of company bank accounts, balances and accounting references. | [Tool](/guides/tools/customize-tools) |
-| `list-customer-contacts` | List one page of contact people belonging to a customer, independently of invoice recipients. | [Tool](/guides/tools/customize-tools) |
-| `list-customer-invoice-lines` | List one page of invoice lines with exact prices, amounts, VAT and accounting periods. | [Tool](/guides/tools/customize-tools) |
-| `list-customer-invoice-payments` | List one page of associated payment records retaining provider states. | [Tool](/guides/tools/customize-tools) |
-| `list-customer-invoices` | List one page of customer invoices and credit notes with business filters. | [Tool](/guides/tools/customize-tools) |
-| `list-customers` | List one page of company and individual customers with optional identity and reference filters. | [Tool](/guides/tools/customize-tools) |
-| `list-journals` | List one page of company journals, optionally restricted by type. | [Tool](/guides/tools/customize-tools) |
-| `list-ledger-accounts` | List a page of the chart of accounts, optionally by account number or enabled state. | [Tool](/guides/tools/customize-tools) |
-| `list-ledger-entries` | List a page of ledger entry summaries with accounting state, analytical allocations, and primary file metadata. | [Tool](/guides/tools/customize-tools) |
-| `list-ledger-entry-lines` | List a page of ledger entry lines, optionally restricted to an entry, account, journal, or accounting date range. | [Tool](/guides/tools/customize-tools) |
-| `list-products` | List one page of products, optionally matching an exact label, reference or external reference. | [Tool](/guides/tools/customize-tools) |
-| `list-quotes` | List one page of quotes, optionally filtered by customer or lifecycle state. | [Tool](/guides/tools/customize-tools) |
-| `list-supplier-invoice-lines` | List one page of supplier accounting lines with amounts, tax and performance periods. | [Tool](/guides/tools/customize-tools) |
-| `list-supplier-invoices` | List one page of supplier invoices using supplier, reference, date, payment or electronic-routing criteria. | [Tool](/guides/tools/customize-tools) |
-| `list-suppliers` | List one page of suppliers with contact, accounting, and payment settings. | [Tool](/guides/tools/customize-tools) |
-| `list-transactions` | List one page of bank transactions with monetary values, accounting references, counterparties, and expense metadata. | [Tool](/guides/tools/customize-tools) |
-| `send-customer-invoice-by-email` | Queue a finalized/imported invoice or credit note for email. Emailing an eligible e-invoice prevents later PA transmission. | [Tool](/guides/tools/customize-tools) |
-| `send-quote-by-email` | Send an existing quote to customer recipients or explicit addresses using a billing email template. | [Tool](/guides/tools/customize-tools) |
-| `update-customer` | Partially update a customer's billing and identity fields, optionally changing its type or electronic billing address. | [Tool](/guides/tools/customize-tools) |
-| `update-customer-invoice` | Partially modify editable invoice headers and lines, including limited finalized accounting periods. | [Tool](/guides/tools/customize-tools) |
-| `update-customer-invoice-payment-status` | Mark an invoice paid without reconciliation; automatic reconciliation will no longer occur. | [Tool](/guides/tools/customize-tools) |
-| `update-customer-invoice-status-to-finalized` | Finalize a draft invoice or credit note, restricting later content editing. | [Tool](/guides/tools/customize-tools) |
-| `update-product` | Partially modify a product's pricing, text, tax/accounting assignment, external reference or named custom values. | [Tool](/guides/tools/customize-tools) |
-| `update-quote` | Partially modify quote details and explicitly create, update or delete quote lines. | [Tool](/guides/tools/customize-tools) |
-| `update-quote-status` | Record a quote lifecycle state without editing content or sending email. | [Tool](/guides/tools/customize-tools) |
-| `update-supplier` | Partially modify supplier contact and payment settings while preserving omitted fields. | [Tool](/guides/tools/customize-tools) |
-| `update-supplier-invoice` | Partially modify supplier invoice details, totals and accounting lines. | [Tool](/guides/tools/customize-tools) |
-| `update-supplier-invoice-payment-status` | Record a supplier invoice as paid or to be paid without initiating payment. | [Tool](/guides/tools/customize-tools) |
-| `upload-file-attachment` | Upload a PDF or supported image as a file attachment for use by business resources accepting a file attachment ID. This does not upload to the DMS/GED. | [Tool](/guides/tools/customize-tools) |
+| `categorize-customer-invoice` | Replace categories assigned to a customer invoice. | [Tool](/guides/tools/customize-tools) |
+| `categorize-customer` | Replace the analytical categories assigned to a customer. | [Tool](/guides/tools/customize-tools) |
+| `categorize-supplier-invoice` | Replace categories assigned to a supplier invoice. | [Tool](/guides/tools/customize-tools) |
+| `categorize-supplier` | Replace categories assigned to a supplier | [Tool](/guides/tools/customize-tools) |
+| `categorize-transaction` | Replace categories assigned to a bank transaction. | [Tool](/guides/tools/customize-tools) |
+| `create-analytical-general-ledger-export` | Create an Analytical General Ledger export job. | [Tool](/guides/tools/customize-tools) |
+| `create-bank-account` | Create a bank account | [Tool](/guides/tools/customize-tools) |
+| `create-company-customer` | Create a company customer | [Tool](/guides/tools/customize-tools) |
+| `create-customer-invoice-from-quote` | Create a customer invoice from an existing quote | [Tool](/guides/tools/customize-tools) |
+| `create-customer-invoice` | Create a draft or finalized customer invoice or credit note | [Tool](/guides/tools/customize-tools) |
+| `create-fec-export` | Create a FEC export job. | [Tool](/guides/tools/customize-tools) |
+| `create-general-ledger-export` | Create a General Ledger export job. | [Tool](/guides/tools/customize-tools) |
+| `create-individual-customer` | Create an individual customer. | [Tool](/guides/tools/customize-tools) |
+| `create-journal` | Create an accounting journal | [Tool](/guides/tools/customize-tools) |
+| `create-ledger-account` | Create a ledger account | [Tool](/guides/tools/customize-tools) |
+| `create-ledger-entry` | Create a balanced ledger entry. | [Tool](/guides/tools/customize-tools) |
+| `create-product` | Create a product in Pennylane | [Tool](/guides/tools/customize-tools) |
+| `create-quote` | Create a quote. | [Tool](/guides/tools/customize-tools) |
+| `create-sepa-mandate` | Create a SEPA mandate. | [Tool](/guides/tools/customize-tools) |
+| `create-supplier` | Create a supplier in Pennylane | [Tool](/guides/tools/customize-tools) |
+| `create-transaction` | Create a bank transaction. | [Tool](/guides/tools/customize-tools) |
+| `delete-draft-customer-invoice` | Delete a draft customer invoice or draft credit note. | [Tool](/guides/tools/customize-tools) |
+| `delete-sepa-mandate` | Delete a SEPA mandate. | [Tool](/guides/tools/customize-tools) |
+| `get-analytical-general-ledger-export` | Retrieve Analytical General Ledger export job metadata | [Tool](/guides/tools/customize-tools) |
+| `get-bank-account` | Retrieve a bank account. | [Tool](/guides/tools/customize-tools) |
+| `get-category-group` | Retrieve an analytical category group. | [Tool](/guides/tools/customize-tools) |
+| `get-category` | Retrieve an analytical category. | [Tool](/guides/tools/customize-tools) |
+| `get-company-customer` | Retrieve a company customer by ID. | [Tool](/guides/tools/customize-tools) |
+| `get-current-user-profile` | Retrieve the Pennylane company and user associated with the token. | [Tool](/guides/tools/customize-tools) |
+| `get-customer-invoice` | Retrieve a customer invoice or credit note. | [Tool](/guides/tools/customize-tools) |
+| `get-customer` | Retrieve a customer by ID. | [Tool](/guides/tools/customize-tools) |
+| `get-fec-export` | Retrieve FEC export job metadata | [Tool](/guides/tools/customize-tools) |
+| `get-general-ledger-export` | Retrieve General Ledger export job metadata. | [Tool](/guides/tools/customize-tools) |
+| `get-individual-customer` | Retrieve an individual customer by ID. | [Tool](/guides/tools/customize-tools) |
+| `get-journal` | Retrieve an accounting journal. | [Tool](/guides/tools/customize-tools) |
+| `get-ledger-account` | Retrieve a ledger account. | [Tool](/guides/tools/customize-tools) |
+| `get-ledger-entry-line` | Retrieve a ledger entry line. | [Tool](/guides/tools/customize-tools) |
+| `get-ledger-entry` | Retrieve a ledger entry. | [Tool](/guides/tools/customize-tools) |
+| `get-product` | Retrieve a product. | [Tool](/guides/tools/customize-tools) |
+| `get-purchase-request` | Retrieve a purchase request | [Tool](/guides/tools/customize-tools) |
+| `get-quote` | Retrieve a quote. | [Tool](/guides/tools/customize-tools) |
+| `get-sepa-mandate` | Retrieve a SEPA mandate | [Tool](/guides/tools/customize-tools) |
+| `get-supplier-invoice` | Retrieve a supplier invoice | [Tool](/guides/tools/customize-tools) |
+| `get-supplier` | Retrieve a supplier. | [Tool](/guides/tools/customize-tools) |
+| `get-transaction` | Retrieve a bank transaction. | [Tool](/guides/tools/customize-tools) |
+| `get-trial-balance` | Retrieve the trial balance for a period. | [Tool](/guides/tools/customize-tools) |
+| `letter-ledger-entry-lines` | Letter ledger entry lines together | [Tool](/guides/tools/customize-tools) |
+| `link-credit-note-to-customer-invoice` | Link a credit note to a customer invoice | [Tool](/guides/tools/customize-tools) |
+| `link-ledger-entry-line-categories` | Replace categories assigned to a ledger entry line. | [Tool](/guides/tools/customize-tools) |
+| `link-purchase-request-to-supplier-invoice` | Link one purchase request to a supplier invoice | [Tool](/guides/tools/customize-tools) |
+| `list-bank-accounts` | List bank accounts | [Tool](/guides/tools/customize-tools) |
+| `list-bank-establishments` | List bank establishments. | [Tool](/guides/tools/customize-tools) |
+| `list-billing-subscriptions` | List billing subscriptions | [Tool](/guides/tools/customize-tools) |
+| `list-categories` | List analytical categories. | [Tool](/guides/tools/customize-tools) |
+| `list-category-group-categories` | List categories belonging to a category group. | [Tool](/guides/tools/customize-tools) |
+| `list-category-groups` | List analytical category groups. | [Tool](/guides/tools/customize-tools) |
+| `list-customer-categories` | List categories assigned to a customer. | [Tool](/guides/tools/customize-tools) |
+| `list-customer-changes` | List customer change events from the changelog API. | [Tool](/guides/tools/customize-tools) |
+| `list-customer-contacts` | List contacts for a customer | [Tool](/guides/tools/customize-tools) |
+| `list-customer-invoice-appendices` | List appendices for a customer invoice | [Tool](/guides/tools/customize-tools) |
+| `list-customer-invoice-categories` | List categories for a customer invoice | [Tool](/guides/tools/customize-tools) |
+| `list-customer-invoice-changes` | List customer invoice change events from the changelog API. | [Tool](/guides/tools/customize-tools) |
+| `list-customer-invoice-custom-header-fields` | List custom header fields for a customer invoice. | [Tool](/guides/tools/customize-tools) |
+| `list-customer-invoice-line-sections` | List invoice line sections for a customer invoice. | [Tool](/guides/tools/customize-tools) |
+| `list-customer-invoice-lines` | List invoice lines for a customer invoice | [Tool](/guides/tools/customize-tools) |
+| `list-customer-invoice-matched-transactions` | List transactions matched to a customer invoice. | [Tool](/guides/tools/customize-tools) |
+| `list-customer-invoice-payments` | List payments for a customer invoice. | [Tool](/guides/tools/customize-tools) |
+| `list-customer-invoice-templates` | List customer invoice templates. | [Tool](/guides/tools/customize-tools) |
+| `list-customer-invoices` | List customer invoices and credit notes. | [Tool](/guides/tools/customize-tools) |
+| `list-customers` | List company and individual customers. | [Tool](/guides/tools/customize-tools) |
+| `list-fiscal-years` | List company fiscal years. | [Tool](/guides/tools/customize-tools) |
+| `list-gocardless-mandates` | List GoCardless mandates | [Tool](/guides/tools/customize-tools) |
+| `list-journals` | List accounting journals. | [Tool](/guides/tools/customize-tools) |
+| `list-ledger-accounts` | List ledger accounts | [Tool](/guides/tools/customize-tools) |
+| `list-ledger-entries` | List ledger entries. | [Tool](/guides/tools/customize-tools) |
+| `list-ledger-entry-line-categories` | List categories assigned to a ledger entry line | [Tool](/guides/tools/customize-tools) |
+| `list-ledger-entry-lines-for-entry` | List ledger entry lines of a ledger entry. | [Tool](/guides/tools/customize-tools) |
+| `list-ledger-entry-lines` | List ledger entry lines. | [Tool](/guides/tools/customize-tools) |
+| `list-lettered-ledger-entry-lines` | List ledger entry lines sharing the same lettering as a given line. | [Tool](/guides/tools/customize-tools) |
+| `list-pa-registrations` | List PA registrations for the company. | [Tool](/guides/tools/customize-tools) |
+| `list-pro-account-mandates` | List Pro Account payment mandates | [Tool](/guides/tools/customize-tools) |
+| `list-product-changes` | List product change events from the changelog API. | [Tool](/guides/tools/customize-tools) |
+| `list-products` | List products. | [Tool](/guides/tools/customize-tools) |
+| `list-purchase-requests` | List purchase requests. | [Tool](/guides/tools/customize-tools) |
+| `list-quote-appendices` | List appendices for a quote. | [Tool](/guides/tools/customize-tools) |
+| `list-quote-changes` | List quote change events from the changelog API. | [Tool](/guides/tools/customize-tools) |
+| `list-quote-invoice-line-sections` | List invoice line sections for a quote | [Tool](/guides/tools/customize-tools) |
+| `list-quote-invoice-lines` | List invoice lines for a quote | [Tool](/guides/tools/customize-tools) |
+| `list-quotes` | List quotes. | [Tool](/guides/tools/customize-tools) |
+| `list-sepa-mandates` | List SEPA mandates. | [Tool](/guides/tools/customize-tools) |
+| `list-supplier-categories` | List categories assigned to a supplier. | [Tool](/guides/tools/customize-tools) |
+| `list-supplier-changes` | List supplier change events from the changelog API. | [Tool](/guides/tools/customize-tools) |
+| `list-supplier-invoice-categories` | List categories for a supplier invoice | [Tool](/guides/tools/customize-tools) |
+| `list-supplier-invoice-changes` | List supplier invoice change events from the changelog API. | [Tool](/guides/tools/customize-tools) |
+| `list-supplier-invoice-lines` | List invoice lines for a supplier invoice. | [Tool](/guides/tools/customize-tools) |
+| `list-supplier-invoice-matched-transactions` | List transactions matched to a supplier invoice. | [Tool](/guides/tools/customize-tools) |
+| `list-supplier-invoice-payments` | List payments for a supplier invoice | [Tool](/guides/tools/customize-tools) |
+| `list-supplier-invoices` | List supplier invoices. | [Tool](/guides/tools/customize-tools) |
+| `list-suppliers` | List suppliers. | [Tool](/guides/tools/customize-tools) |
+| `list-transaction-categories` | List categories assigned to a bank transaction. | [Tool](/guides/tools/customize-tools) |
+| `list-transaction-changes` | List transaction change events from the changelog API. | [Tool](/guides/tools/customize-tools) |
+| `list-transaction-matched-invoices` | List invoices matched to a bank transaction | [Tool](/guides/tools/customize-tools) |
+| `list-transactions` | List bank transactions. | [Tool](/guides/tools/customize-tools) |
+| `mark-customer-invoice-paid` | Mark a customer invoice as paid without automatic reconciliation. | [Tool](/guides/tools/customize-tools) |
+| `match-transaction-to-customer-invoice` | Match one bank transaction to a customer invoice | [Tool](/guides/tools/customize-tools) |
+| `match-transaction-to-supplier-invoice` | Match one bank transaction to a supplier invoice | [Tool](/guides/tools/customize-tools) |
+| `send-customer-invoice-by-email` | Send a finalized or imported customer invoice by email. | [Tool](/guides/tools/customize-tools) |
+| `send-gocardless-mandate-email-request` | Send a GoCardless mandate email request | [Tool](/guides/tools/customize-tools) |
+| `send-quote-by-email` | Send a quote by email | [Tool](/guides/tools/customize-tools) |
+| `unletter-ledger-entry-lines` | Unletter ledger entry lines. | [Tool](/guides/tools/customize-tools) |
+| `unmatch-transaction-from-customer-invoice` | Unmatch a bank transaction from a customer invoice | [Tool](/guides/tools/customize-tools) |
+| `unmatch-transaction-from-supplier-invoice` | Unmatch a bank transaction from a supplier invoice | [Tool](/guides/tools/customize-tools) |
+| `update-company-customer` | Update a company customer | [Tool](/guides/tools/customize-tools) |
+| `update-customer-invoice` | Update a customer invoice. | [Tool](/guides/tools/customize-tools) |
+| `update-imported-customer-invoice` | Update an imported customer invoice or credit note. | [Tool](/guides/tools/customize-tools) |
+| `update-individual-customer` | Update an individual customer | [Tool](/guides/tools/customize-tools) |
+| `update-ledger-account` | Update a ledger account | [Tool](/guides/tools/customize-tools) |
+| `update-ledger-entry` | Update a ledger entry. | [Tool](/guides/tools/customize-tools) |
+| `update-product` | Update a product in Pennylane | [Tool](/guides/tools/customize-tools) |
+| `update-quote-status` | Update the status of a quote. | [Tool](/guides/tools/customize-tools) |
+| `update-quote` | Update a quote. | [Tool](/guides/tools/customize-tools) |
+| `update-sepa-mandate` | Update a SEPA mandate. | [Tool](/guides/tools/customize-tools) |
+| `update-supplier-invoice-payment-status` | Update a supplier invoice payment status. | [Tool](/guides/tools/customize-tools) |
+| `update-supplier-invoice` | Update a supplier invoice. | [Tool](/guides/tools/customize-tools) |
+| `update-supplier` | Update a supplier in Pennylane | [Tool](/guides/tools/customize-tools) |
+| `update-transaction` | Update a bank transaction | [Tool](/guides/tools/customize-tools) |
+| `validate-supplier-invoice-accounting` | Validate accounting for a supplier invoice. | [Tool](/guides/tools/customize-tools) |
+| `bank-accounts` | Sync bank accounts. | [Sync](/guides/syncs/sync-functions) |
+| `bank-establishments` | Sync bank establishments | [Sync](/guides/syncs/sync-functions) |
+| `billing-subscriptions` | Sync billing subscriptions. | [Sync](/guides/syncs/sync-functions) |
+| `categories` | Sync analytical categories | [Sync](/guides/syncs/sync-functions) |
+| `category-groups` | Sync analytical category groups | [Sync](/guides/syncs/sync-functions) |
+| `customer-invoice-templates` | Sync customer invoice templates | [Sync](/guides/syncs/sync-functions) |
+| `customer-invoices` | Continuously sync customer invoices and credit notes. | [Sync](/guides/syncs/sync-functions) |
+| `customers` | Fetches a list of customers from pennylane | [Sync](/guides/syncs/sync-functions) |
+| `fiscal-years` | Sync company fiscal years. | [Sync](/guides/syncs/sync-functions) |
+| `gocardless-mandates` | Sync GoCardless mandates. | [Sync](/guides/syncs/sync-functions) |
+| `invoices` | Fetches a list of customer invoices from pennylane | [Sync](/guides/syncs/sync-functions) |
+| `journals` | Sync journals. | [Sync](/guides/syncs/sync-functions) |
+| `ledger-accounts` | Sync ledger accounts. | [Sync](/guides/syncs/sync-functions) |
+| `ledger-entries` | Sync ledger entries. | [Sync](/guides/syncs/sync-functions) |
+| `ledger-entry-lines` | Sync ledger entry lines | [Sync](/guides/syncs/sync-functions) |
+| `mandate-migration-candidates` | Sync mandates eligible for Pro Account migration. | [Sync](/guides/syncs/sync-functions) |
+| `pa-registrations` | Sync PA registrations. | [Sync](/guides/syncs/sync-functions) |
+| `pro-account-mandates` | Sync Pro Account payment mandates | [Sync](/guides/syncs/sync-functions) |
+| `products` | Fetches a list products from pennylane | [Sync](/guides/syncs/sync-functions) |
+| `purchase-requests` | Sync purchase requests. | [Sync](/guides/syncs/sync-functions) |
+| `quotes` | Continuously sync quotes. | [Sync](/guides/syncs/sync-functions) |
+| `sepa-mandates` | Sync SEPA mandates. | [Sync](/guides/syncs/sync-functions) |
+| `supplier-invoices` | Continuously sync supplier invoices. | [Sync](/guides/syncs/sync-functions) |
+| `suppliers` | Fetches a list of suppliers from pennylane | [Sync](/guides/syncs/sync-functions) |
+| `transactions` | Continuously sync bank transactions. | [Sync](/guides/syncs/sync-functions) |

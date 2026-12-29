@@ -2,80 +2,138 @@
 
 | Function name | Description | Type |
 | - | - | - |
-| `sync-apm-services` | Observed service-name inventory across all environments, with tracing and Universal Service Monitoring flags when assignable. | [Sync](/guides/syncs/sync-functions) |
-| `sync-dashboards` | Custom-created and cloned dashboard definitions with content, layout, settings and authorship; preset dashboards are excluded. | [Sync](/guides/syncs/sync-functions) |
-| `sync-events` | Searchable event records with distinct search IDs, event UIDs, occurrence times, messages, tags and structured event attributes. | [Sync](/guides/syncs/sync-functions) |
-| `sync-hosts` | Observed organization hosts with cloud and Datadog identities, aliases, tags, metrics, system metadata and mute information. | [Sync](/guides/syncs/sync-functions) |
-| `sync-incidents` | Organization incidents with lifecycle, severity, customer impact, custom fields and related-resource IDs. | [Sync](/guides/syncs/sync-functions) |
-| `sync-logs` | Searchable organization log records with occurrence time, message, source, status, tags and structured attributes. Not a replacement for Datadog archival storage. | [Sync](/guides/syncs/sync-functions) |
-| `sync-monitors` | Organization monitor identities, evaluation expressions, notification templates, lifecycle states, severity, and role restrictions. | [Sync](/guides/syncs/sync-functions) |
-| `sync-slos` | Current SLO definition records with thresholds, monitor scope, legacy metric queries, structured count or time-slice SLI specifications, and creation and modification metadata. | [Sync](/guides/syncs/sync-functions) |
-| `sync-synthetic-tests` | Make Synthetic test inventory summaries available across API, browser, mobile, and network tests, excluding steps and full credential-bearing request configuration. | [Sync](/guides/syncs/sync-functions) |
-| `sync-users` | Make the organization directory available, including disabled, pending, unverified, human, and service accounts with security attributes and relationship IDs. | [Sync](/guides/syncs/sync-functions) |
-| `batch-send-metrics` | Send up to 100 recent metric series in one native intake request and return aggregate acceptance. | [Tool](/guides/tools/customize-tools) |
-| `create-dashboard` | Create a dashboard with ordered or free-layout visualization widgets and optional domain settings. | [Tool](/guides/tools/customize-tools) |
-| `create-downtime` | Schedule one-time or recurring suppression of monitor notifications for a scope and selected monitors. | [Tool](/guides/tools/customize-tools) |
-| `create-event` | Publish an alert or change event to Event Management with category-specific structured attributes. | [Tool](/guides/tools/customize-tools) |
-| `create-monitor` | Create a monitor with an evaluation query, notification template, thresholds, scheduling, and editing restrictions. Published monitors can evaluate and notify immediately. | [Tool](/guides/tools/customize-tools) |
-| `create-on-call-escalation-policy` | Create an escalation policy with ordered escalation steps, targets, retry behavior, and team associations. | [Tool](/guides/tools/customize-tools) |
-| `create-on-call-notification-channel` | Create an email or phone contact channel for a user's On-Call alerts. The application-key owner must be the target user or have on_call_admin authority. | [Tool](/guides/tools/customize-tools) |
-| `create-on-call-notification-rule` | Create a personal On-Call alert preference linking an urgency category and evaluation delay to an existing channel. Requires self or on_call_admin authority. | [Tool](/guides/tools/customize-tools) |
-| `create-on-call-schedule` | Create an On-Call schedule with ordered rotation participants, layer timelines, and local weekly coverage restrictions. | [Tool](/guides/tools/customize-tools) |
-| `create-slo` | Create a monitor, metric-count, or time-slice SLO with rolling percentage targets. | [Tool](/guides/tools/customize-tools) |
-| `create-synthetic-api-test` | Create an HTTP, SSL, TCP, DNS, ICMP, UDP, WebSocket, gRPC, or multistep Synthetic API test. Stores configuration and returns identity without waiting for execution. | [Tool](/guides/tools/customize-tools) |
-| `delete-dashboard` | Delete a dashboard by ID. Recovery is not guaranteed by this tool. | [Tool](/guides/tools/customize-tools) |
-| `delete-monitor` | Delete one monitor, optionally allowing deletion despite references from other resources. No restoration capability is promised. | [Tool](/guides/tools/customize-tools) |
-| `delete-on-call-escalation-policy` | Delete an escalation policy. No restoration guarantee is documented. | [Tool](/guides/tools/customize-tools) |
-| `delete-on-call-notification-channel` | Delete a user's personal On-Call contact channel. Requires self or on_call_admin authority; no restoration guarantee is documented. | [Tool](/guides/tools/customize-tools) |
-| `delete-on-call-schedule` | Delete an On-Call schedule. No restoration guarantee is documented. | [Tool](/guides/tools/customize-tools) |
-| `get-custom-evaluator-configuration` | Get a named custom Agent Observability evaluator's target, model and judge configuration. | [Tool](/guides/tools/customize-tools) |
-| `get-dashboard` | Get a dashboard's content, visualization specifications and settings by ID. | [Tool](/guides/tools/customize-tools) |
-| `get-host-tags` | Get tags applied to a known host, optionally filtered by integration source. | [Tool](/guides/tools/customize-tools) |
-| `get-log-aggregates` | Compute counts, numeric statistics, histograms or timeseries over matching logs, optionally grouped by facets, returning one result page. | [Tool](/guides/tools/customize-tools) |
-| `get-metric-timeseries` | Evaluate a classic metrics expression and return timestamped samples with expression, aggregation, tag, and unit metadata. | [Tool](/guides/tools/customize-tools) |
-| `get-monitor` | Get one monitor's configuration, thresholds, evaluation groups, runbook assets, and matching active downtimes. | [Tool](/guides/tools/customize-tools) |
-| `get-monitor-validation` | Check an existing monitor's current configuration or proposed query and thresholds without saving changes. | [Tool](/guides/tools/customize-tools) |
-| `get-on-call-escalation-policy` | Get a policy's settings, ordered steps, target references, and associated teams. | [Tool](/guides/tools/customize-tools) |
-| `get-on-call-notification-channel` | Get one user's personal phone, email, or existing push channel. Requires self or on_call_admin authority. | [Tool](/guides/tools/customize-tools) |
-| `get-on-call-notification-rule` | Get one user's personal alert preference by rule ID. Requires self or on_call_admin authority. | [Tool](/guides/tools/customize-tools) |
-| `get-on-call-schedule` | Get a schedule's settings, ordered rotation layers and participants, timeline instants, and local coverage restrictions. | [Tool](/guides/tools/customize-tools) |
-| `get-on-call-team-routing-rules` | Get a team's ordered page-routing rules, configured actions, policy references, and local-time conditions. | [Tool](/guides/tools/customize-tools) |
-| `get-scalar-query-results` | Evaluate named product queries and formulas to obtain scalar, table, or toplist values. | [Tool](/guides/tools/customize-tools) |
-| `get-span-aggregates` | Compute totals, percentiles, histograms, and grouped timeseries over spans matching a search and time range. | [Tool](/guides/tools/customize-tools) |
-| `get-team-on-call-users` | Get a team's current On-Call responders and responders for each returned escalation step. | [Tool](/guides/tools/customize-tools) |
-| `get-timeseries-query-results` | Evaluate named product queries and formulas and return timestamped values for each resulting series. | [Tool](/guides/tools/customize-tools) |
-| `get-trace` | Get a known APM trace and spans, preserving exact identifiers and nanosecond timing. | [Tool](/guides/tools/customize-tools) |
-| `get-usage-summary` | Get a monthly account-usage report over a calendar-month range, optionally including sub-organization and connected partner-account details. Requires a parent-level organization. | [Tool](/guides/tools/customize-tools) |
-| `list-active-metrics` | List metric names reporting since a specified instant, optionally scoped to a host or tag expression. | [Tool](/guides/tools/customize-tools) |
-| `list-api-keys` | List one page of API-key administrative metadata without retrieving or exposing complete key secrets. | [Tool](/guides/tools/customize-tools) |
-| `list-apm-services` | List observed service names for an environment or across all environments. | [Tool](/guides/tools/customize-tools) |
-| `list-dashboards` | List one page of custom-created or cloned dashboard summaries, optionally showing shared or deleted dashboards. | [Tool](/guides/tools/customize-tools) |
-| `list-events` | List one page of Event Stream events by time, priority, sources and tags with an explicit aggregation view. | [Tool](/guides/tools/customize-tools) |
-| `list-host-tags` | List tags and associated host names, optionally filtered by integration source. The provider limits the response to 10,000 total host names; this is not an unlimited host inventory. | [Tool](/guides/tools/customize-tools) |
-| `list-hosts` | List one page of observed organization hosts, optionally filtered by name, alias or tag, with metadata and mute information. | [Tool](/guides/tools/customize-tools) |
-| `list-hourly-usage` | List one page of hourly usage records by product family, optionally including child organizations, connected accounts, and log subcategory breakdowns. | [Tool](/guides/tools/customize-tools) |
-| `list-incidents` | List one page of organization incidents with lifecycle, impact, custom fields and related-resource references. | [Tool](/guides/tools/customize-tools) |
-| `list-log-indexes` | List organization log-index configuration, including routing, quotas, ordered exclusions, retention and local daily reset settings. | [Tool](/guides/tools/customize-tools) |
-| `list-metric-tags` | List indexed and non-indexed ingested tags observed for a metric, with lookback and tag filters. | [Tool](/guides/tools/customize-tools) |
-| `list-monitors` | List one page of organization monitor configurations, optionally filtered by name, scope tags, or monitor tags. | [Tool](/guides/tools/customize-tools) |
-| `list-on-call-notification-channels` | List a user's personal phone, email, and existing push contact channels. Requires self or on_call_admin authority. | [Tool](/guides/tools/customize-tools) |
-| `list-on-call-notification-rules` | List a user's personal alert preferences with channel references, urgency categories, delays, and phone methods. Requires self or on_call_admin authority. | [Tool](/guides/tools/customize-tools) |
-| `list-roles` | List one page of access roles with permission references, managed-role inheritance, and user counts, optionally filtered and sorted. | [Tool](/guides/tools/customize-tools) |
-| `list-slos` | List one page of SLO definitions, optionally filtered by IDs, name text, one tag, metric-query text, or deleted state. | [Tool](/guides/tools/customize-tools) |
-| `list-span-based-metrics` | List configured span-based metrics with their selection queries, computation settings, and grouping definitions. | [Tool](/guides/tools/customize-tools) |
-| `list-synthetic-locations` | List the public and private locations available for Synthetic tests. | [Tool](/guides/tools/customize-tools) |
-| `list-synthetic-tests` | List one page of Synthetic test inventory summaries across API, browser, mobile, and network tests. Summaries exclude steps and full credential-bearing request configuration. | [Tool](/guides/tools/customize-tools) |
-| `list-users` | List one page of organization users, including deactivated and unverified accounts, with optional text/status filters and explicit ordering. | [Tool](/guides/tools/customize-tools) |
-| `search-audit-logs` | Search one page of audit events, preserving partial-result status and warnings. | [Tool](/guides/tools/customize-tools) |
-| `search-events` | Search one event page using Event Management search syntax and an explicit time range. | [Tool](/guides/tools/customize-tools) |
-| `search-logs` | Search one page of log records by query, time range, indexes and storage tier, preserving partial-result status. | [Tool](/guides/tools/customize-tools) |
-| `search-monitor-groups` | Find monitor groups matching triggered-monitor criteria and return their states and most recent trigger and no-data instants. | [Tool](/guides/tools/customize-tools) |
-| `search-monitors` | Find monitors using management-search criteria such as status, tags, type, and quality issues, returning one page of investigation summaries. | [Tool](/guides/tools/customize-tools) |
-| `search-spans` | Search indexed spans within a time range and return one page, including query completion status and partial-result warnings. | [Tool](/guides/tools/customize-tools) |
-| `send-metric` | Send recent numeric samples for one metric series, with type, tags, resources, and origin metadata. | [Tool](/guides/tools/customize-tools) |
-| `update-dashboard` | Partially modify dashboard content and settings while preserving omitted fields. A supplied widgets array replaces all widgets. | [Tool](/guides/tools/customize-tools) |
-| `update-host-tags` | Replace all tags for one host within one integration source. Supplied tags become the complete source-specific list; default source is user. | [Tool](/guides/tools/customize-tools) |
-| `update-monitor` | Partially modify an existing monitor's evaluation, notification, scheduling, lifecycle, assets, or role restrictions while preserving omitted configuration. | [Tool](/guides/tools/customize-tools) |
-| `update-on-call-escalation-policy` | Partially modify a policy's settings while preserving omitted top-level settings. A supplied steps collection replaces its steps. | [Tool](/guides/tools/customize-tools) |
-| `update-on-call-notification-rule` | Partially modify a user's personal alert preference while preserving omitted settings. Requires self or on_call_admin authority. | [Tool](/guides/tools/customize-tools) |
-| `update-on-call-schedule` | Partially modify schedule settings while preserving omitted top-level fields. Supplied layers replace the rotation configuration. | [Tool](/guides/tools/customize-tools) |
+| `add-host-tags` | Add tags to a host | [Tool](/guides/tools/customize-tools) |
+| `add-team-membership` | Add a user to a team with a given role | [Tool](/guides/tools/customize-tools) |
+| `cancel-downtime` | Cancel a scheduled or active downtime. | [Tool](/guides/tools/customize-tools) |
+| `create-api-key` | Create a new API key for this account. | [Tool](/guides/tools/customize-tools) |
+| `create-case-project` | Create a new case-management project. | [Tool](/guides/tools/customize-tools) |
+| `create-case` | Create a new case within a project. | [Tool](/guides/tools/customize-tools) |
+| `create-dashboard` | Create a new dashboard with a widget layout. | [Tool](/guides/tools/customize-tools) |
+| `create-downtime` | Schedule a downtime (maintenance window) that suppresses monitor notifications for a scope/time range. | [Tool](/guides/tools/customize-tools) |
+| `create-escalation-policy` | Create a new On-Call escalation policy | [Tool](/guides/tools/customize-tools) |
+| `create-incident` | Create a new incident. | [Tool](/guides/tools/customize-tools) |
+| `create-monitor` | Create a new monitor | [Tool](/guides/tools/customize-tools) |
+| `create-notebook` | Create a new notebook | [Tool](/guides/tools/customize-tools) |
+| `create-on-call-page` | Trigger a new On-Call page (alert a specific person or escalation policy immediately, independent of a monitor firing). | [Tool](/guides/tools/customize-tools) |
+| `create-on-call-schedule` | Create a new On-Call rotation schedule | [Tool](/guides/tools/customize-tools) |
+| `create-personal-access-token` | Create a new personal access token. | [Tool](/guides/tools/customize-tools) |
+| `create-role` | Create a new role. | [Tool](/guides/tools/customize-tools) |
+| `create-rum-application` | Create a new RUM application (registers a client_token for browser/mobile SDK instrumentation). | [Tool](/guides/tools/customize-tools) |
+| `create-sensitive-data-scanner-group` | Create a new scanning group (a named collection of scanning rules with a shared filter) | [Tool](/guides/tools/customize-tools) |
+| `create-sensitive-data-scanner-rule` | Create a new scanning rule within a group (a pattern to detect and optionally redact). | [Tool](/guides/tools/customize-tools) |
+| `create-service-account-access-token` | Create an OAuth-style access token for a service account. | [Tool](/guides/tools/customize-tools) |
+| `create-service-account-application-key` | Create an application key owned by a service account. | [Tool](/guides/tools/customize-tools) |
+| `create-service-account` | Create a new service account (a non-human user identity for machine-to-machine API access). | [Tool](/guides/tools/customize-tools) |
+| `create-service-definition` | Create or update a service definition (also used for updates — same endpoint upserts by service name). | [Tool](/guides/tools/customize-tools) |
+| `create-slo-correction` | Create a new SLO correction window. | [Tool](/guides/tools/customize-tools) |
+| `create-slo` | Create a new metric-based or monitor-based Service Level Objective. | [Tool](/guides/tools/customize-tools) |
+| `create-synthetic-api-test` | Create a new Synthetic API (HTTP) test | [Tool](/guides/tools/customize-tools) |
+| `create-synthetic-global-variable` | Create a reusable global variable for use across Synthetic tests. | [Tool](/guides/tools/customize-tools) |
+| `create-team` | Create a new team. | [Tool](/guides/tools/customize-tools) |
+| `create-user` | Create a new user (invited by email) in this account. | [Tool](/guides/tools/customize-tools) |
+| `delete-api-key` | Delete an API key | [Tool](/guides/tools/customize-tools) |
+| `delete-dashboard` | Delete a dashboard. | [Tool](/guides/tools/customize-tools) |
+| `delete-host-tags` | Remove all tags from a host | [Tool](/guides/tools/customize-tools) |
+| `delete-monitor` | Delete a monitor. | [Tool](/guides/tools/customize-tools) |
+| `delete-notebook` | Delete a notebook. | [Tool](/guides/tools/customize-tools) |
+| `delete-restriction-policy` | Remove the restriction policy from a resource (reverting to default account-wide access rules). | [Tool](/guides/tools/customize-tools) |
+| `delete-role` | Delete a role. | [Tool](/guides/tools/customize-tools) |
+| `delete-rum-application` | Delete a RUM application. | [Tool](/guides/tools/customize-tools) |
+| `delete-sensitive-data-scanner-rule` | Delete a scanning rule. | [Tool](/guides/tools/customize-tools) |
+| `delete-slo-correction` | Permanently delete an SLO correction. | [Tool](/guides/tools/customize-tools) |
+| `delete-slo` | Delete an SLO. | [Tool](/guides/tools/customize-tools) |
+| `delete-synthetic-tests` | Delete one or more Synthetic tests. | [Tool](/guides/tools/customize-tools) |
+| `delete-team` | Delete a team. | [Tool](/guides/tools/customize-tools) |
+| `delete-user-invitations` | Revoke/delete all pending invitations for a user. | [Tool](/guides/tools/customize-tools) |
+| `disable-user` | Disable (deactivate) a user, preventing further login. | [Tool](/guides/tools/customize-tools) |
+| `get-api-key` | Get a single API key's metadata by id. | [Tool](/guides/tools/customize-tools) |
+| `get-current-user` | Get the profile of the user this connection authenticates as, including org/role relationships. | [Tool](/guides/tools/customize-tools) |
+| `get-dashboard` | Get a single dashboard by id, including its full widget layout. | [Tool](/guides/tools/customize-tools) |
+| `get-host-tags` | Get tags assigned to a specific host. | [Tool](/guides/tools/customize-tools) |
+| `get-hourly-usage` | Get hourly usage broken down by product family — the current recommended usage endpoint (most per-product v1 hourly endpoints are deprecated in favor of this one). | [Tool](/guides/tools/customize-tools) |
+| `get-monitor` | Get a single monitor by id | [Tool](/guides/tools/customize-tools) |
+| `get-notebook` | Get a single notebook by id. | [Tool](/guides/tools/customize-tools) |
+| `get-on-call-schedule` | Get a single On-Call schedule by id. | [Tool](/guides/tools/customize-tools) |
+| `get-organization` | Get details of a single organization. | [Tool](/guides/tools/customize-tools) |
+| `get-restriction-policy` | Get the restriction policy (fine-grained access bindings) for a specific resource. | [Tool](/guides/tools/customize-tools) |
+| `get-role` | Get a single role by id. | [Tool](/guides/tools/customize-tools) |
+| `get-rum-application` | Get a single RUM application by id. | [Tool](/guides/tools/customize-tools) |
+| `get-sensitive-data-scanner-config` | Get the full Sensitive Data Scanner configuration tree (scanning groups and rules). | [Tool](/guides/tools/customize-tools) |
+| `get-slo-correction` | Get a single SLO correction by id. | [Tool](/guides/tools/customize-tools) |
+| `get-slo-history` | Get the historical SLI value for an SLO over a time range. | [Tool](/guides/tools/customize-tools) |
+| `get-slo` | Get a single SLO by id. | [Tool](/guides/tools/customize-tools) |
+| `get-synthetic-api-test` | Get a single Synthetic API test's configuration. | [Tool](/guides/tools/customize-tools) |
+| `get-team` | Get a single team by id. | [Tool](/guides/tools/customize-tools) |
+| `get-usage-summary` | Get a summary of billable usage across all Datadog products for a given month range. | [Tool](/guides/tools/customize-tools) |
+| `get-user-invitation` | Get the status/details of a single user invitation. | [Tool](/guides/tools/customize-tools) |
+| `get-user` | Get a single user by id. | [Tool](/guides/tools/customize-tools) |
+| `list-api-keys` | List API keys configured for this account (metadata only, not secret values). | [Tool](/guides/tools/customize-tools) |
+| `list-application-keys` | List application keys for this account. | [Tool](/guides/tools/customize-tools) |
+| `list-case-projects` | List case-management projects (containers for cases, similar in spirit to a Jira project). | [Tool](/guides/tools/customize-tools) |
+| `list-cases` | List or search cases across projects. | [Tool](/guides/tools/customize-tools) |
+| `list-catalog-entities` | List Software Catalog entities | [Tool](/guides/tools/customize-tools) |
+| `list-container-images` | List container images observed in this account, optionally enriched with security scan data. | [Tool](/guides/tools/customize-tools) |
+| `list-containers` | List containers reported by hosts running the Datadog Agent. | [Tool](/guides/tools/customize-tools) |
+| `list-dashboards` | List dashboards in this account. | [Tool](/guides/tools/customize-tools) |
+| `list-downtimes` | List scheduled and active downtimes. | [Tool](/guides/tools/customize-tools) |
+| `list-events` | List events (deployments, alerts, custom annotations) within a time range. | [Tool](/guides/tools/customize-tools) |
+| `list-hosts` | List hosts reporting into this account. | [Tool](/guides/tools/customize-tools) |
+| `list-incidents` | List incidents tracked via Datadog Incident Management. | [Tool](/guides/tools/customize-tools) |
+| `list-metrics` | List active metric names reporting in this account since a given time. | [Tool](/guides/tools/customize-tools) |
+| `list-monitors` | List monitors (alerting rules) configured in this Datadog account. | [Tool](/guides/tools/customize-tools) |
+| `list-notebooks` | List notebooks in this account. | [Tool](/guides/tools/customize-tools) |
+| `list-organizations` | List organizations manageable by this account (relevant for multi-org/MSP setups). | [Tool](/guides/tools/customize-tools) |
+| `list-personal-access-tokens` | List personal access tokens | [Tool](/guides/tools/customize-tools) |
+| `list-processes` | List processes reported by hosts running the Datadog Agent's live process collection. | [Tool](/guides/tools/customize-tools) |
+| `list-role-permissions` | List the permissions granted to a role. | [Tool](/guides/tools/customize-tools) |
+| `list-roles` | List roles (permission bundles assignable to users) in this account. | [Tool](/guides/tools/customize-tools) |
+| `list-rum-applications` | List Real User Monitoring (RUM) applications configured in this account. | [Tool](/guides/tools/customize-tools) |
+| `list-rum-metrics` | List custom metrics derived from RUM events. | [Tool](/guides/tools/customize-tools) |
+| `list-security-rules` | List Cloud SIEM / Security Monitoring detection rules. | [Tool](/guides/tools/customize-tools) |
+| `list-service-account-access-tokens` | List access tokens issued to a service account. | [Tool](/guides/tools/customize-tools) |
+| `list-service-account-application-keys` | List application keys owned by a service account. | [Tool](/guides/tools/customize-tools) |
+| `list-service-definitions` | List service definitions in the Service Catalog. | [Tool](/guides/tools/customize-tools) |
+| `list-slo-corrections` | List SLO corrections (time windows excluded from an SLO's error-budget calculation, e.g. for planned maintenance). | [Tool](/guides/tools/customize-tools) |
+| `list-slos` | List Service Level Objectives. | [Tool](/guides/tools/customize-tools) |
+| `list-synthetic-locations` | List available public and private Synthetic test locations. | [Tool](/guides/tools/customize-tools) |
+| `list-synthetic-tests` | List Synthetic API/browser/mobile tests. | [Tool](/guides/tools/customize-tools) |
+| `list-team-memberships` | List users who are members of a team. | [Tool](/guides/tools/customize-tools) |
+| `list-teams` | List teams in this organization. | [Tool](/guides/tools/customize-tools) |
+| `list-user-identity-providers` | Get identity-provider (SSO) overrides configured for a specific user. | [Tool](/guides/tools/customize-tools) |
+| `list-user-permissions` | List the effective permissions a user has (aggregated from their assigned roles). | [Tool](/guides/tools/customize-tools) |
+| `list-user-team-memberships` | List the teams a specific user belongs to (the inverse view of list-team-memberships, which lists users for a given team). | [Tool](/guides/tools/customize-tools) |
+| `list-users` | List users in this account. | [Tool](/guides/tools/customize-tools) |
+| `mute-monitor` | Mute (silence) a monitor's notifications. | [Tool](/guides/tools/customize-tools) |
+| `post-event` | Create a custom event (annotation) on the Datadog event stream. | [Tool](/guides/tools/customize-tools) |
+| `query-metrics` | Query a metric time series data points over a time range. | [Tool](/guides/tools/customize-tools) |
+| `search-logs` | Search ingested log events within a time range. | [Tool](/guides/tools/customize-tools) |
+| `send-user-invitation` | (Re-)send an invitation email to one or more pending users. | [Tool](/guides/tools/customize-tools) |
+| `submit-logs` | Ingest raw log lines. | [Tool](/guides/tools/customize-tools) |
+| `submit-metrics` | Ingest custom metric data points | [Tool](/guides/tools/customize-tools) |
+| `unmute-monitor` | Unmute a previously muted monitor. | [Tool](/guides/tools/customize-tools) |
+| `update-api-key` | Rename an API key. | [Tool](/guides/tools/customize-tools) |
+| `update-current-user` | Update the profile of the user this connection authenticates as (name/title). | [Tool](/guides/tools/customize-tools) |
+| `update-dashboard` | Update a dashboard's title, layout, or widgets. | [Tool](/guides/tools/customize-tools) |
+| `update-monitor` | Update a monitor's name, query, message, or options. | [Tool](/guides/tools/customize-tools) |
+| `update-notebook` | Update a notebook's name, cells, or time range. | [Tool](/guides/tools/customize-tools) |
+| `update-organization` | Update organization settings (name, billing, SAML config). | [Tool](/guides/tools/customize-tools) |
+| `update-restriction-policy` | Set or replace the restriction policy (access bindings) for a resource. | [Tool](/guides/tools/customize-tools) |
+| `update-role` | Update a role's name. | [Tool](/guides/tools/customize-tools) |
+| `update-rum-application` | Update a RUM application's name or settings. | [Tool](/guides/tools/customize-tools) |
+| `update-synthetic-api-test` | Edit an existing Synthetic API test configuration. | [Tool](/guides/tools/customize-tools) |
+| `update-team` | Update a team's name, handle, or description. | [Tool](/guides/tools/customize-tools) |
+| `update-user` | Update a user's name, email, title, or disabled status. | [Tool](/guides/tools/customize-tools) |
+| `validate-monitor` | Validate a monitor definition (type + query) without creating it. | [Tool](/guides/tools/customize-tools) |
+| `case_projects` | Sync case-management projects. | [Sync](/guides/syncs/sync-functions) |
+| `dashboards` | Sync dashboards in this account. | [Sync](/guides/syncs/sync-functions) |
+| `events` | Sync events (deployments, alerts, custom annotations) in a time window | [Sync](/guides/syncs/sync-functions) |
+| `hosts` | Sync hosts reporting into this account. | [Sync](/guides/syncs/sync-functions) |
+| `monitors` | Sync monitors (alerting rules) configured in this account. | [Sync](/guides/syncs/sync-functions) |
+| `notebooks` | Sync notebooks in this account. | [Sync](/guides/syncs/sync-functions) |
+| `roles` | Sync roles (permission bundles) configured in this account. | [Sync](/guides/syncs/sync-functions) |
+| `rum_applications` | Sync Real User Monitoring (RUM) applications configured in this account. | [Sync](/guides/syncs/sync-functions) |
+| `service_definitions` | Sync Service Catalog service definitions. | [Sync](/guides/syncs/sync-functions) |
+| `slos` | Sync Service Level Objectives. | [Sync](/guides/syncs/sync-functions) |
+| `synthetic_tests` | Sync Synthetic API/browser/mobile tests. | [Sync](/guides/syncs/sync-functions) |
+| `teams` | Sync teams in this organization. | [Sync](/guides/syncs/sync-functions) |
+| `users` | Sync users in this account. | [Sync](/guides/syncs/sync-functions) |

@@ -23,6 +23,7 @@ import type { ProxyTracking } from './telemetry.js';
 import type { OutboundUrlPolicy } from '@nangohq/egress';
 import type {
     ApplicationConstructedProxyConfiguration,
+    BasicApiCredentials,
     ConnectionForProxy,
     HTTP_METHOD,
     IntegrationConfigForProxy,
@@ -949,6 +950,32 @@ export function buildProxyHeaders({
             headers,
             body: resolveSigV4Payload(config),
             credentials: connection.credentials
+        });
+        removeExistingHeaders(headers, Object.keys(signedHeaders));
+        headers = { ...headers, ...signedHeaders };
+    }
+
+    const staticSigV4 = 'proxy' in config.provider ? config.provider.proxy?.aws_sigv4 : undefined;
+    // A caller that sends its own authorization signed the request itself, for example for another
+    // service on a baseUrlOverride host (Tigris IAM or STS), so it's left as is.
+    const callerSignedRequest = Object.keys(config.headers ?? {}).some((key) => key.toLowerCase() === 'authorization');
+    if (staticSigV4 && connection.credentials.type === 'BASIC' && !callerSignedRequest) {
+        // S3-compatible APIs with long-lived keys: the username and password are the access key ID and
+        // secret access key. Sign last, like AWS_SIGV4, so caller x-amz-* headers are part of the signature,
+        // and drop the Basic header, which the signature replaces.
+        removeExistingHeaders(headers, ['authorization']);
+        const { username, password } = connection.credentials as BasicApiCredentials;
+        const signedHeaders = signAwsSigV4Request({
+            url,
+            method: config.method,
+            headers,
+            body: resolveSigV4Payload(config),
+            credentials: {
+                access_key_id: username,
+                secret_access_key: password ?? '',
+                region: staticSigV4.region,
+                service: staticSigV4.service
+            }
         });
         removeExistingHeaders(headers, Object.keys(signedHeaders));
         headers = { ...headers, ...signedHeaders };

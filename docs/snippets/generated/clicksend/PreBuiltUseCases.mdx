@@ -1,62 +1,12 @@
+### SMS
+
+| Function name | Description | Type |
+| - | - | - |
+| `sms-history` | Fetches the history of SMS messages sent through ClickSend. | [Sync](/guides/syncs/sync-functions) |
+
 ### Others
 
 | Function name | Description | Type |
 | - | - | - |
-| `sync-contacts` | Contacts across the account's lists, with list identity, communication details, names, addresses, custom values, and added and updated instants. | [Sync](/guides/syncs/sync-functions) |
-| `sync-email-campaigns` | Email campaign records containing content, audience and sender references, lifecycle state, schedule and engagement counters. | [Sync](/guides/syncs/sync-functions) |
-| `sync-email-history` | A dataset of transactional email records with stored content, recipient roles, status, cost, scheduling, bounces and attachment metadata. | [Sync](/guides/syncs/sync-functions) |
-| `sync-fax-history` | Fax message history records with addressing, document references, scheduling, provider statuses, page counts and prices. | [Sync](/guides/syncs/sync-functions) |
-| `sync-inbound-sms` | Make inbound SMS exposed by the account's unread POLL inbox available as message records. This source is not a complete archive of acknowledged inbound messages. | [Sync](/guides/syncs/sync-functions) |
-| `sync-lists` | Contact-list metadata, provider contact counts, and import and opt-out processing flags for the connected account. | [Sync](/guides/syncs/sync-functions) |
-| `sync-mms-history` | MMS history records with content, direction, status, exact pricing text, associations, timestamps and temporary provider media links. | [Sync](/guides/syncs/sync-functions) |
-| `sync-sms-campaigns` | Make visible SMS campaign records available with message content, lifecycle state, sender overrides, schedule, and recipient-list context. | [Sync](/guides/syncs/sync-functions) |
-| `sync-sms-history` | Make SMS history available as message records with text, addressing, lifecycle, timing, pricing and gateway diagnostics. | [Sync](/guides/syncs/sync-functions) |
-| `sync-voice-history` | Make voice message history available as records containing spoken content, destination, lifecycle, billing, references and recipient interaction results. | [Sync](/guides/syncs/sync-functions) |
-| `cancel-scheduled-sms` | Cancel one SMS that is still scheduled; this does not recall a message already sent. | [Tool](/guides/tools/customize-tools) |
-| `cancel-sms-campaign` | Request cancellation of an SMS campaign that is still scheduled and has not begun sending. | [Tool](/guides/tools/customize-tools) |
-| `create-contact` | Create a contact in an existing list with communication, name, address and custom-field details. | [Tool](/guides/tools/customize-tools) |
-| `create-list` | Create a named contact list. | [Tool](/guides/tools/customize-tools) |
-| `create-sms-template` | Create a named reusable SMS template without sending it. | [Tool](/guides/tools/customize-tools) |
-| `delete-contact` | Delete a contact record from its containing list. No restore is documented. | [Tool](/guides/tools/customize-tools) |
-| `delete-list` | Delete a contact list. No restore operation is documented; treat the list and its contained contacts as at risk. | [Tool](/guides/tools/customize-tools) |
-| `get-account` | Get the connected account's identity, balance, billing details, messaging settings, and current subaccount permissions. Authentication secrets are excluded. | [Tool](/guides/tools/customize-tools) |
-| `get-account-usage` | Get a calendar month's usage and prices by service, including provider totals and subaccount breakdowns. Reporting or billing access may be required. | [Tool](/guides/tools/customize-tools) |
-| `get-contact` | Get a contact's communication details, names, address, custom values, and timestamps within a list. | [Tool](/guides/tools/customize-tools) |
-| `get-email-campaign` | Get the content, audience, scheduling, lifecycle state and counters of a known email campaign. | [Tool](/guides/tools/customize-tools) |
-| `get-inbound-sms-for-message` | Get the first inbound reply associated with a known original outbound SMS, including a reply already marked read. | [Tool](/guides/tools/customize-tools) |
-| `get-list` | Get one contact list's metadata and processing flags. | [Tool](/guides/tools/customize-tools) |
-| `get-sms-campaign` | Get one campaign's reported content, recipient-list context, lifecycle state, and sending configuration. | [Tool](/guides/tools/customize-tools) |
-| `get-sms-price` | Estimate the price and sendability of one SMS definition for a phone number or contact list without sending it. | [Tool](/guides/tools/customize-tools) |
-| `get-sms-receipt` | Get the delivery receipt for a known SMS, including a receipt already marked read. | [Tool](/guides/tools/customize-tools) |
-| `get-sms-statistics` | Get the account's provider-defined SMS reporting buckets and aggregate counts and prices. | [Tool](/guides/tools/customize-tools) |
-| `list-allowed-email-addresses` | List one page of registered sender addresses and their verification state. | [Tool](/guides/tools/customize-tools) |
-| `list-contacts` | Browse one page of contacts in a list, optionally restricted to contacts updated after an instant. | [Tool](/guides/tools/customize-tools) |
-| `list-dedicated-numbers` | List the account's dedicated numbers with classification, compliance status, notes and prices. | [Tool](/guides/tools/customize-tools) |
-| `list-email-campaign-history` | Browse one page of recipient-level email outcomes and engagement counters for a campaign. | [Tool](/guides/tools/customize-tools) |
-| `list-email-campaigns` | Browse one page of email campaigns with their content, audience, lifecycle state and engagement counters. | [Tool](/guides/tools/customize-tools) |
-| `list-email-history` | Read one page of transactional email history with content, recipients, status, cost and attachment metadata. | [Tool](/guides/tools/customize-tools) |
-| `list-email-templates` | List one page of user-owned email template identifiers and names. | [Tool](/guides/tools/customize-tools) |
-| `list-fax-history` | Browse one page of fax messages, optionally restricted by time, provider query criteria and ordering. | [Tool](/guides/tools/customize-tools) |
-| `list-inbound-sms` | Return one page of unread inbound SMS exposed by account POLL rules. | [Tool](/guides/tools/customize-tools) |
-| `list-letter-history` | List one page of letter mailings with recipient addresses, status, document, printing choices and postal price. | [Tool](/guides/tools/customize-tools) |
-| `list-lists` | Browse one page of contact lists and their processing metadata. | [Tool](/guides/tools/customize-tools) |
-| `list-mms-history` | Browse one page of MMS history, including content, status, exact price text and temporary media links. | [Tool](/guides/tools/customize-tools) |
-| `list-postcard-history` | List one page of postcard mailings with statuses, addresses, documents, scheduling and postal prices. | [Tool](/guides/tools/customize-tools) |
-| `list-sms-campaigns` | List one page of visible SMS campaigns, with optional field matching, date bounds, and ordering. | [Tool](/guides/tools/customize-tools) |
-| `list-sms-history` | Return one page of SMS history with optional field, time-range, and ordering choices. | [Tool](/guides/tools/customize-tools) |
-| `list-sms-receipts` | Return one page of unread delivery receipts exposed by existing POLL delivery-report rules. | [Tool](/guides/tools/customize-tools) |
-| `list-sms-templates` | Return one page of reusable SMS templates, optionally filtered and ordered by ID, name or body. | [Tool](/guides/tools/customize-tools) |
-| `list-voice-history` | Read one page of voice message history, optionally bounded by when messages were added, including content, lifecycle, billing and interaction details. | [Tool](/guides/tools/customize-tools) |
-| `send-email` | Submit one transactional email with To, CC and BCC recipients, optional attachments and optional scheduling. Success establishes queueing, not delivery. | [Tool](/guides/tools/customize-tools) |
-| `send-email-campaign` | Create and submit a new email campaign to a contact list, immediately or at a scheduled time. | [Tool](/guides/tools/customize-tools) |
-| `send-fax` | Submit a publicly accessible PDF fax to one destination number or one contact list, immediately or at a scheduled time. | [Tool](/guides/tools/customize-tools) |
-| `send-letter` | Queue a PDF letter design for physical mailing to up to 50 recipients, immediately or at a scheduled instant. Postal charges can apply. | [Tool](/guides/tools/customize-tools) |
-| `send-mms` | Submit one MMS with one media attachment to one phone recipient, immediately or at a scheduled instant. | [Tool](/guides/tools/customize-tools) |
-| `send-mms-campaign` | Create and submit an MMS campaign to a contact list, immediately or at a scheduled instant. Submission does not establish recipient delivery. | [Tool](/guides/tools/customize-tools) |
-| `send-postcard` | Queue a shared postcard design for physical mailing to up to 50 destinations, with postal charges. | [Tool](/guides/tools/customize-tools) |
-| `send-sms` | Submit one SMS definition to a phone number or contact list, immediately or at a scheduled instant. | [Tool](/guides/tools/customize-tools) |
-| `send-sms-campaign` | Submit one SMS campaign to a contact list of up to 20,000 recipients, immediately or at a scheduled instant. | [Tool](/guides/tools/customize-tools) |
-| `send-voice-message` | Send or schedule a text-to-speech call to one phone number or an existing contact list. Returns submission outcomes, not a guarantee of delivery. | [Tool](/guides/tools/customize-tools) |
-| `update-contact` | Partially update contact communication details, names, address or custom values while preserving omitted fields. | [Tool](/guides/tools/customize-tools) |
-| `update-list` | Rename an existing contact list. | [Tool](/guides/tools/customize-tools) |
-| `upload-media-file` | Upload exact file bytes and convert them for fax, MMS, CSV, post, or postcard use. Uploaded files expire after 10 minutes. | [Tool](/guides/tools/customize-tools) |
+| `fetch-account` | Fetches basic information about the ClickSend account. | [Tool](/guides/tools/customize-tools) |
+| `send-sms` | Sends an SMS message via ClickSend's API. | [Tool](/guides/tools/customize-tools) |

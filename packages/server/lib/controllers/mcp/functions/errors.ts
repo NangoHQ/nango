@@ -27,6 +27,7 @@ export function listFunctionsServiceErrorToMcp(error: ListFunctionsError): Error
 export function deployFunctionServiceErrorToMcp(error: DeployFunctionServiceError): Error {
     const code = error.code;
     switch (code) {
+        case 'custom_code_not_enabled':
         case 'legacy_actions_deprecated':
         case 'customer_api_key_required':
         case 'integration_not_found':

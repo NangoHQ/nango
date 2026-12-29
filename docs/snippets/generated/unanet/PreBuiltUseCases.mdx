@@ -2,52 +2,12 @@
 
 | Function name | Description | Type |
 | - | - | - |
-| `sync-companies` | Make company profiles, hierarchy, business amounts, and custom values available as a replicated dataset. | [Sync](/guides/syncs/sync-functions) |
-| `sync-company-addresses` | Make company address records available with parent references, phone numbers, coordinates, and stored verification state across companies. | [Sync](/guides/syncs/sync-functions) |
-| `sync-company-contacts` | Make company-contact associations available as distinct records with company and contact identities and name summaries across companies. | [Sync](/guides/syncs/sync-functions) |
-| `sync-contact-addresses` | Make available contact address records with parent identity, postal details, phones and verification metadata. | [Sync](/guides/syncs/sync-functions) |
-| `sync-contacts` | Make available contact records with names, company references, business email, explicit deletion markers when supplied and customized business properties. | [Sync](/guides/syncs/sync-functions) |
-| `sync-previous-project-experiences` | Detailed previous project experiences across visible personnel, including project, involvement, location, company associations and classification names. | [Sync](/guides/syncs/sync-functions) |
-| `sync-projects` | Project profiles available to the connected firm, including identity, business number, narrative, location and publication settings. | [Sync](/guides/syncs/sync-functions) |
-| `create-activity-event` | Create an activity event with a local schedule, attendees, organizers, business associations, and optional notification recipients. | [Tool](/guides/tools/customize-tools) |
-| `create-company` | Create one company with a profile, hierarchy, business amounts, and tenant-specific custom values. | [Tool](/guides/tools/customize-tools) |
-| `create-contact` | Create one contact with names, company association and schema-governed customized business properties. | [Tool](/guides/tools/customize-tools) |
-| `create-previous-project-experience` | Create one previous project experience on a personnel record, including project, involvement, company and classification details. | [Tool](/guides/tools/customize-tools) |
-| `create-project` | Create one project with its name, business number, narrative, location and publication settings. | [Tool](/guides/tools/customize-tools) |
-| `delete-company` | Delete a company according to the provider's lifecycle rules. Recoverability and effects on related records are not documented. | [Tool](/guides/tools/customize-tools) |
-| `delete-company-address` | Delete one company's address. Recoverability and default-address reassignment are not documented. | [Tool](/guides/tools/customize-tools) |
-| `delete-contact` | Delete one contact. Recoverability and related-record cascade effects are not established. | [Tool](/guides/tools/customize-tools) |
-| `delete-contact-address` | Delete one address belonging to a contact. Recoverability and flat-phone cascade effects are not documented. | [Tool](/guides/tools/customize-tools) |
-| `delete-project` | Delete one project. Recoverability and effects on related records are not documented. | [Tool](/guides/tools/customize-tools) |
-| `get-activity-event` | Get an event's content, local schedule, state, participants, and associated record identities. | [Tool](/guides/tools/customize-tools) |
-| `get-company` | Get a company's profile, hierarchy, business amounts, and tenant-specific custom values. | [Tool](/guides/tools/customize-tools) |
-| `get-contact` | Get one contact by its identifier within the connected firm. | [Tool](/guides/tools/customize-tools) |
-| `get-opportunity` | Get an opportunity's identity and currency information. | [Tool](/guides/tools/customize-tools) |
-| `get-project` | Get a project's identity, narrative, location, status reference and publishing settings. | [Tool](/guides/tools/customize-tools) |
-| `list-activity-events` | Return one page of activity event summaries, optionally associated with a company. | [Tool](/guides/tools/customize-tools) |
-| `list-companies` | Return one page of company profiles and custom values. | [Tool](/guides/tools/customize-tools) |
-| `list-company-addresses` | Get a company's addresses, office phones, coordinates, default designation, and stored verification state. | [Tool](/guides/tools/customize-tools) |
-| `list-company-contacts` | Return one page of contact summaries associated with a company. | [Tool](/guides/tools/customize-tools) |
-| `list-contact-addresses` | Get all address records, phone fields and verification metadata for one contact. | [Tool](/guides/tools/customize-tools) |
-| `list-contacts` | Browse one page of contacts, including full business properties. | [Tool](/guides/tools/customize-tools) |
-| `list-opportunity-custom-field-definitions` | List opportunity custom-field definitions, optionally with their selection choices and configuration rules. | [Tool](/guides/tools/customize-tools) |
-| `list-opportunity-custom-field-values` | List stored custom-field value lists on one opportunity. | [Tool](/guides/tools/customize-tools) |
-| `list-opportunity-staff-team-members` | List an opportunity's staff-team assignments, roles, involvement, sales credit and SF330 state. | [Tool](/guides/tools/customize-tools) |
-| `list-previous-project-experiences` | List one page of previous project experience summaries for a personnel record. | [Tool](/guides/tools/customize-tools) |
-| `list-projects` | List one page of project identities, numbers, locations and status. | [Tool](/guides/tools/customize-tools) |
-| `remove-staff-team-member-from-opportunity` | Remove one staff-team assignment without deleting the personnel or staff role. | [Tool](/guides/tools/customize-tools) |
-| `search-companies` | Find company identities by name, name and address, name and website, external ID, or role ID. | [Tool](/guides/tools/customize-tools) |
-| `search-contact-ids` | Look up contact identifiers by email, business email or legacy ID without relying on the search index. | [Tool](/guides/tools/customize-tools) |
-| `search-contacts` | Find one page of contacts using keywords or Lucene criteria, optionally including deleted records. | [Tool](/guides/tools/customize-tools) |
-| `search-leads` | Find lead IDs using either a lead name or a legacy ID. Returns matching references rather than full lead records and preserves multiple matches. | [Tool](/guides/tools/customize-tools) |
-| `search-opportunity-ids` | Find opportunity IDs by external ID, master opportunity ID, name, or opportunity number. | [Tool](/guides/tools/customize-tools) |
-| `search-personnel-ids` | Find personnel IDs by email address or external ID without assuming uniqueness. | [Tool](/guides/tools/customize-tools) |
-| `search-project-ids` | Find project identifiers by business name or number using exact, starts-with, or contains matching. | [Tool](/guides/tools/customize-tools) |
-| `search-projects` | Find one page of project summaries using a keyword or Lucene query. | [Tool](/guides/tools/customize-tools) |
-| `update-activity-event` | Partially modify an event's subject, notes, schedule, availability, completion state, and draft settings. | [Tool](/guides/tools/customize-tools) |
-| `update-company` | Partially modify a company's profile, hierarchy, monetary values, and custom fields while preserving omitted properties. | [Tool](/guides/tools/customize-tools) |
-| `update-company-address` | Partially modify an existing company address while retaining its identity and omitted values. | [Tool](/guides/tools/customize-tools) |
-| `update-contact` | Partially modify a contact while preserving omitted properties. | [Tool](/guides/tools/customize-tools) |
-| `update-previous-project-experience` | Partially modify a person's previous project experience while preserving omitted writable business values. | [Tool](/guides/tools/customize-tools) |
-| `update-project` | Partially modify a project's profile, leaving omitted fields unchanged. | [Tool](/guides/tools/customize-tools) |
-| `upsert-opportunity-staff-team-member` | Create a staff-team assignment or partially update an existing assignment selected by its assignment ID. | [Tool](/guides/tools/customize-tools) |
+| `create-company` | Create a company in the system | [Tool](/guides/tools/customize-tools) |
+| `create-contact` | Create a contact in the system | [Tool](/guides/tools/customize-tools) |
+| `create-lead` | Create a lead with with information about the federal agency, the name, due date, posted date, solicitation number, naics category or categories, the city, state, country, and description. | [Tool](/guides/tools/customize-tools) |
+| `create-opportunity` | Create an opportunity in the system. Requires a stage that exists in the system. Use the list-stages action to find the appropriate stage. | [Tool](/guides/tools/customize-tools) |
+| `get-company` | Retrieve information about a company | [Tool](/guides/tools/customize-tools) |
+| `get-leads` | Fetch all leads | [Tool](/guides/tools/customize-tools) |
+| `get-schema` | Get the schema of any entity. Useful to know the properties of any object that exists in the system. | [Tool](/guides/tools/customize-tools) |
+| `list-stages` | List all the stages that exist in the system. Use this action to find the correct stage to be able to create an opportunity. | [Tool](/guides/tools/customize-tools) |
+| `update-lead` | Update a lead with any changed information about the federal agency, the name, due date, posted date, solicitation number, naics category or categories, the city, state, country, and description. | [Tool](/guides/tools/customize-tools) |

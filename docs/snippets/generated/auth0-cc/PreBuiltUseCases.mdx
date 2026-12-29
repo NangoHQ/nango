@@ -2,63 +2,86 @@
 
 | Function name | Description | Type |
 | - | - | - |
-| `sync-clients` | Replicated application and SSO integration summaries, excluding credentials. | [Sync](/guides/syncs/sync-functions) |
-| `sync-group-memberships` | Replicated group-to-member references, including user and nested-group members. | [Sync](/guides/syncs/sync-functions) |
-| `sync-groups` | Replicated tenant group metadata, separate from group memberships. | [Sync](/guides/syncs/sync-functions) |
-| `sync-organization-invitations` | Replicated organization invitation metadata, including recipient, roles, and creation and expiration instants. Sensitive invitation URLs are excluded. | [Sync](/guides/syncs/sync-functions) |
-| `sync-organization-member-roles` | Replicated direct role assignments for organization members, excluding group-inherited effective roles. | [Sync](/guides/syncs/sync-functions) |
-| `sync-organization-memberships` | Replicated organization-to-user membership relationships with available member profile fields, excluding role expansion. | [Sync](/guides/syncs/sync-functions) |
-| `sync-organizations` | Replicated organization identity, metadata, entitlement state, and third-party access policy. | [Sync](/guides/syncs/sync-functions) |
-| `sync-resource-servers` | A dataset of tenant API identities, permission definitions, and principal token-policy settings, excluding signing secrets. | [Sync](/guides/syncs/sync-functions) |
-| `sync-roles` | RBAC role metadata in a selected tenant or organization scope, including Auth0-managed system roles when selected. Standard tenant-member administrator roles are excluded. | [Sync](/guides/syncs/sync-functions) |
-| `sync-user-roles` | A dataset of users' direct tenant-context role assignments, with role metadata. Excludes group-derived assignments and organization-member role assignments. | [Sync](/guides/syncs/sync-functions) |
-| `add-organization-member` | Associate one existing tenant user with an organization. | [Tool](/guides/tools/customize-tools) |
-| `add-organization-member-role` | Assign one role directly to a user in one organization. | [Tool](/guides/tools/customize-tools) |
-| `add-permission-to-role` | Grant one existing API permission through a role. | [Tool](/guides/tools/customize-tools) |
-| `add-user-permission` | Assign one permission directly to a user, identified by its resource-server identifier and permission name. | [Tool](/guides/tools/customize-tools) |
-| `add-user-role` | Assign an existing role directly to a user in the context of the whole tenant. | [Tool](/guides/tools/customize-tools) |
-| `create-email-verification-ticket` | Generate a sensitive URL a user can consume to verify an email identity. This does not send email. | [Tool](/guides/tools/customize-tools) |
-| `create-organization` | Create an organization with branding, metadata, access policy, token quota, and up to ten initial enabled connections. | [Tool](/guides/tools/customize-tools) |
-| `create-organization-invitation` | Invite one email address to join an organization, optionally requesting Auth0 to send the invitation email. | [Tool](/guides/tools/customize-tools) |
-| `create-password-change-ticket` | Generate a sensitive URL for a user to start a password-reset flow, without sending email or verifying the user's identity. | [Tool](/guides/tools/customize-tools) |
-| `create-role` | Create a tenant or organization RBAC role without initial permission assignments. | [Tool](/guides/tools/customize-tools) |
-| `create-user` | Create a user in a database or passwordless connection without taking a password as public input. Database users receive an implementation-generated initial password that is never returned. | [Tool](/guides/tools/customize-tools) |
-| `delete-organization` | Permanently delete an organization and disassociate its members without deleting tenant user accounts. | [Tool](/guides/tools/customize-tools) |
-| `delete-organization-invitation` | Delete an organization's invitation without deleting the invitee's user account or an existing membership. | [Tool](/guides/tools/customize-tools) |
-| `delete-role` | Permanently delete a role and remove its assignment from every user who held it. | [Tool](/guides/tools/customize-tools) |
-| `delete-user` | Delete a user by ID. This action cannot be undone. | [Tool](/guides/tools/customize-tools) |
-| `delete-user-sessions` | Delete all Auth0 sessions for one user without deleting the user account. | [Tool](/guides/tools/customize-tools) |
-| `get-client` | Get an application's or SSO integration's configuration without exposing its credentials. | [Tool](/guides/tools/customize-tools) |
-| `get-organization` | Get organization identity, branding, metadata, token quota, and access policy. | [Tool](/guides/tools/customize-tools) |
-| `get-resource-server` | Inspect an API's identity, permissions, and nonsecret token and authorization configuration. | [Tool](/guides/tools/customize-tools) |
-| `get-role` | Get one RBAC role's name, description, scope, and owner. | [Tool](/guides/tools/customize-tools) |
-| `get-user` | Retrieve a user profile and linked identities by known user ID, excluding identity-provider credentials. | [Tool](/guides/tools/customize-tools) |
-| `get-user-blocks` | Inspect a user's brute-force protection blocks, optionally restricted to currently enforced blocks. | [Tool](/guides/tools/customize-tools) |
-| `list-clients` | List one page of applications and SSO integrations, with optional application or organization-grant filters. | [Tool](/guides/tools/customize-tools) |
-| `list-group-members` | List one page of group membership references, retaining user and nested-group member types. | [Tool](/guides/tools/customize-tools) |
-| `list-groups` | List one page of group metadata, optionally filtered by connection, name, external ID, or search text. | [Tool](/guides/tools/customize-tools) |
-| `list-organization-connections` | List one page of connections enabled for an organization and their login and signup policies. | [Tool](/guides/tools/customize-tools) |
-| `list-organization-invitations` | List one page of an organization's invitations with recipients, sensitive links, and expiration instants. | [Tool](/guides/tools/customize-tools) |
-| `list-organization-member-roles` | List one page of roles directly assigned to a user within one organization, excluding group-inherited roles. | [Tool](/guides/tools/customize-tools) |
-| `list-organization-members` | List one page of member profiles belonging to an organization, without expanding role assignments. | [Tool](/guides/tools/customize-tools) |
-| `list-organizations` | List one page of organizations with optional ordering and client-association context. | [Tool](/guides/tools/customize-tools) |
-| `list-resource-servers` | Browse one page of registered APIs, optionally restricted to audience identifiers. | [Tool](/guides/tools/customize-tools) |
-| `list-role-permissions` | List one page of permissions granted by a role, including their API and descriptions. | [Tool](/guides/tools/customize-tools) |
-| `list-role-users` | List one page of users with direct assignments to a role, excluding group-derived assignments. | [Tool](/guides/tools/customize-tools) |
-| `list-roles` | Browse a page of RBAC roles, including organization or Auth0-managed system roles when selected. | [Tool](/guides/tools/customize-tools) |
-| `list-user-groups` | List one page of a user's group memberships with group metadata and membership creation instants. | [Tool](/guides/tools/customize-tools) |
-| `list-user-organizations` | List one page of the user's current organization memberships and organization details. | [Tool](/guides/tools/customize-tools) |
-| `list-user-permissions` | List one page of permissions from direct user assignments and directly assigned roles, excluding group-based role inheritance. | [Tool](/guides/tools/customize-tools) |
-| `list-user-roles` | List one page of direct tenant-context role assignments for a user, excluding organization-member and group-derived assignments. | [Tool](/guides/tools/customize-tools) |
-| `list-user-sessions` | List one page of a user's Auth0 sessions, including lifecycle, device, authentication and delegated-actor details. | [Tool](/guides/tools/customize-tools) |
-| `list-users` | Browse one page of users, optionally using Auth0 query syntax and sorting. Results are best-effort and eventually consistent, not a user replication or authentication source. | [Tool](/guides/tools/customize-tools) |
-| `remove-organization-member` | Remove one user's organization membership without deleting the tenant user account. | [Tool](/guides/tools/customize-tools) |
-| `remove-organization-member-role` | Remove one direct role assignment from one organization member without deleting the role or membership. | [Tool](/guides/tools/customize-tools) |
-| `remove-permission-from-role` | Revoke one API permission grant from a role without deleting the permission definition or role. | [Tool](/guides/tools/customize-tools) |
-| `remove-user-blocks` | Remove all brute-force protection blocks for a user without clearing an administrator-set profile block. | [Tool](/guides/tools/customize-tools) |
-| `remove-user-permission` | Remove one direct permission assignment from a user without changing permission definitions or role grants. | [Tool](/guides/tools/customize-tools) |
-| `remove-user-role` | Remove a direct tenant-context role assignment from a user without deleting the role definition. | [Tool](/guides/tools/customize-tools) |
-| `search-users-by-email` | Find all users returned by the direct case-sensitive email lookup, without returning identity-provider credentials. | [Tool](/guides/tools/customize-tools) |
-| `update-organization` | Partially update organization identity, branding, metadata, quota, and access policy. | [Tool](/guides/tools/customize-tools) |
-| `update-role` | Partially modify a role's name or description without changing its scope, owner, permissions, or users. | [Tool](/guides/tools/customize-tools) |
-| `update-user` | Partially update a user's profile, verification states, administrator block state, or metadata without accepting passwords. | [Tool](/guides/tools/customize-tools) |
+| `add-organization-members` | Add members to an organization in Auth0. | [Tool](/guides/tools/customize-tools) |
+| `assign-organization-member-roles` | Assign roles to an organization member in Auth0. | [Tool](/guides/tools/customize-tools) |
+| `assign-permissions-to-role` | Assign permissions to a role in Auth0. | [Tool](/guides/tools/customize-tools) |
+| `assign-permissions-to-user` | Assign permissions directly to a user in Auth0. | [Tool](/guides/tools/customize-tools) |
+| `assign-roles-to-user` | Assign Auth0 roles to a user. | [Tool](/guides/tools/customize-tools) |
+| `create-client` | Create a client in Auth0. | [Tool](/guides/tools/customize-tools) |
+| `create-connection` | Create a connection in Auth0. | [Tool](/guides/tools/customize-tools) |
+| `create-email-verification-ticket` | Create an Auth0 email verification ticket. | [Tool](/guides/tools/customize-tools) |
+| `create-export-users-job` | Start a bulk user export job in Auth0. | [Tool](/guides/tools/customize-tools) |
+| `create-organization-connection` | Enable a connection for an organization in Auth0. | [Tool](/guides/tools/customize-tools) |
+| `create-organization` | Create a organization in Auth0. | [Tool](/guides/tools/customize-tools) |
+| `create-password-change-ticket` | Create an Auth0 password change ticket. | [Tool](/guides/tools/customize-tools) |
+| `create-resource-server` | Create an API resource server in Auth0. | [Tool](/guides/tools/customize-tools) |
+| `create-role` | Create a role in Auth0. | [Tool](/guides/tools/customize-tools) |
+| `create-user` | Create a user in Auth0. | [Tool](/guides/tools/customize-tools) |
+| `delete-client` | Delete a client in Auth0. | [Tool](/guides/tools/customize-tools) |
+| `delete-connection` | Delete a connection in Auth0. | [Tool](/guides/tools/customize-tools) |
+| `delete-organization-connection` | Remove an enabled connection from an organization in Auth0. | [Tool](/guides/tools/customize-tools) |
+| `delete-organization-invitation` | Delete a pending invitation to an organization in Auth0. | [Tool](/guides/tools/customize-tools) |
+| `delete-organization` | Delete or archive an organization in Auth0. | [Tool](/guides/tools/customize-tools) |
+| `delete-resource-server` | Delete an API resource server in Auth0. | [Tool](/guides/tools/customize-tools) |
+| `delete-role` | Delete or archive a role in Auth0. | [Tool](/guides/tools/customize-tools) |
+| `delete-user-authenticators` | Delete all MFA authenticators enrolled by a user in Auth0 | [Tool](/guides/tools/customize-tools) |
+| `delete-user-refresh-tokens` | Revoke all refresh tokens for a user in Auth0 | [Tool](/guides/tools/customize-tools) |
+| `delete-user-sessions` | Revoke all active sessions for a user in Auth0. | [Tool](/guides/tools/customize-tools) |
+| `delete-user` | Delete or archive a user in Auth0 | [Tool](/guides/tools/customize-tools) |
+| `get-client` | Retrieve a single client from Auth0. | [Tool](/guides/tools/customize-tools) |
+| `get-connection` | Retrieve a single connection from Auth0. | [Tool](/guides/tools/customize-tools) |
+| `get-job-errors` | Retrieve the error details for a completed import job in Auth0. | [Tool](/guides/tools/customize-tools) |
+| `get-job` | Retrieve the status and result of a background job in Auth0. | [Tool](/guides/tools/customize-tools) |
+| `get-log-entry` | Retrieve a single log entry from Auth0. | [Tool](/guides/tools/customize-tools) |
+| `get-organization-by-name` | Retrieve an organization by its name from Auth0. | [Tool](/guides/tools/customize-tools) |
+| `get-organization` | Retrieve a single organization from Auth0. | [Tool](/guides/tools/customize-tools) |
+| `get-resource-server` | Retrieve a single API resource server from Auth0. | [Tool](/guides/tools/customize-tools) |
+| `get-role` | Retrieve a single role from Auth0. | [Tool](/guides/tools/customize-tools) |
+| `get-user-blocks` | Get blocked-for IPs for a user in Auth0. | [Tool](/guides/tools/customize-tools) |
+| `get-user-grants` | Get the grants associated with a user in Auth0. | [Tool](/guides/tools/customize-tools) |
+| `get-user-permissions` | Get the permissions assigned to a user in Auth0. | [Tool](/guides/tools/customize-tools) |
+| `get-user-roles` | Get the roles assigned to a user in Auth0. | [Tool](/guides/tools/customize-tools) |
+| `get-user` | Retrieve a single user from Auth0. | [Tool](/guides/tools/customize-tools) |
+| `invite-organization-member` | Create an invitation to join an organization in Auth0. | [Tool](/guides/tools/customize-tools) |
+| `link-user-account` | Link a secondary user account to a primary account in Auth0. | [Tool](/guides/tools/customize-tools) |
+| `list-clients` | List clients from Auth0. | [Tool](/guides/tools/customize-tools) |
+| `list-connections` | List connections from Auth0. | [Tool](/guides/tools/customize-tools) |
+| `list-log-entries` | List log entries from Auth0. | [Tool](/guides/tools/customize-tools) |
+| `list-organization-connections` | List the enabled connections for an organization in Auth0. | [Tool](/guides/tools/customize-tools) |
+| `list-organization-invitations` | List pending invitations for an organization in Auth0. | [Tool](/guides/tools/customize-tools) |
+| `list-organization-member-roles` | List the roles assigned to an organization member in Auth0. | [Tool](/guides/tools/customize-tools) |
+| `list-organization-members` | List members of an organization in Auth0. | [Tool](/guides/tools/customize-tools) |
+| `list-organizations` | List organizations from Auth0. | [Tool](/guides/tools/customize-tools) |
+| `list-resource-servers` | List API resource servers in Auth0. | [Tool](/guides/tools/customize-tools) |
+| `list-role-permissions` | List the permissions associated with a role in Auth0. | [Tool](/guides/tools/customize-tools) |
+| `list-roles` | List roles from Auth0. | [Tool](/guides/tools/customize-tools) |
+| `list-user-authenticators` | List the MFA authenticators enrolled by a user in Auth0. | [Tool](/guides/tools/customize-tools) |
+| `list-user-refresh-tokens` | List refresh tokens issued to a user in Auth0. | [Tool](/guides/tools/customize-tools) |
+| `list-user-sessions` | List active sessions for a user in Auth0. | [Tool](/guides/tools/customize-tools) |
+| `list-users` | List users from Auth0. | [Tool](/guides/tools/customize-tools) |
+| `remove-organization-member-roles` | Remove roles from an organization member in Auth0 | [Tool](/guides/tools/customize-tools) |
+| `remove-organization-members` | Remove members from an organization in Auth0. | [Tool](/guides/tools/customize-tools) |
+| `remove-permissions-from-role` | Remove permissions from a role in Auth0. | [Tool](/guides/tools/customize-tools) |
+| `remove-permissions-from-user` | Remove permissions from a user in Auth0. | [Tool](/guides/tools/customize-tools) |
+| `remove-roles-from-user` | Remove Auth0 roles from a user. | [Tool](/guides/tools/customize-tools) |
+| `send-verification-email` | Send a verification email to a user in Auth0. | [Tool](/guides/tools/customize-tools) |
+| `unblock-user` | Unblock a user that was blocked due to anomaly detection in Auth0. | [Tool](/guides/tools/customize-tools) |
+| `unlink-user-account` | Unlink a secondary user identity from a primary account in Auth0 | [Tool](/guides/tools/customize-tools) |
+| `update-client` | Update a client in Auth0. | [Tool](/guides/tools/customize-tools) |
+| `update-connection` | Update a connection in Auth0. | [Tool](/guides/tools/customize-tools) |
+| `update-organization-connection` | Update an enabled connection for an organization in Auth0. | [Tool](/guides/tools/customize-tools) |
+| `update-organization` | Update an organization in Auth0. | [Tool](/guides/tools/customize-tools) |
+| `update-resource-server` | Update an API resource server in Auth0. | [Tool](/guides/tools/customize-tools) |
+| `update-role` | Update a role in Auth0. | [Tool](/guides/tools/customize-tools) |
+| `update-user` | Update a user in Auth0. | [Tool](/guides/tools/customize-tools) |
+| `clients` | Sync clients from Auth0 | [Sync](/guides/syncs/sync-functions) |
+| `connections` | Sync connections from Auth0. | [Sync](/guides/syncs/sync-functions) |
+| `grants` | Sync OAuth grants from Auth0. | [Sync](/guides/syncs/sync-functions) |
+| `log-entries` | Sync log entries from Auth0 | [Sync](/guides/syncs/sync-functions) |
+| `organization-members` | Sync members across all organizations from Auth0 | [Sync](/guides/syncs/sync-functions) |
+| `organizations` | Sync organizations from Auth0. | [Sync](/guides/syncs/sync-functions) |
+| `resource-servers` | Sync API resource servers from Auth0 | [Sync](/guides/syncs/sync-functions) |
+| `role-permissions` | Sync permissions associated with each role from Auth0. | [Sync](/guides/syncs/sync-functions) |
+| `roles` | Sync roles from Auth0. | [Sync](/guides/syncs/sync-functions) |
+| `user-blocks` | Sync blocked-IP records for users from Auth0. | [Sync](/guides/syncs/sync-functions) |
+| `users` | Sync users from Auth0. | [Sync](/guides/syncs/sync-functions) |

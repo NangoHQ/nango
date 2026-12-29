@@ -84,7 +84,7 @@ describe('audit middleware — live-stack contract', () => {
         it('public (apiAuth + can): a scope the key does not hold', async () => {
             const { account, env, apiKey } = await seeders.seedAccountEnvAndUser({ plan: { has_audit_trail_control_plane: true } });
             // Restrict the key so can('environment:connections:update') rejects with 403 first.
-            (await customerKeyService.updateApiKeyScopes(db.knex, apiKey.id, ['environment:integrations:list'], env.id)).unwrap();
+            (await customerKeyService.updateApiKey(db.knex, apiKey.id, { scopes: ['environment:integrations:list'] }, env.id)).unwrap();
 
             const res = await api.fetch('/connections/:connectionId', {
                 method: 'PATCH',
@@ -865,7 +865,7 @@ describe('audit middleware — live-stack contract', () => {
 
         it('records a denial from the scope check, naming the connection from the path', async () => {
             const { account, env, apiKey, connection } = await seedConnection();
-            (await customerKeyService.updateApiKeyScopes(db.knex, apiKey.id, ['environment:integrations:list'], env.id)).unwrap();
+            (await customerKeyService.updateApiKey(db.knex, apiKey.id, { scopes: ['environment:integrations:list'] }, env.id)).unwrap();
 
             const res = await api.fetch('/connection/:connectionId', {
                 method: 'GET',

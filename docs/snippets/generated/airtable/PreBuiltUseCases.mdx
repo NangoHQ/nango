@@ -2,47 +2,40 @@
 
 | Function name | Description | Type |
 | - | - | - |
-| `sync-bases` | Make accessible base identities, display names, and connection-user permission levels available as records. | [Sync](/guides/syncs/sync-functions) |
-| `sync-block-installations` | Make block installation identities, state, block references, and creation metadata available for selected bases. | [Sync](/guides/syncs/sync-functions) |
-| `sync-comments` | Make comments and threaded replies for selected records available with authors, readable text, mentions, reactions, and attachment metadata. | [Sync](/guides/syncs/sync-functions) |
-| `sync-interfaces` | Interface identity, creation and first-publication metadata from configured bases. | [Sync](/guides/syncs/sync-functions) |
-| `sync-table-schemas` | Make table identities, field and view definitions, and date-dependency configuration available for selected bases. | [Sync](/guides/syncs/sync-functions) |
-| `sync-views` | View metadata across bases accessible to the connection, including personal-view ownership and visible grid field IDs when available. The connected user must have at least Base read-only access to the source bases. | [Sync](/guides/syncs/sync-functions) |
-| `batch-create-records` | Create up to ten records in one table using Airtable's native multiple-record operation. | [Tool](/guides/tools/customize-tools) |
-| `batch-delete-records` | Delete up to ten records from a single table using native batch deletion, without a recovery guarantee. | [Tool](/guides/tools/customize-tools) |
-| `batch-update-records` | Partially update or destructively replace cell values on up to ten existing records in one table. | [Tool](/guides/tools/customize-tools) |
-| `batch-upsert-records` | Create or update up to ten records in one table using a shared external-key definition and native upsert behavior. | [Tool](/guides/tools/customize-tools) |
-| `create-base` | Create a base with initial tables and fields in a workspace. Requires workspace creator authority. | [Tool](/guides/tools/customize-tools) |
-| `create-comment` | Create a top-level record comment as the connected user, with optional inline user, group, or app-agent mentions. | [Tool](/guides/tools/customize-tools) |
-| `create-field` | Create a table field with a chosen field type and typed configuration, returning its resulting schema. | [Tool](/guides/tools/customize-tools) |
-| `create-record` | Create one record in a table and return its cells, including computed fields returned by Airtable. | [Tool](/guides/tools/customize-tools) |
-| `create-table` | Create a table with an ordered writable field schema and a default grid view. | [Tool](/guides/tools/customize-tools) |
-| `delete-comment` | Delete a record comment. Ordinary users can delete only their own comments; enterprise administrators can delete any comment. | [Tool](/guides/tools/customize-tools) |
-| `delete-record` | Delete a record from a table; recovery is not guaranteed by this API contract. | [Tool](/guides/tools/customize-tools) |
-| `delete-webhook` | Delete an existing webhook registration, stopping its future notifications and payload generation. | [Tool](/guides/tools/customize-tools) |
-| `disable-webhook-notifications` | Stop pings for an existing webhook without deleting it or disabling payload generation. | [Tool](/guides/tools/customize-tools) |
-| `get-base` | Get a base's identity, workspace, permission level, and optional collaborators, outstanding invites, interfaces, and package installations. | [Tool](/guides/tools/customize-tools) |
-| `get-base-schema` | Get a base's tables, fields, views, and available date-dependency settings. | [Tool](/guides/tools/customize-tools) |
-| `get-current-user` | Get the connection owner's Airtable user ID, granted OAuth scopes and email when available. | [Tool](/guides/tools/customize-tools) |
-| `get-interface` | Get interface metadata and optional current collaborators and outstanding invitations. | [Tool](/guides/tools/customize-tools) |
-| `get-record` | Get one record by ID within a base, using the supplied table as Airtable's initial lookup location. | [Tool](/guides/tools/customize-tools) |
-| `get-view` | Get one view's metadata and optionally its visible grid field IDs. | [Tool](/guides/tools/customize-tools) |
-| `get-workspace` | Get a workspace's identity, contained base IDs and sharing restrictions, optionally including explicit collaborator grants and outstanding invitations. | [Tool](/guides/tools/customize-tools) |
-| `list-bases` | List one page of bases accessible to the connection, including its user's permission level. | [Tool](/guides/tools/customize-tools) |
-| `list-block-installations` | List a base's extension block installations, including their enabled state and creation metadata. | [Tool](/guides/tools/customize-tools) |
-| `list-comments` | List one page of a record's comments and threaded replies, including author, mentions, reactions, and attachment metadata. | [Tool](/guides/tools/customize-tools) |
-| `list-interface-collaborators` | List current individual and group collaborator grants for one interface, retaining inherited access sources. | [Tool](/guides/tools/customize-tools) |
-| `list-interface-invites` | List outstanding single-use and multi-use invitations for an interface. | [Tool](/guides/tools/customize-tools) |
-| `list-interfaces` | List interface identities, names, and creation and first-publication information for a base. | [Tool](/guides/tools/customize-tools) |
-| `list-records` | Return one page of records from a table, optionally filtered by a view and formula, sorted, projected, or formatted for display. | [Tool](/guides/tools/customize-tools) |
-| `list-views` | List view metadata in a base, optionally including visible grid field IDs. | [Tool](/guides/tools/customize-tools) |
-| `list-webhooks` | Inspect existing webhook registrations, status, delivery diagnostics and specifications without creating or renewing them. | [Tool](/guides/tools/customize-tools) |
-| `list-workspace-collaborators` | List direct individual and group grants on a workspace, excluding base-only grants and indirect group members. | [Tool](/guides/tools/customize-tools) |
-| `list-workspace-invites` | List outstanding invitations that grant workspace access, excluding invitations to individual bases. | [Tool](/guides/tools/customize-tools) |
-| `reply-to-comment` | Create a threaded reply to a record comment as the connected user, with optional inline mentions. | [Tool](/guides/tools/customize-tools) |
-| `update-comment` | Replace the text of a comment created by the connected user, preserving its identity and thread context. | [Tool](/guides/tools/customize-tools) |
-| `update-field` | Partially update an existing field's name, description or type-specific options without changing its field type. | [Tool](/guides/tools/customize-tools) |
-| `update-record` | Partially modify a record, or replace its cell values and clear omitted cells while retaining its identity. | [Tool](/guides/tools/customize-tools) |
-| `update-table` | Partially update a table's name, description, or complete date dependency configuration. | [Tool](/guides/tools/customize-tools) |
-| `upload-attachment` | Upload a file directly to an existing record's attachment field. Requires base editor access. | [Tool](/guides/tools/customize-tools) |
-| `upsert-record` | Create or update one record by matching one to three supported external-key fields within a table. | [Tool](/guides/tools/customize-tools) |
+| `batch-create-records` | Create multiple Airtable records in one request. | [Tool](/guides/tools/customize-tools) |
+| `batch-delete-records` | Delete multiple Airtable records by record ID. | [Tool](/guides/tools/customize-tools) |
+| `batch-replace-records` | Replace multiple Airtable records in one request. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-records` | Update multiple Airtable records in one request. | [Tool](/guides/tools/customize-tools) |
+| `create-base` | Create a new Airtable base in a workspace. | [Tool](/guides/tools/customize-tools) |
+| `create-comment` | Create a comment on an Airtable record. | [Tool](/guides/tools/customize-tools) |
+| `create-field` | Create a new field on an Airtable table. | [Tool](/guides/tools/customize-tools) |
+| `create-record` | Create a single Airtable record in a table. | [Tool](/guides/tools/customize-tools) |
+| `create-table` | Create a new table in an Airtable base | [Tool](/guides/tools/customize-tools) |
+| `create-webhook` | Create an Airtable webhook on a base. | [Tool](/guides/tools/customize-tools) |
+| `delete-comment` | Delete a comment from an Airtable record. | [Tool](/guides/tools/customize-tools) |
+| `delete-record` | Delete a single Airtable record by record ID. | [Tool](/guides/tools/customize-tools) |
+| `delete-webhook` | Delete an Airtable webhook from a base. | [Tool](/guides/tools/customize-tools) |
+| `get-base-collaborators` | Retrieve collaborators and permissions for an Airtable base. | [Tool](/guides/tools/customize-tools) |
+| `get-base-schema` | Retrieve Airtable base schema metadata including tables and fields. | [Tool](/guides/tools/customize-tools) |
+| `get-record` | Retrieve a single Airtable record by record ID. | [Tool](/guides/tools/customize-tools) |
+| `get-user-info` | Retrieve information about the authenticated Airtable user and scopes. | [Tool](/guides/tools/customize-tools) |
+| `list-bases` | List Airtable bases accessible to the authenticated user. | [Tool](/guides/tools/customize-tools) |
+| `list-comments` | List comments on an Airtable record. | [Tool](/guides/tools/customize-tools) |
+| `list-records` | List Airtable records from a table with view, filter, and pagination options. | [Tool](/guides/tools/customize-tools) |
+| `list-views` | List views available in an Airtable base. | [Tool](/guides/tools/customize-tools) |
+| `list-webhook-payloads` | List delivered payload batches for an Airtable webhook. | [Tool](/guides/tools/customize-tools) |
+| `list-webhooks` | List webhooks configured on an Airtable base. | [Tool](/guides/tools/customize-tools) |
+| `refresh-webhook` | Refresh an Airtable webhook expiration before it expires. | [Tool](/guides/tools/customize-tools) |
+| `replace-record` | Replace a single Airtable record. | [Tool](/guides/tools/customize-tools) |
+| `set-webhook-notifications` | Enable or disable notifications for an Airtable webhook. | [Tool](/guides/tools/customize-tools) |
+| `update-comment` | Update a comment on an Airtable record. | [Tool](/guides/tools/customize-tools) |
+| `update-field` | Update metadata for an Airtable field. | [Tool](/guides/tools/customize-tools) |
+| `update-record` | Update fields on a single Airtable record. | [Tool](/guides/tools/customize-tools) |
+| `update-table` | Update metadata for an Airtable table. | [Tool](/guides/tools/customize-tools) |
+| `upload-attachment` | Upload an attachment into a record's attachment field. | [Tool](/guides/tools/customize-tools) |
+| `upsert-records` | Update or insert Airtable records using performUpsert match fields. | [Tool](/guides/tools/customize-tools) |
+| `bases` | Sync Airtable bases visible to the authenticated user. | [Sync](/guides/syncs/sync-functions) |
+| `records` | Sync Airtable records for a specific base and table. | [Sync](/guides/syncs/sync-functions) |
+| `tables` | Sync Airtable table schemas across bases in scope. | [Sync](/guides/syncs/sync-functions) |
+| `views` | Sync Airtable views for bases and tables in scope. | [Sync](/guides/syncs/sync-functions) |
+| `webhooks` | Sync Airtable webhooks configured on bases in scope | [Sync](/guides/syncs/sync-functions) |

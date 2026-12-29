@@ -2,57 +2,43 @@
 
 | Function name | Description | Type |
 | - | - | - |
-| `sync-connections` | Make SSO connection identities, organization references, provider types, lifecycle states, domains, and timestamps available as records. | [Sync](/guides/syncs/sync-functions) |
-| `sync-directories` | Make directory identities, organization references, provider types, connection states, aggregate counts, and timestamps available as records. | [Sync](/guides/syncs/sync-functions) |
-| `sync-directory-groups` | Directory groups across the connected environment's directories, including external identities, organization references, names, provider attributes, and timestamps. Records describe groups, not their memberships. | [Sync](/guides/syncs/sync-functions) |
-| `sync-directory-users` | Directory users across the connected environment’s directories, with WorkOS and provider identities, names, primary email, lifecycle state, roles, mapped attributes, and timestamps. Records do not represent group memberships. | [Sync](/guides/syncs/sync-functions) |
-| `sync-events` | Make selected WorkOS environment events available with event-specific payloads, optional context, and creation instants. | [Sync](/guides/syncs/sync-functions) |
-| `sync-invitations` | Invitation recipients, organization and role context, lifecycle states, and lifecycle timestamps, without acceptance secrets. | [Sync](/guides/syncs/sync-functions) |
-| `sync-organization-domains` | Organization domain records with parent organization IDs, verification state, and available DNS verification material. | [Sync](/guides/syncs/sync-functions) |
-| `sync-organization-memberships` | Organization membership records for a configured user or organization, including lifecycle status, assigned roles, directory management, and member identity summaries. | [Sync](/guides/syncs/sync-functions) |
-| `sync-organizations` | Organization records with domain associations, metadata, external identifiers, and lifecycle timestamps. | [Sync](/guides/syncs/sync-functions) |
-| `sync-users` | Make the connected environment's user profiles available as replicated records, including verification state, external identifiers, locale, and application metadata. | [Sync](/guides/syncs/sync-functions) |
-| `check-authorization` | Determine whether an organization membership has a specific permission on a resource. | [Tool](/guides/tools/customize-tools) |
-| `create-audit-log-event` | Record an organization's Audit Log event with actor, targets, occurrence time, context, and optional metadata. | [Tool](/guides/tools/customize-tools) |
-| `create-audit-log-export` | Create an asynchronous CSV export request for one organization's Audit Log events in a time range, with optional action, actor, and target-type filters. | [Tool](/guides/tools/customize-tools) |
-| `create-magic-auth-code` | Create a short-lived one-time Magic Auth code for an email address, with optional Radar request context. | [Tool](/guides/tools/customize-tools) |
-| `create-organization` | Create an organization with optional domain associations, metadata, and an external identifier. | [Tool](/guides/tools/customize-tools) |
-| `create-organization-domain` | Create an organization's domain record and return its verification state and available DNS verification material. | [Tool](/guides/tools/customize-tools) |
-| `create-organization-membership` | Create an active membership for an existing user and organization, or reactivate a matching inactive membership with the requested roles. | [Tool](/guides/tools/customize-tools) |
-| `create-password-reset` | Create a one-time password reset token and recovery URL for an application user identified by email. | [Tool](/guides/tools/customize-tools) |
-| `create-portal-link` | Generate an ephemeral Admin Portal link for an organization, with optional intent, IT contacts, and external-user association. | [Tool](/guides/tools/customize-tools) |
-| `create-user` | Create an application user with profile information and optional Radar request context, without accepting passwords or password hashes. | [Tool](/guides/tools/customize-tools) |
-| `deactivate-organization-membership` | Deactivate an active organization membership while retaining its record for later reactivation. | [Tool](/guides/tools/customize-tools) |
-| `delete-organization` | Permanently delete an organization in the connection's environment. This cannot be undone. | [Tool](/guides/tools/customize-tools) |
-| `delete-organization-membership` | Permanently delete an organization membership. This cannot be undone. | [Tool](/guides/tools/customize-tools) |
-| `delete-user` | Permanently delete an application user in the connected environment. This cannot be undone. | [Tool](/guides/tools/customize-tools) |
-| `get-audit-log-export` | Get an Audit Log export's current state and, when ready, a temporary CSV download URL. | [Tool](/guides/tools/customize-tools) |
-| `get-connection` | Get one SSO connection's identity, provider, state, domains, and timestamps. | [Tool](/guides/tools/customize-tools) |
-| `get-directory` | Get a directory's provider type, connection state, organization reference, and available aggregate counts. | [Tool](/guides/tools/customize-tools) |
-| `get-invitation` | Get an invitation by its identifier, including recipient, organization context, lifecycle, and acceptance link. | [Tool](/guides/tools/customize-tools) |
-| `get-organization` | Get an organization's details and associated domains by its WorkOS identifier. | [Tool](/guides/tools/customize-tools) |
-| `get-organization-by-external-id` | Resolve an organization and its details using the identifier stored from your own system. | [Tool](/guides/tools/customize-tools) |
-| `get-organization-membership` | Get a membership's lifecycle status, assigned roles, directory ownership, identity summary, and IdP attributes. | [Tool](/guides/tools/customize-tools) |
-| `get-user` | Get a user profile by its WorkOS identifier or application-assigned external identifier. | [Tool](/guides/tools/customize-tools) |
-| `list-connections` | List one page of SSO connections, optionally filtering by organization, domain, provider type, or name text. | [Tool](/guides/tools/customize-tools) |
-| `list-directories` | List one page of directories with optional organization, domain, and name-text filters. | [Tool](/guides/tools/customize-tools) |
-| `list-directory-groups` | List one page of groups in a directory, optionally restricted to groups a directory user belongs to. | [Tool](/guides/tools/customize-tools) |
-| `list-directory-users` | List one page of users in a directory, optionally filtered by group membership, primary email, or external provider identifier. | [Tool](/guides/tools/customize-tools) |
-| `list-events` | List one page of environment events by event types, optional organization, and creation-time bounds. | [Tool](/guides/tools/customize-tools) |
-| `list-invitations` | List one page of invitations with optional recipient email and organization filters. | [Tool](/guides/tools/customize-tools) |
-| `list-organization-domains` | List the domain records associated with one organization, including available DNS verification information. | [Tool](/guides/tools/customize-tools) |
-| `list-organization-memberships` | List one page of memberships for a user or organization, with lifecycle-status filtering. | [Tool](/guides/tools/customize-tools) |
-| `list-organization-roles` | List environment and custom roles applicable to an organization in WorkOS priority order. | [Tool](/guides/tools/customize-tools) |
-| `list-organizations` | List one page of organizations, optionally matching names or associated domains. | [Tool](/guides/tools/customize-tools) |
-| `list-user-authentication-factors` | List one page of an AuthKit user's authentication factor metadata without enrollment secrets. | [Tool](/guides/tools/customize-tools) |
-| `list-user-sessions` | List one page of the sessions WorkOS exposes for a user, including device, authentication, and impersonation context. | [Tool](/guides/tools/customize-tools) |
-| `list-users` | List one page of user profiles, optionally restricted by email and organization membership. | [Tool](/guides/tools/customize-tools) |
-| `reactivate-organization-membership` | Reactivate an inactive organization membership while retaining its existing roles and identity. | [Tool](/guides/tools/customize-tools) |
-| `resend-invitation` | Send another email for an existing pending invitation. | [Tool](/guides/tools/customize-tools) |
-| `revoke-invitation` | Revoke an invitation so it can no longer be used as a pending invitation. | [Tool](/guides/tools/customize-tools) |
-| `revoke-session` | Revoke one AuthKit user session by its identifier, without using a browser logout flow. | [Tool](/guides/tools/customize-tools) |
-| `send-invitation` | Send an invitation email, optionally inviting the recipient into an organization with a role. | [Tool](/guides/tools/customize-tools) |
-| `update-organization` | Partially modify an organization's name, metadata entries, external identifier, Stripe association, or domain associations. | [Tool](/guides/tools/customize-tools) |
-| `update-organization-membership` | Replace an existing organization membership's assigned roles without changing its user, organization, or lifecycle status. | [Tool](/guides/tools/customize-tools) |
-| `update-user` | Partially modify a user's profile, email, verification state, external identifier, locale, or metadata without accepting credential secrets. | [Tool](/guides/tools/customize-tools) |
-| `verify-organization-domain` | Initiate verification of an organization domain and return its current state without waiting for completion. | [Tool](/guides/tools/customize-tools) |
+| `create-connection` | Create a WorkOS SSO connection. | [Tool](/guides/tools/customize-tools) |
+| `create-invitation` | Create a WorkOS user invitation. | [Tool](/guides/tools/customize-tools) |
+| `create-organization-domain` | Create a WorkOS organization domain. | [Tool](/guides/tools/customize-tools) |
+| `create-organization-membership` | Create a WorkOS organization membership. | [Tool](/guides/tools/customize-tools) |
+| `create-organization` | Create an organization in WorkOS. | [Tool](/guides/tools/customize-tools) |
+| `create-user` | Create a user in WorkOS User Management. | [Tool](/guides/tools/customize-tools) |
+| `deactivate-organization-membership` | Deactivate a WorkOS organization membership. | [Tool](/guides/tools/customize-tools) |
+| `delete-connection` | Delete a WorkOS SSO connection. | [Tool](/guides/tools/customize-tools) |
+| `delete-directory` | Delete a WorkOS directory. | [Tool](/guides/tools/customize-tools) |
+| `delete-organization-domain` | Delete a WorkOS organization domain. | [Tool](/guides/tools/customize-tools) |
+| `delete-organization-membership` | Delete a WorkOS organization membership. | [Tool](/guides/tools/customize-tools) |
+| `delete-organization` | Permanently delete a WorkOS organization. | [Tool](/guides/tools/customize-tools) |
+| `delete-user` | Permanently delete a WorkOS user. | [Tool](/guides/tools/customize-tools) |
+| `get-connection` | Get a WorkOS SSO connection. | [Tool](/guides/tools/customize-tools) |
+| `get-directory-group` | Get a WorkOS directory group. | [Tool](/guides/tools/customize-tools) |
+| `get-directory-user` | Get a WorkOS directory user. | [Tool](/guides/tools/customize-tools) |
+| `get-directory` | Get a WorkOS directory. | [Tool](/guides/tools/customize-tools) |
+| `get-invitation` | Get a WorkOS user invitation. | [Tool](/guides/tools/customize-tools) |
+| `get-organization-domain` | Get a WorkOS organization domain. | [Tool](/guides/tools/customize-tools) |
+| `get-organization-membership` | Get a WorkOS organization membership. | [Tool](/guides/tools/customize-tools) |
+| `get-organization` | Retrieve a WorkOS organization by ID. | [Tool](/guides/tools/customize-tools) |
+| `get-user` | Retrieve a WorkOS user by ID. | [Tool](/guides/tools/customize-tools) |
+| `list-connections` | List WorkOS SSO connections. | [Tool](/guides/tools/customize-tools) |
+| `list-directories` | List WorkOS directories. | [Tool](/guides/tools/customize-tools) |
+| `list-directory-groups` | List directory groups from WorkOS Directory Sync. | [Tool](/guides/tools/customize-tools) |
+| `list-directory-users` | List directory users from WorkOS Directory Sync. | [Tool](/guides/tools/customize-tools) |
+| `list-events` | List WorkOS events. | [Tool](/guides/tools/customize-tools) |
+| `list-invitations` | List WorkOS user invitations. | [Tool](/guides/tools/customize-tools) |
+| `list-organization-membership-groups` | List groups assigned to a WorkOS organization membership. | [Tool](/guides/tools/customize-tools) |
+| `list-organization-memberships` | List WorkOS organization memberships. | [Tool](/guides/tools/customize-tools) |
+| `list-organizations` | List organizations from WorkOS. | [Tool](/guides/tools/customize-tools) |
+| `list-users` | List users from WorkOS User Management. | [Tool](/guides/tools/customize-tools) |
+| `reactivate-organization-membership` | Reactivate a WorkOS organization membership. | [Tool](/guides/tools/customize-tools) |
+| `resend-invitation` | Resend a WorkOS user invitation. | [Tool](/guides/tools/customize-tools) |
+| `revoke-invitation` | Revoke a WorkOS user invitation. | [Tool](/guides/tools/customize-tools) |
+| `update-connection` | Update a WorkOS SSO connection. | [Tool](/guides/tools/customize-tools) |
+| `update-organization-membership` | Update roles for a WorkOS organization membership. | [Tool](/guides/tools/customize-tools) |
+| `update-organization` | Update a WorkOS organization. | [Tool](/guides/tools/customize-tools) |
+| `update-user` | Update a WorkOS user. | [Tool](/guides/tools/customize-tools) |
+| `verify-organization-domain` | Verify a WorkOS organization domain. | [Tool](/guides/tools/customize-tools) |

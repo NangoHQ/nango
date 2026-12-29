@@ -18,7 +18,7 @@
         "@openfeature/core": "1.9.1",
         "@openfeature/server-sdk": "1.18.0",
         "http-cache-semantics": "4.3.0",
-        "unleash-client": "6.11.0"
+        "unleash-client": "6.12.1"
     },
     "devDependencies": {
         "rimraf": "6.1.3",

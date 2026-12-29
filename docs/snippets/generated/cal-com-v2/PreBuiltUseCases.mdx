@@ -2,62 +2,38 @@
 
 | Function name | Description | Type |
 | - | - | - |
-| `sync-booking-attendees` | Make visible booking attendee identities and contact preferences available with their parent booking UID and recorded absence. | [Sync](/guides/syncs/sync-functions) |
-| `sync-bookings` | Make visible booking occurrences available with lifecycle, meeting times, event-type references, recurrence identity and visible attendee seat states. | [Sync](/guides/syncs/sync-functions) |
-| `sync-event-types` | Make the connected user's event-type catalog available with booking links, duration choices, visibility, schedule references, recurrence, seat capacity and visible booking questions. | [Sync](/guides/syncs/sync-functions) |
-| `sync-organization-bookings` | Organization booking identities, times, status, recurring-series references, answers, and attendee seat lifecycle records. Managed-organization owner bookings can be excluded by the provider. | [Sync](/guides/syncs/sync-functions) |
-| `sync-organization-users` | Accessible account identities and organization-specific profiles for one configured organization. | [Sync](/guides/syncs/sync-functions) |
-| `sync-schedules` | Availability schedules of the API key's owning account, with weekly local intervals, date-specific overrides and default selection. | [Sync](/guides/syncs/sync-functions) |
-| `sync-team-bookings` | Readable bookings for teams available to the connection, retaining recurring-series references, attendees, hosts, seat states, booking responses and rescheduling context. | [Sync](/guides/syncs/sync-functions) |
-| `sync-team-event-types` | Visible team event-type records for teams available to the connection, including booking links, durations, scheduling models and host allocations. Hidden records remain subject to provider authority. | [Sync](/guides/syncs/sync-functions) |
-| `sync-team-memberships` | Readable team memberships for teams available to the connection, including member profiles, roles, acceptance and impersonation restrictions. | [Sync](/guides/syncs/sync-functions) |
-| `sync-teams` | Team and organization profiles available to the connection, including branding, privacy and calendar-presentation settings. | [Sync](/guides/syncs/sync-functions) |
-| `add-attendee-to-booking` | Add one attendee to a non-seated booking, updating connected calendar events and notifying the new attendee. | [Tool](/guides/tools/customize-tools) |
-| `add-guest-to-booking` | Add one guest to a non-seated booking and trigger its configured guest notifications. | [Tool](/guides/tools/customize-tools) |
-| `add-member-to-team` | Create a team membership for an existing user with explicit role, acceptance and impersonation choices, subject to organization membership restrictions. | [Tool](/guides/tools/customize-tools) |
-| `cancel-booking` | Cancel an occurrence, all seats as an authorized host, or a non-seated recurring series. | [Tool](/guides/tools/customize-tools) |
-| `create-booking` | Book an event type, including a seat or recurring occurrences, or arrange a dynamic group meeting. Team event types can also create instant meetings. | [Tool](/guides/tools/customize-tools) |
-| `create-event-type` | Create a personal event type with a booking link, duration choices, recurrence, seats, locations, booking questions, and scheduling policies. | [Tool](/guides/tools/customize-tools) |
-| `create-out-of-office-entry` | Create an absence period for the API key owner, optionally recording notes, a reason and a covering account. | [Tool](/guides/tools/customize-tools) |
-| `create-schedule` | Create an availability schedule for the API key's owning user, optionally making it the default. | [Tool](/guides/tools/customize-tools) |
-| `create-slot-reservation` | Temporarily hold an event-type slot so others cannot book it during the reservation period; this does not create a booking. | [Tool](/guides/tools/customize-tools) |
-| `create-team-event-type` | Create a collective, round-robin or managed team event type with explicit meeting duration and optional host allocation. | [Tool](/guides/tools/customize-tools) |
-| `delete-event-type` | Delete an event type by its numeric identifier. Recoverability and effects on existing bookings are not documented. | [Tool](/guides/tools/customize-tools) |
-| `delete-out-of-office-entry` | Delete an absence period belonging to the API key owner. | [Tool](/guides/tools/customize-tools) |
-| `delete-schedule` | Delete an availability schedule owned by the API key's account. | [Tool](/guides/tools/customize-tools) |
-| `delete-slot-reservation` | Delete a temporary slot hold, releasing that reservation without cancelling a booking. | [Tool](/guides/tools/customize-tools) |
-| `get-booking` | Get meeting details for a booking occurrence or the occurrences identified by a recurring-series UID. | [Tool](/guides/tools/customize-tools) |
-| `get-default-schedule` | Get the API key owner's default availability schedule without knowing its identifier. | [Tool](/guides/tools/customize-tools) |
-| `get-event-type` | Get a personal or team event type by numeric ID, canonical UUID, or short UUID, including scheduling and booking configuration visible to the caller. | [Tool](/guides/tools/customize-tools) |
-| `get-my-profile` | Get the API key owner's identity, organization reference, and scheduling display preferences. | [Tool](/guides/tools/customize-tools) |
-| `get-schedule` | Get one availability schedule belonging to the API key owner. | [Tool](/guides/tools/customize-tools) |
-| `get-team` | Get one team or organization profile and its branding, privacy, and calendar-presentation settings. | [Tool](/guides/tools/customize-tools) |
-| `get-team-event-type` | Get an administrative view of one team event type, including booking rules, host allocation and booking fields. | [Tool](/guides/tools/customize-tools) |
-| `list-available-slots` | Find available slot ranges for an event type or a dynamic combination of users within one bounded time window. | [Tool](/guides/tools/customize-tools) |
-| `list-booking-attendees` | List visible attendee records for a booking, including the attendee database IDs needed for individual lookup. | [Tool](/guides/tools/customize-tools) |
-| `list-booking-recordings` | List recording metadata and temporary download links for a booking, subject to recording-view authority. | [Tool](/guides/tools/customize-tools) |
-| `list-bookings` | Return one page of visible booking occurrences, optionally filtered by lifecycle category, attendee, event types, teams, and time bounds. | [Tool](/guides/tools/customize-tools) |
-| `list-calendar-busy-times` | List busy intervals for selected connected calendars over a date range in a named timezone. | [Tool](/guides/tools/customize-tools) |
-| `list-calendars` | List connected calendar identities, their permissions and selection flags, and the configured destination calendar. | [Tool](/guides/tools/customize-tools) |
-| `list-event-types` | List the connected user's event types or visible event types for a username, optionally selecting a slug or dynamic group. | [Tool](/guides/tools/customize-tools) |
-| `list-organization-bookings` | List one cursor-paginated page of organization bookings, including attendee and seat lifecycle information. | [Tool](/guides/tools/customize-tools) |
-| `list-organization-memberships` | List one page of organization memberships, roles, acceptance state, member profiles, and assigned attributes. | [Tool](/guides/tools/customize-tools) |
-| `list-organization-routing-form-responses` | List one page of responses to an organization routing form, retaining structured answers and routed-booking references. Responses may contain personal information. | [Tool](/guides/tools/customize-tools) |
-| `list-organization-teams` | List one page of teams in an organization with their profile, privacy, and branding settings. | [Tool](/guides/tools/customize-tools) |
-| `list-organization-users` | List one page of accessible organization accounts with optional email, team and assigned-attribute filters. | [Tool](/guides/tools/customize-tools) |
-| `list-out-of-office-entries` | Read one page of absence periods for the API key's owning account. | [Tool](/guides/tools/customize-tools) |
-| `list-schedules` | List the API key owner's availability schedules in one unpaginated response. | [Tool](/guides/tools/customize-tools) |
-| `list-team-bookings` | List one page of a team's bookings with attendee, event-type, lifecycle-bucket and time filters, including recurring and seated booking details. | [Tool](/guides/tools/customize-tools) |
-| `list-team-event-types` | List a team's visible event types, optionally selecting a booking slug and creation-date ordering. | [Tool](/guides/tools/customize-tools) |
-| `list-team-memberships` | List one page of team memberships with optional filtering by up to 20 email addresses. | [Tool](/guides/tools/customize-tools) |
-| `list-teams` | List the teams and organization profiles available to the connected account. | [Tool](/guides/tools/customize-tools) |
-| `remove-member-from-team` | Remove a user's association with a team by deleting the membership, without deleting the user's account. | [Tool](/guides/tools/customize-tools) |
-| `update-booking-absence` | Mark or clear the host and selected attendees as absent for one booking. | [Tool](/guides/tools/customize-tools) |
-| `update-booking-confirmation` | Confirm a booking requiring host approval using the booking owner's authority. | [Tool](/guides/tools/customize-tools) |
-| `update-booking-rejection` | Decline a booking request requiring host confirmation, optionally recording a reason. | [Tool](/guides/tools/customize-tools) |
-| `update-booking-time` | Move an accepted or pending booking, or a particular seated attendance, to a new start time. | [Tool](/guides/tools/customize-tools) |
-| `update-event-type` | Partially update an event type's booking settings, limits, notification controls, and write-only invite templates, including explicit lifecycle-impacting seat changes. | [Tool](/guides/tools/customize-tools) |
-| `update-my-profile` | Partially update the key owner's profile and scheduling preferences, or request a primary email change that may require verification. | [Tool](/guides/tools/customize-tools) |
-| `update-out-of-office-entry` | Partially modify an absence period belonging to the API key owner. | [Tool](/guides/tools/customize-tools) |
-| `update-schedule` | Partially change the API key owner's availability schedule. | [Tool](/guides/tools/customize-tools) |
-| `update-team-event-type` | Partially update team event-type host allocation, booking policies, booking fields, notifications, video settings and calendar-invite templates. Some changes can cancel attendees or reject pending requests. | [Tool](/guides/tools/customize-tools) |
+| `cancel-booking` | Cancel a Cal.com booking. | [Tool](/guides/tools/customize-tools) |
+| `create-availability-schedule` | Create an availability schedule in Cal.com. | [Tool](/guides/tools/customize-tools) |
+| `create-booking` | Create a booking in Cal.com | [Tool](/guides/tools/customize-tools) |
+| `create-event-type` | Create an event type in Cal.com. | [Tool](/guides/tools/customize-tools) |
+| `create-team` | Create a team in Cal.com. | [Tool](/guides/tools/customize-tools) |
+| `create-webhook` | Create a webhook in Cal.com. | [Tool](/guides/tools/customize-tools) |
+| `delete-availability-schedule` | Delete an availability schedule in Cal.com. | [Tool](/guides/tools/customize-tools) |
+| `delete-event-type` | Delete an event type in Cal.com. | [Tool](/guides/tools/customize-tools) |
+| `delete-team` | Delete a team in Cal.com. | [Tool](/guides/tools/customize-tools) |
+| `delete-webhook` | Delete a webhook in Cal.com. | [Tool](/guides/tools/customize-tools) |
+| `get-availability-schedule` | Retrieve a single availability schedule from Cal.com. | [Tool](/guides/tools/customize-tools) |
+| `get-available-slots` | Get available time slots for an event type from Cal.com. | [Tool](/guides/tools/customize-tools) |
+| `get-booking` | Retrieve a single booking from Cal.com. | [Tool](/guides/tools/customize-tools) |
+| `get-event-type` | Retrieve a single event type from Cal.com. | [Tool](/guides/tools/customize-tools) |
+| `get-team` | Retrieve a single team from Cal.com. | [Tool](/guides/tools/customize-tools) |
+| `get-webhook` | Retrieve a single webhook from Cal.com. | [Tool](/guides/tools/customize-tools) |
+| `list-availability-schedules` | List availability schedules from Cal.com. | [Tool](/guides/tools/customize-tools) |
+| `list-bookings` | List bookings from Cal.com. | [Tool](/guides/tools/customize-tools) |
+| `list-calendars` | List calendars from Cal.com. | [Tool](/guides/tools/customize-tools) |
+| `list-event-types` | List event types from Cal.com. | [Tool](/guides/tools/customize-tools) |
+| `list-teams` | List teams from Cal.com. | [Tool](/guides/tools/customize-tools) |
+| `list-webhooks` | List webhooks from Cal.com. | [Tool](/guides/tools/customize-tools) |
+| `reschedule-booking` | Reschedule a Cal.com booking. | [Tool](/guides/tools/customize-tools) |
+| `update-availability-schedule` | Update a availability schedule in Cal.com. | [Tool](/guides/tools/customize-tools) |
+| `update-booking` | Update a booking in Cal.com. | [Tool](/guides/tools/customize-tools) |
+| `update-event-type` | Update an event type in Cal.com. | [Tool](/guides/tools/customize-tools) |
+| `update-team` | Update a team in Cal.com. | [Tool](/guides/tools/customize-tools) |
+| `update-webhook` | Update a webhook in Cal.com. | [Tool](/guides/tools/customize-tools) |
+| `availability-schedules` | Sync availability schedules from Cal.com. | [Sync](/guides/syncs/sync-functions) |
+| `bookings` | Sync bookings from Cal.com | [Sync](/guides/syncs/sync-functions) |
+| `calendars` | Sync calendars from Cal.com. | [Sync](/guides/syncs/sync-functions) |
+| `event-types` | Sync event types from Cal.com | [Sync](/guides/syncs/sync-functions) |
+| `events` | Retrieve all upcoming events per a user | [Sync](/guides/syncs/sync-functions) |
+| `teams` | Sync teams from Cal.com. | [Sync](/guides/syncs/sync-functions) |
+| `webhooks` | Sync webhooks from Cal.com | [Sync](/guides/syncs/sync-functions) |

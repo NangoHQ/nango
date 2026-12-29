@@ -51,6 +51,7 @@ describe('functionDeploymentService', () => {
 
         const result = await deployFunction({
             environment,
+            plan: null,
             parentCustomerApiKeyId: 7,
             body: {
                 type: 'function',
@@ -110,6 +111,7 @@ describe('functionDeploymentService', () => {
 
         await deployFunction({
             environment,
+            plan: null,
             parentCustomerApiKeyId: 7,
             body: {
                 type: 'function',
@@ -132,6 +134,7 @@ describe('functionDeploymentService', () => {
 
         const result = await deployFunction({
             environment,
+            plan: null,
             parentCustomerApiKeyId: 7,
             body: {
                 type: 'function',
@@ -161,6 +164,7 @@ describe('functionDeploymentService', () => {
 
         const result = await deployFunction({
             environment,
+            plan: null,
             parentCustomerApiKeyId: 7,
             body: { type: 'function', integration_id: 'github', function_name: 'sync-issues', function_type, code: 'export default {}' }
         });
@@ -180,6 +184,7 @@ describe('functionDeploymentService', () => {
 
         await deployFunction({
             environment,
+            plan: null,
             parentCustomerApiKeyId: 7,
             body: { type: 'function', integration_id: 'github', function_name: 'sync-issues', function_type, code: 'export default {}' }
         });
@@ -195,6 +200,7 @@ describe('functionDeploymentService', () => {
 
         const result = await deployFunction({
             environment,
+            plan: null,
             parentCustomerApiKeyId: 7,
             body: { type: 'function', integration_id: 'github', function_name: 'create-issue', function_type: 'action', code: 'export default {}' }
         });
@@ -212,6 +218,7 @@ describe('functionDeploymentService', () => {
 
         await deployFunction({
             environment,
+            plan: null,
             parentCustomerApiKeyId: 7,
             body: {
                 type: 'function',
@@ -231,6 +238,7 @@ describe('functionDeploymentService', () => {
 
         const result = await deployFunction({
             environment,
+            plan: null,
             body: {
                 type: 'function',
                 integration_id: 'github',
@@ -254,6 +262,7 @@ describe('functionDeploymentService', () => {
 
         const result = await deployFunction({
             environment,
+            plan: null,
             parentCustomerApiKeyId: 7,
             body: {
                 type: 'function',
@@ -282,6 +291,7 @@ describe('functionDeploymentService', () => {
 
         const result = await deployFunction({
             environment,
+            plan: null,
             parentCustomerApiKeyId: 7,
             body: {
                 type: 'function',
@@ -322,6 +332,7 @@ describe('functionDeploymentService', () => {
 
         const result = await deployFunction({
             environment,
+            plan: null,
             parentCustomerApiKeyId: 7,
             body: {
                 type: 'function',
@@ -364,6 +375,7 @@ describe('functionDeploymentService', () => {
 
         const result = await deployFunction({
             environment,
+            plan: null,
             parentCustomerApiKeyId: 7,
             body: {
                 type: 'function',

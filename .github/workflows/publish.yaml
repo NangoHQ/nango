@@ -44,11 +44,15 @@ jobs:
 
             - name: Publish npm packages
               shell: bash
+              env:
+                  VERSION: ${{ inputs.version }}
               run: |
-                  npx zx ./scripts/publish.mjs --version="${{ inputs.version }}"
+                  npx zx ./scripts/publish.mjs --version="$VERSION"
 
             - name: Publish release
               env:
                   GITHUB_TOKEN: ${{ steps.create_github_app_token.outputs.token }}
+                  VERSION: ${{ inputs.version }}
+                  REF_NAME: ${{ github.head_ref || github.ref_name }}
               run: |
-                  npx zx ./scripts/gitrelease.mjs "${{ inputs.version }}" "${{ github.head_ref || github.ref_name }}"
+                  npx zx ./scripts/gitrelease.mjs "$VERSION" "$REF_NAME"

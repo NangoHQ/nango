@@ -2,39 +2,35 @@
 
 | Function name | Description | Type |
 | - | - | - |
-| `sync-form-translations` | Make configured translation languages, freshness statuses, and available stored translated content across the connected user's accessible forms available as records. Translation content requires the provider's Multi-language feature and published forms; configured languages without stored content remain distinguishable. | [Sync](/guides/syncs/sync-functions) |
-| `sync-forms` | Make accessible form definitions available as records with ordered questions, settings, screens, logic and references. | [Sync](/guides/syncs/sync-functions) |
-| `sync-images` | Make account image assets available as metadata records with filenames, source URLs and upload provenance. | [Sync](/guides/syncs/sync-functions) |
-| `sync-responses` | Make completed responses across the connected user's accessible forms available as records with typed answers, form-scoped identities, submission context, and available question definitions. Very recent responses may not yet be visible through the Responses API. | [Sync](/guides/syncs/sync-functions) |
-| `sync-themes` | Make the account's public and private theme definitions available as records with styling and provenance. | [Sync](/guides/syncs/sync-functions) |
-| `sync-webhooks` | Make existing webhook configurations across the connected user's accessible forms available as records, excluding signing secrets. This dataset does not create, renew, or modify notification registrations. | [Sync](/guides/syncs/sync-functions) |
-| `sync-workspaces` | Make accessible workspaces across organizations available as replicated records, including account ownership, form summaries, and available member details. | [Sync](/guides/syncs/sync-functions) |
-| `add-member-to-workspace` | Give a person identified by their Typeform account email access to a workspace with an owner or member role. | [Tool](/guides/tools/customize-tools) |
-| `create-form` | Create a form in a workspace with ordered questions, settings, screens, hidden fields and logic. | [Tool](/guides/tools/customize-tools) |
-| `create-theme` | Create a private theme with typed styling and optional source-theme attribution. | [Tool](/guides/tools/customize-tools) |
-| `create-workspace` | Create a workspace in a selected account, or in the account where the connected user has the organization owner role when no account is selected. | [Tool](/guides/tools/customize-tools) |
-| `delete-form` | Delete a form and all of its responses. | [Tool](/guides/tools/customize-tools) |
-| `delete-image` | Delete an image asset from the account. | [Tool](/guides/tools/customize-tools) |
-| `delete-response` | Request permanent, irreversible deletion of one response from a form; acceptance is not completion. | [Tool](/guides/tools/customize-tools) |
-| `delete-theme` | Delete a theme from the connected account. No recovery operation is provided. | [Tool](/guides/tools/customize-tools) |
-| `delete-workspace` | Delete a non-default workspace. Recovery and the handling of contained forms are not specified by the deletion reference. | [Tool](/guides/tools/customize-tools) |
-| `get-current-user` | Retrieve the connected Typeform user's alias, email address and language. | [Tool](/guides/tools/customize-tools) |
-| `get-form` | Get a form's questions, settings, screens, logic and asset references. | [Tool](/guides/tools/customize-tools) |
-| `get-form-insights` | Get the available insights summary for a form. | [Tool](/guides/tools/customize-tools) |
-| `get-form-translation` | Retrieve a form's translated questions, screens, choices and messages for one configured language. | [Tool](/guides/tools/customize-tools) |
-| `get-image` | Get an image's original metadata, including dimensions, MIME type and source URL. | [Tool](/guides/tools/customize-tools) |
-| `get-theme` | Retrieve one theme and its styling by its known identifier. | [Tool](/guides/tools/customize-tools) |
-| `get-workspace` | Retrieve a workspace's details, form summary, and member roster. | [Tool](/guides/tools/customize-tools) |
-| `list-form-translations` | List the configured translation languages for a form and their current translation status. | [Tool](/guides/tools/customize-tools) |
-| `list-forms` | List one page of accessible public and private forms, with optional text, workspace and visibility filters. | [Tool](/guides/tools/customize-tools) |
-| `list-images` | List account image assets, newest added first. | [Tool](/guides/tools/customize-tools) |
-| `list-responses` | List one page of responses to a form, with completion-state, time, phrase, identifier, and answered-field filters. | [Tool](/guides/tools/customize-tools) |
-| `list-themes` | List one page of public and private themes in the connected account, most recently added first. | [Tool](/guides/tools/customize-tools) |
-| `list-workspaces` | List one page of accessible workspaces across organizations or within a selected account, optionally filtered by a containing string. | [Tool](/guides/tools/customize-tools) |
-| `move-form` | Relocate an existing form to another workspace while retaining its identity. | [Tool](/guides/tools/customize-tools) |
-| `search-responses` | Find one page of form responses matching combined conditions on answers, tags, metadata, hidden values, IDs, or submission time. | [Tool](/guides/tools/customize-tools) |
-| `update-form` | Partially modify a form's supported title, visibility, tracking, metadata, consent-notification configuration, enrichment or theme settings without replacing its questions. | [Tool](/guides/tools/customize-tools) |
-| `update-form-definition` | Modify questions, screens, logic and other definition sections while preserving omitted top-level sections. Replacing questions can delete omitted questions and their results. | [Tool](/guides/tools/customize-tools) |
-| `update-theme` | Partially modify a private theme, or explicitly replace its complete definition. Replacement can reset omitted styling to Typeform defaults. | [Tool](/guides/tools/customize-tools) |
-| `update-workspace` | Change a workspace's display name without changing its members or moving its forms. | [Tool](/guides/tools/customize-tools) |
-| `upload-image` | Add an account image asset from a source URL or base64-encoded original image bytes. | [Tool](/guides/tools/customize-tools) |
+| `create-form` | Create a form. | [Tool](/guides/tools/customize-tools) |
+| `create-image` | Register an image from a URL or base64 payload. | [Tool](/guides/tools/customize-tools) |
+| `create-theme` | Create a theme. | [Tool](/guides/tools/customize-tools) |
+| `create-webhook` | Create or update a webhook. | [Tool](/guides/tools/customize-tools) |
+| `create-workspace` | Create a workspace. | [Tool](/guides/tools/customize-tools) |
+| `delete-form` | Delete a form. | [Tool](/guides/tools/customize-tools) |
+| `delete-image` | Delete an image. | [Tool](/guides/tools/customize-tools) |
+| `delete-responses` | Bulk-delete one or more form responses. | [Tool](/guides/tools/customize-tools) |
+| `delete-theme` | Delete a theme. | [Tool](/guides/tools/customize-tools) |
+| `delete-webhook` | Delete a webhook. | [Tool](/guides/tools/customize-tools) |
+| `delete-workspace` | Delete a workspace. | [Tool](/guides/tools/customize-tools) |
+| `get-form` | Retrieve a form. | [Tool](/guides/tools/customize-tools) |
+| `get-image` | Retrieve image metadata | [Tool](/guides/tools/customize-tools) |
+| `get-theme` | Retrieve a theme. | [Tool](/guides/tools/customize-tools) |
+| `get-webhook` | Retrieve a single webhook by tag for a Typeform form. | [Tool](/guides/tools/customize-tools) |
+| `get-workspace` | Retrieve a workspace. | [Tool](/guides/tools/customize-tools) |
+| `list-forms` | List forms. | [Tool](/guides/tools/customize-tools) |
+| `list-images` | List images. | [Tool](/guides/tools/customize-tools) |
+| `list-responses` | List form responses. | [Tool](/guides/tools/customize-tools) |
+| `list-themes` | List themes. | [Tool](/guides/tools/customize-tools) |
+| `list-webhooks` | List webhooks | [Tool](/guides/tools/customize-tools) |
+| `list-workspaces` | List workspaces. | [Tool](/guides/tools/customize-tools) |
+| `patch-form` | Partially update a form using JSON Patch operations | [Tool](/guides/tools/customize-tools) |
+| `update-form` | Fully replace a form (whole-definition update). | [Tool](/guides/tools/customize-tools) |
+| `update-theme` | Partially update a theme | [Tool](/guides/tools/customize-tools) |
+| `update-workspace` | Partially update a workspace using JSON Patch operations | [Tool](/guides/tools/customize-tools) |
+| `forms` | Sync forms. | [Sync](/guides/syncs/sync-functions) |
+| `images` | Sync image metadata. | [Sync](/guides/syncs/sync-functions) |
+| `responses` | Sync responses. | [Sync](/guides/syncs/sync-functions) |
+| `themes` | Sync themes. | [Sync](/guides/syncs/sync-functions) |
+| `webhooks` | Sync webhooks. | [Sync](/guides/syncs/sync-functions) |
+| `workspaces` | Sync workspaces. | [Sync](/guides/syncs/sync-functions) |

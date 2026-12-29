@@ -1,46 +1,5 @@
-### Others
+### Users
 
 | Function name | Description | Type |
 | - | - | - |
-| `sync-departments` | Make department identity, name, Markdown description, resource URL, and creation time available as replicated records. | [Sync](/guides/syncs/sync-functions) |
-| `sync-feedback` | Make accessible continuous feedback available with text, author and audience references, company values, and originating-request context. | [Sync](/guides/syncs/sync-functions) |
-| `sync-goal-updates` | Make company-wide goal progress-history records available with update identity, goal database reference, commentary, status, and reported increment. | [Sync](/guides/syncs/sync-functions) |
-| `sync-goals` | Make goal records available with lifecycle, progress, ownership, hierarchy, privacy, and calendar dates. | [Sync](/guides/syncs/sync-functions) |
-| `sync-review-cycles` | Make review cycles available with stage, recurring rule, scoring settings, lifecycle instants, and collection links. | [Sync](/guides/syncs/sync-functions) |
-| `sync-reviewees` | Make reviewee participation records available across review cycles with employee references, weighted scores, packet URLs, and acknowledgment metadata. | [Sync](/guides/syncs/sync-functions) |
-| `sync-reviews` | Make question-level reviews available across review cycles with reviewer, participation and question references, original and calibrated responses, and precise ratings. | [Sync](/guides/syncs/sync-functions) |
-| `sync-updates` | Make employee updates available with author and reviewing manager IDs, embedded question responses and completeness metadata, sentiment, and lifecycle instants. These are not goal progress updates. | [Sync](/guides/syncs/sync-functions) |
-| `sync-user-tasks` | Make tasks from user task collections available as user-associated records with task identity and available descriptive details. These collections represent pending tasks, not a complete historical task archive. | [Sync](/guides/syncs/sync-functions) |
-| `sync-users` | Make user profiles across all account statuses available with employment details, administrator status, and manager and department references. | [Sync](/guides/syncs/sync-functions) |
-| `create-goal` | Create an objective or key result with owners, calendar dates, visibility, hierarchy, and optional progress targets. | [Tool](/guides/tools/customize-tools) |
-| `create-goal-update` | Record a progress comment and status for a goal, setting an absolute amount or applying an increment and optionally changing completion. | [Tool](/guides/tools/customize-tools) |
-| `get-competency` | Get a competency's name and description by its Lattice ID. | [Tool](/guides/tools/customize-tools) |
-| `get-current-user` | Get the user associated with the API token, including profile, organizational references, and administrator status. | [Tool](/guides/tools/customize-tools) |
-| `get-custom-attribute` | Get a custom employee attribute's name, data type, visibility, and resource URL. | [Tool](/guides/tools/customize-tools) |
-| `get-custom-attribute-value` | Get the displayed text of a custom attribute value by its value ID. | [Tool](/guides/tools/customize-tools) |
-| `get-department` | Get a department's name, Markdown description, resource URL, and creation time. | [Tool](/guides/tools/customize-tools) |
-| `get-feedback` | Get continuous feedback, its author and audience, associated company values, and originating-request context. | [Tool](/guides/tools/customize-tools) |
-| `get-goal` | Get a goal's lifecycle, progress, ownership, hierarchy, privacy, and calendar dates. | [Tool](/guides/tools/customize-tools) |
-| `get-question` | Get a review question's text, choices, precise rating scale, and response optionality. | [Tool](/guides/tools/customize-tools) |
-| `get-question-revision` | Get the wording, choices, precise rating scale, and optionality of a particular question revision. | [Tool](/guides/tools/customize-tools) |
-| `get-review-cycle` | Get a review cycle's stage, recurring rule, scoring settings, lifecycle instants, and collection links. | [Tool](/guides/tools/customize-tools) |
-| `get-reviewee` | Get a person's review-cycle participation record, weighted scores, acknowledgment metadata, and review-packet URLs. | [Tool](/guides/tools/customize-tools) |
-| `get-tag` | Get a tag's name, resource URL, and creation and modification times. | [Tool](/guides/tools/customize-tools) |
-| `get-task` | Get a task by ID with its available human-readable details. | [Tool](/guides/tools/customize-tools) |
-| `get-update` | Get an employee update with its author, reviewing manager, question responses, sentiment, and publication/review metadata. | [Tool](/guides/tools/customize-tools) |
-| `get-user` | Get a user's profile, employment details, account status, and organizational references. | [Tool](/guides/tools/customize-tools) |
-| `list-departments` | List one page of departments with their names, descriptions, and creation times. | [Tool](/guides/tools/customize-tools) |
-| `list-feedback` | List one page of continuous feedback, newest first, optionally restricted to company-public feedback. | [Tool](/guides/tools/customize-tools) |
-| `list-goal-updates` | List one page of goal progress updates, either for one goal or across the company. | [Tool](/guides/tools/customize-tools) |
-| `list-goals` | List one page of goals, optionally filtered by lifecycle state, including progress and calendar dates. | [Tool](/guides/tools/customize-tools) |
-| `list-review-cycles` | List one page of review cycles, optionally restricted to a generating recurring rule. | [Tool](/guides/tools/customize-tools) |
-| `list-reviewees` | List one page of reviewee participation records in a review cycle, including scores and packet availability. | [Tool](/guides/tools/customize-tools) |
-| `list-reviews` | List one page of question-level review records for a review cycle or a reviewee, including original and calibrated responses. | [Tool](/guides/tools/customize-tools) |
-| `list-tags` | List one page of tags with names, resource URLs, and timestamps. | [Tool](/guides/tools/customize-tools) |
-| `list-updates` | List one page of employee updates with author and reviewing manager IDs, embedded responses, sentiment, and lifecycle metadata. | [Tool](/guides/tools/customize-tools) |
-| `list-user-custom-attributes` | List one page of a user's custom attribute definitions paired with displayed values and visibility metadata. | [Tool](/guides/tools/customize-tools) |
-| `list-user-direct-reports` | List one page of profiles for users who report directly to a specified user, not the entire reporting hierarchy. | [Tool](/guides/tools/customize-tools) |
-| `list-user-goals` | List one page of goals owned by a user, with optional lifecycle filtering, content, measurements, and relationship references. | [Tool](/guides/tools/customize-tools) |
-| `list-user-tasks` | List one provider page of a user's tasks with available human-readable details. The linked collection is described as pending tasks. | [Tool](/guides/tools/customize-tools) |
-| `list-users` | List one page of user profiles, optionally restricted to an account status or including every status. | [Tool](/guides/tools/customize-tools) |
-| `update-goal` | Replace all documented editable goal settings, including ownership, tags, hierarchy, visibility, and targets. This is complete configuration replacement, not a partial patch. | [Tool](/guides/tools/customize-tools) |
+| `users` | Fetches a list of users from Lattice | [Sync](/guides/syncs/sync-functions) |

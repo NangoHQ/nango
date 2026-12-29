@@ -2,35 +2,12 @@
 
 | Function name | Description | Type |
 | - | - | - |
-| `sync-available-accounts` | Make each organization member's shared remote integrations and available calendars available as one member-account record. | [Sync](/guides/syncs/sync-functions) |
-| `sync-booking-pages` | Make the connected account's booking-page identities and basic configuration available as records. | [Sync](/guides/syncs/sync-functions) |
-| `sync-bookings` | Make account booking records available with their identities, schedule, form answers, and lifecycle flags. | [Sync](/guides/syncs/sync-functions) |
-| `sync-team-members` | Make configured team members across the connected account's booking pages available as page-scoped records. | [Sync](/guides/syncs/sync-functions) |
-| `add-team-member-to-booking-page` | Configure a team member on a booking page using their shared account and target calendar. | [Tool](/guides/tools/customize-tools) |
-| `batch-create-organization-invitations` | Create up to 25 pending organization contributor invitations in one native batch request, without sending emails. | [Tool](/guides/tools/customize-tools) |
-| `batch-send-organization-invitations` | Request invitation emails for up to 25 existing organization invitation permissions using the native batch action. | [Tool](/guides/tools/customize-tools) |
-| `cancel-booking` | Cancel a booking as its calendar owner through its intent and remove the target-calendar event. | [Tool](/guides/tools/customize-tools) |
-| `confirm-booking-intent` | Confirm a booking intent using an explicit selected time, booker details, and booking choices, creating a booking and calendar event according to page rules. | [Tool](/guides/tools/customize-tools) |
-| `create-booking-intent` | Start a booking workflow for a booking-page subdomain without yet creating a booking. | [Tool](/guides/tools/customize-tools) |
-| `create-booking-page` | Create a booking page with selected basic settings, or use provider defaults including a generated subdomain. | [Tool](/guides/tools/customize-tools) |
-| `create-organization-invitation` | Create a pending contributor invitation to an organization without sending the invitation email. | [Tool](/guides/tools/customize-tools) |
-| `delete-booking-permanently` | Permanently delete a YouCanBookMe booking and stop its future notifications, while leaving its calendar event in place. | [Tool](/guides/tools/customize-tools) |
-| `disable-booking-page` | Put a booking page offline to stop new bookings without deleting the page. | [Tool](/guides/tools/customize-tools) |
-| `enable-booking-page` | Put a booking page online so it can accept bookings according to its configured rules. | [Tool](/guides/tools/customize-tools) |
-| `get-booking` | Retrieve a booking, including its schedule, form answers, lifecycle information, and assigned team member. | [Tool](/guides/tools/customize-tools) |
-| `get-booking-page` | Retrieve a booking page's basic settings, booking questions, and configured team-member identities. | [Tool](/guides/tools/customize-tools) |
-| `get-team-member` | Retrieve a known team member configured on a booking page. | [Tool](/guides/tools/customize-tools) |
-| `grant-booking-page-editor` | Create a permission allowing an organization member to edit a specific booking page and view that page's bookings. | [Tool](/guides/tools/customize-tools) |
-| `list-available-accounts` | List organization members' integrated accounts and calendars for configuring booking-page team members. | [Tool](/guides/tools/customize-tools) |
-| `list-available-slots` | Return the available start instants and free units represented by an existing intent-derived availability key. | [Tool](/guides/tools/customize-tools) |
-| `list-booking-pages` | List the account's booking pages, called profiles by the API. | [Tool](/guides/tools/customize-tools) |
-| `list-bookings` | Browse one provider page of account bookings in chronological or reverse-chronological navigation order. | [Tool](/guides/tools/customize-tools) |
-| `list-team-members` | List team members configured on one booking page, including their page-scoped identifiers. | [Tool](/guides/tools/customize-tools) |
-| `remove-team-member-from-booking-page` | Irreversibly remove a configured team member from a booking page while retaining existing booking information. | [Tool](/guides/tools/customize-tools) |
-| `reschedule-booking` | Move an existing booking to a new start instant through the dedicated rescheduling workflow. | [Tool](/guides/tools/customize-tools) |
-| `search-bookings` | Find one page of account bookings matching a start-time range, booking pages, statuses, and optional text criteria. | [Tool](/guides/tools/customize-tools) |
-| `send-organization-invitation` | Request the provider's setup invitation email for an existing organization invitation permission. | [Tool](/guides/tools/customize-tools) |
-| `update-booking` | Partially modify a booking's title, schedule, form answers, attendance flag, locale, or reserved units. | [Tool](/guides/tools/customize-tools) |
-| `update-booking-intent` | Partially update a booking intent's appointment types, form answers, selected start time, booker time zone, units, and team-member choice. | [Tool](/guides/tools/customize-tools) |
-| `update-booking-page` | Partially update basic booking-page settings and, when supplied, replace its complete booking-question collection. | [Tool](/guides/tools/customize-tools) |
-| `update-team-member` | Partially change a team member's configuration on one booking page. | [Tool](/guides/tools/customize-tools) |
+| `create-booking` | Directly create a confirmed booking against a profile | [Tool](/guides/tools/customize-tools) |
+| `create-profile` | Create a new booking-page profile. | [Tool](/guides/tools/customize-tools) |
+| `delete-booking` | Cancel/remove a booking. | [Tool](/guides/tools/customize-tools) |
+| `get-booking` | Get a single booking by id. | [Tool](/guides/tools/customize-tools) |
+| `get-profile` | Get full configuration for a single booking-page profile — intake form questions, team members, appointment types, working hours, payments, cancellation policy, and automated actions. | [Tool](/guides/tools/customize-tools) |
+| `list-profiles` | List booking-page profiles on this account. | [Tool](/guides/tools/customize-tools) |
+| `update-booking` | Update or reschedule a booking. | [Tool](/guides/tools/customize-tools) |
+| `update-profile` | Update a booking-page profile's configuration. | [Tool](/guides/tools/customize-tools) |
+| `profiles` | Sync booking-page profiles on this account. | [Sync](/guides/syncs/sync-functions) |

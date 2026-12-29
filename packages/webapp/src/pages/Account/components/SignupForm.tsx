@@ -1,6 +1,6 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { CircleX, ExternalLink, Loader2, TriangleAlert } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { Link, useNavigate } from 'react-router-dom';
 import z from 'zod';
@@ -13,6 +13,7 @@ import { useResendVerificationEmail, useSignupAPI } from '@/hooks/useAuth';
 import { useToast } from '@/hooks/useToast';
 import { Password, passwordSchema } from '@/pages/Account/components/Password';
 import { APIError } from '@/utils/api';
+import { ensureAwsWafToken, loadAwsWaf } from '@/utils/awsWaf';
 import { globalEnv } from '@/utils/env';
 
 import type { ApiInvitation } from '@nangohq/types';
@@ -39,17 +40,29 @@ export const SignupForm: React.FC<{ invitation?: ApiInvitation; token?: string }
     const navigate = useNavigate();
     const { toast } = useToast();
 
-    const { mutateAsync: signupMutation, isPending } = useSignupAPI();
+    const { mutateAsync: signupMutation } = useSignupAPI();
+    const { isSubmitting } = form.formState;
     const { mutateAsync: resendVerificationEmailMutation, isPending: isResendingEmail } = useResendVerificationEmail();
 
     const [serverErrorMessage, setServerErrorMessage] = useState('');
     const [showResendEmail, setShowResendEmail] = useState(false);
     const [showLoginForInvite, setShowLoginForInvite] = useState(false);
 
+    const awsWafUrl = globalEnv.publicAwsWafUrl;
+
+    useEffect(() => {
+        if (awsWafUrl) {
+            loadAwsWaf(awsWafUrl).catch(() => undefined);
+        }
+    }, [awsWafUrl]);
+
     const onSubmitForm = async (data: SignupFormData) => {
         setServerErrorMessage('');
         setShowLoginForInvite(false);
         try {
+            if (awsWafUrl) {
+                await ensureAwsWafToken(awsWafUrl);
+            }
             const res = await signupMutation(token ? { ...data, token } : data);
             if (res.status === 200) {
                 const { uuid, verified } = res.json.data;
@@ -74,7 +87,12 @@ export const SignupForm: React.FC<{ invitation?: ApiInvitation; token?: string }
             if (res.json.error.code === 'email_not_verified') {
                 setShowResendEmail(true);
             }
-        } catch {
+        } catch (err) {
+            // The browser hides a WAF refusal from us, so it looks like a failed request rather than an API error.
+            if (awsWafUrl && !(err instanceof APIError)) {
+                setServerErrorMessage("We couldn't complete your signup. Try again, or sign up with Google instead.");
+                return;
+            }
             setServerErrorMessage('Issue signing up. Please try again.');
         }
     };
@@ -178,8 +196,8 @@ export const SignupForm: React.FC<{ invitation?: ApiInvitation; token?: string }
 
                         <FormField control={form.control} name="password" render={() => <Password autoComplete="new-password" />} />
 
-                        <Button type="submit" size="lg" loading={isPending}>
-                            {isPending ? 'Signing up...' : 'Sign up'}
+                        <Button type="submit" size="lg" loading={isSubmitting}>
+                            {isSubmitting ? 'Signing up...' : 'Sign up'}
                         </Button>
                     </form>
                 </Form>

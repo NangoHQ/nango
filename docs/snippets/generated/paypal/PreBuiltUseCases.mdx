@@ -2,63 +2,43 @@
 
 | Function name | Description | Type |
 | - | - | - |
-| `sync-balances` | Make the connected account's reported currency balances available with total, available, withheld and provider source-time information. | [Sync](/guides/syncs/sync-functions) |
-| `sync-disputes` | Dispute summaries visible to the connection, including lifecycle, party-specific state, amounts and response deadlines. | [Sync](/guides/syncs/sync-functions) |
-| `sync-invoices` | Merchant invoices with identities, lifecycle states, invoice content, calendar dates and exact financial balances. | [Sync](/guides/syncs/sync-functions) |
-| `sync-payout-batches` | Processing summaries and financial totals for explicitly selected payout batches. | [Sync](/guides/syncs/sync-functions) |
-| `sync-payout-items` | Recipient outcomes, exact amounts, fees and diagnostic summaries for selected payout batches, including denied items without transaction IDs. | [Sync](/guides/syncs/sync-functions) |
-| `sync-plans` | Billing plan identities, lifecycle, cycles, exact pricing and collection settings. | [Sync](/guides/syncs/sync-functions) |
-| `sync-products` | Catalog product identities, descriptions, classifications, URLs and lifecycle timestamps. | [Sync](/guides/syncs/sync-functions) |
-| `sync-reporting-transactions` | Make merchant financial reporting ledger rows available with transaction references, event classifications, lifecycle state, exact amounts and reporting timestamps. | [Sync](/guides/syncs/sync-functions) |
-| `sync-subscription-transactions` | Make subscription payment records available with their subscription reference, processing state and exact gross, fee and net amounts. | [Sync](/guides/syncs/sync-functions) |
-| `sync-subscriptions` | Make merchant billing subscriptions available with lifecycle, plan and reconciliation references, quantity, subscriber email and billing balance. | [Sync](/guides/syncs/sync-functions) |
-| `accept-dispute-claim` | Accept liability for a dispute claim with allowed refund or return terms. This can close the case in the buyer's favor and refund merchant funds. | [Tool](/guides/tools/customize-tools) |
-| `authorize-order-payment` | Place an authorization hold for an order using prior buyer approval or a saved payment source. | [Tool](/guides/tools/customize-tools) |
-| `cancel-invoice` | Cancel a sent invoice and optionally notify its payer, merchant and stored CC recipients. | [Tool](/guides/tools/customize-tools) |
-| `cancel-payout-item` | Cancel an unclaimed payout item and return funds to the sender before the automatic 30-day return. | [Tool](/guides/tools/customize-tools) |
-| `cancel-subscription` | Cancel an eligible billing subscription without deleting its historical record. | [Tool](/guides/tools/customize-tools) |
-| `capture-authorization` | Capture all or part of an authorized payment and choose whether further captures remain possible. Eligible merchants can specify marketplace fees and disbursement instructions. | [Tool](/guides/tools/customize-tools) |
-| `capture-order-payment` | Capture payment for an approved CAPTURE-intent order or an eligible stored source. | [Tool](/guides/tools/customize-tools) |
-| `create-invoice` | Create a draft invoice with customer details, line items, exact pricing, taxes and payment preferences. Creation does not send or charge the customer. | [Tool](/guides/tools/customize-tools) |
-| `create-order` | Create a checkout order with exact purchase totals and buyer approval settings. | [Tool](/guides/tools/customize-tools) |
-| `create-order-tracker` | Create shipment tracking information associated with an order capture, optionally emailing the payer. | [Tool](/guides/tools/customize-tools) |
-| `create-payout` | Submit one payout to a PayPal or Venmo recipient and return a batch receipt. | [Tool](/guides/tools/customize-tools) |
-| `create-plan` | Create a subscription billing plan with fixed, volume or tiered prices, optional trials, taxes and collection preferences. | [Tool](/guides/tools/customize-tools) |
-| `create-product` | Create a catalog product with optional merchant-defined ID, classification and presentation URLs. | [Tool](/guides/tools/customize-tools) |
-| `create-subscription` | Create a billing subscription to an existing plan. Return its identity and any buyer approval link; creation alone does not establish buyer approval or payment. | [Tool](/guides/tools/customize-tools) |
-| `delete-invoice` | Delete a draft or scheduled invoice so it can no longer be used or viewed; its invoice number can be reused. | [Tool](/guides/tools/customize-tools) |
-| `disable-subscription` | Suspend an eligible billing subscription while retaining its identity and history. | [Tool](/guides/tools/customize-tools) |
-| `enable-subscription` | Activate an eligible billing subscription, including reactivation after suspension. | [Tool](/guides/tools/customize-tools) |
-| `get-authorization` | Get an authorized payment's status, amount, expiration and reconciliation references for the connected merchant. | [Tool](/guides/tools/customize-tools) |
-| `get-capture` | Get a captured payment's status, amount, reconciliation references and seller fee and net receipt details. | [Tool](/guides/tools/customize-tools) |
-| `get-dispute` | Get current dispute details, communications, evidence, offers, outcome and available actions, subject to the connected party's visibility. | [Tool](/guides/tools/customize-tools) |
-| `get-invoice` | Get one invoice's content, lifecycle, amounts, payment references and refund references. | [Tool](/guides/tools/customize-tools) |
-| `get-order` | Inspect an order's purchase totals, lifecycle state, authorizations and captures. | [Tool](/guides/tools/customize-tools) |
-| `get-payout-batch` | Get processing status and financial summary of a known payout batch. | [Tool](/guides/tools/customize-tools) |
-| `get-payout-item` | Get recipient, money, outcome, conversion and failure diagnostics for one payout item. | [Tool](/guides/tools/customize-tools) |
-| `get-plan` | Get a billing plan's identity, lifecycle, billing cycles, exact pricing and collection preferences. | [Tool](/guides/tools/customize-tools) |
-| `get-product` | Get a catalog product's identity, description, classification and presentation URLs. | [Tool](/guides/tools/customize-tools) |
-| `get-refund` | Get a refund's current state, exact amounts, reconciliation references and seller debit breakdown. | [Tool](/guides/tools/customize-tools) |
-| `get-subscription` | Get lifecycle, reconciliation, subscriber and billing-balance details for one subscription. | [Tool](/guides/tools/customize-tools) |
-| `list-balances` | List the connected account's currency balances, optionally at a historical instant, with total, available, withheld and source refresh information. | [Tool](/guides/tools/customize-tools) |
-| `list-disputes` | List one page of disputes visible to the connection, filtered by transaction, time or party-specific state. | [Tool](/guides/tools/customize-tools) |
-| `list-invoices` | Return one page of merchant invoice summaries for on-demand browsing. | [Tool](/guides/tools/customize-tools) |
-| `list-payout-items` | Browse one page of recipient outcomes within a payout batch. | [Tool](/guides/tools/customize-tools) |
-| `list-plans` | Browse one page of billing plan summaries, optionally for a product. | [Tool](/guides/tools/customize-tools) |
-| `list-products` | Browse one page of catalog product summaries. | [Tool](/guides/tools/customize-tools) |
-| `list-reporting-transactions` | List one page of financial reporting transactions over an interval of at most 31 days, with reconciliation filters. | [Tool](/guides/tools/customize-tools) |
-| `list-subscription-transactions` | List one response page of payment transactions for a subscription over a specified time interval. | [Tool](/guides/tools/customize-tools) |
-| `list-subscriptions` | List one page of the merchant's billing subscriptions, optionally filtered by plans, states and creation times. | [Tool](/guides/tools/customize-tools) |
-| `provide-dispute-evidence` | Submit requested dispute evidence using tracking details, refund IDs, ordinary notes and supporting files. | [Tool](/guides/tools/customize-tools) |
-| `record-invoice-payment` | Record a payment already received for an invoice without charging or transferring funds. | [Tool](/guides/tools/customize-tools) |
-| `record-invoice-refund` | Record a refund already made for an invoice without sending money to the payer. | [Tool](/guides/tools/customize-tools) |
-| `refund-capture` | Refund an explicit amount or the remaining refundable captured amount. Enabled merchants may specify their platform fee contribution. | [Tool](/guides/tools/customize-tools) |
-| `revise-subscription` | Request buyer-consented changes to a subscription's billing plan, quantity or shipping charge. | [Tool](/guides/tools/customize-tools) |
-| `search-invoices` | Find one page of invoice summaries matching customer, invoice, status, amount and date criteria. Multiple criteria are combined as an AND search. | [Tool](/guides/tools/customize-tools) |
-| `send-dispute-message` | Send an inquiry-stage dispute message to the opposing party, optionally with a supporting file. | [Tool](/guides/tools/customize-tools) |
-| `send-invoice` | Issue an invoice now or schedule issuance for its future issue date, with optional immediate notification suppression. | [Tool](/guides/tools/customize-tools) |
-| `send-invoice-reminder` | Send a system-defined invoice reminder to selected stored invoice recipients. | [Tool](/guides/tools/customize-tools) |
-| `update-invoice` | Modify selected invoice details while preserving other writable content, with optional update notifications. | [Tool](/guides/tools/customize-tools) |
-| `update-order` | Partially change an uncompleted order's intent or purchase-unit references, description and total without building JSON Patch. | [Tool](/guides/tools/customize-tools) |
-| `update-subscription` | Partially modify an active or suspended subscription's reference, start time, balance, shipping charge, tax or payment preferences. | [Tool](/guides/tools/customize-tools) |
-| `void-authorization` | Cancel an authorization's remaining ability to be captured. This does not refund funds already captured. | [Tool](/guides/tools/customize-tools) |
+| `activate-subscription` | Reactivate a suspended subscription. | [Tool](/guides/tools/customize-tools) |
+| `add-order-tracking` | Add shipment tracking information to a captured order. | [Tool](/guides/tools/customize-tools) |
+| `authorize-order` | Authorize an order. | [Tool](/guides/tools/customize-tools) |
+| `cancel-invoice` | Cancel a sent invoice. | [Tool](/guides/tools/customize-tools) |
+| `capture-authorized-payment` | Capture funds for a previously authorized payment. | [Tool](/guides/tools/customize-tools) |
+| `capture-order` | Capture an order. | [Tool](/guides/tools/customize-tools) |
+| `confirm-order-payment-source` | Confirm the payment source for an order to move it toward payer approval, used in server-driven checkout integrations. | [Tool](/guides/tools/customize-tools) |
+| `create-invoice` | Create an invoice. | [Tool](/guides/tools/customize-tools) |
+| `create-order` | Create an order. | [Tool](/guides/tools/customize-tools) |
+| `create-plan` | Create a billing plan. | [Tool](/guides/tools/customize-tools) |
+| `create-product` | Create a catalog product. | [Tool](/guides/tools/customize-tools) |
+| `create-subscription` | Create a subscription. | [Tool](/guides/tools/customize-tools) |
+| `deactivate-plan` | Deactivate a billing plan so it can no longer be subscribed to. | [Tool](/guides/tools/customize-tools) |
+| `delete-invoice` | Delete a draft invoice that has not yet been sent. | [Tool](/guides/tools/customize-tools) |
+| `get-authorization` | Retrieve details for an authorized payment. | [Tool](/guides/tools/customize-tools) |
+| `get-capture` | Retrieve a capture. | [Tool](/guides/tools/customize-tools) |
+| `get-invoice` | Retrieve an invoice. | [Tool](/guides/tools/customize-tools) |
+| `get-order` | Retrieve an order. | [Tool](/guides/tools/customize-tools) |
+| `get-plan` | Retrieve a billing plan. | [Tool](/guides/tools/customize-tools) |
+| `get-product` | Retrieve a catalog product | [Tool](/guides/tools/customize-tools) |
+| `get-refund` | Retrieve details for a refund. | [Tool](/guides/tools/customize-tools) |
+| `get-subscription` | Retrieve a subscription. | [Tool](/guides/tools/customize-tools) |
+| `list-disputes` | List disputes. | [Tool](/guides/tools/customize-tools) |
+| `list-invoices` | List invoices. | [Tool](/guides/tools/customize-tools) |
+| `list-plans` | List billing plans. | [Tool](/guides/tools/customize-tools) |
+| `list-products` | List catalog products. | [Tool](/guides/tools/customize-tools) |
+| `record-invoice-payment` | Record an external (offline) payment against an invoice, e.g. cash or bank transfer. | [Tool](/guides/tools/customize-tools) |
+| `refund-capture` | Refund a capture. | [Tool](/guides/tools/customize-tools) |
+| `send-invoice` | Send an invoice. | [Tool](/guides/tools/customize-tools) |
+| `update-order-tracking` | Update an existing tracking record on a PayPal order. | [Tool](/guides/tools/customize-tools) |
+| `update-order` | Update an order with a JSON Patch before it is captured or authorized (e.g. amount, description, shipping address) | [Tool](/guides/tools/customize-tools) |
+| `update-plan-pricing` | Update the pricing scheme of one or more billing cycles on a plan. | [Tool](/guides/tools/customize-tools) |
+| `update-product` | Update a catalog product's description or category with a JSON Patch. | [Tool](/guides/tools/customize-tools) |
+| `void-authorized-payment` | Void, or cancel, an authorized payment so it can no longer be captured. | [Tool](/guides/tools/customize-tools) |
+| `disputes` | Sync disputes. | [Sync](/guides/syncs/sync-functions) |
+| `invoices` | Sync invoices | [Sync](/guides/syncs/sync-functions) |
+| `plans` | Sync plans. | [Sync](/guides/syncs/sync-functions) |
+| `products` | Sync products. | [Sync](/guides/syncs/sync-functions) |
+| `subscriptions` | Sync subscriptions. | [Sync](/guides/syncs/sync-functions) |
+| `transactions` | Sync transactions. | [Sync](/guides/syncs/sync-functions) |

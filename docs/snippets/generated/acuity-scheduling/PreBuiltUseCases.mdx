@@ -2,18 +2,46 @@
 
 | Function name | Description | Type |
 | - | - | - |
-| `sync-appointment-payments` | Make each appointment's recorded payment collection available as one appointment-keyed record, including exact amounts, processor identities and creation instants. | [Sync](/guides/syncs/sync-functions) |
-| `sync-appointments` | Make appointment records available with client details, start instants, calendar and type references, intake answers, labels, financial values and canceled no-show information when returned. | [Sync](/guides/syncs/sync-functions) |
-| `batch-check-appointment-availability` | Check up to 50 proposed appointment slots in one native request. Checks on separate calendars are independent, not a coordinated reservation of global resources. | [Tool](/guides/tools/customize-tools) |
-| `check-appointment-availability` | Check whether one proposed start is a valid available slot for an appointment type and optional calendar. This does not reserve the time. | [Tool](/guides/tools/customize-tools) |
-| `check-certificate` | Check whether a coupon or package code can be used for an appointment type and optionally a client email address. This does not redeem the code. | [Tool](/guides/tools/customize-tools) |
-| `create-appointment` | Book an appointment, including client details, intake answers, add-ons, a label and an optional coupon or package code. Administrative booking explicitly bypasses normal availability and attribute validation. | [Tool](/guides/tools/customize-tools) |
-| `create-block` | Block off a time interval on one calendar, optionally with notes. This creates blocked time rather than rescheduling or canceling appointments. | [Tool](/guides/tools/customize-tools) |
-| `delete-certificate` | Delete a coupon or package certificate record using its identifier, not its redemption code. Recovery and effects on past appointments are not documented. | [Tool](/guides/tools/customize-tools) |
-| `delete-client` | Delete an existing client-list entry matched by first name, last name and optional phone. Acuity does not document ambiguity handling, restoration or effects on historical appointments. | [Tool](/guides/tools/customize-tools) |
-| `delete-webhook` | Delete an existing dynamic webhook subscription, ending its future notifications. This does not create or renew a subscription or delete appointments. | [Tool](/guides/tools/customize-tools) |
-| `get-service-metadata` | Get Acuity service metadata, including the IPv4 and IPv6 source CIDRs from which webhook notifications originate. | [Tool](/guides/tools/customize-tools) |
-| `list-appointment-payments` | List the payment transactions recorded for one appointment, preserving exact amounts and processor transaction identifiers. | [Tool](/guides/tools/customize-tools) |
-| `list-appointments` | Return one bounded result set of appointments, filtered by date, client, calendar, type, lifecycle or intake answer. The endpoint has a maximum-result parameter but no documented continuation mechanism. | [Tool](/guides/tools/customize-tools) |
-| `list-webhooks` | List active dynamic webhook subscriptions for inspection or removal. This does not create or renew subscriptions. | [Tool](/guides/tools/customize-tools) |
-| `update-appointment` | Partially update client details, intake answers, a label or SMS consent on an appointment. Administrative editing also permits notes and a coupon or package code; this does not reschedule or cancel. | [Tool](/guides/tools/customize-tools) |
+| `cancel-appointment` | Cancel an appointment. | [Tool](/guides/tools/customize-tools) |
+| `check-availability-times` | Check if a specific datetime is available for an appointment type. | [Tool](/guides/tools/customize-tools) |
+| `check-certificate` | Verify a certificate or coupon code. | [Tool](/guides/tools/customize-tools) |
+| `create-appointment` | Create an appointment. | [Tool](/guides/tools/customize-tools) |
+| `create-block` | Create a calendar time block. | [Tool](/guides/tools/customize-tools) |
+| `create-certificate` | Create a package or gift certificate. | [Tool](/guides/tools/customize-tools) |
+| `create-client` | Create a client. | [Tool](/guides/tools/customize-tools) |
+| `delete-block` | Delete a calendar block. | [Tool](/guides/tools/customize-tools) |
+| `delete-certificate` | Delete a certificate. | [Tool](/guides/tools/customize-tools) |
+| `delete-client` | Delete a client. | [Tool](/guides/tools/customize-tools) |
+| `get-appointment-payments` | Retrieve payment transactions for an appointment. | [Tool](/guides/tools/customize-tools) |
+| `get-appointment` | Retrieve an appointment. | [Tool](/guides/tools/customize-tools) |
+| `get-block` | Retrieve a single calendar block. | [Tool](/guides/tools/customize-tools) |
+| `get-me` | Retrieve the authenticated user's account information. | [Tool](/guides/tools/customize-tools) |
+| `get-meta` | Retrieve account metadata. | [Tool](/guides/tools/customize-tools) |
+| `get-order` | Retrieve a single order. | [Tool](/guides/tools/customize-tools) |
+| `list-appointment-addons` | List available add-ons for appointment types. | [Tool](/guides/tools/customize-tools) |
+| `list-appointment-types` | List appointment types. | [Tool](/guides/tools/customize-tools) |
+| `list-appointments` | List appointments. | [Tool](/guides/tools/customize-tools) |
+| `list-availability-classes` | List available class/group appointment sessions. | [Tool](/guides/tools/customize-tools) |
+| `list-availability-dates` | List dates with availability for a month and appointment type. | [Tool](/guides/tools/customize-tools) |
+| `list-availability-times` | List available times for a date and appointment type. | [Tool](/guides/tools/customize-tools) |
+| `list-blocks` | List calendar time blocks. | [Tool](/guides/tools/customize-tools) |
+| `list-calendars` | List calendars. | [Tool](/guides/tools/customize-tools) |
+| `list-certificates` | List package and gift certificates. | [Tool](/guides/tools/customize-tools) |
+| `list-clients` | List clients. | [Tool](/guides/tools/customize-tools) |
+| `list-forms` | List intake forms. | [Tool](/guides/tools/customize-tools) |
+| `list-labels` | List appointment labels. | [Tool](/guides/tools/customize-tools) |
+| `list-orders` | List orders | [Tool](/guides/tools/customize-tools) |
+| `list-products` | List products. | [Tool](/guides/tools/customize-tools) |
+| `reschedule-appointment` | Reschedule an appointment. | [Tool](/guides/tools/customize-tools) |
+| `update-appointment` | Update an appointment. | [Tool](/guides/tools/customize-tools) |
+| `update-client` | Update a client. | [Tool](/guides/tools/customize-tools) |
+| `appointment-types` | Sync appointment types. | [Sync](/guides/syncs/sync-functions) |
+| `appointments` | Sync appointments. | [Sync](/guides/syncs/sync-functions) |
+| `blocks` | Sync calendar time blocks. | [Sync](/guides/syncs/sync-functions) |
+| `calendars` | Sync calendars. | [Sync](/guides/syncs/sync-functions) |
+| `certificates` | Sync package and gift certificates | [Sync](/guides/syncs/sync-functions) |
+| `clients` | Sync clients. | [Sync](/guides/syncs/sync-functions) |
+| `forms` | Sync intake forms | [Sync](/guides/syncs/sync-functions) |
+| `labels` | Sync appointment labels. | [Sync](/guides/syncs/sync-functions) |
+| `orders` | Sync orders. | [Sync](/guides/syncs/sync-functions) |
+| `products` | Sync products. | [Sync](/guides/syncs/sync-functions) |

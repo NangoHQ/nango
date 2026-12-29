@@ -21,7 +21,6 @@
 | `sync-source-items` | Replicated physical inventory quantities and status for each SKU/source-code pair. | [Sync](/guides/syncs/sync-functions) |
 | `sync-stock-items` | Make legacy product stock-item records available for the connection's default inventory scope, including recorded quantities, availability and configuration-inheritance settings. | [Sync](/guides/syncs/sync-functions) |
 | `sync-store-views` | Make store-view metadata available with activity state, codes and website/store-group associations. | [Sync](/guides/syncs/sync-functions) |
-| `sync-transactions` | Make Commerce payment transaction records available with internal and business identifiers, order/payment references, creation times and nested child transactions. | [Sync](/guides/syncs/sync-functions) |
 | `sync-websites` | Make Commerce website metadata available with codes, names and default store-group associations. | [Sync](/guides/syncs/sync-functions) |
 | `add-child-to-configurable-product` | Associate an existing child product SKU with an existing configurable product. | [Tool](/guides/tools/customize-tools) |
 | `add-product-to-category` | Assign an existing product to a category, optionally setting its position in that category. | [Tool](/guides/tools/customize-tools) |
@@ -52,7 +51,6 @@
 | `delete-return` | Delete an RMA return record. No recovery or reversal of refunds, inventory or shipments is promised. | [Tool](/guides/tools/customize-tools) |
 | `delete-sales-rule` | Delete an existing cart price sales rule. No restore operation or recoverability is established by this API. | [Tool](/guides/tools/customize-tools) |
 | `get-category` | Get one category's attributes, optionally in a specified store view. | [Tool](/guides/tools/customize-tools) |
-| `get-category-tree` | Retrieve the category hierarchy beneath a root, optionally limited in depth. | [Tool](/guides/tools/customize-tools) |
 | `get-company` | Get a B2B company account, its administrator references, address, status and purchasing settings. | [Tool](/guides/tools/customize-tools) |
 | `get-coupon` | Get a sales-rule coupon's code, usage limits, usage count and primary status. | [Tool](/guides/tools/customize-tools) |
 | `get-credit-memo` | Get a credit memo, including its order relationship, financial summary, and refunded line quantities. | [Tool](/guides/tools/customize-tools) |
@@ -66,7 +64,6 @@
 | `get-sales-rule` | Get a cart price sales rule, including its eligibility conditions, discount settings, audience, and usage limits. | [Tool](/guides/tools/customize-tools) |
 | `get-shipment` | Get a shipment record with its order reference, shipped items, tracking records and comments. | [Tool](/guides/tools/customize-tools) |
 | `get-stock-item` | Get a product's legacy stock-item quantity, availability and inventory configuration by SKU, optionally in a supplied scope. This is not an inventory-source or salable-quantity lookup. | [Tool](/guides/tools/customize-tools) |
-| `get-transaction` | Get a Commerce payment transaction with its business identifier, order/payment references and nested child transactions. | [Tool](/guides/tools/customize-tools) |
 | `hold-order` | Place an eligible order on hold without deleting its content. | [Tool](/guides/tools/customize-tools) |
 | `import-invoice` | Administratively persist a new invoice from externally prepared line and financial data. This is not the normal order-invoicing workflow. | [Tool](/guides/tools/customize-tools) |
 | `import-order` | Administratively persist a new order from externally prepared customer, product-line, and financial data. This is not storefront checkout. | [Tool](/guides/tools/customize-tools) |

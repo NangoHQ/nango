@@ -2,63 +2,43 @@
 
 | Function name | Description | Type |
 | - | - | - |
-| `sync-call-evaluations` | A replicated collection of quality evaluations associated with calls available through the company call API, including human and AI Voice Agent assessments, nested scores, answers and reviewer provenance. The source call collection exposes six months of history; AI Assist or AI Assist Pro is required. | [Sync](/guides/syncs/sync-functions) |
-| `sync-calls` | Company call records exposed by Aircall, including timing, lifecycle, linked-resource identifiers, notes and tags. The source has six months of call history and excludes internal calls. | [Sync](/guides/syncs/sync-functions) |
-| `sync-campaign-contacts` | Contacts of a configured campaign, identified by campaign and international phone number. | [Sync](/guides/syncs/sync-functions) |
-| `sync-campaigns` | Make company outbound campaign records available with lifecycle, dialing configuration and recorded AI Voice Agent variable contracts. | [Sync](/guides/syncs/sync-functions) |
-| `sync-contacts` | Make API-accessible company-shared contacts available with names, information and labeled communication entries. Contacts supplied by third-party integrations are excluded. | [Sync](/guides/syncs/sync-functions) |
-| `sync-conversations` | Make company-wide Conversation metadata available, including state, labels, line, assignee and dates. The company must have Conversations enabled. | [Sync](/guides/syncs/sync-functions) |
-| `sync-numbers` | Make company number identities, telephone digits, recording settings, routing priorities, supported audio URLs, and linked users available as records. | [Sync](/guides/syncs/sync-functions) |
-| `sync-tags` | Make company call-tag identities, names, colors, and Aircall qualifiers available as replicated records. | [Sync](/guides/syncs/sync-functions) |
-| `sync-teams` | Make company teams and embedded member details available as replicated records. | [Sync](/guides/syncs/sync-functions) |
-| `sync-users` | Make company user profiles, configured working status, and detailed Activity Feed availability available as user records. | [Sync](/guides/syncs/sync-functions) |
-| `add-campaign-contact` | Add one contact to a campaign and queue it for dialing, or explain why it was not queued. | [Tool](/guides/tools/customize-tools) |
-| `add-contact-email` | Add one email-address entry to an existing contact, with an optional label and a maximum of twenty email entries per contact. | [Tool](/guides/tools/customize-tools) |
-| `add-contact-phone-number` | Add one phone-number entry to a contact and return Aircall's normalized stored value, up to twenty numbers per contact. | [Tool](/guides/tools/customize-tools) |
-| `add-tag-to-call` | Attach one existing tag to a call without replacing its other tags. | [Tool](/guides/tools/customize-tools) |
-| `add-user-to-team` | Add an existing user to a company team. | [Tool](/guides/tools/customize-tools) |
-| `assign-conversation` | Assign or reassign an opened Conversation to a company user. | [Tool](/guides/tools/customize-tools) |
-| `close-conversation` | Close a Conversation as completed work and remove its current assignment. | [Tool](/guides/tools/customize-tools) |
-| `create-call-note` | Create an ownerless note on a call. A call allows at most five notes, and API-created notes cannot be edited or deleted. | [Tool](/guides/tools/customize-tools) |
-| `create-campaign` | Create a human-agent or AI Voice Agent outbound campaign in draft status, without placing calls. | [Tool](/guides/tools/customize-tools) |
-| `create-contact` | Create a contact shared across the company with labeled phone numbers and optional email addresses. | [Tool](/guides/tools/customize-tools) |
-| `create-dialer-campaign` | Create a user's active Power Dialer campaign with an initial list of up to 100 phone numbers. | [Tool](/guides/tools/customize-tools) |
-| `create-tag` | Create a company call tag with a unique name and display color. | [Tool](/guides/tools/customize-tools) |
-| `create-team` | Create an empty company team for call distribution. | [Tool](/guides/tools/customize-tools) |
-| `create-user` | Create a company user and send an invitation email. The user must confirm their account before using Aircall. | [Tool](/guides/tools/customize-tools) |
-| `delete-contact` | Delete a shared contact from the company. No recovery operation is documented. | [Tool](/guides/tools/customize-tools) |
-| `get-call` | Get a call's timing, lifecycle, notes, tags, linked-resource references, conference participants, selected IVR options and AI Voice Agent handling. | [Tool](/guides/tools/customize-tools) |
-| `get-call-sentiments` | Get the available participant sentiment result for a call. Requires AI Assist or AI Assist Pro. | [Tool](/guides/tools/customize-tools) |
-| `get-call-summary` | Get an available AI-generated call summary. Requires AI Assist or AI Assist Pro. | [Tool](/guides/tools/customize-tools) |
-| `get-call-topics` | Get the available AI-generated topic result for a call. Requires AI Assist or AI Assist Pro. | [Tool](/guides/tools/customize-tools) |
-| `get-call-transcription` | Get an available post-call transcription in asynchronous or realtime-generated mode, with speaker references and utterance timing. | [Tool](/guides/tools/customize-tools) |
-| `get-campaign` | Retrieve a campaign's lifecycle, dialing configuration and recorded required and optional AI Voice Agent context-variable keys. | [Tool](/guides/tools/customize-tools) |
-| `get-campaign-statistics` | Retrieve current campaign progress, answered-contact counts, active calls and dialing duration aggregates. | [Tool](/guides/tools/customize-tools) |
-| `get-company` | Retrieve the connected company's name and counts of users and Aircall numbers. | [Tool](/guides/tools/customize-tools) |
-| `get-contact` | Get a company-shared contact and its labeled phone numbers and email addresses. | [Tool](/guides/tools/customize-tools) |
-| `get-conversation` | Get one Conversation's state, line, assignee and dates. Requires Conversations availability on the company. | [Tool](/guides/tools/customize-tools) |
-| `get-number` | Get one company number's details, recording and audio settings, routing priority, and linked users. | [Tool](/guides/tools/customize-tools) |
-| `get-team` | Get a company team and its member users. | [Tool](/guides/tools/customize-tools) |
-| `get-user` | Get a company user's profile and working-status settings by user ID or email address. | [Tool](/guides/tools/customize-tools) |
-| `launch-campaign` | Launch a draft campaign, build its call queue and enable outbound dialing with the provider-required compliance attestation. | [Tool](/guides/tools/customize-tools) |
-| `list-call-action-items` | List available action items for a call, including AI/manual origin and editing provenance. Requires AI Assist or AI Assist Pro. | [Tool](/guides/tools/customize-tools) |
-| `list-calls` | Browse one page of company calls from the available six-month history. Internal calls are not exposed. | [Tool](/guides/tools/customize-tools) |
-| `list-campaigns` | List one page of company outbound campaigns with optional lifecycle, name and creator filters. | [Tool](/guides/tools/customize-tools) |
-| `list-contacts` | List one page of company-shared contacts, optionally restricted by creation time. | [Tool](/guides/tools/customize-tools) |
-| `list-conversation-engagements` | List one page of a Conversation's calls, messages and workflow history. | [Tool](/guides/tools/customize-tools) |
-| `list-conversations` | List one page of company-wide Conversations with status, line, assignee and activity filters. Requires Conversations availability on the company. | [Tool](/guides/tools/customize-tools) |
-| `list-numbers` | List one page of company numbers with creation-time filters and current recording, routing priority, and supported audio settings. | [Tool](/guides/tools/customize-tools) |
-| `list-tags` | List one page of company call tags. | [Tool](/guides/tools/customize-tools) |
-| `list-teams` | List one page of company teams and their member users. | [Tool](/guides/tools/customize-tools) |
-| `list-user-availabilities` | List one page of detailed Activity Feed availability for company users, optionally filtered by user creation time. | [Tool](/guides/tools/customize-tools) |
-| `list-users` | List one page of company users, optionally bounded by creation time and ordered by creation time. | [Tool](/guides/tools/customize-tools) |
-| `remove-user-from-team` | Remove a user's team membership without deleting the user or their calls. | [Tool](/guides/tools/customize-tools) |
-| `search-calls` | Find one page of calls matching creation dates, direction, user, phone number and all selected tags within the available six-month history. | [Tool](/guides/tools/customize-tools) |
-| `search-contacts` | Find one page of shared contacts by phone number or email address, with optional creation bounds and ordering. | [Tool](/guides/tools/customize-tools) |
-| `send-message` | Send one SMS or MMS from a company number, either visible in agent conversations or outside the Aircall inbox. | [Tool](/guides/tools/customize-tools) |
-| `send-whatsapp-message` | Send a WhatsApp text or template message visible in agents' conversations, creating a conversation if necessary. | [Tool](/guides/tools/customize-tools) |
-| `start-outbound-call` | Start an outbound call from an available user's desktop Aircall Workspace using an associated active number. | [Tool](/guides/tools/customize-tools) |
-| `transfer-call` | Initiate a cold transfer to one user, team or eligible external phone number. External transfer is limited to unanswered inbound calls. | [Tool](/guides/tools/customize-tools) |
-| `update-contact` | Partially update a shared contact's names, company or additional information without changing its communication entries. | [Tool](/guides/tools/customize-tools) |
-| `update-number` | Partially change a number's name, recording, routing priority, or supported music and message URLs. Voicemail and ringing-tone updates can affect multiple flow widgets. | [Tool](/guides/tools/customize-tools) |
-| `update-user` | Partially update a user's names, working status, unavailability reason, roles, or post-call wrap-up duration. | [Tool](/guides/tools/customize-tools) |
+| `add-team-member` | Add a user to an Aircall team. | [Tool](/guides/tools/customize-tools) |
+| `create-contact` | Create a contact in Aircall. | [Tool](/guides/tools/customize-tools) |
+| `create-tag` | Create a tag in Aircall. | [Tool](/guides/tools/customize-tools) |
+| `create-team` | Create a team in Aircall. | [Tool](/guides/tools/customize-tools) |
+| `create-user` | Create a user in Aircall. | [Tool](/guides/tools/customize-tools) |
+| `create-webhook` | Create a webhook subscription in Aircall. | [Tool](/guides/tools/customize-tools) |
+| `delete-contact` | Permanently delete a contact in Aircall. | [Tool](/guides/tools/customize-tools) |
+| `delete-tag` | Delete a tag in Aircall. | [Tool](/guides/tools/customize-tools) |
+| `delete-team` | Delete a team in Aircall. | [Tool](/guides/tools/customize-tools) |
+| `delete-user` | Delete a user in Aircall. | [Tool](/guides/tools/customize-tools) |
+| `delete-webhook` | Delete a webhook subscription in Aircall. | [Tool](/guides/tools/customize-tools) |
+| `get-company` | Retrieve the Aircall company/account information. | [Tool](/guides/tools/customize-tools) |
+| `get-contact` | Retrieve a single contact from Aircall. | [Tool](/guides/tools/customize-tools) |
+| `get-tag` | Retrieve a single tag from Aircall. | [Tool](/guides/tools/customize-tools) |
+| `get-team` | Retrieve a single team from Aircall. | [Tool](/guides/tools/customize-tools) |
+| `get-user-availability` | Retrieve the availability status of a single Aircall user. | [Tool](/guides/tools/customize-tools) |
+| `get-user` | Retrieve a single user from Aircall. | [Tool](/guides/tools/customize-tools) |
+| `get-webhook` | Retrieve a single webhook from Aircall. | [Tool](/guides/tools/customize-tools) |
+| `list-calls` | List calls from Aircall with optional filters. | [Tool](/guides/tools/customize-tools) |
+| `list-contacts` | List contacts from Aircall. | [Tool](/guides/tools/customize-tools) |
+| `list-numbers` | List numbers from Aircall. | [Tool](/guides/tools/customize-tools) |
+| `list-tags` | List tags from Aircall. | [Tool](/guides/tools/customize-tools) |
+| `list-teams` | List teams from Aircall. | [Tool](/guides/tools/customize-tools) |
+| `list-user-availabilities` | List availability status for all Aircall users. | [Tool](/guides/tools/customize-tools) |
+| `list-users` | List users from Aircall. | [Tool](/guides/tools/customize-tools) |
+| `list-webhooks` | List all webhook subscriptions in Aircall. | [Tool](/guides/tools/customize-tools) |
+| `remove-team-member` | Remove a user from an Aircall team | [Tool](/guides/tools/customize-tools) |
+| `search-calls` | Search calls in Aircall by phone number, contact name, or other criteria. | [Tool](/guides/tools/customize-tools) |
+| `search-contacts` | Search contacts in Aircall by name, phone, or email. | [Tool](/guides/tools/customize-tools) |
+| `update-contact` | Update a contact in Aircall. | [Tool](/guides/tools/customize-tools) |
+| `update-tag` | Update a user-created tag in Aircall. | [Tool](/guides/tools/customize-tools) |
+| `update-user` | Update a user in Aircall. | [Tool](/guides/tools/customize-tools) |
+| `update-webhook` | Update a webhook subscription in Aircall. | [Tool](/guides/tools/customize-tools) |
+| `calls` | Sync calls from Aircall | [Sync](/guides/syncs/sync-functions) |
+| `contacts` | Sync contacts from Aircall. | [Sync](/guides/syncs/sync-functions) |
+| `numbers` | Sync phone numbers from Aircall. | [Sync](/guides/syncs/sync-functions) |
+| `tags` | Sync tags from Aircall | [Sync](/guides/syncs/sync-functions) |
+| `teams` | Sync teams from Aircall. | [Sync](/guides/syncs/sync-functions) |
+| `users` | Sync users from Aircall. | [Sync](/guides/syncs/sync-functions) |
+| `webhooks` | Sync webhook subscriptions from Aircall. | [Sync](/guides/syncs/sync-functions) |

@@ -2,62 +2,39 @@
 
 | Function name | Description | Type |
 | - | - | - |
-| `sync-entries` | A dataset of live Dropbox files and folders visible to the connection, including identity, paths, revisions, exact sizes, modification times and export eligibility. Content bytes are excluded. | [Sync](/guides/syncs/sync-functions) |
-| `sync-file-requests` | Make available the connected user's file requests, including submission URLs, open status, destination folders, deadlines, and received-file counts. App-folder connections have app-folder visibility. | [Sync](/guides/syncs/sync-functions) |
-| `sync-file-revisions` | Revision metadata and restorability for explicitly selected Dropbox path histories; records represent revisions, not file content. | [Sync](/guides/syncs/sync-functions) |
-| `sync-group-memberships` | Sync group memberships: make the connected team's group-to-member associations, group roles, and member identity summaries available as records across all team groups. Requires the Team Information API permission in addition to groups.read. | [Sync](/guides/syncs/sync-functions) |
-| `sync-groups` | Make team group identities, names, external identifiers, management types, and member counts available as records. Requires groups.read and the Team Information API permission. | [Sync](/guides/syncs/sync-functions) |
-| `sync-received-files` | Files shared with the connected user, represented by sharing identity, access, paths, invitation time and sharing policies. | [Sync](/guides/syncs/sync-functions) |
-| `sync-shared-folders` | Shared folders accessible to the connected user, including sharing identity, mounted paths, access and configured/effective policies. | [Sync](/guides/syncs/sync-functions) |
-| `sync-shared-links` | The connected user's shared links in the default Dropbox home namespace, including linked content identity, effective access and expiration. | [Sync](/guides/syncs/sync-functions) |
-| `sync-team-folders` | Make the connected team's folder identities, lifecycle states, namespace-tree quotas, and desktop first-sync settings available as records. Requires team member file access. | [Sync](/guides/syncs/sync-functions) |
-| `sync-team-members` | Team member directory records containing profiles, lifecycle state, folder namespaces, secondary emails, directory restrictions and modern role definitions, including removed states when supplied. | [Sync](/guides/syncs/sync-functions) |
-| `add-member-to-file` | Grant one person or group access to a file, with optional notification and invitation text. | [Tool](/guides/tools/customize-tools) |
-| `add-member-to-shared-folder` | Invite one person or group to a shared folder with a selected non-owner access level. | [Tool](/guides/tools/customize-tools) |
-| `add-shared-folder-to-dropbox` | Make an already accessible shared folder appear in the connected user's Dropbox. | [Tool](/guides/tools/customize-tools) |
-| `add-tag-to-entry` | Associate one user tag with a file or folder. Dropbox lowercases tags and permits at most 20 per item. | [Tool](/guides/tools/customize-tools) |
-| `copy-entry` | Copy a file or folder, including its contents, to another Dropbox location while preserving the source. | [Tool](/guides/tools/customize-tools) |
-| `create-file-request` | Create a submission link that collects files into a Dropbox folder, optionally initially closed, associated with a video project, or configured with a deadline. Deadlines require a Professional or Business account. | [Tool](/guides/tools/customize-tools) |
-| `create-folder` | Create a folder at a complete Dropbox destination path. | [Tool](/guides/tools/customize-tools) |
-| `create-shared-folder` | Make a folder shareable, creating it if its path does not exist, with optional initial membership, link and viewer-information policies. This does not invite named collaborators. | [Tool](/guides/tools/customize-tools) |
-| `create-shared-link` | Create a file or folder shared link with selected audience, access, expiration and download choices, without taking a password. | [Tool](/guides/tools/customize-tools) |
-| `delete-entry` | Delete a file or folder and its contents. This is ordinary deletion, not permanent purge; recovery is subject to Dropbox eligibility and retention. | [Tool](/guides/tools/customize-tools) |
-| `delete-shared-link` | Revoke one shared link without deleting its content or revoking other links. | [Tool](/guides/tools/customize-tools) |
-| `download-file` | Download up to 1 MiB of complete original file content as base64. Non-downloadable files require export instead. | [Tool](/guides/tools/customize-tools) |
-| `download-shared-link-file` | Download exact bytes of an accessible shared-link file of at most 1 MiB, returned as base64 within the tool's response-size bound. | [Tool](/guides/tools/customize-tools) |
-| `export-file` | Export one eligible non-downloadable file into a chosen external format, returning up to 1 MiB of exact document bytes. | [Tool](/guides/tools/customize-tools) |
-| `get-current-account` | Get the connected user's detailed profile, home and root namespace IDs, and team policies when supplied. | [Tool](/guides/tools/customize-tools) |
-| `get-entry` | Get metadata, sharing, lock, export and selected custom-property information for a file, folder or deleted path without downloading content. | [Tool](/guides/tools/customize-tools) |
-| `get-file-import-job` | Get the state, saved-file metadata or provider-reported failure of a URL transfer. | [Tool](/guides/tools/customize-tools) |
-| `get-file-preview` | Get a supported file's PDF or HTML preview, returning ordinary HTML text or exact PDF bytes within a bounded inline result. | [Tool](/guides/tools/customize-tools) |
-| `get-file-request` | Get a file request's submission URL, status, destination, deadline settings, and received-file count. | [Tool](/guides/tools/customize-tools) |
-| `get-file-thumbnail` | Get a JPEG, PNG or WebP rendition of an eligible Dropbox image, up to 1 MiB inline. | [Tool](/guides/tools/customize-tools) |
-| `get-folder-change-cursor` | Get the current folder-state position without returning existing entries, for subsequent change reads. | [Tool](/guides/tools/customize-tools) |
-| `get-shared-folder` | Get a shared folder's sharing identity, mounted paths, access, policies and permissions. | [Tool](/guides/tools/customize-tools) |
-| `get-shared-link` | Get a shared link's content metadata and effective access, optionally for a child inside a linked folder. | [Tool](/guides/tools/customize-tools) |
-| `get-sharing-job` | Get the current state and available outcome of a sharing, member-removal, or general sharing job without waiting for completion. | [Tool](/guides/tools/customize-tools) |
-| `get-space-usage` | Get the connected user's storage usage and individual or team allocation, including member quota information when supplied. | [Tool](/guides/tools/customize-tools) |
-| `get-temporary-download-link` | Obtain a four-hour URL for streaming file content without returning inline bytes. | [Tool](/guides/tools/customize-tools) |
-| `get-temporary-upload-link` | Issue a one-time URL for later file upload with explicit destination, conflict behavior and optional client metadata. No file is uploaded by this call. | [Tool](/guides/tools/customize-tools) |
-| `import-file-from-url` | Ask Dropbox to save remote URL content as a file, returning completion metadata or a transfer job ID. | [Tool](/guides/tools/customize-tools) |
-| `list-entry-tags` | List the tags assigned to one file or folder. App-folder connections are unsupported. | [Tool](/guides/tools/customize-tools) |
-| `list-file-members` | List one page of file users, groups and invitees, including optional inherited access and available viewer history. | [Tool](/guides/tools/customize-tools) |
-| `list-file-requests` | Browse one page of the connected user's file requests, including open and closed requests. App-folder connections see only requests whose destinations are in their app folder. | [Tool](/guides/tools/customize-tools) |
-| `list-file-revisions` | List one page of revision metadata, following a file's path or its identity across moves. | [Tool](/guides/tools/customize-tools) |
-| `list-folder-changes` | Return one page of changed metadata and deleted-path markers since a folder-state cursor. | [Tool](/guides/tools/customize-tools) |
-| `list-folder-entries` | Return one page of files, folders and optionally deleted-path markers in a Dropbox folder, optionally recursively or through an unprotected shared link. | [Tool](/guides/tools/customize-tools) |
-| `list-groups` | List one page of group summaries for the connected team. | [Tool](/guides/tools/customize-tools) |
-| `list-received-files` | List one page of files shared with the connected user. | [Tool](/guides/tools/customize-tools) |
-| `list-shared-folder-members` | List one page of shared folder users, groups and invitees, or inspect inherited membership using a folder path. | [Tool](/guides/tools/customize-tools) |
-| `list-shared-folders` | List one page of shared folders accessible to the connected user, including mounted and unmounted folders. | [Tool](/guides/tools/customize-tools) |
-| `list-shared-links` | List one page of the connected user's shared links, optionally limited to links granting access to a path. | [Tool](/guides/tools/customize-tools) |
-| `list-team-members` | Browse one page of directory summaries, optionally including removed members and requesting a legacy role representation. | [Tool](/guides/tools/customize-tools) |
-| `move-entry` | Move or rename a file or folder, including its contents, with explicit conflict and ownership-transfer choices. | [Tool](/guides/tools/customize-tools) |
-| `remove-member-from-file` | Remove one direct file collaborator and report any access they retain through parent folders. | [Tool](/guides/tools/customize-tools) |
-| `remove-member-from-shared-folder` | Start removing one member from a shared folder, explicitly choosing whether the removed user retains a copy. | [Tool](/guides/tools/customize-tools) |
-| `remove-tag-from-entry` | Remove one user-tag association without deleting the file/folder or its other tags. | [Tool](/guides/tools/customize-tools) |
-| `restore-file-revision` | Restore a specific recoverable file revision at a Dropbox path, potentially replacing current content. | [Tool](/guides/tools/customize-tools) |
-| `search-entries` | Search active files and folders, returning one page with meaningful filters and optional title highlights. | [Tool](/guides/tools/customize-tools) |
-| `update-shared-folder-member` | Change an existing shared-folder member's non-owner role and report any access inherited through a parent. | [Tool](/guides/tools/customize-tools) |
-| `update-shared-link-settings` | Partially change a link's audience, expiry or download permission, or disable its access protection, without taking a secret or changing link access level. | [Tool](/guides/tools/customize-tools) |
-| `upload-file` | Upload up to 10 MiB of ordinary text or exact binary content, with explicit create, overwrite or revision-conditional behavior. | [Tool](/guides/tools/customize-tools) |
+| `batch-copy-files-or-folders` | Copy multiple files or folders to new Dropbox paths in one batch job | [Tool](/guides/tools/customize-tools) |
+| `batch-create-folders` | Create multiple Dropbox folders in one batch request | [Tool](/guides/tools/customize-tools) |
+| `batch-delete-files-or-folders` | Delete multiple Dropbox files or folders in one batch job | [Tool](/guides/tools/customize-tools) |
+| `batch-move-files-or-folders` | Move multiple Dropbox files or folders to new locations in one batch job. | [Tool](/guides/tools/customize-tools) |
+| `check-batch-copy-files-or-folders` | Check the status of a Dropbox batch copy job using its async job ID. | [Tool](/guides/tools/customize-tools) |
+| `check-batch-delete-files-or-folders` | Check the status of a Dropbox batch delete job using its async job ID. | [Tool](/guides/tools/customize-tools) |
+| `check-batch-move-files-or-folders` | Check the status of a Dropbox batch move job using its async job ID. | [Tool](/guides/tools/customize-tools) |
+| `check-unshare-folder` | Check the status of a Dropbox unshare folder job using its async job ID. | [Tool](/guides/tools/customize-tools) |
+| `copy-file-or-folder` | Copy a Dropbox file or folder to a different path. | [Tool](/guides/tools/customize-tools) |
+| `create-folder` | Create a folder at a Dropbox path. | [Tool](/guides/tools/customize-tools) |
+| `create-shared-link` | Create a shared link for a Dropbox file or folder with optional settings. | [Tool](/guides/tools/customize-tools) |
+| `create-user` | Creates a user in Dropbox. Requires Dropbox Business. | [Tool](/guides/tools/customize-tools) |
+| `delete-file-or-folder` | Delete a Dropbox file or folder by path | [Tool](/guides/tools/customize-tools) |
+| `delete-user` | Deletes a user in Dropbox. Requires Dropbox Business. | [Tool](/guides/tools/customize-tools) |
+| `download-file` | Download file contents from Dropbox. | [Tool](/guides/tools/customize-tools) |
+| `download-folder-as-zip` | Download a Dropbox folder as a zip archive | [Tool](/guides/tools/customize-tools) |
+| `get-current-account` | Retrieve the authenticated Dropbox account profile. | [Tool](/guides/tools/customize-tools) |
+| `get-file-or-folder-metadata` | Retrieve metadata for a Dropbox file or folder | [Tool](/guides/tools/customize-tools) |
+| `get-file-temporary-link` | Generate a temporary Dropbox link for file content streaming. | [Tool](/guides/tools/customize-tools) |
+| `list-file-revisions` | List revisions for a Dropbox file by path or file id. | [Tool](/guides/tools/customize-tools) |
+| `list-folder` | List Dropbox folder contents with pagination and optional recursion. | [Tool](/guides/tools/customize-tools) |
+| `list-shared-folders` | List shared folders available to the current Dropbox user. | [Tool](/guides/tools/customize-tools) |
+| `list-shared-links` | List shared links for the current user or for a specific path | [Tool](/guides/tools/customize-tools) |
+| `modify-shared-link-settings` | Update settings on an existing Dropbox shared link. | [Tool](/guides/tools/customize-tools) |
+| `move-file-or-folder` | Move a Dropbox file or folder to a different path | [Tool](/guides/tools/customize-tools) |
+| `restore-file-revision` | Restore a previous Dropbox file revision to the current path | [Tool](/guides/tools/customize-tools) |
+| `revoke-shared-link` | Revoke a Dropbox shared link so it no longer grants access. | [Tool](/guides/tools/customize-tools) |
+| `search-files-and-folders` | Search Dropbox files and folders by query text and path scope. | [Tool](/guides/tools/customize-tools) |
+| `share-folder` | Turn a Dropbox folder into a shared folder for collaborators | [Tool](/guides/tools/customize-tools) |
+| `unshare-folder` | Unshare a Dropbox shared folder as its owner. | [Tool](/guides/tools/customize-tools) |
+| `upload-file` | Upload a small file directly to Dropbox. | [Tool](/guides/tools/customize-tools) |
+| `upload-large-file` | Upload a large file to Dropbox with an upload session | [Tool](/guides/tools/customize-tools) |
+| `files` | Sync Dropbox file metadata from configured root paths using list folder cursors. | [Sync](/guides/syncs/sync-functions) |
+| `folders` | Sync Dropbox folder metadata from configured root paths. | [Sync](/guides/syncs/sync-functions) |
+| `shared-folders` | Sync shared folder metadata visible to the current Dropbox user. | [Sync](/guides/syncs/sync-functions) |
+| `shared-links` | Sync Dropbox shared links for the current user or configured path scopes. | [Sync](/guides/syncs/sync-functions) |

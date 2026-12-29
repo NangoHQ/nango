@@ -14409,5 +14409,28 @@ zoom:
 # source: providers.yaml (no official scopes page or discovery endpoint found)
 zoominfo: []
 
+# source: https://docs.gtm.ai/docs/zoominfo-oauth-scopes
+zoominfo-pkce:
+    - api:account-summary:read
+    - api:audience-member:manage
+    - api:audience-member:read
+    - api:audience:manage
+    - api:audience:read
+    - api:data-quality:execute
+    - api:data-quality:manage
+    - api:data-quality:read
+    - api:data:company
+    - api:data:contact
+    - api:data:intent
+    - api:data:news
+    - api:data:scoops
+    - api:entitlements:read
+    - api:gtm-config:manage
+    - api:gtm-config:read
+    - api:gtm-data-model:manage
+    - api:gtm-data-model:read
+    - api:insights:read
+    - api:recommendations:read
+
 # source: providers.yaml (OAuth2_CC - scopes configured via Zuora dashboard)
 zuora: []

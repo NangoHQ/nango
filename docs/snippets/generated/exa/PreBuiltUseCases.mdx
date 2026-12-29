@@ -2,60 +2,8 @@
 
 | Function name | Description | Type |
 | - | - | - |
-| `sync-agent-runs` | A replicated collection of the team's research runs, including lifecycle, canonical requests, answers, citations, billed usage, and dollar costs. | [Sync](/guides/syncs/sync-functions) |
-| `sync-batches` | A replicated collection of team batches with aggregate processing counts, lifecycle timestamps, and tracking metadata. | [Sync](/guides/syncs/sync-functions) |
-| `sync-imports` | Import registrations visible to the connection, with entity definitions, processing states, metadata and failure information. | [Sync](/guides/syncs/sync-functions) |
-| `sync-search-monitor-runs` | Execution records for one configured search monitor, including lifecycle, synthesized output, sources and failures. | [Sync](/guides/syncs/sync-functions) |
-| `sync-search-monitors` | Existing team search-monitor records with configuration, state, schedule and delivery destination; does not register notifications. | [Sync](/guides/syncs/sync-functions) |
-| `sync-webset-enrichments` | Enrichment definitions across all Websets accessible to the connection, including task configuration, generated instructions, lifecycle status, and tracking metadata. These are definitions, not individual items’ extracted values. | [Sync](/guides/syncs/sync-functions) |
-| `sync-webset-items` | Items across all Websets accessible to the connection, including entity profiles, extracted content, criterion assessments, and enrichment evidence. | [Sync](/guides/syncs/sync-functions) |
-| `sync-webset-monitors` | Scheduled Webset-search monitor records with local schedules, future-search settings, states, metadata and latest execution snapshots. | [Sync](/guides/syncs/sync-functions) |
-| `sync-webset-searches` | A dataset of Webset searches with query configuration, source restrictions, criteria, progress, recall estimates and lifecycle information. | [Sync](/guides/syncs/sync-functions) |
-| `sync-websets` | A dataset of Webset identities, lifecycle states, labels, global exclusions, related-resource identifiers and dashboard links. | [Sync](/guides/syncs/sync-functions) |
-| `cancel-agent-run` | Cancel queued or running research immediately without returning its results; accrued usage remains billable. | [Tool](/guides/tools/customize-tools) |
-| `cancel-batch` | Stop scheduling new tasks in an active batch while allowing in-flight work to drain. | [Tool](/guides/tools/customize-tools) |
-| `cancel-response-run` | Request cancellation of background Responses research and return its observed state. | [Tool](/guides/tools/customize-tools) |
-| `cancel-webset` | Stop all operations currently running on a Webset, including searches and enrichments, and return its state without deleting it. | [Tool](/guides/tools/customize-tools) |
-| `create-agent-run` | Start asynchronous research or record enrichment, optionally continuing a completed run from the same team. | [Tool](/guides/tools/customize-tools) |
-| `create-batch` | Submit up to 100 independent research or web-search tasks as one asynchronous batch, including mixed task collections. | [Tool](/guides/tools/customize-tools) |
-| `create-import` | Register a CSV import and obtain its one-hour upload destination. This does not upload the file or wait for processing. | [Tool](/guides/tools/customize-tools) |
-| `create-response-run` | Start asynchronous research through the Responses interface, optionally continuing a completed response run. | [Tool](/guides/tools/customize-tools) |
-| `create-search-monitor-run` | Request immediate execution of an existing active or paused search monitor. | [Tool](/guides/tools/customize-tools) |
-| `create-webset` | Create a Webset with optional initial search, source imports, global exclusions and enrichment tasks. Return its identity without waiting for processing to finish. | [Tool](/guides/tools/customize-tools) |
-| `create-webset-enrichment` | Create an enrichment that extracts an attribute for a Webset's items. | [Tool](/guides/tools/customize-tools) |
-| `create-webset-monitor` | Create a scheduled business search that finds items for an existing Webset using a local cron schedule. | [Tool](/guides/tools/customize-tools) |
-| `create-webset-search` | Start a new asynchronous entity search within an existing Webset, with explicit replacement or append behavior, scope, exclusions and criteria. | [Tool](/guides/tools/customize-tools) |
-| `delete-search-monitor` | Permanently delete an existing search monitor. | [Tool](/guides/tools/customize-tools) |
-| `delete-webset` | Delete a Webset, making it and all its items unavailable. No restoration operation is documented. | [Tool](/guides/tools/customize-tools) |
-| `delete-webset-enrichment` | Delete an enrichment definition, cancel its running work and make its generated results unavailable. | [Tool](/guides/tools/customize-tools) |
-| `delete-webset-item` | Delete an item from its Webset and cancel any enrichment processing for it. | [Tool](/guides/tools/customize-tools) |
-| `delete-webset-monitor` | Delete a scheduled Webset-search monitor without deleting the destination Webset. | [Tool](/guides/tools/customize-tools) |
-| `get-agent-run` | Get a research run's lifecycle, answer, field-level citations, stored request, billed usage, and costs. | [Tool](/guides/tools/customize-tools) |
-| `get-answer` | Generate an interactive web-informed answer or summary with source citations, optionally as schema-shaped JSON. | [Tool](/guides/tools/customize-tools) |
-| `get-batch` | Get one batch's lifecycle, aggregate progress, and a fresh short-lived result-file URL when available. | [Tool](/guides/tools/customize-tools) |
-| `get-import` | Get an import registration, entity definition, processing state and failure information. | [Tool](/guides/tools/customize-tools) |
-| `get-page-content` | Retrieve text, highlights, summaries, links, images, code blocks, and optional subpages for one URL or temporary document ID, including stored historical versions. | [Tool](/guides/tools/customize-tools) |
-| `get-response-run` | Read one Responses research run's current lifecycle state and available answer with citations. | [Tool](/guides/tools/customize-tools) |
-| `get-search-monitor` | Inspect one existing search monitor's configuration and state without registering delivery. | [Tool](/guides/tools/customize-tools) |
-| `get-search-monitor-run` | Get one search-monitor execution with available synthesized output, source records and grounding. | [Tool](/guides/tools/customize-tools) |
-| `get-webset` | Get one Webset by provider ID or external ID, including lifecycle, global exclusions, application metadata and related-resource references. | [Tool](/guides/tools/customize-tools) |
-| `get-webset-enrichment` | Get an enrichment's configuration, generated instructions and lifecycle status. | [Tool](/guides/tools/customize-tools) |
-| `get-webset-item` | Get a Webset item's entity information, extracted content, criterion evaluations and enrichment evidence. | [Tool](/guides/tools/customize-tools) |
-| `get-webset-monitor` | Get a Webset-search monitor's local schedule, future search behavior, state, metadata and latest execution. | [Tool](/guides/tools/customize-tools) |
-| `get-webset-preview` | Inspect a query's detected entity, evaluation criteria and suggested enrichments, optionally returning up to ten compact sample entities without creating a Webset. | [Tool](/guides/tools/customize-tools) |
-| `get-webset-search` | Get one Webset search's configuration, progress, recall estimate, labels and cancellation information. | [Tool](/guides/tools/customize-tools) |
-| `list-agent-runs` | List one newest-first page of the team's research runs with current answers, grounding, usage, and costs. | [Tool](/guides/tools/customize-tools) |
-| `list-batches` | List one newest-first page of team batches, optionally filtered by lifecycle status. | [Tool](/guides/tools/customize-tools) |
-| `list-imports` | List one page of import registrations visible to the connection, including processing and failure details. | [Tool](/guides/tools/customize-tools) |
-| `list-search-monitor-runs` | List one reverse-chronological page of a search monitor's executions and available output. | [Tool](/guides/tools/customize-tools) |
-| `list-search-monitors` | List one page of existing team search monitors without registering notification delivery. | [Tool](/guides/tools/customize-tools) |
-| `list-webset-items` | List one page of Webset items with entity details, content, criterion evaluations and enrichment evidence, optionally restricted to a source. | [Tool](/guides/tools/customize-tools) |
-| `list-webset-monitors` | List one page of scheduled Webset-search monitors, optionally for one destination Webset. | [Tool](/guides/tools/customize-tools) |
-| `list-webset-searches` | List the search summaries embedded in one Webset, including queries and progress, without fetching every search separately. | [Tool](/guides/tools/customize-tools) |
-| `list-websets` | List one page of Websets with identity, lifecycle, related-resource references and application metadata, optionally filtered by ID, external ID or title. | [Tool](/guides/tools/customize-tools) |
-| `search-web` | Find relevant web pages in one ranked result set, optionally retrieving text, highlights, summaries, entities and cited synthesis. | [Tool](/guides/tools/customize-tools) |
-| `stop-agent-run` | Finish a running high-, xhigh-, or ultra-effort run early while retaining results gathered so far. | [Tool](/guides/tools/customize-tools) |
-| `update-search-monitor` | Partially change existing search-monitor business settings or pause/resume its existing schedule; cannot register delivery or schedules. | [Tool](/guides/tools/customize-tools) |
-| `update-webset` | Partially modify a Webset's title or replace its application metadata without changing its search, import or enrichment configuration. | [Tool](/guides/tools/customize-tools) |
-| `update-webset-enrichment` | Partially modify an enrichment's task, format, allowed labels or tracking metadata. | [Tool](/guides/tools/customize-tools) |
-| `update-webset-monitor` | Partially modify a Webset monitor's scheduling state, local schedule, future search settings or metadata. | [Tool](/guides/tools/customize-tools) |
+| `answer` | Generate an AI answer to a question, backed by live web citations. | [Tool](/guides/tools/customize-tools) |
+| `find-similar` | Find pages semantically similar to a given URL. | [Tool](/guides/tools/customize-tools) |
+| `get-contents` | Retrieve full page text, highlights, or a summary for one or more URLs. | [Tool](/guides/tools/customize-tools) |
+| `search` | Run an Exa neural or keyword search and return ranked results, optionally with inline page content. | [Tool](/guides/tools/customize-tools) |
+| `configured-search-results` | Periodically run saved Exa search queries and sync new results. | [Sync](/guides/syncs/sync-functions) |

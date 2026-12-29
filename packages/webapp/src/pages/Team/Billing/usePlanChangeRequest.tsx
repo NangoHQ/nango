@@ -4,6 +4,7 @@ import { Alert, AlertDescription } from '@nangohq/design-system';
 
 import { CriticalErrorAlert } from '@/components/patterns/CriticalErrorAlert';
 import { environmentQueryKey } from '@/hooks/useEnvironment';
+import { metaQueryKey } from '@/hooks/useMeta';
 import { useApiPostPlanChange } from '@/hooks/usePlan';
 import { useToast } from '@/hooks/useToast.js';
 import { queryClient } from '@/store';
@@ -44,7 +45,8 @@ export function usePlanChangeRequest(env: string) {
         async (successTitle: string) => {
             const refreshed = Promise.all([
                 queryClient.invalidateQueries({ exact: false, queryKey: ['plans'], type: 'all' }),
-                queryClient.invalidateQueries({ queryKey: environmentQueryKey(env) })
+                queryClient.invalidateQueries({ queryKey: environmentQueryKey(env) }),
+                queryClient.invalidateQueries({ queryKey: metaQueryKey })
             ]);
             await raceDeadline(refreshed, Date.now() + REFRESH_DEADLINE_MS);
             setLoading(false);

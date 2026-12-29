@@ -141,6 +141,7 @@ describe('deleteEnvironmentData', () => {
             'select:_nango_connections',
             'deleteConnectionData',
             'delete:end_users',
+            'delete:webhook_deliveries',
             'delete:_nango_external_webhooks',
             'delete:_nango_slack_notifications',
             'delete:_nango_environment_variables',

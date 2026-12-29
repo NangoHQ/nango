@@ -2,92 +2,57 @@
 
 | Function name | Description | Type |
 | - | - | - |
-| `sync-customers` | Make company customers available with contact information, active and inactive states, billing preferences, and account associations. | [Sync](/guides/syncs/sync-functions) |
-| `sync-employees` | Make employee-model people, including external company contacts, available with profile, department, user type, and registration eligibility. Customer contact people are a separate dataset. | [Sync](/guides/syncs/sync-functions) |
-| `sync-invoices` | Charged outgoing invoices and credit notes with customer references, dates, currency totals and outstanding balances. | [Sync](/guides/syncs/sync-functions) |
-| `sync-orders` | Replicated order headers with customer/project references, calendar dates, lifecycle state and invoice/internal comments. | [Sync](/guides/syncs/sync-functions) |
-| `sync-postings` | Ledger postings with signed amounts, dates, account/voucher references, parties, dimensions and matching state. | [Sync](/guides/syncs/sync-functions) |
-| `sync-products` | Replicated catalog products with descriptions, product-currency prices/cost, accounting references and inactive/stock-item configuration. | [Sync](/guides/syncs/sync-functions) |
-| `sync-projects` | Replicated projects and offers with customer/manager hierarchy, calendar schedule, lifecycle and project-currency billing configuration. | [Sync](/guides/syncs/sync-functions) |
-| `sync-supplier-invoices` | Supplier invoice financial summaries, payment balances and supplier/voucher references in the connected company. | [Sync](/guides/syncs/sync-functions) |
-| `sync-suppliers` | Supplier identities, contact details and active/customer classification in the connected company, including active and inactive suppliers. | [Sync](/guides/syncs/sync-functions) |
-| `sync-timesheet-entries` | Daily timesheet work entries with employee, activity and project references, decimal hours and per-hour approval/lock indicators. | [Sync](/guides/syncs/sync-functions) |
-| `batch-create-order-lines` | Create up to 50 order lines with the native multiple-line operation. | [Tool](/guides/tools/customize-tools) |
-| `create-activity` | Create a general activity, general project activity, or task for time registration. | [Tool](/guides/tools/customize-tools) |
-| `create-contact` | Create a non-employee contact with optional customer, department, and mobile-country associations. | [Tool](/guides/tools/customize-tools) |
-| `create-customer` | Create a customer with contact information, billing preferences, associations, and optional postal and physical addresses. | [Tool](/guides/tools/customize-tools) |
-| `create-employee` | Create an employee or employee-model external company contact with profile information and an explicit system user type. | [Tool](/guides/tools/customize-tools) |
-| `create-invoice` | Create an invoice from an existing order or a new order with typed invoice lines, optionally recording prepayment and dispatching it. | [Tool](/guides/tools/customize-tools) |
-| `create-invoice-credit-note` | Create a full credit note nullifying an invoice and updating it and any pre-existing inverse invoice, optionally requesting dispatch. | [Tool](/guides/tools/customize-tools) |
-| `create-invoice-from-order` | Create an invoice or subscription invoice from one order, optionally send it, register prepayments, invoice on account or create a pilot backorder. | [Tool](/guides/tools/customize-tools) |
-| `create-invoice-payment` | Register payment received against an invoice, preserving both payment-account and invoice-currency amounts. | [Tool](/guides/tools/customize-tools) |
-| `create-ledger-account` | Create a chart account with VAT defaults, subledger classification and posting requirements. | [Tool](/guides/tools/customize-tools) |
-| `create-order` | Create a customer order and optionally configure periodic business-subscription billing. Does not invoice or approve subscription invoicing. | [Tool](/guides/tools/customize-tools) |
-| `create-order-line` | Create one priced or descriptive line on an existing order, with optional subscription and logistics configuration. | [Tool](/guides/tools/customize-tools) |
-| `create-product` | Create a catalog product with descriptions, pricing, accounting references and optional stock-item settings. | [Tool](/guides/tools/customize-tools) |
-| `create-project` | Create a project or offer with customer/manager references, schedule, billing model and registration restrictions. | [Tool](/guides/tools/customize-tools) |
-| `create-supplier` | Create a supplier with contact and classification details and optional new addresses. | [Tool](/guides/tools/customize-tools) |
-| `create-timesheet-entry` | Create one daily timesheet entry for an employee and activity, optionally on a project. | [Tool](/guides/tools/customize-tools) |
-| `create-travel-expense` | Create a travel expense report for an employee with trip details and optional project/department and reinvoicing settings. | [Tool](/guides/tools/customize-tools) |
-| `create-voucher` | Create a voucher and postings using gross amounts, optionally posting it to the ledger and converting foreign-currency amounts. | [Tool](/guides/tools/customize-tools) |
-| `create-voucher-reversal` | Reverse a supported voucher on a chosen date and return the provider's reversed-voucher result. Salary transactions are excluded. | [Tool](/guides/tools/customize-tools) |
-| `delete-customer` | Delete a customer by ID using the provider's beta deletion capability. Reversibility and effects on linked accounting data are not documented. | [Tool](/guides/tools/customize-tools) |
-| `delete-order` | Delete an order, rather than closing it. Recovery and related-record effects are not documented. | [Tool](/guides/tools/customize-tools) |
-| `delete-order-line` | Delete one order line through the beta deletion capability, without deleting its parent order. Recovery is not guaranteed. | [Tool](/guides/tools/customize-tools) |
-| `delete-product` | Delete a product subject to provider usage restrictions. Recoverability is undocumented. | [Tool](/guides/tools/customize-tools) |
-| `delete-project` | Delete a project or offer through beta deletion. Recovery and effects on related records are not documented. | [Tool](/guides/tools/customize-tools) |
-| `delete-supplier` | Delete one supplier subject to Tripletex business restrictions. Recovery is not documented. | [Tool](/guides/tools/customize-tools) |
-| `delete-timesheet-entry` | Delete a timesheet entry, optionally requiring its known current revision. Recovery is not documented. | [Tool](/guides/tools/customize-tools) |
-| `delete-travel-expense` | Delete a travel expense report subject to lifecycle and accounting restrictions. Recoverability is not documented. | [Tool](/guides/tools/customize-tools) |
-| `delete-voucher` | Delete one voucher subject to accounting-state restrictions. Recoverability is not established. | [Tool](/guides/tools/customize-tools) |
-| `download-invoice-pdf` | Download the exact PDF bytes of one invoice, up to 1,400,000 bytes. | [Tool](/guides/tools/customize-tools) |
-| `get-activity` | Get an activity's classification, chargeability, rate, and lifecycle flags by ID. | [Tool](/guides/tools/customize-tools) |
-| `get-contact` | Get a non-employee contact's personal details and customer and department references. | [Tool](/guides/tools/customize-tools) |
-| `get-customer` | Get a customer's contact details, billing preferences, account associations, reminder configuration, and addresses. | [Tool](/guides/tools/customize-tools) |
-| `get-department` | Get a department's business number, manager reference, inactive state, and business activity type. | [Tool](/guides/tools/customize-tools) |
-| `get-employee` | Get an employee-model person's profile, department, system user type, registration eligibility, identity details, and payment configuration. | [Tool](/guides/tools/customize-tools) |
-| `get-invoice` | Get one invoice's dates, financial balances, customer, orders and accounting references. | [Tool](/guides/tools/customize-tools) |
-| `get-ledger-account` | Get one chart account's classification, VAT defaults, posting requirements and banking metadata. | [Tool](/guides/tools/customize-tools) |
-| `get-order` | Get one order's header, billing configuration and line identifiers. | [Tool](/guides/tools/customize-tools) |
-| `get-order-line` | Get an individual order line's quantity, pricing, VAT and billing state. | [Tool](/guides/tools/customize-tools) |
-| `get-posting` | Get a ledger posting's amounts, references, dimensions, matching state and payment basis. | [Tool](/guides/tools/customize-tools) |
-| `get-product` | Get product identity, descriptions, pricing, accounting references and stock configuration. | [Tool](/guides/tools/customize-tools) |
-| `get-project` | Get a project or offer's customer, manager, hierarchy, schedule, billing and registration configuration. | [Tool](/guides/tools/customize-tools) |
-| `get-supplier` | Get a supplier's identity, contact details, classification references and addresses. | [Tool](/guides/tools/customize-tools) |
-| `get-timesheet-entry` | Get one timesheet entry's work duration, associations, billing hours and lock/approval indicators. | [Tool](/guides/tools/customize-tools) |
-| `get-travel-expense` | Get a travel expense report's trip details, ownership, billing settings, lifecycle indicators and accounting locks. | [Tool](/guides/tools/customize-tools) |
-| `get-vat-type` | Get one VAT type's code, rate, deduction percentage and parent reference. | [Tool](/guides/tools/customize-tools) |
-| `get-voucher` | Get one voucher's metadata, reversal link and distinct attachment and source-document references. | [Tool](/guides/tools/customize-tools) |
-| `list-activities` | List one page of activities with text, classification, chargeability, inactivity, and absence filters. | [Tool](/guides/tools/customize-tools) |
-| `list-contacts` | List one page of non-employee contacts with name, email, customer, and department filters. | [Tool](/guides/tools/customize-tools) |
-| `list-customers` | List one page of customers using business, contact, ownership, inactivity, category, change-time, and anonymization-eligibility filters. | [Tool](/guides/tools/customize-tools) |
-| `list-departments` | List one page of departments with name, business number, manager, and inactive-state filters. | [Tool](/guides/tools/customize-tools) |
-| `list-employees` | List one page of employees with optional employee-model contacts and profile, department, access, project-manager, registration, and inactive-state filters. | [Tool](/guides/tools/customize-tools) |
-| `list-invoice-payment-types` | List one page of invoice payment types with account and currency context. | [Tool](/guides/tools/customize-tools) |
-| `list-invoices` | List one page of charged outgoing invoices and credit notes in an invoice-date interval. | [Tool](/guides/tools/customize-tools) |
-| `list-ledger-accounts` | List one page of chart-of-accounts entries with text, number-range and accounting filters. | [Tool](/guides/tools/customize-tools) |
-| `list-order-lines` | List a bounded page of line summaries belonging to one order. | [Tool](/guides/tools/customize-tools) |
-| `list-orders` | List one page of orders in an order-date interval, with optional customer and lifecycle filters. | [Tool](/guides/tools/customize-tools) |
-| `list-postings` | List one page of ledger postings in a date interval, optionally restricted to a voucher, account, party or dimension. | [Tool](/guides/tools/customize-tools) |
-| `list-products` | List one page of catalog products using product-number, text, accounting, supplier and price filters. | [Tool](/guides/tools/customize-tools) |
-| `list-projects` | List one page of projects or project offers with customer, employee, schedule and lifecycle filters. | [Tool](/guides/tools/customize-tools) |
-| `list-purchase-orders` | List one page of Logistics Basic purchase orders by supplier, project, dates, number and deviation/closed state. | [Tool](/guides/tools/customize-tools) |
-| `list-supplier-invoices` | List one page of supplier invoice financial summaries within an invoice-date interval. | [Tool](/guides/tools/customize-tools) |
-| `list-suppliers` | List one page of suppliers, optionally matching business identifiers, contact details, or classification. | [Tool](/guides/tools/customize-tools) |
-| `list-timesheet-entries` | List one page of timesheet entries for a date interval, optionally restricted by employee, project, activity, comment or per-hour approval. | [Tool](/guides/tools/customize-tools) |
-| `list-travel-expenses` | List one page of travel expense reports by ownership, organizational references, trip dates and lifecycle state. | [Tool](/guides/tools/customize-tools) |
-| `list-vat-types` | List one page of VAT types, optionally restricted by business use and validity date. | [Tool](/guides/tools/customize-tools) |
-| `list-vouchers` | List one page of voucher metadata within a calendar-date interval. | [Tool](/guides/tools/customize-tools) |
-| `send-invoice` | Request dispatch of an existing invoice using a chosen customer delivery channel. | [Tool](/guides/tools/customize-tools) |
-| `update-contact` | Partially modify a contact's personal details, inactive state, or customer and department associations. | [Tool](/guides/tools/customize-tools) |
-| `update-customer` | Partially modify customer details, supplier role, billing preferences, reminders, and account associations while preserving unspecified data. | [Tool](/guides/tools/customize-tools) |
-| `update-department` | Partially modify a department's name, business number, manager, inactive state, or multi-industry business activity type. | [Tool](/guides/tools/customize-tools) |
-| `update-employee` | Partially modify an employee-model person's profile, department, category, identity details, external-contact classification, or potential system user type. | [Tool](/guides/tools/customize-tools) |
-| `update-ledger-account` | Partially change a chart account's non-secret identity, VAT defaults and posting requirements, preserving omitted settings. | [Tool](/guides/tools/customize-tools) |
-| `update-order` | Partially update an order's header and billing configuration without replacing its lines or groups. | [Tool](/guides/tools/customize-tools) |
-| `update-order-line` | Partially update line text, quantity, prices, subscription dates or eligible picking configuration through the beta update capability. | [Tool](/guides/tools/customize-tools) |
-| `update-product` | Partially update catalog descriptions, pricing, accounting references and inactive/stock settings. | [Tool](/guides/tools/customize-tools) |
-| `update-project` | Partially update project/offer scheduling, billing, closed state and registration restrictions through the beta update capability. | [Tool](/guides/tools/customize-tools) |
-| `update-supplier` | Partially modify supplier contact details, classification or addresses without intentionally changing omitted fields. | [Tool](/guides/tools/customize-tools) |
-| `update-timesheet-entry` | Partially modify a timesheet entry while preserving omitted fields and preventing unintended zero-to-null writes. | [Tool](/guides/tools/customize-tools) |
-| `upload-voucher-attachment` | Upload a PDF, PNG, JPEG or TIFF to a voucher, appending pages to any existing attachment. | [Tool](/guides/tools/customize-tools) |
+| `create-activity` | Create an activity. | [Tool](/guides/tools/customize-tools) |
+| `create-contact` | Create a contact, typically linked to a customer. | [Tool](/guides/tools/customize-tools) |
+| `create-customer` | Create a customer. | [Tool](/guides/tools/customize-tools) |
+| `create-invoice` | Create (finalize) an invoice from one or more existing orders. | [Tool](/guides/tools/customize-tools) |
+| `create-ledger-voucher` | Create a manual general ledger voucher (balanced double-entry posting). | [Tool](/guides/tools/customize-tools) |
+| `create-order-line` | Add a line item to an existing order. | [Tool](/guides/tools/customize-tools) |
+| `create-order` | Create an order for a customer. | [Tool](/guides/tools/customize-tools) |
+| `create-product` | Create a product. | [Tool](/guides/tools/customize-tools) |
+| `create-project` | Create a project. | [Tool](/guides/tools/customize-tools) |
+| `create-supplier` | Create a supplier. | [Tool](/guides/tools/customize-tools) |
+| `delete-contacts` | Delete one or more contacts by id. | [Tool](/guides/tools/customize-tools) |
+| `delete-customer` | Delete a customer. | [Tool](/guides/tools/customize-tools) |
+| `delete-order` | Delete an order | [Tool](/guides/tools/customize-tools) |
+| `delete-product` | Delete a product | [Tool](/guides/tools/customize-tools) |
+| `delete-project` | Delete a project. | [Tool](/guides/tools/customize-tools) |
+| `delete-supplier` | Delete a supplier. | [Tool](/guides/tools/customize-tools) |
+| `get-contact` | Retrieve a contact. | [Tool](/guides/tools/customize-tools) |
+| `get-customer` | Retrieve a customer. | [Tool](/guides/tools/customize-tools) |
+| `get-department` | Retrieve a department. | [Tool](/guides/tools/customize-tools) |
+| `get-employee` | Retrieve an employee. | [Tool](/guides/tools/customize-tools) |
+| `get-invoice` | Retrieve an invoice. | [Tool](/guides/tools/customize-tools) |
+| `get-ledger-voucher` | Retrieve a general ledger voucher. | [Tool](/guides/tools/customize-tools) |
+| `get-order` | Retrieve an order. | [Tool](/guides/tools/customize-tools) |
+| `get-product` | Retrieve a product. | [Tool](/guides/tools/customize-tools) |
+| `get-project` | Retrieve a project. | [Tool](/guides/tools/customize-tools) |
+| `get-supplier` | Retrieve a supplier. | [Tool](/guides/tools/customize-tools) |
+| `list-activities` | List activities (used for timesheet/project time entries). | [Tool](/guides/tools/customize-tools) |
+| `list-contacts` | List contacts. | [Tool](/guides/tools/customize-tools) |
+| `list-countries` | List countries. | [Tool](/guides/tools/customize-tools) |
+| `list-currencies` | List currencies. | [Tool](/guides/tools/customize-tools) |
+| `list-customers` | List customers. | [Tool](/guides/tools/customize-tools) |
+| `list-departments` | List departments. | [Tool](/guides/tools/customize-tools) |
+| `list-employees` | List employees. | [Tool](/guides/tools/customize-tools) |
+| `list-invoices` | List invoices within a date range. | [Tool](/guides/tools/customize-tools) |
+| `list-ledger-accounts` | List general ledger (chart of accounts) accounts. | [Tool](/guides/tools/customize-tools) |
+| `list-ledger-vouchers` | List general ledger vouchers within a date range. | [Tool](/guides/tools/customize-tools) |
+| `list-orders` | List orders within a date range. | [Tool](/guides/tools/customize-tools) |
+| `list-products` | List products. | [Tool](/guides/tools/customize-tools) |
+| `list-projects` | List projects. | [Tool](/guides/tools/customize-tools) |
+| `list-suppliers` | List suppliers. | [Tool](/guides/tools/customize-tools) |
+| `update-contact` | Update a contact. | [Tool](/guides/tools/customize-tools) |
+| `update-customer` | Update a customer. | [Tool](/guides/tools/customize-tools) |
+| `update-product` | Update a product. | [Tool](/guides/tools/customize-tools) |
+| `update-project` | Update a project. | [Tool](/guides/tools/customize-tools) |
+| `update-supplier` | Update a supplier. | [Tool](/guides/tools/customize-tools) |
+| `contacts` | Sync contacts. | [Sync](/guides/syncs/sync-functions) |
+| `customers` | Sync customers. | [Sync](/guides/syncs/sync-functions) |
+| `employees` | Sync employees. | [Sync](/guides/syncs/sync-functions) |
+| `invoices` | Sync invoices. | [Sync](/guides/syncs/sync-functions) |
+| `ledger-accounts` | Sync the chart of accounts. | [Sync](/guides/syncs/sync-functions) |
+| `orders` | Sync orders. | [Sync](/guides/syncs/sync-functions) |
+| `products` | Sync products. | [Sync](/guides/syncs/sync-functions) |
+| `projects` | Sync projects. | [Sync](/guides/syncs/sync-functions) |
+| `suppliers` | Sync suppliers. | [Sync](/guides/syncs/sync-functions) |

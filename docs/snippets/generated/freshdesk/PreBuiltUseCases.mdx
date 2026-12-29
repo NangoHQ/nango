@@ -2,62 +2,99 @@
 
 | Function name | Description | Type |
 | - | - | - |
-| `sync-agents` | Make the agent directory returned by Freshdesk available as replicated identity, availability, access-scope, and contact records. Requires administrator privileges. | [Sync](/guides/syncs/sync-functions) |
-| `sync-canned-responses` | Make accessible canned response templates available as records with plaintext, HTML, folder references, and attachment metadata. | [Sync](/guides/syncs/sync-functions) |
-| `sync-companies` | Make company records and their business attributes and custom values available as a replicated dataset. | [Sync](/guides/syncs/sync-functions) |
-| `sync-contacts` | Make Freshdesk contact identities, profiles, company relationships, verification state and custom fields available as replicated records. | [Sync](/guides/syncs/sync-functions) |
-| `sync-csat-responses` | Make new-CSAT responses across surveys available as replicated records, including recorded answer types, ticket references and respondent context. | [Sync](/guides/syncs/sync-functions) |
-| `sync-groups` | Make revamped group identities, membership, descriptions, calendar associations, and timestamps available as replicated records. | [Sync](/guides/syncs/sync-functions) |
-| `sync-solution-articles` | Primary-language solution articles from explicitly selected folders, with content, publication state, authorship, hierarchy, SEO metadata, and engagement counters. | [Sync](/guides/syncs/sync-functions) |
-| `sync-ticket-conversations` | Replies and public or private notes for selected tickets, preserving content, authorship and privacy. | [Sync](/guides/syncs/sync-functions) |
-| `sync-tickets` | Make support ticket records available with content, assignment, lifecycle, custom values, and deadlines. | [Sync](/guides/syncs/sync-functions) |
-| `sync-time-entries` | Make ticket time-entry records available with agent attribution, billing, recorded duration, and timer state. | [Sync](/guides/syncs/sync-functions) |
-| `add-ticket-watcher` | Add an existing agent as a watcher of a ticket, enabling Freshdesk's ordinary watcher emails for that agent. | [Tool](/guides/tools/customize-tools) |
-| `create-company` | Create a company with business details, email-domain association rules, and custom values. | [Tool](/guides/tools/customize-tools) |
-| `create-contact` | Create a contact with profile information, company associations, custom fields, and an optional avatar. | [Tool](/guides/tools/customize-tools) |
-| `create-solution-article` | Create a draft or published solution article in a folder and credit a specified agent as author. | [Tool](/guides/tools/customize-tools) |
-| `create-ticket` | Create a support ticket, optionally as a child ticket or tracker, with requester identity, assignment, custom fields, and attachments. | [Tool](/guides/tools/customize-tools) |
-| `create-ticket-note` | Create a private or public ticket note, optionally notifying named users and attaching files. | [Tool](/guides/tools/customize-tools) |
-| `create-time-entry` | Log an agent's time against a ticket or create a running timer entry. | [Tool](/guides/tools/customize-tools) |
-| `delete-company` | Irreversibly delete a company and remove its contact associations without deleting those contacts. | [Tool](/guides/tools/customize-tools) |
-| `delete-contact` | Soft-delete a contact so it can subsequently be restored. | [Tool](/guides/tools/customize-tools) |
-| `delete-ticket` | Delete one ticket recoverably; a deleted ticket can be restored. | [Tool](/guides/tools/customize-tools) |
-| `forward-ticket` | Forward an existing ticket to external email recipients, with caller control over quoted history and original attachments. | [Tool](/guides/tools/customize-tools) |
-| `get-agent` | Get an agent or service account by its user ID, including contact identity, access scope, roles, and groups. | [Tool](/guides/tools/customize-tools) |
-| `get-canned-response` | Get one canned response's plaintext, HTML, folder reference, and attachment metadata. | [Tool](/guides/tools/customize-tools) |
-| `get-company` | Get a company and its custom values by company ID. | [Tool](/guides/tools/customize-tools) |
-| `get-contact` | Get a contact by its Freshdesk identifier, including identity, company associations, custom fields, and profile details. | [Tool](/guides/tools/customize-tools) |
-| `get-current-agent` | Get the agent identity associated with the connection credentials without requiring administrator authority or a known ID. | [Tool](/guides/tools/customize-tools) |
-| `get-group` | Get a revamped group's membership, escalation configuration, and routing settings. Requires administrator privileges. | [Tool](/guides/tools/customize-tools) |
-| `get-solution-article` | Get a solution article's content, metadata, location, publication status, and consolidated engagement metrics. | [Tool](/guides/tools/customize-tools) |
-| `get-ticket` | Get a ticket's content, assignment, lifecycle, custom fields, and attachment links. | [Tool](/guides/tools/customize-tools) |
-| `list-agents` | List one page of agents in alphabetical order, optionally combining exact email, telephone, mobile, and employment-state filters. | [Tool](/guides/tools/customize-tools) |
-| `list-canned-response-folders` | List one page of canned response folders with names, privacy flags, and response counts. | [Tool](/guides/tools/customize-tools) |
-| `list-canned-responses` | List one page of full canned responses in a known folder, including plaintext, HTML, and attachment metadata. | [Tool](/guides/tools/customize-tools) |
-| `list-companies` | Browse one page of companies, optionally restricted to companies updated since an instant. | [Tool](/guides/tools/customize-tools) |
-| `list-contacts` | List one page of contacts with optional identity, company, verification, lifecycle, type, and update-time filters. | [Tool](/guides/tools/customize-tools) |
-| `list-groups` | List one page of revamped groups, including their membership and main escalation settings. Requires administrator privileges. | [Tool](/guides/tools/customize-tools) |
-| `list-products` | List one page of products supported by the helpdesk. | [Tool](/guides/tools/customize-tools) |
-| `list-solution-articles` | List one page of primary-language solution articles in a known folder, including content and article metadata. | [Tool](/guides/tools/customize-tools) |
-| `list-solution-categories` | List one page of knowledge-base solution categories in the account's primary language. | [Tool](/guides/tools/customize-tools) |
-| `list-solution-folders` | List one page of solution folders in a category or directly inside another folder. | [Tool](/guides/tools/customize-tools) |
-| `list-ticket-conversations` | List one page of replies and public or private notes on a ticket, including content, recipients and attachment metadata. | [Tool](/guides/tools/customize-tools) |
-| `list-ticket-fields` | List one page of administrative ticket-field definitions, optionally filtered by field type. | [Tool](/guides/tools/customize-tools) |
-| `list-ticket-time-entries` | List a page of time entries associated with a known ticket, including logged duration, billability, agent, and timer state. | [Tool](/guides/tools/customize-tools) |
-| `list-tickets` | Browse one page of tickets with requester, company, lifecycle, update-time, and ordering filters. | [Tool](/guides/tools/customize-tools) |
-| `list-time-entries` | Browse one page of agent time entries with company, agent, execution-time, and billing filters. | [Tool](/guides/tools/customize-tools) |
-| `merge-contacts` | Merge duplicate contacts into one primary contact, optionally choosing surviving identity values and company associations. | [Tool](/guides/tools/customize-tools) |
-| `merge-tickets` | Consolidate conversations from secondary tickets into a chosen primary ticket, with notes and optional CC conversion. | [Tool](/guides/tools/customize-tools) |
-| `reply-to-ticket` | Send a reply in an existing ticket's conversation, using email HTML/text or structured text for webchat/mobile SDK tickets. | [Tool](/guides/tools/customize-tools) |
-| `restore-ticket` | Restore a deleted ticket to usable ticket views while retaining its identity. | [Tool](/guides/tools/customize-tools) |
-| `search-companies` | Find companies using Freshdesk field expressions, including custom fields, with one page of results. | [Tool](/guides/tools/customize-tools) |
-| `search-contacts` | Search contacts using Freshdesk field expressions, including custom fields and grouped Boolean criteria. | [Tool](/guides/tools/customize-tools) |
-| `search-solution-articles` | Find solution articles using a keyword and return the matching content, location, and search metadata. | [Tool](/guides/tools/customize-tools) |
-| `search-tickets` | Find tickets using Freshdesk's field-query language and return one page of matches. | [Tool](/guides/tools/customize-tools) |
-| `send-outbound-email-ticket` | Initiate an email to a requester and create its outbound-email ticket. | [Tool](/guides/tools/customize-tools) |
-| `update-company` | Partially update a company, including its domain associations and custom values. | [Tool](/guides/tools/customize-tools) |
-| `update-contact` | Partially update a contact's profile, company visibility, custom fields, or avatar without replacing omitted profile fields. | [Tool](/guides/tools/customize-tools) |
-| `update-conversation-note` | Replace the content of an existing public or private conversation note and optionally upload attachments. | [Tool](/guides/tools/customize-tools) |
-| `update-solution-article` | Partially edit a solution article's primary-language content, author attribution, tags, or SEO metadata. | [Tool](/guides/tools/customize-tools) |
-| `update-ticket` | Partially modify ticket fields, assignment, requester, custom values, or parent association. | [Tool](/guides/tools/customize-tools) |
-| `update-time-entry` | Partially modify a time entry's work attribution, billing flag, note, duration, execution time, or timer state. | [Tool](/guides/tools/customize-tools) |
+| `add-ticket-note` | Add a private or public note to a Freshdesk ticket. | [Tool](/guides/tools/customize-tools) |
+| `add-ticket-watcher` | Add a watcher (agent) to a Freshdesk ticket. | [Tool](/guides/tools/customize-tools) |
+| `bulk-delete-tickets` | Delete multiple Freshdesk tickets in a single call. | [Tool](/guides/tools/customize-tools) |
+| `bulk-update-tickets` | Update multiple Freshdesk tickets in a single call. | [Tool](/guides/tools/customize-tools) |
+| `create-agent` | Create a agent in Freshdesk. | [Tool](/guides/tools/customize-tools) |
+| `create-canned-response-folder` | Create a canned response folder in Freshdesk. | [Tool](/guides/tools/customize-tools) |
+| `create-canned-response` | Create a canned response in Freshdesk. | [Tool](/guides/tools/customize-tools) |
+| `create-company-field` | Create a company field in Freshdesk. | [Tool](/guides/tools/customize-tools) |
+| `create-company` | Create a company in Freshdesk. | [Tool](/guides/tools/customize-tools) |
+| `create-contact-field` | Create a contact field in Freshdesk. | [Tool](/guides/tools/customize-tools) |
+| `create-contact` | Create a contact in Freshdesk. | [Tool](/guides/tools/customize-tools) |
+| `create-forum-category` | Create a discussion forum category in Freshdesk. | [Tool](/guides/tools/customize-tools) |
+| `create-forum` | Create a discussion forum in Freshdesk. | [Tool](/guides/tools/customize-tools) |
+| `create-group` | Create a group in Freshdesk. | [Tool](/guides/tools/customize-tools) |
+| `create-sla-policy` | Create an SLA policy in Freshdesk. | [Tool](/guides/tools/customize-tools) |
+| `create-solution-article` | Create a solution article in Freshdesk. | [Tool](/guides/tools/customize-tools) |
+| `create-solution-category` | Create a solutions category in Freshdesk. | [Tool](/guides/tools/customize-tools) |
+| `create-solution-folder` | Create a solutions folder in Freshdesk. | [Tool](/guides/tools/customize-tools) |
+| `create-ticket-field` | Create a ticket field in Freshdesk. | [Tool](/guides/tools/customize-tools) |
+| `create-ticket` | Create a ticket in Freshdesk. | [Tool](/guides/tools/customize-tools) |
+| `create-topic` | Create a discussion forum topic in Freshdesk. | [Tool](/guides/tools/customize-tools) |
+| `delete-agent` | Delete or archive a agent in Freshdesk. | [Tool](/guides/tools/customize-tools) |
+| `delete-company-field` | Delete a company field in Freshdesk. | [Tool](/guides/tools/customize-tools) |
+| `delete-company` | Permanently delete a company in Freshdesk. This cannot be undone. | [Tool](/guides/tools/customize-tools) |
+| `delete-contact-field` | Delete a contact field in Freshdesk. | [Tool](/guides/tools/customize-tools) |
+| `delete-contact` | Delete or archive a contact in Freshdesk. | [Tool](/guides/tools/customize-tools) |
+| `delete-forum-category` | Delete a discussion forum category in Freshdesk | [Tool](/guides/tools/customize-tools) |
+| `delete-forum` | Delete a discussion forum in Freshdesk. | [Tool](/guides/tools/customize-tools) |
+| `delete-group` | Permanently delete a group in Freshdesk. This cannot be undone. | [Tool](/guides/tools/customize-tools) |
+| `delete-solution-article` | Permanently delete a solution article and all of its translated versions in Freshdesk. This cannot be undone. | [Tool](/guides/tools/customize-tools) |
+| `delete-solution-category` | Delete a solutions category in Freshdesk. | [Tool](/guides/tools/customize-tools) |
+| `delete-solution-folder` | Delete a solutions folder in Freshdesk. | [Tool](/guides/tools/customize-tools) |
+| `delete-ticket-field` | Delete a ticket field in Freshdesk. | [Tool](/guides/tools/customize-tools) |
+| `delete-ticket` | Delete or archive a ticket in Freshdesk. | [Tool](/guides/tools/customize-tools) |
+| `delete-topic` | Delete a discussion forum topic in Freshdesk. | [Tool](/guides/tools/customize-tools) |
+| `forward-ticket` | Forward a Freshdesk ticket to one or more email addresses. | [Tool](/guides/tools/customize-tools) |
+| `get-agent` | Retrieve a single agent from Freshdesk. | [Tool](/guides/tools/customize-tools) |
+| `get-canned-response` | Retrieve a single canned response from Freshdesk. | [Tool](/guides/tools/customize-tools) |
+| `get-company` | Retrieve a single company from Freshdesk. | [Tool](/guides/tools/customize-tools) |
+| `get-contact` | Retrieve a single contact from Freshdesk. | [Tool](/guides/tools/customize-tools) |
+| `get-forum-category` | Retrieve a single discussion forum category from Freshdesk | [Tool](/guides/tools/customize-tools) |
+| `get-forum` | Retrieve a single discussion forum from Freshdesk. | [Tool](/guides/tools/customize-tools) |
+| `get-group` | Retrieve a single group from Freshdesk | [Tool](/guides/tools/customize-tools) |
+| `get-role` | Retrieve a single agent role from Freshdesk. | [Tool](/guides/tools/customize-tools) |
+| `get-solution-article` | Retrieve a single solution article from Freshdesk. | [Tool](/guides/tools/customize-tools) |
+| `get-solution-category` | Retrieve a single solutions category from Freshdesk. | [Tool](/guides/tools/customize-tools) |
+| `get-solution-folder` | Retrieve a single solutions folder from Freshdesk. | [Tool](/guides/tools/customize-tools) |
+| `get-ticket-field` | Retrieve a single ticket field from Freshdesk. | [Tool](/guides/tools/customize-tools) |
+| `get-ticket` | Retrieve a single ticket from Freshdesk. | [Tool](/guides/tools/customize-tools) |
+| `get-topic` | Retrieve a single discussion forum topic from Freshdesk. | [Tool](/guides/tools/customize-tools) |
+| `list-agents` | List agents from Freshdesk. | [Tool](/guides/tools/customize-tools) |
+| `list-companies` | List companies from Freshdesk. | [Tool](/guides/tools/customize-tools) |
+| `list-contacts` | List contacts from Freshdesk. | [Tool](/guides/tools/customize-tools) |
+| `list-groups` | List groups from Freshdesk. | [Tool](/guides/tools/customize-tools) |
+| `list-solution-articles` | List solution articles from Freshdesk. | [Tool](/guides/tools/customize-tools) |
+| `list-tickets` | List tickets from Freshdesk. | [Tool](/guides/tools/customize-tools) |
+| `make-contact-agent` | Convert a Freshdesk contact into an agent. | [Tool](/guides/tools/customize-tools) |
+| `merge-contacts` | Merge one or more Freshdesk contacts into a primary contact. | [Tool](/guides/tools/customize-tools) |
+| `merge-tickets` | Merge one or more Freshdesk tickets. | [Tool](/guides/tools/customize-tools) |
+| `reply-to-ticket` | Reply to a Freshdesk ticket. | [Tool](/guides/tools/customize-tools) |
+| `restore-contact` | Restore a soft-deleted Freshdesk contact. | [Tool](/guides/tools/customize-tools) |
+| `restore-ticket` | Restore a deleted Freshdesk ticket. | [Tool](/guides/tools/customize-tools) |
+| `send-contact-invite` | Send a portal invitation email to a Freshdesk contact | [Tool](/guides/tools/customize-tools) |
+| `update-agent` | Update a agent in Freshdesk. | [Tool](/guides/tools/customize-tools) |
+| `update-canned-response-folder` | Update a canned response folder in Freshdesk. | [Tool](/guides/tools/customize-tools) |
+| `update-canned-response` | Update a canned response in Freshdesk. | [Tool](/guides/tools/customize-tools) |
+| `update-company-field` | Update a company field in Freshdesk. | [Tool](/guides/tools/customize-tools) |
+| `update-company` | Update a company in Freshdesk. | [Tool](/guides/tools/customize-tools) |
+| `update-contact-field` | Update a contact field in Freshdesk. | [Tool](/guides/tools/customize-tools) |
+| `update-contact` | Update a contact in Freshdesk. | [Tool](/guides/tools/customize-tools) |
+| `update-forum-category` | Update a discussion forum category in Freshdesk. | [Tool](/guides/tools/customize-tools) |
+| `update-forum` | Update a discussion forum in Freshdesk. | [Tool](/guides/tools/customize-tools) |
+| `update-group` | Update a group in Freshdesk. | [Tool](/guides/tools/customize-tools) |
+| `update-sla-policy` | Update an SLA policy in Freshdesk. | [Tool](/guides/tools/customize-tools) |
+| `update-solution-article` | Update a solution article in Freshdesk. | [Tool](/guides/tools/customize-tools) |
+| `update-solution-category` | Update a solutions category in Freshdesk. | [Tool](/guides/tools/customize-tools) |
+| `update-solution-folder` | Update a solutions folder in Freshdesk. | [Tool](/guides/tools/customize-tools) |
+| `update-ticket-field` | Update a ticket field in Freshdesk. | [Tool](/guides/tools/customize-tools) |
+| `update-ticket` | Update a ticket in Freshdesk. | [Tool](/guides/tools/customize-tools) |
+| `update-topic` | Update a discussion forum topic in Freshdesk. | [Tool](/guides/tools/customize-tools) |
+| `agents` | Sync agents from Freshdesk. | [Sync](/guides/syncs/sync-functions) |
+| `articles` | Recursively fetches a list of solution articles. | [Sync](/guides/syncs/sync-functions) |
+| `business-hours` | Sync business hours configurations from Freshdesk | [Sync](/guides/syncs/sync-functions) |
+| `canned-responses` | Recursively fetches canned responses from Freshdesk canned response folders. | [Sync](/guides/syncs/sync-functions) |
+| `companies` | Sync companies from Freshdesk. | [Sync](/guides/syncs/sync-functions) |
+| `company-fields` | Sync company field definitions from Freshdesk. | [Sync](/guides/syncs/sync-functions) |
+| `contact-fields` | Sync contact field definitions from Freshdesk. | [Sync](/guides/syncs/sync-functions) |
+| `contacts` | Sync contacts from Freshdesk. | [Sync](/guides/syncs/sync-functions) |
+| `forum-topics` | Recursively fetches discussion forum topics from Freshdesk (categories -> forums -> topics), mirroring the categories -> folders -> articles traversal used by the articles sync. | [Sync](/guides/syncs/sync-functions) |
+| `groups` | Sync groups from Freshdesk | [Sync](/guides/syncs/sync-functions) |
+| `roles` | Sync agent roles from Freshdesk. | [Sync](/guides/syncs/sync-functions) |
+| `satisfaction-ratings` | Sync ticket satisfaction ratings from Freshdesk. | [Sync](/guides/syncs/sync-functions) |
+| `sla-policies` | Sync SLA policies from Freshdesk | [Sync](/guides/syncs/sync-functions) |
+| `ticket-fields` | Sync ticket field definitions from Freshdesk. | [Sync](/guides/syncs/sync-functions) |
+| `tickets` | Sync tickets from Freshdesk | [Sync](/guides/syncs/sync-functions) |
+| `time-entries` | Sync ticket time entries from Freshdesk. | [Sync](/guides/syncs/sync-functions) |

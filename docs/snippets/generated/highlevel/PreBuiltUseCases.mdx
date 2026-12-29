@@ -2,63 +2,65 @@
 
 | Function name | Description | Type |
 | - | - | - |
-| `sync-calendar-events` | Make a selected calendar's event records available with appointment times, contact and owner references, recurrence identities, lifecycle state, and origin metadata. | [Sync](/guides/syncs/sync-functions) |
-| `sync-contact-notes` | Make notes owned by contacts in a specified location available as records. | [Sync](/guides/syncs/sync-functions) |
-| `sync-contact-tasks` | Make contact-owned tasks in a location available with content, due instants, assignees and completion states. | [Sync](/guides/syncs/sync-functions) |
-| `sync-contacts` | Make location contacts available with identity, profile, ownership, tags, preferences, custom values and activity instants. | [Sync](/guides/syncs/sync-functions) |
-| `sync-conversations` | Make location conversations available with contact linkage, primary channel, inbox state, assignment and latest-message summaries. | [Sync](/guides/syncs/sync-functions) |
-| `sync-form-submissions` | Make a location's form submissions available with form/contact linkage, captured answers, original field ordering and attribution metadata. | [Sync](/guides/syncs/sync-functions) |
-| `sync-invoices` | Invoice identities, customer references, lifecycle states, calendar dates and financial balances for one configured sub-account. | [Sync](/guides/syncs/sync-functions) |
-| `sync-messages` | Make messages and email-thread entries in location conversations available with content, direction, status, attachments and channel metadata. | [Sync](/guides/syncs/sync-functions) |
-| `sync-opportunities` | Sales opportunities for one configured sub-account, including contact/pipeline relationships, lifecycle state, custom fields, assignment, amounts and forecasting. | [Sync](/guides/syncs/sync-functions) |
-| `sync-pipelines` | Sales pipeline definitions and embedded stage identities for one configured sub-account, including ordering, display and probability settings. | [Sync](/guides/syncs/sync-functions) |
-| `add-contact-to-workflow` | Enroll a contact in an existing workflow, optionally setting the workflow event start instant. Enrollment can trigger workflow actions. | [Tool](/guides/tools/customize-tools) |
-| `add-tags-to-contact` | Add named tag memberships to one contact without replacing its other tags. | [Tool](/guides/tools/customize-tools) |
-| `cancel-appointment` | Mark an appointment or recurring-series target as cancelled without requesting deletion. | [Tool](/guides/tools/customize-tools) |
-| `create-appointment` | Book an appointment for a contact, optionally with recurrence, owner assignment, meeting selection, and scheduling-validation overrides. | [Tool](/guides/tools/customize-tools) |
-| `create-contact` | Create a contact with profile information, ownership, tags, communication preferences and custom values in a location. | [Tool](/guides/tools/customize-tools) |
-| `create-contact-note` | Create a note attached to a contact, optionally specifying title, color, pin state and author. | [Tool](/guides/tools/customize-tools) |
-| `create-contact-task` | Create a task owned by a contact with a due instant, completion state and optional assignee. | [Tool](/guides/tools/customize-tools) |
-| `create-invoice` | Create an invoice with customer details, business details, line items, discounts, and recipients without sending it. | [Tool](/guides/tools/customize-tools) |
-| `create-opportunity` | Create a sales opportunity linked to a contact and pipeline, with optional assignment, value, custom fields and forecasting. | [Tool](/guides/tools/customize-tools) |
-| `delete-contact` | Delete one contact. The reference does not establish recoverability or all cascading effects. | [Tool](/guides/tools/customize-tools) |
-| `delete-opportunity` | Delete a sales opportunity rather than merely changing lifecycle state. Recovery and relationship cascades are not documented. | [Tool](/guides/tools/customize-tools) |
-| `get-appointment` | Get one appointment or recurring occurrence by its event ID. | [Tool](/guides/tools/customize-tools) |
-| `get-contact` | Get one contact's profile, ownership, communication preferences, custom values and attribution. | [Tool](/guides/tools/customize-tools) |
-| `get-conversation` | Get a conversation's contact linkage, channel, inbox state, assignment and unread count. | [Tool](/guides/tools/customize-tools) |
-| `get-invoice` | Get a known invoice's financial content, line items, customer snapshot and issuing business details. | [Tool](/guides/tools/customize-tools) |
-| `get-message` | Get one message's content, status, direction, attachments and channel metadata. | [Tool](/guides/tools/customize-tools) |
-| `get-opportunity` | Get one opportunity's sales state, linked contact context, custom fields, attribution and forecasting details. | [Tool](/guides/tools/customize-tools) |
-| `get-sub-account` | Get business identity, contact information, timezone and settings for one HighLevel sub-account. | [Tool](/guides/tools/customize-tools) |
-| `list-calendar-events` | List calendar events in a location and time range, filtered by a calendar, owner, or group. | [Tool](/guides/tools/customize-tools) |
-| `list-calendar-free-slots` | List available appointment starts for a calendar over at most 31 days, optionally restricted to users and a selectable duration. | [Tool](/guides/tools/customize-tools) |
-| `list-calendars` | List a location's calendar directory, optionally filtered by group or excluding drafts. | [Tool](/guides/tools/customize-tools) |
-| `list-contact-notes` | Return the notes attached to one contact. | [Tool](/guides/tools/customize-tools) |
-| `list-contact-tasks` | Return one contact's tasks, including due instants, completion states and assignment. | [Tool](/guides/tools/customize-tools) |
-| `list-form-submissions` | Return one page of form submissions filtered by form, contact search and calendar-date range. | [Tool](/guides/tools/customize-tools) |
-| `list-forms` | Browse one page of forms in a location. | [Tool](/guides/tools/customize-tools) |
-| `list-invoices` | Browse one page of invoices in a sub-account, optionally filtering by lifecycle state, customer, dates, payment mode or invoice/customer text. | [Tool](/guides/tools/customize-tools) |
-| `list-messages` | Return one page of messages or email-thread entries in a conversation, optionally filtered by message categories. | [Tool](/guides/tools/customize-tools) |
-| `list-opportunities` | Browse one page of sales opportunities with optional text, pipeline, contact, assignment, lifecycle and date filters. | [Tool](/guides/tools/customize-tools) |
-| `list-orders` | List one page of a location's orders, optionally filtered by customer, order state, payment, source, products, name, or dates. | [Tool](/guides/tools/customize-tools) |
-| `list-pipelines` | List a sub-account's sales pipelines and stages, including ordering, display and probability settings. | [Tool](/guides/tools/customize-tools) |
-| `list-products` | List one page of products with name, collection, store, identifier, and expansion filters. | [Tool](/guides/tools/customize-tools) |
-| `list-sub-accounts` | Browse one page of accessible sub-accounts, optionally selecting an agency or filtering by email. | [Tool](/guides/tools/customize-tools) |
-| `list-subscriptions` | List one page of customer billing subscriptions for a location, with optional customer, source, entity, name, and date filters. | [Tool](/guides/tools/customize-tools) |
-| `list-survey-submissions` | List one page of survey submissions with submitted fields, contact references, and attribution data. | [Tool](/guides/tools/customize-tools) |
-| `list-tags` | List tag definitions for a sub-account. | [Tool](/guides/tools/customize-tools) |
-| `list-transactions` | List one page of payment transactions with customer, subscription, entity, source, name, payment-mode, and date filters. | [Tool](/guides/tools/customize-tools) |
-| `list-users` | Browse one page of a company's user directory without search text, optionally restricted by location, role, type, identifiers, or two-way-sync state. | [Tool](/guides/tools/customize-tools) |
-| `list-workflows` | List a location's workflow summaries, including publication state, revision counter, and timestamps. | [Tool](/guides/tools/customize-tools) |
-| `remove-tags-from-contact` | Remove selected tag memberships from a contact, leaving other tags and the contact intact. | [Tool](/guides/tools/customize-tools) |
-| `reply-message` | Send an email reply or reply-all in the context of an existing message thread. | [Tool](/guides/tools/customize-tools) |
-| `search-contacts` | Find one page of contacts using text and contact-field criteria in a location. | [Tool](/guides/tools/customize-tools) |
-| `search-conversations` | Find one page of conversations using text, ownership, followers, mentions, latest-message and score-profile criteria. | [Tool](/guides/tools/customize-tools) |
-| `send-invoice` | Dispatch an existing invoice by email, SMS, or both using its stored recipients and an authorized communicating user. | [Tool](/guides/tools/customize-tools) |
-| `send-message` | Send or schedule an outbound message to a contact using a supported configured channel. | [Tool](/guides/tools/customize-tools) |
-| `update-appointment` | Partially modify an appointment or recurring series, including timing, owner, lifecycle state, recurrence, and meeting selection. | [Tool](/guides/tools/customize-tools) |
-| `update-contact` | Partially modify a contact's profile, assignment, tags, custom values and communication preferences. | [Tool](/guides/tools/customize-tools) |
-| `update-contact-task` | Partially modify a contact task's content, due instant, completion state or assignee. | [Tool](/guides/tools/customize-tools) |
-| `update-opportunity` | Partially update an opportunity's name, pipeline/stage, assignment, amount, custom fields and forecast. | [Tool](/guides/tools/customize-tools) |
-| `update-opportunity-status` | Change an opportunity's lifecycle state and optionally associate a lost reason. | [Tool](/guides/tools/customize-tools) |
-| `upsert-contact` | Create or update a contact using a location's configured email/phone duplicate matching and priority sequence. | [Tool](/guides/tools/customize-tools) |
+| `add-contact-to-workflow` | Enroll a contact in a HighLevel workflow. | [Tool](/guides/tools/customize-tools) |
+| `add-tags-to-contact` | Add one or more tags to a contact. | [Tool](/guides/tools/customize-tools) |
+| `check-duplicate-contact` | Look up an existing contact by email or phone to avoid creating duplicates. | [Tool](/guides/tools/customize-tools) |
+| `create-appointment` | Create an appointment on a calendar in HighLevel. | [Tool](/guides/tools/customize-tools) |
+| `create-calendar` | Create a calendar in HighLevel. | [Tool](/guides/tools/customize-tools) |
+| `create-contact-note` | Add a note to a contact | [Tool](/guides/tools/customize-tools) |
+| `create-contact-task` | Create a follow-up task on a contact. | [Tool](/guides/tools/customize-tools) |
+| `create-contact` | Create a contact in HighLevel. | [Tool](/guides/tools/customize-tools) |
+| `create-custom-field` | Create a custom field in HighLevel. | [Tool](/guides/tools/customize-tools) |
+| `create-custom-value` | Create a location-level custom value (a named merge variable, distinct from a per-contact custom field). | [Tool](/guides/tools/customize-tools) |
+| `create-opportunity` | Create an opportunity in HighLevel. | [Tool](/guides/tools/customize-tools) |
+| `delete-appointment` | Delete an appointment in HighLevel. | [Tool](/guides/tools/customize-tools) |
+| `delete-calendar` | Delete a calendar in HighLevel. | [Tool](/guides/tools/customize-tools) |
+| `delete-contact-task` | Delete a follow-up task from a contact. | [Tool](/guides/tools/customize-tools) |
+| `delete-contact` | Delete a contact in HighLevel. | [Tool](/guides/tools/customize-tools) |
+| `delete-conversation` | Delete a conversation in HighLevel. | [Tool](/guides/tools/customize-tools) |
+| `delete-custom-field` | Delete a custom field in HighLevel. | [Tool](/guides/tools/customize-tools) |
+| `delete-custom-value` | Delete a custom value in HighLevel. | [Tool](/guides/tools/customize-tools) |
+| `delete-opportunity` | Delete an opportunity in HighLevel. | [Tool](/guides/tools/customize-tools) |
+| `get-appointment` | Retrieve a single appointment from HighLevel. | [Tool](/guides/tools/customize-tools) |
+| `get-calendar` | Retrieve a single calendar from HighLevel. | [Tool](/guides/tools/customize-tools) |
+| `get-contact` | Retrieve a single contact from HighLevel. | [Tool](/guides/tools/customize-tools) |
+| `get-conversation` | Retrieve a single conversation from HighLevel. | [Tool](/guides/tools/customize-tools) |
+| `get-custom-field` | Retrieve a single custom field from HighLevel. | [Tool](/guides/tools/customize-tools) |
+| `get-custom-value` | Retrieve a single custom value from HighLevel. | [Tool](/guides/tools/customize-tools) |
+| `get-location` | Retrieve details about the connected HighLevel location (sub-account). | [Tool](/guides/tools/customize-tools) |
+| `get-message` | Retrieve a single message by id. | [Tool](/guides/tools/customize-tools) |
+| `get-opportunity` | Retrieve a single opportunity from HighLevel. | [Tool](/guides/tools/customize-tools) |
+| `get-user` | Retrieve a single user from HighLevel. | [Tool](/guides/tools/customize-tools) |
+| `list-appointments` | List appointments from HighLevel. | [Tool](/guides/tools/customize-tools) |
+| `list-calendars` | List calendars from HighLevel. | [Tool](/guides/tools/customize-tools) |
+| `list-contact-notes` | List notes on a contact. | [Tool](/guides/tools/customize-tools) |
+| `list-contact-tasks` | List follow-up tasks on a contact | [Tool](/guides/tools/customize-tools) |
+| `list-contacts` | List contacts from HighLevel. | [Tool](/guides/tools/customize-tools) |
+| `list-conversation-messages` | List messages within a conversation. | [Tool](/guides/tools/customize-tools) |
+| `list-conversations` | List conversations from HighLevel. | [Tool](/guides/tools/customize-tools) |
+| `list-custom-fields` | List custom fields from HighLevel. | [Tool](/guides/tools/customize-tools) |
+| `list-custom-values` | List location-level custom values from HighLevel. | [Tool](/guides/tools/customize-tools) |
+| `list-opportunities` | List opportunities from HighLevel. | [Tool](/guides/tools/customize-tools) |
+| `list-pipelines` | List opportunity pipelines and their stages for a location. | [Tool](/guides/tools/customize-tools) |
+| `list-users` | List users assigned to a location in HighLevel. | [Tool](/guides/tools/customize-tools) |
+| `list-workflows` | List workflow definitions (id, name, status) for a location. | [Tool](/guides/tools/customize-tools) |
+| `remove-contact-from-workflow` | Remove a contact from a HighLevel workflow | [Tool](/guides/tools/customize-tools) |
+| `remove-tags-from-contact` | Remove one or more tags from a contact. | [Tool](/guides/tools/customize-tools) |
+| `send-conversation-message` | Send an SMS, email, or other message through a HighLevel conversation. | [Tool](/guides/tools/customize-tools) |
+| `update-appointment` | Update an appointment in HighLevel. | [Tool](/guides/tools/customize-tools) |
+| `update-calendar` | Update a calendar in HighLevel. | [Tool](/guides/tools/customize-tools) |
+| `update-contact-task` | Update a follow-up task on a contact, e.g. mark it complete. | [Tool](/guides/tools/customize-tools) |
+| `update-contact` | Update a contact in HighLevel. | [Tool](/guides/tools/customize-tools) |
+| `update-conversation` | Update a conversation in HighLevel (e.g. mark read/unread). | [Tool](/guides/tools/customize-tools) |
+| `update-custom-field` | Update a custom field in HighLevel. | [Tool](/guides/tools/customize-tools) |
+| `update-custom-value` | Update a custom value in HighLevel. | [Tool](/guides/tools/customize-tools) |
+| `update-opportunity` | Update an opportunity in HighLevel. | [Tool](/guides/tools/customize-tools) |
+| `upsert-contact` | Create a contact in HighLevel, or update it in place if a contact with the same email/phone already exists. | [Tool](/guides/tools/customize-tools) |
+| `appointments` | Sync appointments (calendar events) from HighLevel | [Sync](/guides/syncs/sync-functions) |
+| `calendars` | Sync calendars from HighLevel. | [Sync](/guides/syncs/sync-functions) |
+| `contacts` | Sync contacts from HighLevel | [Sync](/guides/syncs/sync-functions) |
+| `conversations` | Sync conversations from HighLevel | [Sync](/guides/syncs/sync-functions) |
+| `custom-fields` | Sync custom fields from HighLevel | [Sync](/guides/syncs/sync-functions) |
+| `opportunities` | Sync opportunities from HighLevel. | [Sync](/guides/syncs/sync-functions) |
+| `users` | Sync users assigned to this location from HighLevel. | [Sync](/guides/syncs/sync-functions) |
+| `workflows` | Sync workflow definitions (id, name, status) from HighLevel. | [Sync](/guides/syncs/sync-functions) |

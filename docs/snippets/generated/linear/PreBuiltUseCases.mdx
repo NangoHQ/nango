@@ -2,41 +2,58 @@
 
 | Function name | Description | Type |
 | - | - | - |
-| `sync-issues` | Make accessible Linear issues available as records with stable UUIDs, Markdown content, lifecycle timestamps, and owning references. | [Sync](/guides/syncs/sync-functions) |
-| `sync-teams` | Make accessible Linear teams available as identity and display-name records. | [Sync](/guides/syncs/sync-functions) |
-| `sync-users` | Make accessible workspace users available as records for issue assignment and identity joins. | [Sync](/guides/syncs/sync-functions) |
-| `add-label-to-issue` | Associate a label with an issue while retaining its other labels. | [Tool](/guides/tools/customize-tools) |
-| `archive-issue` | Archive an issue and its sub-issues while retaining their data for restoration. | [Tool](/guides/tools/customize-tools) |
-| `archive-workflow-state` | Archive an unused workflow state so it cannot be selected for new issues. | [Tool](/guides/tools/customize-tools) |
-| `batch-create-issues` | Create one to 50 issues using Linear's transactional native batch mutation. | [Tool](/guides/tools/customize-tools) |
-| `batch-update-issues` | Apply the same partial changes to one to 50 distinct issue UUIDs in a native transaction. | [Tool](/guides/tools/customize-tools) |
-| `create-comment` | Create a new Markdown discussion thread on an issue as the connected user. | [Tool](/guides/tools/customize-tools) |
-| `create-issue` | Create a titled issue in a team with optional Markdown description and initial workflow state. | [Tool](/guides/tools/customize-tools) |
-| `create-workflow-state` | Create an issue workflow state in a team whose workflow the user can manage. | [Tool](/guides/tools/customize-tools) |
-| `delete-attachment` | Delete an attachment record from its issue without deleting the external resource. | [Tool](/guides/tools/customize-tools) |
-| `delete-comment` | Delete a comment, including its replies when it is the thread root. | [Tool](/guides/tools/customize-tools) |
-| `delete-issue` | Move an issue to trash with a 30-day restoration grace period, also trashing accessible unarchived sub-issues. | [Tool](/guides/tools/customize-tools) |
-| `get-attachment` | Get an external-resource attachment and its associated issue reference. | [Tool](/guides/tools/customize-tools) |
-| `get-comment` | Get a comment's Markdown text and issue-thread references. | [Tool](/guides/tools/customize-tools) |
-| `get-current-user` | Get the Linear user represented by the connection. | [Tool](/guides/tools/customize-tools) |
-| `get-issue` | Get an issue by UUID or its human-readable identifier, including its Markdown description and principal references. | [Tool](/guides/tools/customize-tools) |
-| `get-team` | Get an accessible team by UUID. | [Tool](/guides/tools/customize-tools) |
-| `get-user` | Get a workspace user by UUID. | [Tool](/guides/tools/customize-tools) |
-| `get-workflow-state` | Get an issue workflow state by UUID. | [Tool](/guides/tools/customize-tools) |
-| `list-attachments` | List one page of attachment records matching an exact external-resource URL. | [Tool](/guides/tools/customize-tools) |
-| `list-comments` | Browse one page of comments associated with an issue. | [Tool](/guides/tools/customize-tools) |
-| `list-issues` | Browse one page of issues, optionally restricted to a team, assignee, status, or title substring. | [Tool](/guides/tools/customize-tools) |
-| `list-teams` | Browse one page of teams visible to the connection. | [Tool](/guides/tools/customize-tools) |
-| `list-users` | Browse one page of workspace users visible to the connection. | [Tool](/guides/tools/customize-tools) |
-| `list-workflow-states` | Browse one page of issue workflow states, optionally restricted to a team. | [Tool](/guides/tools/customize-tools) |
-| `move-issue` | Move an existing issue to another team while preserving its UUID and obtaining its new human-readable identifier. | [Tool](/guides/tools/customize-tools) |
-| `remove-label-from-issue` | Remove one label association while keeping the issue's other labels and the label resource. | [Tool](/guides/tools/customize-tools) |
-| `reopen-comment-thread` | Reopen a resolved root discussion and clear its resolution metadata. | [Tool](/guides/tools/customize-tools) |
-| `reply-to-comment` | Reply in an existing issue-comment thread, automatically resolving its root thread and issue context. | [Tool](/guides/tools/customize-tools) |
-| `resolve-comment-thread` | Mark a root comment's discussion as resolved, optionally selecting a resolving reply. | [Tool](/guides/tools/customize-tools) |
-| `restore-archived-issue` | Restore an archived issue and its sub-issues to normal issue lists. | [Tool](/guides/tools/customize-tools) |
-| `update-attachment` | Partially update a known attachment's display title, subtitle, or integration metadata. | [Tool](/guides/tools/customize-tools) |
-| `update-comment` | Replace an editable comment's Markdown body and record its edit time. | [Tool](/guides/tools/customize-tools) |
-| `update-issue` | Partially modify an issue's title, Markdown description, assignment, workflow state, priority, due date, or labels. | [Tool](/guides/tools/customize-tools) |
-| `update-workflow-state` | Partially update a workflow state's name, color, description, or display position. | [Tool](/guides/tools/customize-tools) |
-| `upsert-attachment` | Create an external-resource attachment on an issue, or update the existing attachment with the same issue and URL. | [Tool](/guides/tools/customize-tools) |
+| `add-issue-label` | Attach a label to a Linear issue. | [Tool](/guides/tools/customize-tools) |
+| `archive-cycle` | Archive a Linear cycle. | [Tool](/guides/tools/customize-tools) |
+| `archive-issue` | Archive a Linear issue so it is removed from active workflows. | [Tool](/guides/tools/customize-tools) |
+| `create-attachment` | Create an attachment on a Linear issue. | [Tool](/guides/tools/customize-tools) |
+| `create-comment` | Create a comment on a Linear issue. | [Tool](/guides/tools/customize-tools) |
+| `create-cycle` | Create a cycle for a Linear team. | [Tool](/guides/tools/customize-tools) |
+| `create-issue-label` | Create a Linear issue label. | [Tool](/guides/tools/customize-tools) |
+| `create-issue-relation` | Create a relationship between two Linear issues. | [Tool](/guides/tools/customize-tools) |
+| `create-issue` | Create a new Linear issue. | [Tool](/guides/tools/customize-tools) |
+| `create-project` | Create a Linear project. | [Tool](/guides/tools/customize-tools) |
+| `delete-attachment` | Delete an attachment from a Linear issue. | [Tool](/guides/tools/customize-tools) |
+| `delete-comment` | Delete a comment from a Linear issue. | [Tool](/guides/tools/customize-tools) |
+| `delete-issue-label` | Delete a Linear issue label. | [Tool](/guides/tools/customize-tools) |
+| `delete-issue-relation` | Delete a relationship between two Linear issues. | [Tool](/guides/tools/customize-tools) |
+| `delete-issue` | Delete a Linear issue. | [Tool](/guides/tools/customize-tools) |
+| `get-attachment` | Retrieve a Linear attachment by attachment ID. | [Tool](/guides/tools/customize-tools) |
+| `get-comment` | Retrieve a Linear comment by comment ID. | [Tool](/guides/tools/customize-tools) |
+| `get-cycle` | Retrieve a Linear cycle by cycle ID. | [Tool](/guides/tools/customize-tools) |
+| `get-issue-label` | Retrieve a Linear issue label by label ID. | [Tool](/guides/tools/customize-tools) |
+| `get-issue` | Retrieve a Linear issue by issue ID. | [Tool](/guides/tools/customize-tools) |
+| `get-project` | Retrieve a Linear project by project ID. | [Tool](/guides/tools/customize-tools) |
+| `get-team` | Retrieve a Linear team by team ID. | [Tool](/guides/tools/customize-tools) |
+| `get-user` | Retrieve a Linear user by user ID. | [Tool](/guides/tools/customize-tools) |
+| `get-viewer` | Retrieve the currently authenticated Linear user. | [Tool](/guides/tools/customize-tools) |
+| `get-workflow-state` | Retrieve a Linear workflow state by state ID. | [Tool](/guides/tools/customize-tools) |
+| `list-attachments` | List Linear attachments with filtering and pagination. | [Tool](/guides/tools/customize-tools) |
+| `list-comments` | List Linear comments with filtering and pagination. | [Tool](/guides/tools/customize-tools) |
+| `list-cycles` | List Linear cycles with filtering and pagination. | [Tool](/guides/tools/customize-tools) |
+| `list-issue-labels` | List Linear issue labels with filtering and pagination. | [Tool](/guides/tools/customize-tools) |
+| `list-issues` | List Linear issues with filtering and pagination. | [Tool](/guides/tools/customize-tools) |
+| `list-projects` | List Linear projects with filtering and pagination. | [Tool](/guides/tools/customize-tools) |
+| `list-teams` | List Linear teams available to the authenticated user. | [Tool](/guides/tools/customize-tools) |
+| `list-users` | List Linear users with filtering and pagination. | [Tool](/guides/tools/customize-tools) |
+| `list-workflow-states` | List Linear workflow states across teams. | [Tool](/guides/tools/customize-tools) |
+| `remove-issue-label` | Remove a label from a Linear issue. | [Tool](/guides/tools/customize-tools) |
+| `resolve-comment` | Resolve a Linear comment thread. | [Tool](/guides/tools/customize-tools) |
+| `search-issues` | Search Linear issues with full-text query support. | [Tool](/guides/tools/customize-tools) |
+| `unarchive-issue` | Restore an archived Linear issue. | [Tool](/guides/tools/customize-tools) |
+| `unarchive-project` | Restore an archived Linear project. | [Tool](/guides/tools/customize-tools) |
+| `unresolve-comment` | Reopen a previously resolved Linear comment thread. | [Tool](/guides/tools/customize-tools) |
+| `update-comment` | Update a comment on a Linear issue. | [Tool](/guides/tools/customize-tools) |
+| `update-cycle` | Update an existing Linear cycle. | [Tool](/guides/tools/customize-tools) |
+| `update-issue-label` | Update an existing Linear issue label. | [Tool](/guides/tools/customize-tools) |
+| `update-issue-relation` | Update fields on an existing Linear issue relation. | [Tool](/guides/tools/customize-tools) |
+| `update-issue` | Update fields on an existing Linear issue | [Tool](/guides/tools/customize-tools) |
+| `update-project` | Update an existing Linear project. | [Tool](/guides/tools/customize-tools) |
+| `cycles` | Sync Linear cycles for planning and iteration tracking. | [Sync](/guides/syncs/sync-functions) |
+| `issue-labels` | Sync Linear issue labels across teams. | [Sync](/guides/syncs/sync-functions) |
+| `issues` | Sync Linear issues with state, assignee, labels, project, and cycle data. | [Sync](/guides/syncs/sync-functions) |
+| `milestones` | Sync Linear milestones for project planning. | [Sync](/guides/syncs/sync-functions) |
+| `projects` | Sync Linear projects with lead, status, and progress fields | [Sync](/guides/syncs/sync-functions) |
+| `roadmaps` | Sync Linear roadmaps and their project relationships. | [Sync](/guides/syncs/sync-functions) |
+| `teams` | Sync Linear teams visible to the authenticated user. | [Sync](/guides/syncs/sync-functions) |
+| `users` | Sync Linear users with profile and active state fields. | [Sync](/guides/syncs/sync-functions) |
+| `workflow-states` | Sync Linear workflow states across teams. | [Sync](/guides/syncs/sync-functions) |

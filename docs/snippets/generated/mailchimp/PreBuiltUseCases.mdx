@@ -2,242 +2,42 @@
 
 | Function name | Description | Type |
 | - | - | - |
-| `sync-automations` | Classic automation records with their identities, recipient context, sender settings, state and send counts. | [Sync](/guides/syncs/sync-functions) |
-| `sync-campaign-email-activity` | Campaign/member engagement records containing the provider's bounded open, click and bounce arrays for sent campaigns, including automated activity. | [Sync](/guides/syncs/sync-functions) |
-| `sync-campaign-reports` | Sent-campaign delivery, engagement, complaint and commerce totals for analytical use. | [Sync](/guides/syncs/sync-functions) |
-| `sync-campaigns` | Make campaign summaries available as records containing campaign identity, lifecycle, audience, subject and sending information. | [Sync](/guides/syncs/sync-functions) |
-| `sync-list-members` | Make list-member identities, email and SMS subscription states, profile fields, preferences, and consent choices available as records. | [Sync](/guides/syncs/sync-functions) |
-| `sync-lists` | Make subscriber list identities, signup settings, and cached membership and engagement summaries available as records. | [Sync](/guides/syncs/sync-functions) |
-| `sync-merge-fields` | Audience merge-field definitions, including merge tags, value types, signup-form settings, and type-specific options. | [Sync](/guides/syncs/sync-functions) |
-| `sync-segments` | Saved segment, static segment/tag, and fuzzy segment definitions for a configured audience, including structured criteria and provider-reported active-subscriber counts. | [Sync](/guides/syncs/sync-functions) |
-| `sync-tags` | Tag identity and name records for one configured audience. Tags correspond to static segments. | [Sync](/guides/syncs/sync-functions) |
-| `sync-templates` | Make available account template metadata, including editor type, active state, folder, sharing information, and creation and edit instants when supplied. | [Sync](/guides/syncs/sync-functions) |
-| `add-member-to-segment` | Add an existing audience member to a static segment (tag), preserving its other memberships. | [Tool](/guides/tools/customize-tools) |
-| `add-tag-to-member` | Assign one named tag to a member, creating the audience tag if it does not exist. | [Tool](/guides/tools/customize-tools) |
-| `archive-audience-contact` | Archive one omni-channel audience contact using its native lifecycle action, without invoking privacy forgetting. | [Tool](/guides/tools/customize-tools) |
-| `archive-automation` | Permanently end a classic automation while keeping its report data. An archived automation cannot be restarted. | [Tool](/guides/tools/customize-tools) |
-| `archive-list-member` | Archive one audience member rather than erase their personally identifiable information. | [Tool](/guides/tools/customize-tools) |
-| `batch-add-tags-to-member` | Assign up to 100 named tags to one member in a native multiple-tag request, creating missing audience tags. | [Tool](/guides/tools/customize-tools) |
-| `batch-execute-campaign-folder-operations` | Submit up to 100 independent campaign-folder create, get, update, or delete tasks as an asynchronous batch. Return a batch receipt, not completed item results. | [Tool](/guides/tools/customize-tools) |
-| `batch-remove-tags-from-member` | Remove up to 100 named tag assignments from one member in a native multiple-tag request. | [Tool](/guides/tools/customize-tools) |
-| `batch-upsert-list-members` | Create or update up to 500 list members matched by lowercase email within one list, with explicit existing-member and tag-replacement policies. | [Tool](/guides/tools/customize-tools) |
-| `cancel-batch-request` | Stop a batch request from running and discard access to its operation results. Already completed changes are not rolled back. | [Tool](/guides/tools/customize-tools) |
-| `cancel-order` | Cancel a Mailchimp e-commerce order by recording its external cancellation instant without deleting the order record. | [Tool](/guides/tools/customize-tools) |
-| `copy-campaign` | Create a separate campaign by replicating an eligible saved or sent campaign, leaving the source intact. | [Tool](/guides/tools/customize-tools) |
-| `create-audience-contact` | Create a new audience contact with email and/or SMS details, recorded consent, tags, language, and merge values. Existing matches are rejected. | [Tool](/guides/tools/customize-tools) |
-| `create-automation` | Create a classic automation for an audience or connected store using one of the supported workflow types. | [Tool](/guides/tools/customize-tools) |
-| `create-campaign` | Create an unsent regular, plain-text, RSS or multivariate campaign with audience, sender, presentation, tracking and experiment options. | [Tool](/guides/tools/customize-tools) |
-| `create-campaign-feedback-message` | Create team feedback on a campaign, optionally addressing an editable content block and setting completion. | [Tool](/guides/tools/customize-tools) |
-| `create-cart` | Create a cart using an external cart ID, a store customer and product-variant line items. | [Tool](/guides/tools/customize-tools) |
-| `create-cart-line-item` | Create a new line item in an existing cart. | [Tool](/guides/tools/customize-tools) |
-| `create-file-folder` | Create a new folder in File Manager. | [Tool](/guides/tools/customize-tools) |
-| `create-interest` | Create an interest, called a group name in Mailchimp, inside a preference category. | [Tool](/guides/tools/customize-tools) |
-| `create-interest-category` | Create a subscriber preference category, called a group title in Mailchimp, with its signup-form display type. | [Tool](/guides/tools/customize-tools) |
-| `create-landing-page` | Create an unpublished, contentless landing page with audience, template, and tracking choices. This creates a page shell, not authored content or a live website. | [Tool](/guides/tools/customize-tools) |
-| `create-list-member` | Create a new email member in a list with an explicit subscription state, profile, preferences, tags, and optional consent evidence. | [Tool](/guides/tools/customize-tools) |
-| `create-member-event` | Record a named custom event with string properties for one audience member, optionally suppressing automations. | [Tool](/guides/tools/customize-tools) |
-| `create-member-note` | Create an ordinary text note on one audience member. | [Tool](/guides/tools/customize-tools) |
-| `create-merge-field` | Create an audience field with its merge tag, value type, signup-form settings and type-specific options. | [Tool](/guides/tools/customize-tools) |
-| `create-order-line-item` | Create a line item in an existing store order using external catalog references. | [Tool](/guides/tools/customize-tools) |
-| `create-product` | Create a store product with external identity, one or more variants, and optional catalog metadata and images. | [Tool](/guides/tools/customize-tools) |
-| `create-product-image` | Create a product image record from an externally hosted URL and optional variant associations. | [Tool](/guides/tools/customize-tools) |
-| `create-promo-code` | Create a promo code under a store promo rule using its source-system identifier. | [Tool](/guides/tools/customize-tools) |
-| `create-promo-rule` | Create a store promotion rule with discount terms, optional enablement, and effective and external lifecycle times. | [Tool](/guides/tools/customize-tools) |
-| `create-segment` | Create an audience segment with saved matching rules or an explicit static email membership list. Static segments are Mailchimp tags. | [Tool](/guides/tools/customize-tools) |
-| `create-store` | Create an e-commerce store associated with a Mailchimp audience. | [Tool](/guides/tools/customize-tools) |
-| `create-template` | Create a Classic template from HTML text, optionally assigning it to a template folder. New-editor template creation is not supported by this action. | [Tool](/guides/tools/customize-tools) |
-| `create-template-folder` | Create a folder for organizing templates. | [Tool](/guides/tools/customize-tools) |
-| `delete-batch-webhook` | Remove an existing batch-status webhook configuration so notifications are no longer sent to its URL. | [Tool](/guides/tools/customize-tools) |
-| `delete-campaign` | Remove a campaign from the Mailchimp account; recovery is not established by the API reference. | [Tool](/guides/tools/customize-tools) |
-| `delete-campaign-feedback-message` | Remove one campaign team feedback message. Recovery is not established by the reference. | [Tool](/guides/tools/customize-tools) |
-| `delete-campaign-folder` | Delete a campaign folder and leave its campaigns unfiled, without deleting the campaigns. | [Tool](/guides/tools/customize-tools) |
-| `delete-cart` | Delete a cart's Mailchimp e-commerce record. | [Tool](/guides/tools/customize-tools) |
-| `delete-cart-line-item` | Delete one line item from a cart without deleting the cart itself. | [Tool](/guides/tools/customize-tools) |
-| `delete-connected-site` | Remove a connected-site record from the account. This does not edit website source files, and restoration is not documented. | [Tool](/guides/tools/customize-tools) |
-| `delete-customer` | Delete a store's e-commerce customer record from Mailchimp. | [Tool](/guides/tools/customize-tools) |
-| `delete-file` | Delete a file from File Manager rather than merely remove it from its folder. | [Tool](/guides/tools/customize-tools) |
-| `delete-file-folder` | Delete a File Manager folder. No separate file-deletion requests are made. | [Tool](/guides/tools/customize-tools) |
-| `delete-interest` | Delete an interest group-name resource from a preference category. | [Tool](/guides/tools/customize-tools) |
-| `delete-interest-category` | Delete a preference category from a list rather than changing one subscriber's preferences. | [Tool](/guides/tools/customize-tools) |
-| `delete-landing-page` | Delete an existing landing page resource. The documentation does not establish recovery or restoration after deletion. | [Tool](/guides/tools/customize-tools) |
-| `delete-list-member-permanently` | Erase personally identifiable information related to one member and remove them from the audience, making re-import impossible. | [Tool](/guides/tools/customize-tools) |
-| `delete-member-note` | Delete one member note without deleting the member or other notes. | [Tool](/guides/tools/customize-tools) |
-| `delete-merge-field` | Delete one audience merge-field definition, potentially affecting dependent member values, forms and campaign references. | [Tool](/guides/tools/customize-tools) |
-| `delete-order` | Delete a Mailchimp e-commerce order record rather than record a cancellation. | [Tool](/guides/tools/customize-tools) |
-| `delete-order-line-item` | Delete a line item from an existing Mailchimp order. No restore behavior is documented. | [Tool](/guides/tools/customize-tools) |
-| `delete-product` | Delete a store product from Mailchimp. No restore or downstream reference-cleanup guarantee is documented. | [Tool](/guides/tools/customize-tools) |
-| `delete-product-image` | Delete an image metadata record from a product. No restore behavior is documented. | [Tool](/guides/tools/customize-tools) |
-| `delete-product-variant` | Delete a product variant from Mailchimp. No restore or reference-cleanup behavior is documented. | [Tool](/guides/tools/customize-tools) |
-| `delete-promo-code` | Delete one promo code from a store promo rule in Mailchimp. | [Tool](/guides/tools/customize-tools) |
-| `delete-promo-rule` | Delete a promo rule from a store's Mailchimp integration. | [Tool](/guides/tools/customize-tools) |
-| `delete-segment` | Delete a segment from an audience. The segment is removed, not the audience's member records; no undo is promised. | [Tool](/guides/tools/customize-tools) |
-| `delete-store` | Delete a store and its associated customers, orders, products and carts from Mailchimp. | [Tool](/guides/tools/customize-tools) |
-| `delete-template` | Delete a template. User templates are marked inactive rather than physically erased. | [Tool](/guides/tools/customize-tools) |
-| `delete-template-folder` | Delete a template folder and mark its templates as unfiled, without deleting the templates. | [Tool](/guides/tools/customize-tools) |
-| `delete-webhook` | Delete an existing audience webhook registration to stop its future notifications. Does not recall deliveries already issued. | [Tool](/guides/tools/customize-tools) |
-| `get-account` | Get the connected Mailchimp account's identity, user role, contact address, plan, timezone and summary statistics. | [Tool](/guides/tools/customize-tools) |
-| `get-account-export` | Get one account export's current metadata and download link when available. | [Tool](/guides/tools/customize-tools) |
-| `get-api-health` | Check whether the API responds and return its health message without account-specific information. | [Tool](/guides/tools/customize-tools) |
-| `get-audience-contact` | Get one omni-channel audience contact by canonical contact ID, email address, or E.164 SMS phone number. | [Tool](/guides/tools/customize-tools) |
-| `get-automation` | Get a classic automation's state, sender settings, recipient context and activity summary. | [Tool](/guides/tools/customize-tools) |
-| `get-automation-email` | Get an individual classic automation email's state, sender settings, delay and activity counts. | [Tool](/guides/tools/customize-tools) |
-| `get-batch-request` | Get an asynchronous batch request's processing state, aggregate progress counts, and available results-archive URL. | [Tool](/guides/tools/customize-tools) |
-| `get-batch-webhook` | Inspect an existing batch-status webhook's destination, enabled state and HMAC-signing state. | [Tool](/guides/tools/customize-tools) |
-| `get-campaign` | Get a campaign's lifecycle, audience, sender, tracking, recurrence, experiment and delivery configuration. | [Tool](/guides/tools/customize-tools) |
-| `get-campaign-content` | Get campaign HTML, plain text, archive HTML and multivariate content options as directly usable strings. | [Tool](/guides/tools/customize-tools) |
-| `get-campaign-eepurl-activity` | Get the campaign's EepURL click, referral, location and Twitter activity summary. | [Tool](/guides/tools/customize-tools) |
-| `get-campaign-feedback-message` | Read a campaign team feedback message with completion, author, source and reply context. | [Tool](/guides/tools/customize-tools) |
-| `get-campaign-folder` | Get a campaign folder's name and campaign count by its identifier. | [Tool](/guides/tools/customize-tools) |
-| `get-campaign-send-checklist` | Review Mailchimp's readiness flag and success, warning or error checklist items before sending a campaign. | [Tool](/guides/tools/customize-tools) |
-| `get-cart` | Get a cart's customer reference, totals, attribution, checkout link and line items. | [Tool](/guides/tools/customize-tools) |
-| `get-cart-line-item` | Get one line item by its cart-scoped identifier. | [Tool](/guides/tools/customize-tools) |
-| `get-connected-site` | Get a connected site's domain, platform, store reference, timestamps, and installation script. | [Tool](/guides/tools/customize-tools) |
-| `get-customer` | Get a store customer's profile, address, e-commerce opt-in state and purchase summary. | [Tool](/guides/tools/customize-tools) |
-| `get-file` | Get File Manager metadata and full-size and thumbnail URLs for one file. | [Tool](/guides/tools/customize-tools) |
-| `get-file-folder` | Get one File Manager folder's identity, name, creator, timestamp, and reported file count. | [Tool](/guides/tools/customize-tools) |
-| `get-interest` | Get one preference interest's group name, ordering, and subscriber count. | [Tool](/guides/tools/customize-tools) |
-| `get-interest-category` | Get a list preference category's group title and signup-form display settings. | [Tool](/guides/tools/customize-tools) |
-| `get-landing-page` | Get one landing page's settings, associations, publication state, and lifecycle timestamps by ID. | [Tool](/guides/tools/customize-tools) |
-| `get-landing-page-content` | Get a landing page's HTML and parsed structured content without requiring the caller to decode a JSON string. | [Tool](/guides/tools/customize-tools) |
-| `get-landing-page-report` | Get one landing page's traffic, signup, commerce, and time-series report. | [Tool](/guides/tools/customize-tools) |
-| `get-list` | Get one list's compliance contact, campaign defaults, signup settings, hosted signup URLs, and cached statistics. | [Tool](/guides/tools/customize-tools) |
-| `get-list-member` | Retrieve an audience member's profile, subscription state, consent settings, merge values, tags, and engagement statistics. | [Tool](/guides/tools/customize-tools) |
-| `get-member-note` | Retrieve one note by its audience, member and note identifiers. | [Tool](/guides/tools/customize-tools) |
-| `get-merge-field` | Retrieve one audience merge-field definition by its stable field identifier. | [Tool](/guides/tools/customize-tools) |
-| `get-order` | Get an order's financial and fulfillment state, totals, attribution, tracking, promotions, addresses and line items. | [Tool](/guides/tools/customize-tools) |
-| `get-order-line-item` | Get one order line's catalog references, quantity, amounts, and display information. | [Tool](/guides/tools/customize-tools) |
-| `get-product` | Get a store product's catalog metadata and embedded image and variant preview. | [Tool](/guides/tools/customize-tools) |
-| `get-product-image` | Get one product image's URL and variant associations. | [Tool](/guides/tools/customize-tools) |
-| `get-product-variant` | Get one variant's catalog data, price, inventory, and reported product-event timestamps. | [Tool](/guides/tools/customize-tools) |
-| `get-promo-code` | Get a promo code's text, enabled state, usage, destination, and source-system timestamps. | [Tool](/guides/tools/customize-tools) |
-| `get-promo-rule` | Get one store promotion rule's discount terms, enablement, and effective and external lifecycle times. | [Tool](/guides/tools/customize-tools) |
-| `get-segment` | Get an audience segment's name, type, matching rules, active subscriber count, and creation and update times. | [Tool](/guides/tools/customize-tools) |
-| `get-sending-domain` | Get one account sending domain's verification, authentication, and challenge-recipient state. | [Tool](/guides/tools/customize-tools) |
-| `get-store` | Get a store's settings, automation details, address and Connected Site integration information. | [Tool](/guides/tools/customize-tools) |
-| `get-survey` | Get available metadata and question definitions for one audience survey, without confusing them with response analytics. | [Tool](/guides/tools/customize-tools) |
-| `get-survey-question-report` | Get one survey question's prompt, choices, response statistics, and type-specific settings. | [Tool](/guides/tools/customize-tools) |
-| `get-survey-report` | Get a survey's publication metadata, audience context, and response total. | [Tool](/guides/tools/customize-tools) |
-| `get-template` | Get one template's metadata, including editor type, active state, folder, sharing information, and creation and edit instants when available. | [Tool](/guides/tools/customize-tools) |
-| `get-template-default-content` | Get the names and default content of a template's editable sections. | [Tool](/guides/tools/customize-tools) |
-| `get-template-folder` | Get a template folder's name and provider-reported template count. | [Tool](/guides/tools/customize-tools) |
-| `get-webhook` | Inspect an existing audience webhook's destination, event settings, event sources, and signing status without registering notifications. | [Tool](/guides/tools/customize-tools) |
-| `list-account-exports` | List one page of account export requests and their available download links. | [Tool](/guides/tools/customize-tools) |
-| `list-api-resources` | List the API resource and action links exposed by the connected account's root resource. | [Tool](/guides/tools/customize-tools) |
-| `list-audience-contacts` | List one page of omni-channel contacts in an audience with optional creation/update time bounds and sorting. | [Tool](/guides/tools/customize-tools) |
-| `list-authorized-apps` | List one page of registered, connected account applications and the usernames that linked them. | [Tool](/guides/tools/customize-tools) |
-| `list-automation-email-subscribers` | Read the subscribers currently returned for one classic automation email queue, including next-send instants. | [Tool](/guides/tools/customize-tools) |
-| `list-automation-emails` | List emails belonging to a classic automation, including their position, sender settings and trigger-relative delays. | [Tool](/guides/tools/customize-tools) |
-| `list-automations` | List one page of classic automation summaries, optionally filtered by state and creation or start time. | [Tool](/guides/tools/customize-tools) |
-| `list-batch-requests` | Browse one page of asynchronous batch-request metadata, including progress counters and available results-archive URLs. | [Tool](/guides/tools/customize-tools) |
-| `list-batch-webhooks` | Inspect one page of existing batch-status webhook configurations without creating or reconfiguring notification delivery. | [Tool](/guides/tools/customize-tools) |
-| `list-campaign-abuse-reports` | List spam complaints for one campaign, including complainant identity and report time. | [Tool](/guides/tools/customize-tools) |
-| `list-campaign-domain-performance` | List performance for a campaign's top five email domains by delivered emails. | [Tool](/guides/tools/customize-tools) |
-| `list-campaign-email-activity` | List one page of campaign members and their bounded open, click and bounce activity, optionally filtered by time and automated activity. | [Tool](/guides/tools/customize-tools) |
-| `list-campaign-feedback-messages` | Read one campaign's team feedback collection, including completion, author and reply context. | [Tool](/guides/tools/customize-tools) |
-| `list-campaign-folders` | Browse one page of campaign folders with their names and campaign counts. | [Tool](/guides/tools/customize-tools) |
-| `list-campaign-link-reports` | List one page of tracked campaign links and click measurements, optionally excluding bot clicks. | [Tool](/guides/tools/customize-tools) |
-| `list-campaign-open-locations` | List one page of top geographic locations for unique campaign opens, including proxy-excluded counts. | [Tool](/guides/tools/customize-tools) |
-| `list-campaign-openers` | List one page of campaign openers with counts and open-event timestamps, optionally excluding automated opens. | [Tool](/guides/tools/customize-tools) |
-| `list-campaign-recipients` | List one page of campaign recipients with recorded delivery/bounce status and open information. | [Tool](/guides/tools/customize-tools) |
-| `list-campaign-reports` | List one page of sent-campaign reports, optionally restricted by campaign type and send time. | [Tool](/guides/tools/customize-tools) |
-| `list-campaign-unsubscribes` | List one page of campaign opt-outs with member identity, opt-out time and available reason. | [Tool](/guides/tools/customize-tools) |
-| `list-campaigns` | Browse one page of campaigns, optionally restricted by audience, recipient, folder, lifecycle, type or time. | [Tool](/guides/tools/customize-tools) |
-| `list-cart-line-items` | Browse one page of line items belonging to a cart. | [Tool](/guides/tools/customize-tools) |
-| `list-carts` | Browse one page of cart summaries in a store. | [Tool](/guides/tools/customize-tools) |
-| `list-child-campaign-reports` | List reports for child campaigns associated with a specified parent campaign. | [Tool](/guides/tools/customize-tools) |
-| `list-chimp-chatter` | List one page of recent account Chimp Chatter activity, most recent first. At most 200 messages are retained by Mailchimp. | [Tool](/guides/tools/customize-tools) |
-| `list-connected-sites` | List one page of connected sites, including their installation scripts and associated stores. | [Tool](/guides/tools/customize-tools) |
-| `list-customers` | Browse one page of store customers, optionally restricted to an email address. | [Tool](/guides/tools/customize-tools) |
-| `list-facebook-ad-reports` | List one page of Facebook ad reports with performance measures, budget, and activity series. | [Tool](/guides/tools/customize-tools) |
-| `list-facebook-ads` | List one page of Facebook ads with lifecycle, budget, creative summary, and attention state. | [Tool](/guides/tools/customize-tools) |
-| `list-file-folders` | List one page of File Manager folders, optionally filtered by creator and creation time. | [Tool](/guides/tools/customize-tools) |
-| `list-files` | List one page of File Manager files, optionally within a folder and filtered by type, creator, or creation time. | [Tool](/guides/tools/customize-tools) |
-| `list-interest-categories` | List the preference categories, or group titles, returned for a subscriber list. | [Tool](/guides/tools/customize-tools) |
-| `list-interests` | Return one page of interests, or group names, in a preference category. | [Tool](/guides/tools/customize-tools) |
-| `list-landing-pages` | Browse one page of landing page settings and publication states in the connected account, optionally sorted by creation or update time. | [Tool](/guides/tools/customize-tools) |
-| `list-list-abuse-reports` | Return one page of spam complaints for a subscriber list. | [Tool](/guides/tools/customize-tools) |
-| `list-list-activity` | Return one page of daily aggregate list activity from up to the previous 180 days, excluding Automation activity. | [Tool](/guides/tools/customize-tools) |
-| `list-list-email-clients` | List the top email clients observed for a list from user-agent strings, including subscribed-member counts. | [Tool](/guides/tools/customize-tools) |
-| `list-list-growth-history` | Return one page of monthly subscriber-list growth summaries. | [Tool](/guides/tools/customize-tools) |
-| `list-list-locations` | List the top subscriber countries inferred from subscriber IP geocoding. | [Tool](/guides/tools/customize-tools) |
-| `list-list-members` | Return one page of list members with subscription, time, VIP, and preference filters. | [Tool](/guides/tools/customize-tools) |
-| `list-lists` | Return one page of subscriber lists, optional membership and creation/send-time filters, and account list-creation constraints. | [Tool](/guides/tools/customize-tools) |
-| `list-member-activity` | Browse one page of a member's heterogeneous activity feed, including campaign and non-campaign events. | [Tool](/guides/tools/customize-tools) |
-| `list-member-events` | Return one page of custom events for an audience member. | [Tool](/guides/tools/customize-tools) |
-| `list-member-goal-events` | Return the last 50 Goal events triggered by a member in an audience. | [Tool](/guides/tools/customize-tools) |
-| `list-member-notes` | Browse one page of a member's notes with explicit sorting. | [Tool](/guides/tools/customize-tools) |
-| `list-member-tags` | Browse one page of tags assigned to a member, including assignment times. | [Tool](/guides/tools/customize-tools) |
-| `list-merge-fields` | Browse one page of audience field definitions, optionally filtered by value type or required status, with reported field capacity. | [Tool](/guides/tools/customize-tools) |
-| `list-order-line-items` | Browse one page of line items in a store order. | [Tool](/guides/tools/customize-tools) |
-| `list-orders` | Browse one page of account orders, optionally restricted to a store, customer, campaign or outreach. | [Tool](/guides/tools/customize-tools) |
-| `list-product-images` | Browse one page of a product's image metadata and variant associations. | [Tool](/guides/tools/customize-tools) |
-| `list-product-variants` | Browse one page of a product's variants, including price, inventory, and catalog metadata. | [Tool](/guides/tools/customize-tools) |
-| `list-products` | Browse one page of a store's product catalog metadata. | [Tool](/guides/tools/customize-tools) |
-| `list-promo-codes` | List one page of promo codes belonging to a store promo rule. | [Tool](/guides/tools/customize-tools) |
-| `list-promo-rules` | Browse one page of a store's promotion rules, including discount terms, enablement, and times. | [Tool](/guides/tools/customize-tools) |
-| `list-recent-member-activity` | Return the last 50 member activity events, optionally restricted to supported campaign actions. | [Tool](/guides/tools/customize-tools) |
-| `list-removed-automation-subscribers` | List the subscribers returned as permanently removed from a classic automation workflow. | [Tool](/guides/tools/customize-tools) |
-| `list-segment-members` | List one page of audience members in a segment, including identity, subscription state, profile summary, and merge fields. | [Tool](/guides/tools/customize-tools) |
-| `list-segments` | Browse one page of audience segments, including saved criteria, static segments/tags and fuzzy segments, with type and creation/modification filters. | [Tool](/guides/tools/customize-tools) |
-| `list-sending-domains` | List account sending domains with verification, authentication, and challenge-recipient state. | [Tool](/guides/tools/customize-tools) |
-| `list-signup-forms` | Get an audience's signup forms with public URLs, header settings, element styles, and content sections. | [Tool](/guides/tools/customize-tools) |
-| `list-stores` | Browse one page of the connected account's e-commerce stores. | [Tool](/guides/tools/customize-tools) |
-| `list-survey-question-answers` | List individual text answers to a survey question, optionally filtered by respondent familiarity. | [Tool](/guides/tools/customize-tools) |
-| `list-survey-question-reports` | List a survey's question reports with prompts, choices, response statistics, and type-specific settings. | [Tool](/guides/tools/customize-tools) |
-| `list-survey-reports` | List one page of surveys with available reports, including publication metadata, audience context, and response totals. | [Tool](/guides/tools/customize-tools) |
-| `list-survey-responses` | List survey respondent summaries, optionally filtered by an answered question, selected option, or respondent familiarity. | [Tool](/guides/tools/customize-tools) |
-| `list-surveys` | List an audience's available surveys with their identities and available descriptive metadata. | [Tool](/guides/tools/customize-tools) |
-| `list-tags` | List all tags in an audience, returning directly usable tag IDs and names. | [Tool](/guides/tools/customize-tools) |
-| `list-template-folders` | List one page of folders used to organize templates, including their template counts. | [Tool](/guides/tools/customize-tools) |
-| `list-templates` | List one page of available templates, optionally filtered by folder, creator, creation interval, type, category, or editor content type. | [Tool](/guides/tools/customize-tools) |
-| `list-webhooks` | Inspect an audience's existing webhook destinations, event settings, event sources, and signing status without setting up delivery. | [Tool](/guides/tools/customize-tools) |
-| `move-file` | Move a File Manager file to an existing folder, or remove its current folder membership without deleting the file. | [Tool](/guides/tools/customize-tools) |
-| `publish-landing-page` | Publish a draft or unpublished landing page, or republish a previously published page after edits. | [Tool](/guides/tools/customize-tools) |
-| `publish-survey` | Publish a draft or unpublished survey, or publish edits to a previously published survey. | [Tool](/guides/tools/customize-tools) |
-| `remove-member-from-segment` | Remove a member from a static segment without deleting or unsubscribing the audience member. | [Tool](/guides/tools/customize-tools) |
-| `remove-tag-from-member` | Remove one named tag assignment without deleting the audience tag or member. | [Tool](/guides/tools/customize-tools) |
-| `schedule-campaign` | Schedule a campaign for a UTC instant, recipient-local Timewarp wall time, or staggered delivery. | [Tool](/guides/tools/customize-tools) |
-| `search-campaigns` | Search campaigns by query terms and return directly usable campaign summaries with matching snippets. | [Tool](/guides/tools/customize-tools) |
-| `search-members` | Search members by email, first name or last name within an audience or across the account, preserving exact and partial match distinctions. | [Tool](/guides/tools/customize-tools) |
-| `search-tags` | Find tags in an audience whose names start with a supplied prefix. | [Tool](/guides/tools/customize-tools) |
-| `send-campaign` | Initiate sending a configured campaign to its stored recipients; RSS follows its recurrence and other campaigns send immediately. | [Tool](/guides/tools/customize-tools) |
-| `send-campaign-test-email` | Send the HTML or plain-text test version of a campaign to explicit test email addresses. | [Tool](/guides/tools/customize-tools) |
-| `unpublish-landing-page` | Unpublish a draft or published landing page without deleting its underlying page resource. | [Tool](/guides/tools/customize-tools) |
-| `unpublish-survey` | Withdraw publication of a published survey without deleting the survey. | [Tool](/guides/tools/customize-tools) |
-| `update-audience-contact` | Partially update a known omni-channel contact, including channel addresses, consent evidence, language, merge values, and append-only tags. | [Tool](/guides/tools/customize-tools) |
-| `update-automation-email` | Partially update supported classic automation email settings and trigger delays. Only abandonedBrowse, abandonedCart, emailFollowup and singleWelcome workflows support this operation. | [Tool](/guides/tools/customize-tools) |
-| `update-campaign` | Partially update an existing campaign's targeting, sender, presentation, tracking, RSS recurrence, social preview or multivariate settings without sending. | [Tool](/guides/tools/customize-tools) |
-| `update-campaign-content` | Update supplied campaign body versions, preserving omitted versions unless plain-text generation is explicitly requested. | [Tool](/guides/tools/customize-tools) |
-| `update-campaign-feedback-message` | Partially update a campaign team feedback message's text, addressed block or completion state. | [Tool](/guides/tools/customize-tools) |
-| `update-campaign-folder` | Rename a campaign folder while retaining its identity and campaigns. | [Tool](/guides/tools/customize-tools) |
-| `update-cart` | Partially update a cart's customer reference, currency, totals, checkout link or campaign attribution. | [Tool](/guides/tools/customize-tools) |
-| `update-cart-line-item` | Partially modify a cart line's product reference, variant, quantity or price. | [Tool](/guides/tools/customize-tools) |
-| `update-customer` | Partially modify an existing customer's profile, address, spending total or e-commerce opt-in choice. | [Tool](/guides/tools/customize-tools) |
-| `update-file` | Update a File Manager file's name without replacing its bytes or changing its folder. | [Tool](/guides/tools/customize-tools) |
-| `update-file-folder` | Rename a File Manager folder while retaining its identity and files. | [Tool](/guides/tools/customize-tools) |
-| `update-interest` | Partially change a preference interest's group name or display order. | [Tool](/guides/tools/customize-tools) |
-| `update-interest-category` | Partially change a preference category's title, display type, or order. | [Tool](/guides/tools/customize-tools) |
-| `update-landing-page` | Partially update a landing page's name, browser title, description, audience or store association, and tracking settings. This does not author page content or explicitly publish changes. | [Tool](/guides/tools/customize-tools) |
-| `update-list` | Partially modify list settings, footer contact information, or campaign defaults while preserving omitted settings. | [Tool](/guides/tools/customize-tools) |
-| `update-list-member` | Partially modify an existing audience member's profile, email subscription status, interests, or marketing permissions. | [Tool](/guides/tools/customize-tools) |
-| `update-member-note` | Replace the text of an existing member note without creating another note. | [Tool](/guides/tools/customize-tools) |
-| `update-merge-field` | Partially change an audience field's label, merge tag, signup settings, defaults or options without changing its value type. | [Tool](/guides/tools/customize-tools) |
-| `update-order` | Partially update order totals, financial/fulfillment state, attribution, tracking, addresses, line details and promotions. State changes may trigger configured order notifications. | [Tool](/guides/tools/customize-tools) |
-| `update-order-line-item` | Partially modify an existing order line's external identity, catalog references, quantity, or amounts. | [Tool](/guides/tools/customize-tools) |
-| `update-product` | Partially update product metadata or its external identifier without modifying nested variants or images. | [Tool](/guides/tools/customize-tools) |
-| `update-product-image` | Partially update an image record's URL, external identifier, or nonempty variant association list. | [Tool](/guides/tools/customize-tools) |
-| `update-product-variant` | Partially update one existing variant's title, SKU, price, inventory, URLs, backorders, or visibility. | [Tool](/guides/tools/customize-tools) |
-| `update-promo-code` | Partially update a promo code's text, identity, enabled state, usage, destination, or source-system timestamps. | [Tool](/guides/tools/customize-tools) |
-| `update-promo-rule` | Partially modify a promotion rule's identity, discount terms, enablement, effective times, or external lifecycle times. | [Tool](/guides/tools/customize-tools) |
-| `update-segment` | Rename a segment, replace saved-segment rules, or replace a static segment's member set. Replacing membership can remove associations but does not unsubscribe or delete audience members. | [Tool](/guides/tools/customize-tools) |
-| `update-signup-form` | Customize the default signup form's header, styles, and content sections for an audience. | [Tool](/guides/tools/customize-tools) |
-| `update-store` | Partially modify store settings, including the synchronization flag that suppresses store automations. | [Tool](/guides/tools/customize-tools) |
-| `update-template` | Partially update an existing template's name, HTML source, or folder assignment. | [Tool](/guides/tools/customize-tools) |
-| `update-template-folder` | Rename a template folder without changing its identifier or template membership. | [Tool](/guides/tools/customize-tools) |
-| `upload-file` | Upload exact file or image bytes to File Manager, optionally into an existing folder. | [Tool](/guides/tools/customize-tools) |
-| `upsert-audience-contact` | Create a contact or update its channel data using audience-local email or phone matching. Known conflicting email and phone identities are rejected rather than intentionally merged. | [Tool](/guides/tools/customize-tools) |
-| `upsert-customer` | Create or update a customer matched by external customer ID within a store, including email and SMS contact fields. | [Tool](/guides/tools/customize-tools) |
-| `upsert-list-member` | Create a member when an email is absent from an audience, or update that email's existing member without changing the matching email. | [Tool](/guides/tools/customize-tools) |
-| `upsert-product` | Create or update a product matched by its external identifier within a store. | [Tool](/guides/tools/customize-tools) |
-| `upsert-product-variant` | Create or update a variant matched by its external identifier within a store product. | [Tool](/guides/tools/customize-tools) |
-| `verify-connected-site-script` | Ask Mailchimp to verify that a registered site's connection script has been installed through its URL or fragment. | [Tool](/guides/tools/customize-tools) |
+| `create-audience` | Create a audience in Mailchimp. | [Tool](/guides/tools/customize-tools) |
+| `create-campaign` | Create a campaign in Mailchimp. | [Tool](/guides/tools/customize-tools) |
+| `create-member` | Create a member in Mailchimp. | [Tool](/guides/tools/customize-tools) |
+| `create-segment` | Create a segment in Mailchimp. | [Tool](/guides/tools/customize-tools) |
+| `create-store` | Create a store in Mailchimp. | [Tool](/guides/tools/customize-tools) |
+| `create-template` | Create a template in Mailchimp. | [Tool](/guides/tools/customize-tools) |
+| `delete-audience` | Delete or archive a audience in Mailchimp. | [Tool](/guides/tools/customize-tools) |
+| `delete-campaign` | Delete or archive a campaign in Mailchimp. | [Tool](/guides/tools/customize-tools) |
+| `delete-member` | Delete or archive a member in Mailchimp | [Tool](/guides/tools/customize-tools) |
+| `delete-segment` | Delete or archive a segment in Mailchimp. | [Tool](/guides/tools/customize-tools) |
+| `delete-template` | Delete or archive a template in Mailchimp. | [Tool](/guides/tools/customize-tools) |
+| `get-audience` | Retrieve a single audience from Mailchimp. | [Tool](/guides/tools/customize-tools) |
+| `get-automation` | Retrieve a single automation from Mailchimp. | [Tool](/guides/tools/customize-tools) |
+| `get-campaign-report` | Retrieve a Mailchimp campaign report. | [Tool](/guides/tools/customize-tools) |
+| `get-campaign` | Retrieve a single campaign from Mailchimp. | [Tool](/guides/tools/customize-tools) |
+| `get-member` | Retrieve a single member from Mailchimp. | [Tool](/guides/tools/customize-tools) |
+| `get-segment` | Retrieve a single segment from Mailchimp. | [Tool](/guides/tools/customize-tools) |
+| `get-store` | Retrieve a single store from Mailchimp. | [Tool](/guides/tools/customize-tools) |
+| `get-template` | Retrieve a single template from Mailchimp. | [Tool](/guides/tools/customize-tools) |
+| `list-audiences` | List audiences from Mailchimp. | [Tool](/guides/tools/customize-tools) |
+| `list-automations` | List automations from Mailchimp | [Tool](/guides/tools/customize-tools) |
+| `list-campaigns` | List campaigns from Mailchimp. | [Tool](/guides/tools/customize-tools) |
+| `list-members` | List members from Mailchimp. | [Tool](/guides/tools/customize-tools) |
+| `list-segments` | List segments from Mailchimp. | [Tool](/guides/tools/customize-tools) |
+| `list-stores` | List stores from Mailchimp. | [Tool](/guides/tools/customize-tools) |
+| `list-templates` | List templates from Mailchimp. | [Tool](/guides/tools/customize-tools) |
+| `schedule-campaign` | Schedule a Mailchimp campaign send. | [Tool](/guides/tools/customize-tools) |
+| `tag-member` | Add or remove tags on a Mailchimp list member. | [Tool](/guides/tools/customize-tools) |
+| `update-audience` | Update an audience in Mailchimp. | [Tool](/guides/tools/customize-tools) |
+| `update-campaign` | Update a campaign in Mailchimp. | [Tool](/guides/tools/customize-tools) |
+| `update-member` | Update a member in Mailchimp. | [Tool](/guides/tools/customize-tools) |
+| `update-segment` | Update a segment in Mailchimp. | [Tool](/guides/tools/customize-tools) |
+| `update-store` | Update a store in Mailchimp. | [Tool](/guides/tools/customize-tools) |
+| `update-template` | Update a template in Mailchimp. | [Tool](/guides/tools/customize-tools) |
+| `audiences` | Sync audiences from Mailchimp. | [Sync](/guides/syncs/sync-functions) |
+| `automations` | Sync automations from Mailchimp. | [Sync](/guides/syncs/sync-functions) |
+| `members` | Sync members from Mailchimp. | [Sync](/guides/syncs/sync-functions) |
+| `segments` | Sync segments from Mailchimp | [Sync](/guides/syncs/sync-functions) |
+| `stores` | Sync stores from Mailchimp. | [Sync](/guides/syncs/sync-functions) |

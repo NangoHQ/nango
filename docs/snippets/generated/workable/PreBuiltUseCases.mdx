@@ -2,78 +2,96 @@
 
 | Function name | Description | Type |
 | - | - | - |
-| `sync-candidates` | Make candidate summaries and recruiting state available as records, excluding unsupported Talent pool candidates. | [Sync](/guides/syncs/sync-functions) |
-| `sync-departments` | Make the connected account's department hierarchy available as records. Requires Employee Management features. | [Sync](/guides/syncs/sync-functions) |
-| `sync-employees` | Make the employee directory available as replicated records, preserving identity, lifecycle, contact, and organizational assignments visible to the configured member context. | [Sync](/guides/syncs/sync-functions) |
-| `sync-events` | Make recruiting events available as replicated records with schedule, cancellation state, participants, and conference details when supplied. | [Sync](/guides/syncs/sync-functions) |
-| `sync-jobs` | Make job postings available as replicated records with lifecycle state, posting content, employment attributes, location, and application links. | [Sync](/guides/syncs/sync-functions) |
-| `sync-members` | Make account member identities, assigned roles, and activation states available as records. | [Sync](/guides/syncs/sync-functions) |
-| `sync-requisitions` | Make Hiring Plan requisition identities, lifecycle states, job and ownership references, and planning data available as records. | [Sync](/guides/syncs/sync-functions) |
-| `sync-stages` | Make available the connected account's recruitment pipeline stages, including names, kinds and pipeline positions. | [Sync](/guides/syncs/sync-functions) |
-| `sync-time-off-balances` | Time-off category balances across employees available to the connection, retaining exact decimal quantities, tracking units, and unlimited-entitlement flags. With an account-level API token and no elevated member context, the source employee collection contains published employees with publicly available information. | [Sync](/guides/syncs/sync-functions) |
-| `sync-time-off-requests` | Visible time-off requests within a configured provider date-range filter, including local periods and pending approval steps. | [Sync](/guides/syncs/sync-functions) |
-| `approve-time-off-request` | Approve one pending approval step on a time-off request; other steps may remain pending. | [Tool](/guides/tools/customize-tools) |
-| `batch-upload-employee-documents` | Submit up to ten hosted documents to one employee's document collection in a native upload request. | [Tool](/guides/tools/customize-tools) |
-| `clock-in-employee` | Start or record an employee clock-in event, using the standard or Ergani mode. | [Tool](/guides/tools/customize-tools) |
-| `clock-out-employee` | Close employee clock entries with a standard or Ergani clock-out event. | [Tool](/guides/tools/customize-tools) |
-| `copy-candidate` | Create a new candidate record on another job while preserving the source candidate. | [Tool](/guides/tools/customize-tools) |
-| `create-candidate-comment` | Create a timeline comment attributed to a member, with explicit visibility and an optional attachment. | [Tool](/guides/tools/customize-tools) |
-| `create-candidate-rating` | Create a member's candidate rating, optionally including a structured evaluation scorecard. | [Tool](/guides/tools/customize-tools) |
-| `create-employee` | Create a draft employee for onboarding or a published employee whose onboarding is complete. | [Tool](/guides/tools/customize-tools) |
-| `create-job-candidate` | Create an uploaded or applied candidate in a specific job, with profile data, screening answers, optional resume, and recruiter attribution. | [Tool](/guides/tools/customize-tools) |
-| `create-requisition` | Create a Hiring Plan requisition with explicit creator, owner, hiring manager, planning month, and optional job, compensation, location, and custom values. | [Tool](/guides/tools/customize-tools) |
-| `create-talent-pool-candidate` | Create a person profile in the account's talent pool, optionally in a specified stage. | [Tool](/guides/tools/customize-tools) |
-| `create-time-entry` | Record a completed work interval for an employee, optionally archiving overlapping entries. | [Tool](/guides/tools/customize-tools) |
-| `create-time-off-request` | Request time off for an explicit employee and member context, including full-day, half-day or local hourly periods. | [Tool](/guides/tools/customize-tools) |
-| `disable-member` | Deactivate an account member without treating the operation as permanent deletion. The member can be restored. | [Tool](/guides/tools/customize-tools) |
-| `disqualify-candidate` | Disqualify a candidate as rejected or withdrawn, optionally recording a reason and note. | [Tool](/guides/tools/customize-tools) |
-| `get-candidate` | Get a candidate's contact details, profile, qualifications, application answers and recruiting state. | [Tool](/guides/tools/customize-tools) |
-| `get-candidate-offer` | Get the latest offer's documents and document variables for a candidate. | [Tool](/guides/tools/customize-tools) |
-| `get-employee` | Get an employee's detailed profile, including account-defined field values visible to a selected member. | [Tool](/guides/tools/customize-tools) |
-| `get-employee-org-chart` | Get an organization-chart view with reporting links, direct-report counts, and optional hierarchy-preserving filters. | [Tool](/guides/tools/customize-tools) |
-| `get-event` | Get one recruiting event's schedule, participants, RSVP states, and conferencing details. | [Tool](/guides/tools/customize-tools) |
-| `get-job` | Get a job's posting content, employment attributes, location, salary range, and application links. | [Tool](/guides/tools/customize-tools) |
-| `get-job-application-form` | Get application field rules and screening questions for building a job-specific application form. | [Tool](/guides/tools/customize-tools) |
-| `get-requisition` | Get a Hiring Plan requisition by code, including location, salary range, custom values, and approval groups. | [Tool](/guides/tools/customize-tools) |
-| `invite-member` | Invite a new member to the account with selected product roles, permission sets, and optional collaboration scopes. | [Tool](/guides/tools/customize-tools) |
-| `list-accounts` | List the Workable accounts accessible to the connection. | [Tool](/guides/tools/customize-tools) |
-| `list-candidate-activities` | Read one page of a candidate's timeline, optionally filtered by action or last update. | [Tool](/guides/tools/customize-tools) |
-| `list-candidate-files` | List a candidate's Files-tab documents with fresh preview or download URLs. | [Tool](/guides/tools/customize-tools) |
-| `list-candidates` | Browse one page of candidates, optionally filtered by email, job, stage or modification time. | [Tool](/guides/tools/customize-tools) |
-| `list-custom-attributes` | List account custom attribute definitions, including answer types, choices and translated choice labels. | [Tool](/guides/tools/customize-tools) |
-| `list-departments` | List the connected account's department hierarchy. | [Tool](/guides/tools/customize-tools) |
-| `list-disqualification-reasons` | List the account's configured reasons for rejecting candidates or recording candidate withdrawals. | [Tool](/guides/tools/customize-tools) |
-| `list-employee-documents` | List one page of employee document metadata and temporary download links, including signed, time-off, or I-9 documents. | [Tool](/guides/tools/customize-tools) |
-| `list-employee-fields` | List standard and custom employee field definitions, choices, composite subfields, and access rules. | [Tool](/guides/tools/customize-tools) |
-| `list-employees` | List one page of employee directory records, optionally matching names or email and ordering by department or division. | [Tool](/guides/tools/customize-tools) |
-| `list-events` | List one page of scheduled recruiting events, optionally filtered by type, time window, candidate, job, member, and cancellation state. | [Tool](/guides/tools/customize-tools) |
-| `list-job-activities` | List one page of a job's candidate and job activity stream. | [Tool](/guides/tools/customize-tools) |
-| `list-job-custom-attributes` | List custom attribute definitions applicable to a job, including choices and translations. | [Tool](/guides/tools/customize-tools) |
-| `list-job-questions` | List a job's screening questions, answer choices, requiredness, and file constraints. | [Tool](/guides/tools/customize-tools) |
-| `list-job-stages` | List a job's recruitment pipeline stage tokens, names, kinds, and positions. | [Tool](/guides/tools/customize-tools) |
-| `list-jobs` | List one page of jobs with lifecycle and timestamp filters and optional posting content. | [Tool](/guides/tools/customize-tools) |
-| `list-legal-entities` | List legal entities and their location and site hierarchy for employee assignment. | [Tool](/guides/tools/customize-tools) |
-| `list-members` | List one page of account members, optionally filtered by recruiting role, job collaboration, email, full name, or active status. | [Tool](/guides/tools/customize-tools) |
-| `list-notification-subscriptions` | Inspect existing event-notification subscriptions, their delivery targets, expiry and optional job/stage restrictions. Does not register or renew delivery. | [Tool](/guides/tools/customize-tools) |
-| `list-permission-sets` | List account permission sets, including the exact names used when assigning member roles and localized display text. | [Tool](/guides/tools/customize-tools) |
-| `list-public-job-departments` | List departments represented by the connected account's public jobs, with public-job counts and provider links. | [Tool](/guides/tools/customize-tools) |
-| `list-public-job-locations` | List country-level locations represented by the connected account's public jobs, including public-job counts and links. | [Tool](/guides/tools/customize-tools) |
-| `list-recruiters` | List external recruiters for the account, optionally restricted to collaborators on one job. | [Tool](/guides/tools/customize-tools) |
-| `list-requisition-custom-attributes` | List Hiring Plan requisition custom-field metadata, including write slugs, types, labels, and enabled status. | [Tool](/guides/tools/customize-tools) |
-| `list-requisitions` | List one page of Hiring Plan requisitions, with lifecycle, job, ownership, and planning filters. | [Tool](/guides/tools/customize-tools) |
-| `list-time-entries` | List one page of visible employee time entries with date, entry-type and duration filters. | [Tool](/guides/tools/customize-tools) |
-| `list-time-off-balances` | List an employee's balances across all time-off categories, preserving exact decimal quantities and tracking units. | [Tool](/guides/tools/customize-tools) |
-| `list-time-off-categories` | List the account's configured time-off categories. | [Tool](/guides/tools/customize-tools) |
-| `list-time-off-requests` | List one page of visible time-off requests for a date range, optionally filtered by employees, categories or states. | [Tool](/guides/tools/customize-tools) |
-| `list-work-schedules` | List account work schedules with weekly hours, working days and local work/break intervals. | [Tool](/guides/tools/customize-tools) |
-| `move-candidate-to-job` | Relocate a candidate to another job by creating a new destination candidate and deleting the source. | [Tool](/guides/tools/customize-tools) |
-| `move-candidate-to-stage` | Move a candidate to another pipeline stage, including filling a requisition when moving to hired under a hiring plan. | [Tool](/guides/tools/customize-tools) |
-| `reject-time-off-request` | Reject one pending approval step on a time-off request and return the resulting request state. | [Tool](/guides/tools/customize-tools) |
-| `restore-disqualified-candidate` | Revert a candidate's disqualification so the candidate is qualified again. | [Tool](/guides/tools/customize-tools) |
-| `update-candidate` | Partially update a candidate profile, including qualifications, social profiles, resume and avatar. Supplied history and social-profile arrays replace their existing collections. | [Tool](/guides/tools/customize-tools) |
-| `update-candidate-custom-attribute` | Update one candidate custom attribute using a typed text, number, boolean, date, choice or file answer. | [Tool](/guides/tools/customize-tools) |
-| `update-candidate-tags` | Replace a candidate's complete tag list, including clearing all tags. | [Tool](/guides/tools/customize-tools) |
-| `update-department` | Replace a department's name and parent relationship while preserving its identity. | [Tool](/guides/tools/customize-tools) |
-| `update-employee` | Partially update an employee's identity, contact, and organizational assignment fields. | [Tool](/guides/tools/customize-tools) |
-| `update-member` | Replace a member's assigned roles and optionally their collaboration rules. This changes access to Recruiting, HR, and account permissions. | [Tool](/guides/tools/customize-tools) |
-| `upload-employee-document` | Upload one hosted document to an employee's document collection. | [Tool](/guides/tools/customize-tools) |
+| `approve-timeoff-request` | Approve or reject a pending time-off request. | [Tool](/guides/tools/customize-tools) |
+| `copy-candidate` | Copy a candidate into another job, leaving the original untouched. | [Tool](/guides/tools/customize-tools) |
+| `create-candidate` | Create a candidate at a specific job. | [Tool](/guides/tools/customize-tools) |
+| `create-comment` | Create a comment on the applicant's timeline. | [Tool](/guides/tools/customize-tools) |
+| `create-department` | Create a new department | [Tool](/guides/tools/customize-tools) |
+| `create-employee-document` | Attach a document to an employee record from a hosted URL | [Tool](/guides/tools/customize-tools) |
+| `create-employee` | Create a new HR employee record. | [Tool](/guides/tools/customize-tools) |
+| `create-subscription` | Subscribe a target URL to a Workable event | [Tool](/guides/tools/customize-tools) |
+| `create-talent-pool-candidate` | Create a candidate directly in the account talent pool (not tied to any job). | [Tool](/guides/tools/customize-tools) |
+| `create-time-entries-bulk` | Create up to 500 time entries across employees in one call. | [Tool](/guides/tools/customize-tools) |
+| `create-time-entry` | Record a single clock-in/clock-out or manual time entry for an employee. | [Tool](/guides/tools/customize-tools) |
+| `create-timeoff-request` | Submit a new time-off request for an employee. | [Tool](/guides/tools/customize-tools) |
+| `deactivate-member` | Deactivate an account member (reversible in principle via enable-member). | [Tool](/guides/tools/customize-tools) |
+| `delete-department` | Permanently delete a department. | [Tool](/guides/tools/customize-tools) |
+| `delete-subscription` | Unsubscribe (delete) a webhook subscription. | [Tool](/guides/tools/customize-tools) |
+| `delete-time-entry` | Archive/delete a time entry. | [Tool](/guides/tools/customize-tools) |
+| `disqualify-candidate` | Disqualify (or mark withdrawn) a candidate. | [Tool](/guides/tools/customize-tools) |
+| `get-account` | Retrieve a single account by subdomain. | [Tool](/guides/tools/customize-tools) |
+| `get-candidate-offer` | Retrieve a candidate's latest offer, if any. | [Tool](/guides/tools/customize-tools) |
+| `get-candidate` | Retrieve full candidate details by id | [Tool](/guides/tools/customize-tools) |
+| `get-employee-orgchart` | Retrieve the reporting-line org chart, optionally scoped to one employee. | [Tool](/guides/tools/customize-tools) |
+| `get-employee` | Retrieve full HR detail for a single employee. | [Tool](/guides/tools/customize-tools) |
+| `get-event` | Retrieve a single scheduled event by id. | [Tool](/guides/tools/customize-tools) |
+| `get-job-application-form` | Retrieve the structured application-form field definitions for a job. | [Tool](/guides/tools/customize-tools) |
+| `get-job` | Retrieve a single job by shortcode | [Tool](/guides/tools/customize-tools) |
+| `invite-member` | Invite a new account member by email | [Tool](/guides/tools/customize-tools) |
+| `list-accounts` | List accounts accessible to the current token. | [Tool](/guides/tools/customize-tools) |
+| `list-candidate-activities` | List a candidate's activity stream (comments, moves, ratings, disqualifications). | [Tool](/guides/tools/customize-tools) |
+| `list-candidate-files` | List files attached to a candidate's profile (resume, attachments). | [Tool](/guides/tools/customize-tools) |
+| `list-candidates` | List candidates with optional job/stage/email/date filters. | [Tool](/guides/tools/customize-tools) |
+| `list-collaboration-permissions` | List which account roles can perform which collaboration actions. | [Tool](/guides/tools/customize-tools) |
+| `list-custom-attributes` | List the account's custom attribute definitions. | [Tool](/guides/tools/customize-tools) |
+| `list-departments` | List the account's departments. | [Tool](/guides/tools/customize-tools) |
+| `list-disqualification-reasons` | List the account's configured disqualification reasons. | [Tool](/guides/tools/customize-tools) |
+| `list-employee-documents` | List documents attached to an employee record. | [Tool](/guides/tools/customize-tools) |
+| `list-employee-fields` | List the account's configured employee custom-field/schema definitions. | [Tool](/guides/tools/customize-tools) |
+| `list-employees` | List HR employee records. | [Tool](/guides/tools/customize-tools) |
+| `list-events` | List scheduled recruiting events (calls, interviews, meetings). | [Tool](/guides/tools/customize-tools) |
+| `list-job-activities` | List a job's activity stream (opens, applications, closures) | [Tool](/guides/tools/customize-tools) |
+| `list-job-candidates` | List candidates for a specific job | [Tool](/guides/tools/customize-tools) |
+| `list-job-custom-attributes` | List custom attributes configured for a specific job. | [Tool](/guides/tools/customize-tools) |
+| `list-job-members` | List account members collaborating on a specific job | [Tool](/guides/tools/customize-tools) |
+| `list-job-questions` | List a job's application questions | [Tool](/guides/tools/customize-tools) |
+| `list-job-recruiters` | List external recruiters collaborating on a specific job. | [Tool](/guides/tools/customize-tools) |
+| `list-job-stages` | List the pipeline stages configured for a specific job. | [Tool](/guides/tools/customize-tools) |
+| `list-jobs` | List account jobs with optional state/date filters. | [Tool](/guides/tools/customize-tools) |
+| `list-legal-entities` | List the account's legal entities/locations/sites (HR org structure). | [Tool](/guides/tools/customize-tools) |
+| `list-members` | List account members. | [Tool](/guides/tools/customize-tools) |
+| `list-permission-sets` | List the account's available custom permission sets/roles. Use the `name` field (not id/label) when assigning custom roles via update-member/invite-member. | [Tool](/guides/tools/customize-tools) |
+| `list-recruiters` | List external recruiters on the account. | [Tool](/guides/tools/customize-tools) |
+| `list-requisitions` | List headcount requisitions (Hiring Plan feature). | [Tool](/guides/tools/customize-tools) |
+| `list-stages` | List the account's recruitment pipeline stages. | [Tool](/guides/tools/customize-tools) |
+| `list-subscriptions` | List active webhook subscriptions. | [Tool](/guides/tools/customize-tools) |
+| `list-time-entries` | List time-tracking entries with employee/date/duration filters. | [Tool](/guides/tools/customize-tools) |
+| `list-timeoff-balances` | Get an employee's current time-off balances by category. | [Tool](/guides/tools/customize-tools) |
+| `list-timeoff-categories` | List the account's time-off categories (PTO, sick leave, etc). | [Tool](/guides/tools/customize-tools) |
+| `list-timeoff-requests` | List time-off requests with date, state, and employee filters. | [Tool](/guides/tools/customize-tools) |
+| `list-work-schedules` | List the account's configured work schedules. | [Tool](/guides/tools/customize-tools) |
+| `move-candidate` | Move a candidate to a different pipeline stage. | [Tool](/guides/tools/customize-tools) |
+| `rate-candidate` | Add a new rating/evaluation for a candidate at their current stage. | [Tool](/guides/tools/customize-tools) |
+| `relocate-candidate` | Move a candidate to another job, deleting the original candidate record. | [Tool](/guides/tools/customize-tools) |
+| `revert-candidate-disqualification` | Undo a candidate disqualification, restoring them to their prior stage. | [Tool](/guides/tools/customize-tools) |
+| `update-candidate-custom-attribute` | Set a custom attribute value on a candidate | [Tool](/guides/tools/customize-tools) |
+| `update-candidate-rating` | Create or update the acting member's evaluation for a candidate's current (or specified) stage. | [Tool](/guides/tools/customize-tools) |
+| `update-candidate-tags` | Replace a candidate's tag list. | [Tool](/guides/tools/customize-tools) |
+| `update-candidate` | Update candidate fields | [Tool](/guides/tools/customize-tools) |
+| `update-employee` | Update an existing employee. | [Tool](/guides/tools/customize-tools) |
+| `update-member` | Update an existing member's roles/collaboration rules. | [Tool](/guides/tools/customize-tools) |
+| `update-time-entry` | Update an existing time entry's times or note. | [Tool](/guides/tools/customize-tools) |
+| `candidates-activities` | Sync activity streams (comments, moves, ratings, disqualifications) for each candidate | [Sync](/guides/syncs/sync-functions) |
+| `candidates-offer` | Sync each candidate's latest offer, where one exists. | [Sync](/guides/syncs/sync-functions) |
+| `candidates` | Sync candidates across all jobs and the talent pool | [Sync](/guides/syncs/sync-functions) |
+| `custom-attributes` | Sync account-level custom attribute definitions | [Sync](/guides/syncs/sync-functions) |
+| `departments` | Sync account departments. | [Sync](/guides/syncs/sync-functions) |
+| `disqualification-reasons` | Sync the account's configured disqualification reasons. | [Sync](/guides/syncs/sync-functions) |
+| `employees` | Sync HR employee records. | [Sync](/guides/syncs/sync-functions) |
+| `events` | Sync scheduled recruiting events (calls, interviews, meetings). | [Sync](/guides/syncs/sync-functions) |
+| `jobs-candidates` | Sync candidates scoped to each job. | [Sync](/guides/syncs/sync-functions) |
+| `jobs-questions` | Sync application questions for each job. | [Sync](/guides/syncs/sync-functions) |
+| `jobs-stages` | Sync the pipeline stages configured for each job. | [Sync](/guides/syncs/sync-functions) |
+| `jobs` | Sync account jobs | [Sync](/guides/syncs/sync-functions) |
+| `legal-entities` | Sync HR legal entities/locations/sites org structure | [Sync](/guides/syncs/sync-functions) |
+| `members` | Sync account members. | [Sync](/guides/syncs/sync-functions) |
+| `permission-sets` | Sync the account's custom permission sets/roles. | [Sync](/guides/syncs/sync-functions) |
+| `recruiters` | Sync external recruiters on the account. | [Sync](/guides/syncs/sync-functions) |
+| `requisitions` | Sync headcount requisitions (Hiring Plan feature) | [Sync](/guides/syncs/sync-functions) |
+| `stages` | Sync account-level recruitment pipeline stages. | [Sync](/guides/syncs/sync-functions) |
+| `subscriptions` | Sync the account's registered webhook subscriptions | [Sync](/guides/syncs/sync-functions) |
+| `time-entries` | Sync time-tracking clock-in/clock-out entries. | [Sync](/guides/syncs/sync-functions) |
+| `timeoff-balances` | Sync current-cycle time-off balances per employee. | [Sync](/guides/syncs/sync-functions) |
+| `timeoff-categories` | Sync the account's time-off categories. | [Sync](/guides/syncs/sync-functions) |
+| `timeoff-requests` | Sync employee time-off requests and their approval state. | [Sync](/guides/syncs/sync-functions) |
+| `work-schedules` | Sync the account's configured work schedules. | [Sync](/guides/syncs/sync-functions) |

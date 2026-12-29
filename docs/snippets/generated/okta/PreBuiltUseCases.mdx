@@ -2,63 +2,78 @@
 
 | Function name | Description | Type |
 | - | - | - |
-| `sync-application-groups` | Make application-to-group assignments, priorities, and app-specific profiles available as replicated relationship records. | [Sync](/guides/syncs/sync-functions) |
-| `sync-application-users` | Make application user assignments, app-specific profiles, and provisioning state available as replicated records without password values. | [Sync](/guides/syncs/sync-functions) |
-| `sync-applications` | Make application inventory, lifecycle state, features, and non-secret configuration available as replicated records. | [Sync](/guides/syncs/sync-functions) |
-| `sync-devices` | Make device inventory, lifecycle state, identity attributes, and security signals available as replicated records. | [Sync](/guides/syncs/sync-functions) |
-| `sync-group-memberships` | Make visible group-to-user membership associations available as stable relationship records. | [Sync](/guides/syncs/sync-functions) |
-| `sync-group-owners` | Make visible group ownership associations available with owner type, source, resolution state, and update time. | [Sync](/guides/syncs/sync-functions) |
-| `sync-group-rules` | Make visible dynamic group rule definitions available with status, expressions, target groups, exclusions, and timestamps. | [Sync](/guides/syncs/sync-functions) |
-| `sync-groups` | Make visible groups available with management types, complete profile attributes, schema classes, and lifecycle timestamps. | [Sync](/guides/syncs/sync-functions) |
-| `sync-user-factors` | Policy-visible MFA enrollments for directory users, including factor identity, provider, status, profile, and enrollment/update timestamps. Visibility depends on the evaluated enrollment policy and administrator-client context. | [Sync](/guides/syncs/sync-functions) |
-| `sync-users` | Directory users, including deprovisioned accounts, default and custom profiles, lifecycle timestamps, credential-provider metadata, and device-access blocks. | [Sync](/guides/syncs/sync-functions) |
-| `add-group-owner` | Assign an existing user or group as an owner of a group. | [Tool](/guides/tools/customize-tools) |
-| `add-group-to-application` | Assign an existing group to an application, assigning the application to the group's users. | [Tool](/guides/tools/customize-tools) |
-| `add-user-to-application` | Assign an existing Okta user directly to an application for SSO and optional configured provisioning, without password input. | [Tool](/guides/tools/customize-tools) |
-| `add-user-to-group` | Add an existing user to an Okta-managed group. | [Tool](/guides/tools/customize-tools) |
-| `create-group` | Create an Okta-managed group with standard and schema-defined custom profile attributes. | [Tool](/guides/tools/customize-tools) |
-| `create-group-rule` | Create an inactive rule that dynamically assigns matching users to selected groups. | [Tool](/guides/tools/customize-tools) |
-| `create-user` | Create a directory user without supplying a password or recovery secret, with optional initial groups, realm, user type, or existing authentication provider. | [Tool](/guides/tools/customize-tools) |
-| `create-user-password-reset` | Start a one-time password-reset flow by emailing instructions or returning a reset link, optionally revoking other sessions. | [Tool](/guides/tools/customize-tools) |
-| `delete-group` | Delete an OKTA_GROUP or eligible APP_GROUP from the organization without deleting its user accounts. | [Tool](/guides/tools/customize-tools) |
-| `delete-group-rule` | Delete a group rule, optionally removing users from groups assigned by that rule. | [Tool](/guides/tools/customize-tools) |
-| `delete-user-permanently` | Request irreversible deletion of an already-deprovisioned user without using deletion as an implicit deactivation step. | [Tool](/guides/tools/customize-tools) |
-| `delete-user-sessions` | Revoke all active identity-provider sessions for one user, optionally revoking issued OAuth/OIDC tokens and clearing remembered factors across devices. Requires authority to manage that user and does not clear sessions created by web or native applications. | [Tool](/guides/tools/customize-tools) |
-| `disable-group-rule` | Deactivate a group rule while retaining its definition for inspection and editing. | [Tool](/guides/tools/customize-tools) |
-| `disable-user` | Start deprovisioning a user from Okta and assigned apps. Downstream data such as email or files may be destroyed and cannot be recovered by reactivation. | [Tool](/guides/tools/customize-tools) |
-| `disable-user-sign-in` | Suspend an active user's Okta sign-in while retaining group and application assignments. | [Tool](/guides/tools/customize-tools) |
-| `enable-group-rule` | Activate a group rule so it can dynamically assign matching users to its target groups. | [Tool](/guides/tools/customize-tools) |
-| `enable-user` | Start activation of a staged or deprovisioned user, optionally emailing activation instructions. | [Tool](/guides/tools/customize-tools) |
-| `get-application` | Retrieve an application instance and its non-secret configuration by ID. | [Tool](/guides/tools/customize-tools) |
-| `get-application-user` | Retrieve one user's application assignment, app-specific profile, and provisioning state. | [Tool](/guides/tools/customize-tools) |
-| `get-device` | Retrieve a current device inventory record and its security signals by ID. | [Tool](/guides/tools/customize-tools) |
-| `get-group` | Retrieve a group by ID with its management type, complete profile attributes, and lifecycle timestamps. | [Tool](/guides/tools/customize-tools) |
-| `get-group-rule` | Retrieve a group rule by ID with its condition, assignment targets, exclusions, status, and available group names. | [Tool](/guides/tools/customize-tools) |
-| `get-user` | Get a current user's profile, lifecycle metadata, credential-provider metadata, access blocks, and concurrency version when available. | [Tool](/guides/tools/customize-tools) |
-| `list-application-groups` | List one page of group assignments to an application, including profile and priority. | [Tool](/guides/tools/customize-tools) |
-| `list-application-users` | List one page of user assignments to an application, with app-specific profiles and provisioning state. | [Tool](/guides/tools/customize-tools) |
-| `list-applications` | List one page of application instances, optionally filtered by name prefix, application properties, or assigned user. | [Tool](/guides/tools/customize-tools) |
-| `list-device-users` | List a device's associated users with management and screen-lock details. | [Tool](/guides/tools/customize-tools) |
-| `list-devices` | List one page of device inventory, optionally matching a case-insensitive SCIM filter. | [Tool](/guides/tools/customize-tools) |
-| `list-group-applications` | List one page of applications assigned to a group, with identity, status, sign-on mode, and enabled features. | [Tool](/guides/tools/customize-tools) |
-| `list-group-owners` | List one page of a group's ownership associations, optionally limited to user or group owners. | [Tool](/guides/tools/customize-tools) |
-| `list-group-rules` | List one page of group rules, optionally matching a provider keyword, with expressions, targets, exclusions, and status. | [Tool](/guides/tools/customize-tools) |
-| `list-group-users` | List one page of a group's user members with their profile attributes and lifecycle state. | [Tool](/guides/tools/customize-tools) |
-| `list-groups` | List one page of groups, optionally using a group expression, a limited filter, or a name-picker query. | [Tool](/guides/tools/customize-tools) |
-| `list-user-application-links` | List application launch links assigned to a user directly or through group membership, including visibility and assignment metadata. | [Tool](/guides/tools/customize-tools) |
-| `list-user-factors` | List enrolled MFA factors visible under the evaluated highest-priority authenticator enrollment policy. | [Tool](/guides/tools/customize-tools) |
-| `list-user-groups` | List groups of which a user is a member, preserving group profiles, management types, timestamps, and any embedded source application or statistics. | [Tool](/guides/tools/customize-tools) |
-| `list-users` | Browse one page of directory users, optionally using a precise filter. Unfiltered browsing excludes deprovisioned users. | [Tool](/guides/tools/customize-tools) |
-| `remove-group-from-application` | Remove a group's application assignment without deleting the group or application. | [Tool](/guides/tools/customize-tools) |
-| `remove-group-owner` | Remove one ownership association without deleting the group or its owner entity. | [Tool](/guides/tools/customize-tools) |
-| `remove-user-factor` | Remove one MFA enrollment, optionally removing phone recovery enrollment; removing push or FastPass can also unenroll related Okta Verify factors. | [Tool](/guides/tools/customize-tools) |
-| `remove-user-factors` | Return all of a user's MFA factor enrollments to the unenrolled state while retaining the user's ACTIVE status. | [Tool](/guides/tools/customize-tools) |
-| `remove-user-from-application` | Unassign a user, irrecoverably removing the app profile and potentially deactivating the downstream account. | [Tool](/guides/tools/customize-tools) |
-| `remove-user-from-group` | Remove a user's membership from an Okta-managed group without deleting either entity. | [Tool](/guides/tools/customize-tools) |
-| `restore-user-access` | Unlock an Okta-sourced locked-out user or an active user blocked from unknown devices, retaining the current password. | [Tool](/guides/tools/customize-tools) |
-| `restore-user-sign-in` | Return a suspended user to ACTIVE without recreating the user or its assignments. | [Tool](/guides/tools/customize-tools) |
-| `search-users` | Find one page of users with broad profile search criteria or a simple people-picker query. | [Tool](/guides/tools/customize-tools) |
-| `update-application-user` | Modify selected app-specific profile attributes or the application username of an existing assignment, without changing the base Okta user or taking a password. | [Tool](/guides/tools/customize-tools) |
-| `update-group` | Partially modify an Okta-managed group's profile while preserving omitted attributes. | [Tool](/guides/tools/customize-tools) |
-| `update-user` | Partially modify non-secret user profile attributes or realm without replacing unspecified profile fields. | [Tool](/guides/tools/customize-tools) |
-| `update-user-password-expiration` | Expire a user's current password so it must be changed on next sign-in; integrated Active Directory passwords are also expired. | [Tool](/guides/tools/customize-tools) |
+| `activate-application` | Activate an application. | [Tool](/guides/tools/customize-tools) |
+| `activate-group-rule` | Activate a group membership rule so it starts evaluating users. | [Tool](/guides/tools/customize-tools) |
+| `activate-user` | Activate a user. | [Tool](/guides/tools/customize-tools) |
+| `add-group` | Create a group. | [Tool](/guides/tools/customize-tools) |
+| `add-user-group` | Add a user to a group | [Tool](/guides/tools/customize-tools) |
+| `assign-group-to-application` | Assign a group to an application. | [Tool](/guides/tools/customize-tools) |
+| `assign-role-to-user` | Assign an admin role to a user. | [Tool](/guides/tools/customize-tools) |
+| `assign-user-to-application` | Assign a user to an application. | [Tool](/guides/tools/customize-tools) |
+| `create-application` | Create an application (e.g. a bookmark app for basic SSO tiles) | [Tool](/guides/tools/customize-tools) |
+| `create-authorization-server-scope` | Create a custom OAuth scope on an authorization server | [Tool](/guides/tools/customize-tools) |
+| `create-group-rule` | Create a group membership rule. | [Tool](/guides/tools/customize-tools) |
+| `create-policy-rule` | Create a rule under a policy. | [Tool](/guides/tools/customize-tools) |
+| `create-policy` | Create a policy. | [Tool](/guides/tools/customize-tools) |
+| `create-user` | Create a user. | [Tool](/guides/tools/customize-tools) |
+| `deactivate-application` | Deactivate an application. | [Tool](/guides/tools/customize-tools) |
+| `deactivate-user` | Deactivate a user. | [Tool](/guides/tools/customize-tools) |
+| `delete-application` | Delete an application. | [Tool](/guides/tools/customize-tools) |
+| `delete-authorization-server-scope` | Delete a custom OAuth scope from an authorization server. | [Tool](/guides/tools/customize-tools) |
+| `delete-factor` | Unenroll (delete) a factor from a user. | [Tool](/guides/tools/customize-tools) |
+| `delete-group-rule` | Delete a group membership rule. | [Tool](/guides/tools/customize-tools) |
+| `delete-group` | Delete a group. | [Tool](/guides/tools/customize-tools) |
+| `delete-policy` | Delete a policy. | [Tool](/guides/tools/customize-tools) |
+| `delete-user` | Permanently delete a deactivated user. | [Tool](/guides/tools/customize-tools) |
+| `enroll-factor` | Enroll a factor for a user | [Tool](/guides/tools/customize-tools) |
+| `expire-password` | Expire a user's current password, forcing a change on next login. | [Tool](/guides/tools/customize-tools) |
+| `get-application` | Retrieve an application. | [Tool](/guides/tools/customize-tools) |
+| `get-authorization-server` | Retrieve an authorization server | [Tool](/guides/tools/customize-tools) |
+| `get-factor` | Retrieve a single enrolled factor for a user. | [Tool](/guides/tools/customize-tools) |
+| `get-group` | Retrieve a group. | [Tool](/guides/tools/customize-tools) |
+| `get-policy` | Retrieve a policy. | [Tool](/guides/tools/customize-tools) |
+| `get-user-schema` | Retrieve the JSON schema for a user type. | [Tool](/guides/tools/customize-tools) |
+| `get-user` | Retrieve a user. | [Tool](/guides/tools/customize-tools) |
+| `list-application-groups` | List groups assigned to an application. | [Tool](/guides/tools/customize-tools) |
+| `list-application-users` | List users assigned to an application | [Tool](/guides/tools/customize-tools) |
+| `list-applications` | List applications | [Tool](/guides/tools/customize-tools) |
+| `list-authenticators` | List the authenticator types configured at the org level. | [Tool](/guides/tools/customize-tools) |
+| `list-authorization-server-claims` | List the token claims defined on an authorization server. | [Tool](/guides/tools/customize-tools) |
+| `list-authorization-server-scopes` | List the OAuth scopes defined on an authorization server. | [Tool](/guides/tools/customize-tools) |
+| `list-authorization-servers` | List authorization servers. | [Tool](/guides/tools/customize-tools) |
+| `list-factor-catalog` | List the factor types available for a specific user to enroll. | [Tool](/guides/tools/customize-tools) |
+| `list-factors` | List enrolled factors for a user | [Tool](/guides/tools/customize-tools) |
+| `list-group-applications` | List applications assigned to a group. | [Tool](/guides/tools/customize-tools) |
+| `list-group-roles` | List the admin roles assigned to a group. | [Tool](/guides/tools/customize-tools) |
+| `list-group-rules` | List group membership rules. | [Tool](/guides/tools/customize-tools) |
+| `list-group-users` | List users in a group | [Tool](/guides/tools/customize-tools) |
+| `list-groups` | List groups. | [Tool](/guides/tools/customize-tools) |
+| `list-policies` | List policies of a given type. | [Tool](/guides/tools/customize-tools) |
+| `list-policy-rules` | List the rules under a policy | [Tool](/guides/tools/customize-tools) |
+| `list-system-log` | List system log events. | [Tool](/guides/tools/customize-tools) |
+| `list-user-groups` | List the groups a user belongs to. | [Tool](/guides/tools/customize-tools) |
+| `list-user-roles` | List the admin roles assigned to a user. | [Tool](/guides/tools/customize-tools) |
+| `list-user-types` | List user types/schemas. | [Tool](/guides/tools/customize-tools) |
+| `list-users` | List users. | [Tool](/guides/tools/customize-tools) |
+| `remove-group-from-application` | Unassign a group from an application. | [Tool](/guides/tools/customize-tools) |
+| `remove-role-from-user` | Remove an admin role assignment from a user. | [Tool](/guides/tools/customize-tools) |
+| `remove-user-from-application` | Unassign a user from an application. | [Tool](/guides/tools/customize-tools) |
+| `remove-user-group` | Remove a user from a group | [Tool](/guides/tools/customize-tools) |
+| `reset-password` | Generate a one-time password reset token/link for a user. | [Tool](/guides/tools/customize-tools) |
+| `suspend-user` | Suspend an active user. | [Tool](/guides/tools/customize-tools) |
+| `unlock-user` | Unlock a user with a LOCKED_OUT status. | [Tool](/guides/tools/customize-tools) |
+| `unsuspend-user` | Return a suspended user to ACTIVE. | [Tool](/guides/tools/customize-tools) |
+| `update-group` | Update a group. | [Tool](/guides/tools/customize-tools) |
+| `update-user-schema` | Add or update a custom attribute on a user schema. | [Tool](/guides/tools/customize-tools) |
+| `update-user` | Update a user. | [Tool](/guides/tools/customize-tools) |
+| `application-users` | Sync application assignments | [Sync](/guides/syncs/sync-functions) |
+| `applications` | Sync applications. | [Sync](/guides/syncs/sync-functions) |
+| `authorization-servers` | Sync authorization servers. | [Sync](/guides/syncs/sync-functions) |
+| `factors` | Sync user factors. | [Sync](/guides/syncs/sync-functions) |
+| `group-memberships` | Sync group membership | [Sync](/guides/syncs/sync-functions) |
+| `groups` | Sync groups. | [Sync](/guides/syncs/sync-functions) |
+| `policies` | Sync policies. | [Sync](/guides/syncs/sync-functions) |
+| `role-assignments` | Sync admin role assignments for users and groups. | [Sync](/guides/syncs/sync-functions) |
+| `schemas` | Sync user schemas/types. | [Sync](/guides/syncs/sync-functions) |
+| `system-log-events` | Sync system log events. | [Sync](/guides/syncs/sync-functions) |
+| `users` | Sync users. | [Sync](/guides/syncs/sync-functions) |

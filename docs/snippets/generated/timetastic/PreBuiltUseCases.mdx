@@ -2,54 +2,50 @@
 
 | Function name | Description | Type |
 | - | - | - |
-| `sync-absences` | Daily organisation calendar records containing absences and other wallchart events. | [Sync](/guides/syncs/sync-functions) |
-| `sync-allowances` | Annual allowance records per user and year, including carry forward and individual TOIL adjustments. | [Sync](/guides/syncs/sync-functions) |
-| `sync-departments` | Organisation department records with manager references, staffing counts, archived state and maximum-absent settings. | [Sync](/guides/syncs/sync-functions) |
-| `sync-holidays` | Holiday booking records across lifecycle states, with leave details, local booking boundaries and adjusted UTC intervals. | [Sync](/guides/syncs/sync-functions) |
-| `sync-leave-types` | Make organisation leave-type records available, including active and inactive settings. | [Sync](/guides/syncs/sync-functions) |
-| `sync-locked-dates` | Make booking-restriction records available with their target, reason, boundaries and creation metadata. | [Sync](/guides/syncs/sync-functions) |
-| `sync-public-holidays` | Make organisation public holidays available with calendar dates, countries, set membership and audit metadata. | [Sync](/guides/syncs/sync-functions) |
-| `sync-users` | Make active and archived organisation user summaries available with profile, department, access and leave allowances. | [Sync](/guides/syncs/sync-functions) |
-| `sync-webhook-events` | Make recent webhook-event history records available with delivery diagnostics. Source history is retained for 30 days and requires administrator authority. | [Sync](/guides/syncs/sync-functions) |
-| `archive-user` | Archive an employee, immediately logging them out and preventing login, while recording their leaving instant. Requires administrator authority. | [Tool](/guides/tools/customize-tools) |
-| `cancel-holiday` | Cancel one holiday booking. Managing authority is required except that the API account may cancel its own future holiday. | [Tool](/guides/tools/customize-tools) |
-| `cancel-holiday-group` | Cancel the native booking group associated with a holiday, rather than cancelling only that holiday. | [Tool](/guides/tools/customize-tools) |
-| `create-department` | Create a department with a manager and optional maximum-absent setting. The manager must be an organisation user with an email address. | [Tool](/guides/tools/customize-tools) |
-| `create-holiday` | Submit a holiday request for a user, department or the organisation, with normal approval flow and administrator booking controls. | [Tool](/guides/tools/customize-tools) |
-| `create-leave-type` | Create a leave type for the organisation. Requires administrator authority. | [Tool](/guides/tools/customize-tools) |
-| `create-locked-date` | Create a period restricting time-off bookings for an organisation, department or user. Higher-level locks supersede lower-level locks. | [Tool](/guides/tools/customize-tools) |
-| `create-toil-entry` | Create a time-off-in-lieu adjustment for a user and allowance year. Negative amounts reduce TOIL; managing authority is required. | [Tool](/guides/tools/customize-tools) |
-| `create-user` | Create an employee with a department and annual allowance in days, optionally sending a welcome email. Requires administrator authority. | [Tool](/guides/tools/customize-tools) |
-| `delete-department` | Delete an empty department. Users must first be reassigned; recovery is not documented. | [Tool](/guides/tools/customize-tools) |
-| `delete-leave-type` | Delete a leave type from active use. Administrators cannot delete the last active leave type. | [Tool](/guides/tools/customize-tools) |
-| `delete-locked-date` | Remove a booking-restriction period. Requires administrator authority or an appropriately permitted manager. | [Tool](/guides/tools/customize-tools) |
-| `delete-toil-entry` | Delete one TOIL entry from a user's allowance year, removing its adjustment. Recovery is not documented. | [Tool](/guides/tools/customize-tools) |
-| `get-allowance` | Get one user's annual allowance, carry forward and individual TOIL adjustments. | [Tool](/guides/tools/customize-tools) |
-| `get-department` | Get one department's manager, staffing count, archived state and maximum-absent setting. | [Tool](/guides/tools/customize-tools) |
-| `get-holiday` | Get a holiday booking's lifecycle, leave details, original local boundaries and adjusted UTC interval. | [Tool](/guides/tools/customize-tools) |
-| `get-leave-type` | Get one leave type and its settings by identifier. | [Tool](/guides/tools/customize-tools) |
-| `get-public-holiday` | Get one public holiday's calendar date, name, country, set and audit metadata. | [Tool](/guides/tools/customize-tools) |
-| `get-user` | Get a user's profile, access settings, allowance breakdowns and working schedules. | [Tool](/guides/tools/customize-tools) |
-| `get-user-contact-details` | Get an employee's contact-tab information. Requires an administrator and a Timetastic Pro account. | [Tool](/guides/tools/customize-tools) |
-| `list-absences` | See who is off over a calendar date range, optionally including other wallchart events. | [Tool](/guides/tools/customize-tools) |
-| `list-allowances` | List annual allowance, carry-forward and TOIL records, optionally for one user or one year. | [Tool](/guides/tools/customize-tools) |
-| `list-departments` | List the organisation's departments, managers, staffing counts and maximum-absent settings. | [Tool](/guides/tools/customize-tools) |
-| `list-holidays` | List one page of holiday bookings with user, department, status and date filters. | [Tool](/guides/tools/customize-tools) |
-| `list-leave-type-colors` | List supported leave-type color hex codes and their dark-color UI flags. | [Tool](/guides/tools/customize-tools) |
-| `list-leave-type-icons` | List icon names supported for leave types. | [Tool](/guides/tools/customize-tools) |
-| `list-leave-types` | List organisation leave types and their allowance, approval, privacy and calendar settings. | [Tool](/guides/tools/customize-tools) |
-| `list-locked-dates` | List organisation, department and user booking-restriction periods. | [Tool](/guides/tools/customize-tools) |
-| `list-public-holiday-countries` | List country choices for public-holiday selection. | [Tool](/guides/tools/customize-tools) |
-| `list-public-holidays` | List organisation public holidays, optionally filtered by country, year, user or holiday set. | [Tool](/guides/tools/customize-tools) |
-| `list-users` | List visible organisation users with profile, department, access and allowance summaries. | [Tool](/guides/tools/customize-tools) |
-| `list-webhook-events` | Inspect recent webhook-event delivery history and receiver-response diagnostics. Requires administrator authority; does not register notifications. | [Tool](/guides/tools/customize-tools) |
-| `restore-user` | Restore an archived employee to active use. An email already taken by another active user is removed during restoration. | [Tool](/guides/tools/customize-tools) |
-| `update-allowance` | Replace a user's annual allowance amount for a year. Requires authority to manage that allowance. | [Tool](/guides/tools/customize-tools) |
-| `update-carry-forward` | Replace a user's carry-forward amount for an allowance year. Requires authority to manage that carry forward. | [Tool](/guides/tools/customize-tools) |
-| `update-department` | Partially update a department's name, manager or maximum-absent setting, preserving omitted settings. | [Tool](/guides/tools/customize-tools) |
-| `update-holiday-to-approved` | Approve a pending holiday request. Requires authority to manage the user taking leave. | [Tool](/guides/tools/customize-tools) |
-| `update-holiday-to-declined` | Decline a pending holiday request, optionally recording a reason and suppressing action notifications. | [Tool](/guides/tools/customize-tools) |
-| `update-leave-type` | Partially change a leave type while retaining its other writable settings. Requires administrator authority. | [Tool](/guides/tools/customize-tools) |
-| `update-toil-entry` | Replace an existing TOIL entry's amount and optionally its explanation, preserving the explanation when omitted. | [Tool](/guides/tools/customize-tools) |
-| `update-user` | Partially update employee profile, contact, department, administrator/director, approver and public-holiday settings. Requires administrator authority. | [Tool](/guides/tools/customize-tools) |
-| `update-user-public-holidays` | Assign country/region public holidays to a user and enable public holidays. Existing customised regional sets are reused. | [Tool](/guides/tools/customize-tools) |
+| `action-holiday` | Approve, decline, cancel, or delete a leave request. | [Tool](/guides/tools/customize-tools) |
+| `add-department` | Create a new department. | [Tool](/guides/tools/customize-tools) |
+| `add-locked-date` | Create a locked date period that blocks leave requests. | [Tool](/guides/tools/customize-tools) |
+| `add-user-toil` | Add a Time Off In Lieu entry for a user for a year. | [Tool](/guides/tools/customize-tools) |
+| `add-user` | Create a new user, optionally sending a welcome email. | [Tool](/guides/tools/customize-tools) |
+| `archive-user` | Archive a user, immediately logging them out and blocking further login. | [Tool](/guides/tools/customize-tools) |
+| `assign-user-public-holidays` | Turn on and assign a public holiday set (country/region) to a user | [Tool](/guides/tools/customize-tools) |
+| `create-leave-type` | Create a new leave type. Admin only. | [Tool](/guides/tools/customize-tools) |
+| `delete-department` | Delete a department. | [Tool](/guides/tools/customize-tools) |
+| `delete-leave-type` | Delete a leave type. Admin only. | [Tool](/guides/tools/customize-tools) |
+| `delete-locked-date` | Remove a locked date period. Admin/manager only. | [Tool](/guides/tools/customize-tools) |
+| `delete-user-toil` | Delete a TOIL entry for a user. | [Tool](/guides/tools/customize-tools) |
+| `edit-department` | Update a department's settings. | [Tool](/guides/tools/customize-tools) |
+| `edit-user` | Update fields on an existing user. | [Tool](/guides/tools/customize-tools) |
+| `get-department` | Retrieve a single department. | [Tool](/guides/tools/customize-tools) |
+| `get-holiday` | Retrieve a single leave request. | [Tool](/guides/tools/customize-tools) |
+| `get-leave-type` | Retrieve a single leave type. | [Tool](/guides/tools/customize-tools) |
+| `get-public-holiday` | Retrieve a single public holiday. | [Tool](/guides/tools/customize-tools) |
+| `get-user-allowance-for-year` | Get the allowance, TOIL, and carry-forward for one user for one year. | [Tool](/guides/tools/customize-tools) |
+| `get-user-allowances` | Get allowance, TOIL, and carry-forward records for one user across all years. | [Tool](/guides/tools/customize-tools) |
+| `get-user` | Retrieve a single user, including their work schedule and per-year allowances. | [Tool](/guides/tools/customize-tools) |
+| `list-absences` | Get a chronological, day-by-day list of who is off within a date range. | [Tool](/guides/tools/customize-tools) |
+| `list-departments` | List all departments for the organisation. | [Tool](/guides/tools/customize-tools) |
+| `list-holidays` | Query leave requests for the organisation with rich filters. | [Tool](/guides/tools/customize-tools) |
+| `list-leave-type-colors` | List valid color hex codes for leave types. | [Tool](/guides/tools/customize-tools) |
+| `list-leave-type-icons` | List valid icon names for leave types. | [Tool](/guides/tools/customize-tools) |
+| `list-leave-types` | List leave types for the organisation. | [Tool](/guides/tools/customize-tools) |
+| `list-locked-dates` | List all locked date periods for the organisation. | [Tool](/guides/tools/customize-tools) |
+| `list-public-holiday-countries` | List all countries with public holiday sets available. | [Tool](/guides/tools/customize-tools) |
+| `list-public-holidays` | List public holidays for the organisation. | [Tool](/guides/tools/customize-tools) |
+| `list-user-allowances-for-year` | List allowances, TOIL, and carry-forwards for every user for a single year | [Tool](/guides/tools/customize-tools) |
+| `list-user-allowances` | List allowances, TOIL, and carry-forwards for every user across all years. | [Tool](/guides/tools/customize-tools) |
+| `list-users` | List users for the organisation. | [Tool](/guides/tools/customize-tools) |
+| `list-webhook-events` | List recent webhook delivery events. | [Tool](/guides/tools/customize-tools) |
+| `request-holiday` | Submit a leave request for a user, department, or the whole organisation | [Tool](/guides/tools/customize-tools) |
+| `restore-user` | Restore an archived user so they can log in again. | [Tool](/guides/tools/customize-tools) |
+| `update-leave-type` | Update an existing leave type. Admin only. | [Tool](/guides/tools/customize-tools) |
+| `update-user-allowance` | Update a user's annual leave allowance for a year. | [Tool](/guides/tools/customize-tools) |
+| `update-user-carryforward` | Update a user's carried-forward allowance for a year. | [Tool](/guides/tools/customize-tools) |
+| `update-user-toil` | Update an existing TOIL entry for a user for a year. | [Tool](/guides/tools/customize-tools) |
+| `departments` | Sync departments. | [Sync](/guides/syncs/sync-functions) |
+| `holidays` | Sync leave requests. | [Sync](/guides/syncs/sync-functions) |
+| `leave-types` | Sync leave types. | [Sync](/guides/syncs/sync-functions) |
+| `locked-dates` | Sync locked date periods. | [Sync](/guides/syncs/sync-functions) |
+| `public-holidays` | Sync public holidays. | [Sync](/guides/syncs/sync-functions) |
+| `user-allowances` | Sync user allowances, TOIL, and carry-forwards. | [Sync](/guides/syncs/sync-functions) |
+| `users` | Sync users. | [Sync](/guides/syncs/sync-functions) |

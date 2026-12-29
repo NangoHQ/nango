@@ -1,70 +1,58 @@
+### Documents
+
+| Function name | Description | Type |
+| - | - | - |
+| `documents` | Sync file metadata for IDs in connection metadata files, or recursively for all files under folder IDs in folders. Supports shared drives. | [Sync](/guides/syncs/sync-functions) |
+
+### Folders
+
+| Function name | Description | Type |
+| - | - | - |
+| `folders` | Sync root-level Google Drive folders from My Drive and shared drives | [Sync](/guides/syncs/sync-functions) |
+
+### Permissions
+
+| Function name | Description | Type |
+| - | - | - |
+| `permissions` | Sync file permissions from Google Drive | [Sync](/guides/syncs/sync-functions) |
+
+### Shared Drives
+
+| Function name | Description | Type |
+| - | - | - |
+| `shared-drives` | Sync shared drives from Google Drive | [Sync](/guides/syncs/sync-functions) |
+
 ### Others
 
 | Function name | Description | Type |
 | - | - | - |
-| `sync-approvals` | Approval workflow metadata visible to the connected user across discoverable Drive files, including overall status, reviewer decisions, initiator, lifecycle instants, content-change behavior, and the approved revision when supplied. The dataset does not start, approve, cancel, or otherwise act on workflows. | [Sync](/guides/syncs/sync-functions) |
-| `sync-comments` | Comment discussions across discoverable Drive files, including plain text, display HTML, embedded reply threads, document context, resolution, assignments, mentions, and contentless deleted records when available. Visibility follows the connected user's access and granted scopes. | [Sync](/guides/syncs/sync-functions) |
-| `sync-files` | Metadata for files, folders and shortcuts visible in Drive to the connected user, including trash state, parent relationships, custom properties and capabilities. | [Sync](/guides/syncs/sync-functions) |
-| `sync-permissions` | Permissions visible to the connected user across discoverable files, folders, and shared drives, including published views, grantees, roles, expiration, and inheritance. This is a user-visible sharing dataset, not a domain-wide administrator audit. | [Sync](/guides/syncs/sync-functions) |
-| `sync-replies` | Replies across discoverable Drive files and their accessible comments, including plain text, display HTML, discussion actions, visible authorship, assignments, mentions, and contentless deleted records when available. Coverage is limited by the connection's file access and granted scopes. | [Sync](/guides/syncs/sync-functions) |
-| `sync-shared-drives` | Shared-drive identities, appearance, visibility, restrictions and current-user capabilities visible to the connected user. | [Sync](/guides/syncs/sync-functions) |
-| `approve-approval` | Record the connected reviewer's approval and complete the workflow if it is the last required response. | [Tool](/guides/tools/customize-tools) |
-| `batch-delete-comments` | Delete up to 100 comments authored by the connected user using Drive's native batch facility, with individual outcomes. | [Tool](/guides/tools/customize-tools) |
-| `cancel-approval` | Cancel an in-progress approval workflow. The connected user needs writer permission on the file. | [Tool](/guides/tools/customize-tools) |
-| `copy-file` | Create a new copy of one file, optionally changing metadata and copying unresolved comments. | [Tool](/guides/tools/customize-tools) |
-| `create-comment` | Create a plain-text comment on a file, optionally with application-defined JSON anchoring and quoted file text. | [Tool](/guides/tools/customize-tools) |
-| `create-file` | Create a metadata-only file, folder, empty Workspace document or shortcut. | [Tool](/guides/tools/customize-tools) |
-| `create-permission` | Grant a user, group, domain, or anyone access to a file, folder, or shared drive, with notification and expiration choices. | [Tool](/guides/tools/customize-tools) |
-| `create-shared-drive` | Create a named shared drive, optionally choosing a theme. | [Tool](/guides/tools/customize-tools) |
-| `decline-approval` | Record the connected reviewer's rejection and complete the approval workflow as declined. | [Tool](/guides/tools/customize-tools) |
-| `delete-comment` | Delete a file comment authored by the connected user. Deleted metadata can remain readable, but original text is no longer returned. | [Tool](/guides/tools/customize-tools) |
-| `delete-file-permanently` | Permanently delete a file without trashing it; deleting a folder also deletes descendants owned by the user. | [Tool](/guides/tools/customize-tools) |
-| `delete-permission` | Revoke a permission on a file, folder, or shared drive without deleting its content. | [Tool](/guides/tools/customize-tools) |
-| `delete-reply` | Delete your reply from a comment discussion; deleted reply records no longer contain original content. | [Tool](/guides/tools/customize-tools) |
-| `delete-revision-permanently` | Permanently delete a binary file revision without deleting the file. Google Workspace revisions and the last remaining version cannot be deleted. | [Tool](/guides/tools/customize-tools) |
-| `delete-shared-drive-permanently` | Permanently delete a shared drive, optionally deleting its contents using domain administrator authority. | [Tool](/guides/tools/customize-tools) |
-| `download-file` | Download a stored file of up to 1 MiB as exact bytes or ordinary UTF-8 text, with a bounded result size. | [Tool](/guides/tools/customize-tools) |
-| `download-revision` | Download the exact bytes of a retained binary file revision, or a bounded byte range, up to 1 MiB per call. | [Tool](/guides/tools/customize-tools) |
-| `empty-trash` | Permanently delete all files in the user's trash or one specified shared drive's trash. | [Tool](/guides/tools/customize-tools) |
-| `export-file` | Export one Workspace document into a requested format, returning up to 1 MiB of exported bytes or UTF-8 text. | [Tool](/guides/tools/customize-tools) |
-| `generate-file-ids` | Generate up to 100 IDs for later file or shortcut creation and copying. | [Tool](/guides/tools/customize-tools) |
-| `get-account-info` | Get the connected user's profile, storage quota, supported conversion formats, and Drive capabilities. | [Tool](/guides/tools/customize-tools) |
-| `get-approval` | Get a file approval's status, reviewer responses, dates and approved revision. | [Tool](/guides/tools/customize-tools) |
-| `get-changes-start-cursor` | Get an opaque starting position for observing future changes for the connected user or one shared drive. | [Tool](/guides/tools/customize-tools) |
-| `get-comment` | Get one comment and its complete reply thread, optionally including a deleted marker. | [Tool](/guides/tools/customize-tools) |
-| `get-file` | Get metadata, organization, custom properties and capabilities of one file, folder or shortcut. | [Tool](/guides/tools/customize-tools) |
-| `get-operation` | Get the current status, ready download link or terminal error of a long-running Drive operation. | [Tool](/guides/tools/customize-tools) |
-| `get-permission` | Get a known permission on a file, folder, or shared drive. | [Tool](/guides/tools/customize-tools) |
-| `get-reply` | Get a known reply to a file comment, optionally returning its deleted record without original content. | [Tool](/guides/tools/customize-tools) |
-| `get-revision` | Get a known file revision's metadata, including retention, publication, export links, and visible modifying-user details. | [Tool](/guides/tools/customize-tools) |
-| `get-shared-drive` | Get a shared drive's identity, appearance, restrictions and current-user capabilities. | [Tool](/guides/tools/customize-tools) |
-| `hide-shared-drive` | Hide a shared drive from the connected user's default view without deleting it. | [Tool](/guides/tools/customize-tools) |
-| `import-file` | Convert up to 5 MiB of existing text or binary source content into a new Google Workspace document. | [Tool](/guides/tools/customize-tools) |
-| `list-access-proposals` | List one page of outstanding access proposals on a file. The connected user must be an approver. | [Tool](/guides/tools/customize-tools) |
-| `list-approvals` | List one page of approval workflows and reviewer decisions on a file. | [Tool](/guides/tools/customize-tools) |
-| `list-changes` | List one page of user or shared-drive changes since a saved cursor, with removal indicators and current compact resource metadata. | [Tool](/guides/tools/customize-tools) |
-| `list-comments` | List one page of a file's comment discussions, with reply threads and optional deleted markers or modification filtering. | [Tool](/guides/tools/customize-tools) |
-| `list-file-labels` | List one page of labels applied to a file with typed field values. | [Tool](/guides/tools/customize-tools) |
-| `list-files` | List one page of file, folder and shortcut metadata, with folder, name, trash, corpus and native search filtering. | [Tool](/guides/tools/customize-tools) |
-| `list-permissions` | List one page of permissions on a file, folder, or shared drive, including grantees, roles, expiration, and inheritance. | [Tool](/guides/tools/customize-tools) |
-| `list-replies` | List one page of replies to a file comment, optionally including deleted records without their original content. | [Tool](/guides/tools/customize-tools) |
-| `list-revisions` | List one page of a file's revision metadata. Drive can omit older revisions from large histories; this is not a complete archival history. | [Tool](/guides/tools/customize-tools) |
-| `list-shared-drives` | List one page of shared drives visible to the user, or the user's domain when using administrator authority. | [Tool](/guides/tools/customize-tools) |
-| `move-file` | Move a file, folder or shortcut to one destination folder while retaining its identity and content. | [Tool](/guides/tools/customize-tools) |
-| `reopen-comment` | Reopen a resolved file comment by posting a reopening reply with optional explanatory text. | [Tool](/guides/tools/customize-tools) |
-| `reply-to-comment` | Post an ordinary-text reply to an existing file comment as the connected user. | [Tool](/guides/tools/customize-tools) |
-| `resolve-comment` | Resolve a file comment by posting a resolution reply, optionally including explanatory text. | [Tool](/guides/tools/customize-tools) |
-| `restore-file` | Remove a file's explicit trash state while retaining its identity and content. | [Tool](/guides/tools/customize-tools) |
-| `start-approval` | Start a file approval workflow with selected reviewers, deadline, message, locking and content-change behavior. | [Tool](/guides/tools/customize-tools) |
-| `start-file-download` | Start provider-managed download preparation and return immediate status or a ready download link without waiting for a long-running job. | [Tool](/guides/tools/customize-tools) |
-| `transfer-file-ownership` | Transfer ownership of a non-shared-drive file or folder to a user, downgrading the previous owner to writer, or accept a pending consumer ownership transfer. | [Tool](/guides/tools/customize-tools) |
-| `trash-file` | Trash a file or folder without permanently deleting it. | [Tool](/guides/tools/customize-tools) |
-| `unhide-shared-drive` | Return a hidden shared drive to the connected user's default view. | [Tool](/guides/tools/customize-tools) |
-| `update-comment` | Partially modify the connected user's existing comment text or quoted context, leaving omitted fields unchanged. Anchors cannot be changed. | [Tool](/guides/tools/customize-tools) |
-| `update-file` | Partially update file metadata, custom properties and content, sharing or download restrictions without replacing bytes or changing parents. | [Tool](/guides/tools/customize-tools) |
-| `update-permission` | Partially change a permission's role, discoverability, expiration, or pending-owner state without changing its grantee. | [Tool](/guides/tools/customize-tools) |
-| `update-reply` | Replace the ordinary-text content of your existing reply without replacing the reply or parent discussion. | [Tool](/guides/tools/customize-tools) |
-| `update-revision` | Partially change binary revision retention, Docs Editors publication settings, or a revision's modification instant. | [Tool](/guides/tools/customize-tools) |
-| `update-shared-drive` | Partially update a shared drive's name, appearance and access or download restrictions, optionally as a domain administrator. | [Tool](/guides/tools/customize-tools) |
-| `upload-file` | Upload ordinary text or exact binary bytes, up to 5 MiB, as a new stored file without document conversion. | [Tool](/guides/tools/customize-tools) |
-| `upload-file-content` | Replace an existing stored file's content with up to 5 MiB of text or exact bytes, optionally updating its name and description. | [Tool](/guides/tools/customize-tools) |
+| `copy-file` | Copy a file to a destination | [Tool](/guides/tools/customize-tools) |
+| `create-comment` | Add a comment to a file | [Tool](/guides/tools/customize-tools) |
+| `create-folder` | Create a new folder in Google Drive | [Tool](/guides/tools/customize-tools) |
+| `create-shared-drive` | Create a shared drive | [Tool](/guides/tools/customize-tools) |
+| `delete-comment` | Delete a comment from a file | [Tool](/guides/tools/customize-tools) |
+| `delete-file` | Delete a file or folder from Google Drive | [Tool](/guides/tools/customize-tools) |
+| `delete-permission` | Remove a permission from a file | [Tool](/guides/tools/customize-tools) |
+| `delete-shared-drive` | Delete a shared drive | [Tool](/guides/tools/customize-tools) |
+| `empty-trash` | Permanently delete all trashed files | [Tool](/guides/tools/customize-tools) |
+| `find-file` | Search for files by name or query in Google Drive | [Tool](/guides/tools/customize-tools) |
+| `find-folder` | Search for a folder by name or query | [Tool](/guides/tools/customize-tools) |
+| `get-about` | Get the user's drive info and storage quota | [Tool](/guides/tools/customize-tools) |
+| `get-changes-start-page-token` | Get the starting token for listing future changes | [Tool](/guides/tools/customize-tools) |
+| `get-comment` | Get a comment by ID | [Tool](/guides/tools/customize-tools) |
+| `get-permission` | Get a permission by ID | [Tool](/guides/tools/customize-tools) |
+| `get-revision` | Get a file revision by ID | [Tool](/guides/tools/customize-tools) |
+| `get-shared-drive` | Get a shared drive by ID | [Tool](/guides/tools/customize-tools) |
+| `hide-shared-drive` | Hide a shared drive from the default view | [Tool](/guides/tools/customize-tools) |
+| `list-changes` | List changes to files and shared drives | [Tool](/guides/tools/customize-tools) |
+| `list-comments` | List comments on a file | [Tool](/guides/tools/customize-tools) |
+| `list-files-non-unified` | List immediate files and folders for a folder ID, or root when omitted, with cursor pagination and shared-drive support. | [Tool](/guides/tools/customize-tools) |
+| `list-permissions` | List permissions on a file | [Tool](/guides/tools/customize-tools) |
+| `list-drives` | List shared drives the user can access, with cursor pagination and drive metadata like hidden, capabilities, and restrictions. | [Tool](/guides/tools/customize-tools) |
+| `move-file` | Move a file to a different folder | [Tool](/guides/tools/customize-tools) |
+| `unhide-shared-drive` | Restore a hidden shared drive to default view | [Tool](/guides/tools/customize-tools) |
+| `update-comment` | Update a comment on a file | [Tool](/guides/tools/customize-tools) |
+| `update-file` | Update a file's metadata | [Tool](/guides/tools/customize-tools) |
+| `update-permission` | Update a permission on a file | [Tool](/guides/tools/customize-tools) |
+| `update-shared-drive` | Update a shared drive's metadata | [Tool](/guides/tools/customize-tools) |
+| `upload-document` | Upload plain text or base64 file content up to 5 MB, optionally into a folder with a description; defaults to root | [Tool](/guides/tools/customize-tools) |

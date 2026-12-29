@@ -2,60 +2,38 @@
 
 | Function name | Description | Type |
 | - | - | - |
-| `sync-booking-attendees` | Replicated attendee records associated with visible bookings, including contact details, preferred timezone and absence flags. | [Sync](/guides/syncs/sync-functions) |
-| `sync-bookings` | Replicated booking occurrences visible to the connected user, including lifecycle state, meeting instants, event references, attendees and rescheduling relationships. | [Sync](/guides/syncs/sync-functions) |
-| `sync-calendars` | Replicated connected-calendar records with account-qualified identity, availability selection, integration references and destination matching. | [Sync](/guides/syncs/sync-functions) |
-| `sync-event-types` | Replicated stored event types visible through the connected user's own event-type collection, including booking-link identity and core scheduling requirements. | [Sync](/guides/syncs/sync-functions) |
-| `sync-out-of-office-entries` | Replicate the connected user's out-of-office periods, notes, reasons and covering-user references. | [Sync](/guides/syncs/sync-functions) |
-| `sync-schedules` | Make the connected user's schedules available as records with timezone, default selection, weekly local windows and calendar-date overrides. | [Sync](/guides/syncs/sync-functions) |
-| `sync-team-bookings` | Make accessible teams' bookings available as records, preserving lifecycle, meeting instants, recurring-series references, attendee seat states and booking-form responses. Source teams require team-booking read authority. | [Sync](/guides/syncs/sync-functions) |
-| `sync-team-event-types` | Make accessible teams' visible event types available as records with booking links, durations, host allocation and detailed policy settings. Hidden visibility follows team and parent-organization authority. | [Sync](/guides/syncs/sync-functions) |
-| `sync-team-memberships` | Make accessible teams’ memberships available with role, acceptance, impersonation restriction and associated user profile. Requires TEAM_PROFILE_READ and TEAM_MEMBERSHIP_READ scopes and membership read authority for source teams. | [Sync](/guides/syncs/sync-functions) |
-| `sync-teams` | Make accessible team and organization profiles available as records with branding, privacy, hierarchy and metadata. | [Sync](/guides/syncs/sync-functions) |
-| `add-attendee-to-booking` | Add an attendee to a non-seated booking, update its calendar invitation, and notify the new attendee. | [Tool](/guides/tools/customize-tools) |
-| `add-guest-to-booking` | Add one guest to a non-seated booking and trigger its guest notifications. | [Tool](/guides/tools/customize-tools) |
-| `add-team-membership` | Associate an existing user with a team, choosing a role and eligible acceptance settings. Requires team-admin authority. | [Tool](/guides/tools/customize-tools) |
-| `batch-add-guests-to-booking` | Add several guests to one non-seated booking in one native request, from typed details or the connected user's contacts and tags. | [Tool](/guides/tools/customize-tools) |
-| `cancel-booking` | Cancel a booking, a non-seated recurring series, subsequent non-seated occurrences, or a specific seat. | [Tool](/guides/tools/customize-tools) |
-| `confirm-booking` | Approve a booking awaiting its owner's confirmation. | [Tool](/guides/tools/customize-tools) |
-| `create-booking` | Schedule a regular, seated, recurring, dynamic-group, or team instant booking with attendee details and booking-field answers. | [Tool](/guides/tools/customize-tools) |
-| `create-event-type` | Create a personal booking event type with a title, booking-link slug, duration, and initial scheduling configuration. | [Tool](/guides/tools/customize-tools) |
-| `create-out-of-office-entry` | Create an out-of-office period for the connected user, optionally assigning a covering user. | [Tool](/guides/tools/customize-tools) |
-| `create-schedule` | Create an availability schedule for the connected user, optionally selecting it as the default. | [Tool](/guides/tools/customize-tools) |
-| `create-team-event-type` | Create a collective, round-robin or managed team booking link with host allocation, booking form and scheduling policies. Requires team-admin authority. | [Tool](/guides/tools/customize-tools) |
-| `decline-booking` | Reject a confirmation-required booking as its owner, optionally recording a reason. | [Tool](/guides/tools/customize-tools) |
-| `delete-event-type` | Delete an event type. Recovery and effects on pre-existing bookings are not guaranteed by the available documentation. | [Tool](/guides/tools/customize-tools) |
-| `delete-out-of-office-entry` | Delete an out-of-office entry belonging to the connected user. No restoration is promised. | [Tool](/guides/tools/customize-tools) |
-| `delete-schedule` | Delete a schedule, subject to provider constraints on default or referenced schedules. No restore is promised. | [Tool](/guides/tools/customize-tools) |
-| `delete-team-event-type` | Delete a team's event type with team-admin authority. No restoration or automatic booking cancellation is promised. | [Tool](/guides/tools/customize-tools) |
-| `get-booking` | Get a booking by UID, or the occurrences returned for a recurring-series UID. | [Tool](/guides/tools/customize-tools) |
-| `get-booking-attendee` | Read one attendee within a known booking. | [Tool](/guides/tools/customize-tools) |
-| `get-default-schedule` | Get the connected user's default availability schedule. | [Tool](/guides/tools/customize-tools) |
-| `get-event-type` | Get a personal or team event type by numeric ID, UUID, or short UUID, including core booking requirements and policies. | [Tool](/guides/tools/customize-tools) |
-| `get-my-profile` | Get the connected user's profile and scheduling preferences. | [Tool](/guides/tools/customize-tools) |
-| `get-schedule` | Get one availability schedule and its local windows by ID. | [Tool](/guides/tools/customize-tools) |
-| `get-team` | Get a team or organization profile using its numeric ID, UUID or short UUID. | [Tool](/guides/tools/customize-tools) |
-| `get-team-event-type` | Get a team event type's booking link, host allocation and detailed scheduling policies with authorized hidden fields. | [Tool](/guides/tools/customize-tools) |
-| `list-available-slots` | List available time ranges for an event type or shared availability of multiple users over a bounded interval. | [Tool](/guides/tools/customize-tools) |
-| `list-booking-attendees` | List the attendees of one booking, including attendee identifiers and absence flags. | [Tool](/guides/tools/customize-tools) |
-| `list-booking-recordings` | List recording metadata and temporary download links for a booking. | [Tool](/guides/tools/customize-tools) |
-| `list-bookings` | Browse one page of visible bookings, optionally filtered by status, attendee, event types, teams, or time boundaries. | [Tool](/guides/tools/customize-tools) |
-| `list-calendar-busy-times` | Get busy intervals across selected calendars for a local calendar-date range. | [Tool](/guides/tools/customize-tools) |
-| `list-calendars` | List connected calendars with availability-selection and booking-destination information. | [Tool](/guides/tools/customize-tools) |
-| `list-event-types` | List stored event types for the connected user or a named user, or obtain the provider's dynamic event type for multiple hosts. | [Tool](/guides/tools/customize-tools) |
-| `list-organization-bookings` | Browse one page of organization bookings with attendee, lifecycle category, team, event type, user and time filters. | [Tool](/guides/tools/customize-tools) |
-| `list-out-of-office-entries` | Browse one page of the connected user's out-of-office periods. | [Tool](/guides/tools/customize-tools) |
-| `list-schedules` | List the connected user's availability schedules and their local weekly windows and date overrides. | [Tool](/guides/tools/customize-tools) |
-| `list-team-bookings` | List one page of a team's bookings, including recurring and seated bookings, with attendee, lifecycle, event-type and time filters. Requires team-admin authority. | [Tool](/guides/tools/customize-tools) |
-| `list-team-event-types` | List a team's visible event types with booking links, durations, host allocation and scheduling policies. | [Tool](/guides/tools/customize-tools) |
-| `list-team-memberships` | List one page of team memberships and associated user profiles, optionally filtered by email addresses. Requires team-admin authority. | [Tool](/guides/tools/customize-tools) |
-| `list-teams` | List team and organization profiles available through the connected user. | [Tool](/guides/tools/customize-tools) |
-| `remove-team-membership` | Remove one user-team membership without deleting the user account or team. Requires team-admin authority. | [Tool](/guides/tools/customize-tools) |
-| `reschedule-booking` | Move an eligible booking or seated attendance to a new start time, retaining replacement booking identities. | [Tool](/guides/tools/customize-tools) |
-| `reserve-slot` | Temporarily reserve an event type's slot so others cannot book it before the reservation expires. This does not create a booking. | [Tool](/guides/tools/customize-tools) |
-| `update-booking-attendance` | Record or correct the host's and selected attendees' absence flags for a booking. | [Tool](/guides/tools/customize-tools) |
-| `update-event-type` | Partially modify an event type's scheduling, booking requirements, privacy, notifications, conferencing and private-note settings. | [Tool](/guides/tools/customize-tools) |
-| `update-my-profile` | Partially update the connected user's profile, scheduling preferences, and application metadata. Email changes may remain pending verification. | [Tool](/guides/tools/customize-tools) |
-| `update-out-of-office-entry` | Partially modify an existing out-of-office period belonging to the connected user. | [Tool](/guides/tools/customize-tools) |
-| `update-schedule` | Partially modify a schedule's name, timezone, local availability, date overrides, or default selection. | [Tool](/guides/tools/customize-tools) |
-| `update-team-event-type` | Partially modify a team booking link, host allocation, booking form and scheduling policies. Requires team-admin authority; some seat and confirmation changes can affect upcoming bookings. | [Tool](/guides/tools/customize-tools) |
+| `cancel-booking` | Cancel a Cal.com booking. | [Tool](/guides/tools/customize-tools) |
+| `create-availability-schedule` | Create an availability schedule in Cal.com. | [Tool](/guides/tools/customize-tools) |
+| `create-booking` | Create a booking in Cal.com | [Tool](/guides/tools/customize-tools) |
+| `create-event-type` | Create an event type in Cal.com. | [Tool](/guides/tools/customize-tools) |
+| `create-team` | Create a team in Cal.com. | [Tool](/guides/tools/customize-tools) |
+| `create-webhook` | Create a webhook in Cal.com. | [Tool](/guides/tools/customize-tools) |
+| `delete-availability-schedule` | Delete an availability schedule in Cal.com. | [Tool](/guides/tools/customize-tools) |
+| `delete-event-type` | Delete an event type in Cal.com. | [Tool](/guides/tools/customize-tools) |
+| `delete-team` | Delete a team in Cal.com. | [Tool](/guides/tools/customize-tools) |
+| `delete-webhook` | Delete a webhook in Cal.com. | [Tool](/guides/tools/customize-tools) |
+| `get-availability-schedule` | Retrieve a single availability schedule from Cal.com. | [Tool](/guides/tools/customize-tools) |
+| `get-available-slots` | Get available time slots for an event type from Cal.com. | [Tool](/guides/tools/customize-tools) |
+| `get-booking` | Retrieve a single booking from Cal.com. | [Tool](/guides/tools/customize-tools) |
+| `get-event-type` | Retrieve a single event type from Cal.com. | [Tool](/guides/tools/customize-tools) |
+| `get-team` | Retrieve a single team from Cal.com. | [Tool](/guides/tools/customize-tools) |
+| `get-webhook` | Retrieve a single webhook from Cal.com. | [Tool](/guides/tools/customize-tools) |
+| `list-availability-schedules` | List availability schedules from Cal.com. | [Tool](/guides/tools/customize-tools) |
+| `list-bookings` | List bookings from Cal.com. | [Tool](/guides/tools/customize-tools) |
+| `list-calendars` | List calendars from Cal.com. | [Tool](/guides/tools/customize-tools) |
+| `list-event-types` | List event types from Cal.com. | [Tool](/guides/tools/customize-tools) |
+| `list-teams` | List teams from Cal.com. | [Tool](/guides/tools/customize-tools) |
+| `list-webhooks` | List webhooks from Cal.com. | [Tool](/guides/tools/customize-tools) |
+| `reschedule-booking` | Reschedule a Cal.com booking. | [Tool](/guides/tools/customize-tools) |
+| `update-availability-schedule` | Update a availability schedule in Cal.com. | [Tool](/guides/tools/customize-tools) |
+| `update-booking` | Update a booking in Cal.com. | [Tool](/guides/tools/customize-tools) |
+| `update-event-type` | Update an event type in Cal.com. | [Tool](/guides/tools/customize-tools) |
+| `update-team` | Update a team in Cal.com. | [Tool](/guides/tools/customize-tools) |
+| `update-webhook` | Update a webhook in Cal.com. | [Tool](/guides/tools/customize-tools) |
+| `availability-schedules` | Sync availability schedules from Cal.com. | [Sync](/guides/syncs/sync-functions) |
+| `bookings` | Sync bookings from Cal.com | [Sync](/guides/syncs/sync-functions) |
+| `calendars` | Sync calendars from Cal.com. | [Sync](/guides/syncs/sync-functions) |
+| `event-types` | Sync event types from Cal.com | [Sync](/guides/syncs/sync-functions) |
+| `events` | Retrieve all upcoming events per a user | [Sync](/guides/syncs/sync-functions) |
+| `teams` | Sync teams from Cal.com. | [Sync](/guides/syncs/sync-functions) |
+| `webhooks` | Sync webhooks from Cal.com | [Sync](/guides/syncs/sync-functions) |

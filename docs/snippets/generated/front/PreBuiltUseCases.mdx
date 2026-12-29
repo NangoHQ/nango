@@ -2,62 +2,35 @@
 
 | Function name | Description | Type |
 | - | - | - |
-| `sync-accounts` | Make company accounts available with domains, descriptions, external identifiers, custom fields, logos, and account timestamps. | [Sync](/guides/syncs/sync-functions) |
-| `sync-comments` | Make internal comments from accessible company conversations available with author references, reply context, pin state, posting instants, and attachment metadata. | [Sync](/guides/syncs/sync-functions) |
-| `sync-contacts` | Make company contact profiles available as records with reachability handles, custom fields, ownership links, and returned list memberships. | [Sync](/guides/syncs/sync-functions) |
-| `sync-conversations` | Make accessible conversation records available with assignment, lifecycle, ticketing, task fields, external associations, custom values and active reminders. | [Sync](/guides/syncs/sync-functions) |
-| `sync-events` | Make available company inbox activity event summaries with emission instants, conversation context, and normalized actor and target references. | [Sync](/guides/syncs/sync-functions) |
-| `sync-inboxes` | Make the company inbox catalog available as records with identity, visibility, owner references and custom field values. | [Sync](/guides/syncs/sync-functions) |
-| `sync-message-templates` | Make templates exposed by Front's general message template collection available as records containing saved HTML, subject, ownership, folder, inbox availability and attachment metadata. | [Sync](/guides/syncs/sync-functions) |
-| `sync-messages` | Messages across accessible conversations, including native body and text, participants, attachment references, channel metadata, and sent or received timestamps. Provider redactions and access restrictions are preserved. | [Sync](/guides/syncs/sync-functions) |
-| `sync-tags` | Make all tag definitions accessible to the connection available as records, including company, team, and teammate tags, display settings, parent references, and available timestamps. Access to private tags depends on their owners' API-access settings. | [Sync](/guides/syncs/sync-functions) |
-| `sync-teammates` | Make the company teammate directory available, including actor type, profile, availability, blocked/admin state and configured custom values. | [Sync](/guides/syncs/sync-functions) |
-| `add-contact-handle` | Associate an additional email, phone, social, chat, or custom handle with an existing contact. | [Tool](/guides/tools/customize-tools) |
-| `add-contact-to-account` | Associate one existing contact with an account without creating a contact. | [Tool](/guides/tools/customize-tools) |
-| `add-conversation-tag` | Add one existing tag to a conversation without replacing its other tags. | [Tool](/guides/tools/customize-tools) |
-| `archive-conversation` | Change a conversation to the archived lifecycle state without permanently deleting it. | [Tool](/guides/tools/customize-tools) |
-| `create-account` | Create an account with its domains, external-system identifier, description, and custom fields. | [Tool](/guides/tools/customize-tools) |
-| `create-comment` | Create an internal comment in an existing conversation, optionally selecting its author, pin state, and attached files. | [Tool](/guides/tools/customize-tools) |
-| `create-contact` | Create a contact at company level, in a workspace, or for a teammate, with reachability handles and optional profile information. | [Tool](/guides/tools/customize-tools) |
-| `create-contact-note` | Create a note on an existing contact, attributed to a specified teammate. | [Tool](/guides/tools/customize-tools) |
-| `create-conversation-reminder` | Schedule or reschedule a conversation reminder and snooze the conversation using Front's private/shared reminder semantics. | [Tool](/guides/tools/customize-tools) |
-| `create-draft` | Create an unsent draft as the first message of a new conversation, with recipient roles, visibility, signatures, quoted content, and optional attachments. | [Tool](/guides/tools/customize-tools) |
-| `create-draft-reply` | Create an unsent reply draft to the last message of an existing conversation using a selected sending channel. | [Tool](/guides/tools/customize-tools) |
-| `create-tag` | Create a tag at company, team, teammate, or parent-tag scope, or explicitly use Front's legacy oldest-team scope. | [Tool](/guides/tools/customize-tools) |
-| `delete-contact` | Delete a contact rather than archiving it. No restore or recovery guarantee is documented. | [Tool](/guides/tools/customize-tools) |
-| `download-attachment` | Download up to 1 MiB of exact attachment bytes, optionally in a comment, message-template, or partner-channel message context. | [Tool](/guides/tools/customize-tools) |
-| `get-account` | Look up an account by its Front ID, domain, or external-system identifier. | [Tool](/guides/tools/customize-tools) |
-| `get-contact` | Get a contact by its Front identifier or by a known source and ordinary address or handle. | [Tool](/guides/tools/customize-tools) |
-| `get-conversation` | Get a conversation's current details, including classification, external links, recipient, task fields and scheduled reminders. | [Tool](/guides/tools/customize-tools) |
-| `get-message` | Get a message's content, participants, attachment references and conversation context by ID or creation UID. | [Tool](/guides/tools/customize-tools) |
-| `get-teammate` | Get a teammate by canonical ID or ordinary email address. | [Tool](/guides/tools/customize-tools) |
-| `import-message` | Import one historical or non-standard-source message into an inbox without channel delivery. | [Tool](/guides/tools/customize-tools) |
-| `list-accounts` | Browse one page of company accounts, optionally ordered by creation or update time. | [Tool](/guides/tools/customize-tools) |
-| `list-assigned-conversations` | List one page of a teammate's assigned conversations, most recently updated first, with optional lifecycle or ticketing filters. | [Tool](/guides/tools/customize-tools) |
-| `list-channels` | List the channels of the company, a team, or a teammate, including addresses, validity, ownership, and exposed settings. | [Tool](/guides/tools/customize-tools) |
-| `list-contact-conversations` | Return one newest-first page of conversations associated with a contact, with optional legacy or ticketing status filtering. | [Tool](/guides/tools/customize-tools) |
-| `list-contact-notes` | List the notes attached to a contact with content, authorship, ownership, and available creation times. | [Tool](/guides/tools/customize-tools) |
-| `list-contacts` | Return one page of contacts at company level, in a workspace, for a teammate, or belonging to a contact list. | [Tool](/guides/tools/customize-tools) |
-| `list-conversation-comments` | List internal comments in a conversation, newest first, including reply context and attachment metadata. | [Tool](/guides/tools/customize-tools) |
-| `list-conversation-drafts` | List one page of accessible unsent drafts in a conversation, including their content, current versions, recipient roles, and attachment metadata. | [Tool](/guides/tools/customize-tools) |
-| `list-conversation-events` | List one page of conversation activity with event times and typed source/target references. | [Tool](/guides/tools/customize-tools) |
-| `list-conversation-messages` | List one page of conversation messages with ordinary body/text, recipients, attachment metadata and send/receive instants. | [Tool](/guides/tools/customize-tools) |
-| `list-conversations` | List one page of accessible conversations with optional lifecycle or ticket-status filters. | [Tool](/guides/tools/customize-tools) |
-| `list-inbox-conversations` | List one page of conversations in an inbox, optionally filtered by legacy statuses or ticketing statuses. | [Tool](/guides/tools/customize-tools) |
-| `list-inboxes` | List company inboxes, inboxes in one team, or one teammate's private inboxes. | [Tool](/guides/tools/customize-tools) |
-| `list-message-templates` | Return one page of reusable message templates from the general, workspace, teammate or folder collection. | [Tool](/guides/tools/customize-tools) |
-| `list-tags` | List one page of accessible tags, company tags, a team or teammate's tags, or a tag's children. | [Tool](/guides/tools/customize-tools) |
-| `list-teammates` | List the company's teammate directory, preserving human, visitor and bot actor identities. | [Tool](/guides/tools/customize-tools) |
-| `list-teams` | List the company's teams, also called workspaces in Front. | [Tool](/guides/tools/customize-tools) |
-| `list-ticket-statuses` | List the ticket-status definitions available for the connected company. | [Tool](/guides/tools/customize-tools) |
-| `move-conversation` | Move a conversation to a selected inbox while retaining the conversation identity and content. | [Tool](/guides/tools/customize-tools) |
-| `move-conversation-to-trash` | Move a conversation to the trash without permanently deleting it. | [Tool](/guides/tools/customize-tools) |
-| `remove-conversation-tag` | Remove one tag association from a conversation without deleting the tag. | [Tool](/guides/tools/customize-tools) |
-| `reply-to-conversation` | Send a reply and append it to an existing conversation. | [Tool](/guides/tools/customize-tools) |
-| `restore-conversation` | Request reopening of an archived or trashed conversation without changing its identity or content. | [Tool](/guides/tools/customize-tools) |
-| `search-conversations` | Search accessible conversations by subject/body text and Front search filters, returning one page and the reported total. | [Tool](/guides/tools/customize-tools) |
-| `send-message` | Send a new outbound message from a channel, starting a conversation. | [Tool](/guides/tools/customize-tools) |
-| `update-account` | Partially modify an account. Supplied custom fields replace the complete custom-field map. | [Tool](/guides/tools/customize-tools) |
-| `update-contact` | Partially modify a contact profile. Supplied collection fields replace their entire values, and omitted fields remain unchanged. | [Tool](/guides/tools/customize-tools) |
-| `update-conversation` | Partially modify a conversation's task fields, ticket status, assignment, lifecycle, tags or custom values. Supplied tag and custom-field collections replace their existing collections. | [Tool](/guides/tools/customize-tools) |
-| `update-conversation-assignee` | Assign a conversation to a teammate or explicitly unassign it. | [Tool](/guides/tools/customize-tools) |
+| `add-conversation-tags` | Apply one or more tags to a conversation. | [Tool](/guides/tools/customize-tools) |
+| `create-contact-note` | Add an internal note to a contact's record. | [Tool](/guides/tools/customize-tools) |
+| `create-contact` | Create a new contact. | [Tool](/guides/tools/customize-tools) |
+| `create-conversation-comment` | Add an internal comment to a conversation (never sent to the external recipient). | [Tool](/guides/tools/customize-tools) |
+| `create-conversation` | Start a brand-new conversation by sending the first message through a channel. | [Tool](/guides/tools/customize-tools) |
+| `create-tag` | Create a new tag. | [Tool](/guides/tools/customize-tools) |
+| `delete-contact` | Delete a contact. | [Tool](/guides/tools/customize-tools) |
+| `delete-tag` | Delete a tag. | [Tool](/guides/tools/customize-tools) |
+| `get-contact` | Get a single contact by ID. | [Tool](/guides/tools/customize-tools) |
+| `get-conversation` | Get a single conversation's current state (status, assignee, tags, recipient). | [Tool](/guides/tools/customize-tools) |
+| `get-inbox` | Get a single inbox by ID. | [Tool](/guides/tools/customize-tools) |
+| `get-team` | Get a single team, including its member teammates and owned inboxes. | [Tool](/guides/tools/customize-tools) |
+| `get-teammate` | Get a single teammate by ID. | [Tool](/guides/tools/customize-tools) |
+| `list-contacts` | List the contacts (people/companies tracked across conversations) in the company. | [Tool](/guides/tools/customize-tools) |
+| `list-conversation-comments` | List the internal (teammate-only) comments on a conversation. | [Tool](/guides/tools/customize-tools) |
+| `list-conversation-messages` | List the messages (emails/chats, inbound and outbound) in a conversation. | [Tool](/guides/tools/customize-tools) |
+| `list-inboxes` | List the inboxes in the company. | [Tool](/guides/tools/customize-tools) |
+| `list-rules` | List the company's automation rules (the conditions/actions configured in Front's Rules UI). | [Tool](/guides/tools/customize-tools) |
+| `list-tags` | List the tags (labels) available in the company, including built-in system tags. | [Tool](/guides/tools/customize-tools) |
+| `list-teammates` | List all teammates (human users and API-created users) in the company. | [Tool](/guides/tools/customize-tools) |
+| `list-teams` | List the teams (workspaces) in the company. | [Tool](/guides/tools/customize-tools) |
+| `remove-conversation-tags` | Remove one or more tags from a conversation. | [Tool](/guides/tools/customize-tools) |
+| `reply-to-conversation` | Send a reply within an existing conversation. | [Tool](/guides/tools/customize-tools) |
+| `search-conversations` | Full-text search conversations by subject/body/recipient. | [Tool](/guides/tools/customize-tools) |
+| `update-contact` | Update fields on an existing contact. | [Tool](/guides/tools/customize-tools) |
+| `update-conversation` | Change a conversation's status, assignee, or subject. | [Tool](/guides/tools/customize-tools) |
+| `update-tag` | Rename or restyle an existing tag. | [Tool](/guides/tools/customize-tools) |
+| `contacts` | Sync the company's contact records. | [Sync](/guides/syncs/sync-functions) |
+| `conversations` | Sync the full current state of every conversation as a periodic paged snapshot. | [Sync](/guides/syncs/sync-functions) |
+| `events` | Sync the company-wide Front event feed as the primary incremental-change source. | [Sync](/guides/syncs/sync-functions) |
+| `tags` | Sync the company's tags, including per-team SLA/automation tags. | [Sync](/guides/syncs/sync-functions) |
+| `teammates` | Sync the company's teammates (human users and API users). | [Sync](/guides/syncs/sync-functions) |

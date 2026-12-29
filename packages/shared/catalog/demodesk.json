@@ -1837,6 +1837,74 @@
         },
         {
             "type": "tool",
+            "name": "create-user-authentication-token",
+            "integrationId": "demodesk",
+            "description": "Request a whitelabel login token for the user represented by the connection's user API key. Returns sensitive authentication material, not a completed browser login.",
+            "trigger": {
+                "kind": "http"
+            },
+            "requires": {
+                "connection": true,
+                "outbound": true,
+                "invoke": false
+            },
+            "capabilities": {
+                "usesRecords": false,
+                "usesCheckpoints": false,
+                "usesMetadata": false,
+                "usesOutbound": true,
+                "usesInvoke": false
+            },
+            "limits": {
+                "concurrency": {
+                    "perConnection": "max"
+                }
+            },
+            "input_schema_ref": "#/definitions/FunctionInput_demodesk_createuserauthenticationtoken",
+            "output_schema_ref": "#/definitions/FunctionOutput_demodesk_createuserauthenticationtoken",
+            "model_schema_refs": [],
+            "metadata_schema_ref": null,
+            "checkpoint_schema_ref": null,
+            "json_schema": {
+                "definitions": {
+                    "FunctionInput_demodesk_createuserauthenticationtoken": {
+                        "type": "object",
+                        "properties": {},
+                        "additionalProperties": false,
+                        "description": "Request a whitelabel authentication token for the connected user without additional parameters."
+                    },
+                    "FunctionOutput_demodesk_createuserauthenticationtoken": {
+                        "type": "object",
+                        "properties": {
+                            "authToken": {
+                                "type": "string",
+                                "minLength": 1,
+                                "description": "Opaque secret whitelabel authentication token for the connected user, returned unchanged for use by the authentication frontend. Not an ordinary text body to decode."
+                            }
+                        },
+                        "required": [
+                            "authToken"
+                        ],
+                        "additionalProperties": false,
+                        "description": "Sensitive whitelabel authentication material for forwarding to the authentication frontend, not a completed browser login."
+                    }
+                }
+            },
+            "tags": {
+                "read_only_hint": "false",
+                "destructive_hint": "true",
+                "idempotent_hint": "false",
+                "instructions": "Use this only for the whitelabel login flow with a connection authenticated by the intended user's API key, not a company administrator key for another user. Pass the returned authToken to the whitelabel authentication frontend as its token value. Treat it as a secret. This does not install browser cookies or log the browser in by itself."
+            },
+            "filePath": "./demodesk/tools/create-user-authentication-token.ts",
+            "version": "09e3a230a556142d554e08bfa3c8a92b7de4af7a61467b83cb34ed0c83da7a33",
+            "location": {
+                "js": "templates-zero/demodesk/tools/create-user-authentication-token/09e3a230a556142d554e08bfa3c8a92b7de4af7a61467b83cb34ed0c83da7a33.cjs",
+                "ts": "templates-zero/demodesk/tools/create-user-authentication-token/09e3a230a556142d554e08bfa3c8a92b7de4af7a61467b83cb34ed0c83da7a33.ts"
+            }
+        },
+        {
+            "type": "tool",
             "name": "delete-group",
             "integrationId": "demodesk",
             "description": "Permanently delete a company group, remove its memberships, and move its meeting types and templates to General. Requires a company administrator or a manager belonging to the group.",

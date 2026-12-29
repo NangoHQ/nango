@@ -1,33 +1,34 @@
+### Sheets
+
+| Function name | Description | Type |
+| - | - | - |
+| `rows` | Sync worksheet rows from a Google Sheet | [Sync](/guides/syncs/sync-functions) |
+
+### Worksheets
+
+| Function name | Description | Type |
+| - | - | - |
+| `worksheets` | Sync worksheets from a Google Sheets spreadsheet | [Sync](/guides/syncs/sync-functions) |
+
 ### Others
 
 | Function name | Description | Type |
 | - | - | - |
-| `sync-developer-metadata` | Make visible developer metadata entries and their current associations available for explicitly selected spreadsheets. | [Sync](/guides/syncs/sync-functions) |
-| `sync-range-rows` | Make positional row-value records available for explicitly selected sheet rectangles without assuming headers, business keys, or UTC meaning for spreadsheet dates. | [Sync](/guides/syncs/sync-functions) |
-| `sync-sheets` | Make tab identity, title, order, type, visibility, layout, and grid settings available for explicitly selected spreadsheets. | [Sync](/guides/syncs/sync-functions) |
-| `sync-spreadsheets` | Make identity, title, regional settings, and calculation settings available for explicitly selected spreadsheets. | [Sync](/guides/syncs/sync-functions) |
-| `append-range-values` | Append a matrix after the logical table detected within a search range, choosing row insertion or overwrite at the append destination. | [Tool](/guides/tools/customize-tools) |
-| `batch-clear-range-values` | Clear values from up to 50 explicit ranges or metadata selectors while retaining all other cell properties. | [Tool](/guides/tools/customize-tools) |
-| `batch-get-range-values` | Read up to 50 explicit ranges or metadata-selected ranges in one spreadsheet using a native batch read. | [Tool](/guides/tools/customize-tools) |
-| `batch-update-range-values` | Write up to 50 explicit or metadata-selected ranges in one spreadsheet using a native batch request. | [Tool](/guides/tools/customize-tools) |
-| `batch-update-spreadsheet` | Apply up to 20 ordered structural, formatting, metadata, comment, or connected-data changes within one spreadsheet using the native batch editor. | [Tool](/guides/tools/customize-tools) |
-| `clear-range-values` | Remove values and formulas from one range while retaining the tab, formatting, validation, and other cell properties. | [Tool](/guides/tools/customize-tools) |
-| `copy-sheet` | Copy one tab into another spreadsheet and return the new tab's identity while preserving the source. | [Tool](/guides/tools/customize-tools) |
-| `create-developer-metadata` | Attach a new developer metadata entry to a spreadsheet, tab, row, or column. Keys need not be unique. | [Tool](/guides/tools/customize-tools) |
-| `create-sheet` | Create a new grid tab in an existing spreadsheet. | [Tool](/guides/tools/customize-tools) |
-| `create-spreadsheet` | Create a spreadsheet with a title, regional settings, and optional initial sheets. | [Tool](/guides/tools/customize-tools) |
-| `delete-developer-metadata` | Delete one developer metadata entry without deleting its associated spreadsheet, tab, row, column, or values. | [Tool](/guides/tools/customize-tools) |
-| `delete-sheet` | Delete a tab and its contents from a spreadsheet. This tool does not provide restoration. | [Tool](/guides/tools/customize-tools) |
-| `duplicate-sheet` | Create another copy of a tab in the same spreadsheet, optionally choosing its title and insertion position. | [Tool](/guides/tools/customize-tools) |
-| `get-developer-metadata` | Get one developer metadata entry and its current spreadsheet, sheet, row, or column association. | [Tool](/guides/tools/customize-tools) |
-| `get-range-values` | Read values or formulas from one range with explicit orientation and rendering choices. | [Tool](/guides/tools/customize-tools) |
-| `get-sheet` | Get one tab's identity, title, position, visibility, direction, and grid settings. | [Tool](/guides/tools/customize-tools) |
-| `get-spreadsheet` | Get a known spreadsheet's identity, title, regional settings, and calculation settings without downloading cells. | [Tool](/guides/tools/customize-tools) |
-| `get-spreadsheet-cells-by-filters` | Get detailed cells selected by A1 ranges, sheet rectangles, or developer metadata, including formulas, notes, displayed text, and effective scalar values. | [Tool](/guides/tools/customize-tools) |
-| `list-developer-metadata` | List all developer metadata visible to the current application in a known spreadsheet. | [Tool](/guides/tools/customize-tools) |
-| `list-sheets` | List the tabs in a known spreadsheet, including identifiers, tab order, visibility, and grid sizes. | [Tool](/guides/tools/customize-tools) |
-| `search-developer-metadata` | Find visible developer metadata by exact key, value, visibility, location type, or an intersecting A1 region. | [Tool](/guides/tools/customize-tools) |
-| `update-developer-metadata` | Partially update one metadata entry's key, value, or visibility by its spreadsheet-scoped ID. | [Tool](/guides/tools/customize-tools) |
-| `update-range-values` | Partially write a matrix of values to a specified range. Null cells are skipped; empty strings clear values without clearing formatting. | [Tool](/guides/tools/customize-tools) |
-| `update-sheet` | Partially update a tab's title, visibility, position, layout, or grid settings. Shrinking a grid can remove cell contents. | [Tool](/guides/tools/customize-tools) |
-| `update-spreadsheet-settings` | Partially update a spreadsheet's title, locale, timezone, recalculation interval, and circular-calculation settings. | [Tool](/guides/tools/customize-tools) |
+| `append-values-to-spreadsheet` | Append values to the end of a spreadsheet table | [Tool](/guides/tools/customize-tools) |
+| `batch-clear-values-by-data-filter` | Clear values from ranges matching data filters, preserving formatting | [Tool](/guides/tools/customize-tools) |
+| `batch-clear-values` | Clear values from one or more ranges in a spreadsheet, preserving formatting | [Tool](/guides/tools/customize-tools) |
+| `batch-get-values-by-data-filter` | Get values from ranges matching data filters | [Tool](/guides/tools/customize-tools) |
+| `batch-get-values` | Get values from multiple ranges | [Tool](/guides/tools/customize-tools) |
+| `batch-update-spreadsheet` | Apply multiple updates to a spreadsheet in a single request | [Tool](/guides/tools/customize-tools) |
+| `clear-values` | Clear values from a range, preserving formatting | [Tool](/guides/tools/customize-tools) |
+| `copy-sheet` | Copy a sheet to another spreadsheet | [Tool](/guides/tools/customize-tools) |
+| `create-column` | Insert a new column into a sheet | [Tool](/guides/tools/customize-tools) |
+| `create-spreadsheet-row` | Insert a new row at a given index in a Google Sheet | [Tool](/guides/tools/customize-tools) |
+| `create-spreadsheet` | Create a new spreadsheet | [Tool](/guides/tools/customize-tools) |
+| `delete-worksheet` | Delete a worksheet by name from a Google Spreadsheet | [Tool](/guides/tools/customize-tools) |
+| `get-spreadsheet-by-data-filter` | Get spreadsheet data matching data filters | [Tool](/guides/tools/customize-tools) |
+| `get-values` | Get values from a spreadsheet range | [Tool](/guides/tools/customize-tools) |
+| `search-developer-metadata` | Search developer metadata by criteria | [Tool](/guides/tools/customize-tools) |
+| `update-conditional-format-rule` | Update or move a conditional format rule | [Tool](/guides/tools/customize-tools) |
+| `update-values` | Update values in a spreadsheet range | [Tool](/guides/tools/customize-tools) |
+| `upsert-row` | Append or update a row of values in a Google Sheet | [Tool](/guides/tools/customize-tools) |

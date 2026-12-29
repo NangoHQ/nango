@@ -15,6 +15,7 @@
     },
     "keywords": [],
     "dependencies": {
+        "@nangohq/database": "file:../database",
         "@nangohq/egress": "file:../egress",
         "@nangohq/feature-flags": "file:../feature-flags",
         "@nangohq/logs": "file:../logs",

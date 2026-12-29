@@ -2,84 +2,37 @@
 
 | Function name | Description | Type |
 | - | - | - |
-| `sync-batches` | Batch job inventory with processing state, input and result-file references, creation time, model, and labels. | [Sync](/guides/syncs/sync-functions) |
-| `sync-chat-completion-messages` | Source conversation message identities, roles, participant names, and text for stored chat completions. | [Sync](/guides/syncs/sync-functions) |
-| `sync-chat-completions` | Stored chat completion text alternatives, model, stop reasons, creation instant, and labels. | [Sync](/guides/syncs/sync-functions) |
-| `sync-chatkit-thread-items` | ChatKit item identities, ordered text, workflow task summaries, widgets, and decoded client-tool history. | [Sync](/guides/syncs/sync-functions) |
-| `sync-chatkit-threads` | ChatKit thread identities, owners, titles, lifecycle states, reasons, and creation instants. | [Sync](/guides/syncs/sync-functions) |
-| `sync-container-files` | Container-file metadata with parent identifiers, exact paths, byte sizes, origins, and creation instants; no content bytes. | [Sync](/guides/syncs/sync-functions) |
-| `sync-containers` | Container inventory with lifecycle, creation/activity instants, memory tier, inactivity expiration, and outbound network policy. | [Sync](/guides/syncs/sync-functions) |
-| `sync-files` | Stored file and generated-artifact metadata, without copying file content. | [Sync](/guides/syncs/sync-functions) |
-| `sync-models` | Available model offerings with ownership labels, creation instants, and announced calendar shutdown dates. | [Sync](/guides/syncs/sync-functions) |
-| `sync-skills` | Make connected-project skill metadata available as records with names, descriptions, creation instants and default/latest versions. Package contents and version bodies are excluded. | [Sync](/guides/syncs/sync-functions) |
-| `sync-vector-store-files` | Make attachment metadata across vector stores available as records, including searchable attributes, indexing state, failures, storage usage and applied chunking. | [Sync](/guides/syncs/sync-functions) |
-| `sync-vector-stores` | Make vector store readiness, processing counts, application metadata, storage usage and expiration settings available as replicated records. | [Sync](/guides/syncs/sync-functions) |
-| `add-file-to-vector-store` | Attach an existing File to a vector store for asynchronous indexing, optionally setting searchable attributes and chunking. | [Tool](/guides/tools/customize-tools) |
-| `batch-add-files-to-vector-store` | Submit up to 2,000 existing Files to one vector store for asynchronous indexing with per-file attributes and chunking. | [Tool](/guides/tools/customize-tools) |
-| `batch-create-conversation-items` | Append up to 20 ordered context items to one conversation in a native multiple-item request. | [Tool](/guides/tools/customize-tools) |
-| `batch-create-embeddings` | Generate numeric embedding vectors for up to 32 text inputs or exact token sequences in one native request. | [Tool](/guides/tools/customize-tools) |
-| `batch-moderate-content` | Classify up to 32 independent text samples in one native moderation request. | [Tool](/guides/tools/customize-tools) |
-| `cancel-batch` | Request cancellation of an in-progress batch and return its immediate state. | [Tool](/guides/tools/customize-tools) |
-| `cancel-model-response` | Cancel eligible background model generation without deleting its stored response. | [Tool](/guides/tools/customize-tools) |
-| `cancel-upload` | Cancel a pending intermediate upload and prevent further parts. This does not delete a completed File. | [Tool](/guides/tools/customize-tools) |
-| `compact-conversation` | Produce compacted context for future model requests without replacing or deleting a stored conversation. | [Tool](/guides/tools/customize-tools) |
-| `complete-upload` | Assemble a pending upload's parts in the specified order and return the resulting usable File metadata. | [Tool](/guides/tools/customize-tools) |
-| `copy-file-to-container` | Create a contained copy of an existing OpenAI file without transferring its bytes through the caller. | [Tool](/guides/tools/customize-tools) |
-| `count-model-response-input-tokens` | Count model input tokens for text, message/replay context and function definitions without generating output. | [Tool](/guides/tools/customize-tools) |
-| `create-audio-translation` | Translate a short audio clip into English, optionally including segment timing or an exact subtitle document. | [Tool](/guides/tools/customize-tools) |
-| `create-batch` | Submit an already uploaded request file for asynchronous processing and return the batch job receipt. | [Tool](/guides/tools/customize-tools) |
-| `create-chat-completion` | Generate a bounded text, structured, or function-suggesting response to a conversation, optionally storing it. | [Tool](/guides/tools/customize-tools) |
-| `create-container` | Create an execution container with optional copied files, memory tier, inactivity expiration, skills, and outbound domain policy. | [Tool](/guides/tools/customize-tools) |
-| `create-conversation` | Create a persistent conversation with optional initial context and metadata. This stores context rather than generating or delivering a reply. | [Tool](/guides/tools/customize-tools) |
-| `create-conversation-item` | Append one context item to a conversation without generating a model reply or executing a supplied tool call. | [Tool](/guides/tools/customize-tools) |
-| `create-decision` | Answer predicate, typed-choice and ordered-score questions about shared evidence, returning model estimates and question-specific refusals. | [Tool](/guides/tools/customize-tools) |
-| `create-embedding` | Generate a numeric embedding vector from ordinary text or an exact model-specific token sequence. | [Tool](/guides/tools/customize-tools) |
-| `create-image` | Generate one image from an ordinary text prompt with explicit model, quality, size, and format choices. | [Tool](/guides/tools/customize-tools) |
-| `create-image-edit` | Create one edited, extended, or varied image from source images and a prompt without modifying the originals. | [Tool](/guides/tools/customize-tools) |
-| `create-model-response` | Start a stored background model response using ordinary text, messages, exact replay context or function results. Return its current state without waiting for generation to finish. | [Tool](/guides/tools/customize-tools) |
-| `create-skill` | Create a new skill from directory files or one ZIP archive. Supply ordinary text directly and binary content as base64; the result includes the skill identifier and initial version references. | [Tool](/guides/tools/customize-tools) |
-| `create-speech` | Generate a short audio clip from ordinary text using a built-in or existing custom voice. | [Tool](/guides/tools/customize-tools) |
-| `create-transcription` | Transcribe a short clip in its original language, optionally producing timing, token confidence, subtitles or speaker labels. | [Tool](/guides/tools/customize-tools) |
-| `create-upload` | Create an intermediate upload with declared file attributes; this does not transfer bytes or create the usable File yet. | [Tool](/guides/tools/customize-tools) |
-| `create-vector-store` | Create a vector store, optionally attaching existing files for asynchronous indexing. | [Tool](/guides/tools/customize-tools) |
-| `delete-container` | Delete an execution container and return the provider's deletion receipt. | [Tool](/guides/tools/customize-tools) |
-| `delete-container-file` | Delete a file from a container and return its deletion receipt. | [Tool](/guides/tools/customize-tools) |
-| `delete-conversation` | Delete a conversation container without deleting the items it contains. | [Tool](/guides/tools/customize-tools) |
-| `delete-conversation-item` | Delete one item from a conversation while retaining its conversation container and other context items. | [Tool](/guides/tools/customize-tools) |
-| `delete-file` | Delete a stored file and remove it from every vector store. | [Tool](/guides/tools/customize-tools) |
-| `delete-model-response` | Delete a stored model response by ID. No restore operation is documented. | [Tool](/guides/tools/customize-tools) |
-| `delete-vector-store` | Delete a vector store, making its indexed collection unavailable. | [Tool](/guides/tools/customize-tools) |
-| `download-container-file` | Download exact contained-file bytes up to 1 MiB as lossless base64. | [Tool](/guides/tools/customize-tools) |
-| `download-file` | Download a small stored file's exact bytes. | [Tool](/guides/tools/customize-tools) |
-| `get-batch` | Get a batch job's state, result-file references, counts, timing, usage, and validation diagnostics. | [Tool](/guides/tools/customize-tools) |
-| `get-chat-completion` | Read a stored chat completion's generated alternatives, tool suggestions, citations, audio references, usage, and labels. | [Tool](/guides/tools/customize-tools) |
-| `get-container` | Get a container's lifecycle, memory tier, activity instant, inactivity expiration, and outbound network policy. | [Tool](/guides/tools/customize-tools) |
-| `get-container-file` | Get a contained file's exact path, byte size, origin, and creation time without downloading bytes. | [Tool](/guides/tools/customize-tools) |
-| `get-conversation-item` | Get one stored context item by conversation and item identifiers, optionally including expanded semantic fields. | [Tool](/guides/tools/customize-tools) |
-| `get-file` | Get metadata for one uploaded file or generated artifact. | [Tool](/guides/tools/customize-tools) |
-| `get-model` | Get creation, ownership, and announced shutdown information for one model. | [Tool](/guides/tools/customize-tools) |
-| `get-model-response` | Get the current state, readable generated text, function calls, usage and exact replay context of a stored model response. | [Tool](/guides/tools/customize-tools) |
-| `get-vector-store` | Get one vector store's readiness, storage usage, processing counts, metadata, and expiration settings. | [Tool](/guides/tools/customize-tools) |
-| `get-vector-store-file` | Get one attachment's indexing state, processing failure, searchable attributes, storage usage and chunking. | [Tool](/guides/tools/customize-tools) |
-| `get-vector-store-file-batch` | Get a known ingestion batch's aggregate processing state and file counts. | [Tool](/guides/tools/customize-tools) |
-| `list-batches` | List one page of batch jobs and their processing states. | [Tool](/guides/tools/customize-tools) |
-| `list-chat-completion-messages` | Read one page of source conversation messages for a stored chat completion, including ordered multimodal parts. | [Tool](/guides/tools/customize-tools) |
-| `list-chat-completions` | List one page of stored chat completion summaries, optionally filtered by model and metadata. | [Tool](/guides/tools/customize-tools) |
-| `list-chatkit-threads` | List one page of ChatKit threads with optional end-user filtering. | [Tool](/guides/tools/customize-tools) |
-| `list-container-files` | List one page of file metadata in a container without downloading file content. | [Tool](/guides/tools/customize-tools) |
-| `list-containers` | List one page of container metadata, optionally filtered by name. | [Tool](/guides/tools/customize-tools) |
-| `list-conversation-items` | Read one page of heterogeneous context items from a known conversation. | [Tool](/guides/tools/customize-tools) |
-| `list-files` | Browse stored file metadata, optionally filtered by purpose. | [Tool](/guides/tools/customize-tools) |
-| `list-model-response-input-items` | List one page of a model response's input context with readable message text and exact structured replay items. | [Tool](/guides/tools/customize-tools) |
-| `list-models` | List available model offerings with ownership, creation instants, and announced shutdown dates. | [Tool](/guides/tools/customize-tools) |
-| `list-skills` | List one timestamp-ordered page of connected-project skill metadata and default/latest versions. | [Tool](/guides/tools/customize-tools) |
-| `list-vector-store-file-content` | Read one page of parsed content blocks from an indexed File attachment. | [Tool](/guides/tools/customize-tools) |
-| `list-vector-store-files` | List one page of File attachments in a vector store, optionally restricted to an ingestion batch or processing state. | [Tool](/guides/tools/customize-tools) |
-| `list-vector-stores` | List one page of vector stores ordered by creation time. | [Tool](/guides/tools/customize-tools) |
-| `moderate-content` | Classify one text or text-and-image sample for potentially harmful content. | [Tool](/guides/tools/customize-tools) |
-| `remove-file-from-vector-store` | Remove one File's attachment and indexed membership from a vector store without deleting the original File. | [Tool](/guides/tools/customize-tools) |
-| `update-conversation` | Update supplied metadata keys on a conversation without changing its context items. | [Tool](/guides/tools/customize-tools) |
-| `update-vector-store` | Partially update a vector store's name, application metadata entries, or expiration interval without changing its files. | [Tool](/guides/tools/customize-tools) |
-| `update-vector-store-file-attributes` | Add or overwrite searchable attribute entries on one attachment while retaining unspecified existing entries. | [Tool](/guides/tools/customize-tools) |
-| `upload-container-file` | Upload exact file bytes to a container, with a local maximum decoded size of 1 MiB. | [Tool](/guides/tools/customize-tools) |
-| `upload-file` | Upload exact file bytes for another OpenAI task, with a purpose and optional expiry. | [Tool](/guides/tools/customize-tools) |
+| `add-vector-store-file` | Attach a file to a vector store for indexing | [Tool](/guides/tools/customize-tools) |
+| `cancel-fine-tuning-job` | Cancel an OpenAI fine-tuning job. | [Tool](/guides/tools/customize-tools) |
+| `create-batch` | Create a batch in OpenAI | [Tool](/guides/tools/customize-tools) |
+| `create-chat-completion` | Create a Chat Completions API response for compatibility workflows | [Tool](/guides/tools/customize-tools) |
+| `create-embedding` | Create embeddings for text inputs. | [Tool](/guides/tools/customize-tools) |
+| `create-file` | Upload a file to OpenAI. Must be implemented as a proxy script, not an action, due to multipart/form-data requirements. | [Tool](/guides/tools/customize-tools) |
+| `create-image` | Generate an image from a prompt. | [Tool](/guides/tools/customize-tools) |
+| `create-moderation` | Classify whether text or images violate OpenAI usage policies | [Tool](/guides/tools/customize-tools) |
+| `create-response` | Create a model response with text, image, file, or tool inputs | [Tool](/guides/tools/customize-tools) |
+| `create-speech` | Generate speech audio from text. | [Tool](/guides/tools/customize-tools) |
+| `create-transcription` | Transcribe audio to text. Use proxy script openai/proxy/transcribe-audio.ts for actual file uploads. | [Tool](/guides/tools/customize-tools) |
+| `create-vector-store` | Create a vector store in OpenAI | [Tool](/guides/tools/customize-tools) |
+| `delete-response` | Delete a stored OpenAI response | [Tool](/guides/tools/customize-tools) |
+| `delete-vector-store-file` | Remove a file from a vector store (does not delete the underlying file object) | [Tool](/guides/tools/customize-tools) |
+| `delete-vector-store` | Delete a vector store from OpenAI | [Tool](/guides/tools/customize-tools) |
+| `get-batch` | Retrieve a single batch from OpenAI | [Tool](/guides/tools/customize-tools) |
+| `get-file` | Retrieve a single file metadata from OpenAI | [Tool](/guides/tools/customize-tools) |
+| `get-model` | Retrieve a single model from OpenAI. | [Tool](/guides/tools/customize-tools) |
+| `get-response` | Retrieve a stored OpenAI response by ID. | [Tool](/guides/tools/customize-tools) |
+| `get-vector-store-file` | Retrieve a single file attached to a vector store. | [Tool](/guides/tools/customize-tools) |
+| `get-vector-store` | Retrieve a single vector store from OpenAI | [Tool](/guides/tools/customize-tools) |
+| `list-batches` | List batches from OpenAI | [Tool](/guides/tools/customize-tools) |
+| `list-files` | List files from OpenAI | [Tool](/guides/tools/customize-tools) |
+| `list-fine-tuning-jobs` | List fine-tuning jobs from OpenAI | [Tool](/guides/tools/customize-tools) |
+| `list-models` | List all models available to the authenticated organization | [Tool](/guides/tools/customize-tools) |
+| `list-vector-store-files` | List files attached to a vector store | [Tool](/guides/tools/customize-tools) |
+| `list-vector-stores` | List vector stores from OpenAI. | [Tool](/guides/tools/customize-tools) |
+| `search-vector-store` | Search a vector store for semantically matching content chunks | [Tool](/guides/tools/customize-tools) |
+| `update-vector-store` | Update a vector store in OpenAI | [Tool](/guides/tools/customize-tools) |
+| `batches` | Sync batches from OpenAI | [Sync](/guides/syncs/sync-functions) |
+| `files` | Sync files from OpenAI. | [Sync](/guides/syncs/sync-functions) |
+| `fine-tuning-jobs` | Sync fine-tuning jobs from OpenAI | [Sync](/guides/syncs/sync-functions) |
+| `models` | Sync models from OpenAI. | [Sync](/guides/syncs/sync-functions) |
+| `vector-stores` | Sync vector stores from OpenAI | [Sync](/guides/syncs/sync-functions) |

@@ -289,10 +289,6 @@ export function convertJsonKeysToCamelCase<TReturn>(payload: Record<string, any>
     }, {});
 }
 
-export function resetPasswordSecret() {
-    return process.env['NANGO_ADMIN_KEY'] || 'nango';
-}
-
 export function getOrchestratorClient() {
     return new OrchestratorClient({ baseUrl: getOrchestratorUrl(), service: 'server' });
 }

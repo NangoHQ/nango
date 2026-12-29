@@ -1,64 +1,13 @@
+### Transactions
+
+| Function name | Description | Type |
+| - | - | - |
+| `transactions` | List all transactions with a default backfill date of one year. | [Sync](/guides/syncs/sync-functions) |
+
 ### Others
 
 | Function name | Description | Type |
 | - | - | - |
-| `sync-certexpress-invitations` | A company's recorded certificate self-reporting invitations, including customer, delivery method, requested definitions and available link/email information. | [Sync](/guides/syncs/sync-functions) |
-| `sync-certificates` | A company's exemption certificate metadata, eligibility states and zone/reason references, excluding document bytes. | [Sync](/guides/syncs/sync-functions) |
-| `sync-companies` | Companies accessible to the connection, with ownership, lifecycle flags and tax-profile defaults. | [Sync](/guides/syncs/sync-functions) |
-| `sync-customers` | Company-scoped exemption customers with business identity, contact/address information and exposure-zone references. | [Sync](/guides/syncs/sync-functions) |
-| `sync-items` | Company catalog records with SKU, description, tax mapping, category, and product attributes. | [Sync](/guides/syncs/sync-functions) |
-| `sync-locations` | Company business locations with address, business category, default and registration flags, lifecycle dates, and jurisdiction question answers. | [Sync](/guides/syncs/sync-functions) |
-| `sync-nexus-declarations` | Company nexus declarations with jurisdiction identity, lifecycle dates, and tax collection configuration. | [Sync](/guides/syncs/sync-functions) |
-| `sync-tax-codes` | Company tax code classifications with activation, parent, physical-product, and taxability metadata. | [Sync](/guides/syncs/sync-functions) |
-| `sync-transactions` | A company's recorded tax transaction revisions, with business identity, lifecycle state, customer reference and monetary totals. Temporary order estimates are not stored transactions. | [Sync](/guides/syncs/sync-functions) |
-| `sync-vendors` | A company's vendor directory with stable record identity, business code, contact details and postal address, optionally including AvaTaxAP tax settings. | [Sync](/guides/syncs/sync-functions) |
-| `add-certificate-to-customer` | Associate one existing certificate with a customer for exemption matching. | [Tool](/guides/tools/customize-tools) |
-| `cancel-transaction` | Void an eligible recorded transaction that has not already been reported to a tax authority, retaining its provider cancellation record. | [Tool](/guides/tools/customize-tools) |
-| `create-certexpress-invitation` | Create one customer certificate self-reporting invitation delivered by email, stored fax number or a prepared web link. | [Tool](/guides/tools/customize-tools) |
-| `create-certificate` | Record one exemption certificate with signed date, exposure zone, exemption reason and a repository filename, PDF or JPEG pages. | [Tool](/guides/tools/customize-tools) |
-| `create-customer` | Create one exemption customer with a company-scoped customer code, contact information, address and optional exposure zones or custom fields. | [Tool](/guides/tools/customize-tools) |
-| `create-item` | Create a company catalog item and its tax mapping and product attributes. | [Tool](/guides/tools/customize-tools) |
-| `create-location` | Create a company business location with physical or marketplace classification and filing settings. | [Tool](/guides/tools/customize-tools) |
-| `create-transaction` | Calculate a tax transaction, recording an Invoice document or returning a temporary Order estimate. Supports sales, purchases, returns, inventory transfers, reverse charge and customs. | [Tool](/guides/tools/customize-tools) |
-| `create-transaction-refund` | Create a ReturnInvoice for a committed sale using a full, tax-only, selected-line or percentage refund. This records a tax transaction, not a payment transfer. | [Tool](/guides/tools/customize-tools) |
-| `create-vendor` | Create one company vendor with a business code, address, contact information and optional AvaTaxAP settings. | [Tool](/guides/tools/customize-tools) |
-| `delete-certificate` | Revoke a certificate so it can no longer be used, then delete its record. Restoration is not documented. | [Tool](/guides/tools/customize-tools) |
-| `delete-customer` | Delete one company customer record. Recovery and effects on linked certificates are not documented. | [Tool](/guides/tools/customize-tools) |
-| `delete-item` | Delete an item and its associated parameters and classifications. No restore is promised. | [Tool](/guides/tools/customize-tools) |
-| `delete-location` | Mark a company location as deleted. No restore operation is promised. | [Tool](/guides/tools/customize-tools) |
-| `delete-vendor` | Delete a company's vendor record, which uses the underlying CertCapture customer resource. Recovery and effects on linked certificates are not documented. | [Tool](/guides/tools/customize-tools) |
-| `download-certificate-attachment` | Download a certificate's full PDF or one JPEG page as exact bytes in standard base64, up to 1 MiB decoded. | [Tool](/guides/tools/customize-tools) |
-| `get-certexpress-invitation` | Retrieve a recorded customer's CertExpress invitation, delivery metadata and available request link. | [Tool](/guides/tools/customize-tools) |
-| `get-certificate` | Retrieve a certificate's eligibility, document metadata, customer references, job applicability, purchase orders, jurisdictions and product exemption categories. | [Tool](/guides/tools/customize-tools) |
-| `get-company` | Get one company's identity, tax defaults, lifecycle flags and optional custom settings, including a deleted company when requested. | [Tool](/guides/tools/customize-tools) |
-| `get-customer` | Retrieve a company customer, its contact/address information, and optional certificate or custom-field associations. | [Tool](/guides/tools/customize-tools) |
-| `get-item` | Retrieve an item's SKU, tax mapping, product parameters, and classifications. | [Tool](/guides/tools/customize-tools) |
-| `get-location` | Retrieve a company location, its address, lifecycle dates, and filing question answers. | [Tool](/guides/tools/customize-tools) |
-| `get-nexus-declaration` | Retrieve a company's existing nexus declaration and tax collection settings. | [Tool](/guides/tools/customize-tools) |
-| `get-resolved-address` | Validate and geolocate a US or Canadian address, returning resolution quality, candidate addresses, tax authorities and diagnostics. | [Tool](/guides/tools/customize-tools) |
-| `get-tax-code` | Retrieve a company tax code's classification, activation, and taxability metadata. | [Tool](/guides/tools/customize-tools) |
-| `get-transaction` | Get the current transaction by company, business code and document type, including calculated lines, tax totals and calculation warnings. | [Tool](/guides/tools/customize-tools) |
-| `get-vendor` | Get a vendor's address and contact details and optionally its AvaTaxAP tax settings. | [Tool](/guides/tools/customize-tools) |
-| `list-certexpress-invitations` | Return one page of a company's certificate self-reporting invitations, optionally for one customer. | [Tool](/guides/tools/customize-tools) |
-| `list-certificate-exemption-reasons` | Return one page of certificate exemption reasons available in the connected context. | [Tool](/guides/tools/customize-tools) |
-| `list-certificate-exposure-zones` | Return one page of exposure-zone definitions available in the connected exemption context. | [Tool](/guides/tools/customize-tools) |
-| `list-certificates` | Return one page of company certificates, optionally filtered by eligibility or lifecycle status. | [Tool](/guides/tools/customize-tools) |
-| `list-companies` | Return one page of accessible companies and their tax-profile defaults. | [Tool](/guides/tools/customize-tools) |
-| `list-customers` | Return one page of company customers, optionally matching an exact code or name. | [Tool](/guides/tools/customize-tools) |
-| `list-entity-use-codes` | Return one page of entity use codes describing a purchaser or transaction purpose that can affect taxability. | [Tool](/guides/tools/customize-tools) |
-| `list-items` | Browse one page of company catalog items with SKU, tax mapping, tag, and classification workflow filters. | [Tool](/guides/tools/customize-tools) |
-| `list-locations` | Browse one page of company locations with optional code, country, region, type, and default-state filters. | [Tool](/guides/tools/customize-tools) |
-| `list-nexus-declarations` | Browse one page of company nexus declarations, optionally matching country, region, and jurisdiction level. | [Tool](/guides/tools/customize-tools) |
-| `list-system-tax-codes` | Return one page of Avalara-supported system tax codes and their classification, activity and parameter indicators. | [Tool](/guides/tools/customize-tools) |
-| `list-tax-codes` | Browse one page of company tax codes, optionally matching code, type, parent classification, or active state. | [Tool](/guides/tools/customize-tools) |
-| `list-transactions` | List one page of a company's recorded tax transactions for a calendar-date range, optionally narrowed by customer, document type or status. | [Tool](/guides/tools/customize-tools) |
-| `list-vendors` | List one page of a company's vendors, optionally narrowed by exact business code or name. | [Tool](/guides/tools/customize-tools) |
-| `update-certificate` | Partially modify certificate metadata and applicability, including existing jobs, purchase orders, jurisdictions, multi-tax mappings and product-category restrictions. | [Tool](/guides/tools/customize-tools) |
-| `update-customer` | Partially modify a customer's contact/address details, exposure zones or custom-field values while preserving omitted state. | [Tool](/guides/tools/customize-tools) |
-| `update-item` | Partially modify a catalog item and optionally accept or reject its tax code recommendation, preserving unspecified writable data. | [Tool](/guides/tools/customize-tools) |
-| `update-location` | Partially modify a location's address, lifecycle, default, registration, and filing configuration while preserving unspecified writable values. | [Tool](/guides/tools/customize-tools) |
-| `update-transaction` | Replace an existing unlocked transaction with a recalculated complete revision and record an audit reason. | [Tool](/guides/tools/customize-tools) |
-| `update-transaction-commitment` | Commit a saved transaction so Avalara Managed Returns can include it in a tax filing. This tool commits only; it does not uncommit. | [Tool](/guides/tools/customize-tools) |
-| `update-vendor` | Partially modify vendor contact, address or entitled AvaTaxAP settings while retaining omitted values through an internal read-and-replace. | [Tool](/guides/tools/customize-tools) |
-| `upload-certificate-attachment` | Upload PDF, JPEG, TIFF or PNG bytes for an existing certificate. | [Tool](/guides/tools/customize-tools) |
-| `upsert-transaction` | Create a recorded Invoice transaction when its company/code/document-type identity is absent, or replace the matching unlocked transaction with a recalculated revision. | [Tool](/guides/tools/customize-tools) |
+| `commit-transaction` | Marks a transaction by changing its status to Committed | [Tool](/guides/tools/customize-tools) |
+| `create-transaction` | Creates a new transaction | [Tool](/guides/tools/customize-tools) |
+| `void-transaction` | Voids the current transaction uniquely identified by the transactionCode | [Tool](/guides/tools/customize-tools) |
