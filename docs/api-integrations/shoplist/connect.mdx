@@ -1,0 +1,40 @@
+---
+title: 'Shoplist - How do I link my account?'
+sidebarTitle: 'Shoplist'
+---
+
+## Overview
+
+To authenticate with Shoplist, you need:
+
+1. **API Key** — a Shoplist team API key.
+
+This guide will show you how to create one.
+
+### Prerequisites
+
+- A Shoplist account. If you don't have one, [sign up](https://app.shoplist.co/login); every plan, including Free, includes the REST API.
+- You must be a team owner. Only team owners can create API keys.
+
+### Step 1: Create an API key
+
+1. Sign in to [Shoplist](https://app.shoplist.co/login), choose your team and open [Settings → API keys](https://app.shoplist.co/settings/api).
+2. Click **Create key**.
+
+<img src="/api-integrations/shoplist/api_keys_page.png" alt="Shoplist API keys settings page with the Create key button"/>
+
+3. Enter a name for the key, keep the read scopes your integration needs (`stores:read`, `apps:read`, `usage:read`) or select more, then click **Create key**.
+
+<img src="/api-integrations/shoplist/create_api_key_dialog.png" alt="Shoplist Create API key dialog with the key name, scopes and Create key button"/>
+
+4. Copy the key. It starts with `sl_live_`, and Shoplist shows the full key only once.
+
+### Step 2: Enter your API key in the Connect UI
+
+1. Open the form where you need to authenticate with Shoplist.
+2. Enter your API key in the **API Key** field.
+3. Submit the form, and you should be successfully authenticated.
+
+<img src="/api-integrations/shoplist/form.png" alt="Shoplist Connect UI form with the API Key field" style={{maxWidth: "450px" }}/>
+
+You are now connected to Shoplist.

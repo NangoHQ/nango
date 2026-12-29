@@ -37,9 +37,10 @@ async function handleDeployTemplate(res: DeploymentResponse, body: FunctionDeplo
 }
 
 async function handleDeployCode(res: DeploymentResponse, body: FunctionDeploymentCodeBody): Promise<void> {
-    const { environment } = res.locals;
+    const { environment, plan } = res.locals;
     const result = await functionDeploymentService.deployFunction({
         environment,
+        plan,
         body,
         ...(res.locals.apiKeyAuthSource === 'customer_key' && res.locals.apiKeyId ? { parentCustomerApiKeyId: res.locals.apiKeyId } : {})
     });
@@ -76,6 +77,7 @@ export const postFunctionDeployment = asyncWrapperWithEnvironment<PostFunctionDe
 
 function sendDeployFunctionError(res: DeploymentResponse, error: DeployFunctionServiceError): void {
     switch (error.code) {
+        case 'custom_code_not_enabled':
         case 'legacy_actions_deprecated':
             res.status(403).send({ error: { code: error.code, message: error.message } });
             return;

@@ -172,7 +172,10 @@ describe('apiKey audit middleware (unit)', () => {
         const invalidScopes = [23, { not: 'a scope' }, null, ''];
         const event = await runAudit(
             auditPublicApiKeyUpdated,
-            fakeReq({ params: { environmentUuid, keyUuid }, body: { display_name: 'renamed', scopes: ['environment:deploy', ...invalidScopes] } }),
+            fakeReq({
+                params: { environmentUuid, keyUuid },
+                body: { display_name: 'renamed', scopes: ['environment:deploy', ...invalidScopes], allowed_ips: ['203.0.113.7'] }
+            }),
             fakeRes(secretKeyLocals)
         );
         expect(event).toMatchObject({
@@ -183,7 +186,7 @@ describe('apiKey audit middleware (unit)', () => {
             environment: { id: environmentUuid, display: 'prod' },
             actor: { type: 'api_key', id: 'c0000000-0000-4000-8000-000000000005', display: 'ci-key' },
             targets: [{ type: 'api_key', id: keyUuid, display: 'ci-key' }],
-            metadata: { displayName: 'renamed', scopes: ['environment:deploy'] } // invalid scopes are ignored
+            metadata: { displayName: 'renamed', scopes: ['environment:deploy'], allowedIps: ['203.0.113.7'] } // invalid scopes are ignored
         });
         expect(customerKeySearchMock).toHaveBeenCalledWith(expect.anything(), { type: 'environment', environmentId: 12, accountId: 42, keyUuid });
     });

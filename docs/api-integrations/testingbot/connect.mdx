@@ -1,0 +1,50 @@
+---
+title: 'TestingBot - How do I link my account?'
+sidebarTitle: 'TestingBot'
+---
+
+## Overview
+
+To authenticate with TestingBot, you need:
+
+1. **API Key** — your TestingBot Key.
+2. **API Secret** — your TestingBot Secret.
+
+This guide will show you where to find them.
+
+### Prerequisites
+
+- A TestingBot account. You can [sign up](https://testingbot.com/users/sign_up) without a credit card.
+
+### Step 1: Copy your key and secret
+
+1. Log in to [TestingBot](https://testingbot.com/users/sign_in).
+2. Open the user menu (your initials, top right) and click **Manage credentials**.
+
+<img src="/api-integrations/testingbot/open_manage_credentials.png" alt="TestingBot user menu with Manage credentials highlighted"/>
+
+3. On the **Security & credentials** page, under **API Credentials**, use the copy buttons to copy the **TestingBot Key** and the **TestingBot Secret**.
+
+<img src="/api-integrations/testingbot/copy_key_and_secret.png" alt="TestingBot Security & credentials page with the TestingBot Key and TestingBot Secret fields and their copy buttons"/>
+
+<Note>Only click **Generate new keys** if you want to rotate your credentials: it stops the current key and secret working immediately.</Note>
+
+### Step 2: Use a service account instead (optional)
+
+To connect with credentials that are not tied to your own login, use an API-only service account. It has its own key and secret, which work the same way.
+
+1. Go to **Settings** -> **Service accounts** and click **Add Account**.
+2. Enter an identifier (for example, `nango-integration`) and submit.
+3. In the new row, use the copy buttons to copy the **TestingBot Key** and the **TestingBot Secret**.
+
+<img src="/api-integrations/testingbot/service_account_created.png" alt="TestingBot Service accounts page with a new service account and the copy buttons for its key and secret"/>
+
+### Step 3: Enter your credentials in the Connect UI
+
+1. Open the form where you need to authenticate with TestingBot.
+2. Enter the **TestingBot Key** in the **API Key** field and the **TestingBot Secret** in the **API Secret** field.
+3. Submit the form, and you should be successfully authenticated.
+
+<img src="/api-integrations/testingbot/form.png" alt="TestingBot Connect UI form with the API Key and API Secret fields" style={{maxWidth: "450px" }}/>
+
+You are now connected to TestingBot.

@@ -1,9 +1,12 @@
-import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 
 import db from '@nangohq/database';
-import { connectionService, seeders } from '@nangohq/shared';
+import { getFlags } from '@nangohq/feature-flags';
+import { connectionService, externalWebhookService, seeders } from '@nangohq/shared';
 
 import { isError, isSuccess, runServer } from '../../utils/tests.js';
+
+import type { DBWebhookDelivery } from '@nangohq/types';
 
 let api: Awaited<ReturnType<typeof runServer>>;
 
@@ -15,6 +18,9 @@ describe(`GET ${endpoint}`, () => {
     });
     afterAll(() => {
         api.server.close();
+    });
+    afterEach(() => {
+        vi.restoreAllMocks();
     });
 
     it('should create one connection with sessionToken', async () => {
@@ -272,5 +278,45 @@ describe(`GET ${endpoint}`, () => {
             updated_at: expect.toBeIsoDate()
         });
         expect(connectionBefore?.updated_at.toISOString()).not.toBe(connectionAfter?.updated_at.toISOString());
+    });
+
+    it('writes the connection created webhook with the end user of the session', async () => {
+        vi.spyOn(getFlags(), 'isAtLeastOnceWebhooksEnabled').mockResolvedValue(true);
+        const { env, apiKey } = await seeders.seedAccountEnvAndUser();
+        const config = await seeders.createConfigSeed(env, 'unauthenticated', 'unauthenticated');
+        (
+            await externalWebhookService.upsert(db.knex, {
+                environment_id: env.id,
+                data: { primary_url: 'https://webhook.invalid/primary', on_auth_creation: true }
+            })
+        ).unwrap();
+
+        const resSession = await api.fetch('/connect/sessions', {
+            method: 'POST',
+            token: apiKey.secret,
+            body: { end_user: { id: '1', email: 'john@example.com' } }
+        });
+        isSuccess(resSession.json);
+
+        const res = await api.fetch(endpoint, {
+            method: 'POST',
+            query: { connect_session_token: resSession.json.data.token },
+            params: { providerConfigKey: config.unique_key }
+        });
+        isSuccess(res.json);
+
+        const rows = await db.knex.from<DBWebhookDelivery>('webhook_deliveries').where({ environment_id: env.id });
+        expect(rows).toHaveLength(1);
+        expect(rows[0]).toMatchObject({
+            event_type: 'connection.created',
+            target: 'primary',
+            payload: {
+                connectionId: res.json.connectionId,
+                operation: 'creation',
+                authMode: 'NONE',
+                success: true,
+                endUser: { endUserId: '1', endUserEmail: 'john@example.com', tags: {} }
+            }
+        });
     });
 });

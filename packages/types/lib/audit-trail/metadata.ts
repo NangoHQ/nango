@@ -62,6 +62,7 @@ export interface FunctionDeletedMetadata {
 export interface ApiKeyUpdatedMetadata {
     displayName?: string;
     scopes?: string[];
+    allowedIps?: string[];
 }
 
 export interface SyncBaseMetadata {

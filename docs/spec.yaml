@@ -3647,6 +3647,15 @@ paths:
                                     description: Environment scopes to grant the key, such as `environment:deploy` or `environment:*`. Defaults to `environment:*` (full access).
                                     example:
                                         - environment:deploy
+                                allowed_ips:
+                                    type: array
+                                    maxItems: 100
+                                    items:
+                                        type: string
+                                    description: IPv4 addresses and IPv4 CIDR ranges the key can be used from. Omit to allow any address.
+                                    example:
+                                        - 203.0.113.7
+                                        - 10.0.0.0/8
             responses:
                 '200':
                     description: Successfully created an Environment API key
@@ -3665,6 +3674,7 @@ paths:
                                             - display_name
                                             - scopes
                                             - secret
+                                            - allowed_ips
                                             - created_at
                                         properties:
                                             id:
@@ -3689,6 +3699,15 @@ paths:
                                             secret:
                                                 type: string
                                                 description: The API key secret. Store it now; it is not returned again.
+                                            allowed_ips:
+                                                type: array
+                                                maxItems: 100
+                                                items:
+                                                    type: string
+                                                description: IP addresses and CIDR ranges the key can be used from. Empty if the key can be used from any address.
+                                                example:
+                                                    - 203.0.113.7
+                                                    - 10.0.0.0/8
                                             created_at:
                                                 type: string
                                                 format: date-time
@@ -3753,7 +3772,7 @@ paths:
                     $ref: '#/components/responses/ServerError'
         patch:
             summary: Update an environment API key
-            description: Change the display name and/or scopes of an Environment API key. Requires an Account API key with the `account:environments:api_keys:update` scope.
+            description: Change the display name, scopes and/or IP allowlist of an Environment API key. Requires an Account API key with the `account:environments:api_keys:update` scope.
             parameters:
                 - name: environmentUuid
                   in: path
@@ -3794,6 +3813,15 @@ paths:
                                     description: Environment scopes that replace the key's current scopes, such as `environment:deploy` or `environment:*`.
                                     example:
                                         - environment:deploy
+                                allowed_ips:
+                                    type: array
+                                    maxItems: 100
+                                    items:
+                                        type: string
+                                    description: IPv4 addresses and IPv4 CIDR ranges that replace the key's current allowlist. Pass an empty array to allow any address.
+                                    example:
+                                        - 203.0.113.7
+                                        - 10.0.0.0/8
             responses:
                 '200':
                     description: Successfully updated the Environment API key
@@ -6594,6 +6622,7 @@ components:
                 - scopes
                 - last_used_at
                 - expires_at
+                - allowed_ips
                 - created_at
             properties:
                 id:
@@ -6621,6 +6650,15 @@ components:
                     type: [string, 'null']
                     format: date-time
                     description: When the key stops working. `null` if it never expires.
+                allowed_ips:
+                    type: array
+                    maxItems: 100
+                    items:
+                        type: string
+                    description: IP addresses and CIDR ranges the key can be used from. Empty if the key can be used from any address.
+                    example:
+                        - 203.0.113.7
+                        - 10.0.0.0/8
                 created_at:
                     type: string
                     format: date-time

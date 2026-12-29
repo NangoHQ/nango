@@ -56,7 +56,7 @@ vi.mock('@nangohq/database', async () => {
 
     return {
         ...actual,
-        default: { knex: {} }
+        default: { knex: { transaction: (run: (trx: unknown) => Promise<unknown>) => run({}) } }
     };
 });
 
@@ -128,7 +128,8 @@ vi.mock('../../hooks/connection/on/validate-connection.js', () => ({
 
 vi.mock('../../hooks/hooks.js', () => ({
     connectionCreated: mockConnectionCreated,
-    connectionCreationFailed: mockConnectionCreationFailed
+    connectionCreationFailed: mockConnectionCreationFailed,
+    prepareConnectionCreatedWebhook: vi.fn()
 }));
 
 vi.mock('../../utils/auth.js', async () => {
@@ -317,6 +318,7 @@ describe('postPublicAwsSigV4Authorization', () => {
         await postPublicAwsSigV4Authorization(req, res, next);
 
         expect(mockUpsertAuthConnection).toHaveBeenCalledWith(
+            expect.anything(),
             expect.objectContaining({
                 webhookUrlOverride: 'https://override.example.com/hook',
                 connectionConfig: expect.objectContaining({
@@ -326,6 +328,7 @@ describe('postPublicAwsSigV4Authorization', () => {
             })
         );
         expect(mockUpsertAuthConnection).toHaveBeenCalledWith(
+            expect.anything(),
             expect.objectContaining({ connectionConfig: expect.not.objectContaining({ webhook_url: expect.anything() }) })
         );
     });
@@ -352,6 +355,7 @@ describe('postPublicAwsSigV4Authorization', () => {
         await postPublicAwsSigV4Authorization(req, res, next);
 
         expect(mockUpsertAuthConnection).toHaveBeenCalledWith(
+            expect.anything(),
             expect.objectContaining({ connectionConfig: expect.not.objectContaining({ webhook_url: expect.anything() }) })
         );
     });

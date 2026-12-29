@@ -1,0 +1,45 @@
+---
+title: 'InternetData - How do I link my account?'
+sidebarTitle: 'InternetData'
+---
+
+## Overview
+
+To authenticate with InternetData, you need:
+
+1. **API Key** — a key from the API > Keys page of the InternetData console.
+
+This guide will show you how to create one.
+
+### Prerequisites
+
+- An InternetData account. If you don't have one, [create a free account](https://app.internetdata.io/auth/signup); no card is needed.
+
+### Step 1: Create an API key
+
+1. Log in to the [InternetData console](https://app.internetdata.io).
+2. In the sidebar, open **API**, go to the **Keys** tab and click **New API key**.
+
+<img src="/api-integrations/internetdata/api_keys_page.png" alt="InternetData API Keys page with the New API key button"/>
+
+3. Enter a name for the key, for example `nango`. Under **Permissions**, keep **Lookups** ticked. Leave **Allowed source addresses** empty and click **Create key**.
+
+<img src="/api-integrations/internetdata/create_api_key_dialog.png" alt="New API key dialog with a name, the Lookups permission ticked and the Create key button"/>
+
+4. Click the copy button in the dialog that shows the new key, then click **Done**. You can show the key again later from the key's menu, under **Show key**.
+
+<img src="/api-integrations/internetdata/api_key_created.png" alt="Dialog showing the new InternetData API key with its copy button"/>
+
+<Tip>
+The console creates a key named **Default** when you sign up. You can copy and use that key instead of creating a new one.
+</Tip>
+
+### Step 2: Enter your API key in the Connect UI
+
+1. Open the form where you need to authenticate with InternetData.
+2. Paste the key you copied in Step 1 into the **API Key** field.
+3. Submit the form, and you should be successfully authenticated.
+
+<img src="/api-integrations/internetdata/form.png" alt="InternetData Connect UI form with the API Key field" style={{maxWidth: "450px" }}/>
+
+You are now connected to InternetData.

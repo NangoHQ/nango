@@ -142,7 +142,7 @@ describe('startFunction', () => {
         setTaskSuccess.mockResolvedValue(Ok(task()));
     });
 
-    it.skip('starts a catalog function', async () => {
+    it('starts a catalog function', async () => {
         const fn = catalogFunction();
         vi.mocked(shared.functionLookupService.resolveFunctionByUuid).mockResolvedValue(Ok(fn));
         vi.spyOn(shared.configService, 'getProviderConfig').mockResolvedValue({
@@ -190,7 +190,7 @@ describe('startFunction', () => {
         });
     });
 
-    it.skip('rejects a provider mismatch', async () => {
+    it('rejects a provider mismatch', async () => {
         const fn = catalogFunction();
         if (fn.kind !== 'catalog') throw new Error('Expected catalog function');
         fn.definition = { ...fn.definition, provider: 'gitlab' };

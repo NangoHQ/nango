@@ -67,6 +67,7 @@ const SAFE_CUSTOMER_KEY_COLUMNS = [
     'scopes',
     'last_used_at',
     'expires_at',
+    'allowed_ips',
     'deleted_at',
     'created_at',
     'updated_at'
@@ -123,13 +124,15 @@ class CustomerKeyService {
             environmentId,
             displayName,
             scopes,
-            expiresAt
+            expiresAt,
+            allowedIps
         }: {
             accountId: number;
             environmentId?: number;
             displayName: string;
             scopes: string[];
             expiresAt?: Date | undefined;
+            allowedIps?: string[] | undefined;
         }
     ): Promise<Result<DBCustomerKey>> {
         try {
@@ -157,6 +160,7 @@ class CustomerKeyService {
                 ...sandboxSigningSecret,
                 last_used_at: null,
                 expires_at: expiresAt ?? null,
+                allowed_ips: allowedIps ?? [],
                 deleted_at: null
             } satisfies Partial<DBCustomerKey>;
 
@@ -189,11 +193,13 @@ class CustomerKeyService {
         {
             accountId,
             displayName,
-            scopes
+            scopes,
+            allowedIps
         }: {
             accountId: number;
             displayName: string;
             scopes: AccountApiKeyScope[];
+            allowedIps?: string[] | undefined;
         }
     ): Promise<Result<DBCustomerKey>> {
         if (scopes.length === 0 || scopes.some((scope) => !isAccountScopeSelector(scope))) {
@@ -216,7 +222,7 @@ class CustomerKeyService {
                     throw new CustomerKeyError('resource_capped', { max: MAX_API_KEYS_PER_ACCOUNT });
                 }
 
-                const inserted = await this.insertApiKey(innerTrx, { accountId, displayName, scopes });
+                const inserted = await this.insertApiKey(innerTrx, { accountId, displayName, scopes, allowedIps });
                 if (inserted.isErr()) {
                     throw inserted.error;
                 }
@@ -236,13 +242,15 @@ class CustomerKeyService {
             environmentId,
             displayName,
             scopes = ['environment:*'],
-            expiresAt
+            expiresAt,
+            allowedIps
         }: {
             accountId: number;
             environmentId: number;
             displayName: string;
             scopes?: string[];
             expiresAt?: Date | undefined;
+            allowedIps?: string[] | undefined;
         }
     ): Promise<Result<DBCustomerKey>> {
         try {
@@ -282,7 +290,8 @@ class CustomerKeyService {
                     environmentId,
                     displayName,
                     scopes,
-                    expiresAt
+                    expiresAt,
+                    allowedIps
                 });
                 if (inserted.isErr()) {
                     throw inserted.error;
@@ -543,7 +552,12 @@ class CustomerKeyService {
         }
     }
 
-    public async updateApiKeyScopes(trx: Knex, keyId: number, scopes: CustomerKeyScope[], envId: number): Promise<Result<void>> {
+    public async updateApiKey(
+        trx: Knex,
+        keyId: number,
+        fields: { scopes?: CustomerKeyScope[] | undefined; allowed_ips?: string[] | undefined },
+        envId: number
+    ): Promise<Result<void>> {
         try {
             const updated = await trx<DBCustomerKey>(CUSTOMER_KEYS_TABLE)
                 .where(`${CUSTOMER_KEYS_TABLE}.id`, keyId)
@@ -556,7 +570,11 @@ class CustomerKeyService {
                         .whereRaw(`${CUSTOMER_KEYS_RELATIONS_TABLE}.entity_type = ?`, ['environment'])
                         .whereRaw(`${CUSTOMER_KEYS_RELATIONS_TABLE}.entity_id = ?`, [envId]);
                 })
-                .update({ scopes, updated_at: trx.fn.now() as unknown as Date });
+                .update({
+                    ...(fields.scopes && { scopes: fields.scopes }),
+                    ...(fields.allowed_ips && { allowed_ips: fields.allowed_ips }),
+                    updated_at: trx.fn.now() as unknown as Date
+                });
             if (updated === 0) {
                 return Err(new CustomerKeyError('no_such_api_secret', { id: keyId }));
             }

@@ -176,6 +176,44 @@ describe('API Keys endpoints', () => {
             expect(updated!.scopes).toEqual(['environment:connections:read', 'environment:records:read']);
         });
 
+        it('should update the IP allowlist without changing scopes, only when the plan has the feature', async () => {
+            const patchAllowedIps = async (plan: { has_api_key_ip_allowlist: boolean }) => {
+                const { env, user } = await seeders.seedAccountEnvAndUser({ plan });
+                const session = await authenticateUser(api, user);
+                const createRes = await api.fetch('/api/v1/environment/api-keys', {
+                    method: 'POST',
+                    // @ts-expect-error query params are required
+                    query: { env: env.name },
+                    body: { display_name: 'To restrict', scopes: ['environment:deploy'] },
+                    session
+                });
+                isSuccess(createRes.json);
+                const keyId = createRes.json.data.id;
+
+                const patchRes = await api.fetch(
+                    `/api/v1/environment/api-keys/${keyId}` as any,
+                    { method: 'PATCH', query: { env: env.name }, body: { allowed_ips: ['203.0.113.7'] } as any, session } as any
+                );
+                const listRes = await api.fetch('/api/v1/environment/api-keys', {
+                    method: 'GET',
+                    // @ts-expect-error query params are required
+                    query: { env: env.name },
+                    session
+                });
+                isSuccess(listRes.json);
+                return { status: patchRes.res.status, json: patchRes.json as { error?: { code: string } }, key: listRes.json.data.find((k) => k.id === keyId) };
+            };
+
+            const allowed = await patchAllowedIps({ has_api_key_ip_allowlist: true });
+            expect(allowed.status).toBe(200);
+            expect(allowed.key).toMatchObject({ scopes: ['environment:deploy'], allowed_ips: ['203.0.113.7'] });
+
+            const rejected = await patchAllowedIps({ has_api_key_ip_allowlist: false });
+            expect(rejected.status).toBe(403);
+            expect(rejected.json.error?.code).toBe('feature_disabled');
+            expect(rejected.key).toMatchObject({ scopes: ['environment:deploy'], allowed_ips: [] });
+        });
+
         it('should return not_found when patching a key from another environment', async () => {
             const { env: envA, user } = await seeders.seedAccountEnvAndUser();
             const envB = await seeders.createEnvironmentSeed(envA.account_id, 'other-env');

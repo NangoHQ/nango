@@ -22,7 +22,7 @@
     "devDependencies": {
         "@nangohq/types": "file:../types",
         "@types/jsonwebtoken": "9.0.10",
-        "knex": "3.1.0",
+        "knex": "3.2.9",
         "vitest": "4.1.12"
     },
     "files": [

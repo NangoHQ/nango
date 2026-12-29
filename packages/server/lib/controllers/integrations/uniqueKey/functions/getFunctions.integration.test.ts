@@ -3,7 +3,6 @@ import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import db from '@nangohq/database';
 import { getFlags } from '@nangohq/feature-flags';
 import { functionConfigService, seeders } from '@nangohq/shared';
-import { listCatalogTools } from '@nangohq/shared/lib/services/catalog/actions.js';
 
 import { isError, isSuccess, runServer, shouldBeProtected } from '../../../../utils/tests.js';
 
@@ -18,11 +17,6 @@ async function seedWithScopes(scopes: string[]) {
 
 function deployedOnly<T extends { source: string }>(fns: T[]): T[] {
     return fns.filter((fn) => fn.source !== 'tools-catalog');
-}
-
-function githubCatalogToolsNotDeployed(deployedNames: Iterable<string> = []): number {
-    const deployed = new Set(deployedNames);
-    return listCatalogTools('github').filter((tool) => !deployed.has(tool.name)).length;
 }
 
 describe(`GET ${route}`, () => {
@@ -101,7 +95,8 @@ describe(`GET ${route}`, () => {
 
         expect(res.res.status).toBe(200);
         isSuccess(res.json);
-        expect(res.json.pagination).toStrictEqual({ total: githubCatalogToolsNotDeployed(['my-action']) + 2, page: 0, limit: 100 });
+        // The deployed sync and action, and the catalog's four legacy actions
+        expect(res.json.pagination).toStrictEqual({ total: 6, page: 0, limit: 100 });
         expect(res.json.data).toEqual(
             expect.arrayContaining([expect.objectContaining({ name: 'create-issue', type: 'action', source: 'tools-catalog', id: null, last_deployed: null })])
         );

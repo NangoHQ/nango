@@ -1,0 +1,347 @@
+{
+    "providerConfigKey": "github",
+    "sdkVersion": "0.72.6",
+    "onEventScripts": {
+        "post-connection-creation": [],
+        "pre-connection-deletion": [],
+        "validate-connection": []
+    },
+    "syncs": [
+        {
+            "type": "sync",
+            "sync_type": "full",
+            "track_deletes": false,
+            "auto_start": true,
+            "webhookSubscriptions": [],
+            "features": [],
+            "name": "issues",
+            "description": "Issues of the repositories the connection can read.",
+            "endpoints": [
+                {
+                    "method": "GET",
+                    "path": "/syncs/issues",
+                    "group": "Issues"
+                }
+            ],
+            "runs": "every hour",
+            "scopes": [
+                "repo"
+            ],
+            "input": null,
+            "output": [
+                "GithubIssue"
+            ],
+            "usedModels": [
+                "GithubIssue"
+            ],
+            "version": "1.0.0",
+            "json_schema": {
+                "definitions": {
+                    "GithubIssue": {
+                        "type": "object",
+                        "properties": {
+                            "id": {
+                                "type": "string"
+                            },
+                            "title": {
+                                "type": "string"
+                            },
+                            "state": {
+                                "type": "string"
+                            }
+                        },
+                        "required": [
+                            "id",
+                            "title",
+                            "state"
+                        ],
+                        "additionalProperties": false
+                    }
+                }
+            },
+            "location": {
+                "js": "templates-zero/github/syncs/issues/1111111111111111111111111111111111111111111111111111111111111111.cjs",
+                "ts": "templates-zero/github/syncs/issues/1111111111111111111111111111111111111111111111111111111111111111.ts"
+            }
+        },
+        {
+            "type": "sync",
+            "sync_type": "full",
+            "track_deletes": false,
+            "auto_start": true,
+            "webhookSubscriptions": [],
+            "features": [],
+            "name": "list-files",
+            "description": "Files of a repository.",
+            "endpoints": [
+                {
+                    "method": "GET",
+                    "path": "/files",
+                    "group": "Files"
+                }
+            ],
+            "runs": "every hour",
+            "scopes": [
+                "repo"
+            ],
+            "input": null,
+            "output": [
+                "GithubRepoFile"
+            ],
+            "usedModels": [
+                "GithubRepoFile"
+            ],
+            "version": "1.0.0",
+            "json_schema": {
+                "definitions": {
+                    "GithubRepoFile": {
+                        "type": "object"
+                    }
+                }
+            },
+            "location": {
+                "js": "templates-zero/github/syncs/list-files/5555555555555555555555555555555555555555555555555555555555555555.cjs",
+                "ts": "templates-zero/github/syncs/list-files/5555555555555555555555555555555555555555555555555555555555555555.ts"
+            }
+        }
+    ],
+    "actions": [
+        {
+            "type": "action",
+            "endpoint": null,
+            "features": [],
+            "name": "create-issue",
+            "description": "Create an issue in a repository.",
+            "input": "ActionInput_github_createissue",
+            "output": [
+                "ActionOutput_github_createissue"
+            ],
+            "scopes": [
+                "repo"
+            ],
+            "usedModels": [
+                "ActionInput_github_createissue",
+                "ActionOutput_github_createissue"
+            ],
+            "version": "1.0.0",
+            "json_schema": {
+                "definitions": {
+                    "ActionInput_github_createissue": {
+                        "type": "object",
+                        "properties": {
+                            "repo": {
+                                "type": "string"
+                            },
+                            "title": {
+                                "type": "string"
+                            },
+                            "body": {
+                                "type": "string"
+                            }
+                        },
+                        "required": [
+                            "repo",
+                            "title"
+                        ],
+                        "additionalProperties": false
+                    },
+                    "ActionOutput_github_createissue": {
+                        "type": "object",
+                        "properties": {
+                            "id": {
+                                "type": "string"
+                            },
+                            "title": {
+                                "type": "string"
+                            },
+                            "state": {
+                                "type": "string"
+                            }
+                        },
+                        "required": [
+                            "id",
+                            "title",
+                            "state"
+                        ],
+                        "additionalProperties": false
+                    }
+                }
+            }
+        },
+        {
+            "type": "action",
+            "endpoint": null,
+            "features": [],
+            "name": "list-issues",
+            "description": "List the open issues of a repository.",
+            "input": "ActionInput_github_listissues",
+            "output": [
+                "ActionOutput_github_listissues"
+            ],
+            "scopes": [
+                "repo"
+            ],
+            "usedModels": [
+                "ActionInput_github_listissues",
+                "ActionOutput_github_listissues",
+                "GithubIssue"
+            ],
+            "version": "1.0.0",
+            "json_schema": {
+                "definitions": {
+                    "ActionInput_github_listissues": {
+                        "type": "object",
+                        "properties": {
+                            "repo": {
+                                "type": "string"
+                            }
+                        },
+                        "required": [
+                            "repo"
+                        ],
+                        "additionalProperties": false
+                    },
+                    "ActionOutput_github_listissues": {
+                        "type": "object",
+                        "properties": {
+                            "issues": {
+                                "type": "array",
+                                "items": {
+                                    "$ref": "#/definitions/GithubIssue"
+                                }
+                            }
+                        },
+                        "required": [
+                            "issues"
+                        ],
+                        "additionalProperties": false
+                    },
+                    "GithubIssue": {
+                        "type": "object",
+                        "properties": {
+                            "id": {
+                                "type": "string"
+                            },
+                            "title": {
+                                "type": "string"
+                            },
+                            "state": {
+                                "type": "string"
+                            }
+                        },
+                        "required": [
+                            "id",
+                            "title",
+                            "state"
+                        ],
+                        "additionalProperties": false
+                    }
+                }
+            }
+        },
+        {
+            "type": "action",
+            "endpoint": null,
+            "features": [],
+            "name": "create-or-update-file",
+            "description": "Create a file in a repository, or update it.",
+            "input": "ActionInput_github_createorupdatefile",
+            "output": [
+                "ActionOutput_github_createorupdatefile"
+            ],
+            "scopes": [
+                "repo"
+            ],
+            "usedModels": [
+                "ActionInput_github_createorupdatefile",
+                "ActionOutput_github_createorupdatefile"
+            ],
+            "version": "1.0.0",
+            "json_schema": {
+                "definitions": {
+                    "ActionInput_github_createorupdatefile": {
+                        "type": "object",
+                        "properties": {
+                            "owner": {
+                                "type": "string"
+                            },
+                            "repo": {
+                                "type": "string"
+                            },
+                            "path": {
+                                "type": "string"
+                            },
+                            "message": {
+                                "type": "string"
+                            },
+                            "content": {
+                                "type": "string"
+                            }
+                        },
+                        "required": [
+                            "owner",
+                            "repo",
+                            "path",
+                            "message",
+                            "content"
+                        ],
+                        "additionalProperties": false
+                    },
+                    "ActionOutput_github_createorupdatefile": {
+                        "type": "object"
+                    }
+                }
+            }
+        },
+        {
+            "type": "action",
+            "endpoint": null,
+            "features": [],
+            "name": "add-issue-comment",
+            "description": "Comment on an issue.",
+            "input": "ActionInput_github_addissuecomment",
+            "output": [
+                "ActionOutput_github_addissuecomment"
+            ],
+            "scopes": [
+                "repo"
+            ],
+            "usedModels": [
+                "ActionInput_github_addissuecomment",
+                "ActionOutput_github_addissuecomment"
+            ],
+            "version": "1.0.0",
+            "json_schema": {
+                "definitions": {
+                    "ActionInput_github_addissuecomment": {
+                        "type": "object",
+                        "properties": {
+                            "owner": {
+                                "type": "string"
+                            },
+                            "repo": {
+                                "type": "string"
+                            },
+                            "issue_number": {
+                                "type": "number"
+                            },
+                            "body": {
+                                "type": "string"
+                            }
+                        },
+                        "required": [
+                            "owner",
+                            "repo",
+                            "issue_number",
+                            "body"
+                        ],
+                        "additionalProperties": false
+                    },
+                    "ActionOutput_github_addissuecomment": {
+                        "type": "object"
+                    }
+                }
+            }
+        }
+    ]
+}

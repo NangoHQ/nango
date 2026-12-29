@@ -35,6 +35,7 @@ export const getEnvJs: RequestHandler = (_, res) => {
         publicLogoDevKey: envs.PUBLIC_LOGODEV_KEY || '',
         publicStripeKey: envs.PUBLIC_STRIPE_KEY || '',
         publicPlainAppId: envs.PLAIN_APP_ID || '',
+        publicAwsWafUrl: envs.PUBLIC_AWS_WAF_URL || '',
         isCloud,
         isHosted,
         isEnterprise,

@@ -1,0 +1,43 @@
+---
+title: 'Netlify (Personal Access Token) - How do I link my account?'
+sidebarTitle: 'Netlify (Personal Access Token)'
+---
+
+## Overview
+
+To authenticate with Netlify, you need:
+
+1. **Personal Access Token** — a token from your Netlify user settings.
+
+This guide will show you how to get it.
+
+### Prerequisites
+
+- A Netlify account. The Free plan includes API access. [Sign up](https://app.netlify.com/signup) if you don't have one.
+
+### Step 1: Create a personal access token
+
+1. Sign in to Netlify and go to [User settings > Applications > Personal access tokens](https://app.netlify.com/user/applications#personal-access-tokens).
+2. Click **New access token**.
+
+<img src="/api-integrations/netlify-pat/personal_access_tokens_page.png" alt="Netlify Applications page with the New access token button under Personal access tokens"/>
+
+3. In **Description of your token**, enter a descriptive name, for example `nango-integration`.
+4. Pick an **Expiration**. If you belong to a SAML-based Netlify team, select **Allow access to my SAML-based Netlify team** so the token can reach it.
+5. Click **Generate token**.
+
+<img src="/api-integrations/netlify-pat/generate_token_form.png" alt="Netlify Generate a personal access token form with a token description, the Expiration menu and the Generate token button"/>
+
+6. Copy the token with the copy button. It starts with `nfp_` and is not shown again after you leave the page.
+
+<img src="/api-integrations/netlify-pat/token_created.png" alt="Netlify New token created page with the copy button next to the hidden token"/>
+
+### Step 2: Enter your personal access token in the Connect UI
+
+1. Open the form where you need to authenticate with Netlify.
+2. Paste the token you copied in Step 1 into the **Personal Access Token** field.
+3. Submit the form. Nango checks the token with a request to your Netlify account before saving the connection.
+
+<img src="/api-integrations/netlify-pat/form.png" alt="Netlify Connect UI form with the Personal Access Token field" style={{maxWidth: "450px" }}/>
+
+You are now connected to Netlify.

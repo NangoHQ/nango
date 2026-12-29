@@ -17,7 +17,11 @@ import { metrics, stringifyError, zodErrorToHTTP } from '@nangohq/utils';
 
 import { connectionConfigParamsSchema, connectionCredential, connectionIdSchema, providerConfigKeySchema } from '../../helpers/validation.js';
 import { handleValidateConnectionFailure, validateConnection } from '../../hooks/connection/on/validate-connection.js';
-import { connectionCreated as connectionCreatedHook, connectionCreationFailed as connectionCreationFailedHook } from '../../hooks/hooks.js';
+import {
+    connectionCreated as connectionCreatedHook,
+    connectionCreationFailed as connectionCreationFailedHook,
+    prepareConnectionCreatedWebhook
+} from '../../hooks/hooks.js';
 import { asyncWrapperWithEnvironment } from '../../utils/asyncWrapper.js';
 import { errorRestrictConnectionId, isIntegrationAllowed, resolveConnectionConfig, resolveOutboundWebhookUrlOverride } from '../../utils/auth.js';
 import { hmacCheck } from '../../utils/hmac.js';
@@ -171,7 +175,14 @@ export const postPublicTwoStepAuthorization = asyncWrapperWithEnvironment<PostPu
             ...tokenMetadata
         };
 
-        const [updatedConnection] = await connectionService.upsertAuthConnection({
+        const queueCreatedWebhook = await prepareConnectionCreatedWebhook({
+            account,
+            environment,
+            providerConfig: config,
+            auth_mode: 'TWO_STEP',
+            endUser: res.locals.endUser
+        });
+        const upsertParams: Parameters<typeof connectionService.upsertAuthConnection>[1] = {
             connectionId,
             providerConfigKey,
             credentials,
@@ -181,6 +192,11 @@ export const postPublicTwoStepAuthorization = asyncWrapperWithEnvironment<PostPu
             config,
             environment,
             tags: connectSession?.tags
+        };
+        const [updatedConnection] = await db.knex.transaction(async (trx) => {
+            const upserted = await connectionService.upsertAuthConnection(trx, upsertParams);
+            await queueCreatedWebhook?.(trx, upserted);
+            return upserted;
         });
 
         if (!updatedConnection) {
@@ -255,7 +271,7 @@ export const postPublicTwoStepAuthorization = asyncWrapperWithEnvironment<PostPu
             account,
             config,
             logContextGetter,
-            undefined
+            { webhookQueued: Boolean(queueCreatedWebhook) }
         );
 
         metrics.increment(metrics.Types.AUTH_SUCCESS, 1, {

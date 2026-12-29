@@ -43,6 +43,24 @@ describe('parse', () => {
         expect(() => parseEnvs(ENVS, { SIGNUP_AD_CONTEXT_COOKIE_NAME: name })).toThrowError(/SIGNUP_AD_CONTEXT_COOKIE_NAME/);
     });
 
+    it('defaults the signing tokens to the admin key', () => {
+        expect(parseEnvs(ENVS, { NANGO_ADMIN_KEY: 'admin' })).toMatchObject({
+            NANGO_SESSION_SIGNING_TOKEN: 'admin',
+            NANGO_PASSWORD_RESET_SIGNING_TOKEN: 'admin'
+        });
+    });
+
+    it('prefers explicit signing tokens over the admin key', () => {
+        const envs = { NANGO_ADMIN_KEY: 'admin', NANGO_SESSION_SIGNING_TOKEN: 'session', NANGO_PASSWORD_RESET_SIGNING_TOKEN: 'reset' };
+        expect(parseEnvs(ENVS, envs)).toMatchObject(envs);
+    });
+
+    it.each([undefined, '', '   '])('leaves the signing tokens unset when nothing usable is configured (%j)', (value) => {
+        const res = parseEnvs(ENVS, { NANGO_ADMIN_KEY: value, NANGO_SESSION_SIGNING_TOKEN: value, NANGO_PASSWORD_RESET_SIGNING_TOKEN: value });
+        expect(res.NANGO_SESSION_SIGNING_TOKEN).toBeUndefined();
+        expect(res.NANGO_PASSWORD_RESET_SIGNING_TOKEN).toBeUndefined();
+    });
+
     it('parses the local Nango user id as a non-negative integer', () => {
         expect(parseEnvs(ENVS, { LOCAL_NANGO_USER_ID: '0' }).LOCAL_NANGO_USER_ID).toBe(0);
         expect(parseEnvs(ENVS, { LOCAL_NANGO_USER_ID: '1e2' }).LOCAL_NANGO_USER_ID).toBe(100);
@@ -561,6 +579,51 @@ describe('parse', () => {
         }).toThrow(/invalid Kubernetes label value/);
     });
 
+    it('should default AUTH_SIGNUP_ALLOWED_EMAIL_DOMAINS to every domain', () => {
+        const res = parseEnvs(ENVS, {});
+        expect(res.AUTH_SIGNUP_ALLOWED_EMAIL_DOMAINS).toEqual([]);
+    });
+
+    it('should parse a comma-separated AUTH_SIGNUP_ALLOWED_EMAIL_DOMAINS list', () => {
+        const res = parseEnvs(ENVS, { AUTH_SIGNUP_ALLOWED_EMAIL_DOMAINS: ' Example.com, example.org,,example.com ' });
+        expect(res.AUTH_SIGNUP_ALLOWED_EMAIL_DOMAINS).toEqual(['example.com', 'example.org']);
+    });
+
+    it('should treat a blank AUTH_SIGNUP_ALLOWED_EMAIL_DOMAINS as unset', () => {
+        expect(parseEnvs(ENVS, { AUTH_SIGNUP_ALLOWED_EMAIL_DOMAINS: '  ' }).AUTH_SIGNUP_ALLOWED_EMAIL_DOMAINS).toEqual([]);
+    });
+
+    // Each is a domain no signup email can have, so listing it could never match.
+    it.each([
+        'admin@example.com',
+        'https://example.com',
+        '*.example.com',
+        '.example.com',
+        'example.com.',
+        'example..com',
+        '-example.com',
+        'localhost',
+        '1.2.3.4',
+        'exa mple.com',
+        'bücher.example'
+    ])('should throw on %s in AUTH_SIGNUP_ALLOWED_EMAIL_DOMAINS', (value) => {
+        expect(() => {
+            parseEnvs(ENVS, { AUTH_SIGNUP_ALLOWED_EMAIL_DOMAINS: value });
+        }).toThrow(/Invalid domain in AUTH_SIGNUP_ALLOWED_EMAIL_DOMAINS/);
+    });
+
+    it('should throw on an AUTH_SIGNUP_ALLOWED_EMAIL_DOMAINS with only separators, rather than allow every domain', () => {
+        expect(() => {
+            parseEnvs(ENVS, { AUTH_SIGNUP_ALLOWED_EMAIL_DOMAINS: ', ,' });
+        }).toThrow(/AUTH_SIGNUP_ALLOWED_EMAIL_DOMAINS must include at least one domain/);
+    });
+
+    it('should accept an internationalized domain in its ASCII (punycode) form, as signup emails use it', () => {
+        expect(parseEnvs(ENVS, { AUTH_SIGNUP_ALLOWED_EMAIL_DOMAINS: 'xn--bcher-kva.example' }).AUTH_SIGNUP_ALLOWED_EMAIL_DOMAINS).toEqual([
+            'xn--bcher-kva.example'
+        ]);
+    });
+
     it('should default RUNNER_EGRESS_NANGO_PORTS to the jobs, persist, and server pod ports', () => {
         const res = parseEnvs(ENVS, {});
         expect(res.RUNNER_EGRESS_NANGO_PORTS).toEqual([3005, 3007, 8080]);
@@ -850,7 +913,7 @@ describe('parse', () => {
             expect(res.AUTH_SIGNUP_BLOCKED_EMAIL_DOMAINS).toStrictEqual(['one.example', 'two.example']);
         });
 
-        it.each(['@one.example', 'https://one.example', '*.one.example', 'localhost'])('should reject %s', (value) => {
+        it.each(['@one.example', 'https://one.example', '*.one.example', 'localhost', ', ,'])('should reject %s', (value) => {
             expect(() => parseEnvs(ENVS, { AUTH_SIGNUP_BLOCKED_EMAIL_DOMAINS: value })).toThrow();
         });
     });

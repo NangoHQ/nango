@@ -1,0 +1,41 @@
+---
+title: 'Bundle - How do I link my account?'
+sidebarTitle: 'Bundle'
+---
+
+## Overview
+
+To authenticate with Bundle, you need:
+
+1. **Bot Token** — the bot token (`bxb-…`) of an app you create in your Bundle workspace.
+
+This guide will show you how to get it.
+
+### Prerequisites
+
+- A Bundle workspace where you are an owner or admin. Only owners and admins can create apps. Every workspace starts with 14 days free and no card. [Sign up](https://app.bundle.direct) with Google, Apple or a one-time code by email.
+
+### Step 1: Create an app and copy its bot token
+
+1. Sign in to [Bundle](https://app.bundle.direct), click the workspace name at the top of the sidebar and choose **Workspace settings**.
+2. Under your workspace, open **Features & apps**, then click **Create app** in the **Apps** section.
+
+<img src="/api-integrations/bundle/features_apps_create_app.png" alt="Bundle Features & apps settings with the Create app button in the Apps section"/>
+
+3. Enter a name for the app, tick the permissions (scopes) your integration needs, then save.
+
+<img src="/api-integrations/bundle/create_app_dialog.png" alt="Bundle Create app dialog with a name and permissions (scopes) selected"/>
+
+4. In the **App credentials** dialog, click **Copy** next to **Bot token**. It starts with `bxb-` and is shown only once. If you lose it, regenerate it from the app's **⋯** menu.
+
+<img src="/api-integrations/bundle/bot_token_created.png" alt="Bundle App credentials dialog with the Copy button next to the Bot token"/>
+
+### Step 2: Enter your bot token in the Connect UI
+
+1. Open the form where you need to authenticate with Bundle.
+2. Paste the bot token you copied in Step 1 into the **Bot Token** field.
+3. Submit the form. Nango checks the token with an `auth.test` request before saving the connection.
+
+<img src="/api-integrations/bundle/form.png" alt="Bundle Connect UI form with the Bot Token field" style={{maxWidth: "450px" }}/>
+
+You are now connected to Bundle.
