@@ -10,7 +10,7 @@ import { FunctionError } from '@nangohq/runner-sdk/errors';
 
 import { ResponseCollector } from '../services/response-collector.service.js';
 import { fixturesPath } from '../tests/helpers.js';
-import { NangoActionMock, NangoSyncMock, replayFunction } from './utils.js';
+import { get, NangoActionMock, NangoSyncMock, replayFunction } from './utils.js';
 
 async function withMigrateMocksEnv<T>(value: string | undefined, fn: () => Promise<T>): Promise<T> {
     const previous = process.env['MIGRATE_MOCKS'];
@@ -470,5 +470,15 @@ describe('NangoSyncMock checkpoint behavior', () => {
 
         await nangoMock.clearCheckpoint();
         expect(await nangoMock.getCheckpoint()).toBeNull();
+    });
+});
+
+describe('get', () => {
+    it('resolves top-level and nested dot-delimited paths', () => {
+        const payload = { data: { items: [{ id: 1 }], meta: { nextCursor: 'c2' } } };
+        expect(get(payload, 'data.items')).toStrictEqual([{ id: 1 }]);
+        expect(get(payload, 'data.meta.nextCursor')).toBe('c2');
+        expect(get(payload, 'data.missing.path')).toBeUndefined();
+        expect(get(null, 'data.meta.nextCursor')).toBeUndefined();
     });
 });
