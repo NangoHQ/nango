@@ -1,5 +1,10 @@
 import { expect } from 'vitest';
 
+import { mockCatalogStore } from './catalog/store.js';
+
+// Tests read a fixture catalog, not the one integration-templates writes into packages/shared.
+mockCatalogStore();
+
 const dateRegex = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(.\d{1,6})?Z$/;
 const dateRegexWithTZ = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(.\d{1,6})?\+\d{2}:\d{2}$/;
 const uuidRegex = /^[0-9A-F]{8}-[0-9A-F]{4}-4[0-9A-F]{3}-[89AB][0-9A-F]{3}-[0-9A-F]{12}$/i;
