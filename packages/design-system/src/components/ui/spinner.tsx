@@ -2,13 +2,14 @@ import { Loader2Icon } from 'lucide-react';
 
 import { cn } from '../../lib/cn';
 
-// Native size utilities — the 4px scale matches the --ds-icon-size-* tokens exactly.
+// Native size utilities — xs to xl match the --ds-icon-size-* tokens exactly; 2xl has no icon token.
 const sizeClasses = {
     xs: 'size-3', // 12px
     sm: 'size-3.5', // 14px
     md: 'size-4', // 16px
     lg: 'size-5', // 20px
-    xl: 'size-6' // 24px
+    xl: 'size-6', // 24px
+    '2xl': 'size-8' // 32px
 } as const;
 
 export type SpinnerSize = keyof typeof sizeClasses;

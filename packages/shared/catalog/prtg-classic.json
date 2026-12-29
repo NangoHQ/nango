@@ -121,7 +121,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/prtg-classic/syncs/sync-device-system-information/ce5d73b491ba2c6aa2726b2161d69fcd71c29ba908985430d0a0edc87251de11.cjs",
+                "ts": "templates-zero/prtg-classic/syncs/sync-device-system-information/ce5d73b491ba2c6aa2726b2161d69fcd71c29ba908985430d0a0edc87251de11.ts"
+            }
         },
         {
             "type": "sync",
@@ -197,7 +201,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/prtg-classic/syncs/sync-devices/4163ff1190954c11606c8611561ab92b63827914421964206fde1cd085de89e7.cjs",
+                "ts": "templates-zero/prtg-classic/syncs/sync-devices/4163ff1190954c11606c8611561ab92b63827914421964206fde1cd085de89e7.ts"
+            }
         },
         {
             "type": "sync",
@@ -320,7 +328,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/prtg-classic/syncs/sync-historic-sensor-readings/50ee910bcc272f98705f7bfdc5cd37220821f09d77c82562eff46a6d87f6cb82.cjs",
+                "ts": "templates-zero/prtg-classic/syncs/sync-historic-sensor-readings/50ee910bcc272f98705f7bfdc5cd37220821f09d77c82562eff46a6d87f6cb82.ts"
+            }
         },
         {
             "type": "sync",
@@ -383,7 +395,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/prtg-classic/syncs/sync-monitoring-objects/d3af5e7d98e9543023ab80fbb6017905da90675ce62911bb57c0a843e2847683.cjs",
+                "ts": "templates-zero/prtg-classic/syncs/sync-monitoring-objects/d3af5e7d98e9543023ab80fbb6017905da90675ce62911bb57c0a843e2847683.ts"
+            }
         },
         {
             "type": "sync",
@@ -457,7 +473,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/prtg-classic/syncs/sync-reports/3b73b7f63aae2d5e1d3ef954cac61383e0161e4830d9d17556e80b5e96f156fa.cjs",
+                "ts": "templates-zero/prtg-classic/syncs/sync-reports/3b73b7f63aae2d5e1d3ef954cac61383e0161e4830d9d17556e80b5e96f156fa.ts"
+            }
         },
         {
             "type": "sync",
@@ -543,7 +563,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/prtg-classic/syncs/sync-sensors/2be5deb10f8826d79336d7539ad675d021c469fcf28e499f28282e74bd0cffc3.cjs",
+                "ts": "templates-zero/prtg-classic/syncs/sync-sensors/2be5deb10f8826d79336d7539ad675d021c469fcf28e499f28282e74bd0cffc3.ts"
+            }
         },
         {
             "type": "sync",
@@ -622,7 +646,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/prtg-classic/syncs/sync-tickets/780412a7d93f6b7e45b2f6e4feed6745c0380272a0aa3e08b1306748d9b18af0.cjs",
+                "ts": "templates-zero/prtg-classic/syncs/sync-tickets/780412a7d93f6b7e45b2f6e4feed6745c0380272a0aa3e08b1306748d9b18af0.ts"
+            }
         }
     ],
     "onEventScripts": {

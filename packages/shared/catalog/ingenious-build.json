@@ -8994,7 +8994,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/ingenious-build/syncs/budgets/63abdcf327620e3128627eac555ff40f2ad779122c9c90a36cfd08f18d212e88.cjs",
+                "ts": "templates-zero/ingenious-build/syncs/budgets/63abdcf327620e3128627eac555ff40f2ad779122c9c90a36cfd08f18d212e88.ts"
+            }
         },
         {
             "type": "sync",
@@ -9250,7 +9254,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/ingenious-build/syncs/buildings/9e734855f21a7a7d36a83b4f50b95bde3b9867572d9302575e3aaca331991931.cjs",
+                "ts": "templates-zero/ingenious-build/syncs/buildings/9e734855f21a7a7d36a83b4f50b95bde3b9867572d9302575e3aaca331991931.ts"
+            }
         },
         {
             "type": "sync",
@@ -9357,7 +9365,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/ingenious-build/syncs/companies/39fc6340f2d8a8f3920132528a53fc83048f8999736b1a5bc6a3c6b849d51c67.cjs",
+                "ts": "templates-zero/ingenious-build/syncs/companies/39fc6340f2d8a8f3920132528a53fc83048f8999736b1a5bc6a3c6b849d51c67.ts"
+            }
         },
         {
             "type": "sync",
@@ -9441,7 +9453,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/ingenious-build/syncs/contacts/58ab597fbffe0e1b6076cb304655604ad268fae2b305e27f755a62981bb5352c.cjs",
+                "ts": "templates-zero/ingenious-build/syncs/contacts/58ab597fbffe0e1b6076cb304655604ad268fae2b305e27f755a62981bb5352c.ts"
+            }
         },
         {
             "type": "sync",
@@ -9582,7 +9598,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/ingenious-build/syncs/contracted_invoices/7752f99ba3056b6b559f235041506c562a3d012f3704dbd03e2487835b8632bd.cjs",
+                "ts": "templates-zero/ingenious-build/syncs/contracted_invoices/7752f99ba3056b6b559f235041506c562a3d012f3704dbd03e2487835b8632bd.ts"
+            }
         },
         {
             "type": "sync",
@@ -9805,7 +9825,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/ingenious-build/syncs/contracts/732f3f6c8069d6fd1ecfacaf8c0e4ee86253a2e3f14da52a08316244d385ae43.cjs",
+                "ts": "templates-zero/ingenious-build/syncs/contracts/732f3f6c8069d6fd1ecfacaf8c0e4ee86253a2e3f14da52a08316244d385ae43.ts"
+            }
         },
         {
             "type": "sync",
@@ -9902,7 +9926,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/ingenious-build/syncs/daily_logs/fc8e6cdf561022e09a2aec98d842d24a2a3985109fd92ebee5268e9918f00671.cjs",
+                "ts": "templates-zero/ingenious-build/syncs/daily_logs/fc8e6cdf561022e09a2aec98d842d24a2a3985109fd92ebee5268e9918f00671.ts"
+            }
         },
         {
             "type": "sync",
@@ -10036,7 +10064,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/ingenious-build/syncs/employees/6e116812a191aebb2abd6194cceb193fec34e2ec8302ec48e56e30b7f4aba5f4.cjs",
+                "ts": "templates-zero/ingenious-build/syncs/employees/6e116812a191aebb2abd6194cceb193fec34e2ec8302ec48e56e30b7f4aba5f4.ts"
+            }
         },
         {
             "type": "sync",
@@ -10166,7 +10198,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/ingenious-build/syncs/projects/4369d1930827a1cae523e059058c9a75ab4ecb8a89f6feee42a45f6420086014.cjs",
+                "ts": "templates-zero/ingenious-build/syncs/projects/4369d1930827a1cae523e059058c9a75ab4ecb8a89f6feee42a45f6420086014.ts"
+            }
         },
         {
             "type": "sync",
@@ -10290,7 +10326,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/ingenious-build/syncs/punch_items/7440bc15990a97bb4c9afcb920b117d1baf602f4d3075bb54acbb96f4a65940d.cjs",
+                "ts": "templates-zero/ingenious-build/syncs/punch_items/7440bc15990a97bb4c9afcb920b117d1baf602f4d3075bb54acbb96f4a65940d.ts"
+            }
         },
         {
             "type": "sync",
@@ -10420,7 +10460,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/ingenious-build/syncs/rfis/848823cdf437f1bfaebc507604dc96b4863e754d3434f2b7eef3df01139fdf5d.cjs",
+                "ts": "templates-zero/ingenious-build/syncs/rfis/848823cdf437f1bfaebc507604dc96b4863e754d3434f2b7eef3df01139fdf5d.ts"
+            }
         },
         {
             "type": "sync",
@@ -10525,7 +10569,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/ingenious-build/syncs/submittals/dd81a457f9e10406b8d232ae56838c08884a7ec094ab45a8c11ce1110b8ea6ff.cjs",
+                "ts": "templates-zero/ingenious-build/syncs/submittals/dd81a457f9e10406b8d232ae56838c08884a7ec094ab45a8c11ce1110b8ea6ff.ts"
+            }
         }
     ],
     "onEventScripts": {

@@ -4825,7 +4825,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/constant-contact/syncs/campaigns/2ca7caf4f9a7ac9749ce69acb1f2835729274c29a843d37b07a409eccbdc0c12.cjs",
+                "ts": "templates-zero/constant-contact/syncs/campaigns/2ca7caf4f9a7ac9749ce69acb1f2835729274c29a843d37b07a409eccbdc0c12.ts"
+            }
         },
         {
             "type": "sync",
@@ -4891,7 +4895,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/constant-contact/syncs/contact-lists/526e7a5addacf49ab4b154abc7272712894417ab1d83270b3bb317756fe7bb08.cjs",
+                "ts": "templates-zero/constant-contact/syncs/contact-lists/526e7a5addacf49ab4b154abc7272712894417ab1d83270b3bb317756fe7bb08.ts"
+            }
         },
         {
             "type": "sync",
@@ -5168,7 +5176,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/constant-contact/syncs/contacts/335ffe9d97ac60f3b5d251f012ab6bc911a24fef79a5f5ce458d6287e52ddebb.cjs",
+                "ts": "templates-zero/constant-contact/syncs/contacts/335ffe9d97ac60f3b5d251f012ab6bc911a24fef79a5f5ce458d6287e52ddebb.ts"
+            }
         },
         {
             "type": "sync",
@@ -5243,7 +5255,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/constant-contact/syncs/custom-fields/d2766ff43c66f132c094d39cc256e2b193ab7bb14742ef8bfc7685b9ed2ff5aa.cjs",
+                "ts": "templates-zero/constant-contact/syncs/custom-fields/d2766ff43c66f132c094d39cc256e2b193ab7bb14742ef8bfc7685b9ed2ff5aa.ts"
+            }
         },
         {
             "type": "sync",
@@ -5299,7 +5315,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/constant-contact/syncs/tags/c17fd9a1a1e43a344c9fa5a986d7f66b39624a98e2bd1d54577305bef0207c29.cjs",
+                "ts": "templates-zero/constant-contact/syncs/tags/c17fd9a1a1e43a344c9fa5a986d7f66b39624a98e2bd1d54577305bef0207c29.ts"
+            }
         }
     ],
     "onEventScripts": {

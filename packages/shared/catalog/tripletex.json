@@ -7497,7 +7497,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/tripletex/syncs/contacts/83f494c6810c617e6645d84bc8518c8240044a4c3e1047bfaaca156784c3e1f3.cjs",
+                "ts": "templates-zero/tripletex/syncs/contacts/83f494c6810c617e6645d84bc8518c8240044a4c3e1047bfaaca156784c3e1f3.ts"
+            }
         },
         {
             "type": "sync",
@@ -7573,7 +7577,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/tripletex/syncs/customers/2210e61d0b1d4286566c10f8e015d7b0e3ac6798b756beda6d7c63e038501b20.cjs",
+                "ts": "templates-zero/tripletex/syncs/customers/2210e61d0b1d4286566c10f8e015d7b0e3ac6798b756beda6d7c63e038501b20.ts"
+            }
         },
         {
             "type": "sync",
@@ -7666,7 +7674,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/tripletex/syncs/employees/5270d712103d97d72d80271133e9d0bd14aefcece3cf117f1d83de109d347fcc.cjs",
+                "ts": "templates-zero/tripletex/syncs/employees/5270d712103d97d72d80271133e9d0bd14aefcece3cf117f1d83de109d347fcc.ts"
+            }
         },
         {
             "type": "sync",
@@ -7779,7 +7791,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/tripletex/syncs/invoices/db531a6f523b22bc7065d4b36aeaf1443b0b85fe020bb8b284e85a028a1dcd4d.cjs",
+                "ts": "templates-zero/tripletex/syncs/invoices/db531a6f523b22bc7065d4b36aeaf1443b0b85fe020bb8b284e85a028a1dcd4d.ts"
+            }
         },
         {
             "type": "sync",
@@ -7858,7 +7874,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/tripletex/syncs/ledger-accounts/76bac1111fa8997fd21042e7d0ad7e8951ba0b0024ed056c8e5e3871a088a07b.cjs",
+                "ts": "templates-zero/tripletex/syncs/ledger-accounts/76bac1111fa8997fd21042e7d0ad7e8951ba0b0024ed056c8e5e3871a088a07b.ts"
+            }
         },
         {
             "type": "sync",
@@ -7934,7 +7954,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/tripletex/syncs/orders/403a6caf17b42f1544471651abc9b75b103542a9c97aa8c80f1bd54ad1cb3255.cjs",
+                "ts": "templates-zero/tripletex/syncs/orders/403a6caf17b42f1544471651abc9b75b103542a9c97aa8c80f1bd54ad1cb3255.ts"
+            }
         },
         {
             "type": "sync",
@@ -7994,7 +8018,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/tripletex/syncs/products/7bc132cd54e74e40a3787cd70d306cac529d6ce109ec99ff12d10d02d0467076.cjs",
+                "ts": "templates-zero/tripletex/syncs/products/7bc132cd54e74e40a3787cd70d306cac529d6ce109ec99ff12d10d02d0467076.ts"
+            }
         },
         {
             "type": "sync",
@@ -8077,7 +8105,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/tripletex/syncs/projects/fd90aa1bd862852af71ea3ba758a3c263f97ab7b6a5ff6a2eeb943437fffc934.cjs",
+                "ts": "templates-zero/tripletex/syncs/projects/fd90aa1bd862852af71ea3ba758a3c263f97ab7b6a5ff6a2eeb943437fffc934.ts"
+            }
         },
         {
             "type": "sync",
@@ -8153,7 +8185,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/tripletex/syncs/suppliers/fe8ecbee3a99a9e8377e11529378250a756e93fd74d0c52e49ba34c21545b957.cjs",
+                "ts": "templates-zero/tripletex/syncs/suppliers/fe8ecbee3a99a9e8377e11529378250a756e93fd74d0c52e49ba34c21545b957.ts"
+            }
         }
     ],
     "onEventScripts": {

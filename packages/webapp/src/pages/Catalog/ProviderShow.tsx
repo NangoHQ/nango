@@ -1,4 +1,4 @@
-import { ArrowUpRight, Zap } from 'lucide-react';
+import { AppWindow, ArrowUpRight, IdCard, KeyRound, ListChecks, Settings2, Zap } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { Helmet } from 'react-helmet';
 import { useNavigate, useParams } from 'react-router-dom';
@@ -17,11 +17,20 @@ import { useProviders } from '@/hooks/useProviders';
 import { useToast } from '@/hooks/useToast';
 import DashboardLayout from '@/layout/DashboardLayout';
 import { TryInPlaygroundButton } from '@/pages/AgentPlayground/components/TryInPlaygroundButton';
+import { useForwardGettingStarted } from '@/pages/GettingStarted/returnToGettingStarted';
 import { useStore } from '@/store';
 import { getDisplayName } from '../Integrations/utils';
 import PageNotFound from '../PageNotFound';
 import { trackSetupButtonClick } from './analytics';
-import { getCategoryLabel, getOneClickSetupBody, getVisibleCategories, hasCustomSetup, isMcp } from './catalog.utils';
+import {
+    getCategoryLabel,
+    getCustomSetupDescription,
+    getCustomSetupLabel,
+    getOneClickSetupBody,
+    getVisibleCategories,
+    hasCustomSetup,
+    isMcp
+} from './catalog.utils';
 import { CatalogFunctions } from './components/CatalogFunctions';
 import { CatalogLogo } from './components/CatalogLogo';
 import { ProviderCallout } from './components/ProviderCallout';
@@ -40,6 +49,7 @@ export const CatalogProviderShow: React.FC = () => {
     const { data: templatesData, isPending: templatesPending, error: templatesError } = useGetProviderTemplates({ env, provider: providerName });
     const { mutateAsync: postIntegration } = usePostIntegration(env);
     const navigate = useNavigate();
+    const forwardGettingStarted = useForwardGettingStarted();
     const { toast } = useToast();
     const [settingUp, setSettingUp] = useState(false);
 
@@ -50,6 +60,9 @@ export const CatalogProviderShow: React.FC = () => {
                 ? null
                 : (integrationsData?.data ?? []).filter((integration) => integration.provider === providerName).map((integration) => integration.unique_key),
         [integrationsPending, integrationsData, providerName]
+    );
+    const hasNangoManagedIntegration = (integrationsData?.data ?? []).some(
+        (integration) => integration.provider === providerName && integration.shared_credentials_id !== null
     );
 
     if (error && !providersData) {
@@ -114,12 +127,17 @@ export const CatalogProviderShow: React.FC = () => {
                                 </DropdownMenuTrigger>
                                 <DropdownMenuContent align="end">
                                     <DropdownMenuItem
+                                        className="max-w-72 items-start"
                                         onSelect={() => {
                                             trackSetupButtonClick(provider.name, source, 'advanced');
-                                            void navigate(`/${env}/catalog/${provider.name}/add`);
+                                            void navigate(`/${env}/catalog/${provider.name}/add?app=custom`, { state: forwardGettingStarted });
                                         }}
                                     >
-                                        Advanced…
+                                        <CustomSetupIcon authMode={provider.authMode} />
+                                        <span className="flex flex-col gap-0.5">
+                                            {getCustomSetupLabel(provider)}
+                                            <span className="type-text-regular-xs text-text-muted">{getCustomSetupDescription(provider)}</span>
+                                        </span>
                                     </DropdownMenuItem>
                                 </DropdownMenuContent>
                             </DropdownMenu>
@@ -134,6 +152,7 @@ export const CatalogProviderShow: React.FC = () => {
                 ) : (
                     <ButtonLink
                         to={`/${env}/catalog/${provider.name}/add`}
+                        state={forwardGettingStarted}
                         variant="primary"
                         size={size}
                         disabled={!allowed}
@@ -149,7 +168,7 @@ export const CatalogProviderShow: React.FC = () => {
     const categories = getVisibleCategories(provider);
 
     return (
-        <DashboardLayout hasPageHeading breadcrumbLabel={provider.displayName} className="flex flex-col gap-6">
+        <DashboardLayout hasPageHeading breadcrumbLabel={provider.displayName} className="flex h-full flex-col gap-6">
             <Helmet>
                 <title>{provider.displayName} - Catalog - Nango</title>
             </Helmet>
@@ -184,7 +203,15 @@ export const CatalogProviderShow: React.FC = () => {
                 </div>
             </header>
 
-            <ProviderCallout state={calloutState} displayName={provider.displayName} provider={provider.name} env={env} canAddAnother={canSetUp} />
+            <ProviderCallout
+                state={calloutState}
+                displayName={provider.displayName}
+                provider={provider.name}
+                env={env}
+                canAddAnother={canSetUp}
+                linkState={forwardGettingStarted}
+                addAnotherCustom={hasNangoManagedIntegration && hasCustomSetup(provider)}
+            />
 
             {templatesPending ? (
                 <Skeleton className="h-24 w-full" />
@@ -205,6 +232,22 @@ export const CatalogProviderShow: React.FC = () => {
     );
 };
 
+const CustomSetupIcon: React.FC<{ authMode: ApiProviderListItem['authMode'] }> = ({ authMode }) => {
+    switch (authMode) {
+        case 'OAUTH1':
+        case 'OAUTH2':
+            return <KeyRound className="mt-0.5" />;
+        case 'APP':
+            return <AppWindow className="mt-0.5" />;
+        case 'MCP_OAUTH2':
+            return <ListChecks className="mt-0.5" />;
+        case 'MCP_OAUTH2_GENERIC':
+            return <IdCard className="mt-0.5" />;
+        default:
+            return <Settings2 className="mt-0.5" />;
+    }
+};
+
 function getCalloutState(provider: ApiProviderListItem, configuredIntegrationIds: string[] | null): ProviderCalloutState {
     const { instantSetup } = provider;
     if (configuredIntegrationIds === null) {
@@ -215,7 +258,7 @@ function getCalloutState(provider: ApiProviderListItem, configuredIntegrationIds
         return { kind: 'configured', integrationIds: configuredIntegrationIds };
     }
     if (instantSetup === 'nango-managed-app') {
-        return { kind: 'instant-managed' };
+        return { kind: 'instant-managed', authMode: provider.authMode };
     }
     if (instantSetup === 'no-dev-app') {
         if (provider.authMode === 'MCP_OAUTH2') {

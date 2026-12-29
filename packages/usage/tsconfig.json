@@ -12,6 +12,9 @@
             "path": "../clickhouse-migrations"
         },
         {
+            "path": "../feature-flags"
+        },
+        {
             "path": "../utils"
         },
         {

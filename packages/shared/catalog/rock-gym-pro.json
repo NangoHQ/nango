@@ -98,7 +98,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/rock-gym-pro/syncs/sync-bookings/cfdb37469aa21410f6c4eedb8740a22628e9172d4a08250ce4e0f51665b39739.cjs",
+                "ts": "templates-zero/rock-gym-pro/syncs/sync-bookings/cfdb37469aa21410f6c4eedb8740a22628e9172d4a08250ce4e0f51665b39739.ts"
+            }
         },
         {
             "type": "sync",
@@ -189,7 +193,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/rock-gym-pro/syncs/sync-checkins/754a3c3b94f2b53e6381626c2fa556a0d13383bd1bc539f0dac23167d27080d8.cjs",
+                "ts": "templates-zero/rock-gym-pro/syncs/sync-checkins/754a3c3b94f2b53e6381626c2fa556a0d13383bd1bc539f0dac23167d27080d8.ts"
+            }
         },
         {
             "type": "sync",
@@ -304,7 +312,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/rock-gym-pro/syncs/sync-customers/cadf118532b44108809ecdfd96f29f33d984d04fbf6bda0f980a5528421165ac.cjs",
+                "ts": "templates-zero/rock-gym-pro/syncs/sync-customers/cadf118532b44108809ecdfd96f29f33d984d04fbf6bda0f980a5528421165ac.ts"
+            }
         },
         {
             "type": "sync",
@@ -393,7 +405,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/rock-gym-pro/syncs/sync-daily-numbers/0091df7f0b8a05ae6901cefbd319240f2be9bb695e88af9f391957d5026ab9c6.cjs",
+                "ts": "templates-zero/rock-gym-pro/syncs/sync-daily-numbers/0091df7f0b8a05ae6901cefbd319240f2be9bb695e88af9f391957d5026ab9c6.ts"
+            }
         },
         {
             "type": "sync",
@@ -461,7 +477,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/rock-gym-pro/syncs/sync-event-widgets/fff777f9b9adfa77d52544a2c6a05b2318642f65917ffef88b396bdca1c5af9f.cjs",
+                "ts": "templates-zero/rock-gym-pro/syncs/sync-event-widgets/fff777f9b9adfa77d52544a2c6a05b2318642f65917ffef88b396bdca1c5af9f.ts"
+            }
         },
         {
             "type": "sync",
@@ -509,7 +529,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/rock-gym-pro/syncs/sync-facilities/9f5c3dd3af25c365c346395c05909b76fbf60635c5bb68ae6ab4ad3baa716379.cjs",
+                "ts": "templates-zero/rock-gym-pro/syncs/sync-facilities/9f5c3dd3af25c365c346395c05909b76fbf60635c5bb68ae6ab4ad3baa716379.ts"
+            }
         },
         {
             "type": "sync",
@@ -640,7 +664,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/rock-gym-pro/syncs/sync-invoices/faf8996a9992c9ec930fb51fd18d4e9c4ee69435d34c7015faa111c603d0dd50.cjs",
+                "ts": "templates-zero/rock-gym-pro/syncs/sync-invoices/faf8996a9992c9ec930fb51fd18d4e9c4ee69435d34c7015faa111c603d0dd50.ts"
+            }
         },
         {
             "type": "sync",
@@ -716,7 +744,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/rock-gym-pro/syncs/sync-staff/401917ffb856a3deeedca0184db0d567adbd359256d2dbc6f84e9a88a6e9ae99.cjs",
+                "ts": "templates-zero/rock-gym-pro/syncs/sync-staff/401917ffb856a3deeedca0184db0d567adbd359256d2dbc6f84e9a88a6e9ae99.ts"
+            }
         },
         {
             "type": "sync",
@@ -814,7 +846,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/rock-gym-pro/syncs/sync-timeclock-entries/934643301245d012a64cdde7092a99b884d0ca25afe695923c196d1dd8263e42.cjs",
+                "ts": "templates-zero/rock-gym-pro/syncs/sync-timeclock-entries/934643301245d012a64cdde7092a99b884d0ca25afe695923c196d1dd8263e42.ts"
+            }
         }
     ],
     "onEventScripts": {

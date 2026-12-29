@@ -1,5 +1,6 @@
 /// <reference types="vite/client" />
 
+import type { AwsWafIntegration } from '../utils/awsWaf';
 import type { WindowEnv } from '@nangohq/types';
 
 export {};
@@ -25,5 +26,8 @@ declare global {
         YT: {
             Player: Player;
         };
+
+        AwsWafIntegration?: AwsWafIntegration;
+        awsWafCookieDomainList?: string[];
     }
 }

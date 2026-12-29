@@ -1,3 +1,27 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `add-user-group-to-product-profiles` | Associate a user group with up to ten product profiles so all its members gain the related entitlements. | [Tool](/guides/tools/customize-tools) |
+| `add-user-to-groups` | Add one user to up to ten user groups, product profiles, or supported administrative/developer groups, granting the associated access. | [Tool](/guides/tools/customize-tools) |
+| `add-user-to-organization` | Add a user with an existing Adobe ID to the connected organization, optionally assigning groups or product profiles. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-product-profile-memberships` | Apply bounded user, user-group, and profile-administrator membership deltas to one product profile by product/configuration IDs through the deprecated native profile endpoint. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-user-groups` | Partially update up to ten existing user groups, including metadata, user membership, and product-profile associations, in one native action request. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-users` | Partially update metadata and selected memberships for up to ten existing users in one native action request. | [Tool](/guides/tools/customize-tools) |
+| `create-user` | Create an organization-managed Enterprise ID or Federated ID, optionally assigning up to ten groups or profiles in the same user command. | [Tool](/guides/tools/customize-tools) |
+| `create-user-group` | Create a user group, with an explicit policy for a group whose name already exists. | [Tool](/guides/tools/customize-tools) |
+| `delete-user-group` | Delete an existing user group. Group-based access may be lost; this does not delete the users' accounts. | [Tool](/guides/tools/customize-tools) |
+| `get-product-profile` | Get one product profile's counts, quota value, and associated group identifiers using the deprecated profile detail API. | [Tool](/guides/tools/customize-tools) |
+| `get-user` | Get a user's organization details, memberships, and administrative-group memberships by email or federated login. | [Tool](/guides/tools/customize-tools) |
+| `get-user-group` | Get one user group's details, including read-only status and administrator counts when returned, through the deprecated detail API. | [Tool](/guides/tools/customize-tools) |
+| `list-group-users` | Return one page of users in a user group, product profile, or administrative group. Supports exact group-name lookup and a legacy user-group-ID lookup. | [Tool](/guides/tools/customize-tools) |
+| `list-groups` | List one page of user groups, product profiles, and administrative groups in the connected organization. | [Tool](/guides/tools/customize-tools) |
+| `list-product-profile-users` | List users associated with a product-profile configuration ID through the deprecated profile users API. | [Tool](/guides/tools/customize-tools) |
+| `list-products` | List one page of organization products with license and profile counts using Adobe's deprecated product directory. | [Tool](/guides/tools/customize-tools) |
+| `list-user-groups` | List one page of user groups, including read-only status and administrator-group details when available. Uses Adobe's deprecated user-group detail API. | [Tool](/guides/tools/customize-tools) |
+| `list-users` | Return one provider-sized page of organization users, optionally restricted to a trusted domain. | [Tool](/guides/tools/customize-tools) |
+| `remove-user-from-groups` | Remove one user's selected group/profile/administrative memberships, or all memberships that UMAPI is allowed to remove, without deleting the account or organization association. | [Tool](/guides/tools/customize-tools) |
+| `remove-user-from-organization` | Remove a user's organization membership and associated group/profile entitlements. Optionally permanently delete an organization-owned account and its assets; user-owned Adobe IDs are never deleted. | [Tool](/guides/tools/customize-tools) |
+| `remove-user-group-from-product-profiles` | Remove a user group's associations with up to ten product profiles, revoking access derived from those associations while preserving independent access. | [Tool](/guides/tools/customize-tools) |
+| `update-user` | Partially update Adobe-stored metadata for an organization-managed Enterprise or Federated user. Personal Adobe IDs cannot be edited. | [Tool](/guides/tools/customize-tools) |
+| `update-user-group` | Partially update a user group's name or description without changing its membership lists. | [Tool](/guides/tools/customize-tools) |

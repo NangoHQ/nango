@@ -125,7 +125,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/wejam/syncs/sync-mission-assignments/b479e5b25f92e1bdbf8c23a1614816ad5752166932c04948634e445278944140.cjs",
+                "ts": "templates-zero/wejam/syncs/sync-mission-assignments/b479e5b25f92e1bdbf8c23a1614816ad5752166932c04948634e445278944140.ts"
+            }
         },
         {
             "type": "sync",
@@ -185,7 +189,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/wejam/syncs/sync-missions/68be115a6698257340487cd7aafbeef4bf935c772488997b759e2e7564a24917.cjs",
+                "ts": "templates-zero/wejam/syncs/sync-missions/68be115a6698257340487cd7aafbeef4bf935c772488997b759e2e7564a24917.ts"
+            }
         },
         {
             "type": "sync",
@@ -352,7 +360,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/wejam/syncs/sync-real-call-sessions/9e696ef5218d673cca147df6e8d40f15768bf32c0dacbb801f510aa8c30b0a4b.cjs",
+                "ts": "templates-zero/wejam/syncs/sync-real-call-sessions/9e696ef5218d673cca147df6e8d40f15768bf32c0dacbb801f510aa8c30b0a4b.ts"
+            }
         },
         {
             "type": "sync",
@@ -412,7 +424,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/wejam/syncs/sync-scorecards/301f6220340d72011e9b49fa8582be481b36ada1a3a6c0c76758e95c646a0b85.cjs",
+                "ts": "templates-zero/wejam/syncs/sync-scorecards/301f6220340d72011e9b49fa8582be481b36ada1a3a6c0c76758e95c646a0b85.ts"
+            }
         },
         {
             "type": "sync",
@@ -579,7 +595,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/wejam/syncs/sync-sessions/a7ffaa7323a55412bf23b0a4de3af24489789549c3acbf792204716b2bcad914.cjs",
+                "ts": "templates-zero/wejam/syncs/sync-sessions/a7ffaa7323a55412bf23b0a4de3af24489789549c3acbf792204716b2bcad914.ts"
+            }
         },
         {
             "type": "sync",
@@ -656,7 +676,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/wejam/syncs/sync-sprints/5a93274e95442c9aa581c7b30b0806422e112455cd976e0acb677df73fc43083.cjs",
+                "ts": "templates-zero/wejam/syncs/sync-sprints/5a93274e95442c9aa581c7b30b0806422e112455cd976e0acb677df73fc43083.ts"
+            }
         },
         {
             "type": "sync",
@@ -702,7 +726,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/wejam/syncs/sync-teams/4bfab1fce7c76628734da55f0b14985abf2f24131387bef6d447e7238eba75ac.cjs",
+                "ts": "templates-zero/wejam/syncs/sync-teams/4bfab1fce7c76628734da55f0b14985abf2f24131387bef6d447e7238eba75ac.ts"
+            }
         },
         {
             "type": "sync",
@@ -836,7 +864,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/wejam/syncs/sync-track-assignments/c421239a09059787b0b991c4e14c7ce3aacb0c4b3435cbc6108729408016ae49.cjs",
+                "ts": "templates-zero/wejam/syncs/sync-track-assignments/c421239a09059787b0b991c4e14c7ce3aacb0c4b3435cbc6108729408016ae49.ts"
+            }
         },
         {
             "type": "sync",
@@ -901,7 +933,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/wejam/syncs/sync-tracks/89c1f6b7d30dc070930f8ba7d56128b36c418473d221d02908ad4122db20d85e.cjs",
+                "ts": "templates-zero/wejam/syncs/sync-tracks/89c1f6b7d30dc070930f8ba7d56128b36c418473d221d02908ad4122db20d85e.ts"
+            }
         },
         {
             "type": "sync",
@@ -988,7 +1024,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/wejam/syncs/sync-users/cb16a1d9f96321bca9673ec22c6a5d5e1998f5305ac52c2854ea7d1ff0fc875e.cjs",
+                "ts": "templates-zero/wejam/syncs/sync-users/cb16a1d9f96321bca9673ec22c6a5d5e1998f5305ac52c2854ea7d1ff0fc875e.ts"
+            }
         }
     ],
     "onEventScripts": {

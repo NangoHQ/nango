@@ -230,7 +230,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/hibob-service-user/syncs/employees/70573a111dd3be1b1001cec77a58ab8fac69f98d61b2ec9f19b6f19ef4236d3c.cjs",
+                "ts": "templates-zero/hibob-service-user/syncs/employees/70573a111dd3be1b1001cec77a58ab8fac69f98d61b2ec9f19b6f19ef4236d3c.ts"
+            }
         },
         {
             "type": "sync",
@@ -585,7 +589,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/hibob-service-user/syncs/unified-employees/3515592119ccbd82dfd9caa94616a1b46d0a0d0606ec5c88f11ae56dd7ca062e.cjs",
+                "ts": "templates-zero/hibob-service-user/syncs/unified-employees/3515592119ccbd82dfd9caa94616a1b46d0a0d0606ec5c88f11ae56dd7ca062e.ts"
+            }
         }
     ],
     "onEventScripts": {

@@ -68,7 +68,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/razorpay/syncs/sync-add-ons/f2c33ce2b677dee577c97b9e4f449e24ef41171bf5a97e2435ff290fb3a8628f.cjs",
+                "ts": "templates-zero/razorpay/syncs/sync-add-ons/f2c33ce2b677dee577c97b9e4f449e24ef41171bf5a97e2435ff290fb3a8628f.ts"
+            }
         },
         {
             "type": "sync",
@@ -147,7 +151,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/razorpay/syncs/sync-banking-balances/9d36cd308f7613e768b272e43f47cf098110c110d2cc267699555d6713236a5e.cjs",
+                "ts": "templates-zero/razorpay/syncs/sync-banking-balances/9d36cd308f7613e768b272e43f47cf098110c110d2cc267699555d6713236a5e.ts"
+            }
         },
         {
             "type": "sync",
@@ -249,7 +257,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/razorpay/syncs/sync-contacts/0e428ffa833b9613c1e271b3f921681a114a47f8ddaeecd73e597d8acaab8764.cjs",
+                "ts": "templates-zero/razorpay/syncs/sync-contacts/0e428ffa833b9613c1e271b3f921681a114a47f8ddaeecd73e597d8acaab8764.ts"
+            }
         },
         {
             "type": "sync",
@@ -491,7 +503,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/razorpay/syncs/sync-customer-tokens/58a2a0fbde0eb2c364b287f47fb09cd898e2544f818f011ee0fab9de14c39c8f.cjs",
+                "ts": "templates-zero/razorpay/syncs/sync-customer-tokens/58a2a0fbde0eb2c364b287f47fb09cd898e2544f818f011ee0fab9de14c39c8f.ts"
+            }
         },
         {
             "type": "sync",
@@ -589,7 +605,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/razorpay/syncs/sync-customer-wallet-transactions/e2c3e047259591c525c891a56ad904fca76f67acb8c3c1caa91097a016f864c7.cjs",
+                "ts": "templates-zero/razorpay/syncs/sync-customer-wallet-transactions/e2c3e047259591c525c891a56ad904fca76f67acb8c3c1caa91097a016f864c7.ts"
+            }
         },
         {
             "type": "sync",
@@ -674,7 +694,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/razorpay/syncs/sync-customers/412a9613838f92d88f32797c0637e4f0b9fe067f1197bf036dc3fb9adca4a0b0.cjs",
+                "ts": "templates-zero/razorpay/syncs/sync-customers/412a9613838f92d88f32797c0637e4f0b9fe067f1197bf036dc3fb9adca4a0b0.ts"
+            }
         },
         {
             "type": "sync",
@@ -821,7 +845,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/razorpay/syncs/sync-disputes/f2597d318800f11a846f5c7d1b6a878bba2371e933ea5f8b748072110b54a143.cjs",
+                "ts": "templates-zero/razorpay/syncs/sync-disputes/f2597d318800f11a846f5c7d1b6a878bba2371e933ea5f8b748072110b54a143.ts"
+            }
         },
         {
             "type": "sync",
@@ -981,7 +1009,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/razorpay/syncs/sync-fund-accounts/03a5f7d443fd9c52276cb47b1741d6ae505afb5f6d63a93b257f1134a10fdf52.cjs",
+                "ts": "templates-zero/razorpay/syncs/sync-fund-accounts/03a5f7d443fd9c52276cb47b1741d6ae505afb5f6d63a93b257f1134a10fdf52.ts"
+            }
         },
         {
             "type": "sync",
@@ -1185,7 +1217,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/razorpay/syncs/sync-instant-settlements/84da8465c49bfa6f7b1b820aea1729eb11e441744b33f44537ca46f155edc35c.cjs",
+                "ts": "templates-zero/razorpay/syncs/sync-instant-settlements/84da8465c49bfa6f7b1b820aea1729eb11e441744b33f44537ca46f155edc35c.ts"
+            }
         },
         {
             "type": "sync",
@@ -1496,7 +1532,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/razorpay/syncs/sync-invoices/792284e6672dc48ccc90376fb14db5aa4f20aafeea9868b3d8b9f63f2ba90abd.cjs",
+                "ts": "templates-zero/razorpay/syncs/sync-invoices/792284e6672dc48ccc90376fb14db5aa4f20aafeea9868b3d8b9f63f2ba90abd.ts"
+            }
         },
         {
             "type": "sync",
@@ -1576,7 +1616,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/razorpay/syncs/sync-items/198d129a9775235a726a53504446b983ee38e494ac816b0371e1db9a09d9f073.cjs",
+                "ts": "templates-zero/razorpay/syncs/sync-items/198d129a9775235a726a53504446b983ee38e494ac816b0371e1db9a09d9f073.ts"
+            }
         },
         {
             "type": "sync",
@@ -1676,7 +1720,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/razorpay/syncs/sync-offers/a00c589d8a7c28164248cf34df4a9cb2f7d5b0de2564466366b8a7b3dd8f9cc8.cjs",
+                "ts": "templates-zero/razorpay/syncs/sync-offers/a00c589d8a7c28164248cf34df4a9cb2f7d5b0de2564466366b8a7b3dd8f9cc8.ts"
+            }
         },
         {
             "type": "sync",
@@ -1794,7 +1842,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/razorpay/syncs/sync-orders/fafa964ca995413778111508fa4473af390f0ffbf6329218b1ea1ccfc0cca2f0.cjs",
+                "ts": "templates-zero/razorpay/syncs/sync-orders/fafa964ca995413778111508fa4473af390f0ffbf6329218b1ea1ccfc0cca2f0.ts"
+            }
         },
         {
             "type": "sync",
@@ -1933,7 +1985,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/razorpay/syncs/sync-payment-downtimes/214907a3b43ba5c1f40ed9a3b971589cba6ee3a045e1c0cb2ea9472427a13265.cjs",
+                "ts": "templates-zero/razorpay/syncs/sync-payment-downtimes/214907a3b43ba5c1f40ed9a3b971589cba6ee3a045e1c0cb2ea9472427a13265.ts"
+            }
         },
         {
             "type": "sync",
@@ -2211,7 +2267,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/razorpay/syncs/sync-payment-links/bf8bb94b755b134bda733bf1b86ccc2160522308fcf36a3232cc5a4bacd8c4e4.cjs",
+                "ts": "templates-zero/razorpay/syncs/sync-payment-links/bf8bb94b755b134bda733bf1b86ccc2160522308fcf36a3232cc5a4bacd8c4e4.ts"
+            }
         },
         {
             "type": "sync",
@@ -2464,7 +2524,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/razorpay/syncs/sync-payments/72d0525431e8c8543624f5afabd674e5d136cb1f14d97d2fc9a1d3a9c18e35d6.cjs",
+                "ts": "templates-zero/razorpay/syncs/sync-payments/72d0525431e8c8543624f5afabd674e5d136cb1f14d97d2fc9a1d3a9c18e35d6.ts"
+            }
         },
         {
             "type": "sync",
@@ -2647,7 +2711,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/razorpay/syncs/sync-payout-links/2d95b22787b211afc8c508d4ac6859fb7e34681ead4a9bb175db182352c142c5.cjs",
+                "ts": "templates-zero/razorpay/syncs/sync-payout-links/2d95b22787b211afc8c508d4ac6859fb7e34681ead4a9bb175db182352c142c5.ts"
+            }
         },
         {
             "type": "sync",
@@ -2873,7 +2941,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/razorpay/syncs/sync-payouts/5fd4ed8b209e57abcf7704238b6bf7d5535c4de3e47a7156687cbc9fc2194686.cjs",
+                "ts": "templates-zero/razorpay/syncs/sync-payouts/5fd4ed8b209e57abcf7704238b6bf7d5535c4de3e47a7156687cbc9fc2194686.ts"
+            }
         },
         {
             "type": "sync",
@@ -2978,7 +3050,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/razorpay/syncs/sync-plans/af2d0c2e267e6e72336bfbae97dec80c368720f061fcb1ef24b9db45206fe79f.cjs",
+                "ts": "templates-zero/razorpay/syncs/sync-plans/af2d0c2e267e6e72336bfbae97dec80c368720f061fcb1ef24b9db45206fe79f.ts"
+            }
         },
         {
             "type": "sync",
@@ -3126,7 +3202,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/razorpay/syncs/sync-qr-codes/5051f3b7d5ad6f03b5d1cd99448b9ac1b70060af0363012a8d2be463c4634a29.cjs",
+                "ts": "templates-zero/razorpay/syncs/sync-qr-codes/5051f3b7d5ad6f03b5d1cd99448b9ac1b70060af0363012a8d2be463c4634a29.ts"
+            }
         },
         {
             "type": "sync",
@@ -3257,7 +3337,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/razorpay/syncs/sync-refunds/c9020a8f45ce242a1a9a37dfec085c206329534579b31ccc507c51069724416e.cjs",
+                "ts": "templates-zero/razorpay/syncs/sync-refunds/c9020a8f45ce242a1a9a37dfec085c206329534579b31ccc507c51069724416e.ts"
+            }
         },
         {
             "type": "sync",
@@ -3480,7 +3564,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/razorpay/syncs/sync-settlement-reconciliation-entries/2f1b95aea6322790b9e0bc0a23cddb38220f4d0beba982d1e20c46b517729a50.cjs",
+                "ts": "templates-zero/razorpay/syncs/sync-settlement-reconciliation-entries/2f1b95aea6322790b9e0bc0a23cddb38220f4d0beba982d1e20c46b517729a50.ts"
+            }
         },
         {
             "type": "sync",
@@ -3556,7 +3644,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/razorpay/syncs/sync-settlements/66d98cdbc586f24ecea3c9270865ddea18b695d425a2b5b23b8a9763c82e1bf7.cjs",
+                "ts": "templates-zero/razorpay/syncs/sync-settlements/66d98cdbc586f24ecea3c9270865ddea18b695d425a2b5b23b8a9763c82e1bf7.ts"
+            }
         },
         {
             "type": "sync",
@@ -3700,7 +3792,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/razorpay/syncs/sync-stakeholders/502eff43bd5c23d73b19f08cb8da57ec355265439673f0a7bf309c480ccf7e7f.cjs",
+                "ts": "templates-zero/razorpay/syncs/sync-stakeholders/502eff43bd5c23d73b19f08cb8da57ec355265439673f0a7bf309c480ccf7e7f.ts"
+            }
         },
         {
             "type": "sync",
@@ -3921,7 +4017,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/razorpay/syncs/sync-subscriptions/dc2330482dda2118ebaabbe5f95cf0b2467fd6c820a6164f1ba2e002c5a55db1.cjs",
+                "ts": "templates-zero/razorpay/syncs/sync-subscriptions/dc2330482dda2118ebaabbe5f95cf0b2467fd6c820a6164f1ba2e002c5a55db1.ts"
+            }
         },
         {
             "type": "sync",
@@ -4155,7 +4255,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/razorpay/syncs/sync-transactions/8f24c7fe858eef6b4ce23e744bcbd59f5e384b1d13f762caa71f6a18a3985907.cjs",
+                "ts": "templates-zero/razorpay/syncs/sync-transactions/8f24c7fe858eef6b4ce23e744bcbd59f5e384b1d13f762caa71f6a18a3985907.ts"
+            }
         },
         {
             "type": "sync",
@@ -4235,7 +4339,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/razorpay/syncs/sync-transfer-reversals/1b01ac0ac56f2b145e4dea934c2de2bf516dec13b6983251f05a58617b39034a.cjs",
+                "ts": "templates-zero/razorpay/syncs/sync-transfer-reversals/1b01ac0ac56f2b145e4dea934c2de2bf516dec13b6983251f05a58617b39034a.ts"
+            }
         },
         {
             "type": "sync",
@@ -4383,7 +4491,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/razorpay/syncs/sync-transfers/e8b8ef3f2d63c8ef16d77c038b8c39aa31c49d903989aa7fa5f33002b30e3d87.cjs",
+                "ts": "templates-zero/razorpay/syncs/sync-transfers/e8b8ef3f2d63c8ef16d77c038b8c39aa31c49d903989aa7fa5f33002b30e3d87.ts"
+            }
         },
         {
             "type": "sync",
@@ -4577,7 +4689,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/razorpay/syncs/sync-virtual-accounts/a637a08915d3358d74c02a581ba636d79cfd32a73e2f7ef661c36d6944e793c7.cjs",
+                "ts": "templates-zero/razorpay/syncs/sync-virtual-accounts/a637a08915d3358d74c02a581ba636d79cfd32a73e2f7ef661c36d6944e793c7.ts"
+            }
         }
     ],
     "onEventScripts": {

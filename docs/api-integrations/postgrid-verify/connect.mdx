@@ -1,0 +1,43 @@
+---
+title: 'PostGrid Verify - How do I link my account?'
+sidebarTitle: 'PostGrid Verify'
+---
+
+## Overview
+
+To authenticate with PostGrid Verify, you need:
+
+1. **Server API Key** - A PostGrid Address Verification server key that lets Nango call the Address Verification API on behalf of your account.
+
+This guide will show you how to create one.
+
+### Prerequisites
+
+- A PostGrid account with the Address Verification API. [Sign up](https://www.postgrid.com/sign-up/), choose the **Address Verification API** option, and verify your email. PostGrid provides 500 free lookups for testing.
+
+### Step 1: Create a server API key
+
+1. Log in to the [PostGrid dashboard](https://app.postgrid.com/login) and click **Developers** in the sidebar.
+
+<img src="/api-integrations/postgrid-verify/open_developers.png" alt="Developers link in the PostGrid Address Verification dashboard sidebar"/>
+
+2. Click **Create New Access Key**.
+3. Enter a **Name** (for example, `nango`) and select **Server (For Use Offline Or Server-Side)**. Public keys only work from the website origins you set, so don't use one here.
+4. Leave **Test Key** unchecked for a live key (starts with `live_sk_`). Check it for a test key (starts with `test_sk_`), which returns dummy data and uses no lookups.
+5. Click **Create**.
+
+<img src="/api-integrations/postgrid-verify/create_server_key.png" alt="Create API Key dialog in PostGrid with Server selected and the Test Key checkbox"/>
+
+6. In the **API Keys** table, click the copy icon next to the new key to copy it.
+
+<img src="/api-integrations/postgrid-verify/copy_api_key.png" alt="Copy icon next to the new key in the PostGrid API Keys table"/>
+
+### Step 2: Enter your API key in the Connect UI
+
+1. Open the form where you need to authenticate with PostGrid Verify.
+2. Enter your **Server API Key** in the designated field.
+3. Submit the form, and you should be successfully authenticated.
+
+<img src="/api-integrations/postgrid-verify/form.png" alt="PostGrid Verify connection form in Nango's Connect UI" style={{maxWidth: "450px" }}/>
+
+You are now connected to PostGrid Verify.

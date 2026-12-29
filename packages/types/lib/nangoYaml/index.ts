@@ -175,17 +175,35 @@ export interface FlowsYaml {
     integrations: Record<string, NangoYamlV2Integration & { models: NangoYamlModel }>;
 }
 
-// --- flows.zero.json is a parsed nango.yaml
-export type FlowZeroJson = NangoYamlParsedIntegration & {
+/** Paths of a catalog template's files in the templates bucket (`templates-zero/...`). */
+export interface CatalogFileLocation {
+    /** Compiled code (`.cjs`). */
+    js: string;
+    /** TypeScript source (`.ts`). */
+    ts: string;
+}
+
+/**
+ * A sync in the catalog. integration-templates uploads each version of a sync to its own path
+ * (`templates-zero/<provider>/syncs/<name>/<hash>.cjs` and `.ts`) and never overwrites it. `location` points at the
+ * version this catalog was built with, so Nango runs that code even after newer versions are uploaded.
+ */
+export interface CatalogSync extends ParsedNangoSync {
+    location: CatalogFileLocation;
+}
+
+// --- A provider's templates in the catalog (catalog/<provider>.json, written by integration-templates): a parsed nango.yaml
+export interface FlowZeroJson extends NangoYamlParsedIntegration {
+    syncs: CatalogSync[];
     functions?: CatalogFunctionManifestEntry[];
     jsonSchema?: JSONSchema7;
     sdkVersion: string;
     // Set when this integration symlinks to a canonical templates-repo folder (e.g. `quickbooks-sandbox` → `quickbooks`).
     symLinkTargetName?: string;
-};
+}
 export type FlowsZeroJson = FlowZeroJson[];
 
-// --- catalog.json: the same catalog as flows.zero.json, split per provider (written by integration-templates)
+// --- catalog.json: the catalog's index, one entry per provider (written by integration-templates)
 export interface CatalogIndexProvider {
     /** Path of the provider's definitions (a FlowZeroJson without `symLinkTargetName`), relative to catalog.json's folder. */
     file: string;

@@ -1,0 +1,56 @@
+---
+title: 'AgentMail - How do I link my account?'
+sidebarTitle: 'AgentMail'
+---
+
+## Overview
+
+To authenticate with AgentMail, you need:
+
+1. **Region** — the AgentMail API host for your organization's region.
+2. **API Key** — an AgentMail API key.
+
+This guide will show you how to get them.
+
+### Prerequisites
+
+- An AgentMail account. You can [sign up for free](https://console.agentmail.to/sign-up), no credit card required.
+
+### Step 1: Find your region
+
+Select the API host that matches your organization's region:
+
+| Region | Value to select |
+|--------|-----------------|
+| US (default) | `api.agentmail.to` |
+| EU | `api.agentmail.eu` |
+
+AgentMail runs separate US and EU environments, and EU organizations call the API at `api.agentmail.eu`. AgentMail's pricing page lists the EU region under the Enterprise plan, so unless your organization was set up in the EU, select `api.agentmail.to`. See the [Security and compliance FAQ](https://docs.agentmail.to/knowledge-base/security-compliance) for details.
+
+### Step 2: Create an API key
+
+1. Sign in to the [AgentMail Console](https://console.agentmail.to).
+2. Click **API Keys** in the left sidebar, then click **Create API Key**.
+
+<img src="/api-integrations/agent-mail/api_keys_page.png" alt="API Keys page in the AgentMail Console with the Create API Key button"/>
+
+3. Enter a name for the key, then click **Configure** to choose its scope and access. Keep **Entire organization** for a key that reaches every pod and inbox, or pick **Single inbox** or **Single pod** to limit it to one. **Read-only** access is enough to connect; choose broader access if your integration sends mail or changes inboxes.
+4. Click **Create**.
+
+<img src="/api-integrations/agent-mail/create_api_key_dialog.png" alt="Create API key dialog in the AgentMail Console with the scope and access options"/>
+
+5. Click **Copy** to copy the new key. It starts with `am_` and is only shown once.
+
+<img src="/api-integrations/agent-mail/api_key_created.png" alt="API key created dialog in the AgentMail Console with the Copy button"/>
+
+Organization keys and keys scoped to a single pod or inbox all work with this integration.
+
+### Step 3: Enter your credentials in the Connect UI
+
+1. Open the form where you need to authenticate with AgentMail.
+2. Select your **Region** and enter your **API Key** in the designated fields.
+3. Submit the form, and you should be successfully authenticated.
+
+<img src="/api-integrations/agent-mail/form.png" alt="AgentMail connection form in the Nango Connect UI" style={{maxWidth: "450px" }}/>
+
+You are now connected to AgentMail.

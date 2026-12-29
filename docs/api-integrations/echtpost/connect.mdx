@@ -1,0 +1,49 @@
+---
+title: 'EchtPost - How do I link my account?'
+sidebarTitle: 'EchtPost'
+---
+
+## Overview
+
+To authenticate with EchtPost, you need:
+
+1. **API Key** — a live or sandbox API key from your EchtPost account.
+
+This guide will show you how to get it.
+
+### Prerequisites
+
+- An EchtPost account. [Sign up](https://echtpost.de/signup) for free if you don't have one.
+
+### Step 1: Create an API key
+
+1. Log in to the [EchtPost web app](https://my.echtpost.de). Open the settings menu (top right) and choose **Mein Konto**.
+2. Under **Nutzer & Zugriffsrechte**, click **API-Schlüssel zum Datenaustausch**.
+
+<img src="/api-integrations/echtpost/account_settings_api_keys.png" alt="EchtPost account settings with the API-Schlüssel zum Datenaustausch link highlighted"/>
+
+3. Click **API-Schlüssel erstellen**.
+
+<img src="/api-integrations/echtpost/create_api_key_button.png" alt="EchtPost API keys page with the API-Schlüssel erstellen link highlighted"/>
+
+4. Enter a **Beschreibung** (description) and choose the **Modus**:
+    - **Live** for production. Live keys start with `ep_live_`.
+    - **Sandbox** to test the API. Sandbox keys start with `ep_test_`.
+
+    The mode can't be changed after the key is created. Click **Speichern**.
+
+<img src="/api-integrations/echtpost/create_api_key_form.png" alt="EchtPost API key form with a description entered, the Live mode selected and the Speichern button highlighted"/>
+
+5. Copy the key shown under **Dein neuer API-Schlüssel**. EchtPost shows it in full only once.
+
+<img src="/api-integrations/echtpost/api_key_created.png" alt="EchtPost page showing the new API key to copy"/>
+
+### Step 2: Enter your API key in the Connect UI
+
+1. Open the form where you need to authenticate with EchtPost.
+2. Enter your live or sandbox key in the **API Key** field.
+3. Submit the form, and you should be successfully authenticated.
+
+<img src="/api-integrations/echtpost/form.png" alt="EchtPost Connect UI form with the API Key field" style={{maxWidth: "450px" }}/>
+
+You are now connected to EchtPost.

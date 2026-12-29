@@ -30,6 +30,7 @@ import { ConnectionShow } from '@/pages/Connection/Show';
 import { ShowRecordModel as ConnectionShowRecordModel } from '@/pages/Connection/ShowRecordModel';
 import { EnvironmentSettings } from '@/pages/Environment/Settings/Show';
 import { AgentGettingStarted } from '@/pages/GettingStarted/AgentGettingStarted';
+import { getFeatures } from '@/pages/Homepage/metrics';
 import { Homepage } from '@/pages/Homepage/Show';
 import { InstallationShow } from '@/pages/Installation/Show';
 import { CreateIntegration } from '@/pages/Integrations/Create';
@@ -65,6 +66,14 @@ const GettingStartedRoute = () => {
 const RedirectPreservingLocation = ({ to }: { to: string }) => {
     const location = useLocation();
     return <Navigate to={{ pathname: to, search: location.search, hash: location.hash }} replace />;
+};
+
+const RedirectToEnvironmentSettings = () => {
+    const storeEnv = useStore((state) => state.env);
+    const location = useLocation();
+    const { env = storeEnv, section, subPath } = useParams();
+    const pathname = ['', env, 'environment-settings', section, subPath].filter((segment) => segment !== undefined).join('/');
+    return <Navigate to={{ pathname, search: location.search, hash: location.hash }} replace />;
 };
 
 const RedirectWithEnv = ({ path }: { path: string }) => {
@@ -253,11 +262,17 @@ const routes: RouteObject[] = [
                 path: '/:env',
                 children: [
                     {
-                        index: true,
-                        element: <Homepage />,
-                        handle: {
-                            breadcrumb: 'Metrics'
-                        }
+                        handle: { breadcrumb: 'Metrics' } as BreadcrumbHandle,
+                        children: [
+                            { index: true, element: <Homepage /> },
+                            {
+                                path: 'metrics/:metric',
+                                element: <Homepage />,
+                                handle: {
+                                    breadcrumb: (params) => getFeatures(params['env'] ?? '').find((feature) => feature.key === params['metric'])?.title
+                                } as BreadcrumbHandle
+                            }
+                        ]
                     },
                     {
                         path: 'catalog',
@@ -425,13 +440,18 @@ const routes: RouteObject[] = [
                         ]
                     },
                     {
+                        // Explicit params, not a `/*` splat: Sentry's route naming recurses forever on splat routes.
                         path: 'environment-settings',
-                        element: <EnvironmentSettings />,
-                        handle: { breadcrumb: 'Environment settings' } as BreadcrumbHandle
+                        handle: { breadcrumb: 'Environment settings' } as BreadcrumbHandle,
+                        children: [
+                            { index: true, element: <EnvironmentSettings /> },
+                            { path: ':section', element: <EnvironmentSettings /> },
+                            { path: ':section/:subPath', element: <EnvironmentSettings /> }
+                        ]
                     },
                     {
                         path: 'project-settings',
-                        element: <Navigate to="/environment-settings" />
+                        element: <RedirectToEnvironmentSettings />
                     },
                     // Backward compat redirects for old env-prefixed URLs
                     {
@@ -452,6 +472,14 @@ const routes: RouteObject[] = [
                     }
                 ]
             }
+        ]
+    },
+    {
+        path: '/environment-settings',
+        children: [
+            { index: true, element: <RedirectToEnvironmentSettings /> },
+            { path: ':section', element: <RedirectToEnvironmentSettings /> },
+            { path: ':section/:subPath', element: <RedirectToEnvironmentSettings /> }
         ]
     },
     {

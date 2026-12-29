@@ -1,3 +1,94 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-allergy-intolerances` | Make accessible allergy intolerance records available with patient identity, clinical and verification states, coded substances, and reactions. | [Sync](/guides/syncs/sync-functions) |
+| `sync-care-plans` | Make accessible care plans available with patient identity, status, intent, category codings, and readable clinical narrative. | [Sync](/guides/syncs/sync-functions) |
+| `sync-care-teams` | Make accessible care teams available with patient identity, lifecycle status, and participant membership and role codings. | [Sync](/guides/syncs/sync-functions) |
+| `sync-conditions` | Make accessible conditions available with patient and encounter identity, diagnosis and category codings, clinical and verification states, and precise onset and recording times where available. | [Sync](/guides/syncs/sync-functions) |
+| `sync-coverages` | Make accessible insurance coverage records available with beneficiary identity, subscriber identifiers, coverage types, payer references, and plan or group classifications. | [Sync](/guides/syncs/sync-functions) |
+| `sync-devices` | Make accessible clinical device records available with patient association, device type, status, names, and manufacturer identifiers where supplied. | [Sync](/guides/syncs/sync-functions) |
+| `sync-diagnostic-reports` | Make accessible diagnostic report summaries available with patient identity, status, report and category codings, clinical conclusion, atomic-result references, and precise clinical or issue times when available. | [Sync](/guides/syncs/sync-functions) |
+| `sync-document-references` | Sync document references: make authorized clinical document reference metadata and attachment links available as replicated records. Document bytes are not part of this dataset. Requires any one of patient/DocumentReference.rs, user/DocumentReference.rs, or system/DocumentReference.rs. | [Sync](/guides/syncs/sync-functions) |
+| `sync-encounters` | Make authorized encounters, lifecycle states, periods, and participant/location references available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-endpoints` | Make authorized FHIR Endpoint service-directory records available as replicated metadata, without contacting the services. | [Sync](/guides/syncs/sync-functions) |
+| `sync-goals` | Make authorized clinical goals, their lifecycle states, descriptions, and full calendar target dates available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-immunizations` | Make authorized vaccination records, including non-administration events, available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-locations` | Make authorized care locations and their addresses available as replicated directory records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-medication-dispenses` | Make authorized medication dispensing events available as replicated records, distinct from prescription orders. | [Sync](/guides/syncs/sync-functions) |
+| `sync-medication-requests` | Make authorized medication orders and proposals available as replicated records with intent, status, medication, and dosage text. | [Sync](/guides/syncs/sync-functions) |
+| `sync-observations` | Make authorized clinical observations available as replicated records with typed results, units, panel components, and missing-result reasons. | [Sync](/guides/syncs/sync-functions) |
+| `sync-organizations` | Make authorized organization directory records, identifiers, and parent references available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-patients` | Make authorized patient demographics available as replicated records, preserving recorded names, identifiers, contact channels, and calendar birth-date precision. | [Sync](/guides/syncs/sync-functions) |
+| `sync-practitioner-roles` | Make practitioner-to-organization role associations, locations, specialties, and active states available as a replicated collection. | [Sync](/guides/syncs/sync-functions) |
+| `sync-practitioners` | Make practitioner identities, active states, names, identifiers, and contact points available as a replicated collection within the connection's authorized context. | [Sync](/guides/syncs/sync-functions) |
+| `sync-procedures` | Make procedure clinical summaries, statuses, subjects, encounters, and performance timing available as a replicated collection. | [Sync](/guides/syncs/sync-functions) |
+| `sync-provenance-records` | Make provenance targets, recording times, responsible agents, and source entities available as a replicated collection. | [Sync](/guides/syncs/sync-functions) |
+| `sync-questionnaire-responses` | Make questionnaire response identities, statuses, definition references, subjects, and nested typed answers available as a replicated collection. | [Sync](/guides/syncs/sync-functions) |
+| `sync-questionnaires` | Make questionnaire metadata and nested question structures available as a replicated collection for inspection, not as complete executable form definitions. | [Sync](/guides/syncs/sync-functions) |
+| `sync-related-people` | Make related-person identities, patient associations, relationship concepts, names, and contact points available as a replicated collection. | [Sync](/guides/syncs/sync-functions) |
+| `sync-service-requests` | Make clinical service request summaries, statuses, intents, subjects, requesters, signing times, classifications, and reasons available as a replicated collection. | [Sync](/guides/syncs/sync-functions) |
+| `sync-specimens` | Make specimen metadata, business and accession identifiers, subjects, types, statuses, and request references available as a replicated collection. | [Sync](/guides/syncs/sync-functions) |
+| `sync-value-sets` | Sync value sets: replicate metadata and stored composition clauses without computing terminology expansions. | [Sync](/guides/syncs/sync-functions) |
+| `cancel-bulk-export-job` | Request cancellation of an in-progress bulk export and deletion of its output. This does not delete the underlying clinical records. | [Tool](/guides/tools/customize-tools) |
+| `create-bulk-export-job` | Request an asynchronous system-level or patient-level bulk FHIR export and return its job ID immediately. Both modes cover all authorized patients, not a single selected patient. | [Tool](/guides/tools/customize-tools) |
+| `get-allergy-intolerance` | Get an allergy intolerance, including its clinical and verification states, substance coding, and recorded reactions. | [Tool](/guides/tools/customize-tools) |
+| `get-bulk-export-job` | Check one bulk export job once and return either its running state with retry guidance or its completed export manifest with output, deletion, and error-file references. | [Tool](/guides/tools/customize-tools) |
+| `get-care-plan` | Get a care plan with its patient, lifecycle status, intent, categories, and readable clinical narrative. | [Tool](/guides/tools/customize-tools) |
+| `get-care-team` | Get a care team, its patient and status, and its participants with role codings and member references. | [Tool](/guides/tools/customize-tools) |
+| `get-condition` | Get a condition with its clinical coding, clinical and verification states, patient and encounter links, and recorded onset and recording times when precise instants are available. | [Tool](/guides/tools/customize-tools) |
+| `get-coverage` | Get insurance coverage with beneficiary identity, status, subscriber identifier, insurer references, coverage type, and group or plan classifications. | [Tool](/guides/tools/customize-tools) |
+| `get-device` | Get a device record with patient association, status, device type, names, manufacturer, model, and serial number when available. | [Tool](/guides/tools/customize-tools) |
+| `get-diagnostic-report` | Get a diagnostic report with patient identity, status, report and category codings, conclusion, and references to atomic results. | [Tool](/guides/tools/customize-tools) |
+| `get-document-reference` | Get a clinical document's metadata, patient reference, and available attachment links. | [Tool](/guides/tools/customize-tools) |
+| `get-encounter` | Get an encounter's status, classification, patient, period, and participating practitioners. | [Tool](/guides/tools/customize-tools) |
+| `get-endpoint` | Get a FHIR Endpoint directory record describing a service address and connection type. This does not register a listener or subscription. | [Tool](/guides/tools/customize-tools) |
+| `get-goal` | Get a patient's clinical goal, lifecycle status, description, and target dates. | [Tool](/guides/tools/customize-tools) |
+| `get-immunization` | Get a vaccination record, including event status, vaccine label, patient, occurrence, and lot number when present. | [Tool](/guides/tools/customize-tools) |
+| `get-location` | Get a care location's name, status, address, and managing organization. | [Tool](/guides/tools/customize-tools) |
+| `get-medication` | Get a Medication definition referenced by a clinical record, including its label, coded identifiers, status, and dose-form label. | [Tool](/guides/tools/customize-tools) |
+| `get-medication-dispense` | Get a medication dispensing event, its patient, medication, status, quantity, and handover instant when recorded. | [Tool](/guides/tools/customize-tools) |
+| `get-medication-request` | Get a medication order or proposal, including status, intent, medication, patient, encounter, and dosage text. | [Tool](/guides/tools/customize-tools) |
+| `get-observation` | Get a clinical observation with its status, coded type, patient, effective instant, scalar or coded value, and panel components. | [Tool](/guides/tools/customize-tools) |
+| `get-operation-definition` | Get FHIR operation metadata by known OperationDefinition ID, including the operation code and where it can apply. This does not execute the operation. | [Tool](/guides/tools/customize-tools) |
+| `get-organization` | Get an organization directory record with its name, activity state, identifiers, and parent organization reference. | [Tool](/guides/tools/customize-tools) |
+| `get-patient` | Get a patient's recorded names, identifiers, activity state, administrative gender, birth date, and contact details. | [Tool](/guides/tools/customize-tools) |
+| `get-practitioner` | Get a practitioner’s identity, names, contact details, and active status. | [Tool](/guides/tools/customize-tools) |
+| `get-practitioner-role` | Get a practitioner’s organization-specific role, specialties, locations, and contact points. | [Tool](/guides/tools/customize-tools) |
+| `get-procedure` | Get a procedure’s clinical code, status, subject, encounter, and recorded performance timing. | [Tool](/guides/tools/customize-tools) |
+| `get-provenance-record` | Get the targets, recording time, agents, and source entities of a provenance record. | [Tool](/guides/tools/customize-tools) |
+| `get-questionnaire` | Get a questionnaire definition and its nested question structure. | [Tool](/guides/tools/customize-tools) |
+| `get-questionnaire-response` | Get a questionnaire response with its subject, definition reference, status, and nested typed answers. | [Tool](/guides/tools/customize-tools) |
+| `get-related-person` | Get a person related to a patient, including their names, relationship concepts, and contact points. | [Tool](/guides/tools/customize-tools) |
+| `get-server-capabilities` | Get the connected practice's FHIR version, supported representations, and advertised resource interactions, search parameters, and operations. | [Tool](/guides/tools/customize-tools) |
+| `get-service-request` | Get a clinical service request or order, including status, intent, clinical coding, requester, and signing time. | [Tool](/guides/tools/customize-tools) |
+| `get-specimen` | Get a specimen’s identity, status, type, subject, and associated request references. | [Tool](/guides/tools/customize-tools) |
+| `get-value-set` | Get a value set’s metadata and explicit included or excluded terminology concepts. | [Tool](/guides/tools/customize-tools) |
+| `list-allergy-intolerances` | List one page of accessible allergy intolerances, optionally restricted by patient, resource ID, or clinical status. | [Tool](/guides/tools/customize-tools) |
+| `list-care-plans` | List one page of care plans with optional patient, ID, category, intent, and lifecycle filters. | [Tool](/guides/tools/customize-tools) |
+| `list-care-teams` | List one page of accessible care teams, optionally by patient, exact team ID, or lifecycle status. | [Tool](/guides/tools/customize-tools) |
+| `list-conditions` | List one page of conditions, optionally by patient, encounter, resource ID, category, clinical status, diagnosis code, onset date, or recording date. | [Tool](/guides/tools/customize-tools) |
+| `list-coverages` | List one page of accessible insurance coverages, optionally by beneficiary patient or exact coverage ID. | [Tool](/guides/tools/customize-tools) |
+| `list-devices` | List one page of device records, optionally by patient, exact resource ID, or device type code. | [Tool](/guides/tools/customize-tools) |
+| `list-diagnostic-reports` | List one page of diagnostic reports, optionally by patient, ID, discipline, report code, clinically relevant calendar date, or status. | [Tool](/guides/tools/customize-tools) |
+| `list-document-references` | List one page of clinical document references, optionally filtered by patient, document category, type, status, creation date, or service date. | [Tool](/guides/tools/customize-tools) |
+| `list-encounters` | List one page of encounters with optional patient, lifecycle, classification, identifier, type, and date filters. | [Tool](/guides/tools/customize-tools) |
+| `list-endpoints` | List one page of FHIR Endpoint directory records, optionally matching name, organization, connection type, status, or ID. | [Tool](/guides/tools/customize-tools) |
+| `list-goals` | List one page of clinical goals, optionally restricted by patient, lifecycle state, ID, or target date. | [Tool](/guides/tools/customize-tools) |
+| `list-immunizations` | List one page of vaccination records, optionally matching patient, event status, date, or record ID. | [Tool](/guides/tools/customize-tools) |
+| `list-locations` | List one page of care locations, optionally matching name, status, identifier, or address criteria. | [Tool](/guides/tools/customize-tools) |
+| `list-medication-dispenses` | List one page of medication dispensing events, optionally restricted by patient or event ID. | [Tool](/guides/tools/customize-tools) |
+| `list-medication-requests` | List one page of medication requests, optionally matching patient, encounter, intent, status, ID, or authoring date. | [Tool](/guides/tools/customize-tools) |
+| `list-observations` | List one page of observations, optionally matching patient, category, observation code, status, obtained date, or ID. | [Tool](/guides/tools/customize-tools) |
+| `list-organizations` | List one page of organization directory records, optionally matching resource ID, name, address, or business identifier. | [Tool](/guides/tools/customize-tools) |
+| `list-patients` | List one page of authorized patient demographics, optionally matching names, identifiers, contact details, address, birth date, activity, deceased state, language, practitioner, or linked patient. | [Tool](/guides/tools/customize-tools) |
+| `list-practitioner-roles` | List one page of practitioner roles filtered by practitioner, organization, location, specialty, role, activity, or contact. | [Tool](/guides/tools/customize-tools) |
+| `list-practitioners` | List one page of practitioners, optionally narrowed by identity, activity, name, or contact criteria. | [Tool](/guides/tools/customize-tools) |
+| `list-procedures` | List one page of procedures by patient, code, status, performance date, or resource ID. | [Tool](/guides/tools/customize-tools) |
+| `list-provenance-records` | List one page of provenance records, optionally for a particular target reference. | [Tool](/guides/tools/customize-tools) |
+| `list-questionnaire-responses` | List one page of questionnaire response summaries, optionally for a patient or response ID. | [Tool](/guides/tools/customize-tools) |
+| `list-questionnaires` | List one page of questionnaire definitions, optionally filtered by resource ID or code. | [Tool](/guides/tools/customize-tools) |
+| `list-related-people` | List one page of people related to patients, optionally filtered by patient, name, or resource ID. | [Tool](/guides/tools/customize-tools) |
+| `list-service-requests` | List one page of service requests by patient, classification, service code, status, signing date, or resource ID. | [Tool](/guides/tools/customize-tools) |
+| `list-specimens` | List one page of specimen metadata, optionally by patient or specimen resource ID. | [Tool](/guides/tools/customize-tools) |
+| `list-value-sets` | List one page of value sets by computational name, human-friendly title, publisher, or contained code. | [Tool](/guides/tools/customize-tools) |

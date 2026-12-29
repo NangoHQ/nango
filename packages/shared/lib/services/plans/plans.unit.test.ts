@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { getPlanDefinition, plansList } from './definitions.js';
-import { getGrowthAddonEnvironmentsMax, getGrowthAddonFlags, getGrowthAddonRateLimitSize, mergeFlags } from './plans.js';
+import { getGrowthAddonEnvironmentsMax, getGrowthAddonFlags, getGrowthAddonRateLimitSize, isOnNewPricing, mergeFlags } from './plans.js';
 
 import type { DBPlan, PlanDefinition } from '@nangohq/types';
 
@@ -12,6 +12,7 @@ describe('mergeFlags', () => {
         expect(getGrowthAddonFlags(definition, true)).toMatchObject({
             has_otel: true,
             has_rbac: true,
+            has_api_key_ip_allowlist: true,
             can_override_docs_connect_url: true,
             can_customize_connect_ui_theme: true,
             can_disable_connect_ui_watermark: true
@@ -19,6 +20,7 @@ describe('mergeFlags', () => {
         expect(getGrowthAddonFlags(definition, false)).toMatchObject({
             has_otel: false,
             has_rbac: false,
+            has_api_key_ip_allowlist: false,
             can_override_docs_connect_url: false,
             can_customize_connect_ui_theme: false,
             can_disable_connect_ui_watermark: false
@@ -31,17 +33,17 @@ describe('mergeFlags', () => {
         expect(getGrowthAddonRateLimitSize(definition, false, 'xl')).toBe('l');
     });
 
-    it('should cap only connections, function runtime and data transfer on the free plan', () => {
+    it('should cap only connections on the free plan', () => {
         expect(getPlanDefinition('free')?.flags).toMatchObject({
             connections_max: 10,
-            function_duration_seconds_max: 36_000,
+            function_duration_seconds_max: null,
             records_max: null,
             proxy_max: null,
             function_executions_max: null,
             function_compute_gbms_max: null,
             webhook_forwards_max: null,
             function_logs_max: null,
-            data_transfer_max: 10_000_000_000
+            data_transfer_max: null
         });
     });
 
@@ -61,6 +63,12 @@ describe('mergeFlags', () => {
         expect(getPlanDefinition('startup-deal')?.flags.has_rbac).toBe(true);
     });
 
+    it('should allow API key IP allowlists on the plans that have RBAC', () => {
+        for (const plan of plansList) {
+            expect(plan.flags.has_api_key_ip_allowlist, plan.code).toBe(plan.flags.has_rbac);
+        }
+    });
+
     it('should enable control-plane audit trail ingestion by default on every plan but free', () => {
         expect(getPlanDefinition('free')?.flags.has_audit_trail_control_plane).toBe(false);
         for (const plan of plansList.filter((p) => p.code !== 'free')) {
@@ -73,6 +81,25 @@ describe('mergeFlags', () => {
         for (const plan of plansList.filter((p) => p.code !== 'free')) {
             expect(plan.flags.audit_trail_data_plane_scopes, plan.code).toEqual(['read_credentials']);
         }
+    });
+
+    it('should allow custom code by default on every plan but free', () => {
+        expect(getPlanDefinition('free')?.flags.can_use_custom_code).toBe(false);
+        for (const plan of plansList.filter((p) => p.code !== 'free')) {
+            expect(plan.flags.can_use_custom_code, plan.code).toBe(true);
+        }
+    });
+
+    it('should grant custom code when a free account without it starts paying', () => {
+        const currentPlan = makePlan({ code: 'free', flagOverrides: { can_use_custom_code: false } });
+        const newFlags = mergeFlags({ currentPlan, newPlanDefinition: getPlanDefinition('pay-as-you-go')! });
+        expect(newFlags.can_use_custom_code).toBe(true);
+    });
+
+    it('should not grant custom code on a downgrade to free when it was turned off by hand', () => {
+        const currentPlan = makePlan({ code: 'pay-as-you-go', flagOverrides: { can_use_custom_code: false } });
+        const newFlags = mergeFlags({ currentPlan, newPlanDefinition: getPlanDefinition('free')! });
+        expect(newFlags.can_use_custom_code).toBe(false);
     });
 
     it('should show the overdue invoices banner on every plan but enterprise', () => {
@@ -141,7 +168,7 @@ describe('mergeFlags', () => {
                 newPlanDefinition
             });
 
-            expect(newFlags).toMatchObject(newPlanDefinition.flags);
+            expect(newFlags).toMatchObject({ ...newPlanDefinition.flags, can_use_custom_code: true });
             // No plan grants the audit trail UI, so it is absent from the merge and the column keeps
             // whatever was set by hand — unlike every other flag, a downgrade does not revoke it.
             expect(newFlags).not.toHaveProperty('has_audit_trail_access');
@@ -224,6 +251,7 @@ describe('mergeFlags', () => {
                 expect(newFlags).toMatchObject({
                     has_otel: false,
                     has_rbac: false,
+                    has_api_key_ip_allowlist: false,
                     can_override_docs_connect_url: false,
                     can_customize_connect_ui_theme: false,
                     can_disable_connect_ui_watermark: false
@@ -255,6 +283,7 @@ describe('mergeFlags', () => {
                 expect(newFlags).toMatchObject({
                     has_otel: true,
                     has_rbac: true,
+                    has_api_key_ip_allowlist: true,
                     can_customize_connect_ui_theme: true,
                     can_override_docs_connect_url: true,
                     can_disable_connect_ui_watermark: true,
@@ -282,6 +311,26 @@ describe('mergeFlags', () => {
         expect(mergeFlags({ currentPlan, newPlanDefinition: enterprise })).toEqual(
             mergeFlags({ currentPlan: { ...currentPlan, has_growth_features: true }, newPlanDefinition: enterprise })
         );
+    });
+});
+
+describe('isOnNewPricing', () => {
+    it('starts at Pay-as-you-go v3 and Free v7 outside production', () => {
+        expect(isOnNewPricing({ name: 'pay-as-you-go', orb_plan_version: 3 }, 'development')).toBe(true);
+        expect(isOnNewPricing({ name: 'pay-as-you-go', orb_plan_version: 2 }, 'development')).toBe(false);
+        expect(isOnNewPricing({ name: 'free', orb_plan_version: 7 }, 'staging')).toBe(true);
+        expect(isOnNewPricing({ name: 'free', orb_plan_version: 6 }, 'staging')).toBe(false);
+    });
+
+    it('keeps an account whose version is unknown on the old pricing', () => {
+        expect(isOnNewPricing({ name: 'pay-as-you-go', orb_plan_version: null }, 'development')).toBe(false);
+    });
+
+    it('starts at Pay-as-you-go v2 and Free v5 in production', () => {
+        expect(isOnNewPricing({ name: 'pay-as-you-go', orb_plan_version: 2 }, 'production')).toBe(true);
+        expect(isOnNewPricing({ name: 'pay-as-you-go', orb_plan_version: 1 }, 'production')).toBe(false);
+        expect(isOnNewPricing({ name: 'free', orb_plan_version: 5 }, 'production')).toBe(true);
+        expect(isOnNewPricing({ name: 'free', orb_plan_version: 4 }, 'production')).toBe(false);
     });
 });
 
@@ -356,6 +405,7 @@ function makePlan({
         orb_future_plan: null,
         orb_future_plan_at: null,
         orb_subscribed_at: null,
+        orb_plan_version: null,
         api_rate_limit_size: 'm',
         monthly_actions_max: null,
         monthly_active_records_max: null,
@@ -364,12 +414,14 @@ function makePlan({
         has_webhooks_forward: false,
         has_webhooks_script: false,
         has_rbac: false,
+        has_api_key_ip_allowlist: false,
         has_audit_trail_control_plane: false,
         has_audit_trail_access: false,
         audit_trail_data_plane_scopes: [],
         can_customize_connect_ui_theme: false,
         can_override_docs_connect_url: false,
         can_disable_connect_ui_watermark: false,
+        can_use_custom_code: false,
         has_overdue_invoices_banner: true,
         environments_max: 2,
         connections_max: null,

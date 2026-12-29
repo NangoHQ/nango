@@ -1,0 +1,45 @@
+---
+title: 'Inworld AI - How do I link my account?'
+sidebarTitle: 'Inworld AI'
+---
+
+## Overview
+
+To authenticate with Inworld AI, you need:
+
+1. **API Key** — the complete Base64 credential of an Inworld API key.
+
+This guide will show you how to get it.
+
+### Prerequisites
+
+- An Inworld account. You can [sign up here](https://platform.inworld.ai/signup).
+
+### Step 1: Create an API key
+
+1. Log in to [Inworld Portal](https://platform.inworld.ai/).
+2. In the sidebar, under **Manage**, click **API Keys**.
+
+<img src="/api-integrations/inworld-ai/sidebar_api_keys.png" alt="Inworld Portal sidebar with API Keys under Manage"/>
+
+3. Click **Create Inworld API key**.
+
+<img src="/api-integrations/inworld-ai/create_api_key_button.png" alt="API Keys page in Inworld Portal with the Create Inworld API key button"/>
+
+4. In **New API key**, enter a display name, keep the type **Standard**, choose the **Voices** and **Router** permissions you need, then click **Create key**. A Realtime-only key reaches only the Realtime API.
+
+<img src="/api-integrations/inworld-ai/new_api_key_dialog.png" alt="New API key dialog with a display name, the Standard type and the Voices and Router permissions"/>
+
+5. In **Your API key is ready**, click **Copy key** before closing the dialog. This copies the complete Base64 credential, which is shown only once. Paste it as-is: do not encode it again or add a `Basic ` prefix.
+
+<img src="/api-integrations/inworld-ai/api_key_ready.png" alt="Your API key is ready dialog with the Copy key button"/>
+
+### Step 2: Enter your API key in the Connect UI
+
+1. Open the form where you need to authenticate with Inworld AI.
+2. Enter your **API Key** in the designated field.
+3. Submit the form, and you should be successfully authenticated.
+
+<img src="/api-integrations/inworld-ai/form.png" alt="Inworld AI connection form in the Nango Connect UI" style={{maxWidth: "450px" }}/>
+
+You are now connected to Inworld AI.

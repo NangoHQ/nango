@@ -13,5 +13,8 @@ export const usageMetrics: Record<UsageMetric, UsageMetricProperties> = {
     records: { reset: 'never' },
     webhook_forwards: { reset: 'monthly' },
     function_logs: { reset: 'monthly' },
-    data_transfer: { reset: 'monthly' }
+    data_transfer: { reset: 'monthly' },
+    tool_calls: { reset: 'monthly' },
+    sync_duration_seconds: { reset: 'monthly' },
+    sync_data_transfer: { reset: 'monthly' }
 };

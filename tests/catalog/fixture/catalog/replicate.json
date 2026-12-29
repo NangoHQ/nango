@@ -1,0 +1,164 @@
+{
+    "providerConfigKey": "replicate",
+    "sdkVersion": "0.72.6",
+    "onEventScripts": {
+        "post-connection-creation": [],
+        "pre-connection-deletion": [],
+        "validate-connection": []
+    },
+    "syncs": [],
+    "actions": [
+        {
+            "type": "action",
+            "endpoint": null,
+            "features": [],
+            "name": "list-models",
+            "description": "List public models.",
+            "input": null,
+            "output": [
+                "ActionOutput_replicate_listmodels"
+            ],
+            "scopes": [],
+            "usedModels": [
+                "ActionOutput_replicate_listmodels"
+            ],
+            "version": "1.0.0",
+            "json_schema": {
+                "definitions": {
+                    "ActionOutput_replicate_listmodels": {
+                        "type": "object",
+                        "properties": {
+                            "models": {
+                                "type": "array",
+                                "items": {
+                                    "type": "string"
+                                }
+                            }
+                        },
+                        "required": [
+                            "models"
+                        ],
+                        "additionalProperties": false
+                    }
+                }
+            }
+        }
+    ],
+    "functions": [
+        {
+            "type": "tool",
+            "name": "get-model",
+            "description": "Get a model by its owner and name.",
+            "tags": {
+                "instructions": "Pass the model as `owner/name`.",
+                "read_only_hint": "true"
+            },
+            "trigger": {
+                "kind": "http"
+            },
+            "requires": {
+                "connection": true,
+                "outbound": true,
+                "invoke": false
+            },
+            "capabilities": {
+                "usesRecords": false,
+                "usesOutbound": true,
+                "usesCheckpoints": false,
+                "usesMetadata": false,
+                "usesInvoke": false
+            },
+            "limits": {
+                "concurrency": {
+                    "perConnection": "max"
+                }
+            },
+            "input_schema_ref": "#/definitions/FunctionInput_replicate_getmodel",
+            "output_schema_ref": "#/definitions/FunctionOutput_replicate_getmodel",
+            "model_schema_refs": [],
+            "metadata_schema_ref": null,
+            "checkpoint_schema_ref": null,
+            "json_schema": {
+                "definitions": {
+                    "FunctionInput_replicate_getmodel": {
+                        "type": "object",
+                        "properties": {
+                            "modelId": {
+                                "type": "string",
+                                "minLength": 1
+                            }
+                        },
+                        "required": [
+                            "modelId"
+                        ],
+                        "additionalProperties": false
+                    },
+                    "FunctionOutput_replicate_getmodel": {
+                        "type": "object",
+                        "properties": {
+                            "id": {
+                                "type": "string"
+                            },
+                            "name": {
+                                "type": "string"
+                            },
+                            "owner": {
+                                "type": "string"
+                            }
+                        },
+                        "required": [
+                            "id",
+                            "name",
+                            "owner"
+                        ],
+                        "additionalProperties": false
+                    }
+                }
+            },
+            "version": "2222222222222222222222222222222222222222222222222222222222222222",
+            "location": {
+                "js": "templates-zero/replicate/tools/get-model/2222222222222222222222222222222222222222222222222222222222222222.cjs",
+                "ts": "templates-zero/replicate/tools/get-model/2222222222222222222222222222222222222222222222222222222222222222.ts"
+            }
+        },
+        {
+            "type": "function",
+            "name": "prediction-completed",
+            "description": "Record a prediction once it completes.",
+            "trigger": {
+                "kind": "http",
+                "subscriptions": [
+                    "prediction.completed"
+                ]
+            },
+            "requires": {
+                "connection": true,
+                "outbound": false,
+                "invoke": false
+            },
+            "capabilities": {
+                "usesRecords": false,
+                "usesOutbound": false,
+                "usesCheckpoints": false,
+                "usesMetadata": false,
+                "usesInvoke": false
+            },
+            "limits": {
+                "concurrency": {
+                    "perConnection": "max"
+                }
+            },
+            "input_schema_ref": null,
+            "output_schema_ref": null,
+            "model_schema_refs": [],
+            "metadata_schema_ref": null,
+            "checkpoint_schema_ref": null,
+            "json_schema": {},
+            "version": "3333333333333333333333333333333333333333333333333333333333333333",
+            "location": {
+                "js": "templates-zero/replicate/functions/prediction-completed/3333333333333333333333333333333333333333333333333333333333333333.cjs",
+                "ts": "templates-zero/replicate/functions/prediction-completed/3333333333333333333333333333333333333333333333333333333333333333.ts"
+            }
+        }
+    ]
+}

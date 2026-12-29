@@ -1,3 +1,49 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-bulk-extract-jobs` | Make bulk extraction job identities, lifecycle states, and object counts available as a replicated dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-bulk-extract-results` | Make the extracted records of a configured bulk extraction job available as a replicated dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-crawl-jobs` | Make crawl job identities, lifecycle messages and extracted object counts available as a replicated dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-crawl-results` | Make extracted records from a configured crawl job available as a replicated dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-custom-apis` | Make custom API definitions and extraction rules available as a replicated dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-enhance-jobs` | Make enhancement jobs and their progress states available as a replicated dataset. | [Sync](/guides/syncs/sync-functions) |
+| `analyze-page` | Classify a web page and extract content using the matching Extract API. | [Tool](/guides/tools/customize-tools) |
+| `analyze-text` | Analyze one text document for entities, sentiment, facts, structured records, categories, sentences, language, or a summary. | [Tool](/guides/tools/customize-tools) |
+| `batch-analyze-texts` | Analyze up to ten documents in one native Natural Language request, preserving document order and each document's analysis result or provider messages. | [Tool](/guides/tools/customize-tools) |
+| `create-bulk-extract-job` | Submit a named asynchronous job to extract a supplied list of URLs. | [Tool](/guides/tools/customize-tools) |
+| `create-crawl-job` | Create and start an asynchronous site crawl with extraction, filtering, recurrence, and crawl-limit controls. | [Tool](/guides/tools/customize-tools) |
+| `delete-bulk-extract-job` | Completely delete a bulk extraction job and all associated data. | [Tool](/guides/tools/customize-tools) |
+| `delete-crawl-job` | Completely remove a crawl job and all associated data. | [Tool](/guides/tools/customize-tools) |
+| `delete-custom-api` | Delete custom API definitions on the connected token selected by API target and URL pattern. | [Tool](/guides/tools/customize-tools) |
+| `download-bulk-extract-url-report` | Download a bounded recent subset of a bulk extraction job's URL diagnostic report as CSV text. | [Tool](/guides/tools/customize-tools) |
+| `download-crawl-url-report` | Download a bounded recent subset of a crawl job's URL diagnostics as CSV text. | [Tool](/guides/tools/customize-tools) |
+| `extract-article` | Extract clean article text, HTML, metadata, and optional natural-language analysis from a page. | [Tool](/guides/tools/customize-tools) |
+| `extract-custom-page` | Extract a page using a named custom API or modified Extract API. | [Tool](/guides/tools/customize-tools) |
+| `extract-discussion` | Extract discussion threads and their posts from one review, comment, or forum page. | [Tool](/guides/tools/customize-tools) |
+| `extract-event` | Extract event descriptions, dates, venue, location, and images from one event page. | [Tool](/guides/tools/customize-tools) |
+| `extract-images` | Identify the primary images on one web page and return image URLs, dimensions, and classification tags. | [Tool](/guides/tools/customize-tools) |
+| `extract-job-posting` | Extract the role, employer, requirements, tasks, skills, and locations from one job-posting page. | [Tool](/guides/tools/customize-tools) |
+| `extract-list` | Extract structured lists and their entries from one news index, product listing, search-results, or other list-like page. | [Tool](/guides/tools/customize-tools) |
+| `extract-product` | Extract product pricing, identifiers, specifications, availability, images, and optionally reviews from one e-commerce page. | [Tool](/guides/tools/customize-tools) |
+| `extract-video` | Extract video metadata, source links, embed HTML, thumbnails, and duration from one video page. | [Tool](/guides/tools/customize-tools) |
+| `get-account` | Get the connected account's plan, status, and daily API usage. | [Tool](/guides/tools/customize-tools) |
+| `get-bulk-extract-job` | Get status and progress for one named bulk extraction job. | [Tool](/guides/tools/customize-tools) |
+| `get-coverage-report` | Retrieve an existing short-lived DQL field-coverage report by its report ID or the exact parameters of the original report-generating query. | [Tool](/guides/tools/customize-tools) |
+| `get-crawl-job` | Get one crawl job's status, progress and non-secret settings. | [Tool](/guides/tools/customize-tools) |
+| `get-custom-api` | Get the custom API definition identified by exact API name and URL-pattern string. | [Tool](/guides/tools/customize-tools) |
+| `get-enhance-result` | Get the matching results of one submitted request within an enhancement job. | [Tool](/guides/tools/customize-tools) |
+| `list-bulk-extract-jobs` | List the connected token's bulk extraction jobs and their current status. | [Tool](/guides/tools/customize-tools) |
+| `list-bulk-extract-results` | Read a bounded most-recent subset of one bulk extraction job's extracted records. | [Tool](/guides/tools/customize-tools) |
+| `list-crawl-jobs` | List crawl jobs visible to the connected token. | [Tool](/guides/tools/customize-tools) |
+| `list-crawl-results` | Read a bounded most-recent subset of a crawl job's extracted records. | [Tool](/guides/tools/customize-tools) |
+| `list-custom-apis` | List custom API definitions and their rules for the connected token. | [Tool](/guides/tools/customize-tools) |
+| `pause-bulk-extract-job` | Pause processing of a named bulk extraction job without deleting its results. | [Tool](/guides/tools/customize-tools) |
+| `pause-crawl-job` | Pause a crawl job while retaining its accumulated data. | [Tool](/guides/tools/customize-tools) |
+| `repeat-crawl-job` | Force a new round of an existing crawl using its existing processing policy. | [Tool](/guides/tools/customize-tools) |
+| `restart-bulk-extract-job` | Erase a bulk extraction job's processed data and reprocess its submitted URLs. | [Tool](/guides/tools/customize-tools) |
+| `restart-crawl-job` | Erase a crawl job's processed data and restart processing. | [Tool](/guides/tools/customize-tools) |
+| `resume-bulk-extract-job` | Resume a paused bulk extraction job. | [Tool](/guides/tools/customize-tools) |
+| `resume-crawl-job` | Continue a paused crawl job without intentionally resetting its data. | [Tool](/guides/tools/customize-tools) |
+| `search-web` | Search Diffbot's web index with up to five query strings and receive ranked page highlights. | [Tool](/guides/tools/customize-tools) |
+| `upsert-custom-api` | Create or replace the rules of a custom API matched by exact API name and URL-pattern string on the connected token. | [Tool](/guides/tools/customize-tools) |

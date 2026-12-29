@@ -255,7 +255,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/yotpo/syncs/sync-album-images/b04c99fdb1f402a47891230828f3e5a7d7e6d4b15f2b01745ee60feb29909dd8.cjs",
+                "ts": "templates-zero/yotpo/syncs/sync-album-images/b04c99fdb1f402a47891230828f3e5a7d7e6d4b15f2b01745ee60feb29909dd8.ts"
+            }
         },
         {
             "type": "sync",
@@ -310,7 +314,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/yotpo/syncs/sync-collection-products/f61c9cda2d51629ba9a5d73ba645345ca747c2f10ed9c29d2b090087540a0124.cjs",
+                "ts": "templates-zero/yotpo/syncs/sync-collection-products/f61c9cda2d51629ba9a5d73ba645345ca747c2f10ed9c29d2b090087540a0124.ts"
+            }
         },
         {
             "type": "sync",
@@ -373,7 +381,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/yotpo/syncs/sync-collections/1b52fa8b533391b3b8a4370efabc64b561da8186a0c4eb8721402c456e0abf7d.cjs",
+                "ts": "templates-zero/yotpo/syncs/sync-collections/1b52fa8b533391b3b8a4370efabc64b561da8186a0c4eb8721402c456e0abf7d.ts"
+            }
         },
         {
             "type": "sync",
@@ -417,7 +429,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/yotpo/syncs/sync-custom-albums/2d41faba9b7cca8a7882ceb33264f63b538e2e9d774a5a359ca70b84e4209343.cjs",
+                "ts": "templates-zero/yotpo/syncs/sync-custom-albums/2d41faba9b7cca8a7882ceb33264f63b538e2e9d774a5a359ca70b84e4209343.ts"
+            }
         },
         {
             "type": "sync",
@@ -526,7 +542,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/yotpo/syncs/sync-customers/e46337adc489ce51558b27d83984fc3a245fc9cc377556c850a8e93f09a1e5f2.cjs",
+                "ts": "templates-zero/yotpo/syncs/sync-customers/e46337adc489ce51558b27d83984fc3a245fc9cc377556c850a8e93f09a1e5f2.ts"
+            }
         },
         {
             "type": "sync",
@@ -690,7 +710,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/yotpo/syncs/sync-media/c4fbf23e4e134fc4b40959e422f989ccf43c6ec9aecf389e02a028952e3db7f1.cjs",
+                "ts": "templates-zero/yotpo/syncs/sync-media/c4fbf23e4e134fc4b40959e422f989ccf43c6ec9aecf389e02a028952e3db7f1.ts"
+            }
         },
         {
             "type": "sync",
@@ -806,7 +830,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/yotpo/syncs/sync-order-fulfillments/657c0c37c486edea43f1728dd53cf23560385b0de707ac2b7b65559a2353b075.cjs",
+                "ts": "templates-zero/yotpo/syncs/sync-order-fulfillments/657c0c37c486edea43f1728dd53cf23560385b0de707ac2b7b65559a2353b075.ts"
+            }
         },
         {
             "type": "sync",
@@ -990,7 +1018,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/yotpo/syncs/sync-orders/6c45c9462eff951aebdaceb038ffd96f60e2196c31e275f22a4d7eed6fc4a13b.cjs",
+                "ts": "templates-zero/yotpo/syncs/sync-orders/6c45c9462eff951aebdaceb038ffd96f60e2196c31e275f22a4d7eed6fc4a13b.ts"
+            }
         },
         {
             "type": "sync",
@@ -1115,7 +1147,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/yotpo/syncs/sync-product-questions/7f9dce2c959cf75886fef6626c28cf9542f02cceca283621bfce742b801cebec.cjs",
+                "ts": "templates-zero/yotpo/syncs/sync-product-questions/7f9dce2c959cf75886fef6626c28cf9542f02cceca283621bfce742b801cebec.ts"
+            }
         },
         {
             "type": "sync",
@@ -1186,7 +1222,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/yotpo/syncs/sync-product-ratings/c628fda6f8a2a90521d02bf7c33833319c3b3ee5a1dbbceca7812b6142922039.cjs",
+                "ts": "templates-zero/yotpo/syncs/sync-product-ratings/c628fda6f8a2a90521d02bf7c33833319c3b3ee5a1dbbceca7812b6142922039.ts"
+            }
         },
         {
             "type": "sync",
@@ -1332,7 +1372,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/yotpo/syncs/sync-product-variants/a6b007327c3e6b97c6bdf44881dc468b23c7dc38d9c6181995bf8e6bb863c765.cjs",
+                "ts": "templates-zero/yotpo/syncs/sync-product-variants/a6b007327c3e6b97c6bdf44881dc468b23c7dc38d9c6181995bf8e6bb863c765.ts"
+            }
         },
         {
             "type": "sync",
@@ -1486,7 +1530,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/yotpo/syncs/sync-products/0c3af3d5724cfc7ccac088694feec671ac0699423e0e157c01112a111e7ea1d9.cjs",
+                "ts": "templates-zero/yotpo/syncs/sync-products/0c3af3d5724cfc7ccac088694feec671ac0699423e0e157c01112a111e7ea1d9.ts"
+            }
         },
         {
             "type": "sync",
@@ -1615,7 +1663,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/yotpo/syncs/sync-questions/9fc8d04053874f740c6a9f7a10ba34517529921598a1ba8c33bcb3e27d9841e8.cjs",
+                "ts": "templates-zero/yotpo/syncs/sync-questions/9fc8d04053874f740c6a9f7a10ba34517529921598a1ba8c33bcb3e27d9841e8.ts"
+            }
         },
         {
             "type": "sync",
@@ -1755,7 +1807,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/yotpo/syncs/sync-reviews/6f554a2f0b5d1474662eb394e6e74a737a147dc0dda95c0b46a5fffb4443bf55.cjs",
+                "ts": "templates-zero/yotpo/syncs/sync-reviews/6f554a2f0b5d1474662eb394e6e74a737a147dc0dda95c0b46a5fffb4443bf55.ts"
+            }
         },
         {
             "type": "sync",
@@ -1980,7 +2036,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/yotpo/syncs/sync-storefront-reviews/04a937433d2b3b3b3d66004b598201c61aa540a3eece2c63ebd176df419ce168.cjs",
+                "ts": "templates-zero/yotpo/syncs/sync-storefront-reviews/04a937433d2b3b3b3d66004b598201c61aa540a3eece2c63ebd176df419ce168.ts"
+            }
         },
         {
             "type": "sync",
@@ -2036,7 +2096,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/yotpo/syncs/sync-unsubscribers/a609154342ba0e8bdddc4402e8abea6d6986d28cd20a422e8f2293807b3c61d1.cjs",
+                "ts": "templates-zero/yotpo/syncs/sync-unsubscribers/a609154342ba0e8bdddc4402e8abea6d6986d28cd20a422e8f2293807b3c61d1.ts"
+            }
         },
         {
             "type": "sync",
@@ -2099,7 +2163,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/yotpo/syncs/sync-webhook-filters/ae71568491fe743653fb84f08e61bd4e64b0ece5ff9b55c8d4a0cd889b08431a.cjs",
+                "ts": "templates-zero/yotpo/syncs/sync-webhook-filters/ae71568491fe743653fb84f08e61bd4e64b0ece5ff9b55c8d4a0cd889b08431a.ts"
+            }
         },
         {
             "type": "sync",
@@ -2166,7 +2234,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/yotpo/syncs/sync-webhook-subscriptions/a0d56daeab94b27ad52479d50741595fe2b3f52bbbfb61c6e91c736b59c3f670.cjs",
+                "ts": "templates-zero/yotpo/syncs/sync-webhook-subscriptions/a0d56daeab94b27ad52479d50741595fe2b3f52bbbfb61c6e91c736b59c3f670.ts"
+            }
         },
         {
             "type": "sync",
@@ -2225,7 +2297,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/yotpo/syncs/sync-webhook-targets/f22e1167801020bc0225124234d06e9d51b561d33c5424548eff657b10e0df69.cjs",
+                "ts": "templates-zero/yotpo/syncs/sync-webhook-targets/f22e1167801020bc0225124234d06e9d51b561d33c5424548eff657b10e0df69.ts"
+            }
         }
     ],
     "onEventScripts": {

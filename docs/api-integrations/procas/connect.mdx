@@ -1,0 +1,47 @@
+---
+title: 'PROCAS - How do I link my account?'
+sidebarTitle: 'PROCAS'
+---
+
+## Overview
+
+To authenticate with PROCAS, you need:
+
+1. **Username** and **Password** — the login you use for PROCAS, for a user with API access.
+2. **Company Code** — your PROCAS company code.
+
+This guide will show you how to set up API access and find your company code.
+
+### Prerequisites
+
+- A PROCAS account. Web API access is included with any standard user license.
+- A PROCAS Security Admin, who grants API access in Step 1.
+
+### Step 1: Enable API access for your user
+
+A Security Admin grants API access to the user whose login you will enter:
+
+1. In PROCAS, go to **Accounting** > **Setup** > **Accounting Security** > **Accounting and Reports Users**.
+2. Select the **API Users** checkbox next to the user.
+3. Set up data security for the user in the **Accounting Security** sub-menu:
+    - **Data Security Groups**: create a group for each unique data security.
+    - **Data Security Rights**: set the data each group can access, such as specific projects or accounts.
+    - **Data Security Membership**: add the API user to their data security groups.
+
+Your **Username** and **Password** are the ones this user enters to log in to PROCAS.
+
+### Step 2: Find your company code
+
+1. In PROCAS, go to **Setup** > **Company** > **Company Information**.
+2. Copy the value in **Code**, for example `SAMPLE`. This is your **Company Code**.
+
+### Step 3: Enter your credentials in the Connect UI
+
+1. Open the form where you need to authenticate with PROCAS.
+2. Enter your **Company Code** from Step 2.
+3. Enter the **Username** and **Password** you use to log in to PROCAS.
+4. Submit the form. If the username or password is wrong, the form shows an error.
+
+<img src="/api-integrations/procas/form.png" alt="Nango Connect UI form for PROCAS with the Company Code, Username and Password fields" style={{maxWidth: "450px" }}/>
+
+You are now connected to PROCAS.

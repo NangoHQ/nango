@@ -13,7 +13,7 @@
         "directory": "packages/sandbox"
     },
     "dependencies": {
-        "@aws-sdk/client-bedrock-agentcore": "3.1066.0",
+        "@aws-sdk/client-bedrock-agentcore": "3.1175.0",
         "@nangohq/database": "file:../database",
         "@nangohq/shared": "file:../shared",
         "@nangohq/utils": "file:../utils",
@@ -21,8 +21,8 @@
     },
     "devDependencies": {
         "@nangohq/types": "file:../types",
-        "@types/jsonwebtoken": "9.0.9",
-        "knex": "3.1.0",
+        "@types/jsonwebtoken": "9.0.10",
+        "knex": "3.2.9",
         "vitest": "4.1.12"
     },
     "files": [

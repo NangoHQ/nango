@@ -4567,7 +4567,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/figma/syncs/comments/f508b5ab2a6b6b68755dda61e1411b5ae6f47294c0dde68d149aef9bc3180925.cjs",
+                "ts": "templates-zero/figma/syncs/comments/f508b5ab2a6b6b68755dda61e1411b5ae6f47294c0dde68d149aef9bc3180925.ts"
+            }
         },
         {
             "type": "sync",
@@ -4652,7 +4656,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/figma/syncs/component-sets/f76950910a72c2a7d30174ac5f66b0899d729a608f2040f92f4ee16beea5d2fa.cjs",
+                "ts": "templates-zero/figma/syncs/component-sets/f76950910a72c2a7d30174ac5f66b0899d729a608f2040f92f4ee16beea5d2fa.ts"
+            }
         },
         {
             "type": "sync",
@@ -4819,7 +4827,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/figma/syncs/components/8825438c254d479c40ba194fbf92af3a1be12b8a6dc4eefbc6ab1203d6f207b6.cjs",
+                "ts": "templates-zero/figma/syncs/components/8825438c254d479c40ba194fbf92af3a1be12b8a6dc4eefbc6ab1203d6f207b6.ts"
+            }
         },
         {
             "type": "sync",
@@ -4901,7 +4913,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/figma/syncs/file-nodes/979f29663c0d69c93afc8810f0739de9c65ee25ba19cfa7f87c18d352e31a940.cjs",
+                "ts": "templates-zero/figma/syncs/file-nodes/979f29663c0d69c93afc8810f0739de9c65ee25ba19cfa7f87c18d352e31a940.ts"
+            }
         },
         {
             "type": "sync",
@@ -4974,7 +4990,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/figma/syncs/files/d64b387a369b353446cba8e71e682208d45b38decabdfa535e484acc9857302d.cjs",
+                "ts": "templates-zero/figma/syncs/files/d64b387a369b353446cba8e71e682208d45b38decabdfa535e484acc9857302d.ts"
+            }
         },
         {
             "type": "sync",
@@ -5035,7 +5055,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/figma/syncs/projects/903e8d2f56874d9fa6950ec99acb59123088373b94d624e38907646ea55dcdff.cjs",
+                "ts": "templates-zero/figma/syncs/projects/903e8d2f56874d9fa6950ec99acb59123088373b94d624e38907646ea55dcdff.ts"
+            }
         },
         {
             "type": "sync",
@@ -5135,7 +5159,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/figma/syncs/styles/0a3da2680c13666dbbfa5cedad1b19e95fa7f6c636480a3f7f5f5f52a6cc6ef6.cjs",
+                "ts": "templates-zero/figma/syncs/styles/0a3da2680c13666dbbfa5cedad1b19e95fa7f6c636480a3f7f5f5f52a6cc6ef6.ts"
+            }
         },
         {
             "type": "sync",
@@ -5229,7 +5257,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/figma/syncs/variables/ca121632cafa9c3a54e1c005a8dd4d0a2b680ee7565d534991a7ee15f1f8a423.cjs",
+                "ts": "templates-zero/figma/syncs/variables/ca121632cafa9c3a54e1c005a8dd4d0a2b680ee7565d534991a7ee15f1f8a423.ts"
+            }
         },
         {
             "type": "sync",
@@ -5324,7 +5356,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/figma/syncs/versions/be8d7036457513114e6ca45f536000c12c9c9f0b55f6c25c8492774e4bec9c43.cjs",
+                "ts": "templates-zero/figma/syncs/versions/be8d7036457513114e6ca45f536000c12c9c9f0b55f6c25c8492774e4bec9c43.ts"
+            }
         },
         {
             "type": "sync",
@@ -5429,7 +5465,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/figma/syncs/webhooks/55d254525eca7f77eb188b11ec0ebc17d6765b4b29a12468d28ee3e57330a10a.cjs",
+                "ts": "templates-zero/figma/syncs/webhooks/55d254525eca7f77eb188b11ec0ebc17d6765b4b29a12468d28ee3e57330a10a.ts"
+            }
         }
     ],
     "onEventScripts": {

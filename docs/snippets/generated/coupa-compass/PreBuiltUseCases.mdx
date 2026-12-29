@@ -1,3 +1,105 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-accounts` | Make financial account records available with chart references, exact segment positions, and availability. | [Sync](/guides/syncs/sync-functions) |
+| `sync-approvals` | Make document approval records available with lifecycle state, reasons, and document references. | [Sync](/guides/syncs/sync-functions) |
+| `sync-attachments` | Make attachment metadata and returned text available for one configured invoice or purchase order. File bytes are not part of this dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-contracts` | Make contract records available with business identity, supplier and department references, lifecycle state, terms, key dates, and renewal settings. | [Sync](/guides/syncs/sync-functions) |
+| `sync-departments` | Make organizational department records available with names, active state and audit instants. | [Sync](/guides/syncs/sync-functions) |
+| `sync-expense-lines` | Make visible expense lines available as normalized records with report/category references, exact amounts, expense timing, and reimbursement state. | [Sync](/guides/syncs/sync-functions) |
+| `sync-expense-reports` | Make visible expense-report records available with workflow, transaction totals, reimbursement totals, travel dates, and ERP references. | [Sync](/guides/syncs/sync-functions) |
+| `sync-invoice-payables` | Make invoice payable identities, document references, exact payment balances, lifecycle states, and payment/export instants available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-invoices` | Make invoice records available with business dates, supplier references, workflow, exact totals, payment/export state, and audit instants. | [Sync](/guides/syncs/sync-functions) |
+| `sync-items` | Make catalog item identities, descriptions, manufacturer references, classification, and audit instants available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-lookup-values` | Make lookup values and their parent, lookup, external-reference, availability, and audit data available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-payments` | Make Coupa Pay payment records available with recorded status, export flag, exact funding/transmitted totals, and accounting document details. | [Sync](/guides/syncs/sync-functions) |
+| `sync-purchase-order-lines` | Make purchase order line identities, parent references, item/account references, quantities, financial values, and audit instants available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-purchase-orders` | Make purchase order commercial summaries, lifecycle, supplier references, versions, and transmission states available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-receiving-transactions` | Make receiving-transaction records available with type, order-line reference, exact quantity/value, export flag, timing, and void linkage. | [Sync](/guides/syncs/sync-functions) |
+| `sync-requisitions` | Replicated requisition headers with status, requester, monetary total, and line-level purchasing details. | [Sync](/guides/syncs/sync-functions) |
+| `sync-supplier-items` | Replicated supplier offerings with item and supplier references, exact prices, purchasing flags and flexible attributes. | [Sync](/guides/syncs/sync-functions) |
+| `sync-suppliers` | Replicated supplier identities, purchasing controls, primary contact emails and audit instants. | [Sync](/guides/syncs/sync-functions) |
+| `sync-users` | Replicated user identities, activity state, manager and department references, and role assignments, excluding credentials and payment cards. | [Sync](/guides/syncs/sync-functions) |
+| `cancel-purchase-order` | Cancel an existing purchase order using Coupa's cancellation workflow. | [Tool](/guides/tools/customize-tools) |
+| `create-account` | Create a static financial account in an existing chart of accounts. Dynamic accounts are managed through their backing lookup values instead. | [Tool](/guides/tools/customize-tools) |
+| `create-contract` | Create a draft contract for an existing supplier with explicit renewal settings and business-group access. | [Tool](/guides/tools/customize-tools) |
+| `create-department` | Create a new organizational department with a unique name and optional active state. | [Tool](/guides/tools/customize-tools) |
+| `create-expense-line` | Create an expense line within an existing expense report with category, foreign currency, timing, and amount information. | [Tool](/guides/tools/customize-tools) |
+| `create-expense-report` | Create a new draft expense report for an employee, with optional trip dates and external references. | [Tool](/guides/tools/customize-tools) |
+| `create-invoice` | Create a draft invoice using existing accounting and address references, a supplier invoice number, and a calendar invoice date. | [Tool](/guides/tools/customize-tools) |
+| `create-item` | Create a catalog item with manufacturer and pack information. Referenced units of measure and commodities must already exist. | [Tool](/guides/tools/customize-tools) |
+| `create-lookup-value` | Create a value in an existing lookup, optionally under an existing parent. Requires reference-data maintenance authority. | [Tool](/guides/tools/customize-tools) |
+| `create-purchase-order-external` | Create an external purchase order in Coupa from an externally managed order. Do not use this for Coupa-originated purchase orders. | [Tool](/guides/tools/customize-tools) |
+| `create-receiving-transaction` | Record a receiving transaction using Coupa's receipt, consumption, disposal, return-to-supplier, or reversal subtype. Effects depend on the selected type and may change inventory or received balances. | [Tool](/guides/tools/customize-tools) |
+| `create-requisition` | Create a new requisition in draft status for a specified requester. It is not submitted for approval. | [Tool](/guides/tools/customize-tools) |
+| `create-requisition-for-approval` | Create a new requisition and attempt to submit it for approval or buyer action. This does not submit an existing draft or guarantee approval. | [Tool](/guides/tools/customize-tools) |
+| `create-supplier` | Create a supplier with primary address, contact, enterprise and purchasing preferences. Requires supplier administration authority. | [Tool](/guides/tools/customize-tools) |
+| `create-supplier-item` | Create a supplier offering for an existing item, with part number, pricing and purchasing preferences. | [Tool](/guides/tools/customize-tools) |
+| `create-user` | Create a Coupa user account with identity, activity and authentication settings. Requires user administration authority and can optionally request a password-setup invitation. | [Tool](/guides/tools/customize-tools) |
+| `delete-expense-line` | Delete one expense line. Recovery and effects on itemizations depend on Coupa; no restoration is promised. | [Tool](/guides/tools/customize-tools) |
+| `delete-expense-report` | Delete one expense report under Coupa's workflow rules. No recovery or permanent-erasure guarantee is made. | [Tool](/guides/tools/customize-tools) |
+| `delete-purchase-order-line` | Delete one purchase order line through its parent purchase order's supported nested update. Reversibility is not established. | [Tool](/guides/tools/customize-tools) |
+| `delete-requisition` | Delete an existing requisition when Coupa permits deletion. Recovery or permanent erasure is not guaranteed by the documentation. | [Tool](/guides/tools/customize-tools) |
+| `get-account` | Get a financial account by its Coupa identifier. | [Tool](/guides/tools/customize-tools) |
+| `get-approval` | Get one approval's state and associated document context. | [Tool](/guides/tools/customize-tools) |
+| `get-attachment` | Get attachment metadata and any text or provider file link for a known invoice or purchase-order attachment. | [Tool](/guides/tools/customize-tools) |
+| `get-contract` | Get one contract's business identity, supplier, terms, renewal settings and key dates. | [Tool](/guides/tools/customize-tools) |
+| `get-department` | Get one organizational department by its Coupa identifier. | [Tool](/guides/tools/customize-tools) |
+| `get-expense-line` | Get an expense line's amounts, category, report association, and reimbursement state by ID. | [Tool](/guides/tools/customize-tools) |
+| `get-expense-report` | Get an expense report's workflow, totals, travel dates, payment state, and ERP reconciliation fields. | [Tool](/guides/tools/customize-tools) |
+| `get-invoice` | Get an invoice's business identity, workflow, supplier, totals, payment state, and reconciliation notes. | [Tool](/guides/tools/customize-tools) |
+| `get-invoice-payable` | Get an invoice payable's document reference, balances, payment/export instants, and reconciliation lines. | [Tool](/guides/tools/customize-tools) |
+| `get-item` | Get a catalog item by its Coupa identifier. | [Tool](/guides/tools/customize-tools) |
+| `get-lookup-value` | Get one lookup value, including its hierarchy and external references. | [Tool](/guides/tools/customize-tools) |
+| `get-payment` | Get one Coupa Pay payment's state and accounting details without changing its exported flag. | [Tool](/guides/tools/customize-tools) |
+| `get-purchase-order` | Get a purchase order's commercial, shipping, lifecycle, transmission, and line details. | [Tool](/guides/tools/customize-tools) |
+| `get-purchase-order-line` | Get one purchase order line's identity, accounting reference, item, quantities, price, and lifecycle data. | [Tool](/guides/tools/customize-tools) |
+| `get-receiving-transaction` | Get a receiving transaction's type, quantities, values, order reference, export flag, and void information. | [Tool](/guides/tools/customize-tools) |
+| `get-requisition` | Get a requisition's purchasing details and current lifecycle state. | [Tool](/guides/tools/customize-tools) |
+| `get-supplier` | Get a supplier's identity, purchasing state and primary contact information. | [Tool](/guides/tools/customize-tools) |
+| `get-supplier-item` | Get a supplier's offering for an item, including pricing, references and purchasing availability. | [Tool](/guides/tools/customize-tools) |
+| `get-user` | Get a user's identity, activity, manager and administrative role references without exposing credentials. | [Tool](/guides/tools/customize-tools) |
+| `list-accounts` | List one page of financial accounts, including their chart of accounts, segment values, and availability. | [Tool](/guides/tools/customize-tools) |
+| `list-approvals` | List one page of document approvals with their status, approver references, and document context. | [Tool](/guides/tools/customize-tools) |
+| `list-attachments` | List one page of attachment metadata for an invoice or purchase order. | [Tool](/guides/tools/customize-tools) |
+| `list-contracts` | List one page of contracts with supplier references, lifecycle state, terms and key dates. | [Tool](/guides/tools/customize-tools) |
+| `list-departments` | List one page of organizational departments and their active state. | [Tool](/guides/tools/customize-tools) |
+| `list-expense-lines` | List one page of expense lines visible to the connection, optionally restricted to an expense report. | [Tool](/guides/tools/customize-tools) |
+| `list-expense-reports` | List one page of visible expense reports with optional status, employee, and payment filters. | [Tool](/guides/tools/customize-tools) |
+| `list-invoice-payables` | List one page of invoice payable balances, document references, lifecycle states, and payment/export instants. | [Tool](/guides/tools/customize-tools) |
+| `list-invoices` | List one page of invoices with optional invoice-number, supplier, status, paid, and exported filters. | [Tool](/guides/tools/customize-tools) |
+| `list-items` | List one page of catalog items available to the connection. | [Tool](/guides/tools/customize-tools) |
+| `list-lookup-values` | List one page of lookup values, optionally restricted to a lookup or modification time. | [Tool](/guides/tools/customize-tools) |
+| `list-payments` | List one page of Coupa Pay payments with status, exact monetary totals and accounting document references. | [Tool](/guides/tools/customize-tools) |
+| `list-purchase-order-lines` | List one page of purchase order lines with parent-order, item, accounting, quantity, and financial references. | [Tool](/guides/tools/customize-tools) |
+| `list-purchase-orders` | List one page of purchase orders with commercial identity, totals, lifecycle, and transmission state. | [Tool](/guides/tools/customize-tools) |
+| `list-receiving-transactions` | List one page of receiving transactions, optionally by purchase-order line, type, or exported state. | [Tool](/guides/tools/customize-tools) |
+| `list-requisitions` | List one page of requisitions, optionally restricted by lifecycle state and requester. | [Tool](/guides/tools/customize-tools) |
+| `list-supplier-items` | List one page of supplier offerings, optionally for a supplier, catalog item, part number or preferred status. | [Tool](/guides/tools/customize-tools) |
+| `list-suppliers` | List one page of suppliers with optional name, number and status filters. | [Tool](/guides/tools/customize-tools) |
+| `list-users` | List one page of users with optional login, email, employee number and active-only filters. | [Tool](/guides/tools/customize-tools) |
+| `send-contract-for-approval` | Submit an existing contract into Coupa's approval workflow without waiting for approvers to decide. | [Tool](/guides/tools/customize-tools) |
+| `send-expense-report-for-approval` | Attempt approval submission of an identified expense report and return its resulting workflow state and warnings. | [Tool](/guides/tools/customize-tools) |
+| `send-purchase-order` | Issue an existing purchase order and initiate sending it to the supplier using its configured transmission settings. | [Tool](/guides/tools/customize-tools) |
+| `update-account` | Partially modify a static financial account's nickname, segment values, or active state. | [Tool](/guides/tools/customize-tools) |
+| `update-approval-to-approved` | Approve a pending document approval using the connected principal's authority. | [Tool](/guides/tools/customize-tools) |
+| `update-approval-to-rejected` | Reject a pending document approval, optionally recording a reason. | [Tool](/guides/tools/customize-tools) |
+| `update-contract` | Partially modify an existing contract's ordinary business fields, key dates, renewal settings, owner department and hold state. | [Tool](/guides/tools/customize-tools) |
+| `update-department` | Partially modify a department's name or active state while retaining its identity. | [Tool](/guides/tools/customize-tools) |
+| `update-expense-line` | Partially modify an existing expense line's descriptive, category, currency, amount, and expense-time fields. | [Tool](/guides/tools/customize-tools) |
+| `update-invoice` | Partially update invoice business fields, notes, paid metadata, and the export marker where authorized. Export-marker changes are applied in their own provider request. | [Tool](/guides/tools/customize-tools) |
+| `update-invoice-payable-export-status` | Mark one invoice payable as exported in Coupa. This updates bookkeeping; it does not produce or transfer an export file. | [Tool](/guides/tools/customize-tools) |
+| `update-invoice-payable-to-paid-externally` | Mark an invoice payable as paid and stop tracking it in Coupa. This records external payment handling; it does not transfer money. | [Tool](/guides/tools/customize-tools) |
+| `update-invoice-to-void` | Void an eligible invoice under Coupa's buyer/supplier workflow rules without claiming deletion or refund. | [Tool](/guides/tools/customize-tools) |
+| `update-item` | Partially modify an existing catalog item's descriptive, manufacturer, classification, or image data. | [Tool](/guides/tools/customize-tools) |
+| `update-lookup-value` | Partially modify a lookup value's name, description, external reference, availability, default flag, or parent placement. | [Tool](/guides/tools/customize-tools) |
+| `update-purchase-order` | Partially modify purchase order shipping and transmission configuration without explicitly issuing, closing, or cancelling it. | [Tool](/guides/tools/customize-tools) |
+| `update-purchase-order-to-closed` | Close an entire purchase order through Coupa's close workflow. | [Tool](/guides/tools/customize-tools) |
+| `update-receiving-transaction-export-status` | Change only a receiving transaction's exported flag. This does not export bytes or alter receipt quantities or amounts. | [Tool](/guides/tools/customize-tools) |
+| `update-receiving-transaction-to-void` | Perform Coupa's void action on an existing receiving transaction, reversing applicable receipt effects without claiming deletion or restoration support. | [Tool](/guides/tools/customize-tools) |
+| `update-requisition` | Partially modify an existing requisition's header text and shipping attention without submitting it. | [Tool](/guides/tools/customize-tools) |
+| `update-supplier` | Partially update supplier identity, primary contact email, and purchasing or invoicing controls. Requires supplier administration authority. | [Tool](/guides/tools/customize-tools) |
+| `update-supplier-item` | Partially modify a supplier offering's price, purchasing flags, part numbers, availability and flexible attributes. | [Tool](/guides/tools/customize-tools) |
+| `update-user` | Partially update a user's identity, activity, authentication, roles, licenses and approval-limit assignments. Requires user administration authority. | [Tool](/guides/tools/customize-tools) |
+| `upload-attachment` | Upload one file as a new attachment on an invoice or purchase order without replacing existing attachments. | [Tool](/guides/tools/customize-tools) |

@@ -139,7 +139,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/atlassian-admin/syncs/sync-account-profiles/e42db3b4eb6f3eb4f24f6cbe757eff2cd9e0c085ddd74a8d409cda4924f22430.cjs",
+                "ts": "templates-zero/atlassian-admin/syncs/sync-account-profiles/e42db3b4eb6f3eb4f24f6cbe757eff2cd9e0c085ddd74a8d409cda4924f22430.ts"
+            }
         },
         {
             "type": "sync",
@@ -274,7 +278,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/atlassian-admin/syncs/sync-api-keys/4621ba8fe34ced72185fd9130eb2e5bc2324f054419cfa4a5330761e4179db5c.cjs",
+                "ts": "templates-zero/atlassian-admin/syncs/sync-api-keys/4621ba8fe34ced72185fd9130eb2e5bc2324f054419cfa4a5330761e4179db5c.ts"
+            }
         },
         {
             "type": "sync",
@@ -346,7 +354,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/atlassian-admin/syncs/sync-audit-event-actions/5c7ef91d987a8f6ab3eb0aaa89a6135f6e6ca622a475e3b1d15c88595753af83.cjs",
+                "ts": "templates-zero/atlassian-admin/syncs/sync-audit-event-actions/5c7ef91d987a8f6ab3eb0aaa89a6135f6e6ca622a475e3b1d15c88595753af83.ts"
+            }
         },
         {
             "type": "sync",
@@ -684,7 +696,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/atlassian-admin/syncs/sync-audit-events/9628ce0d34c16894c2b73666aa34788db3d657202f4018c142967c1e1f7a549a.cjs",
+                "ts": "templates-zero/atlassian-admin/syncs/sync-audit-events/9628ce0d34c16894c2b73666aa34788db3d657202f4018c142967c1e1f7a549a.ts"
+            }
         },
         {
             "type": "sync",
@@ -842,7 +858,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/atlassian-admin/syncs/sync-classification-levels/cfc174e16e33fa211cd7895a83dc39d25332356b3a7cdc924b38cdb737638c9d.cjs",
+                "ts": "templates-zero/atlassian-admin/syncs/sync-classification-levels/cfc174e16e33fa211cd7895a83dc39d25332356b3a7cdc924b38cdb737638c9d.ts"
+            }
         },
         {
             "type": "sync",
@@ -914,7 +934,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/atlassian-admin/syncs/sync-directories/5698066b3f888771e39cef97e086b8a95fdb8631c9de8ad70484b87e870b4cc8.cjs",
+                "ts": "templates-zero/atlassian-admin/syncs/sync-directories/5698066b3f888771e39cef97e086b8a95fdb8631c9de8ad70484b87e870b4cc8.ts"
+            }
         },
         {
             "type": "sync",
@@ -1161,7 +1185,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/atlassian-admin/syncs/sync-directory-users/4923869af616898dd982554fa0b5e91ba916cd55b25e404162bcadfb4d115707.cjs",
+                "ts": "templates-zero/atlassian-admin/syncs/sync-directory-users/4923869af616898dd982554fa0b5e91ba916cd55b25e404162bcadfb4d115707.ts"
+            }
         },
         {
             "type": "sync",
@@ -1255,7 +1283,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/atlassian-admin/syncs/sync-domains/9eca326aa71eae2deafbb11e640ce1294997f24f82f5d3c59d3620c3f9b3ffcc.cjs",
+                "ts": "templates-zero/atlassian-admin/syncs/sync-domains/9eca326aa71eae2deafbb11e640ce1294997f24f82f5d3c59d3620c3f9b3ffcc.ts"
+            }
         },
         {
             "type": "sync",
@@ -1381,7 +1413,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/atlassian-admin/syncs/sync-groups/16dbc3257243e30511772ec11378192c1380622ce968f71881cb54b4fdd409de.cjs",
+                "ts": "templates-zero/atlassian-admin/syncs/sync-groups/16dbc3257243e30511772ec11378192c1380622ce968f71881cb54b4fdd409de.ts"
+            }
         },
         {
             "type": "sync",
@@ -1522,7 +1558,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/atlassian-admin/syncs/sync-managed-accounts/ce53c433c3c61c967d383a087ffe02450824a892eb236564f5bf681071f1d044.cjs",
+                "ts": "templates-zero/atlassian-admin/syncs/sync-managed-accounts/ce53c433c3c61c967d383a087ffe02450824a892eb236564f5bf681071f1d044.ts"
+            }
         },
         {
             "type": "sync",
@@ -1620,7 +1660,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/atlassian-admin/syncs/sync-oauth-clients/bb75e06593083128df279c45ff55fd6f9e7717ddee3324c9a84504e3a6a75f75.cjs",
+                "ts": "templates-zero/atlassian-admin/syncs/sync-oauth-clients/bb75e06593083128df279c45ff55fd6f9e7717ddee3324c9a84504e3a6a75f75.ts"
+            }
         },
         {
             "type": "sync",
@@ -1754,7 +1798,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/atlassian-admin/syncs/sync-organization-api-tokens/f9e0b526bd3f3712458db7b1ed9682cb67d7a57d985647727b1404ae9452a20c.cjs",
+                "ts": "templates-zero/atlassian-admin/syncs/sync-organization-api-tokens/f9e0b526bd3f3712458db7b1ed9682cb67d7a57d985647727b1404ae9452a20c.ts"
+            }
         },
         {
             "type": "sync",
@@ -1814,7 +1862,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/atlassian-admin/syncs/sync-organizations/70d71b1e9283705bcff8d0e8860bd66677b4988400d6ab9eebf19c9d4b64d935.cjs",
+                "ts": "templates-zero/atlassian-admin/syncs/sync-organizations/70d71b1e9283705bcff8d0e8860bd66677b4988400d6ab9eebf19c9d4b64d935.ts"
+            }
         },
         {
             "type": "sync",
@@ -1956,7 +2008,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/atlassian-admin/syncs/sync-policies/8a53d7f000f541d7c47208e3a74e3f4d4cafefbe8896204cd3ecde9aca5ab5b6.cjs",
+                "ts": "templates-zero/atlassian-admin/syncs/sync-policies/8a53d7f000f541d7c47208e3a74e3f4d4cafefbe8896204cd3ecde9aca5ab5b6.ts"
+            }
         },
         {
             "type": "sync",
@@ -2085,7 +2141,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/atlassian-admin/syncs/sync-policy-resources/b9ce8caada4dbac3611bf16027f33d2a8bbe5009d2c017a56969ee657f45675b.cjs",
+                "ts": "templates-zero/atlassian-admin/syncs/sync-policy-resources/b9ce8caada4dbac3611bf16027f33d2a8bbe5009d2c017a56969ee657f45675b.ts"
+            }
         },
         {
             "type": "sync",
@@ -2199,7 +2259,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/atlassian-admin/syncs/sync-scim-groups/3e61933447f3d8d8d4332a14d2b83a2111d66fe1b6980d0bbf56da2a1c02a18f.cjs",
+                "ts": "templates-zero/atlassian-admin/syncs/sync-scim-groups/3e61933447f3d8d8d4332a14d2b83a2111d66fe1b6980d0bbf56da2a1c02a18f.ts"
+            }
         },
         {
             "type": "sync",
@@ -2337,7 +2401,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/atlassian-admin/syncs/sync-scim-users/37f774b2f96a34e5755ce27094435acf274ed929ec4052a0fe5f00b346cf4369.cjs",
+                "ts": "templates-zero/atlassian-admin/syncs/sync-scim-users/37f774b2f96a34e5755ce27094435acf274ed929ec4052a0fe5f00b346cf4369.ts"
+            }
         },
         {
             "type": "sync",
@@ -2464,7 +2532,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/atlassian-admin/syncs/sync-service-account-api-tokens/4b254309734a4588516c6c6324bc632e94922c05b5a909f208451c7946df86e5.cjs",
+                "ts": "templates-zero/atlassian-admin/syncs/sync-service-account-api-tokens/4b254309734a4588516c6c6324bc632e94922c05b5a909f208451c7946df86e5.ts"
+            }
         },
         {
             "type": "sync",
@@ -2696,7 +2768,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/atlassian-admin/syncs/sync-service-account-oauth-clients/eb95487493e18b6f7df04233d0ee30253e00d9854dc743fc423fce2a100140ba.cjs",
+                "ts": "templates-zero/atlassian-admin/syncs/sync-service-account-oauth-clients/eb95487493e18b6f7df04233d0ee30253e00d9854dc743fc423fce2a100140ba.ts"
+            }
         },
         {
             "type": "sync",
@@ -2805,7 +2881,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/atlassian-admin/syncs/sync-service-accounts/eecf893e11db799e160273ee442a7cbfe43318aacf19d6e55513c88f16506997.cjs",
+                "ts": "templates-zero/atlassian-admin/syncs/sync-service-accounts/eecf893e11db799e160273ee442a7cbfe43318aacf19d6e55513c88f16506997.ts"
+            }
         },
         {
             "type": "sync",
@@ -3049,7 +3129,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/atlassian-admin/syncs/sync-workspaces/83c8d47daf0b6d99a9108e06dc78d26878bbb0e72b09db20d9fa889c3bffc8f2.cjs",
+                "ts": "templates-zero/atlassian-admin/syncs/sync-workspaces/83c8d47daf0b6d99a9108e06dc78d26878bbb0e72b09db20d9fa889c3bffc8f2.ts"
+            }
         }
     ],
     "onEventScripts": {

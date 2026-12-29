@@ -1,3 +1,108 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-cis-scan-configurations` | Make CIS scan configurations available as records containing identity, owner, targets, metadata tags, security level, and timezone-preserving schedules. | [Sync](/guides/syncs/sync-functions) |
+| `sync-cis-scan-result-details` | Make individual CIS check assessments available with scan, account, resource, finding, platform, remediation, and result-state context. | [Sync](/guides/syncs/sync-functions) |
+| `sync-cis-scans` | Make CIS scan execution records available with configuration references, lifecycle state, scan date, targets, and check totals. | [Sync](/guides/syncs/sync-functions) |
+| `sync-code-security-integrations` | Replicate repository integration summaries with setup state, provider type, tags, and timestamps. | [Sync](/guides/syncs/sync-functions) |
+| `sync-code-security-scan-configuration-associations` | Replicate explicit relationships between imported repository projects and visible code security scan configurations. | [Sync](/guides/syncs/sync-functions) |
+| `sync-code-security-scan-configurations` | Replicate account-visible code security scan configuration records, including rules, triggers, ownership, scope, tags, and timestamps. | [Sync](/guides/syncs/sync-functions) |
+| `sync-connector-scan-configurations` | Replicate image rescan windows associated with AWS Config connectors and the Inspector connectors referencing them. | [Sync](/guides/syncs/sync-functions) |
+| `sync-connectors` | Replicate Inspector external-cloud connectors with Azure scope, enablement, health, installation settings, and tags. | [Sync](/guides/syncs/sync-functions) |
+| `sync-coverage` | Replicate core resource/scan-type coverage records across the connected Inspector environment, including provider context and repository metadata. | [Sync](/guides/syncs/sync-functions) |
+| `sync-filters` | Make saved findings filters and suppression rules available as records, including structured criteria and ownership. | [Sync](/guides/syncs/sync-functions) |
+| `sync-findings` | Make Inspector findings available as records with lifecycle, severity, observation instants, remediation recommendations, and affected resource references. | [Sync](/guides/syncs/sync-functions) |
+| `sync-members` | Make available Inspector organization member records, including their delegated-administrator relationships and status update instants. | [Sync](/guides/syncs/sync-functions) |
+| `sync-usage-totals` | Make available current account-level Inspector usage totals over the last 30 days, retaining each scan meter's reported quantity, cloud attribution, currency, and estimated monthly cost. | [Sync](/guides/syncs/sync-functions) |
+| `add-member` | Start associating an AWS member account with the connected Amazon Inspector delegated administrator. | [Tool](/guides/tools/customize-tools) |
+| `add-repository-to-code-security-scan-configuration` | Associate one imported repository project with a code security scan configuration. | [Tool](/guides/tools/customize-tools) |
+| `batch-add-repositories-to-code-security-scan-configurations` | Associate up to 25 repository projects with selected code security scan configurations, reporting provider-confirmed successes and failures. | [Tool](/guides/tools/customize-tools) |
+| `batch-disable-account-scans` | Disable selected scan types for up to 100 accounts, preserving native account-level failures. | [Tool](/guides/tools/customize-tools) |
+| `batch-enable-account-scans` | Enable the same selected scan types for up to 100 AWS accounts, preserving account-level successes and failures. | [Tool](/guides/tools/customize-tools) |
+| `batch-get-account-statuses` | Get Inspector status and scan-type diagnostics for up to 100 explicit AWS accounts. | [Tool](/guides/tools/customize-tools) |
+| `batch-get-code-snippets` | Retrieve vulnerable code excerpts and suggested fixes for up to 10 findings, including per-finding failures. | [Tool](/guides/tools/customize-tools) |
+| `batch-get-finding-details` | Get vulnerability intelligence for up to ten findings, retaining separate provider-reported successes and failures. | [Tool](/guides/tools/customize-tools) |
+| `batch-get-free-trial-info` | Get Inspector free-trial periods and status for up to 100 AWS accounts in one native batch. | [Tool](/guides/tools/customize-tools) |
+| `batch-get-member-ec2-deep-inspection-status` | Read deep inspection activation states for up to 100 organization members using the Inspector delegated administrator connection. | [Tool](/guides/tools/customize-tools) |
+| `batch-remove-repositories-from-code-security-scan-configurations` | Remove up to 25 explicit repository/configuration associations without deleting repositories or configurations. | [Tool](/guides/tools/customize-tools) |
+| `batch-send-cis-session-messages` | Send up to 150 actual CIS rule assessment messages for one legitimate Inspector plugin session. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-member-ec2-deep-inspection-status` | Activate or deactivate deep inspection for up to 100 organization members using the Inspector delegated administrator connection. | [Tool](/guides/tools/customize-tools) |
+| `cancel-findings-report` | Cancel generation of a specified findings report job. | [Tool](/guides/tools/customize-tools) |
+| `cancel-sbom-export` | Cancel an SBOM export report job by report ID. | [Tool](/guides/tools/customize-tools) |
+| `create-code-security-integration` | Create a repository-provider integration and return its authorization step. Creation alone does not complete provider authorization or setup. | [Tool](/guides/tools/customize-tools) |
+| `create-code-security-scan` | Initiate a repository code security scan and return its scan ID and current state without waiting for completion. | [Tool](/guides/tools/customize-tools) |
+| `create-code-security-scan-configuration` | Create an account- or organization-level code security scan configuration with chosen rule categories and scan triggers. | [Tool](/guides/tools/customize-tools) |
+| `create-connector` | Create an Azure connector linking an existing AWS Config connector to Inspector vulnerability scanning, with per-scan-type scope and region choices. | [Tool](/guides/tools/customize-tools) |
+| `create-filter` | Create a saved findings filter, optionally applying suppression to matching findings. | [Tool](/guides/tools/customize-tools) |
+| `create-findings-report` | Start generation of a CSV or JSON findings report in Amazon S3 and return its report ID without waiting for export completion. | [Tool](/guides/tools/customize-tools) |
+| `create-sbom-export` | Create an asynchronous SBOM export job in CycloneDX 1.4 or SPDX 2.3 format, writing to an existing S3 destination with KMS encryption. Returns the job identifier, not the completed report. | [Tool](/guides/tools/customize-tools) |
+| `delete-cis-scan-configuration` | Delete a CIS scan configuration by ARN. No restore capability is promised. | [Tool](/guides/tools/customize-tools) |
+| `delete-code-security-integration` | Delete a repository-provider code security integration. Associated Inspector project and scan-configuration state may also be removed; no undo is promised. | [Tool](/guides/tools/customize-tools) |
+| `delete-code-security-scan-configuration` | Delete a code security scan configuration. No restore capability is promised. | [Tool](/guides/tools/customize-tools) |
+| `delete-connector` | Request deletion of an Inspector external-cloud connector. No restore is promised. | [Tool](/guides/tools/customize-tools) |
+| `delete-filter` | Delete a saved findings filter or suppression rule without deleting the underlying findings. | [Tool](/guides/tools/customize-tools) |
+| `disable-account-scans` | Disable selected scan types for one AWS account. Disabling every scan type disables Inspector for that account. | [Tool](/guides/tools/customize-tools) |
+| `disable-delegated-administrator` | Remove the current Amazon Inspector delegated administrator designation for the organization using an authorized administrative connection. | [Tool](/guides/tools/customize-tools) |
+| `enable-account-scans` | Enable selected Inspector scan types for one AWS account in the connection's Region. | [Tool](/guides/tools/customize-tools) |
+| `enable-delegated-administrator` | Designate an AWS account as the organization's Amazon Inspector delegated administrator. Requires organizational administrative authority. | [Tool](/guides/tools/customize-tools) |
+| `get-account-status` | Get account-level and scan-type-level Inspector states for one known AWS account. | [Tool](/guides/tools/customize-tools) |
+| `get-cis-scan-report` | Get the current availability and download URL of a CIS scan report in PDF or CSV format. | [Tool](/guides/tools/customize-tools) |
+| `get-code-security-integration` | Get a repository-provider integration's identity, status, tags, timestamps, and reauthorization URL when required. | [Tool](/guides/tools/customize-tools) |
+| `get-code-security-scan` | Get the status, reason, commit context, and timestamps of a specific repository code security scan. | [Tool](/guides/tools/customize-tools) |
+| `get-code-security-scan-configuration` | Get a scan configuration's rules, triggers, ownership level, tags, and timestamps. | [Tool](/guides/tools/customize-tools) |
+| `get-code-snippet` | Get the vulnerable source excerpt and suggested fixes for one finding. | [Tool](/guides/tools/customize-tools) |
+| `get-delegated-administrator` | Retrieve the organization's current Amazon Inspector delegated administrator and relationship status. | [Tool](/guides/tools/customize-tools) |
+| `get-ec2-deep-inspection-configuration` | Read account deep inspection activation state and both account and organization custom package paths. | [Tool](/guides/tools/customize-tools) |
+| `get-encryption-key` | Get the KMS encryption key configured for a resource type and scan type in the connection account and Region. | [Tool](/guides/tools/customize-tools) |
+| `get-filter` | Retrieve one saved filter or suppression rule by its ARN. | [Tool](/guides/tools/customize-tools) |
+| `get-finding` | Look up one Inspector finding by its ARN and return its lifecycle, severity, observation times, and affected resource references. | [Tool](/guides/tools/customize-tools) |
+| `get-finding-details` | Get vulnerability intelligence for a single finding, including CISA data, exploit observations, evidence, and risk scores. | [Tool](/guides/tools/customize-tools) |
+| `get-findings-report-status` | Get a findings report job's current status, destination, selection criteria, and any generation failure. | [Tool](/guides/tools/customize-tools) |
+| `get-free-trial-info` | Get Inspector free-trial periods and activity states for one AWS account. | [Tool](/guides/tools/customize-tools) |
+| `get-member` | Get an organization's Inspector member account and its delegated-administrator relationship status. | [Tool](/guides/tools/customize-tools) |
+| `get-member-ec2-deep-inspection-status` | Read one organization member's deep inspection state using the Inspector delegated administrator connection. | [Tool](/guides/tools/customize-tools) |
+| `get-organization-configuration` | Get which scan types are automatically enabled for new Inspector organization members and whether the organization account limit has been reached. | [Tool](/guides/tools/customize-tools) |
+| `get-sbom-export` | Get one SBOM export job's status, destination, resource criteria, and asynchronous failure details. | [Tool](/guides/tools/customize-tools) |
+| `get-scan-settings` | Get current EC2 and ECR scan settings for this account, or for a member account when acting as its delegated administrator. | [Tool](/guides/tools/customize-tools) |
+| `list-account-permissions` | List the connected account's permissions to configure Inspector, optionally for one scan service, including organization-policy restrictions. | [Tool](/guides/tools/customize-tools) |
+| `list-cis-scan-configurations` | Browse CIS scan configurations with name, ARN, and target-tag filters and sorting. | [Tool](/guides/tools/customize-tools) |
+| `list-cis-scan-result-details` | List individual CIS check results, remediation, and status reasons for one resource in a scan and account. | [Tool](/guides/tools/customize-tools) |
+| `list-cis-scan-results-by-check` | List CIS check summaries across scanned resources, with status counts and optional filters. | [Tool](/guides/tools/customize-tools) |
+| `list-cis-scan-results-by-resource` | List assessed target resources for a CIS scan, including check counts and target execution status/reason. | [Tool](/guides/tools/customize-tools) |
+| `list-cis-scans` | Browse CIS scan executions with status, scope, date, failure-count, target, and configuration filters. | [Tool](/guides/tools/customize-tools) |
+| `list-clusters-for-image` | List clusters associated with an ECR image, including ECS/EKS workload context, last-use timestamps, and running/stopped unit counts. | [Tool](/guides/tools/customize-tools) |
+| `list-code-security-integrations` | Browse one page of repository-provider integration summaries and their setup status. | [Tool](/guides/tools/customize-tools) |
+| `list-code-security-scan-configuration-associations` | Browse one page of repository projects associated with a specific code security scan configuration. | [Tool](/guides/tools/customize-tools) |
+| `list-code-security-scan-configurations` | Browse one page of code security scan configuration summaries in the connected account. | [Tool](/guides/tools/customize-tools) |
+| `list-connector-scan-configurations` | Browse one page of container-image rescan settings grouped by AWS Config connector. | [Tool](/guides/tools/customize-tools) |
+| `list-connectors` | Browse one page of Inspector Azure connectors, optionally narrowed by account, type, and connector identifiers. | [Tool](/guides/tools/customize-tools) |
+| `list-delegated-administrators` | List one page of organization delegated administrator accounts and their administrative enablement states. | [Tool](/guides/tools/customize-tools) |
+| `list-filters` | List one page of saved filters and suppression rules, optionally restricted by action or selected ARNs. | [Tool](/guides/tools/customize-tools) |
+| `list-finding-aggregations` | Read one page of finding summaries grouped by a selected account, package, title, repository, image, instance, layer, finding type, or function category. | [Tool](/guides/tools/customize-tools) |
+| `list-findings` | Read one page of Inspector findings with optional field criteria and sorting, including affected resource references and remediation. | [Tool](/guides/tools/customize-tools) |
+| `list-members` | List one page of Inspector organization members, optionally including members not currently associated with the delegated administrator. | [Tool](/guides/tools/customize-tools) |
+| `list-resource-tags` | List all tags attached to one Inspector resource. | [Tool](/guides/tools/customize-tools) |
+| `list-usage-totals` | List one page of account-level Inspector usage over the last 30 days, including scan-type quantities and estimated monthly costs. | [Tool](/guides/tools/customize-tools) |
+| `remove-member` | Remove a member account's association with the Amazon Inspector delegated administrator. | [Tool](/guides/tools/customize-tools) |
+| `remove-repository-from-code-security-scan-configuration` | Remove one explicit repository/configuration association while preserving the repository and configuration. | [Tool](/guides/tools/customize-tools) |
+| `remove-resource-tags` | Remove specified tag-key associations from one Inspector resource without deleting the resource. | [Tool](/guides/tools/customize-tools) |
+| `restore-encryption-key` | Revert the selected resource and scan category to AWS-owned encryption without deleting the customer's KMS key. | [Tool](/guides/tools/customize-tools) |
+| `search-vulnerabilities` | Search Inspector's vulnerability database for one CVE ID and return one page of its detection coverage, scores, and threat intelligence. This does not enumerate affected resources or findings. | [Tool](/guides/tools/customize-tools) |
+| `send-cis-session-health` | Send a health signal for a service-assigned CIS plugin session. | [Tool](/guides/tools/customize-tools) |
+| `send-cis-session-message` | Send one actual CIS rule assessment message for a legitimate Inspector plugin session. | [Tool](/guides/tools/customize-tools) |
+| `send-cis-session-start` | Report the start of a service-assigned CIS scan session using the Inspector SSM plugin protocol. | [Tool](/guides/tools/customize-tools) |
+| `send-cis-session-termination` | Report a CIS plugin session's termination and final check progress, status, and benchmark/platform context. | [Tool](/guides/tools/customize-tools) |
+| `update-cis-scan-configuration` | Partially change a CIS scan configuration's name, benchmark level, targets, or schedule without replacing its identity. | [Tool](/guides/tools/customize-tools) |
+| `update-code-security-integration` | Supply repository-provider authorization details to complete or repair an existing code security integration. | [Tool](/guides/tools/customize-tools) |
+| `update-code-security-scan-configuration` | Partially modify a code security scan configuration's rule categories or automatic scan triggers without changing its identity. | [Tool](/guides/tools/customize-tools) |
+| `update-connector` | Partially modify an existing Azure connector's description, regions, VM scanner installation choice, or scanning scopes. | [Tool](/guides/tools/customize-tools) |
+| `update-connector-scan-configuration` | Partially change image rescan windows for resources sharing an AWS Config connector. | [Tool](/guides/tools/customize-tools) |
+| `update-ec2-deep-inspection-configuration` | Change account deep inspection activation or its custom inspection paths. Organization member accounts cannot deactivate themselves. | [Tool](/guides/tools/customize-tools) |
+| `update-encryption-key` | Change the encryption key configuration for a resource and scan category to a specified KMS key ARN; does not create or rotate KMS key material. | [Tool](/guides/tools/customize-tools) |
+| `update-filter` | Partially modify a saved filter or suppression rule, including its name, description, action, criteria, or update reason. | [Tool](/guides/tools/customize-tools) |
+| `update-member-ec2-deep-inspection-status` | Activate or deactivate one organization member's deep inspection using the Inspector delegated administrator connection. | [Tool](/guides/tools/customize-tools) |
+| `update-organization-configuration` | Partially modify the scan types automatically enabled for new Inspector organization members, preserving other currently returned settings. | [Tool](/guides/tools/customize-tools) |
+| `update-organization-ec2-deep-inspection-paths` | Update the organization's EC2 deep inspection custom package paths. Requires an Amazon Inspector delegated administrator. | [Tool](/guides/tools/customize-tools) |
+| `update-resource-tags` | Add tag keys or update their values on one Inspector resource without intentionally removing unrelated tags. | [Tool](/guides/tools/customize-tools) |
+| `update-scan-settings` | Update EC2/ECR account scan settings or reset selected member scan types to delegated-administrator inheritance. Member accounts cannot invoke this operation. | [Tool](/guides/tools/customize-tools) |

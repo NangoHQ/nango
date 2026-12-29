@@ -1,3 +1,100 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-carriers` | Make the supported shipment-tracking carrier reference collection available. | [Sync](/guides/syncs/sync-functions) |
+| `sync-inventory-items` | Make equipment records available with product identity, assignment, lifecycle, hardware identifiers, tags, renewal, billing, retention, and disposition flags. | [Sync](/guides/syncs/sync-functions) |
+| `sync-inventory-levels` | Make stock-rule configurations and provider-calculated current stock quantities available for replenishment analysis. | [Sync](/guides/syncs/sync-functions) |
+| `sync-inventory-orders` | Make warehouse replenishment orders available with lifecycle, billing, product lines, warranty relationships, and shipment tracking summaries. | [Sync](/guides/syncs/sync-functions) |
+| `sync-itad-requests` | Make IT asset disposition requests available with per-equipment destruction and settlement status, valuations, and document references. | [Sync](/guides/syncs/sync-functions) |
+| `sync-new-joiners` | Make new joiner equipment provisioning records available, keyed by person UUID, including readiness, outcome dates, and reminder context. | [Sync](/guides/syncs/sync-functions) |
+| `sync-offices` | Make organization office locations available with activation state, shipping contact, and normalized address fields. | [Sync](/guides/syncs/sync-functions) |
+| `sync-orders` | Make organization equipment orders available with recipient references, lifecycle dates, statuses, and item fulfillment and shipment context. | [Sync](/guides/syncs/sync-functions) |
+| `sync-packages` | Make organization equipment package records available with included SKU references, assigned people, and ordering requirements. | [Sync](/guides/syncs/sync-functions) |
+| `sync-people` | Make organization person records available with contact details, onboarding attributes, lifecycle status, and platform access. | [Sync](/guides/syncs/sync-functions) |
+| `sync-regions` | Make organization geographic regions available for inventory and warehouse integrations. | [Sync](/guides/syncs/sync-functions) |
+| `sync-replacements` | Make replacement lifecycle records and their affected person and linked equipment/return orders available. | [Sync](/guides/syncs/sync-functions) |
+| `sync-returns` | Make equipment return records and their retrieval-group item dispositions available. | [Sync](/guides/syncs/sync-functions) |
+| `sync-shipment-notices` | Make organization shipment notices available as records with order lines, packages, receiving quantities and individual associated inventory units. | [Sync](/guides/syncs/sync-functions) |
+| `sync-shipments` | Make shipment records for explicitly configured carrier tracking numbers available, including status history and order-item relationships. | [Sync](/guides/syncs/sync-functions) |
+| `sync-skus` | Make orderable product variants available with regional prices, availability, and catalog metadata. | [Sync](/guides/syncs/sync-functions) |
+| `sync-warehouses` | Make accessible warehouse destinations available as records containing names and configured physical addresses. | [Sync](/guides/syncs/sync-functions) |
+| `add-sku-to-package` | Link one existing catalog SKU to an equipment package without replacing other SKU memberships. | [Tool](/guides/tools/customize-tools) |
+| `add-tags-to-inventory-item` | Attach one or more text labels to a single inventory item without replacing its existing tags. | [Tool](/guides/tools/customize-tools) |
+| `batch-create-itad-requests` | Submit up to 100 eligible equipment items for disposition, allowing Firstbase to group them into requests by warehouse. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-people` | Apply a bounded native provisioning batch containing person creates, full attribute replacements, and default offboarding requests. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-return-items` | Record returned or not-returned outcomes for up to 50 items on one return order. | [Tool](/guides/tools/customize-tools) |
+| `batch-upsert-people` | Create people without IDs and replace people with IDs using Firstbase's native CSV-backed upsert processing. | [Tool](/guides/tools/customize-tools) |
+| `cancel-inventory-order` | Cancel a warehouse replenishment order while it is still SUBMITTED. | [Tool](/guides/tools/customize-tools) |
+| `cancel-order` | Cancel an equipment order in a cancellable pre-fulfillment state while retaining its identity and line history. | [Tool](/guides/tools/customize-tools) |
+| `cancel-order-item` | Cancel one equipment line on an editable order without cancelling omitted lines. | [Tool](/guides/tools/customize-tools) |
+| `cancel-replacement` | Cancel a SUBMITTED replacement, cascading to its return order and releasing reserved inventory. | [Tool](/guides/tools/customize-tools) |
+| `cancel-return` | Cancel a SUBMITTED or CONFIRMED return and release inventory back to active state. | [Tool](/guides/tools/customize-tools) |
+| `cancel-shipment-notice` | Cancel a SUBMITTED notice and cascade its package-item statuses to CANCELLED. | [Tool](/guides/tools/customize-tools) |
+| `create-inventory-item` | Register a known or custom product as an inventory item and assign it to a person or office. | [Tool](/guides/tools/customize-tools) |
+| `create-inventory-level` | Create a SKU/warehouse stock-threshold rule, optionally enabling automatic replenishment orders. | [Tool](/guides/tools/customize-tools) |
+| `create-inventory-order` | Create a warehouse replenishment order for equipment supplied by Firstbase or the customer. | [Tool](/guides/tools/customize-tools) |
+| `create-itad-request` | Submit one eligible inventory item for IT asset disposition on behalf of a person in the organization. | [Tool](/guides/tools/customize-tools) |
+| `create-order` | Place one equipment order for a person or office using catalog SKUs, product-group bundles, or both. | [Tool](/guides/tools/customize-tools) |
+| `create-package` | Create an onboarding equipment package with SKU selections, regional availability, category rules, and ordering/delivery policies. | [Tool](/guides/tools/customize-tools) |
+| `create-replacement` | Create a replacement consisting of an equipment return and a new-equipment order for a person. | [Tool](/guides/tools/customize-tools) |
+| `create-return` | Create a one-off equipment return for a person to a Firstbase warehouse or an office. | [Tool](/guides/tools/customize-tools) |
+| `create-shipment-notice` | Notify Firstbase that supplier- or office-origin equipment is being sent to a warehouse, specifying packages, product variants and quantities. | [Tool](/guides/tools/customize-tools) |
+| `delete-inventory-level` | Soft-delete an inventory level configuration by deactivating it; the historical record is retained. | [Tool](/guides/tools/customize-tools) |
+| `delete-office` | Soft-delete an office so it cannot receive new orders or returns. Reactivation is not supported by the API. | [Tool](/guides/tools/customize-tools) |
+| `delete-package` | Soft-delete an equipment package so it is inactive for new assignments, retaining its record. | [Tool](/guides/tools/customize-tools) |
+| `delete-package-note` | Soft-delete one note on an equipment package while retaining the package and other notes. | [Tool](/guides/tools/customize-tools) |
+| `delete-person` | Start offboarding with a last working date, equipment return destination, and explicit returned and retained equipment dispositions. | [Tool](/guides/tools/customize-tools) |
+| `delete-person-with-defaults` | Start Firstbase's default soft-delete offboarding workflow without selecting equipment dispositions. | [Tool](/guides/tools/customize-tools) |
+| `get-inventory-item` | Get current equipment details, including assignment, lifecycle, tags, price, retention, and Apple Business Manager state. | [Tool](/guides/tools/customize-tools) |
+| `get-inventory-order` | Get a warehouse replenishment order with line pricing, warranties, shipments, and received inventory allocations. | [Tool](/guides/tools/customize-tools) |
+| `get-itad-request` | Get a disposition request with per-equipment destruction, enrollment, valuation, and settlement information. | [Tool](/guides/tools/customize-tools) |
+| `get-new-joiner-stats` | Get equipment readiness and provisioning outcome counts for a filtered new joiner cohort. | [Tool](/guides/tools/customize-tools) |
+| `get-office` | Get one office's details, activation state, contact, and address. | [Tool](/guides/tools/customize-tools) |
+| `get-order` | Get a known equipment order, including all lines, shipment tracking, lifecycle history, fulfillment intent, and pricing context. | [Tool](/guides/tools/customize-tools) |
+| `get-package` | Get an equipment package by its known slug, including included SKUs, assigned people, order settings, and notes. | [Tool](/guides/tools/customize-tools) |
+| `get-person` | Get a person and their contact, onboarding, and platform-access attributes. | [Tool](/guides/tools/customize-tools) |
+| `get-region` | Get a geographic region used for inventory levels and warehouse coverage. | [Tool](/guides/tools/customize-tools) |
+| `get-replacement` | Get an equipment replacement's lifecycle and linked new-equipment and return orders. | [Tool](/guides/tools/customize-tools) |
+| `get-return` | Get an equipment return with items grouped by retrieval method and available shipment tracking. | [Tool](/guides/tools/customize-tools) |
+| `get-shipment-notice` | Retrieve a shipment notice with order lines, package tracking, receiving progress and every associated inventory unit. | [Tool](/guides/tools/customize-tools) |
+| `get-sku` | Get a product variant's catalog attributes, regional prices, and availability. | [Tool](/guides/tools/customize-tools) |
+| `get-warehouse` | Retrieve an accessible warehouse's name and configured physical address. | [Tool](/guides/tools/customize-tools) |
+| `list-brands` | List brands available for creating inventory items, optionally filtered by code, name, or active status. | [Tool](/guides/tools/customize-tools) |
+| `list-carriers` | List supported shipment-tracking carriers, optionally for a particular tracking platform. | [Tool](/guides/tools/customize-tools) |
+| `list-categories` | List product categories available for creating custom inventory items. | [Tool](/guides/tools/customize-tools) |
+| `list-inventory-items` | List or filter the organization's equipment, including assignments, lifecycle, hardware identifiers, and renewal information. | [Tool](/guides/tools/customize-tools) |
+| `list-inventory-levels` | List stock-threshold configurations and their current available, pending, and restock quantities. | [Tool](/guides/tools/customize-tools) |
+| `list-inventory-orders` | List warehouse replenishment orders with lifecycle, ordered equipment, and shipment summaries. | [Tool](/guides/tools/customize-tools) |
+| `list-itad-eligible-inventory-items` | List equipment currently eligible for IT asset disposition, optionally by warehouse and category. | [Tool](/guides/tools/customize-tools) |
+| `list-itad-requests` | List IT asset disposition requests and their overall progress, warehouse, valuations, and document references. | [Tool](/guides/tools/customize-tools) |
+| `list-new-joiners` | List one filtered page of new joiners and their equipment provisioning readiness. | [Tool](/guides/tools/customize-tools) |
+| `list-offices` | List one page of the organization's active and inactive office locations. | [Tool](/guides/tools/customize-tools) |
+| `list-orders` | List one page of equipment orders with recipient, status, dates, and item summaries, using the supported operational filters. | [Tool](/guides/tools/customize-tools) |
+| `list-packages` | List one page of onboarding equipment packages and their assignment and ordering configuration. | [Tool](/guides/tools/customize-tools) |
+| `list-people` | List one page of people, optionally matching an email address or given and family names. | [Tool](/guides/tools/customize-tools) |
+| `list-regions` | List one page of organization regions, optionally filtered by name or region code. | [Tool](/guides/tools/customize-tools) |
+| `list-replacements` | List one page of replacements with lifecycle, product, geography, submitter, and date filters. | [Tool](/guides/tools/customize-tools) |
+| `list-returns` | List one page of returns with person, product, lifecycle, location, kit, and creation-time filters. | [Tool](/guides/tools/customize-tools) |
+| `list-shipment-notices` | Return one page of shipment notices with package tracking, receipt quantities and associated inventory, optionally filtered by procurement and logistics attributes. | [Tool](/guides/tools/customize-tools) |
+| `list-shipments` | Look up one page of shipment records for known carrier tracking numbers. | [Tool](/guides/tools/customize-tools) |
+| `list-skus` | List orderable product variants with regional pricing, availability, and product metadata. | [Tool](/guides/tools/customize-tools) |
+| `list-warehouses` | Return one page of accessible warehouse destinations, optionally restricted by country. | [Tool](/guides/tools/customize-tools) |
+| `list-webhook-events` | Return the static webhook event catalog grouped by resource type, with granular event names and replacement-event group keys. No subscriptions are registered or changed. | [Tool](/guides/tools/customize-tools) |
+| `remove-sku-from-package` | Unlink one catalog SKU from an equipment package without deleting the SKU or changing unmentioned memberships. | [Tool](/guides/tools/customize-tools) |
+| `remove-tag-from-inventory-item` | Remove one tag association from an inventory item without deleting the equipment. | [Tool](/guides/tools/customize-tools) |
+| `restore-person` | Restore a previously offboarded person for ordering and inventory assignment under current organization settings. | [Tool](/guides/tools/customize-tools) |
+| `send-new-joiner-reminder` | Send Firstbase's onboarding reminder email to one new joiner, optionally attributing it to a sender person. | [Tool](/guides/tools/customize-tools) |
+| `send-person-email` | Send a Firstbase activation, offboarding, or platform-access invitation email for one eligible person. | [Tool](/guides/tools/customize-tools) |
+| `update-inventory-item` | Partially update equipment attributes, assignment, or lifecycle where the item's supply and return state permit changes. | [Tool](/guides/tools/customize-tools) |
+| `update-inventory-level` | Partially update stock thresholds, used-stock inclusion, automatic replenishment, or the PO number of an inventory level. | [Tool](/guides/tools/customize-tools) |
+| `update-inventory-order` | Partially change an inventory order's destination, billing, PO number, or individual lines subject to its current logistics status. | [Tool](/guides/tools/customize-tools) |
+| `update-office` | Partially change an office's name or contact and optionally replace its full address, including external address-link metadata. | [Tool](/guides/tools/customize-tools) |
+| `update-order` | Modify delivery details and add, edit, or cancel lines on an equipment order before fulfillment. | [Tool](/guides/tools/customize-tools) |
+| `update-order-to-approved` | Approve an equipment order awaiting approval, optionally recording the approving person. Person orders receive an approval notification email. | [Tool](/guides/tools/customize-tools) |
+| `update-order-to-declined` | Decline an equipment order awaiting approval and all its non-cancelled items, sending a decline notification for person orders. | [Tool](/guides/tools/customize-tools) |
+| `update-package` | Partially modify an equipment package's policies, SKU membership, regional SKU lines, category rules, and used-equipment preferences. | [Tool](/guides/tools/customize-tools) |
+| `update-package-note` | Replace the text of one existing package note while preserving its lifecycle state. | [Tool](/guides/tools/customize-tools) |
+| `update-person` | Partially modify a person's contact and onboarding attributes, preserving fields not supplied. | [Tool](/guides/tools/customize-tools) |
+| `update-return-item` | Record one return item's returned or not-returned outcome and, when applicable, retain or archive its inventory. | [Tool](/guides/tools/customize-tools) |
+| `update-shipment-notice` | Partially modify an editable notice, including destination, procurement reference, OFFICE-origin condition and explicit package/item additions, edits and removals. | [Tool](/guides/tools/customize-tools) |

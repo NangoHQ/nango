@@ -1,3 +1,12 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-merit-cycle-employees` | Make merit cycle employee records available with parent cycle context, names, eligibility, currency, and dynamic compensation-planning columns. A record is identified by its meritCycleId and cycle employee id together. | [Sync](/guides/syncs/sync-functions) |
+| `sync-merit-cycle-exchange-rates` | Make each merit cycle's base currency and exchange-rate table available as a dataset, with one record per cycle. | [Sync](/guides/syncs/sync-functions) |
+| `sync-merit-cycles` | Make merit cycle identifiers, names, lifecycle statuses, and start, end, and creation instants available as a replicated dataset. | [Sync](/guides/syncs/sync-functions) |
+| `get-merit-cycle` | Get one merit cycle by its opaque identifier. | [Tool](/guides/tools/customize-tools) |
+| `get-merit-cycle-exchange-rates` | Get the exchange-rate table relative to a merit cycle's own currency. | [Tool](/guides/tools/customize-tools) |
+| `list-merit-cycle-employees` | List one page of employees in a merit cycle, including eligibility, currency, and dynamic compensation-planning columns. | [Tool](/guides/tools/customize-tools) |
+| `list-merit-cycles` | List one page of merit cycles, optionally filtered by lifecycle status and start instant. | [Tool](/guides/tools/customize-tools) |
+| `test-connection` | Call Pave's authenticated test endpoint and return its response message. Success does not establish access to every compensation-planning resource. | [Tool](/guides/tools/customize-tools) |

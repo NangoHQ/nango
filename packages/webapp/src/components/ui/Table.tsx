@@ -1,4 +1,7 @@
 import * as React from 'react';
+import { Link } from 'react-router-dom';
+
+import { tableRowLinkCellClassName } from '@nangohq/design-system';
 
 import { cn } from '@/utils/utils';
 
@@ -22,16 +25,20 @@ function TableFooter({ className, ...props }: React.ComponentProps<'tfoot'>) {
     return <tfoot data-slot="table-footer" className={cn('bg-surface-canvas border-t font-medium [&>tr]:last:border-b-0', className)} {...props} />;
 }
 
-function TableRow({ className, ...props }: React.ComponentProps<'tr'>) {
+const RowHrefContext = React.createContext<string | undefined>(undefined);
+
+function TableRow({ className, href, ...props }: React.ComponentProps<'tr'> & { href?: string }) {
     return (
-        <tr
-            data-slot="table-row"
-            className={cn(
-                'px-6 h-11 hover:bg-state-selected-muted [thead_&]:hover:bg-transparent data-[state=selected]:bg-state-selected border-b border-border-muted transition-colors',
-                className
-            )}
-            {...props}
-        />
+        <RowHrefContext.Provider value={href}>
+            <tr
+                data-slot="table-row"
+                className={cn(
+                    'px-6 h-11 hover:bg-state-selected-muted [thead_&]:hover:bg-transparent data-[state=selected]:bg-state-selected border-b border-border-muted transition-colors',
+                    className
+                )}
+                {...props}
+            />
+        </RowHrefContext.Provider>
     );
 }
 
@@ -48,16 +55,31 @@ function TableHead({ className, ...props }: React.ComponentProps<'th'>) {
     );
 }
 
-function TableCell({ className, ...props }: React.ComponentProps<'td'>) {
+interface TableCellProps extends React.ComponentProps<'td'> {
+    /** In a row with `href`, makes this cell's link the row's one real link, named for assistive tech. Set it on exactly one cell. */
+    rowLinkLabel?: string;
+}
+
+function TableCell({ className, rowLinkLabel, children, ...props }: TableCellProps) {
+    const href = React.useContext(RowHrefContext);
     return (
         <td
             data-slot="table-cell"
             className={cn(
                 'px-6 py-2 align-middle text-body-small-regular whitespace-nowrap [&:has([role=checkbox])]:pr-0 [&>[role=checkbox]]:translate-y-[2px]',
+                href !== undefined && tableRowLinkCellClassName,
                 className
             )}
             {...props}
-        />
+        >
+            {href !== undefined &&
+                (rowLinkLabel !== undefined ? (
+                    <Link to={href} aria-label={rowLinkLabel} data-slot="table-row-link" className="absolute inset-0 focus-inset" />
+                ) : (
+                    <Link to={href} tabIndex={-1} aria-hidden data-slot="table-row-link" className="absolute inset-0" />
+                ))}
+            {children}
+        </td>
     );
 }
 

@@ -3036,7 +3036,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/youcanbook-me/syncs/profiles/5bd22f75bdb1778031fab002d647f517369e37b188eae4a311cdc68a3468c412.cjs",
+                "ts": "templates-zero/youcanbook-me/syncs/profiles/5bd22f75bdb1778031fab002d647f517369e37b188eae4a311cdc68a3468c412.ts"
+            }
         }
     ],
     "onEventScripts": {

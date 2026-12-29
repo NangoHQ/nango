@@ -204,7 +204,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/modmed-fhir/syncs/sync-allergy-intolerances/15caa6f729d7827080ad1f102306d783973f90113ee4924958d668e5da06b663.cjs",
+                "ts": "templates-zero/modmed-fhir/syncs/sync-allergy-intolerances/15caa6f729d7827080ad1f102306d783973f90113ee4924958d668e5da06b663.ts"
+            }
         },
         {
             "type": "sync",
@@ -303,7 +307,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/modmed-fhir/syncs/sync-care-plans/43861c3cb98a116ac3aa94dc13e54f63c6820581e926f44383864c5776c13095.cjs",
+                "ts": "templates-zero/modmed-fhir/syncs/sync-care-plans/43861c3cb98a116ac3aa94dc13e54f63c6820581e926f44383864c5776c13095.ts"
+            }
         },
         {
             "type": "sync",
@@ -413,7 +421,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/modmed-fhir/syncs/sync-care-teams/6f84a2cee1687f8d531aac1119a886ac8a1164ae22cd82146541808bb17dd816.cjs",
+                "ts": "templates-zero/modmed-fhir/syncs/sync-care-teams/6f84a2cee1687f8d531aac1119a886ac8a1164ae22cd82146541808bb17dd816.ts"
+            }
         },
         {
             "type": "sync",
@@ -624,7 +636,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/modmed-fhir/syncs/sync-conditions/7ac205f0db885e04220908683cd30a90b577468a1596db302bfa392280f88466.cjs",
+                "ts": "templates-zero/modmed-fhir/syncs/sync-conditions/7ac205f0db885e04220908683cd30a90b577468a1596db302bfa392280f88466.ts"
+            }
         },
         {
             "type": "sync",
@@ -821,7 +837,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/modmed-fhir/syncs/sync-coverages/eaad97921fd9f82172bf0e371a5358f8bd3f79adecbfae4345fd1749199d7f2e.cjs",
+                "ts": "templates-zero/modmed-fhir/syncs/sync-coverages/eaad97921fd9f82172bf0e371a5358f8bd3f79adecbfae4345fd1749199d7f2e.ts"
+            }
         },
         {
             "type": "sync",
@@ -935,7 +955,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/modmed-fhir/syncs/sync-devices/5c80202778e6ddf2be71c8a7b9954c2fa91b3b3737424509ffbad509fda0187c.cjs",
+                "ts": "templates-zero/modmed-fhir/syncs/sync-devices/5c80202778e6ddf2be71c8a7b9954c2fa91b3b3737424509ffbad509fda0187c.ts"
+            }
         },
         {
             "type": "sync",
@@ -1090,7 +1114,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/modmed-fhir/syncs/sync-diagnostic-reports/3db7264367626672793b24a57a4f10e1769a67d90ae84fd56e4022789817cfd7.cjs",
+                "ts": "templates-zero/modmed-fhir/syncs/sync-diagnostic-reports/3db7264367626672793b24a57a4f10e1769a67d90ae84fd56e4022789817cfd7.ts"
+            }
         },
         {
             "type": "sync",
@@ -1172,7 +1200,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/modmed-fhir/syncs/sync-document-references/59c86bf05b65695eed7930c8b5b79c1728cda1767609a2f138deff0203c392f1.cjs",
+                "ts": "templates-zero/modmed-fhir/syncs/sync-document-references/59c86bf05b65695eed7930c8b5b79c1728cda1767609a2f138deff0203c392f1.ts"
+            }
         },
         {
             "type": "sync",
@@ -1257,7 +1289,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/modmed-fhir/syncs/sync-encounters/7576b226024a12edb4c217fe8c8838568fc346238ab88511354431c87ae616a5.cjs",
+                "ts": "templates-zero/modmed-fhir/syncs/sync-encounters/7576b226024a12edb4c217fe8c8838568fc346238ab88511354431c87ae616a5.ts"
+            }
         },
         {
             "type": "sync",
@@ -1322,7 +1358,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/modmed-fhir/syncs/sync-endpoints/9ca912c1e78c0c39d4ccb400c72360a1652dc82c3594c102d200c0f74762c988.cjs",
+                "ts": "templates-zero/modmed-fhir/syncs/sync-endpoints/9ca912c1e78c0c39d4ccb400c72360a1652dc82c3594c102d200c0f74762c988.ts"
+            }
         },
         {
             "type": "sync",
@@ -1389,7 +1429,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/modmed-fhir/syncs/sync-goals/f958d66b05b3549d29c0da0a20715caa98afc9ccd66e88bfe00d9a0c7e70a1e3.cjs",
+                "ts": "templates-zero/modmed-fhir/syncs/sync-goals/f958d66b05b3549d29c0da0a20715caa98afc9ccd66e88bfe00d9a0c7e70a1e3.ts"
+            }
         },
         {
             "type": "sync",
@@ -1460,7 +1504,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/modmed-fhir/syncs/sync-immunizations/396240ddd8676ac4cca6c6221727a2a96dcf426d3dc6e6fe598bbadf6f607ef0.cjs",
+                "ts": "templates-zero/modmed-fhir/syncs/sync-immunizations/396240ddd8676ac4cca6c6221727a2a96dcf426d3dc6e6fe598bbadf6f607ef0.ts"
+            }
         },
         {
             "type": "sync",
@@ -1548,7 +1596,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/modmed-fhir/syncs/sync-locations/8ff60449dd5a2e64ea78bab11515a303d8fcb256bf89de526577c36590902a14.cjs",
+                "ts": "templates-zero/modmed-fhir/syncs/sync-locations/8ff60449dd5a2e64ea78bab11515a303d8fcb256bf89de526577c36590902a14.ts"
+            }
         },
         {
             "type": "sync",
@@ -1638,7 +1690,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/modmed-fhir/syncs/sync-medication-dispenses/5b8429de724089362088fab44f4496bf6d2b09da650392550ae7c147fd938896.cjs",
+                "ts": "templates-zero/modmed-fhir/syncs/sync-medication-dispenses/5b8429de724089362088fab44f4496bf6d2b09da650392550ae7c147fd938896.ts"
+            }
         },
         {
             "type": "sync",
@@ -1717,7 +1773,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/modmed-fhir/syncs/sync-medication-requests/f88993eb839dd4d20d6714add005e1ec891fcddd409f8bcf095998c1f2368dd5.cjs",
+                "ts": "templates-zero/modmed-fhir/syncs/sync-medication-requests/f88993eb839dd4d20d6714add005e1ec891fcddd409f8bcf095998c1f2368dd5.ts"
+            }
         },
         {
             "type": "sync",
@@ -1893,7 +1953,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/modmed-fhir/syncs/sync-observations/46b633f84fe611e8a67e5ef0c8f6393e20116a8de072c02ddc1539df04f4f472.cjs",
+                "ts": "templates-zero/modmed-fhir/syncs/sync-observations/46b633f84fe611e8a67e5ef0c8f6393e20116a8de072c02ddc1539df04f4f472.ts"
+            }
         },
         {
             "type": "sync",
@@ -1969,7 +2033,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/modmed-fhir/syncs/sync-organizations/a00ce5b94f4578636500c8ae4ded7530aa288868d001f73195b96842896ab09f.cjs",
+                "ts": "templates-zero/modmed-fhir/syncs/sync-organizations/a00ce5b94f4578636500c8ae4ded7530aa288868d001f73195b96842896ab09f.ts"
+            }
         },
         {
             "type": "sync",
@@ -2106,7 +2174,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/modmed-fhir/syncs/sync-patients/fecd7c94b6a8099a5c6fad760326162c1512f0faa8451bd00e1d2baeac3246f4.cjs",
+                "ts": "templates-zero/modmed-fhir/syncs/sync-patients/fecd7c94b6a8099a5c6fad760326162c1512f0faa8451bd00e1d2baeac3246f4.ts"
+            }
         },
         {
             "type": "sync",
@@ -2247,7 +2319,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/modmed-fhir/syncs/sync-practitioner-roles/55201aa94a822bb4c8b47eeed80e4509abe146d48223d405015efcf23c189d9c.cjs",
+                "ts": "templates-zero/modmed-fhir/syncs/sync-practitioner-roles/55201aa94a822bb4c8b47eeed80e4509abe146d48223d405015efcf23c189d9c.ts"
+            }
         },
         {
             "type": "sync",
@@ -2382,7 +2458,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/modmed-fhir/syncs/sync-practitioners/40626ff8e9a155b10670da9c8bce37429648ea08c166394ce657c972dce5430e.cjs",
+                "ts": "templates-zero/modmed-fhir/syncs/sync-practitioners/40626ff8e9a155b10670da9c8bce37429648ea08c166394ce657c972dce5430e.ts"
+            }
         },
         {
             "type": "sync",
@@ -2508,7 +2588,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/modmed-fhir/syncs/sync-procedures/94fc98a36e2373141b7d23cb07989b2c0e97d92cfaabf810ccbbea29fe58a549.cjs",
+                "ts": "templates-zero/modmed-fhir/syncs/sync-procedures/94fc98a36e2373141b7d23cb07989b2c0e97d92cfaabf810ccbbea29fe58a549.ts"
+            }
         },
         {
             "type": "sync",
@@ -2613,7 +2697,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/modmed-fhir/syncs/sync-provenance-records/3b15cd9ae1d7fc880cf1a51bcc508ea9909117d13ddbac6fd49e03d3883dfe89.cjs",
+                "ts": "templates-zero/modmed-fhir/syncs/sync-provenance-records/3b15cd9ae1d7fc880cf1a51bcc508ea9909117d13ddbac6fd49e03d3883dfe89.ts"
+            }
         },
         {
             "type": "sync",
@@ -2809,7 +2897,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/modmed-fhir/syncs/sync-questionnaire-responses/8c10d9cbc57ee903b4c3fe05678c7717665edf6754d3d036bb5473ccf98fd4d8.cjs",
+                "ts": "templates-zero/modmed-fhir/syncs/sync-questionnaire-responses/8c10d9cbc57ee903b4c3fe05678c7717665edf6754d3d036bb5473ccf98fd4d8.ts"
+            }
         },
         {
             "type": "sync",
@@ -2919,7 +3011,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/modmed-fhir/syncs/sync-questionnaires/705ed6af8044383e4db476db4a78b0b128fa2450d8995122db2f683ad2f9076c.cjs",
+                "ts": "templates-zero/modmed-fhir/syncs/sync-questionnaires/705ed6af8044383e4db476db4a78b0b128fa2450d8995122db2f683ad2f9076c.ts"
+            }
         },
         {
             "type": "sync",
@@ -3060,7 +3156,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/modmed-fhir/syncs/sync-related-people/97eadfdd6e14af6c51fae02292dbe08db41090cef1bc21a7b5ff80680e358ec5.cjs",
+                "ts": "templates-zero/modmed-fhir/syncs/sync-related-people/97eadfdd6e14af6c51fae02292dbe08db41090cef1bc21a7b5ff80680e358ec5.ts"
+            }
         },
         {
             "type": "sync",
@@ -3241,7 +3341,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/modmed-fhir/syncs/sync-service-requests/8f7ee254e7f9790905462f41cbea58607dc23728de2893ea0920d8af2787450b.cjs",
+                "ts": "templates-zero/modmed-fhir/syncs/sync-service-requests/8f7ee254e7f9790905462f41cbea58607dc23728de2893ea0920d8af2787450b.ts"
+            }
         },
         {
             "type": "sync",
@@ -3368,7 +3472,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/modmed-fhir/syncs/sync-specimens/c83e13dcc88fd5f56ffc6c23ead6b1652edb6ddd4a2d5381bef651916dd38570.cjs",
+                "ts": "templates-zero/modmed-fhir/syncs/sync-specimens/c83e13dcc88fd5f56ffc6c23ead6b1652edb6ddd4a2d5381bef651916dd38570.ts"
+            }
         },
         {
             "type": "sync",
@@ -3577,7 +3685,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/modmed-fhir/syncs/sync-value-sets/2d7bfd5f5b27895a21390ea2447bdb48fa22d3c5abc74a7aace62224e4c3271e.cjs",
+                "ts": "templates-zero/modmed-fhir/syncs/sync-value-sets/2d7bfd5f5b27895a21390ea2447bdb48fa22d3c5abc74a7aace62224e4c3271e.ts"
+            }
         }
     ],
     "onEventScripts": {

@@ -1,0 +1,39 @@
+---
+title: 'DevCycle - How do I link my account?'
+sidebarTitle: 'DevCycle'
+---
+
+## Overview
+
+To authenticate with DevCycle, you need:
+
+1. **Client ID** and **Client Secret**: the Management API credentials of your DevCycle organization.
+
+This guide will show you how to get them.
+
+### Prerequisites
+
+- A DevCycle account. You can [sign up for free](https://app.devcycle.com/signup).
+
+### Step 1: Copy your API credentials
+
+1. Log in to the [DevCycle dashboard](https://app.devcycle.com).
+2. Click the gear icon in the dashboard header to open **Settings**.
+
+<img src="/api-integrations/devcycle/open_settings.png" alt="DevCycle dashboard header with the gear icon that opens Settings"/>
+
+3. In **Organization Settings**, scroll to the **API Authentication** section.
+4. Copy the **Client ID**.
+5. Hover over the **Client Secret** to reveal it, then copy it.
+
+<img src="/api-integrations/devcycle/api_authentication_credentials.png" alt="DevCycle Organization Settings with the API Authentication section showing the Client ID and Client Secret fields"/>
+
+### Step 2: Enter your credentials in the Connect UI
+
+1. Open the form where you need to authenticate with DevCycle.
+2. Enter your **Client ID** and **Client Secret**.
+3. Submit the form. Nango requests an access token from DevCycle, so wrong credentials are rejected.
+
+<img src="/api-integrations/devcycle/form.png" alt="Nango Connect UI form with Client ID and Client Secret fields" style={{maxWidth: "450px" }}/>
+
+You are now connected to DevCycle.

@@ -98,7 +98,7 @@ describe('T1', () => {
 });
 
 describe('T2', () => {
-    it('rejects a res claim whose environmentId, connectionId, or syncId has the wrong type', async () => {
+    it('rejects a res claim whose environmentId, connectionId, syncId, or sessionId has the wrong type', async () => {
         const { pem, raw } = ed25519TestMaterial();
         const registry = registryFor(INTERNAL_SERVICE_ISSUER_JOBS, raw);
         const scopes = taskScopesForScriptType('action');
@@ -109,7 +109,9 @@ describe('T2', () => {
             { environmentId: 9, connectionId: 0 },
             { environmentId: 9, connectionId: -3 },
             { environmentId: 9, connectionId: 1, syncId: '' },
-            { environmentId: 9, connectionId: 1, syncId: 4 }
+            { environmentId: 9, connectionId: 1, syncId: 4 },
+            { environmentId: 9, connectionId: 1, sessionId: '' },
+            { environmentId: 9, connectionId: 1, sessionId: 4 }
         ];
         for (const res of badResources) {
             const token = await signCustom(pem, { res, scopes });
@@ -133,6 +135,7 @@ describe('T2', () => {
         await expect(mint(signer, { ...base, res: { environmentId: 0, connectionId: 1 } })).rejects.toThrow(/positive environmentId/);
         await expect(mint(signer, { ...base, res: { environmentId: 9, connectionId: -1 } })).rejects.toThrow(/positive environmentId/);
         await expect(mint(signer, { ...base, res: { environmentId: 9, connectionId: 1, syncId: '' } })).rejects.toThrow(/syncId/);
+        await expect(mint(signer, { ...base, res: { environmentId: 9, connectionId: 1, sessionId: '' } })).rejects.toThrow(/sessionId/);
     });
 });
 

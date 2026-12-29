@@ -16,7 +16,7 @@ import { Ok } from '@nangohq/utils';
 
 import { authenticate, authorize, authorizeBodySyncId } from './capability.js';
 
-import type { TaskCapabilityScope } from '@nangohq/internal-auth';
+import type { TaskCapabilityResource, TaskCapabilityScope } from '@nangohq/internal-auth';
 import type { PersistAuthContext } from '@nangohq/types';
 import type { Express } from 'express';
 
@@ -31,7 +31,7 @@ const context: PersistAuthContext = {
     plan: null
 };
 
-const resource = { environmentId: 9, connectionId: 1, syncId: 'sync-a' };
+const resource: TaskCapabilityResource = { environmentId: 9, connectionId: 1, syncId: 'sync-a' };
 
 function hs256Secret(): string {
     const header = Buffer.from(JSON.stringify({ alg: 'HS256', typ: 'JWT' })).toString('base64url');
@@ -55,7 +55,7 @@ async function listen(app: Express): Promise<{ url: string; close: () => Promise
     });
 }
 
-async function token(scopes: readonly string[], res: typeof resource = resource, taskId = 'task-1'): Promise<string> {
+async function token(scopes: readonly string[], res: TaskCapabilityResource = resource, taskId = 'task-1'): Promise<string> {
     return await mintTaskCapabilityToken({
         privateKey: material.pem,
         taskId,
@@ -108,7 +108,8 @@ describe('persist task capability', () => {
 
         const syncId = '11111111-1111-4111-8111-111111111111';
         const otherSyncId = '22222222-2222-4222-8222-222222222222';
-        const values = { environmentId: '9', nangoConnectionId: '1', syncId, syncJobId: '1', taskId: 'task-1' };
+        const sessionId = 'session-a';
+        const values = { environmentId: '9', nangoConnectionId: '1', syncId, syncJobId: '1', taskId: 'task-1', sessionId };
 
         for (const route of routes) {
             if (route.path === '/health') {
@@ -128,7 +129,7 @@ describe('persist task capability', () => {
             // A missing header is rejected by the secret-key path, which keeps its own code.
             expect(await missing.json()).toMatchObject({ error: { code: 'missing_auth_header' } });
 
-            const validResource = { ...resource, syncId };
+            const validResource = { ...resource, syncId, sessionId };
             const wrongScope = await token([scope === 'persist:log' ? 'persist:records' : 'persist:log'], validResource);
             const scoped = await fetch(filled, { method: route.method, headers: { Authorization: `Bearer ${wrongScope}` } });
             expect(scoped.status).toBe(401);
@@ -153,6 +154,12 @@ describe('persist task capability', () => {
                 const sync = await fetch(filled, { method: route.method, headers: { Authorization: `Bearer ${otherSync}` } });
                 expect(sync.status).toBe(401);
                 expect(await sync.json()).toMatchObject({ error: { code: 'unauthorized' } });
+            }
+            if (route.path.includes(':sessionId')) {
+                const otherSession = await token([scope], { ...validResource, sessionId: 'session-b' });
+                const session = await fetch(filled, { method: route.method, headers: { Authorization: `Bearer ${otherSession}` } });
+                expect(session.status).toBe(401);
+                expect(await session.json()).toMatchObject({ error: { code: 'unauthorized' } });
             }
             if (route.path.includes(':taskId')) {
                 const otherTask = await token([scope], validResource, 'task-2');
@@ -203,6 +210,21 @@ describe('persist task capability', () => {
             body: JSON.stringify({ scriptType: 'sync', syncId: 'sync-b', ttlMs: 1000 })
         });
         expect(body.status).toBe(401);
+        expect(secretLookup).not.toHaveBeenCalled();
+    });
+
+    it('a token for session A gets a 401 on a session B result, and a token without a session claim is not rejected', async () => {
+        const path = `${url}/environment/9/connection/1/agent-session-result/session-b?recordId=r`;
+        const other = await token(['persist:agent-session-result'], { ...resource, sessionId: 'session-a' });
+        const rejected = await fetch(path, { headers: { Authorization: `Bearer ${other}` } });
+        expect(rejected.status).toBe(401);
+        expect(await rejected.json()).toMatchObject({ error: { code: 'unauthorized' } });
+
+        const unbound = await token(['persist:agent-session-result']);
+        const accepted = await fetch(path, { headers: { Authorization: `Bearer ${unbound}` } });
+        if (accepted.status === 401) {
+            expect(await accepted.json()).not.toMatchObject({ error: { code: 'unauthorized' } });
+        }
         expect(secretLookup).not.toHaveBeenCalled();
     });
 

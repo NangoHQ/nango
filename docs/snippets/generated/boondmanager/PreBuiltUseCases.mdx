@@ -1,3 +1,137 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-action-templates` | Make the connected user's action templates available as records with their identifiers, names and text content. | [Sync](/guides/syncs/sync-functions) |
+| `sync-agencies` | Make the identifying profiles of explicitly selected agencies available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-candidates` | Make a replicated dataset of candidate profiles for an explicitly configured set of candidate identifiers. This dataset does not enumerate every candidate in the account. | [Sync](/guides/syncs/sync-functions) |
+| `sync-companies` | Make profiles and contact information for explicitly selected companies available as company records. Configuration requires known company IDs because no approved company enumeration operation is available. | [Sync](/guides/syncs/sync-functions) |
+| `sync-contacts` | Make a replicated dataset of explicitly selected contact profiles and their information available. Configuration selects the contacts to include; this is not an account-wide contact discovery dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-invoices` | Make invoice profiles and business information available as records for explicitly selected companies in the connected account. | [Sync](/guides/syncs/sync-functions) |
+| `adjust-invoice` | Apply the provider's invoice adjustment action to an existing invoice. | [Tool](/guides/tools/customize-tools) |
+| `check-invoice` | Check invoice properties and states, including e-invoicing checks reported by the provider. | [Tool](/guides/tools/customize-tools) |
+| `connect-account` | Invoke BoondManager's connect-to-account operation for a known account. This is an account-access administration task, not a profile read. | [Tool](/guides/tools/customize-tools) |
+| `create-action-template` | Create a reusable action template with a name and ordinary text content. | [Tool](/guides/tools/customize-tools) |
+| `delete-absence-report` | Delete an absence report. Recovery and effects on related absence accounting are not established by the documentation. | [Tool](/guides/tools/customize-tools) |
+| `delete-account` | Delete a BoondManager account using the provider's account administration operation. Reversibility and related-data effects are not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-action` | Delete one action. Recovery and effects on related records are not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-action-template` | Delete one reusable action template. Recovery and effects on existing uses are not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-administrator-logo` | Remove the connected account's administrator logo. Administrator-level authority may be required; recovery of the previous image is not established. | [Tool](/guides/tools/customize-tools) |
+| `delete-advantage` | Delete an existing advantage. Recovery and effects on related records are not documented, so treat this as potentially irreversible. | [Tool](/guides/tools/customize-tools) |
+| `delete-agency` | Delete an agency, subject to the account's administrative permissions and dependency constraints. Recovery and cascading effects are not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-agency-activity-expenses-logo` | Remove an agency's activity and expenses logo without deleting the agency or its billing logo. | [Tool](/guides/tools/customize-tools) |
+| `delete-agency-billing-logo` | Remove the agency's billing logo without deleting the agency or other branding. | [Tool](/guides/tools/customize-tools) |
+| `delete-candidate` | Delete a candidate profile. Recovery and the treatment of related records are not established by the available documentation. | [Tool](/guides/tools/customize-tools) |
+| `delete-company` | Delete a company. Recovery and effects on related records are not established; treat the operation as potentially irreversible. | [Tool](/guides/tools/customize-tools) |
+| `delete-contact` | Delete a contact from the connected CRM. Recoverability and effects on linked records are not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-invoice` | Delete an invoice from the connected account. Recovery and accounting-state restrictions depend on the provider. | [Tool](/guides/tools/customize-tools) |
+| `delete-timesheet` | Delete an existing timesheet and its recorded profile. Recoverability is not established by the available documentation. | [Tool](/guides/tools/customize-tools) |
+| `download-absence-report` | Download the provider-formatted file for an absence report, preserving its original bytes. | [Tool](/guides/tools/customize-tools) |
+| `download-candidate-formatted-file` | Download the provider-formatted candidate file as exact bytes. | [Tool](/guides/tools/customize-tools) |
+| `download-invoice` | Download the exact bytes of the invoice's formatted file. | [Tool](/guides/tools/customize-tools) |
+| `download-timesheet` | Download the provider's formatted file for one timesheet, preserving its exact bytes. | [Tool](/guides/tools/customize-tools) |
+| `get-absence-report` | Retrieve an absence report by its identifier. | [Tool](/guides/tools/customize-tools) |
+| `get-absence-report-defaults` | Retrieve default basic values for an empty absence report without creating one. | [Tool](/guides/tools/customize-tools) |
+| `get-absence-report-rights` | Retrieve the connected user's rights on one absence report. | [Tool](/guides/tools/customize-tools) |
+| `get-account` | Retrieve a BoondManager account profile by identifier. | [Tool](/guides/tools/customize-tools) |
+| `get-account-defaults` | Retrieve provider-supplied basic defaults for an empty account profile without creating an account. | [Tool](/guides/tools/customize-tools) |
+| `get-action` | Retrieve one action profile by its identifier. | [Tool](/guides/tools/customize-tools) |
+| `get-action-defaults` | Retrieve provider-supplied basic defaults for an empty action without creating an action. | [Tool](/guides/tools/customize-tools) |
+| `get-action-rights` | Retrieve the connected user's provider-defined rights on one action. | [Tool](/guides/tools/customize-tools) |
+| `get-action-template` | Retrieve one action template's name and content. | [Tool](/guides/tools/customize-tools) |
+| `get-advantage` | Get an advantage profile by its identifier. | [Tool](/guides/tools/customize-tools) |
+| `get-advantage-defaults` | Get default basic data for an empty advantage profile without creating an advantage. | [Tool](/guides/tools/customize-tools) |
+| `get-advantage-rights` | Get the connected user's rights for a particular advantage. | [Tool](/guides/tools/customize-tools) |
+| `get-agency` | Get an agency's identifying profile. | [Tool](/guides/tools/customize-tools) |
+| `get-agency-activity-expenses-settings` | Get the agency-level configuration for activity and expense documents, not individual activity or expense records. | [Tool](/guides/tools/customize-tools) |
+| `get-agency-billing-settings` | Get the agency's billing payment-legal-information settings. | [Tool](/guides/tools/customize-tools) |
+| `get-agency-defaults` | Get the default information for an empty agency, for preparing a new agency's information. This does not retrieve an existing agency or select a primary agency. | [Tool](/guides/tools/customize-tools) |
+| `get-agency-information` | Get an agency's general identifying and contact information. | [Tool](/guides/tools/customize-tools) |
+| `get-agency-opportunities-settings` | Get agency-level opportunity configuration, rather than individual opportunities. | [Tool](/guides/tools/customize-tools) |
+| `get-agency-products-settings` | Get agency-level product configuration rather than individual products. | [Tool](/guides/tools/customize-tools) |
+| `get-agency-projects-settings` | Get the agency's project configuration, not a list of projects. | [Tool](/guides/tools/customize-tools) |
+| `get-agency-purchases-settings` | Get agency-level purchase configuration, not individual purchase records. | [Tool](/guides/tools/customize-tools) |
+| `get-agency-resources-settings` | Get agency-level resource configuration rather than personnel resource records. | [Tool](/guides/tools/customize-tools) |
+| `get-agency-rights` | Get the connected user's available rights for one agency. | [Tool](/guides/tools/customize-tools) |
+| `get-agency-technical-data-customization` | Get an agency's technical data customization. The account must subscribe to the technical data customization module. | [Tool](/guides/tools/customize-tools) |
+| `get-alert-settings` | Get the administrator alert settings available to the connection. Requires authority to view administrator alert configuration. | [Tool](/guides/tools/customize-tools) |
+| `get-candidate` | Get a candidate profile by its identifier. | [Tool](/guides/tools/customize-tools) |
+| `get-candidate-administrative-data` | Get a candidate's administrative details, subject to the connected user's access to sensitive information. | [Tool](/guides/tools/customize-tools) |
+| `get-candidate-defaults` | Get the connected account's default information for an empty candidate profile. | [Tool](/guides/tools/customize-tools) |
+| `get-candidate-enrichment-suggestions` | Get the available AI-generated enrichment suggestions for a candidate without applying them. | [Tool](/guides/tools/customize-tools) |
+| `get-candidate-information` | Get a candidate's general identity, contact information and professional headline. | [Tool](/guides/tools/customize-tools) |
+| `get-candidate-rights` | Get the connected user's effective rights for a candidate. | [Tool](/guides/tools/customize-tools) |
+| `get-candidate-technical-data` | Get a candidate's technical profile using the current technical-datas read interface. | [Tool](/guides/tools/customize-tools) |
+| `get-company` | Retrieve a company profile by its identifier. | [Tool](/guides/tools/customize-tools) |
+| `get-company-defaults` | Retrieve default information for an empty company, not a preferred existing company. | [Tool](/guides/tools/customize-tools) |
+| `get-company-information` | Retrieve a company's identifying and contact information. | [Tool](/guides/tools/customize-tools) |
+| `get-company-rights` | Inspect the connected user's effective permissions on a company. | [Tool](/guides/tools/customize-tools) |
+| `get-company-settings` | Retrieve a company's organizational assignment settings. | [Tool](/guides/tools/customize-tools) |
+| `get-contact` | Retrieve a contact profile by its identifier. | [Tool](/guides/tools/customize-tools) |
+| `get-contact-defaults` | Retrieve the default information supplied for an empty contact in the connected account. | [Tool](/guides/tools/customize-tools) |
+| `get-contact-information` | Retrieve the information section of a contact without retrieving its related records. | [Tool](/guides/tools/customize-tools) |
+| `get-contact-rights` | Inspect the rights reported for a contact in the connected user's context. | [Tool](/guides/tools/customize-tools) |
+| `get-invoice` | Retrieve an invoice's profile and business information together. | [Tool](/guides/tools/customize-tools) |
+| `get-invoice-defaults` | Retrieve the connected account's default information for an empty invoice. | [Tool](/guides/tools/customize-tools) |
+| `get-invoice-document` | Retrieve the invoice document supplied by the provider's preview view. | [Tool](/guides/tools/customize-tools) |
+| `get-invoice-rights` | Retrieve the current connection's permissions for a specific invoice. | [Tool](/guides/tools/customize-tools) |
+| `get-timesheet` | Get one timesheet's profile, recorded time, and workflow state. | [Tool](/guides/tools/customize-tools) |
+| `get-timesheet-defaults` | Get the default basic data for an empty timesheet in the connected account context. This does not create or persist a timesheet. | [Tool](/guides/tools/customize-tools) |
+| `get-timesheet-rights` | Inspect the connected user's effective permissions for one timesheet. | [Tool](/guides/tools/customize-tools) |
+| `list-action-attached-flags` | Retrieve the flags currently attached to one action. | [Tool](/guides/tools/customize-tools) |
+| `list-action-templates` | List one page of the action templates visible to the connected user. | [Tool](/guides/tools/customize-tools) |
+| `list-alert-values` | List one page of values associated with a known alert. The meaning and structure of each value are determined by the alert. | [Tool](/guides/tools/customize-tools) |
+| `list-candidate-actions` | List actions associated with a candidate, one provider page at a time. | [Tool](/guides/tools/customize-tools) |
+| `list-candidate-attached-flags` | List flags attached to a candidate without modifying their associations. | [Tool](/guides/tools/customize-tools) |
+| `list-candidate-tasks` | List tasks associated with a candidate, one provider page per call. | [Tool](/guides/tools/customize-tools) |
+| `list-company-actions` | Browse actions associated with a company. | [Tool](/guides/tools/customize-tools) |
+| `list-company-attached-flags` | List the flags attached to one company. | [Tool](/guides/tools/customize-tools) |
+| `list-company-contacts` | Browse contacts associated with a company. | [Tool](/guides/tools/customize-tools) |
+| `list-company-invoices` | Browse invoices associated with a company, separately from provider invoices. | [Tool](/guides/tools/customize-tools) |
+| `list-company-opportunities` | Browse opportunities associated with a company. | [Tool](/guides/tools/customize-tools) |
+| `list-company-orders` | Browse orders associated with a company. | [Tool](/guides/tools/customize-tools) |
+| `list-company-projects` | Browse projects associated with a company. | [Tool](/guides/tools/customize-tools) |
+| `list-company-provider-invoices` | Browse provider invoices associated with a company, preserving their distinction from invoices. | [Tool](/guides/tools/customize-tools) |
+| `list-company-purchases` | Browse purchases associated with a company. | [Tool](/guides/tools/customize-tools) |
+| `list-company-tasks` | Browse tasks associated with a company. | [Tool](/guides/tools/customize-tools) |
+| `list-contact-actions` | List CRM actions associated with a contact. | [Tool](/guides/tools/customize-tools) |
+| `list-contact-attached-flags` | List flags attached to a specific contact. | [Tool](/guides/tools/customize-tools) |
+| `list-contact-invoices` | List invoice summaries associated with a contact. | [Tool](/guides/tools/customize-tools) |
+| `list-contact-opportunities` | List sales opportunity summaries associated with a contact. | [Tool](/guides/tools/customize-tools) |
+| `list-contact-orders` | List order summaries associated with a contact. | [Tool](/guides/tools/customize-tools) |
+| `list-contact-projects` | List project summaries associated with a contact. | [Tool](/guides/tools/customize-tools) |
+| `list-contact-purchases` | List purchase summaries associated with a contact. | [Tool](/guides/tools/customize-tools) |
+| `list-contact-tasks` | List tasks associated with a contact. | [Tool](/guides/tools/customize-tools) |
+| `list-invoice-actions` | List action records associated with an invoice. | [Tool](/guides/tools/customize-tools) |
+| `list-invoice-attached-flags` | List flags attached to an invoice. | [Tool](/guides/tools/customize-tools) |
+| `list-invoice-billable-items` | List billable items associated with an invoice. | [Tool](/guides/tools/customize-tools) |
+| `list-invoice-tasks` | List task records associated with an invoice. | [Tool](/guides/tools/customize-tools) |
+| `merge-candidate` | Request merging a duplicate candidate into a chosen surviving candidate using the provider's merge rules. | [Tool](/guides/tools/customize-tools) |
+| `merge-company` | Consolidate one company into another existing company using the provider's merge operation. Treat the source identity as potentially removed and the operation as irreversible. | [Tool](/guides/tools/customize-tools) |
+| `merge-contact` | Consolidate one duplicate contact into another using the provider's contact merge operation. | [Tool](/guides/tools/customize-tools) |
+| `propagate-agency-payment-information` | Request propagation of the agency's payment legal information (PMD / PMT / AAB) to its orders. This administrative operation can overwrite order payment information. | [Tool](/guides/tools/customize-tools) |
+| `reject-timesheet` | Reject one timesheet through the provider's validation workflow. | [Tool](/guides/tools/customize-tools) |
+| `search-candidate-matches` | Find the provider's best matches for an existing candidate. | [Tool](/guides/tools/customize-tools) |
+| `send-invoice` | Submit an invoice for sending by email or an invoicing channel. | [Tool](/guides/tools/customize-tools) |
+| `summarize-candidate` | Request an AI-generated summary of an existing candidate's profile. | [Tool](/guides/tools/customize-tools) |
+| `unvalidate-absence-report` | Undo validation of one absence report using BoondManager's workflow operation. | [Tool](/guides/tools/customize-tools) |
+| `unvalidate-timesheet` | Undo the provider's validation of one timesheet when the workflow and connected user's authority permit it. | [Tool](/guides/tools/customize-tools) |
+| `update-absence-report` | Partially modify an absence report's dates and comment without intentionally changing its validation state. | [Tool](/guides/tools/customize-tools) |
+| `update-account` | Partially update an account holder's profile name and email. Editing another account may require administrator authority. | [Tool](/guides/tools/customize-tools) |
+| `update-action` | Partially edit an action's title and text without intentionally changing its other profile values. | [Tool](/guides/tools/customize-tools) |
+| `update-action-template` | Partially change an action template's name or content. | [Tool](/guides/tools/customize-tools) |
+| `update-administrator-logo` | Replace the connected account's administrator logo with supplied image content. Administrator-level authority may be required. | [Tool](/guides/tools/customize-tools) |
+| `update-advantage` | Partially modify an existing advantage's display name or description, preserving fields not supplied by the caller. | [Tool](/guides/tools/customize-tools) |
+| `update-agency-activity-expenses-logo` | Replace the image used as an agency's activity and expenses logo. | [Tool](/guides/tools/customize-tools) |
+| `update-agency-billing-logo` | Replace the image assigned as an agency's billing logo. | [Tool](/guides/tools/customize-tools) |
+| `update-agency-billing-settings` | Partially update the agency's payment legal information without separately requesting propagation to orders. | [Tool](/guides/tools/customize-tools) |
+| `update-agency-information` | Partially update an agency's general identifying and contact information. | [Tool](/guides/tools/customize-tools) |
+| `update-agency-technical-data-customization` | Partially update an agency's technical data customization while retaining unmentioned settings. Requires agency customization authority and the technical data customization module subscription. | [Tool](/guides/tools/customize-tools) |
+| `update-candidate-administrative-data` | Partially update a candidate's date of birth or nationality while preserving other administrative information. | [Tool](/guides/tools/customize-tools) |
+| `update-candidate-information` | Partially update a candidate's identity, contact details or professional title, preserving omitted information. | [Tool](/guides/tools/customize-tools) |
+| `update-candidate-technical-data` | Partially update a candidate's technical overview or skills through the deprecated technical-data interface. Use only where this legacy write remains supported. | [Tool](/guides/tools/customize-tools) |
+| `update-contact-information` | Partially modify a contact's information while preserving fields the caller does not supply. | [Tool](/guides/tools/customize-tools) |
+| `update-invoice-information` | Partially update an invoice's business dates, reference or notes while retaining omitted information. | [Tool](/guides/tools/customize-tools) |
+| `update-timesheet` | Partially edit an existing timesheet's comment or replace its recorded time entries without intentionally changing unrelated profile fields. | [Tool](/guides/tools/customize-tools) |
+| `validate-absence-report` | Apply BoondManager's validation workflow to one absence report. | [Tool](/guides/tools/customize-tools) |
+| `validate-timesheet` | Apply BoondManager's validation action to one timesheet in the connected user's workflow context. | [Tool](/guides/tools/customize-tools) |

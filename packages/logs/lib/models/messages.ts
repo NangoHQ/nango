@@ -5,13 +5,22 @@ import { client } from '../storage/client.js';
 import { createCursor, parseCursor } from './helpers.js';
 
 import type { estypes } from '@elastic/elasticsearch';
-import type { MessageRow, OperationRow, SearchOperationsState, SearchPeriod } from '@nangohq/types';
+import type { LogLevel, MessageRow, OperationRow, SearchOperationsState, SearchPeriod } from '@nangohq/types';
 
 export interface ListMessages {
     count: number;
     items: MessageRow[];
     cursorAfter: string | null;
     cursorBefore: string | null;
+}
+
+export const logLevels = { debug: 'debug', info: 'info', warn: 'warn', error: 'error' } as const satisfies { [K in LogLevel]: K };
+
+interface MessagesFilters {
+    parentId: string;
+    states?: SearchOperationsState[] | undefined;
+    search?: string | undefined;
+    period?: SearchPeriod | undefined;
 }
 
 /**
@@ -29,18 +38,7 @@ export async function createMessage(row: MessageRow): Promise<{ index: string }>
     return { index: res._index };
 }
 
-/**
- * List messages
- */
-export async function listMessages(opts: {
-    parentId: string;
-    limit: number;
-    states?: SearchOperationsState[] | undefined;
-    search?: string | undefined;
-    cursorBefore?: string | null | undefined;
-    cursorAfter?: string | null | undefined;
-    period?: SearchPeriod | undefined;
-}): Promise<ListMessages> {
+function buildMessagesQuery(opts: MessagesFilters): estypes.QueryDslQueryContainer {
     const query: estypes.QueryDslQueryContainer = {
         bool: { must: [{ term: { parentId: opts.parentId } }], should: [] }
     };
@@ -69,14 +67,33 @@ export async function listMessages(opts: {
         });
     }
 
+    return query;
+}
+
+export async function listMessages(
+    opts: MessagesFilters & {
+        limit: number;
+        levels?: LogLevel[] | undefined;
+        cursorBefore?: string | null | undefined;
+        cursorAfter?: string | null | undefined;
+        order?: 'asc' | 'desc' | undefined;
+    }
+): Promise<ListMessages> {
+    const query = buildMessagesQuery(opts);
+    if (opts.levels) {
+        (query.bool!.must as estypes.QueryDslQueryContainer[]).push({ terms: { level: opts.levels } });
+    }
+
     // Sort and cursor
+    const order = opts.order ?? 'desc';
     let cursor: any[] | undefined;
-    let sort: estypes.Sort = [{ createdAt: 'desc' }, { id: 'desc' }];
+    let sort: estypes.Sort = [{ createdAt: order }, { id: order }];
     if (opts.cursorBefore) {
         // search_before does not exist so we reverse the sort
         // https://github.com/elastic/elasticsearch/issues/29449
         cursor = parseCursor(opts.cursorBefore);
-        sort = [{ createdAt: 'asc' }, { id: 'asc' }];
+        const reversed = order === 'desc' ? 'asc' : 'desc';
+        sort = [{ createdAt: reversed }, { id: reversed }];
     } else if (opts.cursorAfter) {
         cursor = opts.cursorAfter ? parseCursor(opts.cursorAfter) : undefined;
     }
@@ -109,12 +126,42 @@ export async function listMessages(opts: {
         };
     }
 
+    let cursorAfter: string | null = null;
+    if (totalPage > 0) {
+        cursorAfter = createCursor(hits.hits[hits.hits.length - 1]!);
+    } else if (order === 'asc') {
+        // Oldest-first live polling pages forward from the last line. Other callers stop paging on null.
+        cursorAfter = opts.cursorAfter ?? null;
+    }
+
     return {
         count: total,
         items,
         cursorBefore: totalPage > 0 ? createCursor(hits.hits[0]!) : null,
-        cursorAfter: totalPage > 0 ? createCursor(hits.hits[hits.hits.length - 1]!) : null
+        cursorAfter
     };
+}
+
+export async function countMessagesByLevel(opts: MessagesFilters): Promise<Record<LogLevel, number>> {
+    const levels = Object.values(logLevels);
+    const res = await client.search<MessageRow, { levelAgg: estypes.AggregationsStringTermsAggregate }>({
+        index: indexMessages.index,
+        size: 0,
+        track_total_hits: false,
+        query: buildMessagesQuery(opts),
+        aggs: {
+            levelAgg: { terms: { field: 'level', size: levels.length, include: levels } }
+        }
+    });
+
+    const counts = { debug: 0, info: 0, warn: 0, error: 0 } satisfies Record<LogLevel, number>;
+    const buckets = res.aggregations?.levelAgg.buckets;
+    if (Array.isArray(buckets)) {
+        for (const bucket of buckets) {
+            counts[bucket.key as LogLevel] = bucket.doc_count;
+        }
+    }
+    return counts;
 }
 
 /**

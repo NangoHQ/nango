@@ -68,7 +68,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/notion-scim/syncs/sync-groups/e551d47a6f29d422ddbb4d47930d0d0fb2d761c7f54ff74465278180c689aa7b.cjs",
+                "ts": "templates-zero/notion-scim/syncs/sync-groups/e551d47a6f29d422ddbb4d47930d0d0fb2d761c7f54ff74465278180c689aa7b.ts"
+            }
         },
         {
             "type": "sync",
@@ -315,7 +319,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/notion-scim/syncs/sync-workspace-members/fd281508cfbccb455978e77a6d02068afb1392f3bce2c5cccd8842e421306fa2.cjs",
+                "ts": "templates-zero/notion-scim/syncs/sync-workspace-members/fd281508cfbccb455978e77a6d02068afb1392f3bce2c5cccd8842e421306fa2.ts"
+            }
         }
     ],
     "onEventScripts": {

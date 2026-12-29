@@ -5568,7 +5568,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/bamboohr-basic/syncs/applicants/1cd5bb719e3625aafbc3d37d8f8d557a818654d4db01dbe13fbe22abbeffbd35.cjs",
+                "ts": "templates-zero/bamboohr-basic/syncs/applicants/1cd5bb719e3625aafbc3d37d8f8d557a818654d4db01dbe13fbe22abbeffbd35.ts"
+            }
         },
         {
             "type": "sync",
@@ -5642,7 +5646,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/bamboohr-basic/syncs/company-files/a72674a650f3cb5fc3ac31612b8a5688d6bf691b0928e56902f5b7f99572e5f9.cjs",
+                "ts": "templates-zero/bamboohr-basic/syncs/company-files/a72674a650f3cb5fc3ac31612b8a5688d6bf691b0928e56902f5b7f99572e5f9.ts"
+            }
         },
         {
             "type": "sync",
@@ -5689,7 +5697,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/bamboohr-basic/syncs/departments/302060cee5915e31a7749aeb6046b2749ff201147210063e32e1af75bd96d7c2.cjs",
+                "ts": "templates-zero/bamboohr-basic/syncs/departments/302060cee5915e31a7749aeb6046b2749ff201147210063e32e1af75bd96d7c2.ts"
+            }
         },
         {
             "type": "sync",
@@ -5764,7 +5776,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/bamboohr-basic/syncs/employee-files/cb7b7fd81b76ad60ae8a5b2dc42230ce02ea2fd187906f207346e61c008b462e.cjs",
+                "ts": "templates-zero/bamboohr-basic/syncs/employee-files/cb7b7fd81b76ad60ae8a5b2dc42230ce02ea2fd187906f207346e61c008b462e.ts"
+            }
         },
         {
             "type": "sync",
@@ -5839,7 +5855,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/bamboohr-basic/syncs/employee-table-rows/24261bd189a84253c7ce135c429cd3a372ebeb38677fa01dc1fcb70ba696923a.cjs",
+                "ts": "templates-zero/bamboohr-basic/syncs/employee-table-rows/24261bd189a84253c7ce135c429cd3a372ebeb38677fa01dc1fcb70ba696923a.ts"
+            }
         },
         {
             "type": "sync",
@@ -5915,7 +5935,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/bamboohr-basic/syncs/employees/7e6178cd471d673e13a88094250ef289b563dcd0dc9eccbd0eefb280ffa3eeb2.cjs",
+                "ts": "templates-zero/bamboohr-basic/syncs/employees/7e6178cd471d673e13a88094250ef289b563dcd0dc9eccbd0eefb280ffa3eeb2.ts"
+            }
         },
         {
             "type": "sync",
@@ -6070,7 +6094,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/bamboohr-basic/syncs/goals/ba9cd896e5b28cb540ac457df77fecb1a89294c9f7d3def438b8a8b9364fafad.cjs",
+                "ts": "templates-zero/bamboohr-basic/syncs/goals/ba9cd896e5b28cb540ac457df77fecb1a89294c9f7d3def438b8a8b9364fafad.ts"
+            }
         },
         {
             "type": "sync",
@@ -6165,7 +6193,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/bamboohr-basic/syncs/job-openings/ab5db41dfbe49f64d2943ac2811827b030ec2d20321698e98128c291ba6f632b.cjs",
+                "ts": "templates-zero/bamboohr-basic/syncs/job-openings/ab5db41dfbe49f64d2943ac2811827b030ec2d20321698e98128c291ba6f632b.ts"
+            }
         },
         {
             "type": "sync",
@@ -6222,7 +6254,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/bamboohr-basic/syncs/locations/dfee2c29b26806b7c3ec1d9bf88dab5a87e49dec317e8c935a37931d8c58bafc.cjs",
+                "ts": "templates-zero/bamboohr-basic/syncs/locations/dfee2c29b26806b7c3ec1d9bf88dab5a87e49dec317e8c935a37931d8c58bafc.ts"
+            }
         },
         {
             "type": "sync",
@@ -6305,7 +6341,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/bamboohr-basic/syncs/time-off-requests/4d8194b4e2a5e1978e1a1750fb87d08ba70f8c4fcc016c5897464d4d4a035403.cjs",
+                "ts": "templates-zero/bamboohr-basic/syncs/time-off-requests/4d8194b4e2a5e1978e1a1750fb87d08ba70f8c4fcc016c5897464d4d4a035403.ts"
+            }
         },
         {
             "type": "sync",
@@ -6365,7 +6405,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/bamboohr-basic/syncs/time-off-types/e93510062c209b7a93f186065ac1ceff8b11e22b6af782d1eea40c3d9c0bfae1.cjs",
+                "ts": "templates-zero/bamboohr-basic/syncs/time-off-types/e93510062c209b7a93f186065ac1ceff8b11e22b6af782d1eea40c3d9c0bfae1.ts"
+            }
         },
         {
             "type": "sync",
@@ -6444,7 +6488,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/bamboohr-basic/syncs/time-tracking/ea7fbe032c8a39f567704505898b836d8c7fc1397b370b4185dcaaf9cac37210.cjs",
+                "ts": "templates-zero/bamboohr-basic/syncs/time-tracking/ea7fbe032c8a39f567704505898b836d8c7fc1397b370b4185dcaaf9cac37210.ts"
+            }
         },
         {
             "type": "sync",
@@ -6520,7 +6568,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/bamboohr-basic/syncs/training-records/fefce18600d3f4eb7d83d183b7096a15c34fb3e9d418b137ce821fe08ad8ceed.cjs",
+                "ts": "templates-zero/bamboohr-basic/syncs/training-records/fefce18600d3f4eb7d83d183b7096a15c34fb3e9d418b137ce821fe08ad8ceed.ts"
+            }
         },
         {
             "type": "sync",
@@ -6864,7 +6916,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/bamboohr-basic/syncs/unified-employees/a506c178abbb436d942f61e72ad5525a2e8abe0dc98f43f4e7143faffc4ae17b.cjs",
+                "ts": "templates-zero/bamboohr-basic/syncs/unified-employees/a506c178abbb436d942f61e72ad5525a2e8abe0dc98f43f4e7143faffc4ae17b.ts"
+            }
         },
         {
             "type": "sync",
@@ -6930,7 +6986,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/bamboohr-basic/syncs/users/23ef3daab8035f27f6ace40d07c734c95cb28079bc6edaf828c28d5275cfaf10.cjs",
+                "ts": "templates-zero/bamboohr-basic/syncs/users/23ef3daab8035f27f6ace40d07c734c95cb28079bc6edaf828c28d5275cfaf10.ts"
+            }
         }
     ],
     "onEventScripts": {

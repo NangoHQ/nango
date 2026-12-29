@@ -2583,7 +2583,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/calendly/syncs/event-invitees/327e94202b01f382c780cc8d5d17df7ddc5eaa1ad9801f9c3720259076e09873.cjs",
+                "ts": "templates-zero/calendly/syncs/event-invitees/327e94202b01f382c780cc8d5d17df7ddc5eaa1ad9801f9c3720259076e09873.ts"
+            }
         },
         {
             "type": "sync",
@@ -2725,7 +2729,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/calendly/syncs/event-types/78f8f9b8c0685ceb4c6edac17228be1932bc068e28351aaed41b213bd1a1c199.cjs",
+                "ts": "templates-zero/calendly/syncs/event-types/78f8f9b8c0685ceb4c6edac17228be1932bc068e28351aaed41b213bd1a1c199.ts"
+            }
         },
         {
             "type": "sync",
@@ -2799,7 +2807,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/calendly/syncs/organization-memberships/3a6025ad95cf63879ac3b209037349e4a2fc01619524168eba65c33496d28278.cjs",
+                "ts": "templates-zero/calendly/syncs/organization-memberships/3a6025ad95cf63879ac3b209037349e4a2fc01619524168eba65c33496d28278.ts"
+            }
         },
         {
             "type": "sync",
@@ -2911,7 +2923,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/calendly/syncs/routing-forms/2378c69e716fb592830833000b9fd3eae66c13d6fceff2741b24b517d6671852.cjs",
+                "ts": "templates-zero/calendly/syncs/routing-forms/2378c69e716fb592830833000b9fd3eae66c13d6fceff2741b24b517d6671852.ts"
+            }
         },
         {
             "type": "sync",
@@ -3062,7 +3078,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/calendly/syncs/scheduled-events/0149c016c5c944ce0b076e8e2e09457aeea35904c9e449c25752f197379802a8.cjs",
+                "ts": "templates-zero/calendly/syncs/scheduled-events/0149c016c5c944ce0b076e8e2e09457aeea35904c9e449c25752f197379802a8.ts"
+            }
         },
         {
             "type": "sync",
@@ -3176,7 +3196,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/calendly/syncs/webhook-subscriptions/150c6caeb19b17a7d0f1168edc84d26be0237aa35e502d7c55088aba112dc644.cjs",
+                "ts": "templates-zero/calendly/syncs/webhook-subscriptions/150c6caeb19b17a7d0f1168edc84d26be0237aa35e502d7c55088aba112dc644.ts"
+            }
         }
     ],
     "onEventScripts": {

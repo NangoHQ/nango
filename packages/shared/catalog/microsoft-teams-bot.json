@@ -72,7 +72,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/microsoft-teams-bot/syncs/sync-channels/d9de087c80c7a1fa86ebc7abfa58e5b24dbb8ef3a3bf44da9c60a3333b63f817.cjs",
+                "ts": "templates-zero/microsoft-teams-bot/syncs/sync-channels/d9de087c80c7a1fa86ebc7abfa58e5b24dbb8ef3a3bf44da9c60a3333b63f817.ts"
+            }
         },
         {
             "type": "sync",
@@ -157,7 +161,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/microsoft-teams-bot/syncs/sync-conversation-members/a2a6440051a88b98ba2c2e4065a6ee5226b7fe5179fafb462d81111ecd74bc27.cjs",
+                "ts": "templates-zero/microsoft-teams-bot/syncs/sync-conversation-members/a2a6440051a88b98ba2c2e4065a6ee5226b7fe5179fafb462d81111ecd74bc27.ts"
+            }
         },
         {
             "type": "sync",
@@ -228,7 +236,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/microsoft-teams-bot/syncs/sync-teams/91a66431d78259e4ae3fdcf8238206f00219499271ec780f4d240cab4f563678.cjs",
+                "ts": "templates-zero/microsoft-teams-bot/syncs/sync-teams/91a66431d78259e4ae3fdcf8238206f00219499271ec780f4d240cab4f563678.ts"
+            }
         }
     ],
     "onEventScripts": {

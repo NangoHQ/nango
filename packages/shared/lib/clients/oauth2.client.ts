@@ -15,6 +15,7 @@ import type { ServiceResponse } from '../models/Generic.js';
 import type { Config as ProviderConfig } from '../models/index.js';
 import type { LogContextStateless } from '@nangohq/logs';
 import type { DBConnectionDecrypted, OAuth2Credentials, Provider, ProviderCustom, ProviderOAuth2 } from '@nangohq/types';
+import type { IncomingMessage } from 'node:http';
 import type { AccessToken, ModuleOptions, WreckHttpOptions } from 'simple-oauth2';
 import type { Merge } from 'type-fest';
 
@@ -36,6 +37,17 @@ const agentConfig = {
 // Zoho's token_url builds accounts.zoho.<extension>, but Canada's accounts server is accounts.zohocloud.ca
 // (accounts.zoho.ca doesn't exist), so refreshes for Canadian connections need the host swapped.
 const tokenHostOverrides = new Map([['accounts.zoho.ca', 'accounts.zohocloud.ca']]);
+
+/**
+ * Splits a URL into the host and path simple-oauth2 takes. simple-oauth2 joins them again with `new URL(path, host)`,
+ * which can't round-trip a path starting with `//`, so such a URL is refused.
+ */
+function toSimpleOAuth2Endpoint(url: URL): { host: string; path: string } {
+    if (url.pathname.startsWith('//')) {
+        throw new NangoError('provider_host_not_allowed', { host: url.host });
+    }
+    return { host: url.origin, path: url.pathname };
+}
 
 export function getSimpleOAuth2ClientConfig(
     providerConfig: ProviderConfig,
@@ -69,16 +81,18 @@ export function getSimpleOAuth2ClientConfig(
 
     const authConfig = provider as ProviderOAuth2;
 
+    const tokenEndpoint = toSimpleOAuth2Endpoint(tokenUrl);
     const authSection: any = {
-        tokenHost: tokenUrl.origin,
-        tokenPath: tokenUrl.pathname
+        tokenHost: tokenEndpoint.host,
+        tokenPath: tokenEndpoint.path
     };
 
     if (provider.authorization_url) {
         const authorizeUrl = makeUrl(provider.authorization_url, connectionConfig, provider.authorization_url_skip_encode);
         assertOAuthUrlAllowed(provider, providerConfig, authorizeUrl);
-        authSection.authorizeHost = authorizeUrl.origin;
-        authSection.authorizePath = authorizeUrl.pathname;
+        const authorizeEndpoint = toSimpleOAuth2Endpoint(authorizeUrl);
+        authSection.authorizeHost = authorizeEndpoint.host;
+        authSection.authorizePath = authorizeEndpoint.path;
     }
 
     // public clients send no secret. simple-oauth2 always writes one in body mode, so it's written to client_id instead.
@@ -198,9 +212,15 @@ export async function getFreshOAuth2Credentials({
         if (Boom.isBoom(err)) {
             const data: unknown = err.data;
             const rawPayload = data && typeof data === 'object' && 'payload' in data ? data.payload : undefined;
-            const errorPayload = (rawPayload instanceof Buffer ? rawPayload.toString() : rawPayload) || err.message;
+            // When the body can't be read, e.g. a provider's HTML error page, wreck throws its own 406 but keeps the provider's response on `res`.
+            const providerResponse = data && typeof data === 'object' && 'res' in data ? (data.res as IncomingMessage | undefined) : undefined;
+            const statusCode = providerResponse?.statusCode ?? err.output.statusCode;
+            const contentType = providerResponse?.headers?.['content-type'];
+            const body = rawPayload instanceof Buffer ? rawPayload.toString() : rawPayload;
+            const responseSummary = providerResponse ? ` (HTTP ${statusCode}${contentType ? `, ${contentType}` : ''})` : '';
+            const errorPayload = body || `${err.message}${responseSummary}`;
             const payload = {
-                dataMessage: errorPayload ?? err.message
+                dataMessage: errorPayload
             };
             void logCtx.http(`POST ${url}`, {
                 level: 'error',
@@ -210,8 +230,8 @@ export async function getFreshOAuth2Credentials({
                     url,
                     headers: redactHeaders({ headers: simpleOAuth2ClientConfig.http.headers, valuesToFilter: [config.oauth_client_secret] })
                 },
-                response: { code: err.output.statusCode, headers: err.output.headers as Record<string, any> },
-                meta: { body: errorPayload ?? err.message }
+                response: { code: statusCode, headers: contentType ? { 'content-type': contentType } : {} },
+                meta: { body: errorPayload }
             });
             nangoErr = new NangoError(`refresh_token_external_error`, payload);
         } else {

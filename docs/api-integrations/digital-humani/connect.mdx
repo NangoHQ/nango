@@ -1,0 +1,50 @@
+---
+title: 'Digital Humani - How do I link my account?'
+sidebarTitle: 'Digital Humani'
+---
+
+## Overview
+
+To authenticate with Digital Humani, you need:
+
+1. **Environment** — the Digital Humani environment your API key belongs to (Production or Sandbox).
+2. **Enterprise ID** — the ID of your Digital Humani enterprise.
+3. **API Key** — the key that authenticates your API requests.
+
+This guide will show you how to get them.
+
+### Prerequisites
+
+- A Digital Humani account. You can register for free at [my.digitalhumani.com/register](https://my.digitalhumani.com/register).
+
+### Step 1: Choose your environment
+
+Digital Humani has two environments, each with its own dashboard and its own API key:
+
+| Environment | Dashboard | Value to select |
+|-------------|-----------|-----------------|
+| Production | [my.digitalhumani.com](https://my.digitalhumani.com/) | `api.digitalhumani.com` |
+| Sandbox | [my.sandbox.digitalhumani.com](https://my.sandbox.digitalhumani.com) | `api.sandbox.digitalhumani.com` |
+
+Select the environment whose dashboard you get your API key from in the next step. There are no costs for planting trees in Sandbox.
+
+### Step 2: Copy your enterprise ID and API key
+
+1. Log in to the dashboard of the environment you chose, then select **Developer** in the left sidebar.
+
+<img src="/api-integrations/digital-humani/dashboard_developer_nav.png" alt="Digital Humani dashboard with Developer highlighted in the left sidebar"/>
+
+2. Under **Documentation**, copy the **Enterprise ID**.
+3. Under **API Keys**, select the copy button next to the **API Key** field.
+
+<img src="/api-integrations/digital-humani/copy_api_key.png" alt="Digital Humani Developer page with the Enterprise ID field and the copy button of the API Key field"/>
+
+### Step 3: Enter your credentials in the Connect UI
+
+1. Open the form where you need to authenticate with Digital Humani.
+2. Select your **Environment**, then enter your **Enterprise ID** and **API Key** in the designated fields.
+3. Submit the form, and you should be successfully authenticated.
+
+<img src="/api-integrations/digital-humani/form.png" alt="Digital Humani connection form in the Nango Connect UI" style={{maxWidth: "450px" }}/>
+
+You are now connected to Digital Humani.

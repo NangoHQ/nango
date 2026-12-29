@@ -1,3 +1,48 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-folders` | Make folder records across accessible workspaces available with their workspace and parent-folder relationships. Folder access requires Pro. | [Sync](/guides/syncs/sync-functions) |
+| `sync-form-questions` | Make question catalog records from accessible forms available with field identities, titles, response counts and provider deletion flags. | [Sync](/guides/syncs/sync-functions) |
+| `sync-form-submissions` | Make submissions from accessible forms available with typed answers, completion state, locale, timestamps and sensitive preview/PDF links. | [Sync](/guides/syncs/sync-functions) |
+| `sync-forms` | Make accessible form records available as a replicated dataset, including lifecycle, submission counts, complete block documents and settings. | [Sync](/guides/syncs/sync-functions) |
+| `sync-organization-invites` | Make invitation records from the connected user's organization available as a replicated dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-organization-users` | Make user records from the connected user's organization available with profile, subscription, deletion and two-factor-authentication metadata. | [Sync](/guides/syncs/sync-functions) |
+| `sync-webhook-events` | Make delivery-event records for accessible existing webhooks available, including sent payloads, response diagnostics, delivery status, and retry counts. Payloads may contain sensitive submitted data. | [Sync](/guides/syncs/sync-functions) |
+| `sync-webhooks` | Make existing webhook configuration records across accessible forms and workspaces available, including sensitive signing and header configuration returned by Tally. Does not register or renew deliveries. | [Sync](/guides/syncs/sync-functions) |
+| `sync-workspaces` | Make accessible workspace records available, including their supplied members, pending invitations, and folders. | [Sync](/guides/syncs/sync-functions) |
+| `batch-create-organization-invites` | Invite up to 50 email addresses to the same selected workspaces in an organization using Tally's native multi-recipient request. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-form-blocks` | Partially modify up to 100 existing blocks of one form using its native collection update. | [Tool](/guides/tools/customize-tools) |
+| `cancel-organization-invite` | Cancel a pending organization invitation. Only its creator can cancel it. | [Tool](/guides/tools/customize-tools) |
+| `create-folder` | Create a root or nested folder in a workspace. Requires a Pro subscription and is subject to Tally's nesting-depth limit. | [Tool](/guides/tools/customize-tools) |
+| `create-form` | Create a form from an ordered block document, optionally using a template and choosing its workspace and folder. | [Tool](/guides/tools/customize-tools) |
+| `create-organization-invite` | Invite one email address to selected workspaces in an organization. Tally requires appropriate permissions and a Pro subscription. | [Tool](/guides/tools/customize-tools) |
+| `create-workspace` | Create a workspace and make the connected user a member. Requires a Pro subscription. | [Tool](/guides/tools/customize-tools) |
+| `delete-folder` | Delete a folder and its entire subtree, moving contained forms to trash. Requires a Pro subscription; folder restoration is not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-form` | Move a form to Tally's trash. This is recoverable deletion, not permanent erasure. | [Tool](/guides/tools/customize-tools) |
+| `delete-form-submission` | Delete one submission from a form. The documentation does not establish whether this deletion is recoverable. | [Tool](/guides/tools/customize-tools) |
+| `delete-webhook` | Delete an existing webhook registration. Deleting the last webhook for a form also marks its webhooks integration deleted. | [Tool](/guides/tools/customize-tools) |
+| `delete-workspace` | Move a workspace and all its associated forms to trash. Tally documents that the workspace and forms can be restored later; deletion requires the necessary permissions and Pro subscription. | [Tool](/guides/tools/customize-tools) |
+| `get-current-user` | Get the authenticated user's profile, organization identity, subscription plan and security metadata without changing the stored timezone. | [Tool](/guides/tools/customize-tools) |
+| `get-form` | Get one form, including its ordered block document and settings. | [Tool](/guides/tools/customize-tools) |
+| `get-form-analytics` | Get selected analytics for one form and period: aggregate metrics, visitor dimensions, question drop-off, submission trends and visit trends. | [Tool](/guides/tools/customize-tools) |
+| `get-form-submission` | Get one form submission with its typed responses and the form's question catalog. | [Tool](/guides/tools/customize-tools) |
+| `get-workspace` | Get a workspace by ID, including available associated members, invitations, and folders. | [Tool](/guides/tools/customize-tools) |
+| `list-folders` | List the folders in a workspace, preserving parent relationships. Requires a Pro subscription. | [Tool](/guides/tools/customize-tools) |
+| `list-form-blocks` | Retrieve the complete ordered block document for one form as a single unpaginated collection. | [Tool](/guides/tools/customize-tools) |
+| `list-form-questions` | Get the question catalog of one form, including field identities and response metadata. | [Tool](/guides/tools/customize-tools) |
+| `list-form-submissions` | List one page of form submissions with responses, filtering by completion state, inclusive submission instants or a known prior submission. | [Tool](/guides/tools/customize-tools) |
+| `list-forms` | List one page of forms, optionally restricted to selected workspaces. | [Tool](/guides/tools/customize-tools) |
+| `list-organization-invites` | List invitations in one organization, subject to organization permissions. | [Tool](/guides/tools/customize-tools) |
+| `list-organization-users` | List all user records returned for an organization, including profile, plan and security metadata. | [Tool](/guides/tools/customize-tools) |
+| `list-webhook-events` | Inspect one page of delivery events for an existing webhook, including payload, endpoint response, delivery state, and retry information. | [Tool](/guides/tools/customize-tools) |
+| `list-webhooks` | Inspect one page of existing webhooks across accessible forms and workspaces, including configuration and enablement state. | [Tool](/guides/tools/customize-tools) |
+| `list-workspaces` | List one page of accessible workspaces, including available membership, pending invitation, and folder details. | [Tool](/guides/tools/customize-tools) |
+| `remove-user-from-organization` | Remove an organization membership. The organization creator may remove other members, and users may remove themselves. | [Tool](/guides/tools/customize-tools) |
+| `send-webhook-event` | Request another delivery attempt for a failed existing webhook event to its configured endpoint. Acceptance does not establish successful recipient delivery. | [Tool](/guides/tools/customize-tools) |
+| `update-current-user-timezone` | Replace the authenticated user's stored timezone with a chosen IANA timezone. | [Tool](/guides/tools/customize-tools) |
+| `update-folder` | Rename a folder in its workspace without moving it. Requires a Pro subscription. | [Tool](/guides/tools/customize-tools) |
+| `update-form` | Partially modify a form's name, lifecycle state or settings without replacing its block document. | [Tool](/guides/tools/customize-tools) |
+| `update-form-block` | Partially modify the content or grouping of one existing block while preserving other blocks and document order. | [Tool](/guides/tools/customize-tools) |
+| `update-form-question` | Replace the title of an existing question record in a form. | [Tool](/guides/tools/customize-tools) |
+| `update-workspace` | Change an existing workspace's name without replacing its membership, folders, or forms. | [Tool](/guides/tools/customize-tools) |

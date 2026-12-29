@@ -1,0 +1,55 @@
+---
+title: 'How to register your own Azure DevOps OAuth app'
+sidebarTitle: 'Azure DevOps (OAuth) Setup'
+description: 'Register an app with Microsoft Entra ID and connect it to Nango'
+---
+
+This guide shows you how to register an app with Microsoft Entra ID to obtain your OAuth credentials (client ID & secret). These are required to let your users grant your app access to their Azure DevOps organization.
+
+<Steps>
+  <Step id="create-accounts" title="Create a Microsoft account and Azure account">
+    If you don't already have them, sign up for a [Microsoft account](https://account.microsoft.com/account) and an [Azure account](https://azure.microsoft.com/free).
+  </Step>
+  <Step id="register-application" title="Register an application in Microsoft Entra ID">
+    1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an Application Developer.
+    2. From the search bar, search for **App registrations** and select it, then choose **New registration**.
+    3. Enter a meaningful name for your application, for example "Nango Integration".
+    4. Under **Supported account types**, select **Accounts in any organizational directory** so users from any Microsoft Entra tenant can connect.
+    5. Click **Register**.
+  </Step>
+  <Step id="note-client-id" title="Note your application (client) ID">
+    After registration, you'll be taken to the application's Overview page. Record the **Application (client) ID**.
+  </Step>
+  <Step id="add-redirect-uri" title="Add a redirect URI">
+    1. In the left sidebar, select **Authentication**.
+    2. Under **Platform configurations**, select **Add a platform**, then select **Web**.
+    3. Enter `https://api.nango.dev/oauth/callback` as the Redirect URI, then click **Configure**.
+  </Step>
+  <Step id="add-api-permissions" title="Add API permissions">
+    1. In the left sidebar, select **API permissions**, then click **Add a permission**.
+    2. Select **Azure DevOps** from the Microsoft APIs. If it isn't listed, search for it under **APIs my organization uses**.
+    3. Under **Delegated permissions**, check the scopes your app needs, for example **vso.work** (work items, read) and **vso.project** (projects and teams, read).
+    4. Click **Add permissions**.
+  </Step>
+  <Step id="create-client-secret" title="Create a client secret">
+    1. In the left sidebar, select **Certificates & secrets**.
+    2. Under **Client secrets**, click **New client secret**.
+    3. Enter a description and an expiration period, then click **Add**.
+    4. **Important**: Copy the secret value immediately — you won't be able to see it again after you leave this page.
+  </Step>
+  <Step id="next-steps" title="Next">
+    Follow the [_Quickstart_](/getting-started/quickstart).
+  </Step>
+</Steps>
+
+## API gotchas
+
+- This integration uses Microsoft Entra ID OAuth, not the deprecated Azure DevOps OAuth apps, which no longer accept new registrations.
+- The default scope `499b84ac-1321-427f-aa17-267ca6975798/.default` grants the delegated permissions configured on your app registration. To request specific scopes instead, prefix each one with the Azure DevOps resource ID, for example `499b84ac-1321-427f-aa17-267ca6975798/vso.work`.
+- A single token can't hold scopes for both Azure DevOps and another resource such as Microsoft Graph. Use a separate integration for Microsoft Graph.
+- Microsoft Entra apps don't support personal Microsoft accounts (MSA) for the Azure DevOps resource yet. To connect those users, use the [Azure DevOps](/api-integrations/azure-devops) integration with a personal access token.
+- OAuth works with Azure DevOps Services only, not Azure DevOps Server.
+
+For more details, see [Build Azure DevOps integrations with Microsoft Entra OAuth apps](https://learn.microsoft.com/en-us/azure/devops/integrate/get-started/authentication/entra-oauth).
+
+---

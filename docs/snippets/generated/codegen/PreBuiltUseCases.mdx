@@ -1,3 +1,31 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-agent-runs` | Make available agent-run records across accessible organizations, including status, results, summaries, source categories, metadata, and associated pull requests. | [Sync](/guides/syncs/sync-functions) |
+| `sync-organizations` | Make available the organizations the connected user belongs to, including organization names and agent-related settings. | [Sync](/guides/syncs/sync-functions) |
+| `sync-repositories` | Make available repositories in the connected user's accessible organizations, including Codegen and GitHub identities, visibility, archive state, language, and setup status. | [Sync](/guides/syncs/sync-functions) |
+| `sync-users` | Make available organization-context user records across the connected user's accessible organizations, preserving each user's role in each organization. | [Sync](/guides/syncs/sync-functions) |
+| `create-agent-run` | Start an asynchronous coding-agent run from a prompt, optionally selecting a repository, model, agent type, images, and metadata. Returns the run rather than waiting for the coding work to finish. | [Tool](/guides/tools/customize-tools) |
+| `disable-pull-request-automation` | Prevent future CI/CD check-suite processing for the pull request associated with an agent run and stop all current agents for that PR. Does not delete or close the PR. | [Tool](/guides/tools/customize-tools) |
+| `enable-pull-request-automation` | Remove the automation ban from the PR associated with an agent run so future CI/CD check-suite events can be processed. | [Tool](/guides/tools/customize-tools) |
+| `generate-slack-connect-token` | Generate a temporary, single-use token for linking the current user's Slack account to a Codegen organization. Does not send a Slack message or register notifications. | [Tool](/guides/tools/customize-tools) |
+| `get-agent-run` | Get the current status, result, summary, metadata, and associated pull requests for one agent run. | [Tool](/guides/tools/customize-tools) |
+| `get-check-suite-settings` | Get a repository's check retry settings, ignored checks, custom prompts, priority apps, and available check-suite names. | [Tool](/guides/tools/customize-tools) |
+| `get-cli-rules` | Get the organization's agent rules and the current user's custom prompt for CLI applications. | [Tool](/guides/tools/customize-tools) |
+| `get-current-user` | Get the Codegen user associated with the connection's API token. | [Tool](/guides/tools/customize-tools) |
+| `get-oauth-token-status` | Get the names of providers with active OAuth tokens for the current user in an organization. | [Tool](/guides/tools/customize-tools) |
+| `get-user` | Get one user's details and role within a specified organization. | [Tool](/guides/tools/customize-tools) |
+| `list-agent-run-logs` | Read one page of a run's activity logs, including thoughts, tool inputs, observations, and outputs. The provider's log API is alpha. | [Tool](/guides/tools/customize-tools) |
+| `list-agent-runs` | List one page of an organization's agent runs, newest first, optionally filtered by initiating user and source. | [Tool](/guides/tools/customize-tools) |
+| `list-integrations` | List the configured integrations and their active status for an organization, including associated token or installation IDs and metadata. | [Tool](/guides/tools/customize-tools) |
+| `list-mcp-providers` | List the MCP-capable OAuth providers known to Codegen, with issuer, authorization and token endpoints, and default scopes. | [Tool](/guides/tools/customize-tools) |
+| `list-organizations` | List one page of organizations the connected user belongs to, including their agent-related settings. | [Tool](/guides/tools/customize-tools) |
+| `list-repositories` | List one page of repositories belonging to a Codegen organization, including GitHub identity, visibility, archive state, and setup status. | [Tool](/guides/tools/customize-tools) |
+| `list-users` | List one page of an organization's users with GitHub identity, contact details, and organization roles. | [Tool](/guides/tools/customize-tools) |
+| `resume-agent-run` | Resume a paused agent run with new text instructions and optional image attachments. Returns current run state without waiting for completion. | [Tool](/guides/tools/customize-tools) |
+| `revoke-oauth-token` | Disconnect a specific OAuth provider for the current user and organization by marking its tokens inactive. Reconnection requires separate authorization. | [Tool](/guides/tools/customize-tools) |
+| `start-sandbox-log-analysis` | Start an asynchronous AI analysis of a sandbox's setup logs to diagnose failures and suggest solutions. Returns the analyzing agent's ID, not the completed analysis. | [Tool](/guides/tools/customize-tools) |
+| `start-setup-command-generation` | Start a repository setup-command generation agent, optionally providing additional text guidance. Returns a run reference without waiting for generated commands. | [Tool](/guides/tools/customize-tools) |
+| `update-check-suite-settings` | Partially modify repository check-suite automation settings. Supplied arrays and maps replace their respective values; omitted settings are retained. | [Tool](/guides/tools/customize-tools) |
+| `update-pull-request-state` | Set a pull request to open, closed, draft, or ready for review. Requires repository write permission and does not edit PR content or merge it. | [Tool](/guides/tools/customize-tools) |

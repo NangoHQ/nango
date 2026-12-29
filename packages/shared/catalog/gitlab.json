@@ -9108,7 +9108,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/gitlab/syncs/branches/ce136a576255c7a61e26f794013bca42d7624a8acf0f5a1d04ac1c3d599a571f.cjs",
+                "ts": "templates-zero/gitlab/syncs/branches/ce136a576255c7a61e26f794013bca42d7624a8acf0f5a1d04ac1c3d599a571f.ts"
+            }
         },
         {
             "type": "sync",
@@ -9203,7 +9207,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/gitlab/syncs/commits/1fab412dd0f8dfd341aae0ee2e55fe945dec9259a079f83e83668e11cd3ba626.cjs",
+                "ts": "templates-zero/gitlab/syncs/commits/1fab412dd0f8dfd341aae0ee2e55fe945dec9259a079f83e83668e11cd3ba626.ts"
+            }
         },
         {
             "type": "sync",
@@ -9290,7 +9298,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/gitlab/syncs/groups/54712396cab4f3212dfcef445ac9429ea88d2ff5e7f541eb76d7428d8ff18207.cjs",
+                "ts": "templates-zero/gitlab/syncs/groups/54712396cab4f3212dfcef445ac9429ea88d2ff5e7f541eb76d7428d8ff18207.ts"
+            }
         },
         {
             "type": "sync",
@@ -9381,7 +9393,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/gitlab/syncs/issues/5d8ac6661a9c7f656181ad4e712efe2346c62c0e79f1966632c97192b3f894eb.cjs",
+                "ts": "templates-zero/gitlab/syncs/issues/5d8ac6661a9c7f656181ad4e712efe2346c62c0e79f1966632c97192b3f894eb.ts"
+            }
         },
         {
             "type": "sync",
@@ -9486,7 +9502,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/gitlab/syncs/jobs/43e9463aa6926feb6f28e05050bfea78b328d7a13bcbb19755c89e99f96a67e2.cjs",
+                "ts": "templates-zero/gitlab/syncs/jobs/43e9463aa6926feb6f28e05050bfea78b328d7a13bcbb19755c89e99f96a67e2.ts"
+            }
         },
         {
             "type": "sync",
@@ -9593,7 +9613,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/gitlab/syncs/merge-requests/995432f7252876bb2adb2db033055ad684fc658552facc6bb2a94afff2af49ce.cjs",
+                "ts": "templates-zero/gitlab/syncs/merge-requests/995432f7252876bb2adb2db033055ad684fc658552facc6bb2a94afff2af49ce.ts"
+            }
         },
         {
             "type": "sync",
@@ -9687,7 +9711,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/gitlab/syncs/pipelines/6048d1a4e4d1f61a15cb25a4a21946e65cb0616ca48783a3804f7e8bc3f0a321.cjs",
+                "ts": "templates-zero/gitlab/syncs/pipelines/6048d1a4e4d1f61a15cb25a4a21946e65cb0616ca48783a3804f7e8bc3f0a321.ts"
+            }
         },
         {
             "type": "sync",
@@ -9801,7 +9829,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/gitlab/syncs/projects/b13e462e023bb31db68460bae6928f27db36ad7e87548ab5fac98b192f077dfa.cjs",
+                "ts": "templates-zero/gitlab/syncs/projects/b13e462e023bb31db68460bae6928f27db36ad7e87548ab5fac98b192f077dfa.ts"
+            }
         },
         {
             "type": "sync",
@@ -9876,7 +9908,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/gitlab/syncs/releases/b3ef51d5b234f23667257ecc14f875413e418d91e30b05b757e7c3794e5f922f.cjs",
+                "ts": "templates-zero/gitlab/syncs/releases/b3ef51d5b234f23667257ecc14f875413e418d91e30b05b757e7c3794e5f922f.ts"
+            }
         }
     ],
     "onEventScripts": {

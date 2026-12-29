@@ -5696,7 +5696,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/make/syncs/connections/a2f51c35fb9534291ec59e8d5bfffed7a76d581c34bf07ab21b22d41f0400087.cjs",
+                "ts": "templates-zero/make/syncs/connections/a2f51c35fb9534291ec59e8d5bfffed7a76d581c34bf07ab21b22d41f0400087.ts"
+            }
         },
         {
             "type": "sync",
@@ -5750,7 +5754,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/make/syncs/data-store-records/95551bea2d4c6b54f2eed47c896a9a2a1e39d91bd3a82d20e78fcd6b8c02040b.cjs",
+                "ts": "templates-zero/make/syncs/data-store-records/95551bea2d4c6b54f2eed47c896a9a2a1e39d91bd3a82d20e78fcd6b8c02040b.ts"
+            }
         },
         {
             "type": "sync",
@@ -5804,7 +5812,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/make/syncs/data-stores/4f0d60201e933f94f3792db354396a9030cd092c5a3384c27615d5ff2c282b08.cjs",
+                "ts": "templates-zero/make/syncs/data-stores/4f0d60201e933f94f3792db354396a9030cd092c5a3384c27615d5ff2c282b08.ts"
+            }
         },
         {
             "type": "sync",
@@ -5916,7 +5928,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/make/syncs/hooks/85fc05dabe1260ac80d50990fdf8a3f701e24ea704bf78b99eb8ab82281f1e41.cjs",
+                "ts": "templates-zero/make/syncs/hooks/85fc05dabe1260ac80d50990fdf8a3f701e24ea704bf78b99eb8ab82281f1e41.ts"
+            }
         },
         {
             "type": "sync",
@@ -5994,7 +6010,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/make/syncs/incomplete-executions/3f00c2040b7a724977d7fa3cd776cd124f6a44f7576615ed170676d1b39c5eca.cjs",
+                "ts": "templates-zero/make/syncs/incomplete-executions/3f00c2040b7a724977d7fa3cd776cd124f6a44f7576615ed170676d1b39c5eca.ts"
+            }
         },
         {
             "type": "sync",
@@ -6098,7 +6118,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/make/syncs/organizations/c02d59f8dcc44db5aa81f18f19fbafe687ab1bf4c3ba035fa36b0ebdf413fa76.cjs",
+                "ts": "templates-zero/make/syncs/organizations/c02d59f8dcc44db5aa81f18f19fbafe687ab1bf4c3ba035fa36b0ebdf413fa76.ts"
+            }
         },
         {
             "type": "sync",
@@ -6164,7 +6188,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/make/syncs/scenario-executions/bf8a08a7ed7a509259c94f9d1234503acb52ed62693bc56d3a69e6a9f7797a8d.cjs",
+                "ts": "templates-zero/make/syncs/scenario-executions/bf8a08a7ed7a509259c94f9d1234503acb52ed62693bc56d3a69e6a9f7797a8d.ts"
+            }
         },
         {
             "type": "sync",
@@ -6289,7 +6317,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/make/syncs/scenarios/e56ec21cd26c6119019091b74827f97c9db224955a76bb86a2409552f98ee30e.cjs",
+                "ts": "templates-zero/make/syncs/scenarios/e56ec21cd26c6119019091b74827f97c9db224955a76bb86a2409552f98ee30e.ts"
+            }
         },
         {
             "type": "sync",
@@ -6353,7 +6385,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/make/syncs/teams/3417965aeafddc60c8004fa9976eee13d2469c7b3c7f5cf516b6434b5eee41a9.cjs",
+                "ts": "templates-zero/make/syncs/teams/3417965aeafddc60c8004fa9976eee13d2469c7b3c7f5cf516b6434b5eee41a9.ts"
+            }
         }
     ],
     "onEventScripts": {

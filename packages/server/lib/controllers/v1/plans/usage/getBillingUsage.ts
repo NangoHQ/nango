@@ -1,15 +1,19 @@
 import z from 'zod';
 
 import { billing } from '@nangohq/billing';
+import db from '@nangohq/database';
+import { setOrbPlanVersion } from '@nangohq/shared';
 import { BREAKDOWN_DIMENSIONS, FILTER_PARAM_TYPE_FOR_DIM, TOP_N_BREAKDOWN_CAP } from '@nangohq/usage';
-import { zodErrorToHTTP } from '@nangohq/utils';
+import { getLogger, zodErrorToHTTP } from '@nangohq/utils';
 
 import { toApiBillingUsageMetrics } from '../../../../formatters/billingUsage.js';
 import { asyncWrapper } from '../../../../utils/asyncWrapper.js';
 import { linkBillingCustomer, linkBillingFreeSubscription } from '../../../../utils/billing.js';
 import { usageTracker } from '../../../../utils/usage.js';
 
-import type { GetBillingUsage, GetBillingUsageOpts, UsageMetric } from '@nangohq/types';
+import type { DBPlan, GetBillingUsage, GetBillingUsageOpts, UsageMetric } from '@nangohq/types';
+
+const logger = getLogger('Server.BillingUsage');
 
 // z.enum(BREAKDOWN_DIMENSIONS[m]) — output type is the per-metric dim union,
 // matching `BreakdownDimensions[m]` from @nangohq/types. Single source of
@@ -26,7 +30,10 @@ const breakdownFields = {
     webhook_forwards: z.enum(BREAKDOWN_DIMENSIONS.webhook_forwards).optional(),
     records: z.enum(BREAKDOWN_DIMENSIONS.records).optional(),
     connections: z.enum(BREAKDOWN_DIMENSIONS.connections).optional(),
-    data_transfer: z.enum(BREAKDOWN_DIMENSIONS.data_transfer).optional()
+    data_transfer: z.enum(BREAKDOWN_DIMENSIONS.data_transfer).optional(),
+    tool_calls: z.enum(BREAKDOWN_DIMENSIONS.tool_calls).optional(),
+    sync_duration_seconds: z.enum(BREAKDOWN_DIMENSIONS.sync_duration_seconds).optional(),
+    sync_data_transfer: z.enum(BREAKDOWN_DIMENSIONS.sync_data_transfer).optional()
 } satisfies Record<UsageMetric, z.ZodTypeAny>;
 
 const breakdownSchema = z.object(breakdownFields).strict().optional();
@@ -38,18 +45,18 @@ const breakdownSchema = z.object(breakdownFields).strict().optional();
 // Typed dimensions (`environment_id: Int64`, `success: Bool`) get their
 // value validated here so unparseable inputs surface as 400 instead of
 // bubbling to a 500 when CH rejects the parameter binding downstream.
-const parseFilter = (allowedDims: readonly string[]) =>
+const parseFilter = (allowedDims: readonly string[], dimsAllowingEmpty: readonly string[] = []) =>
     z
         .string()
         .min(1)
         .transform((s, ctx) => {
             const colon = s.indexOf(':');
-            if (colon < 1 || colon === s.length - 1) {
+            const dimension = s.slice(0, colon);
+            const value = s.slice(colon + 1);
+            if (colon < 1 || (value === '' && !dimsAllowingEmpty.includes(dimension))) {
                 ctx.addIssue({ code: 'custom', message: 'expected "<dim>:<value>"' });
                 return z.NEVER;
             }
-            const dimension = s.slice(0, colon);
-            const value = s.slice(colon + 1);
             if (!allowedDims.includes(dimension)) {
                 ctx.addIssue({ code: 'custom', message: `invalid dimension "${dimension}" for this metric` });
                 return z.NEVER;
@@ -77,7 +84,11 @@ const filterFields = {
     webhook_forwards: parseFilter(BREAKDOWN_DIMENSIONS.webhook_forwards).optional(),
     records: parseFilter(BREAKDOWN_DIMENSIONS.records).optional(),
     connections: parseFilter(BREAKDOWN_DIMENSIONS.connections).optional(),
-    data_transfer: parseFilter(BREAKDOWN_DIMENSIONS.data_transfer).optional()
+    data_transfer: parseFilter(BREAKDOWN_DIMENSIONS.data_transfer).optional(),
+    // Some tool calls have no integration, stored as ''.
+    tool_calls: parseFilter(BREAKDOWN_DIMENSIONS.tool_calls, ['integration_id']).optional(),
+    sync_duration_seconds: parseFilter(BREAKDOWN_DIMENSIONS.sync_duration_seconds).optional(),
+    sync_data_transfer: parseFilter(BREAKDOWN_DIMENSIONS.sync_data_transfer).optional()
 } satisfies Record<UsageMetric, z.ZodTypeAny>;
 
 const filterSchema = z.object(filterFields).strict().optional();
@@ -194,6 +205,14 @@ export const getBillingUsage = asyncWrapper<GetBillingUsage>(async (req, res) =>
         return;
     }
 
+    // The Billing page's page-level request, not a chart's, so Orb is asked once per visit.
+    const versionSync =
+        !query.from && !query.metrics
+            ? syncPlanVersion(plan, plan.orb_subscription_id).catch((err: unknown) => {
+                  logger.warning('Failed to sync the Orb plan version', { accountId: plan.account_id, error: err });
+              })
+            : Promise.resolve();
+
     const usage = await usageTracker.getBillingUsage(plan.orb_subscription_id, account.id, {
         granularity: 'day',
         ...(query.from && query.to ? { timeframe: { start: new Date(query.from), end: new Date(query.to) } } : {}),
@@ -205,6 +224,7 @@ export const getBillingUsage = asyncWrapper<GetBillingUsage>(async (req, res) =>
         ...(query.filter ? { filter: query.filter as NonNullable<GetBillingUsageOpts['filter']> } : {}),
         ...(query.avgPerDay ? { avgPerDay: true } : {})
     });
+    await versionSync;
 
     if (usage.isErr()) {
         res.status(500).send({ error: { code: 'server_error', message: 'Failed to get usage' } });
@@ -218,3 +238,16 @@ export const getBillingUsage = asyncWrapper<GetBillingUsage>(async (req, res) =>
         }
     });
 });
+
+/** Catches a version change whose Orb webhook never arrived. */
+async function syncPlanVersion(plan: DBPlan, subscriptionId: string): Promise<void> {
+    const version = await billing.getPlanVersion(subscriptionId);
+    if (version.isErr()) {
+        logger.warning('Failed to read the Orb plan version', { accountId: plan.account_id, error: version.error });
+        return;
+    }
+    const updated = await setOrbPlanVersion(db.knex, { accountId: plan.account_id, version: version.value });
+    if (updated.isErr()) {
+        logger.warning('Failed to store the Orb plan version', { accountId: plan.account_id, error: updated.error });
+    }
+}

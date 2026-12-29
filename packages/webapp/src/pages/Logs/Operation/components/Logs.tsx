@@ -1,70 +1,117 @@
 import { useInfiniteQuery } from '@tanstack/react-query';
-import { flexRender, getCoreRowModel, useReactTable } from '@tanstack/react-table';
 import { useVirtualizer } from '@tanstack/react-virtual';
-import { addMinutes } from 'date-fns';
-import { ArrowLeft, Search, X } from 'lucide-react';
+import { CircleAlert, RotateCcw, Search, X } from 'lucide-react';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { useDebounce, useInterval, useMount } from 'react-use';
+import { useDebounce, useInterval } from 'react-use';
 
-import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from '@nangohq/design-system';
+import {
+    Button,
+    InputGroup,
+    InputGroupAddon,
+    InputGroupButton,
+    InputGroupInput,
+    SegmentedControl,
+    SegmentedControlItem,
+    Table,
+    TableBody,
+    TableCell,
+    TableHead,
+    TableHeader,
+    TableRow,
+    TableSortButton
+} from '@nangohq/design-system';
 
-import { ConditionalTooltip } from '@/components/patterns/ConditionalTooltip';
-import { PeriodSelector } from '@/components/patterns/PeriodSelector';
-import { Sheet, SheetClose, SheetContent, SheetTitle } from '@/components/ui/Sheet';
+import { EmptyState } from '@/components/ui/EmptyState';
+import { InfoTooltip } from '@/components/ui/InfoTooltip';
 import { Skeleton } from '@/components/ui/Skeleton';
-import { Spinner } from '@/components/ui/Spinner';
-import { useStore } from '../../../../store';
-import { APIError, apiFetch } from '../../../../utils/api';
-import { calculateTableSizing } from '../../../../utils/table';
-import { formatQuantity } from '../../../../utils/utils';
-import { columns, defaultLimit } from '../constants';
-import { ShowMessage } from '../Message/Show';
+import { useInfiniteScroll } from '@/hooks/useInfiniteScroll';
+import { usePageVisible } from '@/hooks/usePageVisible';
+import { useStore } from '@/store';
+import { APIError, apiFetch } from '@/utils/api';
+import { findScrollParent } from '@/utils/scroll';
+import { formatQuantity } from '@/utils/utils';
+import { useStickyHeight } from '../../useStickyHeight';
 import { LogRow } from './LogRow';
 
-import type { Period, PeriodPreset } from '../../../../utils/dates';
-import type { MessageRow, OperationRow, SearchMessages } from '@nangohq/types';
-import type { Table as ReactTable } from '@tanstack/react-table';
+import type { LogLevel, MessageRow, OperationRow, SearchMessages } from '@nangohq/types';
 
-const fullPeriod: PeriodPreset = {
-    name: 'full',
-    label: 'All logs',
-    shortLabel: 'All',
-    toPeriod: () => null // Null means no period
-};
+const PAGE_SIZE = 50;
+const ROW_HEIGHT_PX = 33;
+// Tracks include the cells' side padding: 92/64/fill/54 of content.
+const LOG_COLUMNS = '108px 72px minmax(0,1fr) 70px';
+
+type Order = NonNullable<SearchMessages['Body']['order']>;
+type LevelFilter = 'all' | LogLevel;
+const levelOptions: { value: LevelFilter; label: string }[] = [
+    { value: 'all', label: 'All' },
+    { value: 'error', label: 'Error' },
+    { value: 'warn', label: 'Warn' },
+    { value: 'info', label: 'Info' },
+    { value: 'debug', label: 'Debug' }
+];
+
+function levelCount(counts: Record<LogLevel, number>, level: LevelFilter): number {
+    if (level === 'all') {
+        return counts.debug + counts.info + counts.warn + counts.error;
+    }
+    return counts[level];
+}
+
+function useScrollParent(listRef: React.RefObject<HTMLElement | null>) {
+    const [scrollParent, setScrollParent] = useState<HTMLElement | null>(null);
+    const [offsetTop, setOffsetTop] = useState(0);
+
+    useLayoutEffect(() => {
+        const list = listRef.current;
+        const parent = list ? findScrollParent(list) : null;
+        setScrollParent(parent);
+        if (!list || !parent) {
+            return;
+        }
+        const measure = () => setOffsetTop(list.getBoundingClientRect().top - parent.getBoundingClientRect().top + parent.scrollTop);
+        measure();
+        // Content above the list (the payload) can grow and push the list down.
+        const observer = new ResizeObserver(measure);
+        for (const child of Array.from(parent.children)) {
+            observer.observe(child);
+        }
+        return () => observer.disconnect();
+    }, [listRef]);
+
+    return { scrollParent, offsetTop };
+}
 
 export const Logs: React.FC<{ operation: OperationRow; operationId: string; isLive: boolean }> = ({ operation, operationId, isLive }) => {
     const env = useStore((state) => state.env);
-    const [message, setMessage] = useState<MessageRow>();
-
-    // The virtualizer will need a reference to the scrollable container element
-    const tableContainerRef = useRef<HTMLDivElement>(null);
-
-    // --- Data fetch
     const [search, setSearch] = useState<string | undefined>();
     const [debouncedSearch, setDebouncedSearch] = useState<string | undefined>();
-    const [period, setPeriod] = useState<Period | null>(null);
+    const [level, setLevel] = useState<LevelFilter>('all');
+    const [order, setOrder] = useState<Order>('asc');
+    const [openId, setOpenId] = useState<string | null>(null);
+    const toolbarRef = useStickyHeight<HTMLDivElement>('--logs-toolbar-height');
+    const headerRef = useStickyHeight<HTMLTableSectionElement>('--table-header-height');
 
-    // We optimize the refresh and memory when the users is waiting for new operations (= scroll is on top)
-    const [isScrollTop, setIsScrollTop] = useState(false);
+    useDebounce(() => setDebouncedSearch(search), 250, [search]);
 
-    const { data, isLoading, isFetching, fetchNextPage, fetchPreviousPage } = useInfiniteQuery<
+    const { data, isLoading, isError, isFetching, isFetchingNextPage, fetchNextPage, fetchPreviousPage, refetch } = useInfiniteQuery<
         SearchMessages['Success'],
         SearchMessages['Errors'],
         { pages: SearchMessages['Success'][] },
         unknown[],
         { before: string | null } | { after: string | null } | null
     >({
-        queryKey: [env, 'logs:messages:infinite', operationId, debouncedSearch, period],
+        queryKey: [env, 'logs:messages:infinite', operationId, debouncedSearch, level, order],
         queryFn: async ({ pageParam, signal }) => {
             const res = await apiFetch(`/api/v1/logs/messages?env=${env}`, {
                 method: 'POST',
                 body: JSON.stringify({
                     operationId,
-                    limit: defaultLimit,
+                    limit: PAGE_SIZE,
                     search: debouncedSearch,
+                    levels: level === 'all' ? undefined : [level],
+                    order,
                     cursorAfter: pageParam && 'after' in pageParam ? pageParam.after : undefined,
-                    cursorBefore: pageParam && 'before' in pageParam ? pageParam.before : undefined,
-                    period: period ? { from: period.from.toISOString(), to: period.to?.toISOString() ?? new Date().toISOString() } : undefined
+                    cursorBefore: pageParam && 'before' in pageParam ? pageParam.before : undefined
                 } satisfies SearchMessages['Body']),
                 signal
             });
@@ -77,273 +124,268 @@ export const Logs: React.FC<{ operation: OperationRow; operationId: string; isLi
         initialPageParam: null,
         staleTime: isLive ? 0 : 10_000,
         gcTime: isLive ? 0 : 10_000,
-
-        getNextPageParam: (lastGroup) => {
-            return { after: lastGroup.pagination.cursorAfter };
-        },
-        getPreviousPageParam: (firstPage) => {
-            return { before: firstPage.pagination.cursorBefore };
-        },
-
-        // Do not changes those boolean they will refresh every pages ever loaded
+        getNextPageParam: (lastPage) => ({ after: lastPage.pagination.cursorAfter }),
+        getPreviousPageParam: (firstPage) => ({ before: firstPage.pagination.cursorBefore }),
+        // Refetching would reload every page ever loaded
         refetchOnWindowFocus: false,
         refetchOnMount: false
     });
 
-    const flatData = useMemo<MessageRow[]>(() => {
-        return data?.pages?.flatMap((page) => page.data) ?? [];
-    }, [data]);
+    const messages = useMemo<MessageRow[]>(() => data?.pages.flatMap((page) => page.data) ?? [], [data]);
 
-    const [totalHumanReadable, totalMessages] = useMemo(() => {
-        if (!data?.pages?.[0]?.pagination.total) {
-            return ['0', 0];
-        }
-        return [formatQuantity(data?.pages?.[0]?.pagination.total || 0), data?.pages?.[0]?.pagination.total || 0];
-    }, [data]);
+    // Only the page at the newest edge carries the current total and counts.
+    const newestPage = order === 'asc' ? data?.pages.at(-1) : data?.pages[0];
+    const total = newestPage?.pagination.total ?? 0;
 
-    useInterval(
-        async () => {
-            await fetchPreviousPage({ cancelRefetch: true });
-        },
-        isLive ? 5000 : null
-    );
-    useMount(async () => {
-        // We can't use standard refetchOnMount because it will refresh every pages so we force refresh the first one
-        if (isLive) {
-            await fetchPreviousPage({ cancelRefetch: true });
-        }
-    });
-
-    // --- Table Display
-    const table = useReactTable({
-        data: flatData,
-        columns: columns,
-        getCoreRowModel: getCoreRowModel()
-    });
-
-    // auto compute headers width
-    const headers = table.getFlatHeaders();
-    useLayoutEffect(() => {
-        if (tableContainerRef.current) {
-            const initialColumnSizing = calculateTableSizing(headers, tableContainerRef.current?.clientWidth);
-            table.setColumnSizing(initialColumnSizing);
-        }
-    }, [headers]);
-
-    useDebounce(
-        () => {
-            setDebouncedSearch(search);
-        },
-        250,
-        [search]
-    );
-
-    // --- Infinite scroll
-    const totalFetched = flatData.length;
-    const fetchMoreOnBottomReached = useCallback(
-        (containerRefElement?: HTMLDivElement | null) => {
-            if (!containerRefElement) {
-                return;
-            }
-
-            const { scrollHeight, scrollTop, clientHeight } = containerRefElement;
-            // once the user has scrolled within 200px of the bottom of the table, fetch more data if we can
-            if (scrollHeight - scrollTop - clientHeight < 10 && !isFetching && !isLoading && totalFetched < totalMessages) {
-                void fetchNextPage({ cancelRefetch: false });
-            }
-            if (scrollTop === 0 && isLive && !isScrollTop) {
-                setIsScrollTop(true);
-            } else if (scrollTop !== 0 && isScrollTop) {
-                setIsScrollTop(false);
-            }
-        },
-        [fetchNextPage, isLoading, isFetching, totalFetched, totalMessages, isLive, isScrollTop]
-    );
+    // Kept across level switches, so the counts don't blank out while the new level loads
+    const [levelCounts, setLevelCounts] = useState<Record<LogLevel, number>>();
     useEffect(() => {
-        fetchMoreOnBottomReached(tableContainerRef.current);
-    }, [fetchMoreOnBottomReached]);
+        if (newestPage?.levelCounts) {
+            setLevelCounts(newestPage.levelCounts);
+        }
+    }, [newestPage]);
 
-    const earliestToLatestPeriod = useMemo(() => {
-        if (period || !flatData.length) {
+    const hasMore = messages.length < total;
+    const allLoaded = Boolean(data) && !hasMore;
+
+    const fetchNewLines = () => {
+        if (order === 'desc') {
+            void fetchPreviousPage({ cancelRefetch: false });
+        } else if (allLoaded) {
+            void fetchNextPage({ cancelRefetch: false });
+        }
+    };
+    const pageVisible = usePageVisible(() => {
+        if (isLive) {
+            fetchNewLines();
+        }
+    });
+    useInterval(fetchNewLines, isLive && pageVisible ? 5000 : null);
+
+    const listRef = useRef<HTMLTableSectionElement>(null);
+    const { scrollParent, offsetTop } = useScrollParent(listRef);
+    const sentinelRef = useInfiniteScroll({ hasNextPage: hasMore, isFetchingNextPage, fetchNextPage: () => fetchNextPage({ cancelRefetch: false }) });
+
+    const rowVirtualizer = useVirtualizer({
+        count: messages.length,
+        getScrollElement: () => scrollParent,
+        estimateSize: () => ROW_HEIGHT_PX,
+        getItemKey: (index) => messages[index]?.id ?? index,
+        overscan: 10,
+        scrollMargin: offsetTop
+    });
+
+    const pinnedToBottom = useRef(false);
+    useEffect(() => {
+        if (!scrollParent) {
             return;
         }
-
-        const { earliest, latest } = flatData.reduce(
-            (acc, curr) => {
-                return {
-                    earliest: new Date(acc.earliest.createdAt) < new Date(curr.createdAt) ? acc.earliest : curr,
-                    latest: new Date(acc.latest.createdAt) > new Date(curr.createdAt) ? acc.latest : curr
-                };
-            },
-            { earliest: flatData[0], latest: flatData[0] }
-        );
-
-        return {
-            from: new Date(earliest.createdAt),
-            to: addMinutes(new Date(latest.createdAt), 1)
+        const onScroll = () => {
+            pinnedToBottom.current = scrollParent.scrollHeight - scrollParent.scrollTop - scrollParent.clientHeight < 8;
         };
-    }, [flatData, period]);
+        scrollParent.addEventListener('scroll', onScroll, { passive: true });
+        return () => scrollParent.removeEventListener('scroll', onScroll);
+    }, [scrollParent]);
+    const lineCount = messages.length;
+    useLayoutEffect(() => {
+        if (order === 'asc' && isLive && pinnedToBottom.current && scrollParent) {
+            scrollParent.scrollTop = scrollParent.scrollHeight;
+        }
+    }, [lineCount, order, isLive, scrollParent]);
 
-    return (
-        <div className="grow-0 overflow-hidden flex flex-col gap-4">
-            <div className="flex justify-between items-center">
-                <h4 className="font-semibold text-sm flex items-center gap-2">Logs {(isLoading || isFetching) && <Spinner />}</h4>
-                <div className="flex gap-2 text-text-strong text-xs">
-                    <div>
-                        {totalHumanReadable} {totalMessages > 1 ? 'logs' : 'log'} found
-                    </div>
-                    {operation.operation.type === 'sync' && operation.operation.action === 'run' && (
-                        <div>
-                            <ConditionalTooltip
-                                condition={true}
-                                content={
-                                    <>
-                                        Successfull HTTP logs are sampled to 10% to reduce noise.
-                                        <br /> Other logs are not sampled
-                                    </>
-                                }
-                            >
-                                (sampling is on)
-                            </ConditionalTooltip>
-                        </div>
-                    )}
-                </div>
-            </div>
-            <header className="flex gap-2 items-center">
-                <InputGroup className="grow">
-                    <InputGroupAddon>
-                        <Search />
-                    </InputGroupAddon>
-                    <InputGroupInput value={search} placeholder="Search logs..." onChange={(e) => setSearch(e.target.value)} />
-                    {search && (
-                        <InputGroupAddon align="inline-end">
-                            <InputGroupButton
-                                label="Clear search"
-                                variant={'ghost'}
-                                size={'icon-xs'}
-                                onClick={() => {
-                                    setDebouncedSearch('');
-                                    setSearch('');
-                                }}
-                            >
-                                <X />
-                            </InputGroupButton>
-                        </InputGroupAddon>
-                    )}
-                </InputGroup>
-                <div className="border border-transparent">
-                    <PeriodSelector
-                        period={period}
-                        isLive={isLive}
-                        onChange={setPeriod}
-                        presets={[fullPeriod]}
-                        defaultPreset={fullPeriod}
-                        customPeriodExample={earliestToLatestPeriod}
-                    />
-                </div>
-            </header>
-            <div
-                style={{ height: '100%', overflowY: 'auto', overflowX: 'hidden', position: 'relative' }}
-                ref={tableContainerRef}
-                onScroll={(e) => fetchMoreOnBottomReached(e.currentTarget)}
-            >
-                <table className="grid w-full caption-bottom text-s border-separate border-spacing-0 text-text-strong">
-                    <thead className="grid sticky top-0 z-10 bg-surface-page">
-                        {table.getHeaderGroups().map((headerGroup) => (
-                            <tr key={headerGroup.id} className="flex w-full">
-                                {headerGroup.headers.map((header) => {
-                                    return (
-                                        <th
-                                            key={header.id}
-                                            className="flex bg-surface-page px-4 py-2 pt-1.5 text-s text-left align-middle font-semibold"
-                                            style={{
-                                                width: header.getSize() ? header.getSize() : 'auto'
-                                            }}
-                                        >
-                                            {header.isPlaceholder ? null : flexRender(header.column.columnDef.header, header.getContext())}
-                                        </th>
-                                    );
-                                })}
-                            </tr>
-                        ))}
-                    </thead>
-
-                    {flatData.length > 0 && <TableBody table={table} tableContainerRef={tableContainerRef} onSelectMessage={setMessage} />}
-
-                    {isLoading && (
-                        <tbody>
-                            <tr>
-                                {table.getAllColumns().map((col, i) => {
-                                    return (
-                                        <td key={i} className="px-3 py-2.5">
-                                            <Skeleton style={{ width: col.getSize() ? col.getSize() - 20 : 'auto' }} />
-                                        </td>
-                                    );
-                                })}
-                            </tr>
-                        </tbody>
-                    )}
-
-                    {!isFetching && flatData.length <= 0 && (
-                        <tbody className="h-10">
-                            <tr className="hover:bg-transparent flex absolute w-full">
-                                <td colSpan={columns.length} className="text-center p-0 pt-4 w-full">
-                                    <div className="text-text-muted">No results.</div>
-                                </td>
-                            </tr>
-                        </tbody>
-                    )}
-                </table>
-            </div>
-
-            <Sheet open={Boolean(message)} onOpenChange={() => setMessage(undefined)}>
-                <SheetContent
-                    side="right"
-                    hideCloseButton
-                    className="w-[834px] max-w-none sm:max-w-none p-0 bg-surface-page text-text-strong border-l-border-muted"
-                >
-                    <SheetTitle className="sr-only">Message Details</SheetTitle>
-                    <div className="relative h-full select-text">
-                        <div className="absolute top-[26px] left-4">
-                            <SheetClose
-                                title="Close"
-                                className="w-10 h-10 flex items-center justify-center text-text-muted hover:text-text-strong focus:text-text-strong"
-                            >
-                                <ArrowLeft strokeWidth={1} size={24} />
-                            </SheetClose>
-                        </div>
-                        {message && <ShowMessage message={message} />}
-                    </div>
-                </SheetContent>
-            </Sheet>
-        </div>
+    const toggledId = useRef<string | null>(null);
+    // By default the virtualizer shifts the scroll by a resized row's change in height, which would move the line just toggled out of view.
+    rowVirtualizer.shouldAdjustScrollPositionOnItemSizeChange = (item, _delta, instance) =>
+        item.key !== toggledId.current && item.start < (instance.scrollOffset ?? 0);
+    const onToggle = useCallback(
+        (id: string) => {
+            toggledId.current = id;
+            setOpenId(openId === id ? null : id);
+            window.setTimeout(() => {
+                if (toggledId.current === id) {
+                    toggledId.current = null;
+                }
+            }, 500);
+        },
+        [openId]
     );
-};
+    const totalSize = rowVirtualizer.getTotalSize();
+    // Reruns on totalSize: the panel can't scroll to the line's end until the virtualizer measures it.
+    useLayoutEffect(() => {
+        const row = toggledId.current ? listRef.current?.querySelector(`[data-log-id="${CSS.escape(toggledId.current)}"]`) : null;
+        if (!row || !scrollParent) {
+            return;
+        }
+        const rowRect = row.getBoundingClientRect();
+        const viewRect = scrollParent.getBoundingClientRect();
+        // Where the column header sticks, not where it is now: before the panel scrolls, it sits lower.
+        const header = listRef.current?.previousElementSibling;
+        const visibleTop = header instanceof HTMLElement ? viewRect.top + parseFloat(getComputedStyle(header).top) + header.offsetHeight : viewRect.top;
+        if (openId !== toggledId.current) {
+            if (rowRect.top < visibleTop) {
+                scrollParent.scrollTop -= visibleTop - rowRect.top;
+            }
+            return;
+        }
+        const overflow = rowRect.bottom - viewRect.bottom;
+        if (overflow > 0) {
+            scrollParent.scrollTop += Math.max(0, Math.min(overflow, rowRect.top - visibleTop));
+        }
+    }, [openId, totalSize, scrollParent]);
 
-const TableBody: React.FC<{
-    table: ReactTable<MessageRow>;
-    tableContainerRef: React.RefObject<HTMLDivElement>;
-    onSelectMessage: (msg: MessageRow) => void;
-}> = ({ table, tableContainerRef, onSelectMessage }) => {
-    const { rows } = table.getRowModel();
-
-    // Important: Keep the row virtualizer in the lowest component possible to avoid unnecessary re-renders.
-    const rowVirtualizer = useVirtualizer<HTMLDivElement, HTMLTableRowElement>({
-        count: rows.length,
-        estimateSize: () => 41,
-        getScrollElement: () => tableContainerRef.current,
-        // Measure dynamic row height, except in firefox because it measures table border height incorrectly
-        measureElement:
-            typeof window !== 'undefined' && navigator.userAgent.indexOf('Firefox') === -1 ? (element) => element?.getBoundingClientRect().height : undefined,
-        overscan: 5
-    });
+    const filtered = Boolean(debouncedSearch) || level !== 'all';
 
     return (
-        <tbody className="grid relative" style={{ height: `${rowVirtualizer.getTotalSize()}px` }}>
-            {rowVirtualizer.getVirtualItems().map((virtualRow) => {
-                const row = rows[virtualRow.index];
-                return <LogRow key={row.original.id} row={row} virtualRow={virtualRow} rowVirtualizer={rowVirtualizer} onSelectMessage={onSelectMessage} />;
-            })}
-        </tbody>
+        <section className="flex flex-col gap-2 [--table-sticky-top:calc(var(--panel-header-height,0px)+var(--logs-toolbar-height,0px))]">
+            <div className="flex min-h-7 items-center gap-2">
+                <h3 className="type-label-md text-text-strong">Logs</h3>
+                {data && (
+                    <span className="type-text-regular-sm text-text-muted">
+                        {formatQuantity(total)} {total === 1 ? 'log' : 'logs'}
+                    </span>
+                )}
+                {operation.operation.type === 'sync' && operation.operation.action === 'run' && (
+                    <span className="flex items-center type-text-regular-sm text-text-muted">
+                        <InfoTooltip size="sm">
+                            Only some successful HTTP calls are stored for sync runs. Errors, warnings and other lines are always stored.
+                        </InfoTooltip>
+                        Sampling is on
+                    </span>
+                )}
+            </div>
+
+            <div ref={toolbarRef} className="sticky top-[var(--panel-header-height,0px)] z-10 -my-2 flex flex-wrap items-center gap-2 bg-surface-panel py-2">
+                <div className="min-w-48 flex-1">
+                    <InputGroup>
+                        <InputGroupAddon>
+                            <Search />
+                        </InputGroupAddon>
+                        <InputGroupInput value={search ?? ''} placeholder="Search logs…" onChange={(e) => setSearch(e.target.value)} />
+                        {search && (
+                            <InputGroupAddon align="inline-end">
+                                <InputGroupButton
+                                    label="Clear search"
+                                    variant="ghost"
+                                    size="icon-xs"
+                                    onClick={() => {
+                                        setDebouncedSearch('');
+                                        setSearch('');
+                                    }}
+                                >
+                                    <X />
+                                </InputGroupButton>
+                            </InputGroupAddon>
+                        )}
+                    </InputGroup>
+                </div>
+                <SegmentedControl
+                    aria-label="Level"
+                    value={level}
+                    onValueChange={(value) => {
+                        setOpenId(null);
+                        setLevel(levelOptions.find((option) => option.value === value)?.value ?? 'all');
+                    }}
+                >
+                    {levelOptions.map((option) => (
+                        <SegmentedControlItem
+                            key={option.value}
+                            value={option.value}
+                            count={levelCounts ? formatQuantity(levelCount(levelCounts, option.value)) : undefined}
+                            disabled={!isLive && option.value !== 'all' && option.value !== level && levelCounts?.[option.value] === 0}
+                        >
+                            {option.label}
+                        </SegmentedControlItem>
+                    ))}
+                </SegmentedControl>
+            </div>
+
+            <Table variant="bordered" columns={LOG_COLUMNS} role="treegrid" aria-label="Logs">
+                <TableHeader ref={headerRef} sticky>
+                    <TableRow>
+                        <TableHead>
+                            <TableSortButton
+                                label="Timestamp"
+                                direction={order}
+                                directionLabels={{ asc: 'oldest first', desc: 'newest first' }}
+                                onClick={() => {
+                                    setOpenId(null);
+                                    setOrder(order === 'asc' ? 'desc' : 'asc');
+                                }}
+                            />
+                        </TableHead>
+                        <TableHead>Level</TableHead>
+                        <TableHead>Message</TableHead>
+                        <TableHead align="end">Duration</TableHead>
+                    </TableRow>
+                </TableHeader>
+
+                <TableBody ref={listRef} data-owns-arrow-keys height={rowVirtualizer.getTotalSize()}>
+                    {rowVirtualizer.getVirtualItems().map((item) => {
+                        const message = messages[item.index];
+                        if (!message) {
+                            return null;
+                        }
+                        return (
+                            <LogRow
+                                key={item.key}
+                                ref={rowVirtualizer.measureElement}
+                                data-index={item.index}
+                                data-log-id={message.id}
+                                offset={item.start - rowVirtualizer.options.scrollMargin}
+                                message={message}
+                                functionName={operation.syncConfigName}
+                                open={openId === message.id}
+                                onToggle={() => onToggle(message.id)}
+                            />
+                        );
+                    })}
+                </TableBody>
+
+                {messages.length === 0 && (
+                    <TableBody>
+                        {isLoading && (
+                            <TableRow>
+                                <TableCell>
+                                    <Skeleton className="w-20" />
+                                </TableCell>
+                                <TableCell>
+                                    <Skeleton className="w-10" />
+                                </TableCell>
+                                <TableCell>
+                                    <Skeleton className="w-48" />
+                                </TableCell>
+                                <TableCell />
+                            </TableRow>
+                        )}
+                        {!isFetching && isError && (
+                            <TableRow>
+                                <TableCell fullWidth>
+                                    <EmptyState
+                                        className="py-10"
+                                        icon={<CircleAlert />}
+                                        title="Couldn't load the logs"
+                                        description="Something went wrong while loading them. Try again in a moment."
+                                        actions={
+                                            <Button variant="outline" size="sm" onClick={() => void refetch()}>
+                                                <RotateCcw />
+                                                Try again
+                                            </Button>
+                                        }
+                                    />
+                                </TableCell>
+                            </TableRow>
+                        )}
+                        {!isLoading && !isError && (
+                            <TableRow>
+                                <TableCell fullWidth>
+                                    <p className="py-2 type-text-regular-sm text-text-muted">{filtered ? 'No logs match' : 'No logs'}</p>
+                                </TableCell>
+                            </TableRow>
+                        )}
+                    </TableBody>
+                )}
+            </Table>
+            {hasMore && <div ref={sentinelRef} className="h-px" />}
+        </section>
     );
 };

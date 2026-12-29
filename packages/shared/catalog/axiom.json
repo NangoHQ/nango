@@ -89,7 +89,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/axiom/syncs/sync-annotations/cbf3d09d6bf1b87627846ec305e93432cc871eb4d1e602b4f248ffb40415cf41.cjs",
+                "ts": "templates-zero/axiom/syncs/sync-annotations/cbf3d09d6bf1b87627846ec305e93432cc871eb4d1e602b4f248ffb40415cf41.ts"
+            }
         },
         {
             "type": "sync",
@@ -265,7 +269,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/axiom/syncs/sync-api-tokens/1fa814b0d67fc522c82138e3e54991f07fe691cf5459ef5b30004ce06495e50c.cjs",
+                "ts": "templates-zero/axiom/syncs/sync-api-tokens/1fa814b0d67fc522c82138e3e54991f07fe691cf5459ef5b30004ce06495e50c.ts"
+            }
         },
         {
             "type": "sync",
@@ -483,7 +491,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/axiom/syncs/sync-dashboards/0d1415b8cc0e6c0558d204ef21f1c037cc30106cf644796eff0d7666dc3be146.cjs",
+                "ts": "templates-zero/axiom/syncs/sync-dashboards/0d1415b8cc0e6c0558d204ef21f1c037cc30106cf644796eff0d7666dc3be146.ts"
+            }
         },
         {
             "type": "sync",
@@ -575,7 +587,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/axiom/syncs/sync-dataset-fields/22b9811ed21fbc7b6513af81e2efca1f73be51c0079748c66b3ae87050c4ccc0.cjs",
+                "ts": "templates-zero/axiom/syncs/sync-dataset-fields/22b9811ed21fbc7b6513af81e2efca1f73be51c0079748c66b3ae87050c4ccc0.ts"
+            }
         },
         {
             "type": "sync",
@@ -650,7 +666,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/axiom/syncs/sync-dataset-map-fields/b9540a20cdd87d3d792bd22ce605e824df7179b1def985a72ec199a41fd2442a.cjs",
+                "ts": "templates-zero/axiom/syncs/sync-dataset-map-fields/b9540a20cdd87d3d792bd22ce605e824df7179b1def985a72ec199a41fd2442a.ts"
+            }
         },
         {
             "type": "sync",
@@ -711,7 +731,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/axiom/syncs/sync-datasets/01ca1d9c2879531f2d09ebfe59648abac87e351a0336701e14eb1bcc9feb5500.cjs",
+                "ts": "templates-zero/axiom/syncs/sync-datasets/01ca1d9c2879531f2d09ebfe59648abac87e351a0336701e14eb1bcc9feb5500.ts"
+            }
         },
         {
             "type": "sync",
@@ -781,7 +805,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/axiom/syncs/sync-groups/d077a7171f255a17cac270570c60f59ceb31d5d3b3c12b86e606bcb7ed069c85.cjs",
+                "ts": "templates-zero/axiom/syncs/sync-groups/d077a7171f255a17cac270570c60f59ceb31d5d3b3c12b86e606bcb7ed069c85.ts"
+            }
         },
         {
             "type": "sync",
@@ -874,7 +902,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/axiom/syncs/sync-metrics/2003fb2a5f497636c44921d6e89de7ee876f87aa4175a1d9211686cd78f5bffc.cjs",
+                "ts": "templates-zero/axiom/syncs/sync-metrics/2003fb2a5f497636c44921d6e89de7ee876f87aa4175a1d9211686cd78f5bffc.ts"
+            }
         },
         {
             "type": "sync",
@@ -1104,7 +1136,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/axiom/syncs/sync-monitors/b328f53871666ad42e7925e9aa914826a8e598fc7922c011fbbb480538badbf1.cjs",
+                "ts": "templates-zero/axiom/syncs/sync-monitors/b328f53871666ad42e7925e9aa914826a8e598fc7922c011fbbb480538badbf1.ts"
+            }
         },
         {
             "type": "sync",
@@ -1259,7 +1295,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/axiom/syncs/sync-notifiers/495436bccbd502fcae990b17e729c5124bce860806dc5b96fdad1fc8dbb22e2b.cjs",
+                "ts": "templates-zero/axiom/syncs/sync-notifiers/495436bccbd502fcae990b17e729c5124bce860806dc5b96fdad1fc8dbb22e2b.ts"
+            }
         },
         {
             "type": "sync",
@@ -1476,7 +1516,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/axiom/syncs/sync-organizations/d8b460281e2ccf13cc3f6d7efc472d21dbf214b00ecc683c5e466335d9d52973.cjs",
+                "ts": "templates-zero/axiom/syncs/sync-organizations/d8b460281e2ccf13cc3f6d7efc472d21dbf214b00ecc683c5e466335d9d52973.ts"
+            }
         },
         {
             "type": "sync",
@@ -1576,7 +1620,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/axiom/syncs/sync-roles/de362c807e167ab7ec96cac2b689c6922f90abf58c29c946fb6ad136dac98b48.cjs",
+                "ts": "templates-zero/axiom/syncs/sync-roles/de362c807e167ab7ec96cac2b689c6922f90abf58c29c946fb6ad136dac98b48.ts"
+            }
         },
         {
             "type": "sync",
@@ -1803,7 +1851,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/axiom/syncs/sync-saved-queries/c35ee9deca88121f8354d854b7a934bc9d4d6ab4d8ff99c99dbaabe8f18eca53.cjs",
+                "ts": "templates-zero/axiom/syncs/sync-saved-queries/c35ee9deca88121f8354d854b7a934bc9d4d6ab4d8ff99c99dbaabe8f18eca53.ts"
+            }
         },
         {
             "type": "sync",
@@ -1874,7 +1926,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/axiom/syncs/sync-users/cde0c8ac3ad60ad2dd8693673134db09ab9d2099a7dc161e42d5c01c46da106d.cjs",
+                "ts": "templates-zero/axiom/syncs/sync-users/cde0c8ac3ad60ad2dd8693673134db09ab9d2099a7dc161e42d5c01c46da106d.ts"
+            }
         },
         {
             "type": "sync",
@@ -1945,7 +2001,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/axiom/syncs/sync-views/58854d7a65db48392ab7b5168bc123c2d4044fb8a90ef13f3913a91b3edcd0d9.cjs",
+                "ts": "templates-zero/axiom/syncs/sync-views/58854d7a65db48392ab7b5168bc123c2d4044fb8a90ef13f3913a91b3edcd0d9.ts"
+            }
         },
         {
             "type": "sync",
@@ -2029,7 +2089,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/axiom/syncs/sync-virtual-fields/3b290b9d5590c9444f149ecb1cf3876e14b9ab15b5a21dc922ae06a8bb0e9485.cjs",
+                "ts": "templates-zero/axiom/syncs/sync-virtual-fields/3b290b9d5590c9444f149ecb1cf3876e14b9ab15b5a21dc922ae06a8bb0e9485.ts"
+            }
         }
     ],
     "onEventScripts": {

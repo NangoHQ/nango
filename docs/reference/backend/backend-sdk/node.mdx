@@ -393,7 +393,7 @@ Create a reconnect session for a given `connection_id`.
 You can pass `tags` to update connection attribution during reconnection.
 Use this method when a user needs to input new credentials or to manually refresh token.
 
-<Info>This method is only compatible with `connection_id` created with a session token.</Info>
+<Info>This method works with any existing connection, including ones imported through the API.</Info>
 
 ```js
 const { data } = await nango.createReconnectSession({
@@ -2096,7 +2096,9 @@ const result = await nango.callTool(
 | --- | --- |
 | `{ connectionId, name }` | Connection ID and tool name. |
 | `{ input? }` | Tool input. Send `{}` for a tool that takes no input. |
-| `headers?` | Optional `{ 'provider-config-key': integrationId }`; required when multiple integrations share the connection ID. |
+| `headers?` | Optional `{ 'provider-config-key': integrationId }`; required when multiple integrations share the connection ID. Optional `{ 'nango-dedup-key': key }` to run the tool at most once per key within 24 hours. |
+
+With `nango-dedup-key`, another call with the same key does not run the tool. It fails with a 409 once the first call has ended. `getDedupKeyOriginalCall(err)` returns the first call's result from that error, or `null` for any other error. See [Avoid duplicate tool calls](/guides/tools/overview#avoid-duplicate-tool-calls).
 
 Use a Nango Environment API key with `environment:tools:call`.
 

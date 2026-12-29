@@ -1,5 +1,7 @@
 import { ChevronDown } from 'lucide-react';
 
+import { Badge } from '@nangohq/design-system';
+
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/Collapsible';
 import { Skeleton } from '@/components/ui/Skeleton';
 import { formatMetricPair, formatMetricUsage, formatMetricUsageExact, getUsageState, getUsageStateTextColor } from '@/utils/usage';
@@ -33,6 +35,7 @@ export const usageRowCells = 'col-span-full grid grid-cols-subgrid';
 interface UsageRowProps {
     metric: UsageMetric;
     label: string;
+    isNew?: boolean | undefined;
     /** Current-period usage. For Free, the live gauge (plans/usage) against the plan cap; for paid,
      *  the billing series total (there's no cap to gauge against). */
     usage: number;
@@ -63,6 +66,7 @@ interface UsageRowProps {
 export const UsageRow: React.FC<UsageRowProps> = ({
     metric,
     label,
+    isNew,
     usage,
     limit,
     capsLoading,
@@ -97,8 +101,9 @@ export const UsageRow: React.FC<UsageRowProps> = ({
                     'group items-center text-left py-4 px-6 transition-colors data-[state=closed]:hover:bg-surface-panel data-[state=open]:border-b data-[state=open]:border-border-muted'
                 )}
             >
-                <div className="flex flex-col min-w-0">
-                    <span className="text-text-default type-text-regular-sm truncate">{label}</span>
+                <div className="flex items-center gap-2 min-w-0">
+                    <span className="text-text-default type-text-regular-sm truncate min-w-0">{label}</span>
+                    {isNew && <Badge variant="brand">New</Badge>}
                 </div>
                 {variant === 'usage' ? (
                     <div />

@@ -1,5 +1,7 @@
 import * as z from 'zod';
 
+import { isInternalAccount } from '@nangohq/shared';
+
 import { envs } from '../env.js';
 
 import type { SignupAdvertising } from '@nangohq/types';
@@ -16,21 +18,16 @@ const choice = z
         lgpd: z.boolean().nullable(),
         ccpa: z.boolean().nullable(),
         observedAt: z.number().int().positive(),
-        fbclidAt: z.number().int().positive().optional(),
-        opprefAt: z.number().int().positive().optional(),
-        fbclid: z
-            .string()
-            .min(1)
-            .max(512)
-            .regex(/^[A-Za-z0-9_-]+$/)
-            .optional(),
-        oppref: z
-            .string()
-            .min(1)
-            .max(512)
-            .regex(/^[\x21-\x7e]+$/)
-            .optional()
+        // Optional click payloads are validated independently below. Future fields must not drop other networks.
+        fbclid: z.unknown().optional(),
+        fbclidAt: z.unknown().optional(),
+        oppref: z.unknown().optional(),
+        opprefAt: z.unknown().optional(),
+        google: z.unknown().optional()
     })
+    .strip();
+const googleClick = z
+    .object({ clickType: z.enum(['gclid', 'gbraid', 'wbraid']), clickId: z.string().regex(/^[A-Za-z0-9_-]{1,512}$/), clickAt: z.number().int().positive() })
     .strict();
 
 /** Browser-reported choice, not verified CMP evidence. Invalid optional data never blocks signup. */
@@ -42,24 +39,31 @@ export function parseSignupAdvertising(raw: unknown, now = Date.now()): SignupAd
         const c = parsed.data;
         if (c.method === 'implied' && !(c.gdpr === false && c.lgpd === false && typeof c.ccpa === 'boolean')) return;
         if (c.observedAt > now || now - c.observedAt >= MAX_AGE_MS) return;
-        const fresh = (at: number | undefined): at is number => at !== undefined && at <= c.observedAt && now - at < MAX_AGE_MS;
+        const fresh = (at: unknown): at is number =>
+            typeof at === 'number' && Number.isSafeInteger(at) && at > 0 && at <= c.observedAt && now - at < MAX_AGE_MS;
         const result: SignupAdvertising = {
             advertising_consent_method: c.method,
             advertising_consent_timestamp: new Date(c.observedAt).toISOString()
         };
-        if (c.fbclid && fresh(c.fbclidAt)) result.advertising_fbc = `fb.1.${c.fbclidAt}.${c.fbclid}`;
-        if (c.oppref && fresh(c.opprefAt)) {
+        if (typeof c.fbclid === 'string' && /^[A-Za-z0-9_-]{1,512}$/.test(c.fbclid) && fresh(c.fbclidAt))
+            result.advertising_fbc = `fb.1.${c.fbclidAt}.${c.fbclid}`;
+        if (typeof c.oppref === 'string' && /^[\x21-\x7e]{1,512}$/.test(c.oppref) && fresh(c.opprefAt)) {
             result.advertising_oppref = c.oppref;
             result.advertising_oppref_click_timestamp = new Date(c.opprefAt).toISOString();
         }
-        return result.advertising_fbc || result.advertising_oppref ? result : undefined;
+        const click = googleClick.safeParse(c.google);
+        if (click.success && fresh(click.data.clickAt)) {
+            result.advertising_google_click_type = click.data.clickType;
+            result.advertising_google_click_id = click.data.clickId;
+            result.advertising_google_click_timestamp = new Date(click.data.clickAt).toISOString();
+        }
+        return result.advertising_fbc || result.advertising_oppref || result.advertising_google_click_id ? result : undefined;
     } catch {
         return;
     }
 }
 
 export function signupAdvertisingFromRequest(req: Pick<Request, 'cookies' | 'headers'>, email: string): SignupAdvertising | undefined {
-    if (!envs.SIGNUP_AD_CONTEXT_ENABLED || !envs.SIGNUP_AD_CONTEXT_COOKIE_NAME || req.headers['sec-gpc'] === '1' || email.toLowerCase().endsWith('@nango.dev'))
-        return;
+    if (!envs.SIGNUP_AD_CONTEXT_ENABLED || !envs.SIGNUP_AD_CONTEXT_COOKIE_NAME || req.headers['sec-gpc'] === '1' || isInternalAccount([{ email }])) return;
     return parseSignupAdvertising(req.cookies?.[envs.SIGNUP_AD_CONTEXT_COOKIE_NAME]);
 }

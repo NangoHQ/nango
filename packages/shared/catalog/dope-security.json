@@ -2264,7 +2264,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/dope-security/syncs/custom-categories/083597aa836e2614eaaa2b6464a46e8237aa2524e832d222e9ba7ed2e83f9b01.cjs",
+                "ts": "templates-zero/dope-security/syncs/custom-categories/083597aa836e2614eaaa2b6464a46e8237aa2524e832d222e9ba7ed2e83f9b01.ts"
+            }
         },
         {
             "type": "sync",
@@ -2378,7 +2382,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/dope-security/syncs/endpoints/5e8bd76623e22c04dc07df196cdb517814f9ccea59aefd9799924804774dfa9f.cjs",
+                "ts": "templates-zero/dope-security/syncs/endpoints/5e8bd76623e22c04dc07df196cdb517814f9ccea59aefd9799924804774dfa9f.ts"
+            }
         },
         {
             "type": "sync",
@@ -2436,7 +2444,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/dope-security/syncs/policies/92b3baf0f5eef04aa2dd6fe1824368dcb9195e82609d7f028de954d420b5d782.cjs",
+                "ts": "templates-zero/dope-security/syncs/policies/92b3baf0f5eef04aa2dd6fe1824368dcb9195e82609d7f028de954d420b5d782.ts"
+            }
         }
     ],
     "onEventScripts": {

@@ -1,5 +1,6 @@
 import { setTimeout } from 'node:timers/promises';
 
+import * as debounceKeys from '../../models/debounceKeys.js';
 import * as schedules from '../../models/schedules.js';
 import * as tasks from '../../models/tasks.js';
 import { logger } from '../../utils/logger.js';
@@ -59,6 +60,12 @@ export class CleaningDaemon extends SchedulerDaemon {
                     logger.error(deletedTasks.error);
                 } else if (deletedTasks.value.length > 0) {
                     logger.info(`Hard deleted ${deletedTasks.value.length} tasks`);
+                }
+                const deletedDebounceKeys = await debounceKeys.hardDeleteExpired(trx);
+                if (deletedDebounceKeys.isErr()) {
+                    logger.error(deletedDebounceKeys.error);
+                } else if (deletedDebounceKeys.value > 0) {
+                    logger.info(`Hard deleted ${deletedDebounceKeys.value} debounce keys`);
                 }
             } else {
                 await setTimeout(1000); // wait for 1s to prevent retrying too quickly

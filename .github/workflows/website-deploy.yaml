@@ -1,0 +1,49 @@
+name: Website Deploy
+
+on:
+    push:
+        branches:
+            - master
+        paths:
+            - packages/providers/providers.yaml
+            - packages/shared/catalog.json
+            - docs/api-integrations/*.mdx
+            - docs/api-integrations/*/how-to-register-your-own-*.mdx
+    workflow_dispatch:
+        inputs:
+            dry_run:
+                description: 'Only check that the app token can reach the website repo: no Sanity sync, no deploy'
+                required: false
+                default: true
+                type: boolean
+
+permissions:
+    contents: read
+
+jobs:
+    # The website lists providers from Sanity, so it must build after the sync. Drop this job once NAN-8557 lands.
+    sanity-sync:
+        if: ${{ !inputs.dry_run }}
+        uses: ./.github/workflows/sanity-sync.yaml
+        secrets: inherit
+
+    dispatch:
+        needs: sanity-sync
+        # Not only on success: the sync exits 1 on warnings after writing, and catalog.json changes don't depend on it.
+        if: ${{ !cancelled() }}
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/create-github-app-token@v2
+              id: app-token
+              with:
+                  app-id: ${{ secrets.GH_APP_PUSHER_ID }}
+                  private-key: ${{ secrets.GH_APP_PUSHER_PRIVATE_KEY }}
+                  owner: ${{ github.repository_owner }}
+                  repositories: website
+                  permission-contents: write
+
+            - name: Deploy the website
+              if: ${{ !inputs.dry_run }}
+              env:
+                  GH_TOKEN: ${{ steps.app-token.outputs.token }}
+              run: gh api "repos/${{ github.repository_owner }}/website/dispatches" -f event_type=nango-catalog-changed -f "client_payload[sha]=${GITHUB_SHA::9}"

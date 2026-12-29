@@ -5059,7 +5059,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/xero/syncs/accounts/fa09ff6050b5e59fad1f58979748936d936cace28c003b15c05675b082e009e1.cjs",
+                "ts": "templates-zero/xero/syncs/accounts/fa09ff6050b5e59fad1f58979748936d936cace28c003b15c05675b082e009e1.ts"
+            }
         },
         {
             "type": "sync",
@@ -5135,7 +5139,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/xero/syncs/bank-transactions/b2037177f87881a71959d63dd5d1cb845f954a719ffe129fc5a79d503250b622.cjs",
+                "ts": "templates-zero/xero/syncs/bank-transactions/b2037177f87881a71959d63dd5d1cb845f954a719ffe129fc5a79d503250b622.ts"
+            }
         },
         {
             "type": "sync",
@@ -5215,7 +5223,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/xero/syncs/contacts/675552b2e4f2e5e9e379c2311a6e4b570a84c6e684fb56d0abfb24eddbb815c4.cjs",
+                "ts": "templates-zero/xero/syncs/contacts/675552b2e4f2e5e9e379c2311a6e4b570a84c6e684fb56d0abfb24eddbb815c4.ts"
+            }
         },
         {
             "type": "sync",
@@ -5320,7 +5332,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/xero/syncs/credit-notes/1d11d01cd81ad26baddc91a6fb0202511da373e6222c77933124b11cb5cc4ef7.cjs",
+                "ts": "templates-zero/xero/syncs/credit-notes/1d11d01cd81ad26baddc91a6fb0202511da373e6222c77933124b11cb5cc4ef7.ts"
+            }
         },
         {
             "type": "sync",
@@ -5489,7 +5505,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/xero/syncs/general-ledger/7832d85a2da0e04781e6a070b2f45620c2f3f8baf50ca83a1247754c6d2a9782.cjs",
+                "ts": "templates-zero/xero/syncs/general-ledger/7832d85a2da0e04781e6a070b2f45620c2f3f8baf50ca83a1247754c6d2a9782.ts"
+            }
         },
         {
             "type": "sync",
@@ -5580,7 +5600,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/xero/syncs/invoices/74b5d3612788ad518e6fadafdecacf6484642ff8fb6f1248cdb932016af154af.cjs",
+                "ts": "templates-zero/xero/syncs/invoices/74b5d3612788ad518e6fadafdecacf6484642ff8fb6f1248cdb932016af154af.ts"
+            }
         },
         {
             "type": "sync",
@@ -5639,7 +5663,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/xero/syncs/items/fccef6d8be3f476031d847b0b7feba16876d52fb823d432fc637b62c1a141915.cjs",
+                "ts": "templates-zero/xero/syncs/items/fccef6d8be3f476031d847b0b7feba16876d52fb823d432fc637b62c1a141915.ts"
+            }
         },
         {
             "type": "sync",
@@ -5731,7 +5759,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/xero/syncs/organisations/e0ce59296a0cb3fb394672bae817344b721ad2e0271bd0cd16def2749cfb325f.cjs",
+                "ts": "templates-zero/xero/syncs/organisations/e0ce59296a0cb3fb394672bae817344b721ad2e0271bd0cd16def2749cfb325f.ts"
+            }
         },
         {
             "type": "sync",
@@ -5821,7 +5853,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/xero/syncs/payments/f18e48f72216b0357eaf56c0eaaf8b05699ce5781f975c37744a73ba16e031dc.cjs",
+                "ts": "templates-zero/xero/syncs/payments/f18e48f72216b0357eaf56c0eaaf8b05699ce5781f975c37744a73ba16e031dc.ts"
+            }
         },
         {
             "type": "sync",
@@ -5908,7 +5944,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/xero/syncs/purchase-orders/3324988ebcbce4dd481e9e04334e27d2670354c6506f1cdf9c9d3833e1be0c78.cjs",
+                "ts": "templates-zero/xero/syncs/purchase-orders/3324988ebcbce4dd481e9e04334e27d2670354c6506f1cdf9c9d3833e1be0c78.ts"
+            }
         }
     ],
     "onEventScripts": {

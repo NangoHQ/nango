@@ -1,6 +1,7 @@
 // This file is only used by scripts locally
 
-export type { ActionError, FunctionError, NangoActionBase as NangoAction, NangoSyncBase as NangoSync, ProxyConfiguration } from '@nangohq/runner-sdk';
+export type { ActionError, FunctionError } from '@nangohq/types';
+export type { NangoActionBase as NangoAction, NangoSyncBase as NangoSync, ProxyConfiguration } from '@nangohq/runner-sdk';
 
 export { scopes, createAction, createOnEvent, createSync, createTool } from '@nangohq/runner-sdk';
 export type {

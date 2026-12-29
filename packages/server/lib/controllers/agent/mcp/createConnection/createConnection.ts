@@ -6,6 +6,7 @@ import { trackAgentSessionToolCall } from '../../../../services/agentSessionAnal
 import { AGENT_SESSION_TAG_KEY, resolveSessionConnection } from '../../../../services/agentSessionConnections.service.js';
 import { createConnectionToolDefinition } from '../../../../services/agentSessionToolCatalog.service/index.js';
 import * as connectSessionService from '../../../../services/connectSession.service.js';
+import { publishToolCallUsage } from '../../../../services/toolCallUsage.service.js';
 import { PublicMcpError } from '../../../mcp/utils.js';
 import { connectionDeletedError } from '../sessionConnectionErrors.js';
 import { invalidArgumentsOf, makeAgentSessionMcpTool } from '../sessionTool.js';
@@ -99,6 +100,14 @@ export const createConnectionTool = makeAgentSessionMcpTool({
             }
 
             track();
+
+            publishToolCallUsage({
+                account,
+                environment,
+                toolName: 'nango_create_connection',
+                integrationId,
+                connectionId: ''
+            });
 
             return Ok({
                 guidance: `Give this link to the user and wait. They open it and authorise ${integration.provider}, which is something only they can do. Once they say they are done, call the tool you wanted and it will run on the ${existing ? 'reauthorised' : 'new'} connection.`,

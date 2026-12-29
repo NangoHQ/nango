@@ -72,7 +72,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/evaluagent/syncs/groups/f6e458ce3c38a82935cddf61f220a4284c800f3f618e6b56e336ae97a83ade54.cjs",
+                "ts": "templates-zero/evaluagent/syncs/groups/f6e458ce3c38a82935cddf61f220a4284c800f3f618e6b56e336ae97a83ade54.ts"
+            }
         },
         {
             "type": "sync",
@@ -128,7 +132,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/evaluagent/syncs/roles/e4532abbde282007e9639f7045dd1ebfa1594463772637f8f2140567675fb372.cjs",
+                "ts": "templates-zero/evaluagent/syncs/roles/e4532abbde282007e9639f7045dd1ebfa1594463772637f8f2140567675fb372.ts"
+            }
         },
         {
             "type": "sync",
@@ -208,7 +216,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/evaluagent/syncs/users/6ceb3ff2d11bf09de2098c208479236dc64605edd69f7a097b42b96b6411a505.cjs",
+                "ts": "templates-zero/evaluagent/syncs/users/6ceb3ff2d11bf09de2098c208479236dc64605edd69f7a097b42b96b6411a505.ts"
+            }
         }
     ],
     "onEventScripts": {

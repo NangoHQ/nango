@@ -3471,7 +3471,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/lever/syncs/opportunities/f421edb6783edfd76096b877e1d498e78108380b16793b8f7864c29a4c8a3b76.cjs",
+                "ts": "templates-zero/lever/syncs/opportunities/f421edb6783edfd76096b877e1d498e78108380b16793b8f7864c29a4c8a3b76.ts"
+            }
         },
         {
             "type": "sync",
@@ -3689,7 +3693,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/lever/syncs/opportunities-applications/65bed04a49f3dc0d6726fb2c87a9f9c91af7e1be0925c90384fc5a0aafdc7cb8.cjs",
+                "ts": "templates-zero/lever/syncs/opportunities-applications/65bed04a49f3dc0d6726fb2c87a9f9c91af7e1be0925c90384fc5a0aafdc7cb8.ts"
+            }
         },
         {
             "type": "sync",
@@ -3768,7 +3776,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/lever/syncs/opportunities-feedbacks/69e0d179d796d05db970678c3b7541d240f94bff66869147e5796194bb524e0f.cjs",
+                "ts": "templates-zero/lever/syncs/opportunities-feedbacks/69e0d179d796d05db970678c3b7541d240f94bff66869147e5796194bb524e0f.ts"
+            }
         },
         {
             "type": "sync",
@@ -3927,7 +3939,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/lever/syncs/opportunities-interviews/6042a45cc6429af7431648ba43d2a294516d2af21ecd19f9f4fcb3eb8592598d.cjs",
+                "ts": "templates-zero/lever/syncs/opportunities-interviews/6042a45cc6429af7431648ba43d2a294516d2af21ecd19f9f4fcb3eb8592598d.ts"
+            }
         },
         {
             "type": "sync",
@@ -3996,7 +4012,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/lever/syncs/opportunities-notes/9a8f874e92dc385cf25d1bbeac96312fc1b471ebf1e9789b768e3480ad081407.cjs",
+                "ts": "templates-zero/lever/syncs/opportunities-notes/9a8f874e92dc385cf25d1bbeac96312fc1b471ebf1e9789b768e3480ad081407.ts"
+            }
         },
         {
             "type": "sync",
@@ -4137,7 +4157,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/lever/syncs/opportunities-offers/073c2d2b37145bd545b870053f3ae17e3dbde118fa2fbc9208dbb3444f2acbda.cjs",
+                "ts": "templates-zero/lever/syncs/opportunities-offers/073c2d2b37145bd545b870053f3ae17e3dbde118fa2fbc9208dbb3444f2acbda.ts"
+            }
         },
         {
             "type": "sync",
@@ -4181,7 +4205,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/lever/syncs/archive-reasons/071a0021c9391fb683521c2bec54588d6283cfb6b928460c4f5213c16d1a7003.cjs",
+                "ts": "templates-zero/lever/syncs/archive-reasons/071a0021c9391fb683521c2bec54588d6283cfb6b928460c4f5213c16d1a7003.ts"
+            }
         },
         {
             "type": "sync",
@@ -4271,7 +4299,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/lever/syncs/feedback-templates/f45a7db4188d697d6ca1a42b5daba6144e806b6c45157da2d6797f61181be580.cjs",
+                "ts": "templates-zero/lever/syncs/feedback-templates/f45a7db4188d697d6ca1a42b5daba6144e806b6c45157da2d6797f61181be580.ts"
+            }
         },
         {
             "type": "sync",
@@ -4363,7 +4395,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/lever/syncs/opportunities-panels/31bb6eff23572bf457fb20b4c2e3052bc71077d18a8d22c3e2df750dd4dceb15.cjs",
+                "ts": "templates-zero/lever/syncs/opportunities-panels/31bb6eff23572bf457fb20b4c2e3052bc71077d18a8d22c3e2df750dd4dceb15.ts"
+            }
         },
         {
             "type": "sync",
@@ -4443,7 +4479,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/lever/syncs/opportunities-referrals/3e3fa23c1097120cfbec324b1ee740207550b817666e21156285a6f6e72f702e.cjs",
+                "ts": "templates-zero/lever/syncs/opportunities-referrals/3e3fa23c1097120cfbec324b1ee740207550b817666e21156285a6f6e72f702e.ts"
+            }
         },
         {
             "type": "sync",
@@ -4809,7 +4849,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/lever/syncs/postings/faed80a15833f31d9b57f7d5e14c1abbbf0639072e04239e71c7b2f28bfe249a.cjs",
+                "ts": "templates-zero/lever/syncs/postings/faed80a15833f31d9b57f7d5e14c1abbbf0639072e04239e71c7b2f28bfe249a.ts"
+            }
         },
         {
             "type": "sync",
@@ -4872,7 +4916,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/lever/syncs/postings-questions/33f6021eac9c0b9ec98874d53828932def305b44899820f865aa635838097744.cjs",
+                "ts": "templates-zero/lever/syncs/postings-questions/33f6021eac9c0b9ec98874d53828932def305b44899820f865aa635838097744.ts"
+            }
         },
         {
             "type": "sync",
@@ -5044,7 +5092,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/lever/syncs/requisitions/7c168902115d68c1197c32db1668fcdec29a9667c4a89ff8d474d86e2fe61f29.cjs",
+                "ts": "templates-zero/lever/syncs/requisitions/7c168902115d68c1197c32db1668fcdec29a9667c4a89ff8d474d86e2fe61f29.ts"
+            }
         },
         {
             "type": "sync",
@@ -5092,7 +5144,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/lever/syncs/sources/d8ea92569877ee1a93d7496a7b66e01e932fdd355c95b1700108e46509d67c2d.cjs",
+                "ts": "templates-zero/lever/syncs/sources/d8ea92569877ee1a93d7496a7b66e01e932fdd355c95b1700108e46509d67c2d.ts"
+            }
         },
         {
             "type": "sync",
@@ -5137,7 +5193,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/lever/syncs/stages/61662ad3b1efe2d44428b1d60a9e800169c1e5cfb6d9252a09842e64cd6d4abd.cjs",
+                "ts": "templates-zero/lever/syncs/stages/61662ad3b1efe2d44428b1d60a9e800169c1e5cfb6d9252a09842e64cd6d4abd.ts"
+            }
         },
         {
             "type": "sync",
@@ -5188,7 +5248,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/lever/syncs/tags/75a1b25a4d53753a28d07166a0d6e4df32315c6e624c0e4ec44fbbc634724961.cjs",
+                "ts": "templates-zero/lever/syncs/tags/75a1b25a4d53753a28d07166a0d6e4df32315c6e624c0e4ec44fbbc634724961.ts"
+            }
         },
         {
             "type": "sync",
@@ -5247,7 +5311,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/lever/syncs/webhooks/95b6713965d6215aee2d87d56bd123df9f7b9fca08624427db1057e776933bd4.cjs",
+                "ts": "templates-zero/lever/syncs/webhooks/95b6713965d6215aee2d87d56bd123df9f7b9fca08624427db1057e776933bd4.ts"
+            }
         }
     ],
     "onEventScripts": {

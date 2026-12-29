@@ -8,19 +8,23 @@ import {
     StreamableHTTPClientTransport,
     UnauthorizedError
 } from '@modelcontextprotocol/client';
+import { ListToolsResultSchema } from '@modelcontextprotocol/core';
+import axios from 'axios';
+import tracer from 'dd-trace';
 import { ZodError } from 'zod';
 
 import { getProvider } from '@nangohq/shared';
 import { Err, Ok } from '@nangohq/utils';
 
 import { completeProxyResponse } from './mcpProxy.service.js';
-import { MAX_MCP_PROXY_RESPONSE_SIZE_LABEL, ProxyResponseFormatError, readProxyResponseBody } from './mcpProxyResponse.js';
+import { MAX_MCP_PROXY_RESPONSE_BYTES, MAX_MCP_PROXY_RESPONSE_SIZE_LABEL, ProxyResponseFormatError, readProxyResponseBody } from './mcpProxyResponse.js';
 import proxyService from './proxy.service.js';
 
 import type { ProxyServiceError } from './proxy.service.js';
 import type { CallToolResult, FetchLike, Tool } from '@modelcontextprotocol/client';
 import type { DBEnvironment, DBPlan, DBTeam, HTTP_METHOD, OperationActor } from '@nangohq/types';
 import type { Result } from '@nangohq/utils';
+import type { Span } from 'dd-trace';
 
 const CLIENT_INFO = { name: 'nango-agent-session', version: '1.0.0' };
 
@@ -92,6 +96,95 @@ export interface RemoteMcpRun<T> {
 
 export function mcpEndpointOf(provider: string): string | undefined {
     return getProvider(provider)?.mcp_endpoint;
+}
+
+const HOUR_MS = 60 * 60_000;
+const PUBLIC_LIST_TTL_MS = HOUR_MS;
+const UNSUPPORTED_PROBE_TTL_MS = 6 * HOUR_MS;
+const TRANSIENT_PROBE_TTL_MS = 5 * 60_000;
+const UNSUPPORTED_STATUSES = new Set([401, 403, 404, 405]);
+
+type PublicProbe =
+    | { outcome: 'available'; tools: RemoteMcpTool[] }
+    | { outcome: 'unsupported' | 'http_error' | 'timeout' | 'network_error' | 'invalid_response' | 'paginated' | 'rpc_error'; tools?: never };
+
+// Only anonymous requests to fixed provider URLs can share a response.
+// Cache the in-flight request too, so concurrent session creations share one public listing.
+const publicLists = new Map<string, { expiresAt: number; probe: Promise<PublicProbe> }>();
+
+export async function listPublicRemoteTools(provider: string): Promise<RemoteMcpTool[] | undefined> {
+    const config = getProvider(provider);
+    if (!config?.proxy?.base_url || !config.mcp_endpoint) {
+        return undefined;
+    }
+
+    // Never interpolate connection settings or use a tenant-supplied server URL.
+    const url = config.proxy.base_url.replace(/\/$/, '') + config.mcp_endpoint;
+    if (!url.startsWith('https://') || url.includes('$')) {
+        return undefined;
+    }
+
+    const cached = publicLists.get(url);
+    if (cached && cached.expiresAt > Date.now()) {
+        return (await cached.probe).tools;
+    }
+
+    const entry = { expiresAt: Date.now() + TRANSIENT_PROBE_TTL_MS, probe: fetchPublicTools(provider, url) };
+    publicLists.set(url, entry);
+    const result = await entry.probe;
+    if (result.outcome === 'available') {
+        entry.expiresAt = Date.now() + PUBLIC_LIST_TTL_MS;
+    } else if (result.outcome === 'unsupported') {
+        entry.expiresAt = Date.now() + UNSUPPORTED_PROBE_TTL_MS;
+    }
+    return result.tools;
+}
+
+async function fetchPublicTools(provider: string, url: string): Promise<PublicProbe> {
+    return await tracer.trace<Promise<PublicProbe>>('server.agentSession.mcpPublicDiscovery', async (span: Span) => {
+        span.setTag('nango.provider', provider);
+        const result = await probePublicTools(url, span);
+        span.setTag('nango.outcome', result.outcome);
+        if (result.tools) {
+            span.setTag('nango.tool_count', result.tools.length);
+        }
+        return result;
+    });
+}
+
+async function probePublicTools(url: string, span: Span): Promise<PublicProbe> {
+    const signal = AbortSignal.timeout(2000);
+    try {
+        const { data, status } = await axios.post<{ jsonrpc: string; id: number; result: unknown; error?: unknown }>(
+            url,
+            { jsonrpc: '2.0', id: 1, method: 'tools/list', params: {} },
+            {
+                headers: { Accept: 'application/json, text/event-stream' },
+                maxRedirects: 0,
+                maxContentLength: MAX_MCP_PROXY_RESPONSE_BYTES,
+                validateStatus: () => true,
+                signal
+            }
+        );
+        span.setTag('http.status_code', status);
+        if (status < 200 || status >= 300) {
+            return { outcome: UNSUPPORTED_STATUSES.has(status) ? 'unsupported' : 'http_error' };
+        }
+        if (data?.jsonrpc !== '2.0' || data.id !== 1) {
+            return { outcome: 'invalid_response' };
+        }
+        if (data.error) {
+            return { outcome: 'rpc_error' };
+        }
+        const listed = ListToolsResultSchema.parse(data.result);
+        // Only expose complete, single-response catalogs.
+        return listed.nextCursor ? { outcome: 'paginated' } : { outcome: 'available', tools: listed.tools.map(toRemoteTool) };
+    } catch (err) {
+        if (signal.aborted || axios.isCancel(err)) {
+            return { outcome: 'timeout' };
+        }
+        return { outcome: axios.isAxiosError(err) ? 'network_error' : 'invalid_response' };
+    }
 }
 
 /**

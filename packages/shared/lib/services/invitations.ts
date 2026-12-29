@@ -3,8 +3,10 @@ import * as uuid from 'uuid';
 import db from '@nangohq/database';
 import { Err, isEnterprise, normalizeEmail, Ok } from '@nangohq/utils';
 
+import { roleColumnsForInsert } from './user.service.js';
+
 import type { Knex } from '@nangohq/database';
-import type { DBInvitation, Result } from '@nangohq/types';
+import type { DBInvitation, Result, UserRole } from '@nangohq/types';
 
 const INVITE_EMAIL_EXPIRATION = 7 * 24 * 60 * 60 * 1000;
 const UNIX_EPOCH = new Date(0);
@@ -23,7 +25,8 @@ export const enterpriseAdminInvite: DBInvitation = {
     accepted: true,
     created_at: UNIX_EPOCH,
     updated_at: UNIX_EPOCH,
-    role: 'administrator'
+    role: 'administrator',
+    environment_roles: null
 };
 
 export function isEnterpriseAdminInvitation(invitation: DBInvitation) {
@@ -61,7 +64,7 @@ export async function inviteEmail({
     name: string;
     accountId: number;
     invitedByUserId: number;
-    role: DBInvitation['role'];
+    role: UserRole;
     trx: Knex;
 }) {
     const token = uuid.v4();
@@ -76,7 +79,7 @@ export async function inviteEmail({
             invited_by: invitedByUserId,
             token,
             expires_at,
-            role
+            ...(roleColumnsForInsert(role) as Pick<DBInvitation, 'role' | 'environment_roles'>)
         })
         .returning('*');
 

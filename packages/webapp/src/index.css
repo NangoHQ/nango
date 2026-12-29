@@ -50,6 +50,20 @@
 
     --animate-accordion-down: accordion-down 0.2s ease-out;
     --animate-accordion-up: accordion-up 0.2s ease-out;
+    --animate-row-flash: row-flash 1.6s ease-out;
+    --animate-status-halo: status-halo 1.4s ease-in-out infinite;
+
+    @keyframes status-halo {
+        50% {
+            box-shadow: 0 0 0 3px color-mix(in srgb, var(--status-dot) 25%, transparent);
+        }
+    }
+
+    @keyframes row-flash {
+        from {
+            background-color: var(--color-status-info-bg);
+        }
+    }
 
     @keyframes accordion-down {
         from {
@@ -73,6 +87,29 @@
     @variant focus-visible {
         outline: none;
         box-shadow: var(--shadow-focus-outline-default);
+    }
+}
+
+/* A table cell covered by a TableRowLink. Its controls sit above the link and keep their clicks. Text stays below it, so clicking text opens the row. */
+@utility table-row-link-cell {
+    position: relative;
+
+    &
+        :is(
+            a:not([data-slot='table-row-link']),
+            button,
+            input,
+            select,
+            textarea,
+            label,
+            [role='button'],
+            [role='switch'],
+            [role='checkbox'],
+            [role='combobox'],
+            [data-state]
+        ) {
+        position: relative;
+        z-index: 1;
     }
 }
 
@@ -258,6 +295,17 @@
         overscroll-behavior: none;
     }
 
+    #main-content:focus,
+    #main-content h1:focus {
+        outline: none;
+    }
+
+    #main-content h1:focus-visible {
+        border-radius: var(--radius-ds-xs);
+        outline: 2px solid var(--color-focus-ring-default);
+        outline-offset: 2px;
+    }
+
     [data-theme='dark'] {
         color-scheme: dark;
     }
@@ -314,6 +362,6 @@
     background-color: var(--surface-code) !important;
 }
 
-.muted-code .mantine-Prism-code {
-    background-color: var(--surface-panel-muted) !important;
+.muted-code {
+    --surface-code: var(--surface-panel-muted);
 }

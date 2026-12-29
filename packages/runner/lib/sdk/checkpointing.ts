@@ -1,4 +1,4 @@
-import { validateCheckpoint } from '@nangohq/runner-sdk';
+import { validateCheckpoint } from '@nangohq/runner-sdk/host';
 
 import type { PersistClient } from '../clients/persist.js';
 import type { Checkpoint, CheckpointRange } from '@nangohq/types';

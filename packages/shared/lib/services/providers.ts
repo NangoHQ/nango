@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto';
 import { setTimeout } from 'node:timers/promises';
 
 import { updateProviderCache } from '@nangohq/providers';
-import { ENVS, getLogger, parseEnvs, withInternalTls } from '@nangohq/utils';
+import { ENVS, getLogger, metrics, parseEnvs, withInternalTls } from '@nangohq/utils';
 
 import { NangoError } from '../utils/error.js';
 
@@ -14,11 +14,14 @@ export { getProvider, getProviders } from '@nangohq/providers';
 const logger = getLogger('providers');
 const envs = parseEnvs(ENVS);
 
+const PROVIDERS_FETCH_TIMEOUT_MS = 5_000;
+
 let polling = false;
 let providersHash = '';
+let lastLoadAttemptAt: number | undefined;
 
-async function loadAndCacheProviders(providersUrl: string): Promise<void> {
-    const providersRaw = await fetchProvidersRaw(providersUrl);
+async function loadAndCacheProviders(providersUrl: string, timeoutMs?: number): Promise<void> {
+    const providersRaw = await fetchProvidersRaw(providersUrl, timeoutMs);
     providersHash = createHash('sha1').update(providersRaw).digest('hex');
 
     updateProviderCache(JSON.parse(providersRaw) as Record<string, Provider>);
@@ -32,7 +35,15 @@ export async function loadProviders(): Promise<void> {
     if (!providersUrl) {
         return;
     }
-    return loadAndCacheProviders(providersUrl);
+
+    // Lambda can't poll, so refresh at most once per interval, counting failed attempts too.
+    const now = Date.now();
+    if (lastLoadAttemptAt !== undefined && now - lastLoadAttemptAt < envs.PROVIDERS_RELOAD_INTERVAL) {
+        return;
+    }
+    lastLoadAttemptAt = now;
+
+    return loadAndCacheProviders(providersUrl, PROVIDERS_FETCH_TIMEOUT_MS);
 }
 
 // Monitors for changes to providers over HTTP. Returns a function to clean up
@@ -67,7 +78,7 @@ async function pollProviders(providersUrl: string) {
         await setTimeout(reloadInterval);
 
         try {
-            const providersRaw = await fetchProvidersRaw(providersUrl);
+            const providersRaw = await fetchProvidersRaw(providersUrl, PROVIDERS_FETCH_TIMEOUT_MS);
             const newProvidersHash = createHash('sha1').update(providersRaw).digest('hex');
 
             if (newProvidersHash !== providersHash) {
@@ -81,12 +92,20 @@ async function pollProviders(providersUrl: string) {
     }
 }
 
-async function fetchProvidersRaw(providersUrl: string): Promise<string> {
-    const response = await fetch(providersUrl, withInternalTls());
+async function fetchProvidersRaw(providersUrl: string, timeoutMs?: number): Promise<string> {
+    const startedAt = Date.now();
+    let success = false;
+    try {
+        const response = await fetch(providersUrl, withInternalTls(timeoutMs ? { signal: AbortSignal.timeout(timeoutMs) } : undefined));
 
-    if (!response.ok) {
-        throw new NangoError('providers_json_fetch_failed');
+        if (!response.ok) {
+            throw new NangoError('providers_json_fetch_failed');
+        }
+
+        const providersRaw = await response.text();
+        success = true;
+        return providersRaw;
+    } finally {
+        metrics.duration(metrics.Types.PROVIDERS_FETCH_DURATION_MS, Date.now() - startedAt, { success: String(success) });
     }
-
-    return await response.text();
 }

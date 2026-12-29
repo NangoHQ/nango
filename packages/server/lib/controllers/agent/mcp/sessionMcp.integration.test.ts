@@ -616,9 +616,29 @@ describe('/session/:sessionId/mcp', () => {
             vi.restoreAllMocks();
         });
 
+        it('finds public tools in a search-only session with no connections', async () => {
+            const { env, apiKey } = await seedTenant();
+            await seeders.createConfigSeed(env, 'calendar', 'google-calendar-mcp');
+            vi.spyOn(remoteMcpService, 'listPublicRemoteTools').mockResolvedValue([
+                { name: 'create_event', description: 'Create a calendar event.', inputSchema: { type: 'object', properties: {} } }
+            ]);
+            const { token, mcpPath } = await createSession(apiKey, {
+                tenant: { connections: { any: [{ tags: { tenant: 'unconnected' } }] } },
+                toolset: { calendar: '*' },
+                pinned_tools: {},
+                meta_tools: { nango_execute: false }
+            });
+            const search = searchResults(
+                await callTool({ token, mcpPath, name: 'nango_tool_search', args: { queries: ['create a calendar event'], goal: GOAL } })
+            );
+            expect(search.results[0]?.matches.map((match) => match.tool)).toContain('calendar__create_event');
+            expect(search.integrations['calendar']).toBe('not_connected');
+        });
+
         it('lists and finds its tools once it is connected', async () => {
             const { env, apiKey } = await seedTenant();
             await seeders.createConfigSeed(env, 'notion-mcp', 'notion-mcp');
+            vi.spyOn(remoteMcpService, 'listPublicRemoteTools').mockResolvedValue(undefined);
             const notionMcpTools = [
                 { name: 'notion-search', description: 'Search the Notion workspace.', inputSchema: { type: 'object', properties: {} } },
                 { name: 'notion-fetch', description: 'Fetch a Notion page by its id.', inputSchema: { type: 'object', properties: {} } }

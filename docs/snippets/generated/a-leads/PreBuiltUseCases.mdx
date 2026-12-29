@@ -1,3 +1,18 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-bulk-files` | Make the connected API key's bulk-file metadata, processing states, and available download locations available as a replicated dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-saved-leads` | Make the connected account's previously searched lead records available as a replicated dataset, including person identity, professional context, and associated company references. | [Sync](/guides/syncs/sync-functions) |
+| `batch-enrich-companies` | Submit a native company-search enrichment file request for up to 1,000 matching companies. Company enrichment costs 0.5 credit per company. | [Tool](/guides/tools/customize-tools) |
+| `batch-enrich-leads` | Submit a native batch search and enrichment request for up to 1,000 matching leads, returning a bulk-file identifier rather than waiting for file completion. | [Tool](/guides/tools/customize-tools) |
+| `create-reverse-email-lookup` | Create an asynchronous lookup job to find a LinkedIn profile associated with an email address. | [Tool](/guides/tools/customize-tools) |
+| `find-personal-email` | Find a personal email associated with a LinkedIn profile. The documented cost is five credits only when an email is found. | [Tool](/guides/tools/customize-tools) |
+| `find-phone-number` | Find a person's phone number using a LinkedIn profile URL or username. | [Tool](/guides/tools/customize-tools) |
+| `find-work-email` | Find a person's professional email from their name and company website. Optionally associate enrichment with an advanced-search document so it is stored for the account. | [Tool](/guides/tools/customize-tools) |
+| `get-bulk-file` | Get the current processing status and available download location of one bulk file. | [Tool](/guides/tools/customize-tools) |
+| `get-company` | Get a company's profile, contact information, funding, workforce, web metrics, and news by company ID. Each call costs one credit. | [Tool](/guides/tools/customize-tools) |
+| `get-reverse-email-lookup` | Get the current state and any available LinkedIn result for a previously submitted reverse-email lookup. | [Tool](/guides/tools/customize-tools) |
+| `list-bulk-files` | List bulk-file records associated with the connected API key. | [Tool](/guides/tools/customize-tools) |
+| `search-similar-companies` | Find one page of companies similar to one or more seed companies. Each call costs one credit. | [Tool](/guides/tools/customize-tools) |
+| `verify-email` | Assess a known email address and return provider validity, quality, catch-all, and email-service information. | [Tool](/guides/tools/customize-tools) |

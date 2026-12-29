@@ -1,3 +1,4 @@
+import { functionLookupService } from '@nangohq/shared';
 import { basePublicUrl, resolveSchemaRef } from '@nangohq/utils';
 
 import { getInstantSetup } from '../services/instantSetup.js';
@@ -5,7 +6,15 @@ import { isCatalogToolTemplate } from '../services/provider.service.js';
 import { toNangoFunction } from './function.js';
 
 import type { ProviderTemplateConfig, RetrievedProvider } from '../services/provider.service.js';
-import type { ApiProvider, ApiProviderFunctionCounts, ApiProviderListItem, Provider, ProviderMcpOAUTH2, ProviderTemplatesSuccess } from '@nangohq/types';
+import type {
+    ApiProvider,
+    ApiProviderFunctionCounts,
+    ApiProviderListItem,
+    DashboardProviderTemplatesSuccess,
+    Provider,
+    ProviderMcpOAUTH2,
+    ProviderTemplatesSuccess
+} from '@nangohq/types';
 
 export function providerToApi({ name, provider }: RetrievedProvider): ApiProvider {
     return {
@@ -16,7 +25,17 @@ export function providerToApi({ name, provider }: RetrievedProvider): ApiProvide
 }
 
 export function providerTemplatesToApi(templates: ProviderTemplateConfig[]): ProviderTemplatesSuccess['data'] {
-    const functions: ProviderTemplatesSuccess['data'] = [];
+    return dashboardProviderTemplatesToApi(templates).map((fn) => {
+        if (fn.type !== 'tool') {
+            return fn;
+        }
+        const { meta: _meta, ...rest } = fn;
+        return rest;
+    });
+}
+
+export function dashboardProviderTemplatesToApi(templates: ProviderTemplateConfig[]): DashboardProviderTemplatesSuccess['data'] {
+    const functions: DashboardProviderTemplatesSuccess['data'] = [];
     for (const template of templates) {
         if (isCatalogToolTemplate(template)) {
             functions.push({
@@ -24,7 +43,8 @@ export function providerTemplatesToApi(templates: ProviderTemplateConfig[]): Pro
                 name: template.name,
                 description: template.description,
                 input_json_schema: resolveSchemaRef(template.json_schema, template.input_schema_ref),
-                output_json_schema: resolveSchemaRef(template.json_schema, template.output_schema_ref)
+                output_json_schema: resolveSchemaRef(template.json_schema, template.output_schema_ref),
+                meta: functionLookupService.toToolMeta(template.tags ?? {})
             });
         } else {
             const fn = toNangoFunction(template);

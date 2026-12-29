@@ -1,3 +1,110 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-address-book-entries` | Make saved address-book contacts and their current postal addresses available as records distinct from shipping addresses. | [Sync](/guides/syncs/sync-functions) |
+| `sync-addresses` | Make immutable shipping-address objects, their postal content, and provider validation findings available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-automation-label-requests` | Make automation label-request identities, current statuses, shipping references and creation times available as summary records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-carrier-accounts` | Make connected carrier-account identities, default-rating configuration, masked account settings, service levels and authentication state available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-carrier-parcel-templates` | Make the carrier packaging template catalog available as records keyed by template token. | [Sync](/guides/syncs/sync-functions) |
+| `sync-customs-declarations` | Make customs declaration records available with goods references, certification, delivery instructions, and trade references. | [Sync](/guides/syncs/sync-functions) |
+| `sync-customs-items` | Make account customs goods lines available with declared totals, origin, classifications, and product identifiers. | [Sync](/guides/syncs/sync-functions) |
+| `sync-manifests` | Make manifest closeout records available with processing status, transactions and generated document references. | [Sync](/guides/syncs/sync-functions) |
+| `sync-orders` | Make order records available with placement times, totals, expanded recipient/sender addresses, goods lines and purchased-label references. | [Sync](/guides/syncs/sync-functions) |
+| `sync-parcels` | Make stored parcel records available with measurements, packaging templates and per-parcel service requests. | [Sync](/guides/syncs/sync-functions) |
+| `sync-refunds` | Make refund requests and their processing states available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-report-runs` | Make report-run resources exposed by Shippo's recent-run collection available as records, including lifecycle, file metadata, and failures. This dataset is not a guarantee of complete historical run coverage. | [Sync](/guides/syncs/sync-functions) |
+| `sync-service-groups` | Make checkout service-group definitions, pricing, activation, and carrier-service memberships available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-shipment-rates` | Make the available calculated rates of a configured shipment available as records, preserving distinct price variants and carrier terms. | [Sync](/guides/syncs/sync-functions) |
+| `sync-shipments` | Make Shippo's available shipment rating records, route associations, parcels, rates, and carrier messages available as records. Shippo does not return shipment objects older than 390 days. | [Sync](/guides/syncs/sync-functions) |
+| `sync-shipping-labels` | Make shipping label transactions available as records, including purchase/refund status, label documents, tracking references and carrier messages. | [Sync](/guides/syncs/sync-functions) |
+| `sync-shippo-accounts` | Make Shippo Managed Account profiles visible to the platform connection available as records, distinct from carrier accounts. | [Sync](/guides/syncs/sync-functions) |
+| `sync-tracking-statuses` | Make current tracking state and carrier event history available for explicitly configured carrier/tracking-number pairs, without registering notification subscriptions. | [Sync](/guides/syncs/sync-functions) |
+| `sync-user-parcel-templates` | Make reusable user parcel templates available as records, including custom measures, saved weight and associated carrier preset details. | [Sync](/guides/syncs/sync-functions) |
+| `sync-webhooks` | Make existing webhook registration configuration available as audit records, including destination, event, active state and test mode. Does not establish notification delivery. | [Sync](/guides/syncs/sync-functions) |
+| `add-shipment-to-batch` | Create one batch-shipment member from shipping-address and parcel references, optionally overriding batch shipping defaults. | [Tool](/guides/tools/customize-tools) |
+| `batch-add-shipments-to-batch` | Submit up to 100 new shipment members to one existing batch in a native multiple-item request. | [Tool](/guides/tools/customize-tools) |
+| `batch-remove-shipments-from-batch` | Remove up to 100 batch-shipment members from one parent batch using the native multiple-target operation. | [Tool](/guides/tools/customize-tools) |
+| `create-address` | Create an immutable shipping address for shipment, rate, or order use, optionally validating it. | [Tool](/guides/tools/customize-tools) |
+| `create-address-book-entry` | Save a reusable contact and postal address in the address book. This is distinct from creating an immutable shipping address for shipments. | [Tool](/guides/tools/customize-tools) |
+| `create-automation-label-request` | Submit a shipping-label purchase using automation rules, or evaluate a dry run without buying a label. Live requests spend money; the result is an asynchronous request acknowledgment. | [Tool](/guides/tools/customize-tools) |
+| `create-batch` | Create a batch for purchasing multiple shipping labels, with default carrier and service and optional per-shipment overrides. Creation and validation continue asynchronously. | [Tool](/guides/tools/customize-tools) |
+| `create-batch-shipping-labels` | Start purchasing labels for a validated batch. This spends money and returns the current asynchronous batch state, not a guarantee that every purchase succeeded. | [Tool](/guides/tools/customize-tools) |
+| `create-carrier-account` | Create a Shippo carrier-account object or connect an existing carrier account using carrier-specific credentials and registration information. | [Tool](/guides/tools/customize-tools) |
+| `create-customs-declaration` | Create an international customs declaration with inline goods, certification, non-delivery instructions, and optional trade details. | [Tool](/guides/tools/customize-tools) |
+| `create-customs-item` | Create a customs goods line with total quantity, weight, value, origin, and product identifiers. | [Tool](/guides/tools/customize-tools) |
+| `create-delivery-estimate` | Create delivery-date predictions for a parcel route and planned shipping time, with optional service and confidence choices. | [Tool](/guides/tools/customize-tools) |
+| `create-embedded-authorization-token` | Mint a short-lived JWT for a client-side Shippo application, optionally on behalf of a managed account. | [Tool](/guides/tools/customize-tools) |
+| `create-live-rates` | Calculate checkout shipping options for a recipient and cart using configured service groups. | [Tool](/guides/tools/customize-tools) |
+| `create-manifest` | Submit a carrier manifest request that closes out applicable shipments and produces scan-form document links when ready. | [Tool](/guides/tools/customize-tools) |
+| `create-order` | Create a shipping order with buyer and seller addresses, line items, payment totals, and fulfillment deadlines. | [Tool](/guides/tools/customize-tools) |
+| `create-parcel` | Create a parcel from dimensions or a carrier packaging template, with optional per-parcel delivery services. | [Tool](/guides/tools/customize-tools) |
+| `create-pickup` | Request a USPS or DHL Express carrier pickup for purchased-label transactions at a specified location and local pickup window. | [Tool](/guides/tools/customize-tools) |
+| `create-refund` | Request a refund for an existing postage transaction and return the refund request's state. | [Tool](/guides/tools/customize-tools) |
+| `create-report-run` | Submit an asynchronous report-generation request and return its run resource without waiting for the file. | [Tool](/guides/tools/customize-tools) |
+| `create-service-group` | Create a checkout service group with carrier-service memberships and live, fixed-price, or free-shipping pricing. | [Tool](/guides/tools/customize-tools) |
+| `create-shipment` | Create a shipment rating record from addresses and parcels, including return, insurance, billing, and carrier-specific shipping choices. This does not purchase postage. | [Tool](/guides/tools/customize-tools) |
+| `create-shippo-account` | Create a Shippo Managed Account with contact and company information using a platform-authorized connection. | [Tool](/guides/tools/customize-tools) |
+| `create-shippo-carrier-account` | Register a Shippo-provided carrier account, supplying the carrier's actual contact, address, agreement and credential requirements where needed. | [Tool](/guides/tools/customize-tools) |
+| `create-user-parcel-template` | Save a reusable user parcel template with custom dimensions or based on a preset carrier parcel template. | [Tool](/guides/tools/customize-tools) |
+| `delete-address-book-entry` | Remove a saved entry from the address book. Recovery and effects on historical shipping records are not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-service-group` | Delete an existing checkout service group. No restore operation is established. | [Tool](/guides/tools/customize-tools) |
+| `delete-user-parcel-template` | Delete a saved user parcel template by its identifier. No restore capability is established. | [Tool](/guides/tools/customize-tools) |
+| `delete-webhook` | Delete an existing webhook registration to stop future notification delivery through it. Does not create or renew a registration. | [Tool](/guides/tools/customize-tools) |
+| `disable-service-group` | Disable a checkout service group while retaining its configuration for later re-enabling. | [Tool](/guides/tools/customize-tools) |
+| `enable-service-group` | Enable a checkout service group without intentionally changing its pricing or memberships. | [Tool](/guides/tools/customize-tools) |
+| `get-address` | Retrieve an immutable shipping address and its current validation information. | [Tool](/guides/tools/customize-tools) |
+| `get-address-book-entry` | Retrieve one saved address-book entry by its ID. | [Tool](/guides/tools/customize-tools) |
+| `get-automation-label-decision` | Retrieve the immutable rule-evaluation audit record explaining the selected carrier and price. | [Tool](/guides/tools/customize-tools) |
+| `get-automation-label-request` | Retrieve the current processing status, selected rate, label information, and failure or no-match explanation for one automation request. | [Tool](/guides/tools/customize-tools) |
+| `get-batch` | Retrieve batch lifecycle status, default shipping configuration, aggregate outcomes and merged-label links. | [Tool](/guides/tools/customize-tools) |
+| `get-carrier-account` | Retrieve one connected carrier account, including active state and masked carrier configuration. | [Tool](/guides/tools/customize-tools) |
+| `get-carrier-parcel-template` | Get the dimensions and carrier information for a known packaging template. | [Tool](/guides/tools/customize-tools) |
+| `get-carrier-registration-status` | Retrieve the account's registration status for UPS, USPS or Canada Post. | [Tool](/guides/tools/customize-tools) |
+| `get-customs-declaration` | Retrieve a customs declaration, its goods references, certification, and stored trade details. | [Tool](/guides/tools/customize-tools) |
+| `get-customs-item` | Retrieve one customs goods line by its Shippo identifier. | [Tool](/guides/tools/customize-tools) |
+| `get-default-parcel-template` | Get the user parcel template currently configured as the live-rate default. | [Tool](/guides/tools/customize-tools) |
+| `get-manifest` | Retrieve manifest processing state, transaction references, and generated document links. | [Tool](/guides/tools/customize-tools) |
+| `get-order` | Retrieve an order with buyer/seller addresses, goods lines, totals, deadlines, and purchased-label references. | [Tool](/guides/tools/customize-tools) |
+| `get-parcel` | Retrieve a stored parcel's dimensions, weight, template and per-parcel service requests. | [Tool](/guides/tools/customize-tools) |
+| `get-rate` | Retrieve a shipping rate, service terms, carrier account, price currencies and estimated transit information. | [Tool](/guides/tools/customize-tools) |
+| `get-refund` | Get a refund request by ID and inspect its current state. | [Tool](/guides/tools/customize-tools) |
+| `get-report-run` | Get a report run's current state and, when successful, generated-file metadata and signed download link. | [Tool](/guides/tools/customize-tools) |
+| `get-shipment` | Get a shipment's addresses, parcels, available rates, processing state, and carrier messages. Shipments older than 390 days are not returned. | [Tool](/guides/tools/customize-tools) |
+| `get-shipping-label` | Get a shipping label transaction's processing state, document links, tracking information and purchase details. | [Tool](/guides/tools/customize-tools) |
+| `get-shippo-account` | Get one Shippo Managed Account's profile by ID using a platform-authorized connection. | [Tool](/guides/tools/customize-tools) |
+| `get-tracking-status` | Get current tracking status and chronological event history for a carrier and tracking number without registering notifications. | [Tool](/guides/tools/customize-tools) |
+| `get-user-parcel-template` | Get one reusable user parcel template, including its saved dimensions, weight and associated carrier preset. | [Tool](/guides/tools/customize-tools) |
+| `get-webhook` | Inspect one existing webhook registration without creating, updating or renewing notification delivery. | [Tool](/guides/tools/customize-tools) |
+| `list-address-book-entries` | Return one page of saved address-book entries, optionally matching Shippo's address search. | [Tool](/guides/tools/customize-tools) |
+| `list-addresses` | Return one page of shipping-address objects created in the account. | [Tool](/guides/tools/customize-tools) |
+| `list-automation-label-requests` | Return one page of automation label-request summaries, newest first, with optional combined filters. | [Tool](/guides/tools/customize-tools) |
+| `list-batch-shipments` | Return one page of shipment wrappers belonging to a batch, including validation state, purchase references and provider messages. | [Tool](/guides/tools/customize-tools) |
+| `list-carrier-accounts` | Return one page of connected carrier accounts, with optional carrier/account filters and service-level details. | [Tool](/guides/tools/customize-tools) |
+| `list-carrier-parcel-templates` | Browse carrier packaging templates, optionally restricted to a carrier or the carriers connected to the account. | [Tool](/guides/tools/customize-tools) |
+| `list-customs-declarations` | Browse one page of account customs declarations and their goods references. | [Tool](/guides/tools/customize-tools) |
+| `list-customs-items` | Browse one page of customs goods lines belonging to the connected account. | [Tool](/guides/tools/customize-tools) |
+| `list-manifests` | Browse one page of manifests with processing state and document links. | [Tool](/guides/tools/customize-tools) |
+| `list-orders` | Browse one page of orders filtered by lifecycle state, source platform, or actual order-placement interval. | [Tool](/guides/tools/customize-tools) |
+| `list-parcels` | Browse one page of stored parcel measurements and packaging references. | [Tool](/guides/tools/customize-tools) |
+| `list-refunds` | List one page of refund requests and their processing states. | [Tool](/guides/tools/customize-tools) |
+| `list-report-runs` | List a bounded set of recent report runs and their status, results, and errors. | [Tool](/guides/tools/customize-tools) |
+| `list-service-groups` | List checkout service groups, their carrier-service memberships, and pricing configuration. | [Tool](/guides/tools/customize-tools) |
+| `list-shipment-rates` | Browse one page of an existing shipment's calculated shipping rates in their current currencies. | [Tool](/guides/tools/customize-tools) |
+| `list-shipment-rates-in-currency` | Request and browse one page of shipment rates priced in a specified currency; changing currency can re-queue the shipment. | [Tool](/guides/tools/customize-tools) |
+| `list-shipments` | List one page of shipment rating records, optionally bounded by creation time. Shipments older than 390 days are excluded by Shippo. | [Tool](/guides/tools/customize-tools) |
+| `list-shipping-labels` | List one page of shipping label transactions, optionally filtered by rate, purchase status, tracking state and creation interval. | [Tool](/guides/tools/customize-tools) |
+| `list-shippo-accounts` | List one page of Shippo Managed Accounts visible to the platform connection. | [Tool](/guides/tools/customize-tools) |
+| `list-user-parcel-templates` | List saved user parcel templates and their custom or carrier-preset packaging details. | [Tool](/guides/tools/customize-tools) |
+| `list-webhooks` | Inspect one page of existing webhook registrations, including destination, event, active state and test mode. Does not create or renew notification delivery. | [Tool](/guides/tools/customize-tools) |
+| `parse-address` | Split a free-form address string into structured address and contact components without creating an address record. | [Tool](/guides/tools/customize-tools) |
+| `remove-default-parcel-template` | Remove the current live-rate default parcel-template association without deleting the template. | [Tool](/guides/tools/customize-tools) |
+| `remove-shipment-from-batch` | Remove one batch-shipment member from its parent batch without requesting a shipment cancellation or label refund. | [Tool](/guides/tools/customize-tools) |
+| `update-address-book-entry` | Partially modify an existing saved address-book entry while retaining omitted values. | [Tool](/guides/tools/customize-tools) |
+| `update-carrier-account` | Partially modify carrier-account configuration, verification settings or default-rating active state without changing the carrier or account identifier. | [Tool](/guides/tools/customize-tools) |
+| `update-default-parcel-template` | Select an existing user parcel template as the default for checkout live rates. | [Tool](/guides/tools/customize-tools) |
+| `update-service-group` | Partially modify a checkout service group's pricing, name, description, or carrier-service memberships. | [Tool](/guides/tools/customize-tools) |
+| `update-shippo-account` | Partially modify a Shippo Managed Account's contact or company profile while preserving omitted fields. | [Tool](/guides/tools/customize-tools) |
+| `update-user-parcel-template` | Update selected name, dimensions or weight fields on an existing user parcel template while retaining its identity. | [Tool](/guides/tools/customize-tools) |
+| `validate-address` | Run provider validation on an existing shipping address and return its normalized postal details and findings. | [Tool](/guides/tools/customize-tools) |
+| `validate-address-details` | Validate a US or international address and return the original address, a recommendation when available, validation reasons, confidence and geolocation. | [Tool](/guides/tools/customize-tools) |

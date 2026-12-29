@@ -364,7 +364,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/paycom/syncs/unified-employees/77d5d3063bd11c4c1a0617841893c19944fbe33b8ab7740d538394bf73163f38.cjs",
+                "ts": "templates-zero/paycom/syncs/unified-employees/77d5d3063bd11c4c1a0617841893c19944fbe33b8ab7740d538394bf73163f38.ts"
+            }
         }
     ],
     "onEventScripts": {

@@ -1,0 +1,54 @@
+---
+title: 'Gradium - How do I link my account?'
+sidebarTitle: 'Gradium'
+---
+
+## Overview
+
+To authenticate with Gradium, you need:
+
+1. **Region** — the Gradium API host to send requests to.
+2. **API Key** — a Gradium API key.
+
+This guide will show you how to get them.
+
+### Prerequisites
+
+- A Gradium Studio account. You can [sign up for free](https://studio.gradium.ai/sign-up), no credit card required.
+
+### Step 1: Choose your region
+
+Gradium serves the same API from three hosts, and the same API key works on all of them. Select the host that matches your data residency:
+
+| Value to select | Where requests are processed |
+|-----------------|------------------------------|
+| `api.gradium.ai` | Default. Routed to the nearest cluster, with no residency commitment. |
+| `eu.api.gradium.ai` | In the EU, for organizations enrolled in EU data residency. |
+| `us.api.gradium.ai` | In the US, for organizations enrolled in US data residency. |
+
+If your organization is not enrolled in data residency, select `api.gradium.ai`. See [Data residency](https://docs.gradium.ai/guides/data-residency) for details.
+
+### Step 2: Create an API key
+
+1. Sign in to [Gradium Studio](https://studio.gradium.ai/sign-in).
+2. In the left sidebar, under **Platform**, click **API keys**, then click **+ Create**.
+
+<img src="/api-integrations/gradium/api_keys_page.png" alt="Gradium Studio API keys page with the Create button"/>
+
+3. Enter a name for the key, pick an expiration date, then click **Create key**.
+
+<img src="/api-integrations/gradium/create_api_key_dialog.png" alt="Gradium Studio dialog to create an API key with the name and expiration date fields"/>
+
+4. Copy the key from the **Save your API key** dialog. It starts with `gsk_` and is shown only once. Then click **I've saved it securely**.
+
+<img src="/api-integrations/gradium/api_key_created.png" alt="Gradium Studio Save your API key dialog showing the new key"/>
+
+### Step 3: Enter your credentials in the Connect UI
+
+1. Open the form where you need to authenticate with Gradium.
+2. Select your **Region** and enter your **API Key** in the designated fields.
+3. Submit the form, and you should be successfully authenticated.
+
+<img src="/api-integrations/gradium/form.png" alt="Gradium connection form in the Nango Connect UI" style={{maxWidth: "450px" }}/>
+
+You are now connected to Gradium.

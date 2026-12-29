@@ -1,3 +1,83 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-accounts` | Make accessible account identity and HIPAA and outbound-recording settings available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-calls` | Make call identity, timing, contact numbers, direction, recording references, and lead annotations available as account-qualified records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-companies` | Make company identity, lifecycle, time zone and active capture/tracking settings available as account-qualified records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-form-submissions` | Make captured form-submission content, customer association, attribution basics and lead annotations available as account-qualified records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-integration-filters` | Make integration-filter criteria, default associations and associated integration identity available as account- and company-qualified records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-integrations` | Make a company's integration inventory, lifecycle states, and type-specific configurations available as records. Signing keys are excluded. | [Sync](/guides/syncs/sync-functions) |
+| `sync-leads` | Make account lead identities, contact details, creation times, and company associations available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-message-flows` | Make message-flow names, update instants, and tracker assignments available as inventory records. Detailed graph configuration is available through get-message-flow. | [Sync](/guides/syncs/sync-functions) |
+| `sync-notifications` | Make existing account notification configurations available as inspection records without creating delivery registrations. | [Sync](/guides/syncs/sync-functions) |
+| `sync-outbound-caller-ids` | Make a company's external caller-ID registrations and verification states available as records, excluding transient verification codes. | [Sync](/guides/syncs/sync-functions) |
+| `sync-sms-threads` | Make SMS-thread identities, contact and tracker associations, annotation values, qualification and lifecycle states available as records. Message bodies and temporary media URLs are not part of this metadata dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-summary-email-subscriptions` | Make accessible summary email subscription records available for auditing, including recipient, scope, frequency, and section configuration. This dataset does not configure delivery subscriptions. | [Sync](/guides/syncs/sync-functions) |
+| `sync-tags` | Make account and company tags available with their names, palette references, scope, and availability. | [Sync](/guides/syncs/sync-functions) |
+| `sync-text-messages` | Make individual SMS/MMS messages available with conversation references, text, direction, format, status, sender, and media counts. | [Sync](/guides/syncs/sync-functions) |
+| `sync-trackers` | Make source and session tracker configurations available with phone inventory, lifecycle, owning company, routing, source rules, and messaging capability. | [Sync](/guides/syncs/sync-functions) |
+| `sync-users` | Make account user profiles, permission roles, invitation acceptance, and accessible company references available as records. | [Sync](/guides/syncs/sync-functions) |
+| `batch-remove-company-form-fields` | Exclude named fields from future form capture and request retroactive removal for multiple or all companies in an account. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-companies-form-capture` | Enable or disable external form capture for selected companies or all companies in an account, returning the provider's aggregate affected count. | [Tool](/guides/tools/customize-tools) |
+| `create-company` | Create a company within an accessible account, optionally choosing its time zone. | [Tool](/guides/tools/customize-tools) |
+| `create-custom-integration` | Create and activate a company's Custom integration to capture selected website cookies and associate them with calls. | [Tool](/guides/tools/customize-tools) |
+| `create-form-submission` | Create a form submission with submitted fields and session or referral attribution. CallRail attempts to associate a customer using phone numbers in the form data. | [Tool](/guides/tools/customize-tools) |
+| `create-integration-filter` | Create call-selection criteria for an existing active integration, or create a company's default criteria for integrations without a specific filter. | [Tool](/guides/tools/customize-tools) |
+| `create-message-flow` | Create a uniquely named message flow with response, schedule, tag, no-response, and forwarding steps. Creating the flow does not assign it to a tracker. | [Tool](/guides/tools/customize-tools) |
+| `create-outbound-call` | Start an outbound call by ringing the business first, then connecting the customer after the business answers. Only US and Canadian numbers are supported. | [Tool](/guides/tools/customize-tools) |
+| `create-outbound-caller-id` | Register an external outbound caller ID and initiate its verification phone call. Calling again is also how CallRail restarts a missed verification. | [Tool](/guides/tools/customize-tools) |
+| `create-tag` | Create a company-level tag or an administrator-managed account-level tag. | [Tool](/guides/tools/customize-tools) |
+| `create-tracker` | Create a source tracking number or session tracking-number pool with routing, traffic-source rules, and optional text-message handling. | [Tool](/guides/tools/customize-tools) |
+| `create-user` | Create a user in the account and trigger CallRail's password-setup invitation email. Requires an administrator-owned API key. | [Tool](/guides/tools/customize-tools) |
+| `delete-integration-filter` | Delete an integration filter without disabling its associated integration, changing which call records can reach that integration. | [Tool](/guides/tools/customize-tools) |
+| `delete-message-flow` | Delete an unassigned message flow. Flows assigned to any tracker cannot be deleted. | [Tool](/guides/tools/customize-tools) |
+| `delete-notification` | Delete a notification configuration managed by the authorized user, stopping alerts from that configuration. | [Tool](/guides/tools/customize-tools) |
+| `delete-outbound-caller-id` | Delete an external outbound caller-ID registration, removing it from available registered caller IDs. | [Tool](/guides/tools/customize-tools) |
+| `delete-summary-email-subscription` | Delete an existing summary email subscription, unsubscribing its recipient from future deliveries. | [Tool](/guides/tools/customize-tools) |
+| `delete-tag` | Delete a tag and automatically remove it from assigned call flows and interactions. | [Tool](/guides/tools/customize-tools) |
+| `delete-user` | Delete a user from the connected account. Only account administrators may perform this action. | [Tool](/guides/tools/customize-tools) |
+| `disable-company` | Disable a company, all its tracking phone numbers, and its swap.js tracking script. The account must retain an active company. | [Tool](/guides/tools/customize-tools) |
+| `disable-integration` | Disable an existing integration without representing the action as deletion. | [Tool](/guides/tools/customize-tools) |
+| `disable-tracker` | Disable a tracker in its account without misrepresenting the action as deletion of historical data. | [Tool](/guides/tools/customize-tools) |
+| `get-account` | Get account identity and HIPAA and outbound-recording settings. | [Tool](/guides/tools/customize-tools) |
+| `get-call` | Get a call's identity, timing, phone numbers, recording references, and lead annotations. | [Tool](/guides/tools/customize-tools) |
+| `get-call-recording` | Get a current MP3 playback or download URL for a recorded call. | [Tool](/guides/tools/customize-tools) |
+| `get-call-summary` | Get aggregate call counts and average duration, optionally grouped by marketing or company characteristics. | [Tool](/guides/tools/customize-tools) |
+| `get-call-timeseries` | Get up to 200 ordered time buckets of call metrics for a specified date window and interval. | [Tool](/guides/tools/customize-tools) |
+| `get-company` | Get a company's lifecycle, tracking-script, capture, transcription, and source-attribution settings. | [Tool](/guides/tools/customize-tools) |
+| `get-form-summary` | Get aggregate form-submission counts, first submissions and leads, optionally grouped by marketing, form or company characteristics. | [Tool](/guides/tools/customize-tools) |
+| `get-integration` | Retrieve an integration, optionally including its sensitive webhook signing key. | [Tool](/guides/tools/customize-tools) |
+| `get-lead-timeline` | Retrieve one page of a lead's interactions and milestones together with attribution and AI conversion insights. | [Tool](/guides/tools/customize-tools) |
+| `get-message-flow` | Retrieve a message flow's identity, tracker assignments, and typed step graph. | [Tool](/guides/tools/customize-tools) |
+| `get-outbound-caller-id` | Retrieve one external outbound caller ID and its ownership-verification state. | [Tool](/guides/tools/customize-tools) |
+| `get-sms-thread` | Retrieve an SMS thread's metadata and one page of its messages, newest first, including optional provider failure details. | [Tool](/guides/tools/customize-tools) |
+| `get-summary-email-subscription` | Inspect one accessible periodic activity-email subscription without changing delivery. | [Tool](/guides/tools/customize-tools) |
+| `get-tracker` | Get one tracker's number inventory, routing, source rules, and messaging configuration. | [Tool](/guides/tools/customize-tools) |
+| `get-user` | Get one user's profile, permission role, and accessible companies. | [Tool](/guides/tools/customize-tools) |
+| `list-accounts` | List one page of accounts accessible to the connection, optionally limited to HIPAA or non-HIPAA accounts. | [Tool](/guides/tools/customize-tools) |
+| `list-call-page-views` | List one page of website page views preceding a call, newest first. | [Tool](/guides/tools/customize-tools) |
+| `list-calls` | List one page of calls with account, company, tracking-number, date, lead, tag, and text criteria. | [Tool](/guides/tools/customize-tools) |
+| `list-companies` | List one page of companies in an account, optionally by status and name search. | [Tool](/guides/tools/customize-tools) |
+| `list-form-submissions` | List one page of captured form submissions, including submitted field data and lead annotations. | [Tool](/guides/tools/customize-tools) |
+| `list-integration-filters` | List one page of a company's integration filters, including company-default filters and associated integration identity. | [Tool](/guides/tools/customize-tools) |
+| `list-integrations` | List one page of integrations belonging to a company, including their state and configuration. | [Tool](/guides/tools/customize-tools) |
+| `list-leads` | List one page of account leads, optionally by company, with caller-selected sorting. | [Tool](/guides/tools/customize-tools) |
+| `list-message-flows` | List one page of message-flow summaries and their tracker assignments. | [Tool](/guides/tools/customize-tools) |
+| `list-notifications` | Inspect one page of notification configurations, optionally by recipient or delivery channel. This does not register delivery. | [Tool](/guides/tools/customize-tools) |
+| `list-outbound-caller-ids` | List one page of a company's registered external outbound caller IDs and their verification states. | [Tool](/guides/tools/customize-tools) |
+| `list-sms-threads` | List one page of SMS threads, optionally matching customer phone number, name, or tag and a date range. | [Tool](/guides/tools/customize-tools) |
+| `list-summary-email-subscriptions` | List one page of visible periodic activity-email subscriptions for an account or company. | [Tool](/guides/tools/customize-tools) |
+| `list-tags` | List one page of tags, optionally filtered by company, scope, and availability. | [Tool](/guides/tools/customize-tools) |
+| `list-trackers` | List one page of tracking-number configurations with optional company, type, status, and name matching. | [Tool](/guides/tools/customize-tools) |
+| `list-users` | List one page of account users with company access, roles, and optional name/email matching. | [Tool](/guides/tools/customize-tools) |
+| `remove-company-form-fields` | Exclude named form fields from future capture for one company and request their retroactive removal from previous submissions. | [Tool](/guides/tools/customize-tools) |
+| `reply-to-sms-thread` | Reply to an existing text conversation using its customer, company, and current tracking number. | [Tool](/guides/tools/customize-tools) |
+| `send-text-message` | Send one outbound SMS or MMS to a US or Canadian customer, starting or continuing a conversation. | [Tool](/guides/tools/customize-tools) |
+| `update-custom-integration` | Replace the cookie-name selection or change the state of an existing Custom integration without modifying webhook subscriptions. | [Tool](/guides/tools/customize-tools) |
+| `update-message-flow` | Rename a message flow or replace its entire step graph while preserving omitted settings. | [Tool](/guides/tools/customize-tools) |
+| `update-sms-thread` | Partially update an SMS thread's notes, business value, tags, or lead qualification without sending a message. | [Tool](/guides/tools/customize-tools) |
+| `update-tag` | Partially change a tag's name, palette color, or availability for future assignments. | [Tool](/guides/tools/customize-tools) |
+| `update-tracker` | Partially modify a tracker's routing, traffic-source rules, messaging, campaign, website replacement targets, or session pool size. | [Tool](/guides/tools/customize-tools) |
+| `update-tracker-number` | Replace one spam-prone source or session-pool tracking number with a number of the same type in the same area code. | [Tool](/guides/tools/customize-tools) |
+| `update-user` | Partially update an accepted user's permitted profile fields or replace company access. Profile edits are limited to the API-key owner; other users' company access requires an administrator. | [Tool](/guides/tools/customize-tools) |

@@ -40,8 +40,11 @@ export function toolsetSummary(
                 connected: Object.hasOwn(resolvedConnections, integrationId),
                 tools_pinned: integration.pinned.length,
                 tools_searchable: integration.searchable.length,
-                // A pending server has not been listed yet, so there is no status to report.
-                ...(typeof integration.mcpServer === 'string' ? { mcp_server: integration.mcpServer } : {})
+                ...(typeof integration.mcpServer === 'string'
+                    ? { mcp_server: integration.mcpServer }
+                    : integration.mcpServer?.publicToolsListed
+                      ? { mcp_server: 'available' as const }
+                      : {})
             }
         ])
     );

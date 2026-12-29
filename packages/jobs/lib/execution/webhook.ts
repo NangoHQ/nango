@@ -60,6 +60,10 @@ export async function startWebhook(task: TaskWebhook): Promise<Result<void>> {
         if (!accountContext) {
             throw new Error(`Account and environment not found`);
         }
+        if (accountContext.account.suspended_at) {
+            await logContextGetter.get({ id: String(task.activityLogId), accountId: accountContext.account.id }).failed();
+            return Err(new Error('Account is suspended'));
+        }
         team = accountContext.account;
         environment = accountContext.environment;
         const plan = accountContext.plan;

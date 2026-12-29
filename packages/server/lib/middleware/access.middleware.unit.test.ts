@@ -4,11 +4,18 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { accountService } from '@nangohq/shared';
 import { metrics } from '@nangohq/utils';
 
+import { envs } from '../env.js';
 import accessMiddleware from './access.middleware.js';
 
 import type { RequestLocals } from '../utils/express.js';
 import type { ApiKeyContext, DBEnvironment, DBTeam } from '@nangohq/types';
 import type { NextFunction, Request, Response } from 'express';
+
+const mocks = vi.hoisted(() => ({ isPublicKeyConnectionAllowed: vi.fn() }));
+
+vi.mock('@nangohq/feature-flags', () => ({
+    getFlags: () => ({ isPublicKeyConnectionAllowed: mocks.isPublicKeyConnectionAllowed })
+}));
 
 const secretKey = '00000000-0000-4000-8000-000000000000';
 
@@ -105,6 +112,76 @@ describe('secretKeyAuth', () => {
         expect(status).toHaveBeenCalledWith(401);
         expect(code).toBe(expected);
         expect(lookup).not.toHaveBeenCalled();
+        expect(next).not.toHaveBeenCalled();
+    });
+});
+
+describe('connectSessionOrPublicKeyAuth with a public key', () => {
+    const publicKey = '11111111-1111-4111-8111-111111111111';
+    const beforeDeprecation = new Date(envs.PUBLIC_AUTHENTICATION_DEPRECATION_DATE.getTime() - 1000);
+    const afterDeprecation = new Date(envs.PUBLIC_AUTHENTICATION_DEPRECATION_DATE.getTime() + 1000);
+
+    function publicKeyContext(createdAt: Date) {
+        return {
+            account: { id: 1, uuid: 'account-uuid', created_at: createdAt } as DBTeam,
+            environment: { id: 10 } as DBEnvironment,
+            secret: {} as never,
+            plan: null
+        };
+    }
+
+    async function runPublicKeyAuth() {
+        const req = { query: { public_key: publicKey } } as unknown as Request;
+        const res = {
+            locals: {} as Partial<RequestLocals>,
+            status: vi.fn().mockReturnThis(),
+            send: vi.fn().mockReturnThis()
+        };
+        const next = vi.fn();
+
+        await accessMiddleware.connectSessionOrPublicKeyAuth(req, res as unknown as Response<any, Partial<RequestLocals>>, next as unknown as NextFunction);
+
+        const sent = res.send.mock.lastCall?.[0] as { error: { code: string } } | undefined;
+
+        return { next, status: res.status, code: sent?.error.code, locals: res.locals };
+    }
+
+    afterEach(() => {
+        vi.restoreAllMocks();
+        mocks.isPublicKeyConnectionAllowed.mockReset();
+    });
+
+    it('authenticates an account the flag allows', async () => {
+        vi.spyOn(accountService, 'getAccountContextByPublicKey').mockResolvedValue(publicKeyContext(beforeDeprecation));
+        mocks.isPublicKeyConnectionAllowed.mockResolvedValue(true);
+
+        const { next, status, locals } = await runPublicKeyAuth();
+
+        expect(mocks.isPublicKeyConnectionAllowed).toHaveBeenCalledWith('account-uuid');
+        expect(next).toHaveBeenCalled();
+        expect(status).not.toHaveBeenCalled();
+        expect(locals.authType).toBe('publicKey');
+    });
+
+    it('responds 401 deprecated_authentication when the flag is off for the account', async () => {
+        vi.spyOn(accountService, 'getAccountContextByPublicKey').mockResolvedValue(publicKeyContext(beforeDeprecation));
+        mocks.isPublicKeyConnectionAllowed.mockResolvedValue(false);
+
+        const { next, status, code } = await runPublicKeyAuth();
+
+        expect(status).toHaveBeenCalledWith(401);
+        expect(code).toBe('deprecated_authentication');
+        expect(next).not.toHaveBeenCalled();
+    });
+
+    it('responds 401 deprecated_authentication for accounts created after the cutoff, whatever the flag says', async () => {
+        vi.spyOn(accountService, 'getAccountContextByPublicKey').mockResolvedValue(publicKeyContext(afterDeprecation));
+        mocks.isPublicKeyConnectionAllowed.mockResolvedValue(true);
+
+        const { next, status, code } = await runPublicKeyAuth();
+
+        expect(status).toHaveBeenCalledWith(401);
+        expect(code).toBe('deprecated_authentication');
         expect(next).not.toHaveBeenCalled();
     });
 });

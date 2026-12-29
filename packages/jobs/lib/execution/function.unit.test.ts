@@ -142,7 +142,7 @@ describe('startFunction', () => {
         setTaskSuccess.mockResolvedValue(Ok(task()));
     });
 
-    it.skip('starts a catalog function', async () => {
+    it('starts a catalog function', async () => {
         const fn = catalogFunction();
         vi.mocked(shared.functionLookupService.resolveFunctionByUuid).mockResolvedValue(Ok(fn));
         vi.spyOn(shared.configService, 'getProviderConfig').mockResolvedValue({
@@ -160,7 +160,7 @@ describe('startFunction', () => {
         if (!args) throw new Error('Missing script invocation');
         expect(args.arg).toEqual(execution.trigger);
         expect(args.nangoProps.scriptType).toBe('function');
-        expect(args.nangoProps.agentSessionResult).toBeUndefined();
+        expect(args.nangoProps.agentSession).toBeUndefined();
         expect(args.nangoProps.syncConfig).toMatchObject({
             id: 0,
             nango_config_id: 9,
@@ -190,7 +190,7 @@ describe('startFunction', () => {
         });
     });
 
-    it.skip('rejects a provider mismatch', async () => {
+    it('rejects a provider mismatch', async () => {
         const fn = catalogFunction();
         if (fn.kind !== 'catalog') throw new Error('Expected catalog function');
         fn.definition = { ...fn.definition, provider: 'gitlab' };
@@ -237,9 +237,9 @@ describe('startFunction', () => {
         expect(args.nangoProps.scriptType).toBe('function');
         expect(args.nangoProps.execMode).toBe('transform');
         expect(args.nangoProps.lifecycle).toEqual({ interruptAfterMs: 10_000, killAfterMs: 10_000 });
-        expect(args.nangoProps.agentSessionResult).toStrictEqual({
-            sessionId: '7c8e1f2a-3b4d-4e5f-8a9b-0c1d2e3f4a5b',
-            recordId: '9d0e1f2a-3b4c-4d5e-9f6a-7b8c9d0e1f2a'
+        expect(args.nangoProps.agentSession).toStrictEqual({
+            id: '7c8e1f2a-3b4d-4e5f-8a9b-0c1d2e3f4a5b',
+            input: { recordId: '9d0e1f2a-3b4c-4d5e-9f6a-7b8c9d0e1f2a' }
         });
         expect(args.nangoProps.syncConfig).toMatchObject({ id: 0, sync_name: 'inline', nango_config_id: 9, file_location: '', source: 'standalone' });
         expect(logCtx.info).toHaveBeenCalledWith(
@@ -271,6 +271,19 @@ describe('startFunction', () => {
         await startFunction(task());
 
         expect(slackService.reportFailure).toHaveBeenCalledOnce();
+    });
+
+    it('does not start a function of a suspended account', async () => {
+        vi.spyOn(shared.accountService, 'getAccountContext').mockResolvedValue({
+            account: { id: 1, name: 'test', suspended_at: new Date() },
+            environment: { id: 2, name: 'dev' },
+            plan: null
+        } as Awaited<ReturnType<typeof shared.accountService.getAccountContext>>);
+
+        expect((await startFunction(task())).isErr()).toBe(true);
+        expect(startScript).not.toHaveBeenCalled();
+        expect(slackService.reportFailure).not.toHaveBeenCalled();
+        expect(publish).not.toHaveBeenCalled();
     });
 
     it('returns a script error', async () => {

@@ -1741,7 +1741,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/judgeme-oauth/syncs/orders/2c7d7acac56d9094fa20f96f32da869029968170ddc200e451f1a2574a04d3a1.cjs",
+                "ts": "templates-zero/judgeme-oauth/syncs/orders/2c7d7acac56d9094fa20f96f32da869029968170ddc200e451f1a2574a04d3a1.ts"
+            }
         },
         {
             "type": "sync",
@@ -1838,7 +1842,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/judgeme-oauth/syncs/products/c8d2fa1ee864f0e26e3e8cbbc89087f5b8689ca28d00bbe17523f2dee5a9d580.cjs",
+                "ts": "templates-zero/judgeme-oauth/syncs/products/c8d2fa1ee864f0e26e3e8cbbc89087f5b8689ca28d00bbe17523f2dee5a9d580.ts"
+            }
         },
         {
             "type": "sync",
@@ -1960,7 +1968,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/judgeme-oauth/syncs/reviews/e6acba3452b212408eb8f9574c716c074f554d5652c07269b4c494274b84b88d.cjs",
+                "ts": "templates-zero/judgeme-oauth/syncs/reviews/e6acba3452b212408eb8f9574c716c074f554d5652c07269b4c494274b84b88d.ts"
+            }
         }
     ],
     "onEventScripts": {

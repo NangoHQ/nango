@@ -10,7 +10,7 @@ import connectionService from '../connection.service.js';
 import { invokeFunction, resolveFunctionConnection } from './invoke.js';
 import { clearFunctionInputValidatorCache } from './models/validate.js';
 
-import type { Orchestrator } from '../../clients/orchestrator.js';
+import type { CallerDebounce, Orchestrator } from '../../clients/orchestrator.js';
 import type { ResolvedFunction, ResolvedInlineFunction, resolveFunctionByUuid } from './lookup/service.js';
 import type * as logs from '@nangohq/logs';
 import type { DBConnection, DBConnectionDecrypted, DBEnvironment, DBTeam } from '@nangohq/types';
@@ -21,7 +21,7 @@ const { lookup, createLog, schedule, searchConnections, getConnection, logCtx } 
     schedule: vi.fn<Orchestrator['invokeFunction']>(),
     searchConnections: vi.fn<typeof connectionService.search>(),
     getConnection: vi.fn<typeof connectionService.getConnection>(),
-    logCtx: { id: 'log-1', operation: {}, attachSpan: vi.fn(), success: vi.fn(), failed: vi.fn(), error: vi.fn() }
+    logCtx: { id: 'log-1', operation: {}, attachSpan: vi.fn(), success: vi.fn(), failed: vi.fn(), error: vi.fn(), warn: vi.fn() }
 }));
 
 vi.mock('./lookup/index.js', () => ({ resolveFunctionByUuid: lookup }));
@@ -105,9 +105,11 @@ function invoke(
     fn: ResolvedFunction | ResolvedInlineFunction = deployedFunction(),
     invocationType: 'wait' | 'no_wait' = 'wait',
     input: unknown = { modelId: 'owner/model' },
-    integrationId?: string
+    integrationId?: string,
+    debounce?: CallerDebounce
 ) {
     return invokeFunction({
+        debounce,
         account: { id: 1 } as DBTeam,
         environment: { id: 2, name: 'dev' } as DBEnvironment,
         connectionId: connection.connection_id,
@@ -134,7 +136,7 @@ beforeEach(() => {
 });
 
 describe('invokeFunction', () => {
-    it.skip('invokes a catalog function', async () => {
+    it('invokes a catalog function', async () => {
         const fn = catalogFunction();
         lookup.mockResolvedValue(Ok(fn));
         const result = await invoke(fn);
@@ -229,7 +231,7 @@ describe('invokeFunction', () => {
     });
 
     for (const kind of ['catalog', 'deployed'] as const) {
-        it.skipIf(kind === 'catalog')(`schedules async invocation: ${kind}`, async () => {
+        it(`schedules async invocation: ${kind}`, async () => {
             const fn = kind === 'catalog' ? catalogFunction() : deployedFunction();
             lookup.mockResolvedValue(Ok(fn));
             schedule.mockResolvedValue(Ok({ id: 'invocation-1', statusUrl: '/status' }));
@@ -240,7 +242,7 @@ describe('invokeFunction', () => {
         });
     }
 
-    it.skip('uses trigger rules for catalog functions', async () => {
+    it('uses trigger rules for catalog functions', async () => {
         const fn = catalogFunction();
         fn.definition = { ...fn.definition, trigger: { kind: 'schedule', frequency: 'every hour' }, input_schema_ref: null };
         lookup.mockResolvedValue(Ok(fn));
@@ -298,6 +300,31 @@ describe('invokeFunction', () => {
         expect(result.result.error.code).toBe('server_error');
     });
 
+    it('records the debounce key in the operation', async () => {
+        await invoke(undefined, 'wait', undefined, undefined, { key: 'caller-key', ttlMs: 60_000 });
+
+        expect(createLog.mock.calls[0]?.[1].meta).toMatchObject({ dedup_key: 'caller-key' });
+        expect(schedule.mock.calls[0]?.[0].debounce).toStrictEqual({ key: 'caller-key', ttlMs: 60_000 });
+    });
+
+    it.each([
+        { first: 'succeeded', debounced: { status: 'succeeded', completedAt: '2026-12-09T10:00:00.000Z', output: { title: 'Issue' } }, ends: 'success' },
+        {
+            first: 'failed',
+            debounced: { status: 'failed', completedAt: '2026-12-09T10:00:00.000Z', error: new NangoError('function_execution_failure') },
+            ends: 'failed'
+        }
+    ] as const)('ends the operation of a deduped call as $ends when the first call $first', async ({ debounced, ends }) => {
+        schedule.mockResolvedValue(Ok({ debounced }));
+
+        const result = await invoke(undefined, 'wait', undefined, undefined, { key: 'caller-key', ttlMs: 60_000 });
+
+        expect(result.result.unwrap()).toStrictEqual({ debounced });
+        expect(logCtx.warn).toHaveBeenCalledOnce();
+        expect(logCtx.success).toHaveBeenCalledTimes(ends === 'success' ? 1 : 0);
+        expect(logCtx.failed).toHaveBeenCalledTimes(ends === 'failed' ? 1 : 0);
+    });
+
     it('returns an execution error', async () => {
         schedule.mockResolvedValue(Err(new NangoError('function_failure', { error: 'execution failed' })));
         const result = await invoke();
@@ -351,7 +378,7 @@ describe('invokeFunction with an inline function', () => {
 });
 
 describe('resolveFunctionConnection', () => {
-    it.skip('returns connection not found', async () => {
+    it('returns connection not found', async () => {
         searchConnections.mockResolvedValue(Ok([]));
         const result = await resolveFunctionConnection({ fn: catalogFunction(), environmentId: 2, connectionId: 'connection-1' });
 
@@ -359,7 +386,7 @@ describe('resolveFunctionConnection', () => {
         expect(result.error.code).toBe('connection_not_found');
     });
 
-    it.skip('rejects an ambiguous connection', async () => {
+    it('rejects an ambiguous connection', async () => {
         searchConnections.mockResolvedValue(Ok([connection, { ...connection, config_id: 10, provider_config_key: 'another-github' }]));
         const result = await resolveFunctionConnection({ fn: catalogFunction(), environmentId: 2, connectionId: 'connection-1' });
 
@@ -367,7 +394,7 @@ describe('resolveFunctionConnection', () => {
         expect(result.error.code).toBe('invalid_invocation');
     });
 
-    it.skip('returns a connection error', async () => {
+    it('returns a connection error', async () => {
         searchConnections.mockResolvedValue(Err(new Error('connection lookup failed')));
         const result = await resolveFunctionConnection({ fn: catalogFunction(), environmentId: 2, connectionId: 'connection-1' });
 

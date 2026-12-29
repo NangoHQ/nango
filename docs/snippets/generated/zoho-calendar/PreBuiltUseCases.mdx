@@ -1,3 +1,86 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-bookings` | Make booking-resource occurrence records available for selected rooms in a branch and a configured local calendar-date window. | [Sync](/guides/syncs/sync-functions) |
+| `sync-branches` | Make organization resource-booking branches available with their local working schedules, buildings, and floors. | [Sync](/guides/syncs/sync-functions) |
+| `sync-calendars` | Make the connected user's accessible calendar metadata available as records, including hidden calendars. | [Sync](/guides/syncs/sync-functions) |
+| `sync-events` | Make non-CRM calendar events available as records with content, calendar membership, scheduling and recurrence information. | [Sync](/guides/syncs/sync-functions) |
+| `sync-favorite-resources` | Make the connected user's favorite-resource membership and identifying room metadata available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-features` | Make resource-booking feature definitions available as records, including their value types and hidden status. | [Sync](/guides/syncs/sync-functions) |
+| `sync-group-calendars` | Make group calendar identifiers and display names available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-resources` | Make Resource Booking room resources in a selected branch available as replicated records, including hidden resources. | [Sync](/guides/syncs/sync-functions) |
+| `sync-user-booking-settings` | Make users' Resource Booking defaults in a selected branch available as replicated records. Requires organization administrator authority and either ZohoCalendar.usersettings.READ or ZohoCalendar.usersettings.ALL. | [Sync](/guides/syncs/sync-functions) |
+| `add-calendar-share` | Grant a user or group access to a calendar. | [Tool](/guides/tools/customize-tools) |
+| `add-resource-to-favorites` | Mark an existing resource as a favorite in the connected user's resource-booking grid. | [Tool](/guides/tools/customize-tools) |
+| `batch-delete-buildings` | Request deletion of up to 20 buildings from one branch using the native hierarchy-removal array. Buildings with rooms block deletion. | [Tool](/guides/tools/customize-tools) |
+| `batch-delete-event-attachments` | Delete up to 20 selected attachments from one event in a single provider update. No restoration capability is documented. | [Tool](/guides/tools/customize-tools) |
+| `batch-delete-floors` | Request deletion of up to 20 floors in one branch, grouped by their buildings. Floors with rooms cannot be deleted. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-buildings` | Update up to 20 buildings in one branch, including their names and selected existing floor names or display orders. | [Tool](/guides/tools/customize-tools) |
+| `create-booking` | Book room resources with an optional recurrence rule, attendees, privacy, and notification choice. | [Tool](/guides/tools/customize-tools) |
+| `create-branch` | Create a resource-booking branch with its timezone, optional working hours, and optional initial buildings and named floors. | [Tool](/guides/tools/customize-tools) |
+| `create-building` | Create a building in a resource-booking branch, optionally specifying coordinates and a floor count. | [Tool](/guides/tools/customize-tools) |
+| `create-calendar` | Create a personal calendar with display, availability, URL-access and reminder settings. | [Tool](/guides/tools/customize-tools) |
+| `create-event` | Create a timed or all-day calendar event with optional attendees, recurrence, reminders, existing attachments and a Zoho Meeting. | [Tool](/guides/tools/customize-tools) |
+| `create-event-smart-add` | Create an event by letting Zoho interpret a natural-language event description. | [Tool](/guides/tools/customize-tools) |
+| `create-feature` | Create a resource-booking feature definition such as projector count, AC availability or contact-person text. | [Tool](/guides/tools/customize-tools) |
+| `create-floor` | Create a floor in a resource-booking building, optionally including a JPEG or PNG floor-map image. | [Tool](/guides/tools/customize-tools) |
+| `create-resource` | Create a room resource at a specified location, with capacity, feature mappings, and an optional image. Only room resources are supported. | [Tool](/guides/tools/customize-tools) |
+| `delete-booking` | Delete a room booking or explicitly selected recurring occurrences, optionally notifying attendees. No restore operation is documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-branch` | Delete a resource-booking branch. Branches tagged with rooms cannot be deleted; no restore operation is documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-building` | Delete a resource-booking building. Buildings tagged with rooms cannot be deleted; no restore operation is documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-calendar` | Delete a calendar by UID. Recovery and effects on contained events are not documented; treat the calendar and its contents as at risk. | [Tool](/guides/tools/customize-tools) |
+| `delete-event` | Delete an event, one recurring occurrence, or the selected and future occurrences using the event's latest version. | [Tool](/guides/tools/customize-tools) |
+| `delete-event-attachment` | Delete one attachment from an event while preserving its other details. No restoration capability is documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-feature` | Delete a resource-booking feature definition that is not assigned to any rooms. Recovery is not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-floor` | Delete a floor from a resource-booking building if no rooms are assigned to it. Recovery and map-retention semantics are undocumented. | [Tool](/guides/tools/customize-tools) |
+| `delete-resource` | Delete a resource and all bookings associated with it. No recovery operation is documented. | [Tool](/guides/tools/customize-tools) |
+| `download-event-attachment` | Download the original bytes of an attachment belonging to a known calendar event. | [Tool](/guides/tools/customize-tools) |
+| `download-resource-image` | Download the exact image bytes attached to a resource using its resource identifier. | [Tool](/guides/tools/customize-tools) |
+| `download-resource-qr-code` | Download the QR-code image used to open a resource in the Calendar mobile app for booking. | [Tool](/guides/tools/customize-tools) |
+| `get-booking` | Retrieve one room booking, optionally selecting a recurring occurrence. | [Tool](/guides/tools/customize-tools) |
+| `get-branch` | Retrieve one resource-booking branch's schedule, buildings, and floors. | [Tool](/guides/tools/customize-tools) |
+| `get-calendar` | Get a calendar by UID, or resolve the connected user's default or primary calendar. | [Tool](/guides/tools/customize-tools) |
+| `get-calendar-settings` | Get the connected user's calendar display, working-week, invitation, and notification preferences. | [Tool](/guides/tools/customize-tools) |
+| `get-event` | Get a calendar event or one specific recurring instance, including content, attendees and version. | [Tool](/guides/tools/customize-tools) |
+| `get-feature` | Get one resource-booking feature definition by ID. | [Tool](/guides/tools/customize-tools) |
+| `get-notification-settings` | Get the connected user's reminder and agenda email preferences. | [Tool](/guides/tools/customize-tools) |
+| `get-organization-booking-settings` | Get organization resource-booking limits and administrative policy flags. | [Tool](/guides/tools/customize-tools) |
+| `get-resource` | Get the details of one Resource Booking resource. | [Tool](/guides/tools/customize-tools) |
+| `get-resource-booking-access` | Check whether the connected user has access to Resource Booking. | [Tool](/guides/tools/customize-tools) |
+| `get-resource-free-busy` | Get a room resource's busy periods for a calendar-date range, retaining local time and timezone meaning. | [Tool](/guides/tools/customize-tools) |
+| `get-user-booking-settings` | Get Resource Booking grid and location defaults for the connected user, or for another user when called by an organization administrator. | [Tool](/guides/tools/customize-tools) |
+| `get-user-free-busy` | Get a user's busy intervals across all calendars for a specified time range. | [Tool](/guides/tools/customize-tools) |
+| `list-activity-logs` | Retrieve one page of user activity logs. Requires an organization administrator. | [Tool](/guides/tools/customize-tools) |
+| `list-bookings` | List bookings for selected room resources in a branch and a calendar-date range. | [Tool](/guides/tools/customize-tools) |
+| `list-branches` | List the organization's resource-booking branches, including their working schedules, buildings, and floors. | [Tool](/guides/tools/customize-tools) |
+| `list-building-bookings` | Retrieve room booking information for a selected building and local date range. | [Tool](/guides/tools/customize-tools) |
+| `list-calendar-shares` | List user and group recipients and their privileges for one calendar. | [Tool](/guides/tools/customize-tools) |
+| `list-calendars` | List calendars available to the connected user, optionally by category and including hidden calendars. | [Tool](/guides/tools/customize-tools) |
+| `list-event-group-attendees` | List member identities and RSVP information for one group invited to an event. | [Tool](/guides/tools/customize-tools) |
+| `list-event-instances` | List occurrences of one recurring event in a non-CRM calendar over at most 90 days. | [Tool](/guides/tools/customize-tools) |
+| `list-events` | List events in one non-CRM calendar over a range of at most 31 days, optionally expanding recurring occurrences. | [Tool](/guides/tools/customize-tools) |
+| `list-favorite-resources` | List resources marked as favorites in the connected user's resource-booking grid. | [Tool](/guides/tools/customize-tools) |
+| `list-features` | List resource-booking feature definitions, their value types and whether they are hidden from room setup. | [Tool](/guides/tools/customize-tools) |
+| `list-group-calendars` | List the group calendars visible to the connected user. | [Tool](/guides/tools/customize-tools) |
+| `list-my-bookings` | List bookings made by the connected user for a local calendar-date range. | [Tool](/guides/tools/customize-tools) |
+| `list-resources` | List Resource Booking resources at a branch, building, or floor, optionally restricted by visibility. | [Tool](/guides/tools/customize-tools) |
+| `list-user-booking-settings` | List users' Resource Booking settings for a location. Restricted to the organization administrator. | [Tool](/guides/tools/customize-tools) |
+| `move-event` | Relocate an event between personal or group calendars, optionally changing basic event details during the move. | [Tool](/guides/tools/customize-tools) |
+| `remove-calendar-share` | Remove an individual or group from a calendar's sharing list without deleting the calendar. | [Tool](/guides/tools/customize-tools) |
+| `remove-resource-from-favorites` | Unmark a resource as a favorite without deleting the resource or its bookings. | [Tool](/guides/tools/customize-tools) |
+| `search-events` | Find events whose titles match text in one calendar within a range of no more than three months. | [Tool](/guides/tools/customize-tools) |
+| `update-booking` | Partially modify a booking's title, description, privacy, local schedule, or recurrence, with explicit occurrence scope and notification choice. | [Tool](/guides/tools/customize-tools) |
+| `update-branch` | Partially update a resource-booking branch's name, timezone, or working schedule without altering its layout. | [Tool](/guides/tools/customize-tools) |
+| `update-calendar` | Modify selected calendar display, availability, URL-access and reminder settings without replacing unrelated settings. | [Tool](/guides/tools/customize-tools) |
+| `update-calendar-settings` | Partially update the connected user's calendar display, working-week, invitation, event-duration, and guest-permission preferences. | [Tool](/guides/tools/customize-tools) |
+| `update-calendar-share` | Replace the access privilege of an existing user or group calendar share. | [Tool](/guides/tools/customize-tools) |
+| `update-event` | Partially modify an event, a single recurring occurrence, or that occurrence and later ones; can also change attendees, recurrence, reminders and attachments. | [Tool](/guides/tools/customize-tools) |
+| `update-event-attendees` | Update attendee information exclusively, including attendee-only owner and organizer permission values. | [Tool](/guides/tools/customize-tools) |
+| `update-feature` | Replace a feature's name and optionally its room-setup visibility. Feature type cannot be modified. | [Tool](/guides/tools/customize-tools) |
+| `update-floor` | Replace a floor's name and ordering and optionally replace or remove its floor-map image. | [Tool](/guides/tools/customize-tools) |
+| `update-notification-settings` | Update the connected user's reminder email format, reminder enablement, agenda frequency, and optionally recipient email. | [Tool](/guides/tools/customize-tools) |
+| `update-organization-booking-settings` | Configure the organization advance-booking horizon and minimum and maximum booking durations. Organization administrator authority is required. | [Tool](/guides/tools/customize-tools) |
+| `update-resource` | Modify a room's details, location, visibility, feature associations, or image without requiring callers to resubmit unchanged mandatory details. | [Tool](/guides/tools/customize-tools) |
+| `upload-event-attachment` | Upload one file and obtain its attachment ID for use when creating or updating an event. Uploading alone does not associate it with an event. | [Tool](/guides/tools/customize-tools) |
+| `upsert-user-booking-settings` | Create or modify Resource Booking defaults for the connected user, or an administrator-selected user, using that user's identity as the match key. | [Tool](/guides/tools/customize-tools) |

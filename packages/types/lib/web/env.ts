@@ -15,11 +15,14 @@ export interface WindowEnv {
     publicLogoDevKey: string;
     publicStripeKey: string;
     publicPlainAppId: string;
+    publicAwsWafUrl: string;
     isCloud: boolean;
     isHosted: boolean;
     isEnterprise: boolean;
     /** The build has the license public key compiled in: a managed release */
     isManaged: boolean;
+    logsRetentionDays?: number;
+    auditRetentionDays?: number;
     features: {
         logs: boolean;
         scripts: boolean;

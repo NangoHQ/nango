@@ -1,3 +1,63 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-candidate-attachments` | Make available attachment metadata for accessible candidates with at least one job application. Records contain identifiers, filenames, categories, and MIME types, not file content. | [Sync](/guides/syncs/sync-functions) |
+| `sync-candidates` | Make available profiles of accessible candidates with at least one job application. Includes personal details, web identities, education, employment history, tags, and job-assignment summaries; excludes Talent Pool-only candidates. | [Sync](/guides/syncs/sync-functions) |
+| `sync-interviews` | Make available interviews for explicitly selected job applications, including organizer, candidate, location, named timezone, timeslots, and participation states. | [Sync](/guides/syncs/sync-functions) |
+| `sync-job-applications` | Make available accessible job applications associated with application-bearing candidates, including candidate/job context, application state, source, profile reference, and creation time when available. | [Sync](/guides/syncs/sync-functions) |
+| `sync-jobs` | Make company job records available with lifecycle, location, ad content, compensation, and custom-property values. | [Sync](/guides/syncs/sync-functions) |
+| `sync-offers` | Make company offer metadata, candidate/job references, workflow states, and property provenance available as records. Requires Extended or Admin credentials. | [Sync](/guides/syncs/sync-functions) |
+| `sync-pending-approval-requests` | Make available the pending job and offer approval requests where the connected user is an approver, including workflow steps and individual decisions. | [Sync](/guides/syncs/sync-functions) |
+| `sync-postings` | Make a configured company's active public, internal, or preferred-internal postings available with published content and application links. | [Sync](/guides/syncs/sync-functions) |
+| `sync-reviews` | Make reviews for a configured candidate/job application available as records, including reviewer, rating, comment, and timestamps. | [Sync](/guides/syncs/sync-functions) |
+| `sync-users` | Make company users available with identity, role, active state, external references, SSO settings, location, and access-group membership. | [Sync](/guides/syncs/sync-functions) |
+| `add-tags-to-candidate` | Add one or more tags to a candidate while retaining existing tags. | [Tool](/guides/tools/customize-tools) |
+| `create-candidate` | Create a recruiter-side candidate in the Talent Pool, or create a candidate assigned to a specified job. | [Tool](/guides/tools/customize-tools) |
+| `create-interview` | Create an interview record for a candidate and job with an organizer, named timezone, and one to fifty timeslots. | [Tool](/guides/tools/customize-tools) |
+| `create-job` | Create a job or job template with its location, classifications, ad content, compensation, and custom properties. Publication is a separate task. | [Tool](/guides/tools/customize-tools) |
+| `create-posting-application` | Submit a candidate's application to a published posting on the candidate's behalf, including screening answers, consent decisions, and supporting files. | [Tool](/guides/tools/customize-tools) |
+| `create-review` | Create a rating and optional comment for a candidate's job application, optionally specifying the reviewer and historical creation instant. | [Tool](/guides/tools/customize-tools) |
+| `create-user` | Create a company user with a configured system role, account language, optional password or SSO identity, and location. Requires user-administration authority. | [Tool](/guides/tools/customize-tools) |
+| `delete-candidate` | Delete a candidate record. Recovery and the cascade to related applications or files are not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-interview` | Delete an interview created through the Public API. Reversibility and external-calendar effects are not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-review` | Delete an existing review using its original reviewer identity. No restore operation is available in this contract. | [Tool](/guides/tools/customize-tools) |
+| `disable-job-publication` | Unpublish a job from all sources without deleting the job itself. | [Tool](/guides/tools/customize-tools) |
+| `download-candidate-attachment` | Download the original bytes of one accessible, non-malicious candidate attachment. | [Tool](/guides/tools/customize-tools) |
+| `enable-job-publication` | Publish a job's default ad with public or internal visibility and the provider's source and delay options. Company plan and approval rules apply. | [Tool](/guides/tools/customize-tools) |
+| `get-approval-request` | Get an approval request's subject, workflow, approvers, decisions, and current status. | [Tool](/guides/tools/customize-tools) |
+| `get-candidate` | Get a candidate's personal information, education, employment history, tags, and job assignments. | [Tool](/guides/tools/customize-tools) |
+| `get-candidate-job-application` | Get application details using the candidate and internal job IDs, including application ID, status, source, and rejection or withdrawal reason. | [Tool](/guides/tools/customize-tools) |
+| `get-current-user` | Get the user represented by the connection, including profile, role, SSO settings, location, and access groups. | [Tool](/guides/tools/customize-tools) |
+| `get-interview` | Get one interview's participants, location, timeslots, response states, and external references. | [Tool](/guides/tools/customize-tools) |
+| `get-job` | Get a job's content, classifications, compensation, custom properties, and lifecycle information. | [Tool](/guides/tools/customize-tools) |
+| `get-job-application` | Get a job application's status, profile reference, job reference, source identifier, and creation time by application ID. | [Tool](/guides/tools/customize-tools) |
+| `get-new-hire` | Get an onboarding new hire's identity, contact details, and social-media information by known new-hire ID. | [Tool](/guides/tools/customize-tools) |
+| `get-offer` | Get one candidate/job offer's state, timestamps, properties, and property provenance. | [Tool](/guides/tools/customize-tools) |
+| `get-posting` | Get a company's posting content and application URLs by posting ID or UUID, optionally adding source tracking to the application link. | [Tool](/guides/tools/customize-tools) |
+| `get-posting-application-status` | Get the candidate-facing application status for a candidate and published posting. | [Tool](/guides/tools/customize-tools) |
+| `get-review` | Get one candidate review, its reviewer, rating, comment, and application references. | [Tool](/guides/tools/customize-tools) |
+| `get-user` | Get a company user's profile, role, location, access groups, and SSO settings by user ID. | [Tool](/guides/tools/customize-tools) |
+| `list-candidate-attachments` | List the metadata of a candidate's attachments without downloading file content. | [Tool](/guides/tools/customize-tools) |
+| `list-candidate-offers` | List offers belonging to one candidate's application to a job, including property values and provenance. | [Tool](/guides/tools/customize-tools) |
+| `list-candidates` | List one page of candidates with at least one job application, optionally using keyword, application, source, screening-answer, and profile filters. | [Tool](/guides/tools/customize-tools) |
+| `list-interviews` | List the interviews for one job application, including participants, locations, timeslots, and attendance states. | [Tool](/guides/tools/customize-tools) |
+| `list-job-application-status-history` | List the status and substatus transitions for a candidate's application to a specified job. | [Tool](/guides/tools/customize-tools) |
+| `list-job-hiring-team-members` | List users assigned to a job's hiring team and their job-specific roles. | [Tool](/guides/tools/customize-tools) |
+| `list-job-positions` | List a job's current positions separately from requested position changes awaiting approval. | [Tool](/guides/tools/customize-tools) |
+| `list-jobs` | List company jobs, optionally matching a title query and job, location, team, or activity filters. | [Tool](/guides/tools/customize-tools) |
+| `list-offers` | List company offers by creation period, relative age, and status. Requires credentials for an Extended or Admin system-role user. | [Tool](/guides/tools/customize-tools) |
+| `list-pending-approval-requests` | List one page of pending job and offer approval requests where the connected user is an approver. | [Tool](/guides/tools/customize-tools) |
+| `list-postings` | List a company's active postings with title/location search and visibility, work-arrangement, language, release-time, and custom-field filters. | [Tool](/guides/tools/customize-tools) |
+| `list-reviews` | List all reviews for one candidate's application to a job. | [Tool](/guides/tools/customize-tools) |
+| `list-users` | List company users, optionally matching names, email, external data, external person IDs, or modification time. Company user-access authority is required. | [Tool](/guides/tools/customize-tools) |
+| `send-approval-decision` | Record an eligible approver's approval decision for a job or offer approval request. | [Tool](/guides/tools/customize-tools) |
+| `send-rejection-decision` | Record an eligible approver's rejection decision and required comment for a job or offer approval request. | [Tool](/guides/tools/customize-tools) |
+| `update-candidate` | Partially update a candidate's personal information, contact details, location, and web identities without changing tags, histories, or job assignments. | [Tool](/guides/tools/customize-tools) |
+| `update-interview` | Partially update location, named timezone, or the interview-level candidate response for an interview created through the Public API. | [Tool](/guides/tools/customize-tools) |
+| `update-job` | Partially update job content, classifications, compensation, or custom properties without requiring JSON Patch construction. Changes may trigger job approval. | [Tool](/guides/tools/customize-tools) |
+| `update-job-application-status` | Change the recruitment status of a candidate's application to a job, optionally specifying substatus, start instant, or a rejection/withdrawal reason. | [Tool](/guides/tools/customize-tools) |
+| `update-job-status` | Change a job's lifecycle status, including sourcing, filled, cancelled, or on hold. | [Tool](/guides/tools/customize-tools) |
+| `update-review` | Partially update a review's rating or comment while preserving its reviewer attribution. | [Tool](/guides/tools/customize-tools) |
+| `update-user` | Partially update a company user's identity, role, language, location, external data, or SSO settings. Requires user-management authority. | [Tool](/guides/tools/customize-tools) |
+| `upload-candidate-job-attachment` | Upload a resume, cover letter, or generic file for a candidate in the context of an assigned job. | [Tool](/guides/tools/customize-tools) |

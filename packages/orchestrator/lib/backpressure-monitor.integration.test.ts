@@ -83,5 +83,5 @@ async function immediate(scheduler: Scheduler, props: { groupKey: string; groupM
             ownerKey: null,
             retryKey: null
         })
-    ).unwrap();
+    ).unwrap().task;
 }

@@ -1,4 +1,5 @@
 import db from '@nangohq/database';
+import { getFlags } from '@nangohq/feature-flags';
 import { logContextGetter } from '@nangohq/logs';
 import { baseUrl, Err, Ok, report } from '@nangohq/utils';
 
@@ -149,6 +150,11 @@ async function runCreation(params: CreateAgentSessionParams): Promise<Result<Cre
         return Err(rejected(compiledToolset.error));
     }
 
+    const queryResultAvailable = await getFlags().isAgentSessionRunCodeEnabled(account.uuid);
+
+    const metaTools = { ...DEFAULT_META_TOOLS, ...(queryResultAvailable && { nangoQueryResult: true }), ...params.metaTools };
+    const tools = await agentSessionMcpDiscoveryService.withPublicMcpTools({ compiledToolset: compiledToolset.value, metaTools });
+
     // A session no token can reach is unusable, so a failed mint rolls back the insert with it.
     try {
         return await db.knex.transaction(async (trx) => {
@@ -157,8 +163,8 @@ async function runCreation(params: CreateAgentSessionParams): Promise<Result<Cre
                     accountId: account.id,
                     environmentId: environment.id,
                     resolvedConnections: resolvedConnections.value,
-                    compiledToolset: compiledToolset.value,
-                    metaTools: { ...DEFAULT_META_TOOLS, ...params.metaTools },
+                    compiledToolset: tools,
+                    metaTools,
                     expiresAt: new Date(Date.now() + (params.expiresInMs ?? DEFAULT_EXPIRES_IN_MS))
                 })
             ).unwrap();

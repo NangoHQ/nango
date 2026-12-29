@@ -46,6 +46,7 @@ export const getPublicConnections = asyncWrapperWithEnvironment<GetPublicConnect
     }
 
     const connections = await connectionService.listConnections({
+        accountId: account.id,
         environmentId: environment.id,
         connectionId: queryParam.connectionId,
         search: queryParam.search,

@@ -2,6 +2,8 @@ import { QueryClientProvider, QueryErrorResetBoundary } from '@tanstack/react-qu
 import { RouterProvider } from '@tanstack/react-router';
 import { useSearchParam } from 'react-use';
 
+import { TooltipProvider } from '@nangohq/design-system';
+
 import { I18nProvider } from './lib/i18n';
 import { getLanguage } from './lib/i18n/utils.js';
 import { queryClient } from './lib/query.js';
@@ -15,7 +17,9 @@ export const App: React.FC = () => {
         <QueryErrorResetBoundary>
             <QueryClientProvider client={queryClient}>
                 <I18nProvider defaultLanguage={language}>
-                    <RouterProvider router={router} />
+                    <TooltipProvider>
+                        <RouterProvider router={router} />
+                    </TooltipProvider>
                 </I18nProvider>
             </QueryClientProvider>
         </QueryErrorResetBoundary>

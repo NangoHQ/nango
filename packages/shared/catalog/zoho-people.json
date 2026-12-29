@@ -1636,7 +1636,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/zoho-people/syncs/attendance/178aafb08725b86228c19d833cebc32e76e404986aa69f20e792d3a01cd92240.cjs",
+                "ts": "templates-zero/zoho-people/syncs/attendance/178aafb08725b86228c19d833cebc32e76e404986aa69f20e792d3a01cd92240.ts"
+            }
         },
         {
             "type": "sync",
@@ -1702,7 +1706,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/zoho-people/syncs/departments/77eb0920679030798e490f6d24d8a5cc3d73e39ab73e7227d70586fa83af9162.cjs",
+                "ts": "templates-zero/zoho-people/syncs/departments/77eb0920679030798e490f6d24d8a5cc3d73e39ab73e7227d70586fa83af9162.ts"
+            }
         },
         {
             "type": "sync",
@@ -1758,7 +1766,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/zoho-people/syncs/designations/4fac43d61040c30c31bae98882a3cd5373204e253b42e112be374f85c312e9b4.cjs",
+                "ts": "templates-zero/zoho-people/syncs/designations/4fac43d61040c30c31bae98882a3cd5373204e253b42e112be374f85c312e9b4.ts"
+            }
         },
         {
             "type": "sync",
@@ -1834,7 +1846,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/zoho-people/syncs/employees/2035fd82908b98659f51c77424c69fc4920c7a71d0386d46493f32382bf9b175.cjs",
+                "ts": "templates-zero/zoho-people/syncs/employees/2035fd82908b98659f51c77424c69fc4920c7a71d0386d46493f32382bf9b175.ts"
+            }
         },
         {
             "type": "sync",
@@ -1904,7 +1920,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/zoho-people/syncs/form-records/524922108700989f0d813c0d7be5090821c4e31bf426bb70eb5d00c6e5a67904.cjs",
+                "ts": "templates-zero/zoho-people/syncs/form-records/524922108700989f0d813c0d7be5090821c4e31bf426bb70eb5d00c6e5a67904.ts"
+            }
         },
         {
             "type": "sync",
@@ -1964,7 +1984,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/zoho-people/syncs/forms/8b5457ec9859b2657c090213cf7734438890363bdb2c384efb8606ade33402a3.cjs",
+                "ts": "templates-zero/zoho-people/syncs/forms/8b5457ec9859b2657c090213cf7734438890363bdb2c384efb8606ade33402a3.ts"
+            }
         },
         {
             "type": "sync",
@@ -2020,7 +2044,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/zoho-people/syncs/holidays/badcb18bce2caf4fe963cff4126472b4b091abfc09ebb28151d39c231cf082a2.cjs",
+                "ts": "templates-zero/zoho-people/syncs/holidays/badcb18bce2caf4fe963cff4126472b4b091abfc09ebb28151d39c231cf082a2.ts"
+            }
         },
         {
             "type": "sync",
@@ -2099,7 +2127,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/zoho-people/syncs/leave-records/d49fb2e53b358dfb980b9a65b43836189e71f59890d7a58220d0e86444146497.cjs",
+                "ts": "templates-zero/zoho-people/syncs/leave-records/d49fb2e53b358dfb980b9a65b43836189e71f59890d7a58220d0e86444146497.ts"
+            }
         },
         {
             "type": "sync",
@@ -2161,7 +2193,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/zoho-people/syncs/leave-types/c4a72bdc95bcbd4945c33c2541095abd20445fcbd91a24fd9de3e59d0c799c96.cjs",
+                "ts": "templates-zero/zoho-people/syncs/leave-types/c4a72bdc95bcbd4945c33c2541095abd20445fcbd91a24fd9de3e59d0c799c96.ts"
+            }
         }
     ],
     "onEventScripts": {

@@ -1,3 +1,137 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-account-agents` | Make agent inventory and reported endpoint-security state available across reseller-accessible accounts, retaining account and organization references. | [Sync](/guides/syncs/sync-functions) |
+| `sync-account-external-ports` | Make External Recon exposure findings available across reseller-accessible accounts, retaining public addresses, detected services, risk classifications, scan times, and organization references. | [Sync](/guides/syncs/sync-functions) |
+| `sync-account-incident-report-comments` | Make comments on list-visible account incident reports available with parent references, text, author attribution, and creation/edit times. | [Sync](/guides/syncs/sync-functions) |
+| `sync-account-incident-reports` | Make incident reports visible in reseller account report collections available with content, security classification, lifecycle timestamps, and PSA references. Draft reports returned to the SOC are not part of the list-visible dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-account-invoices` | Make invoices across reseller-accessible accounts available with exact provider amounts, currency, status, licensed quantities, payment links, and billing lifecycle instants. | [Sync](/guides/syncs/sync-functions) |
+| `sync-account-memberships` | Make the account and organization membership relationships under a selected reseller-managed account available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-account-organizations` | Make organization summaries under a selected reseller-managed account available, including product counts and report configuration. | [Sync](/guides/syncs/sync-functions) |
+| `sync-account-remediations` | Make remediation steps belonging to list-visible account incident reports available with type-specific execution context and approval/completion state. | [Sync](/guides/syncs/sync-functions) |
+| `sync-account-remote-access-connections` | Make the provider-visible remote-access connection observations for a managed account available as records. The source exposes at most the latest 500 observations, not complete historical coverage. | [Sync](/guides/syncs/sync-functions) |
+| `sync-account-signals` | Make a managed account's security signals available with originating entities, type-specific evidence and investigation context. | [Sync](/guides/syncs/sync-functions) |
+| `sync-account-summary-reports` | Make a managed account's summary reports available with calendar periods, PDF links, commentary, metrics and incident details. | [Sync](/guides/syncs/sync-functions) |
+| `sync-account-usage-line-items` | Make current-reseller invoice account/product usage and billing line items available with parent invoice references and associated subscription terms. | [Sync](/guides/syncs/sync-functions) |
+| `sync-accounts` | Make reseller-accessible account records available with lifecycle state, support ownership, addresses, and Neighborhood Watch seat counts. | [Sync](/guides/syncs/sync-functions) |
+| `sync-agents` | Make the connected account's agent inventory, host networking, and endpoint security states available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-escalations` | Make account escalation summaries available as records, including stable kind codes, lifecycle state, organization associations, and PSA ticket IDs. | [Sync](/guides/syncs/sync-functions) |
+| `sync-external-ports` | Make account External Recon port findings available as records, including detected services, risk, scan times, and accessible organization associations. | [Sync](/guides/syncs/sync-functions) |
+| `sync-identities` | Make monitored account identities available as records, including directory associations, risk, MFA, enabled state, and per-identity billing status. | [Sync](/guides/syncs/sync-functions) |
+| `sync-incident-report-comments` | Make comments on discoverable account incident reports available as records linked to their parent reports. Comments on otherwise undiscoverable draft reports are not guaranteed to be represented. | [Sync](/guides/syncs/sync-functions) |
+| `sync-incident-reports` | Make account incident reports available as records containing report content, lifecycle, indicator counts, and resource associations. Draft reports are only available by a known ID and are not guaranteed discoverable in this dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-invoices` | Make account invoice records available with billing status, licensed-agent quantity, payment link, and finalization schedule. | [Sync](/guides/syncs/sync-functions) |
+| `sync-memberships` | Make account and organization membership relationships, associated users and permission levels available as replicated records. Pending invitations are not established memberships. | [Sync](/guides/syncs/sync-functions) |
+| `sync-organization-usage-line-items` | Make current-reseller invoice organization-level actual product usage records available with account, organization and parent invoice references. | [Sync](/guides/syncs/sync-functions) |
+| `sync-organizations` | Make account organization summaries available with grouping keys, report recipients, product counts, and tenant associations. Detail-only actual product usage is not included. | [Sync](/guides/syncs/sync-functions) |
+| `sync-platform-actions` | Make account operational platform action summaries available with status, severity, organization references, stable action-kind codes and external PSA ticket identifiers. Entity previews are not included. | [Sync](/guides/syncs/sync-functions) |
+| `sync-remediations` | Make remediation steps on discoverable account incident reports available as records with parent report linkage, parameters, approval, and completion state. Otherwise undiscoverable draft-report plans are not guaranteed represented. | [Sync](/guides/syncs/sync-functions) |
+| `sync-reseller-invoices` | Make current-reseller invoice summaries available with status, monetary amount, usage availability and finalization schedule. | [Sync](/guides/syncs/sync-functions) |
+| `sync-reseller-subscriptions` | Make the current reseller's managed-account commercial subscriptions available with lifecycle status, commitments, renewal settings and pricing schedules. | [Sync](/guides/syncs/sync-functions) |
+| `sync-siem-log-sources` | Make SIEM log source configuration, status, billing state, and daily event counts available as replicated records for the connected account. Access requires an appropriately authorized user-based API key. | [Sync](/guides/syncs/sync-functions) |
+| `sync-signals` | Make account security signals, originating entities, status, and investigation context available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-summary-reports` | Make summary-report coverage, PDF links, analyst commentary, security counts and incident summaries available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-unwanted-access-rules` | Make unwanted access policy rules available as replicated records, preserving scope, category, determination, catchall logic, schedule and audit metadata. | [Sync](/guides/syncs/sync-functions) |
+| `batch-create-unwanted-access-rules` | Create up to 50 standard unwanted access rules for values in one category, sharing scope, determination, note and schedule, using the provider's atomic multi-value creation request. Only the last created rule is returned by the provider. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-account-remediation-approvals` | Approve all unapproved remediations in one account incident report, triggering assisted execution while allowing selected automated steps to be handled manually. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-account-remediation-rejections` | Reject all unapproved remediations for one account incident report and send the plan back to the Huntress SOC with feedback. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-remediation-approvals` | Approve all unapproved remediation steps in one sent incident report, optionally reserving selected otherwise-automated steps for manual completion. Approval immediately triggers assisted remediation execution. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-remediation-rejections` | Reject all unapproved remediations on one sent incident report and send the report back to the Huntress SOC with feedback and optional contact details. | [Tool](/guides/tools/customize-tools) |
+| `create-account` | Create an account under the connected reseller, provision its products or trials, and establish its initial administrators. | [Tool](/guides/tools/customize-tools) |
+| `create-account-incident-report-comment` | Create an account-visible incident report comment and notify the account's incident-report notification recipients, not the Huntress SOC. | [Tool](/guides/tools/customize-tools) |
+| `create-account-organization` | Create an organization in a reseller-managed account with a name and agent-grouping key. | [Tool](/guides/tools/customize-tools) |
+| `create-incident-report-comment` | Create a comment visible to account members who can see the report and notify account incident-report notification recipients. The SOC is not notified and will not respond. | [Tool](/guides/tools/customize-tools) |
+| `create-organization` | Create an organization with its public name and agent-grouping key in the connected account. | [Tool](/guides/tools/customize-tools) |
+| `create-reseller-subscription` | Create a product subscription on a reseller-managed account using Huntress's default terms, conditions and pricing. | [Tool](/guides/tools/customize-tools) |
+| `create-reseller-subscription-upgrade` | Upgrade an active commercial subscription by creating a higher-minimum and/or higher-price-tier replacement subscription, immediately or at next renewal. | [Tool](/guides/tools/customize-tools) |
+| `delete-account-agent` | Schedule remote uninstall of one agent and immediately remove its agent record from the account. | [Tool](/guides/tools/customize-tools) |
+| `delete-account-membership` | Delete an access relationship to an account or organization. The associated user is not deleted. | [Tool](/guides/tools/customize-tools) |
+| `delete-account-organization` | Delete an organization and associated configurations across Huntress, including Managed SAT; optionally revoke its agent-registration key. | [Tool](/guides/tools/customize-tools) |
+| `delete-agent` | Schedule remote removal of the Huntress agent from its host and immediately remove the agent from the account. Requires a user-based API key permitted to uninstall agents. | [Tool](/guides/tools/customize-tools) |
+| `delete-membership` | Remove one user's membership association with an account or organization. Does not delete the user. | [Tool](/guides/tools/customize-tools) |
+| `delete-organization` | Delete an organization and its associated configurations across Huntress, including Managed SAT. Optionally revoke its key to stop new agent registration from deployments referencing that key; recovery is not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-unwanted-access-rule` | Delete one standard, catchall, or catchall-exception unwanted access rule, removing that policy rule. Recoverability is not documented. | [Tool](/guides/tools/customize-tools) |
+| `disable-account-agent-isolation` | Schedule restoration of an isolated account host's network connectivity. | [Tool](/guides/tools/customize-tools) |
+| `disable-account-permanently` | Irreversibly disable an account, uninstall all its agents, and schedule account deletion 10 days after the initial request. | [Tool](/guides/tools/customize-tools) |
+| `disable-agent-isolation` | Schedule release of a host's network isolation. Requires a user-based API key permitted to release agents. | [Tool](/guides/tools/customize-tools) |
+| `enable-account-agent-isolation` | Schedule network isolation of an account agent's host while retaining Huntress connectivity. | [Tool](/guides/tools/customize-tools) |
+| `enable-agent-isolation` | Schedule host network isolation while retaining Huntress connectivity. Requires a user-based API key permitted to isolate agents. | [Tool](/guides/tools/customize-tools) |
+| `get-account` | Get one account accessible to the connected reseller. | [Tool](/guides/tools/customize-tools) |
+| `get-account-agent` | Get a known agent and its current reported security, network, and host state within a reseller account. | [Tool](/guides/tools/customize-tools) |
+| `get-account-external-port` | Get one External Recon port finding in a reseller account. | [Tool](/guides/tools/customize-tools) |
+| `get-account-incident-report` | Get one account incident report by ID, including draft reports returned to the Huntress SOC. | [Tool](/guides/tools/customize-tools) |
+| `get-account-invoice` | Get invoice details and its payment invoice link for a known invoice in a reseller account. | [Tool](/guides/tools/customize-tools) |
+| `get-account-membership` | Get one account or organization access relationship within a managed account. | [Tool](/guides/tools/customize-tools) |
+| `get-account-organization` | Get a managed account's organization and its active-product usage metrics. Log usage data has at most 90 days of retention. | [Tool](/guides/tools/customize-tools) |
+| `get-account-remediation` | Get one remediation step and its approval/completion state within an account incident report. | [Tool](/guides/tools/customize-tools) |
+| `get-account-signal` | Get a single managed account security signal with its originating entity, evidence details and investigation context. | [Tool](/guides/tools/customize-tools) |
+| `get-account-summary-report` | Get one summary report, including its PDF link, reporting dates, analyst notes, security metrics and incident details. | [Tool](/guides/tools/customize-tools) |
+| `get-actor` | Identify the user, account, and reseller associated with the connection, preserving omitted entities and permission redactions. | [Tool](/guides/tools/customize-tools) |
+| `get-agent` | Get one endpoint agent's inventory and security status by ID. | [Tool](/guides/tools/customize-tools) |
+| `get-connected-account` | Get the top-level account associated with the connection, including status, support arrangements, addresses, and Neighborhood Watch seat allocations. | [Tool](/guides/tools/customize-tools) |
+| `get-escalation` | Get an escalation and its provider-supplied associated-entity preview. | [Tool](/guides/tools/customize-tools) |
+| `get-external-port` | Get one External Recon port finding by its record ID. | [Tool](/guides/tools/customize-tools) |
+| `get-identity` | Get a monitored identity's provider, account associations, risk, MFA, billing, and directory status. | [Tool](/guides/tools/customize-tools) |
+| `get-incident-report` | Get one incident report, including a draft returned to the SOC after remediation-plan rejection. | [Tool](/guides/tools/customize-tools) |
+| `get-invoice` | Get the billing details and payment-invoice link for one account invoice. | [Tool](/guides/tools/customize-tools) |
+| `get-membership` | Get one membership relationship, its user, account or organization scope, and permission level. | [Tool](/guides/tools/customize-tools) |
+| `get-organization` | Get an organization, its configured report recipients, summary counts, and available actual product usage metrics. SIEM log usage data has a maximum retention of 90 days. | [Tool](/guides/tools/customize-tools) |
+| `get-platform-action` | Get an operational platform action and its provider-returned associated entity context, including whether more entities exist. | [Tool](/guides/tools/customize-tools) |
+| `get-remediation` | Get a single remediation step and its approval, context, and completion state within an incident report. | [Tool](/guides/tools/customize-tools) |
+| `get-reseller-invoice` | Get one reseller invoice, its intended collection amount, payment link, status and scheduled finalization. | [Tool](/guides/tools/customize-tools) |
+| `get-reseller-subscription` | Get a commercial subscription for a reseller-managed account, including its lifecycle, commitments, renewal and pricing schedules. | [Tool](/guides/tools/customize-tools) |
+| `get-siem-log-source` | Get one SIEM log source, including billing status and current and previous UTC-day event counts. | [Tool](/guides/tools/customize-tools) |
+| `get-signal` | Get one security signal with its originating entity and investigation context. | [Tool](/guides/tools/customize-tools) |
+| `get-summary-report` | Get one summary report, including its PDF link, coverage dates, analyst notes, complete security counts and incident summaries. | [Tool](/guides/tools/customize-tools) |
+| `get-unwanted-access-rule` | Get one unwanted access rule and its scope, match logic, schedule and audit metadata. | [Tool](/guides/tools/customize-tools) |
+| `list-account-agents` | List one page of agents in a specified reseller account, with host, platform, organization, and version filters. | [Tool](/guides/tools/customize-tools) |
+| `list-account-external-ports` | List a page of External Recon port findings for a reseller account, optionally restricted to risky services, a port, protocol, service, or organization. | [Tool](/guides/tools/customize-tools) |
+| `list-account-incident-report-comments` | List one page of comments on a single account incident report. | [Tool](/guides/tools/customize-tools) |
+| `list-account-incident-reports` | List one page of an account's incident reports with security, organization, endpoint, and PSA-ticket filters. | [Tool](/guides/tools/customize-tools) |
+| `list-account-invoices` | List one page of invoices for a reseller account, optionally filtered by lifecycle status or usage association. | [Tool](/guides/tools/customize-tools) |
+| `list-account-memberships` | List account and organization memberships under a reseller-managed account, optionally filtered by organization, user, or permission. | [Tool](/guides/tools/customize-tools) |
+| `list-account-organizations` | List one page of organizations in a selected reseller-managed account, with optional name and key filters. | [Tool](/guides/tools/customize-tools) |
+| `list-account-remediations` | List one page of remediations belonging to a single account incident report, optionally filtered by types and statuses. | [Tool](/guides/tools/customize-tools) |
+| `list-account-remote-access-connections` | List up to the latest 500 observed remote-access-tool connections for a managed account. Results are informational observations, not live sessions or a complete history. | [Tool](/guides/tools/customize-tools) |
+| `list-account-signals` | List one page of security signals in a managed account, with entity, investigation, organization, type and status filters. | [Tool](/guides/tools/customize-tools) |
+| `list-account-summary-reports` | List one page of summary reports for a managed account, including report periods, analyst commentary, PDF links and security metrics. | [Tool](/guides/tools/customize-tools) |
+| `list-account-usage-line-items` | List one page of an invoice's product usage and billing breakdown by account, including associated subscription terms. | [Tool](/guides/tools/customize-tools) |
+| `list-accounts` | List one page of accounts accessible to the reseller connection, optionally filtered by status, name, or subdomain. | [Tool](/guides/tools/customize-tools) |
+| `list-agents` | List one page of endpoint agents in the connected account, optionally filtered by organization, host, platform, operating system, or installed version. | [Tool](/guides/tools/customize-tools) |
+| `list-escalations` | List one page of account escalations requiring administrative attention, with severity, status, organization, subtype, and PSA ticket filters. | [Tool](/guides/tools/customize-tools) |
+| `list-external-ports` | List one page of External Recon port findings, optionally restricted by organization, protocol, port, service, and risk. | [Tool](/guides/tools/customize-tools) |
+| `list-identities` | List one page of monitored identities with organization, provider, risk, MFA, billing, guest, enabled-state, and escalation filters. | [Tool](/guides/tools/customize-tools) |
+| `list-incident-report-comments` | List one page of comments on a single incident report. | [Tool](/guides/tools/customize-tools) |
+| `list-incident-reports` | List one page of incident reports, with threat, status, severity, platform, organization, agent, and PSA ticket filters. | [Tool](/guides/tools/customize-tools) |
+| `list-invoices` | List one page of account invoices, optionally filtered by status or whether they have usage line items. | [Tool](/guides/tools/customize-tools) |
+| `list-known-vpns` | List the VPN and proxy operators recognized by Huntress, including their rule-selection identifiers. | [Tool](/guides/tools/customize-tools) |
+| `list-memberships` | List one page of user memberships and permission levels across the connected account and its organizations. | [Tool](/guides/tools/customize-tools) |
+| `list-organization-usage-line-items` | List one page of an invoice's actual product usage broken down by organization. | [Tool](/guides/tools/customize-tools) |
+| `list-organizations` | List one page of organizations in the connected account, with optional provider name and key filters. | [Tool](/guides/tools/customize-tools) |
+| `list-platform-actions` | List one page of operational issues affecting Huntress monitoring or protection, optionally filtered by organization, status, severity, or subtype. Platform actions are not incident reports. | [Tool](/guides/tools/customize-tools) |
+| `list-remediations` | List one page of remediation steps belonging to an incident report, optionally filtered by remediation types and states. | [Tool](/guides/tools/customize-tools) |
+| `list-remote-access-connections` | List informational observations of remote access tools on monitored hosts. Huntress returns at most 500 results, newest last-seen first, and does not support pagination. | [Tool](/guides/tools/customize-tools) |
+| `list-reseller-invoices` | List one page of the current reseller's invoices, optionally filtered by billing status. | [Tool](/guides/tools/customize-tools) |
+| `list-reseller-subscriptions` | List one page of commercial product subscriptions for the current reseller's managed accounts, including schedules and commitments. | [Tool](/guides/tools/customize-tools) |
+| `list-siem-log-sources` | List one page of SIEM log sources in the connected account, optionally filtered by organization, account-only configuration, or source type. Requires a user-based API key with appropriate permissions. | [Tool](/guides/tools/customize-tools) |
+| `list-signals` | List one filtered page of security signals, including entity context, investigation details and status. | [Tool](/guides/tools/customize-tools) |
+| `list-summary-reports` | List one page of account summary reports, including PDF links, analyst commentary, security metrics and incident summaries. | [Tool](/guides/tools/customize-tools) |
+| `list-unwanted-access-rules` | List one page of unwanted access rules by scope, matching attribute, determination, status or rule logic. | [Tool](/guides/tools/customize-tools) |
+| `search-siem-logs` | Execute a read-only ESQL query over an explicit time range and return one page of up to 200 log records or query-selected rows. | [Tool](/guides/tools/customize-tools) |
+| `send-account-membership-invitation` | Invite a user to a managed account or one of its organizations with a selected permission. Membership exists only after acceptance. | [Tool](/guides/tools/customize-tools) |
+| `send-membership-invitation` | Invite a user to the connected account or a specified organization with a chosen permission level. Creates a membership invitation; the membership exists only after the user accepts. | [Tool](/guides/tools/customize-tools) |
+| `update-account` | Partially update a reseller account's name, portal subdomain, owner phone, support ownership, or addresses. | [Tool](/guides/tools/customize-tools) |
+| `update-account-agent` | Replace an account agent's tags or change its desired EDR tamper-protection setting. | [Tool](/guides/tools/customize-tools) |
+| `update-account-incident-report-resolution` | Resolve a sent account incident report after all its remediations have been approved; does not guarantee remediation execution is complete. | [Tool](/guides/tools/customize-tools) |
+| `update-account-membership` | Replace the permission granted by one account or organization membership without editing the user identity. | [Tool](/guides/tools/customize-tools) |
+| `update-account-organization` | Partially update an organization's name, agent-grouping key, or branded-report recipients in a managed account. | [Tool](/guides/tools/customize-tools) |
+| `update-account-remediation-completion` | Record whether a manual remediation has been carried out, or undo its completion marker. | [Tool](/guides/tools/customize-tools) |
+| `update-agent` | Replace an agent's tags and/or change its desired EDR tamper-protection state. Requires a user-based API key with the relevant editing and security-settings permissions. | [Tool](/guides/tools/customize-tools) |
+| `update-escalation-resolution` | Resolve an escalation directly, temporarily dismiss unwanted-access events, or resolve unwanted access by creating scoped expected/unauthorized access rules. Requires a user-based key with escalation-write permission. | [Tool](/guides/tools/customize-tools) |
+| `update-incident-report-resolution` | Resolve a sent incident report after all its remediations have been approved. Resolution does not establish that assisted or manual remediation work has finished. | [Tool](/guides/tools/customize-tools) |
+| `update-membership` | Replace the permission level on one existing account or organization membership without changing its user or scope. | [Tool](/guides/tools/customize-tools) |
+| `update-organization` | Partially update an organization's public name, agent-grouping key, or the recipients of monthly and quarterly branded reports. | [Tool](/guides/tools/customize-tools) |
+| `update-remediation-completion` | Record whether a manual remediation has been carried out, or undo its recorded completion. This does not approve the remediation and may resolve the report if it completes the last outstanding step. | [Tool](/guides/tools/customize-tools) |
+| `update-reseller-subscription` | Partially update an approved subscription's commercial terms, or an active subscription's auto-renew setting and additional units. | [Tool](/guides/tools/customize-tools) |
+| `update-unwanted-access-rule` | Partially update an unwanted access rule's note and UTC schedule dates. Category, matched value, scope, logic and determination cannot be changed. | [Tool](/guides/tools/customize-tools) |

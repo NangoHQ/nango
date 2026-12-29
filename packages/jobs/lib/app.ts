@@ -5,7 +5,7 @@ import { destroy as destroyFeatureFlags, initialize as initializeFeatureFlags } 
 import { generateImage } from '@nangohq/fleet';
 import { destroy as destroyKvstore } from '@nangohq/kvstore';
 import { destroy as destroyLogs, otlp } from '@nangohq/logs';
-import { getOtlpRoutes, startCatalogFlagRefresh, stopCatalogFlagRefresh } from '@nangohq/shared';
+import { getOtlpRoutes, loadCatalog } from '@nangohq/shared';
 import { getLogger, metrics, once, report, stringifyError } from '@nangohq/utils';
 
 import { orchestratorClient } from './clients.js';
@@ -18,6 +18,7 @@ import { assertInternalTlsCompatibleWithLambda } from './runner/lambda.js';
 import { getDefaultFleet, startFleets, stopFleets } from './runtime/runtimes.js';
 import { server } from './server.js';
 import { pubsub } from './utils/pubsub.js';
+import { WebhookDeliveryWorker } from './webhook/deliveries/worker.js';
 import { DispatchQueueConsumer } from './webhook/dispatch-queue/consumer.js';
 
 const logger = getLogger('Jobs');
@@ -36,8 +37,8 @@ process.on('uncaughtException', (err) => {
 
 try {
     await initializeFeatureFlags();
-    // Decides whether the template catalog is read from catalog.json; read before running any task.
-    await startCatalogFlagRefresh();
+    // Read before running any task, rather than in the first one that needs the catalog.
+    loadCatalog();
     assertInternalTlsCompatibleWithLambda();
     assertRunnerAuthMaterial();
 
@@ -68,6 +69,12 @@ try {
               taskCapDeferMs: envs.NANGO_TASK_DISPATCH_TASK_CAP_DEFER_MS
           })
         : undefined;
+
+    const webhookDeliveryWorker = new WebhookDeliveryWorker({
+        maxConcurrency: envs.WEBHOOK_DELIVERY_MAX_CONCURRENCY,
+        envMaxConcurrency: envs.WEBHOOK_DELIVERY_ENV_MAX_CONCURRENCY,
+        tickIntervalMs: envs.WEBHOOK_DELIVERY_TICK_INTERVAL_MS
+    });
 
     // We are using a setTimeout because we don't want overlapping setInterval if the DB is down
     let healthCheck: NodeJS.Timeout | undefined;
@@ -107,6 +114,7 @@ try {
             if (webhookDispatchConsumer) {
                 await webhookDispatchConsumer.stop();
             }
+            await webhookDeliveryWorker.stop();
             logger.info('Consumers closed');
         })();
         const serverClosed = new Promise<void>((resolve) => {
@@ -120,7 +128,6 @@ try {
         void (async () => {
             await Promise.all([consumersStopped, serverClosed]);
             otlp.stop();
-            stopCatalogFlagRefresh();
             await destroyFeatureFlags();
             await destroyLogs();
             await stopFleets();
@@ -158,6 +165,9 @@ try {
 
     invocationsProcessor.start();
     lambdaKeepWarmProcessor.start();
+
+    webhookDeliveryWorker.start();
+    logger.info('webhook delivery worker started');
 
     if (webhookDispatchConsumer) {
         webhookDispatchConsumer.start();

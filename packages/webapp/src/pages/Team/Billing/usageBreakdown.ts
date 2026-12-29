@@ -15,7 +15,10 @@ export const BREAKDOWN_DIMENSIONS = {
     function_compute_gbms: ['integration_id', 'connection_id', 'function_name', 'function_type', 'success', 'environment_id'],
     function_duration_seconds: ['integration_id', 'connection_id', 'function_name', 'function_type', 'success', 'environment_id'],
     function_logs: ['integration_id', 'connection_id', 'function_name', 'function_type', 'success', 'environment_id'],
-    data_transfer: ['environment_id', 'integration_id', 'connection_id', 'source']
+    data_transfer: ['environment_id', 'integration_id', 'connection_id', 'source'],
+    tool_calls: ['integration_id', 'environment_id'],
+    sync_duration_seconds: ['integration_id', 'connection_id', 'function_name', 'function_type', 'success', 'environment_id'],
+    sync_data_transfer: ['environment_id', 'integration_id', 'connection_id', 'source']
 } as const satisfies { [M in UsageMetric]: readonly BreakdownDimensions[M][] };
 
 /** Union of every breakdown dimension across all metrics. */
@@ -42,16 +45,13 @@ export const DIMENSION_LABELS: Record<AnyBreakdownDimension, string> = {
     source: 'Source'
 };
 
-/**
- * Display label for a dimension value. The backend emits `success` as the boolean
- * strings `'true'`/`'false'`, which we show as Success/Failed to match the logs screen,
- * and the `action` function type is shown as tool. Other values are shown verbatim.
- */
+/** Display label for a dimension value; `success` reads Success/Failed to match the logs screen. */
 export function formatDimensionValue(dimension: AnyBreakdownDimension, value: string): string {
     if (dimension === 'success') {
         if (value === 'true') return 'Success';
         if (value === 'false') return 'Failed';
     }
+    if (value === '' && dimension === 'integration_id') return 'No integration';
     if (dimension === 'function_type' && value === 'action') return 'tool';
     return value;
 }
@@ -64,13 +64,15 @@ export function formatDimensionValue(dimension: AnyBreakdownDimension, value: st
  */
 export function parseFilterParam(raw: string, allowed: readonly AnyBreakdownDimension[]): { dimension: AnyBreakdownDimension; value: string } | null {
     const colon = raw.indexOf(':');
-    const hasDimensionAndValue = colon > 0 && colon < raw.length - 1;
-    if (!hasDimensionAndValue) return null;
+    if (colon < 1) return null;
 
     const dimension = raw.slice(0, colon) as AnyBreakdownDimension;
     if (!allowed.includes(dimension)) return null;
 
-    return { dimension, value: raw.slice(colon + 1) };
+    const value = raw.slice(colon + 1);
+    if (value === '' && dimension !== 'integration_id') return null;
+
+    return { dimension, value };
 }
 
 /**

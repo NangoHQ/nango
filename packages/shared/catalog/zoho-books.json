@@ -13400,7 +13400,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/zoho-books/syncs/bank-accounts/ce477473db9f6c51104efd25baeb80e3cfaad65697047008c21369eeae693e31.cjs",
+                "ts": "templates-zero/zoho-books/syncs/bank-accounts/ce477473db9f6c51104efd25baeb80e3cfaad65697047008c21369eeae693e31.ts"
+            }
         },
         {
             "type": "sync",
@@ -13502,7 +13506,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/zoho-books/syncs/bills/b9d6ba9df20c18973c8314c46a4338a762701f7f1022b03af5a23b0c303edb45.cjs",
+                "ts": "templates-zero/zoho-books/syncs/bills/b9d6ba9df20c18973c8314c46a4338a762701f7f1022b03af5a23b0c303edb45.ts"
+            }
         },
         {
             "type": "sync",
@@ -13623,7 +13631,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/zoho-books/syncs/chart-of-accounts/140828b250abc2c38dbdc7f0278ecb8964c8ddde79d09e360c6e684b00190489.cjs",
+                "ts": "templates-zero/zoho-books/syncs/chart-of-accounts/140828b250abc2c38dbdc7f0278ecb8964c8ddde79d09e360c6e684b00190489.ts"
+            }
         },
         {
             "type": "sync",
@@ -13706,7 +13718,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/zoho-books/syncs/contacts/2d7f81ea4f71118ba2202cda3811dc36d4c642b78132f52176b515e2daa31c55.cjs",
+                "ts": "templates-zero/zoho-books/syncs/contacts/2d7f81ea4f71118ba2202cda3811dc36d4c642b78132f52176b515e2daa31c55.ts"
+            }
         },
         {
             "type": "sync",
@@ -13799,7 +13815,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/zoho-books/syncs/credit-notes/1d31bd4156aea424237d76f358c5ede71b441ff6fc85ec567d79dec953c4882f.cjs",
+                "ts": "templates-zero/zoho-books/syncs/credit-notes/1d31bd4156aea424237d76f358c5ede71b441ff6fc85ec567d79dec953c4882f.ts"
+            }
         },
         {
             "type": "sync",
@@ -13961,7 +13981,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/zoho-books/syncs/estimates/221230426d16dbea79ddaafe33306d479b1418fdd6254c074a883263c32d76ef.cjs",
+                "ts": "templates-zero/zoho-books/syncs/estimates/221230426d16dbea79ddaafe33306d479b1418fdd6254c074a883263c32d76ef.ts"
+            }
         },
         {
             "type": "sync",
@@ -14066,7 +14090,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/zoho-books/syncs/expenses/cdeccf51dd2655e5455cdacfeaa531e41736816f45c1fa8c216945cdff469ef1.cjs",
+                "ts": "templates-zero/zoho-books/syncs/expenses/cdeccf51dd2655e5455cdacfeaa531e41736816f45c1fa8c216945cdff469ef1.ts"
+            }
         },
         {
             "type": "sync",
@@ -14161,7 +14189,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/zoho-books/syncs/invoices/2a020098da5fb98de8655018fa78fa7d064fb4496d146a236962d83f16f75a92.cjs",
+                "ts": "templates-zero/zoho-books/syncs/invoices/2a020098da5fb98de8655018fa78fa7d064fb4496d146a236962d83f16f75a92.ts"
+            }
         },
         {
             "type": "sync",
@@ -14286,7 +14318,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/zoho-books/syncs/items/8d21fa9764988b521285f9276657a87380f9d8becb134340bc180ee375d81b30.cjs",
+                "ts": "templates-zero/zoho-books/syncs/items/8d21fa9764988b521285f9276657a87380f9d8becb134340bc180ee375d81b30.ts"
+            }
         },
         {
             "type": "sync",
@@ -14594,7 +14630,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/zoho-books/syncs/journals/483bc771e2c525ca25ea6fb292fadb9f3c275b42c91910e0063413fb973877a7.cjs",
+                "ts": "templates-zero/zoho-books/syncs/journals/483bc771e2c525ca25ea6fb292fadb9f3c275b42c91910e0063413fb973877a7.ts"
+            }
         },
         {
             "type": "sync",
@@ -14725,7 +14765,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/zoho-books/syncs/payments/cc43539a1146516a8993c7f8799f9a6ef8349c31d976e38521ce5bb17c11f15e.cjs",
+                "ts": "templates-zero/zoho-books/syncs/payments/cc43539a1146516a8993c7f8799f9a6ef8349c31d976e38521ce5bb17c11f15e.ts"
+            }
         },
         {
             "type": "sync",
@@ -14808,7 +14852,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/zoho-books/syncs/purchase-orders/c83bed104cf866743f8c949140c776e09c31920dc7278f0a6294cb1f7463074f.cjs",
+                "ts": "templates-zero/zoho-books/syncs/purchase-orders/c83bed104cf866743f8c949140c776e09c31920dc7278f0a6294cb1f7463074f.ts"
+            }
         },
         {
             "type": "sync",
@@ -14912,7 +14960,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/zoho-books/syncs/taxes/1cea8065fcc6828be0588fc684492f5108e8f9fe6777b1225a1940ce25c218b4.cjs",
+                "ts": "templates-zero/zoho-books/syncs/taxes/1cea8065fcc6828be0588fc684492f5108e8f9fe6777b1225a1940ce25c218b4.ts"
+            }
         },
         {
             "type": "sync",
@@ -15014,7 +15066,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/zoho-books/syncs/vendor-payments/9b1e9e0d9ed8bb3c9514d94bec15a5f700170f4da3f5838a5cb6ceef445a1848.cjs",
+                "ts": "templates-zero/zoho-books/syncs/vendor-payments/9b1e9e0d9ed8bb3c9514d94bec15a5f700170f4da3f5838a5cb6ceef445a1848.ts"
+            }
         }
     ],
     "onEventScripts": {

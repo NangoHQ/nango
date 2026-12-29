@@ -3,9 +3,11 @@ import * as z from 'zod';
 import { EndUserMapper } from '@nangohq/shared';
 import { getLogger, requireEmptyQuery, zodErrorToHTTP } from '@nangohq/utils';
 
+import { dek, envs } from '../../env.js';
 import { connectionTagsSchema, endUserSchema, providerConfigKeySchema, webhookUrlSchema } from '../../helpers/validation.js';
 import * as connectSessionService from '../../services/connectSession.service.js';
 import { asyncWrapperWithEnvironment } from '../../utils/asyncWrapper.js';
+import { computeBindingToken, CONNECT_SESSION_BINDING_COOKIE, resolveBindingKey } from '../../utils/connectSessionBinding.js';
 import { mapDeprecatedConnectionConfigWebhookUrl } from './mapDeprecatedConnectionConfigWebhookUrl.js';
 
 import type { RequestLocalsWithEnvironment } from '../../utils/express.js';
@@ -105,7 +107,8 @@ export async function generateSession(
     res: Response<any, RequestLocalsWithEnvironment>,
     body: PostConnectSessions['Body'],
     plan?: DBPlan | null,
-    isPreview = false
+    isPreview = false,
+    { setBindingCookie = false }: { setBindingCookie?: boolean } = {}
 ) {
     const mapped = mapDeprecatedConnectionConfigWebhookUrl(body);
     if (!mapped.ok) {
@@ -136,11 +139,24 @@ export async function generateSession(
         return;
     }
 
+    const browserBindingToken = buildBrowserBindingToken(result.value.sessionId);
+    // The dashboard calls us from the browser that will open the flow, so we can bind it ourselves.
+    if (browserBindingToken && setBindingCookie) {
+        res.cookie(CONNECT_SESSION_BINDING_COOKIE, browserBindingToken, {
+            maxAge: connectSessionService.CONNECT_SESSION_TTL_MS,
+            secure: res.req.secure,
+            httpOnly: true,
+            sameSite: 'lax',
+            ...(envs.NANGO_CONNECT_SESSION_BINDING_COOKIE_DOMAIN ? { domain: envs.NANGO_CONNECT_SESSION_BINDING_COOKIE_DOMAIN } : {})
+        });
+    }
+
     res.status(201).send({
         data: {
             token: result.value.token,
             connect_link: result.value.connectLink,
-            expires_at: result.value.expiresAt.toISOString()
+            expires_at: result.value.expiresAt.toISOString(),
+            ...(browserBindingToken ? { browser_binding_token: browserBindingToken } : {})
         }
     });
 }
@@ -158,6 +174,16 @@ export function toIntegrationsConfigDefaults(
             { user_scopes: value.user_scopes, authorization_params: value.authorization_params, connectionConfig: value.connection_config }
         ])
     );
+}
+
+/**
+ * Token the customer's backend sets as a cookie on the Nango host in the end user's browser.
+ * Always issued so binding can be measured before `connect-session-browser-binding` enforces it.
+ * Null only when the instance has no key to sign with.
+ */
+export function buildBrowserBindingToken(sessionId: number): string | null {
+    const key = resolveBindingKey({ secret: envs.NANGO_CONNECT_SESSION_BINDING_SECRET, dek: dek.get() });
+    return key ? computeBindingToken({ key, sessionId }) : null;
 }
 
 export function createConnectSessionErrorToHttp(error: connectSessionService.CreateConnectSessionError): Reply {

@@ -1,0 +1,47 @@
+---
+title: 'ServiceTitan Leads - How do I link my account?'
+sidebarTitle: 'ServiceTitan Leads'
+---
+
+## Overview
+
+To authenticate with ServiceTitan Leads, you need:
+
+1. **Client ID** and **Client Secret**: the client credentials ServiceTitan issues for the Leads Integration Platform.
+2. **Environment** and **Identity Host**: the ServiceTitan Leads hosts for Sandbox or Production.
+
+This guide will show you how to get them.
+
+### Prerequisites
+
+- A ServiceTitan Strategic Partner relationship with access to the Leads Integration Platform. Account configuration is required: contact ServiceTitan Technical Support for details.
+
+## Instructions
+
+### Step 1: Get your client credentials
+
+ServiceTitan Leads credentials are not created in a dashboard. ServiceTitan issues them for each environment:
+
+1. Contact your Partner Manager at ServiceTitan and request client credentials for the Sandbox environment, the Production environment, or both.
+2. Save the **Client ID** and **Client Secret** you receive for each environment.
+
+### Step 2: Select your environment
+
+Credentials only work in the environment they were issued for. Select the hosts of that environment as the **Environment** and the **Identity Host**:
+
+| ServiceTitan environment | Environment | Identity Host |
+| --- | --- | --- |
+| Production | `leads-booking-api.servicetitan.com` | `leads-identity.servicetitan.com` |
+| Sandbox | `leads-booking-api-demo.st.dev` | `marketing-integrations-identity-demo.st.dev` |
+
+Both must point to the same environment.
+
+### Step 3: Enter your credentials in the Connect UI
+
+1. Open the form where you need to authenticate with ServiceTitan Leads.
+2. Select your **Environment** and **Identity Host**, then enter your **Client ID** and **Client Secret**.
+3. Submit the form. Nango requests an access token from ServiceTitan, so a wrong client ID or client secret is rejected right away.
+
+<img src="/api-integrations/servicetitan-leads/form.png" alt="Nango Connect UI form with Environment, Identity Host, Client ID and Client Secret fields" style={{maxWidth: "450px" }}/>
+
+You are now connected to ServiceTitan Leads.

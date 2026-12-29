@@ -1,3 +1,49 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-attachments` | Make exported attachment metadata and available binary content accessible as records for transports, deliveries, bookings and other supported owner kinds. | [Sync](/guides/syncs/sync-functions) |
+| `sync-deliveries` | Make delivery records available with platform identity, shipper references, logistics measures, local station schedules and item editing data. | [Sync](/guides/syncs/sync-functions) |
+| `sync-no-touch-order-change-outcomes` | Make shipper-accepted and shipper-declined no-touch order change feedback available as typed outcome records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-settlements` | Make exported freight settlements available with their lifecycle state, amount, currency and transport-specific settlement fields. | [Sync](/guides/syncs/sync-functions) |
+| `sync-shipment-confirmations` | Make shipper confirmation records available with carrier references, optional transport association and all four confirmation states. | [Sync](/guides/syncs/sync-functions) |
+| `sync-transports` | Make transport records available with identity, routing, prices, local stop appointments, delivery references and bid/edit requirements. | [Sync](/guides/syncs/sync-functions) |
+| `accept-no-touch-order` | Accept a no-touch order transport offered to the carrier. | [Tool](/guides/tools/customize-tools) |
+| `accept-settlement` | Accept a freight settlement for a specified transport. | [Tool](/guides/tools/customize-tools) |
+| `acknowledge-pull-transaction` | Acknowledge a previously received transactional pull batch, deleting its pending exported DTOs from the provider's pull queue. This does not delete the underlying business resources. | [Tool](/guides/tools/customize-tools) |
+| `archive-transport` | Archive an assigned transport with scheduler attribution. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-delivery-items` | Incrementally edit up to 50 delivery items in one transport with one native request. | [Tool](/guides/tools/customize-tools) |
+| `cancel-best-carrier-offer` | Withdraw the carrier's existing best carrier offer for a transport. | [Tool](/guides/tools/customize-tools) |
+| `cancel-delivery` | Cancel a delivery by shipper and carrier delivery reference. | [Tool](/guides/tools/customize-tools) |
+| `cancel-no-touch-order-change-requests` | Revoke earlier change requests for a no-touch order transport. | [Tool](/guides/tools/customize-tools) |
+| `cancel-transport` | Cancel a transport by shipper and carrier transport reference. | [Tool](/guides/tools/customize-tools) |
+| `create-best-carrier-offer` | Place a best carrier bid with price basis, components, process parameters and optional delivery windows. | [Tool](/guides/tools/customize-tools) |
+| `create-no-touch-order-change-request` | Request shipper consideration of vehicle-type or delivery-item changes on one no-touch order. | [Tool](/guides/tools/customize-tools) |
+| `create-process-status` | Report one shipper-defined event-management status for a transport or delivery. | [Tool](/guides/tools/customize-tools) |
+| `create-surcharge` | Submit one surcharge request on a transport, optionally for a delivery and with supporting attachment bytes. | [Tool](/guides/tools/customize-tools) |
+| `decline-best-carrier-transport` | Decline an offered best carrier transport using a shipper-agreed reason. | [Tool](/guides/tools/customize-tools) |
+| `decline-no-touch-order` | Decline a no-touch order with optional shipper-specific reason and comment. | [Tool](/guides/tools/customize-tools) |
+| `decline-settlement` | Decline a freight settlement for a specified transport, with shipper-specific reason information when required. | [Tool](/guides/tools/customize-tools) |
+| `delete-attachments` | Delete attachments selected by transport or delivery and, optionally, filename. Omitting filename can remove every attachment in the selected scope. | [Tool](/guides/tools/customize-tools) |
+| `delete-latest-process-status` | Delete the latest process status for one event qualifier on a transport, optionally scoped to a delivery. It does not delete the entire event history. | [Tool](/guides/tools/customize-tools) |
+| `delete-latest-process-statuses` | Delete the latest process status for every qualifier on one transport or delivery. This is a provider-scoped collection action, not deletion of all event history. | [Tool](/guides/tools/customize-tools) |
+| `download-process-status-samples` | Download the provider-generated ZIP of shipper-specific event-management sample files for the connected carrier account. | [Tool](/guides/tools/customize-tools) |
+| `download-surcharge-samples` | Download the provider-generated ZIP of shipper-specific surcharge sample files for the connected carrier account. | [Tool](/guides/tools/customize-tools) |
+| `list-pending-accepted-no-touch-order-changes` | Receive and consume one pending inbox response of shipper-accepted change feedback. | [Tool](/guides/tools/customize-tools) |
+| `list-pending-attachments` | Receive one batch of pending attachment exports, including metadata and file bytes when enabled for the account. | [Tool](/guides/tools/customize-tools) |
+| `list-pending-bookings` | Return one provider batch of pending booking exports, retaining them until explicitly acknowledged. This is not a list of every current booking. | [Tool](/guides/tools/customize-tools) |
+| `list-pending-declined-no-touch-order-changes` | Receive and consume one pending inbox response of shipper-declined change feedback. | [Tool](/guides/tools/customize-tools) |
+| `list-pending-deliveries` | Receive and consume one pending inbox response of delivery documents; not a list of all current deliveries. | [Tool](/guides/tools/customize-tools) |
+| `list-pending-loading-commission-files` | Receive one pending batch of file exports, mainly loading commission PDF printouts, with original file bytes and transport references. | [Tool](/guides/tools/customize-tools) |
+| `list-pending-placed-offers` | Receive one pending batch of placed-offer exports with prices, ranking, shipper details and custom parameters. | [Tool](/guides/tools/customize-tools) |
+| `list-pending-process-statuses` | Receive one pending batch of transport and delivery process-status exports, without acknowledging it. | [Tool](/guides/tools/customize-tools) |
+| `list-pending-settlements` | Receive one batch of pending freight-settlement exports with settlement state, price, currency and transport items. | [Tool](/guides/tools/customize-tools) |
+| `list-pending-shipment-confirmations` | Receive and consume one pending inbox response of shipment confirmations from shippers. | [Tool](/guides/tools/customize-tools) |
+| `list-pending-surcharges` | Receive one pending batch of surcharge exports, including provider decision state, amount and carrier correlation information. | [Tool](/guides/tools/customize-tools) |
+| `list-pending-transports` | Receive and consume one pending transport inbox response with bid/edit requirements and current delivery/item selectors. | [Tool](/guides/tools/customize-tools) |
+| `update-delivery-item` | Incrementally edit one delivery item's descriptions, material, quantities and parameters. | [Tool](/guides/tools/customize-tools) |
+| `update-delivery-parameters` | Incrementally assign parameter values on one delivery in a transport. | [Tool](/guides/tools/customize-tools) |
+| `update-transport-parameters` | Incrementally assign parameter values on one transport. | [Tool](/guides/tools/customize-tools) |
+| `upload-attachment` | Upload file bytes as an attachment on a transport or delivery, with a shipper-defined attachment type. | [Tool](/guides/tools/customize-tools) |
+| `upsert-delivery` | Create or update a carrier-referenced delivery with its complete submitted station and item data. | [Tool](/guides/tools/customize-tools) |
+| `upsert-transport` | Create or update a complete carrier-referenced transport plan with embedded deliveries. | [Tool](/guides/tools/customize-tools) |

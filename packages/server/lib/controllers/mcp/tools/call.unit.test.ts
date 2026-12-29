@@ -176,6 +176,26 @@ describe('callToolsTool', () => {
         }
     });
 
+    it('returns a schema validation error that the agent can correct', async () => {
+        vi.spyOn(toolService, 'resolveTool').mockResolvedValue(Ok({ kind: 'deployed', config: actionFixture }));
+        vi.spyOn(actionService, 'executeAction').mockResolvedValue({
+            logCtx: undefined,
+            result: Err(
+                new ActionExecutionError({
+                    code: 'invalid_input',
+                    message: 'The input was a string. Retry with the JSON object or array specified by the schema, without encoding it as a string.'
+                })
+            )
+        });
+        const result = await callToolsTool.handler(validArguments, context);
+        expect(result.isErr()).toBe(true);
+        if (result.isErr()) {
+            expect(result.error).toBeInstanceOf(PublicMcpError);
+            expect(result.error.message).toContain('Retry with the JSON object or array');
+            expect((result.error as PublicMcpError).code).toBe('invalid_input');
+        }
+    });
+
     it('returns an internal error when the action response is not a JSON value', async () => {
         vi.spyOn(toolService, 'resolveTool').mockResolvedValue(Ok({ kind: 'deployed', config: actionFixture }));
         vi.spyOn(actionService, 'executeAction').mockResolvedValue({ logCtx: undefined, result: Ok({ data: undefined }) });
@@ -272,5 +292,6 @@ const functionFixture = {
     kind: 'function',
     uuid: '11111111-1111-4111-8111-111111111111',
     source: 'repo',
+    version: '9f86d081884c7d65',
     inputSchemaRef: '#/definitions/Input'
 } satisfies ResolvedTool;

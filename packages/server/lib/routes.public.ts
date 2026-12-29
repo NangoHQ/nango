@@ -6,13 +6,14 @@ import multer from 'multer';
 
 import { connectUrl, flagEnforceCLIVersion, metrics } from '@nangohq/utils';
 
-import { can, resolveEnvironment } from './authz/middleware.js';
+import { can, resolveEnvironment, resolveEnvironmentFromPath } from './authz/middleware.js';
 import { getAsyncActionResult } from './controllers/action/getAsyncActionResult.js';
 import { postPublicTriggerAction } from './controllers/action/postTriggerAction.js';
 import { deleteAgentSession } from './controllers/agent/deleteSession.js';
 import { getAgentSessionTools } from './controllers/agent/getTools.js';
 import { getAgentSessionMcp, postAgentSessionMcp } from './controllers/agent/mcp/sessionMcp.js';
 import { postAgentSessions } from './controllers/agent/postSessions.js';
+import { postAgentSignup } from './controllers/agentSignup/postAgentSignup.js';
 import appAuthController from './controllers/appAuth.controller.js';
 import { postPublicApiKeyAuthorization } from './controllers/auth/postApiKey.js';
 import { postPublicAwsSigV4Authorization } from './controllers/auth/postAwsSigV4.js';
@@ -24,10 +25,16 @@ import { postPublicSignatureAuthorization } from './controllers/auth/postSignatu
 import { postPublicTbaAuthorization } from './controllers/auth/postTba.js';
 import { postPublicTwoStepAuthorization } from './controllers/auth/postTwoStep.js';
 import { postPublicUnauthenticated } from './controllers/auth/postUnauthenticated.js';
+import { getPublicCatalogProviders } from './controllers/catalog/getProviders.js';
+import { getPublicCatalogFunction } from './controllers/catalog/provider/functions/getFunction.js';
+import { getPublicCatalogFunctions } from './controllers/catalog/provider/functions/getFunctions.js';
+import { getPublicCatalogProvider } from './controllers/catalog/provider/getProvider.js';
 import { postCliTelemetry } from './controllers/cli/postTelemetry.js';
 import { getClientMetadata } from './controllers/clientMetadata/environmentUuid/getClientMetadata.js';
 import configController from './controllers/config.controller.js';
 import { deleteConnectSession } from './controllers/connect/deleteSession.js';
+// GET /providers/:provider shares the GET /connect/providers/:provider handler.
+import { getConnectProvider, getConnectProvider as getPublicProvider } from './controllers/connect/getProvider.js';
 import { getConnectSession } from './controllers/connect/getSession.js';
 import { postConnectSessionsReconnect } from './controllers/connect/postReconnect.js';
 import { postConnectSessions } from './controllers/connect/postSessions.js';
@@ -82,7 +89,6 @@ import { getPublicIntegration } from './controllers/integrations/uniqueKey/getIn
 import { patchPublicIntegration } from './controllers/integrations/uniqueKey/patchIntegration.js';
 import { getConnectionToolsMcp, postConnectionToolsMcp, requireConnectionMcp } from './controllers/mcp/connectionTools.js';
 import oauthController from './controllers/oauth.controller.js';
-import { getPublicProvider } from './controllers/providers/getProvider.js';
 import { getPublicProviders } from './controllers/providers/getProviders.js';
 import { getPublicProviderTemplateCode } from './controllers/providers/provider/templates/getCode.js';
 import { getPublicProviderTemplates } from './controllers/providers/provider/templates/getTemplates.js';
@@ -105,6 +111,8 @@ import { postWebhook } from './controllers/webhook/environmentUuid/postWebhook.j
 import { envs } from './env.js';
 import { acceptLanguageMiddleware } from './middleware/accept-language.middleware.js';
 import authMiddleware from './middleware/access.middleware.js';
+import { rejectSuspendedAccount } from './middleware/account-suspension.middleware.js';
+import { agentSignupEnabled, agentSignupRateLimit } from './middleware/agentSignup.middleware.js';
 import {
     auditConnectionCreated,
     auditDeprecatedProviderConfigCredentialsRead,
@@ -141,6 +149,9 @@ import {
 } from './middleware/audit/index.js';
 import { catalogCodeRateLimit } from './middleware/catalogCodeRateLimit.middleware.js';
 import { cliMaxVersion, cliMinVersion } from './middleware/cliVersionCheck.js';
+import { trackConnectionAuthorize } from './middleware/connectionAuthorize.middleware.js';
+import { connectSessionBrowserBinding } from './middleware/connectSessionBinding.middleware.js';
+import { requireCustomCode } from './middleware/custom-code.middleware.js';
 import { egressMeterMiddleware } from './middleware/egress-meter.middleware.js';
 import { apiAuth, envAuth } from './middleware/env-auth.js';
 import { withEnvironmentTarget } from './middleware/environment-target.middleware.js';
@@ -153,18 +164,35 @@ import { isBinaryContentType } from './utils/utils.js';
 import type { RequestLocals } from './utils/express.js';
 import type { Request, RequestHandler } from 'express';
 
-const connectSessionAuth: RequestHandler[] = [authMiddleware.connectSessionAuth.bind(authMiddleware), rateLimiterMiddleware, egressMeterMiddleware];
-const agentSessionAuth: RequestHandler[] = [authMiddleware.agentSessionAuth.bind(authMiddleware), rateLimiterMiddleware, egressMeterMiddleware];
-const connectSessionAuthBody: RequestHandler[] = [authMiddleware.connectSessionAuthBody.bind(authMiddleware), rateLimiterMiddleware, egressMeterMiddleware];
+const connectSessionAuth: RequestHandler[] = [
+    authMiddleware.connectSessionAuth.bind(authMiddleware),
+    rateLimiterMiddleware,
+    rejectSuspendedAccount,
+    egressMeterMiddleware
+];
+const agentSessionAuth: RequestHandler[] = [
+    authMiddleware.agentSessionAuth.bind(authMiddleware),
+    rateLimiterMiddleware,
+    rejectSuspendedAccount,
+    egressMeterMiddleware
+];
+const connectSessionAuthBody: RequestHandler[] = [
+    authMiddleware.connectSessionAuthBody.bind(authMiddleware),
+    rateLimiterMiddleware,
+    rejectSuspendedAccount,
+    egressMeterMiddleware
+];
 const connectSessionOrApiAuth: RequestHandler[] = [
     authMiddleware.connectSessionOrSecretKeyAuth.bind(authMiddleware),
     rateLimiterMiddleware,
+    rejectSuspendedAccount,
     egressMeterMiddleware
 ];
 const connectSessionOrEnvAuth: RequestHandler[] = [...connectSessionOrApiAuth, resolveEnvironment];
 const connectSessionOrPublicAuth: RequestHandler[] = [
     authMiddleware.connectSessionOrPublicKeyAuth.bind(authMiddleware),
     rateLimiterMiddleware,
+    rejectSuspendedAccount,
     egressMeterMiddleware
 ];
 
@@ -179,14 +207,31 @@ const sandboxTokenOnly: RequestHandler = (_req, res, next) => {
     next();
 };
 
+const connectUiOrigin = new URL(connectUrl).origin;
+
+function getRequestSource(req: Request): 'connect_ui' | 'cli' | 'node_client' | 'unknown' {
+    if (req.get('origin') === connectUiOrigin) {
+        return 'connect_ui';
+    }
+    const userAgent = req.get('user-agent') ?? '';
+    if (userAgent.startsWith('nango-cli/')) {
+        return 'cli';
+    }
+    if (userAgent.startsWith('nango-node-client/')) {
+        return 'node_client';
+    }
+    return 'unknown';
+}
+
 function trackDeprecatedPublicEndpoint(endpoint: string, isInternal?: (req: Request) => boolean): RequestHandler {
     return (req, res, next) => {
         const { account, environment } = res.locals as RequestLocals;
         if (environment) {
             metrics.increment(metrics.Types.DEPRECATED_PUBLIC_ENDPOINT_USED, 1, {
                 accountId: account.id,
-                environmentId: environment.id,
+                environmentId: metrics.alwaysSend(environment.id),
                 endpoint,
+                source: getRequestSource(req),
                 ...(isInternal && { internal: isInternal(req) ? 'true' : 'false' })
             });
         }
@@ -258,41 +303,92 @@ publicAPI.options('/', publicAPICorsHandler); // Pre-flight
 publicAPI.use('/connect/telemetry', publicAPITelemetryCors);
 
 // API routes (Public key auth).
-publicAPI.route('/oauth/callback').get(cookieParser(), auditConnectionCreated, oauthController.oauthCallback.bind(oauthController));
+publicAPI
+    .route('/oauth/callback')
+    .get(cookieParser(), auditConnectionCreated, trackConnectionAuthorize('OAUTH2'), oauthController.oauthCallback.bind(oauthController));
 publicAPI.route('/oauth/client-metadata/:environmentUuid/:providerConfigKey').get(getClientMetadata);
+publicAPI.route('/agent-signup').post(agentSignupEnabled, jsonContentTypeMiddleware, agentSignupRateLimit, postAgentSignup);
 publicAPI.route('/app-auth/connect').get(auditConnectionCreated, appAuthController.connect.bind(appAuthController));
 
 publicAPI.use('/oauth', jsonContentTypeMiddleware);
-publicAPI.route('/oauth/connect/:providerConfigKey').get(connectSessionOrPublicAuth, oauthController.oauthRequest.bind(oauthController));
+// Top-level browser navigation: the browser-binding cookie is always sent here, so this is where a
+// connect session is checked against the browser it was issued to (flag `connect-session-browser-binding`).
+publicAPI
+    .route('/oauth/connect/:providerConfigKey')
+    .get(connectSessionOrPublicAuth, connectSessionBrowserBinding, trackConnectionAuthorize('OAUTH2'), oauthController.oauthRequest.bind(oauthController));
 publicAPI
     .route('/oauth2/auth/:providerConfigKey')
-    .post(connectSessionOrPublicAuth, auditConnectionCreated, oauthController.oauth2RequestCC.bind(oauthController));
+    .post(connectSessionOrPublicAuth, auditConnectionCreated, trackConnectionAuthorize('OAUTH2_CC'), oauthController.oauth2RequestCC.bind(oauthController));
 publicAPI.route('/auth/oauth-outbound/:providerConfigKey').post(connectSessionOrPublicAuth, auditConnectionCreated, postPublicOauthOutboundAuthorization);
 publicAPI.use('/api-auth', jsonContentTypeMiddleware);
-publicAPI.route('/api-auth/api-key/:providerConfigKey').post(connectSessionOrPublicAuth, auditConnectionCreated, postPublicApiKeyAuthorization);
-publicAPI.route('/api-auth/basic/:providerConfigKey').post(connectSessionOrPublicAuth, auditConnectionCreated, postPublicBasicAuthorization);
+publicAPI
+    .route('/api-auth/api-key/:providerConfigKey')
+    .post(connectSessionOrPublicAuth, auditConnectionCreated, trackConnectionAuthorize('API_KEY'), postPublicApiKeyAuthorization);
+publicAPI
+    .route('/api-auth/basic/:providerConfigKey')
+    .post(connectSessionOrPublicAuth, auditConnectionCreated, trackConnectionAuthorize('BASIC'), postPublicBasicAuthorization);
 publicAPI.use('/auth', jsonContentTypeMiddleware);
 publicAPI.route('/auth/tba/:providerConfigKey').post(connectSessionOrPublicAuth, auditConnectionCreated, postPublicTbaAuthorization);
-publicAPI.route('/auth/two-step/:providerConfigKey').post(connectSessionOrPublicAuth, auditConnectionCreated, postPublicTwoStepAuthorization);
-publicAPI.route('/auth/jwt/:providerConfigKey').post(connectSessionOrPublicAuth, auditConnectionCreated, postPublicJwtAuthorization);
+publicAPI
+    .route('/auth/two-step/:providerConfigKey')
+    .post(connectSessionOrPublicAuth, auditConnectionCreated, trackConnectionAuthorize('TWO_STEP'), postPublicTwoStepAuthorization);
+publicAPI
+    .route('/auth/jwt/:providerConfigKey')
+    .post(connectSessionOrPublicAuth, auditConnectionCreated, trackConnectionAuthorize('JWT'), postPublicJwtAuthorization);
 publicAPI.route('/auth/bill/:providerConfigKey').post(connectSessionOrPublicAuth, auditConnectionCreated, postPublicBillAuthorization);
 publicAPI.route('/auth/aws-sigv4/:providerConfigKey').post(connectSessionOrPublicAuth, auditConnectionCreated, postPublicAwsSigV4Authorization);
-publicAPI.route('/auth/signature/:providerConfigKey').post(connectSessionOrPublicAuth, auditConnectionCreated, postPublicSignatureAuthorization);
+publicAPI
+    .route('/auth/signature/:providerConfigKey')
+    .post(connectSessionOrPublicAuth, auditConnectionCreated, trackConnectionAuthorize('SIGNATURE'), postPublicSignatureAuthorization);
 publicAPI.route('/auth/unauthenticated/:providerConfigKey').post(connectSessionOrPublicAuth, auditConnectionCreated, postPublicUnauthenticated);
 
 publicAPI.route('/webhook/:environmentUuid/:providerConfigKey').post(webhookIngressRateLimit, postWebhook).get(webhookIngressRateLimit, postWebhook);
 
+publicAPI.use('/catalog', jsonContentTypeMiddleware);
+publicAPI.route('/catalog').get(envAuth, withEnvironmentTarget, getPublicCatalogProviders);
+publicAPI.route('/catalog/:provider').get(envAuth, withEnvironmentTarget, getPublicCatalogProvider);
+publicAPI.route('/catalog/:provider/functions').get(envAuth, withEnvironmentTarget, getPublicCatalogFunctions);
+publicAPI.route('/catalog/:provider/functions/:name').get(envAuth, withEnvironmentTarget, getPublicCatalogFunction);
+
 publicAPI.use('/providers', jsonContentTypeMiddleware);
-publicAPI.route('/providers').get(connectSessionOrEnvAuth, withEnvironmentTarget, acceptLanguageMiddleware, getPublicProviders);
-publicAPI.route('/providers/:provider').get(connectSessionOrEnvAuth, withEnvironmentTarget, acceptLanguageMiddleware, getPublicProvider);
-publicAPI.route('/providers/:provider/templates').get(envAuth, withEnvironmentTarget, getPublicProviderTemplates);
-publicAPI.route('/providers/:provider/templates/:name/code').get(envAuth, withEnvironmentTarget, catalogCodeRateLimit, getPublicProviderTemplateCode);
+publicAPI
+    .route('/providers')
+    .get(connectSessionOrEnvAuth, withEnvironmentTarget, acceptLanguageMiddleware, trackDeprecatedPublicEndpoint('GET /providers'), getPublicProviders);
+publicAPI
+    .route('/providers/:provider')
+    .get(
+        connectSessionOrEnvAuth,
+        withEnvironmentTarget,
+        acceptLanguageMiddleware,
+        trackDeprecatedPublicEndpoint('GET /providers/:provider'),
+        getPublicProvider
+    );
+publicAPI
+    .route('/providers/:provider/templates')
+    .get(envAuth, withEnvironmentTarget, trackDeprecatedPublicEndpoint('GET /providers/:provider/templates'), getPublicProviderTemplates);
+publicAPI
+    .route('/providers/:provider/templates/:name/code')
+    .get(
+        envAuth,
+        withEnvironmentTarget,
+        trackDeprecatedPublicEndpoint('GET /providers/:provider/templates/:name/code'),
+        catalogCodeRateLimit,
+        getPublicProviderTemplateCode
+    );
 
 publicAPI.use('/environments', jsonContentTypeMiddleware);
 publicAPI.route('/environments').get(apiAuth, can('account:environments:list'), getPublicEnvironments);
 publicAPI.route('/environments/:environmentUuid').get(apiAuth, auditPublicEnvironmentCredentialsRead, can('account:environments:read'), getPublicEnvironment);
 publicAPI.route('/environments').post(apiAuth, auditPublicEnvironmentCreated, can('account:environments:create'), postPublicEnvironment);
-publicAPI.route('/environments/:environmentUuid').patch(apiAuth, auditPublicEnvironmentUpdated, can('account:environments:update'), patchPublicEnvironment);
+publicAPI
+    .route('/environments/:environmentUuid')
+    .patch(
+        apiAuth,
+        auditPublicEnvironmentUpdated,
+        resolveEnvironmentFromPath,
+        can('account:environments:update', 'environment:settings:update'),
+        patchPublicEnvironment
+    );
 publicAPI.route('/environments/:environmentUuid').delete(apiAuth, auditPublicEnvironmentDeleted, can('account:environments:delete'), deletePublicEnvironment);
 publicAPI
     .route('/environments/:environmentUuid/api-keys')
@@ -433,8 +529,8 @@ publicAPI
 
 // Deploy
 publicAPI.use('/sync', jsonContentTypeMiddleware);
-publicAPI.route('/sync/deploy').post(envAuth, auditFunctionDeployedCli, can('environment:deploy'), cliMinVersion('0.39.25'), postDeploy);
-publicAPI.route('/sync/deploy/confirmation').post(envAuth, can('environment:deploy'), cliMinVersion('0.39.25'), postDeployConfirmation);
+publicAPI.route('/sync/deploy').post(envAuth, auditFunctionDeployedCli, can('environment:deploy'), requireCustomCode, cliMinVersion('0.39.25'), postDeploy);
+publicAPI.route('/sync/deploy/confirmation').post(envAuth, can('environment:deploy'), requireCustomCode, cliMinVersion('0.39.25'), postDeployConfirmation);
 publicAPI.route('/sync/deploy/internal').post(envAuth, can('environment:deploy'), postDeployInternal);
 
 // CLI
@@ -472,16 +568,18 @@ publicAPI.use('/functions', jsonContentTypeMiddleware);
 
 publicAPI.route('/functions').get(envAuth, can('environment:functions:list'), getFunctions);
 
-publicAPI.route('/functions/compile').post(functionCompileAuth, postFunctionCompile);
-publicAPI.route('/functions/dryruns').post(functionDryrunAuth, postFunctionDryrun);
+publicAPI.route('/functions/compile').post(functionCompileAuth, requireCustomCode, postFunctionCompile);
+publicAPI.route('/functions/dryruns').post(functionDryrunAuth, requireCustomCode, postFunctionDryrun);
 publicAPI.route('/functions/dryruns/:id').get(functionDryrunAuth, getFunctionDryrun);
 publicAPI.route('/functions/dryruns/:id/result').post(functionDryrunResultAuth, postFunctionDryrunResult);
 publicAPI.route('/functions/deployments').post(envAuth, auditFunctionDeployedFromTemplate, can('environment:deploy'), postFunctionDeployment);
 publicAPI.route('/functions/deployments/:id').get(functionDeployAuth, getFunctionDeployment);
 publicAPI.route('/functions/deployments/:id/result').post(functionDeploymentResultAuth, postFunctionDeploymentResult);
 
-publicAPI.route('/functions/deployments/bundle/preview').post(envAuth, can('environment:deploy'), postFunctionDeploymentBundlePreview);
-publicAPI.route('/functions/deployments/bundle').post(envAuth, auditFunctionDeploymentBundle, can('environment:deploy'), postFunctionDeploymentBundle);
+publicAPI.route('/functions/deployments/bundle/preview').post(envAuth, can('environment:deploy'), requireCustomCode, postFunctionDeploymentBundlePreview);
+publicAPI
+    .route('/functions/deployments/bundle')
+    .post(envAuth, auditFunctionDeploymentBundle, can('environment:deploy'), requireCustomCode, postFunctionDeploymentBundle);
 
 publicAPI
     .route('/connections/:connectionId/functions/:functionUuid/invocations')
@@ -516,6 +614,7 @@ publicAPI.route('/connect/sessions').post(envAuth, can('environment:connect_sess
 publicAPI.route('/connect/sessions/reconnect').post(envAuth, can('environment:connect_sessions:write'), postConnectSessionsReconnect);
 publicAPI.route('/connect/session').get(connectSessionAuth, getConnectSession);
 publicAPI.route('/connect/session').delete(connectSessionAuth, deleteConnectSession);
+publicAPI.route('/connect/providers/:provider').get(connectSessionAuth, acceptLanguageMiddleware, getConnectProvider);
 publicAPI.route('/connect/telemetry').post(connectSessionAuthBody, postConnectTelemetry);
 
 // Agent sessions

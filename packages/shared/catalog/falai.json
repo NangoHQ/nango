@@ -66,7 +66,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/falai/syncs/sync-models/e83924dc65db6e2f680b8a1aad6fbafbe2e08f9e117efee91a4d9f89d5a5176c.cjs",
+                "ts": "templates-zero/falai/syncs/sync-models/e83924dc65db6e2f680b8a1aad6fbafbe2e08f9e117efee91a4d9f89d5a5176c.ts"
+            }
         }
     ],
     "onEventScripts": {

@@ -1,7 +1,10 @@
 import { createMemoryHistory, createRouter } from '@tanstack/react-router';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it } from 'vitest';
 
 import { basepathFromDocumentBaseURI, routeTree } from './routes';
+import { useGlobal } from './store';
+
+import type { ConnectSessionOutput } from '@nangohq/types';
 
 // Connect UI can be served under a non-root base path (NAN-6242). The router's basepath is derived
 // from document.baseURI at runtime; these tests pin the two behaviors that base path relies on:
@@ -17,12 +20,25 @@ function routerAt(initialPath: string) {
 }
 
 describe('router basepath', () => {
+    afterEach(() => {
+        useGlobal.setState({ session: null });
+    });
+
     it('matches a deep route requested under the base path', async () => {
+        useGlobal.setState({ session: {} as ConnectSessionOutput });
         const router = routerAt(`${basepath}/integrations`);
         await router.load();
 
         const matched = router.state.matches.map((m: { routeId: string }) => m.routeId);
         expect(matched).toContain('/integrations');
+    });
+
+    it('sends a deep route with no loaded session back to the index, keeping the query string', async () => {
+        const router = routerAt(`${basepath}/integrations?session_token=abc`);
+        await router.load();
+
+        expect(router.state.location.pathname).toBe(`${basepath}/`);
+        expect(router.state.location.searchStr).toBe('?session_token=abc');
     });
 
     it('matches the index route at the base path root', async () => {

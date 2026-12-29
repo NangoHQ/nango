@@ -34,7 +34,8 @@ const { getInternalTlsEnvMock, k8sMock, mockEnvs, defaultRunnerEnvs } = vi.hoist
         RUNNER_EGRESS_NANGO_POD_SELECTOR: {
             matchExpressions: [{ key: 'app.kubernetes.io/component', operator: 'In', values: ['persist', 'jobs', 'server'] }]
         } as { matchLabels?: Record<string, string>; matchExpressions?: { key: string; operator: string; values?: string[] }[] },
-        RUNNER_EGRESS_NANGO_PORTS: [80],
+        RUNNER_EGRESS_NANGO_PORTS: [3005, 3007, 8080],
+        RUNNER_EGRESS_DNS_CIDRS: [] as string[],
         PROVIDERS_RELOAD_INTERVAL: 60_000,
         RUNNER_MAX_REQUEST_CPU: 2000,
         RUNNER_MAX_REQUEST_MEMORY: 4096,
@@ -382,6 +383,13 @@ describe('runner NetworkPolicy egress', () => {
         return k8sMock.calls.find((call) => call.method === 'createNamespacedNetworkPolicy' && call.body?.metadata?.name === name)?.body;
     }
 
+    function nangoRule() {
+        return policyByName('allow-egress-to-nango-and-internet-1').spec.egress.find(
+            (rule: { to?: { namespaceSelector?: { matchLabels?: Record<string, string> } }[] }) =>
+                rule.to?.[0]?.namespaceSelector?.matchLabels?.['name'] === 'nango'
+        );
+    }
+
     it('should leave default-deny ingress unchanged', async () => {
         const res = await kubernetesNodeProvider.start(node);
         expect(res.isOk()).toBe(true);
@@ -427,13 +435,11 @@ describe('runner NetworkPolicy egress', () => {
         expect(policyByName('allow-from-nango-1').spec.podSelector).toEqual({});
     });
 
-    it('should allow egress to persist, jobs, and server on port 80 only', async () => {
+    it('should allow egress to persist, jobs, and server on their pod ports only', async () => {
         const res = await kubernetesNodeProvider.start(node);
         expect(res.isOk()).toBe(true);
 
-        const egress = policyByName('allow-egress-to-nango-and-internet-1').spec.egress;
-        const nangoRule = egress.find((rule: { ports?: { port: number }[] }) => rule.ports?.some((p) => p.port === 80));
-        expect(nangoRule).toEqual({
+        expect(nangoRule()).toEqual({
             to: [
                 {
                     namespaceSelector: {
@@ -444,7 +450,11 @@ describe('runner NetworkPolicy egress', () => {
                     }
                 }
             ],
-            ports: [{ protocol: 'TCP', port: 80 }]
+            ports: [
+                { protocol: 'TCP', port: 3005 },
+                { protocol: 'TCP', port: 3007 },
+                { protocol: 'TCP', port: 8080 }
+            ]
         });
     });
 
@@ -456,9 +466,7 @@ describe('runner NetworkPolicy egress', () => {
         const res = await kubernetesNodeProvider.start(node);
         expect(res.isOk()).toBe(true);
 
-        const egress = policyByName('allow-egress-to-nango-and-internet-1').spec.egress;
-        const nangoRule = egress.find((rule: { ports?: { port: number }[] }) => rule.ports?.some((p) => p.port === 80));
-        expect(nangoRule.to[0].podSelector).toEqual(mockEnvs.RUNNER_EGRESS_NANGO_POD_SELECTOR);
+        expect(nangoRule().to[0].podSelector).toEqual(mockEnvs.RUNNER_EGRESS_NANGO_POD_SELECTOR);
     });
 
     it('should use RUNNER_EGRESS_NANGO_PORTS when set', async () => {
@@ -467,9 +475,7 @@ describe('runner NetworkPolicy egress', () => {
         const res = await kubernetesNodeProvider.start(node);
         expect(res.isOk()).toBe(true);
 
-        const egress = policyByName('allow-egress-to-nango-and-internet-1').spec.egress;
-        const nangoRule = egress.find((rule: { ports?: { port: number }[] }) => rule.ports?.some((p) => p.port === 443));
-        expect(nangoRule.ports).toEqual([
+        expect(nangoRule().ports).toEqual([
             { protocol: 'TCP', port: 80 },
             { protocol: 'TCP', port: 443 }
         ]);
@@ -482,14 +488,10 @@ describe('runner NetworkPolicy egress', () => {
         const spec = JSON.stringify(policyByName('allow-egress-to-nango-and-internet-1').spec.egress);
         expect(spec).not.toContain('orchestrator');
         expect(spec).not.toContain('datadog');
-        const nangoRule = policyByName('allow-egress-to-nango-and-internet-1').spec.egress.find((rule: { ports?: { port: number }[] }) =>
-            rule.ports?.some((p) => p.port === 80)
-        );
-        expect(nangoRule.to[0].namespaceSelector.matchLabels).toEqual(
-            policyByName('allow-from-nango-1').spec.ingress[0]._from[0].namespaceSelector.matchLabels
-        );
-        expect(nangoRule.to[0].podSelector).not.toEqual({});
-        expect(nangoRule.to[0].podSelector.matchLabels).toBeUndefined();
+        const rule = nangoRule();
+        expect(rule.to[0].namespaceSelector.matchLabels).toEqual(policyByName('allow-from-nango-1').spec.ingress[0]._from[0].namespaceSelector.matchLabels);
+        expect(rule.to[0].podSelector).not.toEqual({});
+        expect(rule.to[0].podSelector.matchLabels).toBeUndefined();
     });
 
     it('should allow DNS to kube-system CoreDNS and NodeLocal DNSCache', async () => {
@@ -520,6 +522,48 @@ describe('runner NetworkPolicy egress', () => {
                 { protocol: 'TCP', port: 53 }
             ]
         });
+    });
+
+    it('should allow DNS to RUNNER_EGRESS_DNS_CIDRS when set', async () => {
+        mockEnvs.RUNNER_EGRESS_DNS_CIDRS = ['172.20.0.10/32'];
+
+        const res = await kubernetesNodeProvider.start(node);
+        expect(res.isOk()).toBe(true);
+
+        const egress = policyByName('allow-egress-to-nango-and-internet-1').spec.egress;
+        expect(egress).toContainEqual({
+            to: [{ ipBlock: { cidr: '172.20.0.10/32' } }],
+            ports: [
+                { protocol: 'UDP', port: 53 },
+                { protocol: 'TCP', port: 53 }
+            ]
+        });
+    });
+
+    it('should add no extra DNS rule when RUNNER_EGRESS_DNS_CIDRS is empty', async () => {
+        const res = await kubernetesNodeProvider.start(node);
+        expect(res.isOk()).toBe(true);
+
+        expect(policyByName('allow-egress-to-nango-and-internet-1').spec.egress).toHaveLength(4);
+    });
+
+    it('should create the other policies when default-deny already exists', async () => {
+        k8sMock.errors.set('createNamespacedNetworkPolicy:default-deny-1', { reason: 'AlreadyExists' });
+
+        const res = await kubernetesNodeProvider.start(node);
+        expect(res.isOk()).toBe(true);
+
+        expect(policyByName('allow-from-nango-1')).toBeDefined();
+        expect(policyByName('allow-egress-to-nango-and-internet-1')).toBeDefined();
+    });
+
+    it('should create the egress policy when allow-from-nango already exists', async () => {
+        k8sMock.errors.set('createNamespacedNetworkPolicy:allow-from-nango-1', { reason: 'AlreadyExists' });
+
+        const res = await kubernetesNodeProvider.start(node);
+        expect(res.isOk()).toBe(true);
+
+        expect(policyByName('allow-egress-to-nango-and-internet-1')).toBeDefined();
     });
 
     it('should except the default runner outbound CIDRs from 0.0.0.0/0', async () => {

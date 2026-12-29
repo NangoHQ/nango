@@ -1,3 +1,20 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-form-responses` | A submission dataset for configured forms, including answers, upload references, submission times, collected email and available quiz grades. | [Sync](/guides/syncs/sync-functions) |
+| `sync-forms` | A metadata dataset for explicitly configured forms, including titles, descriptions, settings, publication state and response-sheet references. Complete question definitions are available through Get form. | [Sync](/guides/syncs/sync-functions) |
+| `batch-update-form-items` | Apply up to 50 coordinated common item creations, text/requirement updates, moves and deletions to one form in one atomic native batch. | [Tool](/guides/tools/customize-tools) |
+| `create-form` | Create an empty form with a respondent-facing title, optional Drive document title, and initial publication choice. | [Tool](/guides/tools/customize-tools) |
+| `create-form-item` | Create one question, grid, heading, section, image or video at a chosen position in a form, with optional quiz configuration. | [Tool](/guides/tools/customize-tools) |
+| `delete-form-item` | Delete one item and its contained question definitions from a form, without deleting the form. | [Tool](/guides/tools/customize-tools) |
+| `delete-form-watch` | Delete an existing watch to stop future notifications attributable to it, without deleting its form, responses or Pub/Sub topic. | [Tool](/guides/tools/customize-tools) |
+| `get-form` | Get a form's metadata, ordered items, question definitions, quiz grading, settings and available publication state. | [Tool](/guides/tools/customize-tools) |
+| `get-form-response` | Get one submission's answers, uploaded-file references, submission times, collected email and available quiz grades. | [Tool](/guides/tools/customize-tools) |
+| `list-form-responses` | List one page of submissions, optionally bounded by submission time, including answers, files and available grades. | [Tool](/guides/tools/customize-tools) |
+| `list-form-watches` | Inspect the invoking project's existing watches for a form, including target, state, expiry and most recent delivery error. Does not create or renew watches. | [Tool](/guides/tools/customize-tools) |
+| `move-form-item` | Move an existing item to another display position in the same form without changing identity or content. | [Tool](/guides/tools/customize-tools) |
+| `update-form` | Partially update a form's respondent-facing title or description without changing items, settings or the Drive document name. | [Tool](/guides/tools/customize-tools) |
+| `update-form-item` | Partially update an existing item's text, choices, question requirements, quiz grading or media while preserving identities and untouched content. | [Tool](/guides/tools/customize-tools) |
+| `update-form-publish-settings` | Replace publication and response-acceptance state for a form supporting publish settings. Legacy forms are unsupported. | [Tool](/guides/tools/customize-tools) |
+| `update-form-settings` | Partially update quiz mode and respondent email collection. Turning quiz mode off deletes all question grading. | [Tool](/guides/tools/customize-tools) |

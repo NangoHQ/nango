@@ -6256,7 +6256,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/okta/syncs/application-users/9769f7669b7627dda184f0f995431e7bc0244f473dfaf0884bcbdb1039511759.cjs",
+                "ts": "templates-zero/okta/syncs/application-users/9769f7669b7627dda184f0f995431e7bc0244f473dfaf0884bcbdb1039511759.ts"
+            }
         },
         {
             "type": "sync",
@@ -6324,7 +6328,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/okta/syncs/applications/9971b32baad5bc5ac321862761611a7678cbbcc1279bc64a7751466fe4c312a1.cjs",
+                "ts": "templates-zero/okta/syncs/applications/9971b32baad5bc5ac321862761611a7678cbbcc1279bc64a7751466fe4c312a1.ts"
+            }
         },
         {
             "type": "sync",
@@ -6388,7 +6396,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/okta/syncs/authorization-servers/c5d98fe7387ea7d7c5178024a234d11081ba7e09b81dd276faab1b91fd5d007b.cjs",
+                "ts": "templates-zero/okta/syncs/authorization-servers/c5d98fe7387ea7d7c5178024a234d11081ba7e09b81dd276faab1b91fd5d007b.ts"
+            }
         },
         {
             "type": "sync",
@@ -6443,7 +6455,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/okta/syncs/factors/c27751990b6e44f44da03126f4879fa58ee867b07373e0c18cfbd9ab39e92879.cjs",
+                "ts": "templates-zero/okta/syncs/factors/c27751990b6e44f44da03126f4879fa58ee867b07373e0c18cfbd9ab39e92879.ts"
+            }
         },
         {
             "type": "sync",
@@ -6496,7 +6512,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/okta/syncs/group-memberships/4a3051cfc7ef337da475fe79eb42b1f2b3f4498ff8e457f0f9f77b0f158eca9a.cjs",
+                "ts": "templates-zero/okta/syncs/group-memberships/4a3051cfc7ef337da475fe79eb42b1f2b3f4498ff8e457f0f9f77b0f158eca9a.ts"
+            }
         },
         {
             "type": "sync",
@@ -6567,7 +6587,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/okta/syncs/groups/92af621b2a3579eee249d103cf4ea6d13f5685eb977f45148eff2bc319588d65.cjs",
+                "ts": "templates-zero/okta/syncs/groups/92af621b2a3579eee249d103cf4ea6d13f5685eb977f45148eff2bc319588d65.ts"
+            }
         },
         {
             "type": "sync",
@@ -6628,7 +6652,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/okta/syncs/policies/4201b46165a2c03cdced6cf18543cae75f5798087715e4ba8065d65da6f8408a.cjs",
+                "ts": "templates-zero/okta/syncs/policies/4201b46165a2c03cdced6cf18543cae75f5798087715e4ba8065d65da6f8408a.ts"
+            }
         },
         {
             "type": "sync",
@@ -6697,7 +6725,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/okta/syncs/role-assignments/c67ef2d1bd05100746c2c0655ade45f047f81c8dabc54969a8d4608305ba502a.cjs",
+                "ts": "templates-zero/okta/syncs/role-assignments/c67ef2d1bd05100746c2c0655ade45f047f81c8dabc54969a8d4608305ba502a.ts"
+            }
         },
         {
             "type": "sync",
@@ -6770,7 +6802,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/okta/syncs/schemas/35b63e7c875400b592b2c290c0c5d1a8f8c4e9daea7fd15bc34b6ce1aefc2b4d.cjs",
+                "ts": "templates-zero/okta/syncs/schemas/35b63e7c875400b592b2c290c0c5d1a8f8c4e9daea7fd15bc34b6ce1aefc2b4d.ts"
+            }
         },
         {
             "type": "sync",
@@ -6900,7 +6936,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/okta/syncs/system-log-events/1cad84eff7e65d53a4b42d8c1a41ba5d6745bc64ee75d418b160d1c37c117622.cjs",
+                "ts": "templates-zero/okta/syncs/system-log-events/1cad84eff7e65d53a4b42d8c1a41ba5d6745bc64ee75d418b160d1c37c117622.ts"
+            }
         },
         {
             "type": "sync",
@@ -7007,7 +7047,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/okta/syncs/users/ad1590a58868e64a9cec31d1a2d917eee17b9a1d5bf096fd9371839c62c2c7c2.cjs",
+                "ts": "templates-zero/okta/syncs/users/ad1590a58868e64a9cec31d1a2d917eee17b9a1d5bf096fd9371839c62c2c7c2.ts"
+            }
         }
     ],
     "onEventScripts": {

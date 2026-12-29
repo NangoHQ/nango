@@ -1,3 +1,130 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-accounting-entries` | Make a company's general-ledger entry records available with signed amounts, currencies, grouping codes, related payment and transaction identifiers, and reconciliation state. | [Sync](/guides/syncs/sync-functions) |
+| `sync-attributes` | Make company attributes available as records, retaining their types, hierarchy, flags and nested values. | [Sync](/guides/syncs/sync-functions) |
+| `sync-banks` | Make company bank relationships available with nested active products, account identifiers, balances and aggregation status. | [Sync](/guides/syncs/sync-functions) |
+| `sync-budgets` | Make budget period rows available with effective and pending amounts, category references, recurrence and scenario context. | [Sync](/guides/syncs/sync-functions) |
+| `sync-categories` | Make company treasury category hierarchies available as records with parent references. | [Sync](/guides/syncs/sync-functions) |
+| `sync-companies` | Make accessible companies available with legal names, administrative contacts, accounting configuration and classification tags. | [Sync](/guides/syncs/sync-functions) |
+| `sync-company-users` | Make users with access to each company available as company-scoped records for user-reference resolution and access reporting. | [Sync](/guides/syncs/sync-functions) |
+| `sync-contacts` | Make a company's client and supplier records available with their commercial, contact, banking, accounting, and custom attribute details. | [Sync](/guides/syncs/sync-functions) |
+| `sync-debt-schedule-configurations` | Make a company's debt schedule configurations and full repayment calendars available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-file-emissions` | Make metadata for banking files submitted across accessible companies available as records, without file bytes or invented execution status. | [Sync](/guides/syncs/sync-functions) |
+| `sync-file-receptions` | Make received banking file metadata available across accessible companies, including original filenames and provider downloaded state. | [Sync](/guides/syncs/sync-functions) |
+| `sync-foreign-exchange-rates` | Make daily EUR-based foreign exchange rate records available, including full currency-rate maps and applicability timestamps. | [Sync](/guides/syncs/sync-functions) |
+| `sync-operations` | Company operations, including ERP, external, manual and debt-generated invoices and bills, with settlement and accounting state. Manual and debt-generated records remain read-only. | [Sync](/guides/syncs/sync-functions) |
+| `sync-payment-orders` | Company payment-order records with execution states, amounts, beneficiary names and source-operation references. | [Sync](/guides/syncs/sync-functions) |
+| `sync-payments` | Eligible Embat-generated settlement payments with accounting states, actual operation allocations and currency values. API-created payments and payments missing required related/accounting information are not part of this enumerable dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-products` | Active visible company bank products, including balances, credit details, accounting links, metadata and reconciliation state. Hidden products are outside the enumerable dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-reconciling-items` | A company's reconciling items, including client identifiers, matching metadata, amounts, and provider-maintained reconciliation state. | [Sync](/guides/syncs/sync-functions) |
+| `sync-reconciling-sources` | Configured reconciling sources for a company, including custom identifiers and automatic-matching metadata keys. | [Sync](/guides/syncs/sync-functions) |
+| `add-attribute-value` | Add one value to an attribute without removing other values; replace a value with the same custom ID. | [Tool](/guides/tools/customize-tools) |
+| `add-internal-attributes-to-operation` | Attach internal attribute values to one operation without sharing them back through regular ERP operation fields. | [Tool](/guides/tools/customize-tools) |
+| `batch-add-attribute-values` | Add or replace up to 100 values on one attribute without removing unmentioned values. | [Tool](/guides/tools/customize-tools) |
+| `batch-add-internal-attributes-to-operations` | Attach internal attribute values to up to 100 operations in one company. | [Tool](/guides/tools/customize-tools) |
+| `batch-cancel-operations` | Cancel up to 100 operations in one company, zeroing pending amounts without permanently deleting records. | [Tool](/guides/tools/customize-tools) |
+| `batch-create-logs` | Report up to 100 integration events in one native request, accepted for independent best-effort recording without per-entry storage results. | [Tool](/guides/tools/customize-tools) |
+| `batch-create-payments` | Record up to 100 ERP settlement payments in one company, with native partial creation errors. | [Tool](/guides/tools/customize-tools) |
+| `batch-delete-accounting-entries` | Delete up to 100 specified ledger lines in one company by customId, with native applied IDs and item errors. | [Tool](/guides/tools/customize-tools) |
+| `batch-delete-accounting-entries-by-entry-code` | Request deletion of every ledger line matching up to 100 journal grouping codes in one company, matching either primary or alternate entry code. Return provider acknowledgement and reported results without waiting for read disappearance. | [Tool](/guides/tools/customize-tools) |
+| `batch-delete-attributes` | Delete up to 100 company attributes and their values, retaining provider-reported partial failures. | [Tool](/guides/tools/customize-tools) |
+| `batch-delete-contacts` | Delete up to 100 contacts from one company using their custom IDs. No restore capability is established. | [Tool](/guides/tools/customize-tools) |
+| `batch-delete-payments` | Delete up to 100 settlement payment records in one company, with native partial-failure reporting. | [Tool](/guides/tools/customize-tools) |
+| `batch-delete-reconciling-items` | Delete up to 100 reconciling items by custom ID, retaining provider-reported deleted identities and unapplied-entry errors. | [Tool](/guides/tools/customize-tools) |
+| `batch-disable-accounting-accounts` | Deactivate up to 100 accounting accounts in one company without permanently removing them. | [Tool](/guides/tools/customize-tools) |
+| `batch-import-manual-transactions` | Submit 1–100 transactions for a Manual product, permanently replacing its previously recorded transactions on every covered booking day. | [Tool](/guides/tools/customize-tools) |
+| `batch-remove-attribute-values` | Remove up to 100 values from one attribute by custom ID. Missing values are silently ignored. | [Tool](/guides/tools/customize-tools) |
+| `batch-remove-internal-attributes-from-operations` | Detach internal attribute values from up to 100 operations in one company. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-accounting-accounts` | Partially modify up to 20 existing accounting accounts in one company and report applied records separately from provider item errors. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-accounting-entries` | Partially modify up to 20 ledger entries in one company, preserving omitted descriptions and opposite amount sides and reporting native partial failures. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-attributes` | Partially update up to 100 attributes in one company, retaining native applied entries and item errors. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-contacts` | Partially update up to 100 existing company contacts by custom ID, without creating missing contacts. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-forecasts` | Update synchronization status or metadata for up to 100 existing forecasts in one native batch. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-operations` | Partially modify up to 100 existing operations in one company, with native partial-failure reporting. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-payments` | Partially update accounting synchronization, registration, errors and metadata for up to 100 payments. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-products` | Link/unlink accounting accounts and/or replace metadata for up to 100 products, preserving omitted fields. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-reconciling-items` | Partially update up to 100 existing reconciling items by custom ID, returning processed identities and unapplied-entry errors. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-transactions` | Update ERP synchronization flags, custom attributes or additional metadata for up to 100 existing transactions in a native batch. | [Tool](/guides/tools/customize-tools) |
+| `batch-upsert-accounting-accounts` | Create or update up to 100 accounting accounts in one company using their accounting codes as match keys. | [Tool](/guides/tools/customize-tools) |
+| `batch-upsert-accounting-entries` | Create or update up to 100 ledger lines in one company, matching supplied custom identifiers and accepting signed amounts and calendar accounting dates. | [Tool](/guides/tools/customize-tools) |
+| `batch-upsert-attributes` | Create or replace up to 100 company attributes using native custom-ID matching, returning applied entries and provider-reported item failures. | [Tool](/guides/tools/customize-tools) |
+| `batch-upsert-contacts` | Create or update up to 100 company contacts in one native batch, matching supplied custom IDs. | [Tool](/guides/tools/customize-tools) |
+| `batch-upsert-operations` | Create or resend up to 100 company operations by custom ID using native batch upsert semantics, including invoice-group membership. | [Tool](/guides/tools/customize-tools) |
+| `batch-upsert-reconciling-items` | Create or update up to 100 reconciling items by company-scoped custom IDs in one native batch. Already matched items remain unchanged. | [Tool](/guides/tools/customize-tools) |
+| `cancel-operation` | Cancel an operation without deleting its identity or content: its status becomes cancel and pending amounts become zero. | [Tool](/guides/tools/customize-tools) |
+| `create-log` | Report an integration execution event, warning, or error for Embat support. Success means acceptance for best-effort recording, not durable storage. | [Tool](/guides/tools/customize-tools) |
+| `create-payment` | Record an ERP settlement payment against eligible operations, reducing their pending amounts. This does not initiate a bank transfer. | [Tool](/guides/tools/customize-tools) |
+| `delete-accounting-entry` | Delete one accounting entry by its company-scoped custom identifier. The provider may briefly continue returning it after deletion; reversibility is not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-attribute` | Delete an attribute and all of its values, also detaching attributes nested under it. | [Tool](/guides/tools/customize-tools) |
+| `delete-contact` | Delete one company contact by custom ID. No restore capability is established. | [Tool](/guides/tools/customize-tools) |
+| `delete-payment` | Delete a settlement payment record by company-scoped custom ID. This is not cancellation or reversal of a bank transfer. | [Tool](/guides/tools/customize-tools) |
+| `delete-reconciling-item` | Delete one reconciling item by its company-scoped custom ID. No recovery operation is documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-reconciling-source` | Delete one company's reconciling source by custom ID. Recovery and effects on existing associated items are not documented. | [Tool](/guides/tools/customize-tools) |
+| `disable-accounting-account` | Deactivate an accounting account without removing its identity or its visibility in reads. | [Tool](/guides/tools/customize-tools) |
+| `download-file-reception` | Download the exact original bytes of one received banking file. Downloading may update the provider's downloaded marker. | [Tool](/guides/tools/customize-tools) |
+| `download-payment-order-receipt` | Download the original PDF receipt for an accessible payment order. | [Tool](/guides/tools/customize-tools) |
+| `get-accounting-account` | Get an accounting account by its company-scoped accounting code, including an inactive account. | [Tool](/guides/tools/customize-tools) |
+| `get-accounting-entry` | Get one ledger entry by its company-scoped custom identifier, with amounts, relationships, grouping codes, and reconciliation state. | [Tool](/guides/tools/customize-tools) |
+| `get-attribute` | Get one company attribute by its custom ID, including its values and hierarchy. | [Tool](/guides/tools/customize-tools) |
+| `get-balance` | Get one end-of-day bank-product balance by its Embat ID. | [Tool](/guides/tools/customize-tools) |
+| `get-bank` | Get one bank relationship and its active products, including a relationship with no active products. | [Tool](/guides/tools/customize-tools) |
+| `get-category` | Get one treasury category by its Embat ID. | [Tool](/guides/tools/customize-tools) |
+| `get-company` | Get one company's legal name, administrative contact, accounting configuration and tags. | [Tool](/guides/tools/customize-tools) |
+| `get-contact` | Get a company's contact using its custom or auto-generated contact ID. | [Tool](/guides/tools/customize-tools) |
+| `get-debt-schedule-configuration` | Get one debt schedule configuration, balances, rate settings, and complete payment calendar. | [Tool](/guides/tools/customize-tools) |
+| `get-forecast` | Get a forecast by company and ID, returning accounting fields as stored rather than recalculated. | [Tool](/guides/tools/customize-tools) |
+| `get-foreign-exchange-rate` | Get one daily exchange-rate record by ID, always expressed against EUR. | [Tool](/guides/tools/customize-tools) |
+| `get-operation` | Get an invoice or bill operation using its company-scoped custom ID. | [Tool](/guides/tools/customize-tools) |
+| `get-payment` | Get one settlement payment by its company-scoped custom ID, including API-created payments that are absent from the list endpoint. | [Tool](/guides/tools/customize-tools) |
+| `get-product` | Get a company bank product, including balances, accounting linkage and reconciliation state. | [Tool](/guides/tools/customize-tools) |
+| `get-reconciling-item` | Get a reconciling item using its company and client-assigned custom ID. | [Tool](/guides/tools/customize-tools) |
+| `get-reconciling-source` | Get a company's reconciling source by its client-assigned custom ID. | [Tool](/guides/tools/customize-tools) |
+| `get-scenario` | Get forecasting scenario metadata by company and Embat scenario ID. | [Tool](/guides/tools/customize-tools) |
+| `get-transaction` | Get one bank transaction, including its product, reconciliation state, reporting breakdowns and ERP synchronization status. | [Tool](/guides/tools/customize-tools) |
+| `import-manual-transactions-for-day` | Replace a Manual product's transactions for one booking day with 1–100 supplied transactions. Existing transactions for that day are permanently replaced and cannot be recovered. | [Tool](/guides/tools/customize-tools) |
+| `list-accounting-accounts` | Browse one page of a company's chart of accounts, including inactive accounts. | [Tool](/guides/tools/customize-tools) |
+| `list-accounting-entries` | Browse one page of a company's ledger entries with account, journal-code, reconciliation, accounting-date, and modification-time filters. | [Tool](/guides/tools/customize-tools) |
+| `list-attributes` | List a company's attributes, including available values and hierarchy references. | [Tool](/guides/tools/customize-tools) |
+| `list-balances` | List one page of end-of-day bank-product balances with optional account and calendar-date filters. | [Tool](/guides/tools/customize-tools) |
+| `list-banks` | List a company's bank relationships with their active bank products and aggregation status. | [Tool](/guides/tools/customize-tools) |
+| `list-budgets` | List one page of a company's budget period rows, newest target date first. | [Tool](/guides/tools/customize-tools) |
+| `list-categories` | List all top-level and child treasury categories for a company. | [Tool](/guides/tools/customize-tools) |
+| `list-companies` | List companies available to the connected user with legal names, accounting configuration, contacts and classification tags. | [Tool](/guides/tools/customize-tools) |
+| `list-company-users` | List users with access to a company, including IDs usable to resolve manually created treasury records. | [Tool](/guides/tools/customize-tools) |
+| `list-contacts` | List one page of a company's clients and suppliers, including contact, accounting, and banking details. | [Tool](/guides/tools/customize-tools) |
+| `list-debt-schedule-configurations` | List one page of a company's debt schedule configurations and full payment calendars, optionally filtered by modification time. | [Tool](/guides/tools/customize-tools) |
+| `list-file-emissions` | List one page of banking file submissions across all companies accessible to the connection. | [Tool](/guides/tools/customize-tools) |
+| `list-file-receptions` | List one page of banking files received across all companies accessible to the connection. | [Tool](/guides/tools/customize-tools) |
+| `list-forecasts` | List one page of company treasury forecasts in visible scenarios, with optional scenario, date, and synchronization filters. | [Tool](/guides/tools/customize-tools) |
+| `list-foreign-exchange-rates` | List one page of daily exchange-rate records, most recent first, expressed against a selected base currency. | [Tool](/guides/tools/customize-tools) |
+| `list-operations` | List one page of company operations, optionally including read-only manual and debt-generated records. | [Tool](/guides/tools/customize-tools) |
+| `list-payment-orders` | List one page of payment orders, newest execution date first, with execution, beneficiary and source-operation references. | [Tool](/guides/tools/customize-tools) |
+| `list-payments` | List one page of eligible Embat-generated settlement payments. API-created payments and records missing required related/accounting information are excluded. | [Tool](/guides/tools/customize-tools) |
+| `list-products` | List the active, visible bank products of a company, optionally selecting manual or bank-aggregated products. | [Tool](/guides/tools/customize-tools) |
+| `list-reconciling-items` | List one page of a company's reconciling items, optionally filtered by source, reconciliation status, and item dates. | [Tool](/guides/tools/customize-tools) |
+| `list-reconciling-sources` | List all reconciling sources configured for one company in an unpaginated response. | [Tool](/guides/tools/customize-tools) |
+| `list-scenarios` | List a company's published forecasting scenarios. Unpublished scenarios are excluded. | [Tool](/guides/tools/customize-tools) |
+| `list-transactions` | List one filtered page of visible bank transactions whose products still exist, including ERP synchronization and reconciliation details. | [Tool](/guides/tools/customize-tools) |
+| `remove-attribute-value` | Remove one custom-ID value from an attribute while preserving the attribute and its other values. An already-absent value is ignored. | [Tool](/guides/tools/customize-tools) |
+| `remove-internal-attributes-from-operation` | Detach selected internal attribute values from one operation without deleting the operation or attribute definitions. | [Tool](/guides/tools/customize-tools) |
+| `update-accounting-account` | Partially modify an existing accounting account's name, type, active state, grouping flag, metadata, or custom attributes. | [Tool](/guides/tools/customize-tools) |
+| `update-accounting-entry` | Partially modify a ledger entry while preserving omitted description and companion amount sides, with signed amounts and calendar accounting dates. | [Tool](/guides/tools/customize-tools) |
+| `update-attribute` | Change selected attribute fields by company and custom ID. A supplied value list replaces the entire existing list. | [Tool](/guides/tools/customize-tools) |
+| `update-contact` | Partially modify an existing contact identified by its custom ID; do not create a contact when it is missing. | [Tool](/guides/tools/customize-tools) |
+| `update-forecast` | Modify an existing forecast's synchronization status or metadata, not its financial amount, date, or scenario. | [Tool](/guides/tools/customize-tools) |
+| `update-operation` | Partially modify an existing operation, subject to restrictions on payment-linked and remittance-member operations. | [Tool](/guides/tools/customize-tools) |
+| `update-payment` | Partially update a payment's accounting synchronization, registration, recorded error or business metadata; does not change its amount or allocations. | [Tool](/guides/tools/customize-tools) |
+| `update-product` | Link or unlink a product's accounting account and/or replace its business metadata, preserving omitted fields. | [Tool](/guides/tools/customize-tools) |
+| `update-reconciling-item` | Partially update an existing, unmatched reconciling item by its custom ID. | [Tool](/guides/tools/customize-tools) |
+| `update-reconciling-source` | Partially update the name, matching key, or metadata of an existing reconciling source. | [Tool](/guides/tools/customize-tools) |
+| `update-transaction` | Partially update a transaction's ERP synchronization flag, custom attributes or additional metadata; financial fields are not changed. | [Tool](/guides/tools/customize-tools) |
+| `upload-file-emission` | Submit an existing banking file to a bank on behalf of a company, creating a file emission. This can submit payment instructions; the result does not establish bank execution. | [Tool](/guides/tools/customize-tools) |
+| `upsert-accounting-account` | Create or update an accounting account matched by accountingCode within a company. Existing-account classification is not changed through this task. | [Tool](/guides/tools/customize-tools) |
+| `upsert-accounting-entry` | Create a ledger line or update a matching customId in a company, accepting a calendar accounting date and consistently signed amounts. Omitting customId creates an entry with a generated identifier. | [Tool](/guides/tools/customize-tools) |
+| `upsert-attribute` | Create an attribute or overwrite the attribute matching its custom ID within a company. Omitting the custom ID creates a new attribute with a generated custom ID. | [Tool](/guides/tools/customize-tools) |
+| `upsert-contact` | Create a client or supplier, or update the company contact matching a custom ID. Omitting the custom ID creates a contact with an automatically generated ID. | [Tool](/guides/tools/customize-tools) |
+| `upsert-operation` | Create an invoice or bill, or apply the provider's upsert rules to an existing company-scoped custom ID. Can also define an invoice-group remittance and its member operations. | [Tool](/guides/tools/customize-tools) |
+| `upsert-reconciling-item` | Create a reconciling item or update the item with the same custom ID in a company. Already matched items are accepted without modification. | [Tool](/guides/tools/customize-tools) |
+| `upsert-reconciling-source` | Create or update a company's reconciling source by its client-assigned custom ID. | [Tool](/guides/tools/customize-tools) |

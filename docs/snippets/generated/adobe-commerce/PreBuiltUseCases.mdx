@@ -1,3 +1,112 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-categories` | Make catalog category identities, hierarchy references, display settings and custom attributes available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-category-products` | Make category-product membership and merchandising positions available as association records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-companies` | Make B2B company identity, contact/address information, administrative references and purchasing settings available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-configurable-product-children` | Make the child associations of a configured configurable product available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-coupons` | Make sales-rule coupon codes, usage data, limits, primary status and expiration available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-credit-memos` | Replicated credit memo financial summaries and their order and invoice relationships. | [Sync](/guides/syncs/sync-functions) |
+| `sync-customer-groups` | Replicated customer group codes, tax classifications, and website exclusions. | [Sync](/guides/syncs/sync-functions) |
+| `sync-customers` | Replicated customer account identities, website and store affiliations, group assignments, and custom attributes. | [Sync](/guides/syncs/sync-functions) |
+| `sync-inventory-sources` | Replicated physical inventory sources with basic names, enabled state, address, and pickup activation. | [Sync](/guides/syncs/sync-functions) |
+| `sync-invoices` | Replicated invoice identities, order relationships, financial summaries and total quantities. | [Sync](/guides/syncs/sync-functions) |
+| `sync-order-items` | A replicated collection of order line items with order references, product identity, quantities, and monetary line values. | [Sync](/guides/syncs/sync-functions) |
+| `sync-orders` | Replicated order identities, customer references, lifecycle values, base/order monetary summaries and product line quantities. | [Sync](/guides/syncs/sync-functions) |
+| `sync-products` | A replicated catalog product collection with SKU identity, core attributes, website/category assignments, and catalog timestamps. | [Sync](/guides/syncs/sync-functions) |
+| `sync-returns` | A replicated RMA return collection containing order references, lifecycle, item quantities, comments, tracking and custom attributes. | [Sync](/guides/syncs/sync-functions) |
+| `sync-sales-rules` | Make cart price sales-rule records available with audience, discount, usage and recursive condition data. | [Sync](/guides/syncs/sync-functions) |
+| `sync-shipments` | Make shipment documents available with order references, shipped lines, tracking records and comments. | [Sync](/guides/syncs/sync-functions) |
+| `sync-source-items` | Replicated physical inventory quantities and status for each SKU/source-code pair. | [Sync](/guides/syncs/sync-functions) |
+| `sync-stock-items` | Make legacy product stock-item records available for the connection's default inventory scope, including recorded quantities, availability and configuration-inheritance settings. | [Sync](/guides/syncs/sync-functions) |
+| `sync-store-views` | Make store-view metadata available with activity state, codes and website/store-group associations. | [Sync](/guides/syncs/sync-functions) |
+| `sync-websites` | Make Commerce website metadata available with codes, names and default store-group associations. | [Sync](/guides/syncs/sync-functions) |
+| `add-child-to-configurable-product` | Associate an existing child product SKU with an existing configurable product. | [Tool](/guides/tools/customize-tools) |
+| `add-product-to-category` | Assign an existing product to a category, optionally setting its position in that category. | [Tool](/guides/tools/customize-tools) |
+| `batch-generate-coupons` | Generate up to 100 coupon codes for one sales rule using a chosen format and optional affixes and delimiters. | [Tool](/guides/tools/customize-tools) |
+| `batch-upsert-source-items` | Save up to 100 SKU/source quantity and status assignments through Commerce's native multiple-source-item operation. | [Tool](/guides/tools/customize-tools) |
+| `cancel-credit-memo` | Cancel an existing credit memo. This is a lifecycle action, not an edit to its monetary amounts. | [Tool](/guides/tools/customize-tools) |
+| `cancel-order` | Cancel an order when its current lifecycle permits cancellation. | [Tool](/guides/tools/customize-tools) |
+| `capture-invoice` | Request payment capture for an existing invoice. | [Tool](/guides/tools/customize-tools) |
+| `create-category` | Create a catalog category beneath a chosen parent with display and custom attributes. | [Tool](/guides/tools/customize-tools) |
+| `create-company` | Create a B2B company account with an existing customer as its administrator and explicit address and account references. | [Tool](/guides/tools/customize-tools) |
+| `create-coupon` | Create a specific redemption code for an existing sales rule with caller-selected usage limits and primary status. | [Tool](/guides/tools/customize-tools) |
+| `create-credit-memo` | Persist a new credit memo record for an order using explicit item quantities and accounting amounts. This is a persistence task, not a promise to execute a payment refund. | [Tool](/guides/tools/customize-tools) |
+| `create-customer` | Create a customer account with contact identity, website and group choices, optional password, and custom attributes. Commerce may send account email. | [Tool](/guides/tools/customize-tools) |
+| `create-invoice` | Create an invoice from selected order-item quantities, optionally capturing payment and notifying the customer. | [Tool](/guides/tools/customize-tools) |
+| `create-order-comment` | Create an order status-history comment with explicit visibility and notification-flag choices. | [Tool](/guides/tools/customize-tools) |
+| `create-product` | Create a catalog product with core merchandising attributes and optional custom attributes and tier prices. | [Tool](/guides/tools/customize-tools) |
+| `create-product-media` | Create a product gallery entry from image bytes, with gallery roles, visibility, and optional external-video metadata. | [Tool](/guides/tools/customize-tools) |
+| `create-return` | Create an RMA request for specified order items, deriving order/customer/store references from the order. | [Tool](/guides/tools/customize-tools) |
+| `create-sales-rule` | Create a cart sales rule with website/customer-group scope, discount behavior, eligibility conditions and coupon policy. | [Tool](/guides/tools/customize-tools) |
+| `create-shipment` | Create an administrative shipment document for specified order lines. This persistence operation does not validate quantities against the order's total shippable quantities. | [Tool](/guides/tools/customize-tools) |
+| `create-shipment-track` | Create a tracking record attached to an existing shipment document. | [Tool](/guides/tools/customize-tools) |
+| `delete-category` | Delete a catalog category by identifier. Recovery and descendant effects are store-dependent and are not promised. | [Tool](/guides/tools/customize-tools) |
+| `delete-company` | Delete a B2B company account without deleting the customers belonging to it. | [Tool](/guides/tools/customize-tools) |
+| `delete-coupon` | Delete an existing coupon record by identifier; this does not delete its sales rule. | [Tool](/guides/tools/customize-tools) |
+| `delete-customer` | Delete a customer account by internal ID. The snapshot does not document recovery or the treatment of historical orders. | [Tool](/guides/tools/customize-tools) |
+| `delete-product` | Delete a catalog product by SKU. No recovery or undo is promised. | [Tool](/guides/tools/customize-tools) |
+| `delete-product-media` | Delete a product gallery entry. No undo or physical-file recovery is promised. | [Tool](/guides/tools/customize-tools) |
+| `delete-return` | Delete an RMA return record. No recovery or reversal of refunds, inventory or shipments is promised. | [Tool](/guides/tools/customize-tools) |
+| `delete-sales-rule` | Delete an existing cart price sales rule. No restore operation or recoverability is established by this API. | [Tool](/guides/tools/customize-tools) |
+| `get-category` | Get one category's attributes, optionally in a specified store view. | [Tool](/guides/tools/customize-tools) |
+| `get-company` | Get a B2B company account, its administrator references, address, status and purchasing settings. | [Tool](/guides/tools/customize-tools) |
+| `get-coupon` | Get a sales-rule coupon's code, usage limits, usage count and primary status. | [Tool](/guides/tools/customize-tools) |
+| `get-credit-memo` | Get a credit memo, including its order relationship, financial summary, and refunded line quantities. | [Tool](/guides/tools/customize-tools) |
+| `get-customer` | Get customer account identity, group, website, and custom attributes by internal ID. | [Tool](/guides/tools/customize-tools) |
+| `get-invoice` | Get an invoice's order relationship, financial summary, state code, and invoiced line quantities. | [Tool](/guides/tools/customize-tools) |
+| `get-order` | Get an order's identity, customer, lifecycle, amounts, and line items. | [Tool](/guides/tools/customize-tools) |
+| `get-product` | Get a catalog product by SKU, optionally in a specified store context. | [Tool](/guides/tools/customize-tools) |
+| `get-product-media` | Get one gallery entry by its parent SKU and entry ID. | [Tool](/guides/tools/customize-tools) |
+| `get-product-salable-quantity` | Get the salable quantity of a product SKU in a specified inventory stock. | [Tool](/guides/tools/customize-tools) |
+| `get-return` | Get an RMA return with its order references, lifecycle, item quantities, comments and tracking records. | [Tool](/guides/tools/customize-tools) |
+| `get-sales-rule` | Get a cart price sales rule, including its eligibility conditions, discount settings, audience, and usage limits. | [Tool](/guides/tools/customize-tools) |
+| `get-shipment` | Get a shipment record with its order reference, shipped items, tracking records and comments. | [Tool](/guides/tools/customize-tools) |
+| `get-stock-item` | Get a product's legacy stock-item quantity, availability and inventory configuration by SKU, optionally in a supplied scope. This is not an inventory-source or salable-quantity lookup. | [Tool](/guides/tools/customize-tools) |
+| `hold-order` | Place an eligible order on hold without deleting its content. | [Tool](/guides/tools/customize-tools) |
+| `import-invoice` | Administratively persist a new invoice from externally prepared line and financial data. This is not the normal order-invoicing workflow. | [Tool](/guides/tools/customize-tools) |
+| `import-order` | Administratively persist a new order from externally prepared customer, product-line, and financial data. This is not storefront checkout. | [Tool](/guides/tools/customize-tools) |
+| `list-categories` | List one page of category records with optional name or parent filtering. | [Tool](/guides/tools/customize-tools) |
+| `list-category-products` | List the product SKUs and positions assigned to one category. | [Tool](/guides/tools/customize-tools) |
+| `list-companies` | List one page of B2B company summaries, optionally matching a name, email or status. | [Tool](/guides/tools/customize-tools) |
+| `list-configurable-product-children` | List the child products of a configurable product, with identity and variant-selection attributes. | [Tool](/guides/tools/customize-tools) |
+| `list-coupons` | List one page of coupon summaries, optionally matching a sales rule or redemption code. | [Tool](/guides/tools/customize-tools) |
+| `list-credit-memos` | List one page of credit memo summaries, optionally for one order. | [Tool](/guides/tools/customize-tools) |
+| `list-customer-groups` | List one page of customer groups, optionally filtered by tax class. | [Tool](/guides/tools/customize-tools) |
+| `list-customers` | List one page of customer account identities, optionally matching an exact email address. | [Tool](/guides/tools/customize-tools) |
+| `list-inventory-sources` | List one page of physical inventory sources and their basic contact and address configuration. | [Tool](/guides/tools/customize-tools) |
+| `list-invoices` | List one page of invoice summaries, optionally for an order. | [Tool](/guides/tools/customize-tools) |
+| `list-order-comments` | List the status-history comments belonging to one order. | [Tool](/guides/tools/customize-tools) |
+| `list-order-items` | Browse one page of order line items, optionally restricted to an order or SKU. | [Tool](/guides/tools/customize-tools) |
+| `list-orders` | List one page of order identities, statuses, and financial summaries, optionally matching an exact displayed order number. | [Tool](/guides/tools/customize-tools) |
+| `list-product-media` | List a product's gallery entries, including their roles, visibility, file paths and available video metadata. | [Tool](/guides/tools/customize-tools) |
+| `list-products` | Browse one page of catalog products, optionally filtering by exact SKU or product type. | [Tool](/guides/tools/customize-tools) |
+| `list-returns` | Browse one page of RMA returns, optionally restricted to an order or return status. | [Tool](/guides/tools/customize-tools) |
+| `list-sales-rules` | List one page of cart price sales rules, optionally matching a rule name or active state. | [Tool](/guides/tools/customize-tools) |
+| `list-shipments` | List one page of shipment summaries, optionally restricted to an order. | [Tool](/guides/tools/customize-tools) |
+| `list-source-items` | List one page of physical inventory quantities and status codes, optionally by SKU and source. | [Tool](/guides/tools/customize-tools) |
+| `list-store-views` | List all Commerce store views with their website and store-group associations. | [Tool](/guides/tools/customize-tools) |
+| `list-transactions` | List one page of recorded payment transactions, optionally matching an order, payment, business identifier or transaction type. | [Tool](/guides/tools/customize-tools) |
+| `list-websites` | List all Commerce websites with their codes, names and default store-group identifiers. | [Tool](/guides/tools/customize-tools) |
+| `refund-credit-memo` | Prepare, refund, and save an existing credit memo using online or offline processing. | [Tool](/guides/tools/customize-tools) |
+| `refund-order-offline` | Create an offline order refund and credit memo for selected line quantities, with optional shipping adjustments, stock returns and customer notification. Repayment is handled outside the payment gateway. | [Tool](/guides/tools/customize-tools) |
+| `release-order-hold` | Release an order from hold status. | [Tool](/guides/tools/customize-tools) |
+| `remove-product-from-category` | Remove one product's assignment from a category without deleting either resource. | [Tool](/guides/tools/customize-tools) |
+| `ship-order` | Create a shipment for selected order quantities, optionally selecting an inventory source, recording tracking and notifying the customer. | [Tool](/guides/tools/customize-tools) |
+| `update-category` | Partially modify a category's display and custom attributes while preserving omitted values. | [Tool](/guides/tools/customize-tools) |
+| `update-company` | Partially update an existing B2B company's account, address, administrator, status or purchasing configuration. | [Tool](/guides/tools/customize-tools) |
+| `update-coupon` | Partially modify a coupon's code, rule association, usage bookkeeping, limits, expiration or primary state. | [Tool](/guides/tools/customize-tools) |
+| `update-customer` | Partially update an existing customer's identity, group assignment, and selected custom attributes without intentionally replacing unrelated account data. | [Tool](/guides/tools/customize-tools) |
+| `update-invoice` | Partially update an invoice's displayed number or transaction reference through administrative persistence, preserving its existing financial and line data. | [Tool](/guides/tools/customize-tools) |
+| `update-order` | Partially update an existing order's external reference or customer note through administrative persistence, preserving financial and fulfillment data. | [Tool](/guides/tools/customize-tools) |
+| `update-product` | Partially update a product's core merchandising fields, custom attributes, website assignments, or tier prices while preserving omitted fields. | [Tool](/guides/tools/customize-tools) |
+| `update-product-media` | Partially update a gallery entry's metadata, role assignments, visibility, binary content or video metadata. | [Tool](/guides/tools/customize-tools) |
+| `update-return` | Partially update an existing RMA's status, email, custom attributes and item-level return state while preserving its histories and omitted values. | [Tool](/guides/tools/customize-tools) |
+| `update-sales-rule` | Partially modify an existing cart price sales rule, including audiences, conditions, usage limits and discount behavior. | [Tool](/guides/tools/customize-tools) |
+| `update-shipment` | Edit an existing administrative shipment document's source, status, line quantities or comments. Shipment persistence does not validate quantities against total shippable order quantities. | [Tool](/guides/tools/customize-tools) |
+| `update-shipment-track` | Partially modify an existing tracking record without changing its shipment or order association. | [Tool](/guides/tools/customize-tools) |
+| `update-stock-item` | Partially update a product's catalog stock quantity, availability, or stock-management settings, preserving other stock-item values. | [Tool](/guides/tools/customize-tools) |
+| `upsert-inventory-source` | Create or partially update a physical inventory source matched by its source code, including contact, address, enabled state, and pickup presentation. | [Tool](/guides/tools/customize-tools) |
+| `upsert-source-item` | Create or replace the quantity and status of one SKU at one physical inventory source. | [Tool](/guides/tools/customize-tools) |
+| `void-invoice` | Void an existing invoice when Commerce and its payment method allow it. | [Tool](/guides/tools/customize-tools) |

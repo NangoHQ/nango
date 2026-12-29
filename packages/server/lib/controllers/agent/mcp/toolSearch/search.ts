@@ -3,6 +3,7 @@ import { Ok } from '@nangohq/utils';
 import { trackAgentSessionToolSearch } from '../../../../services/agentSessionAnalytics.service.js';
 import { toolSearchToolDefinition } from '../../../../services/agentSessionToolCatalog.service/index.js';
 import { searchSessionTools } from '../../../../services/agentSessionToolSearch.service.js';
+import { publishToolCallUsage } from '../../../../services/toolCallUsage.service.js';
 import { invalidArgumentsOf, makeAgentSessionMcpTool } from '../sessionTool.js';
 
 import type { AgentSessionCallableTools } from '../../../../services/agentSessionToolCatalog.service/index.js';
@@ -14,7 +15,9 @@ export const toolSearchTool = makeAgentSessionMcpTool({
         trackAgentSessionToolSearch({ session, matches: [], related: [], errorCode: 'invalid_input', invalidArguments: invalidArgumentsOf(error) });
     },
     async handler({ args, account, environment, session, callable }) {
-        return Ok(await searchSessionTools({ account, environment, session, queries: args.queries, goal: args.goal, slugOf: slugLookup(callable) }));
+        const result = await searchSessionTools({ account, environment, session, queries: args.queries, goal: args.goal, slugOf: slugLookup(callable) });
+        publishToolCallUsage({ account, environment, toolName: 'nango_tool_search', connectionId: '' });
+        return Ok(result);
     }
 });
 

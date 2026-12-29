@@ -111,7 +111,7 @@ describe('callAgentSessionTool with an MCP server tool', () => {
 describe('callAgentSessionTool analytics', () => {
     const capture = vi.fn<(payload: { event: string; properties: Record<string, unknown> }) => void>();
     const realClient = productTracking.client;
-    const session = { id: 'session-1', metaTools: { nangoCreateConnection: { enabled: false, tags: {} } } } as unknown as AgentSession;
+    const session = { id: 'session-1', compiledToolset: {}, metaTools: { nangoCreateConnection: { enabled: false, tags: {} } } } as unknown as AgentSession;
 
     afterEach(() => {
         capture.mockClear();

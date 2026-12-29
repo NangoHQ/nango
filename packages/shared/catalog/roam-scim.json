@@ -62,7 +62,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/roam-scim/syncs/sync-groups/650559aa79aa234aaeaa7cc48dcdb8074609f3afc0092e07a8c45678d99a34b6.cjs",
+                "ts": "templates-zero/roam-scim/syncs/sync-groups/650559aa79aa234aaeaa7cc48dcdb8074609f3afc0092e07a8c45678d99a34b6.ts"
+            }
         },
         {
             "type": "sync",
@@ -165,7 +169,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/roam-scim/syncs/sync-users/bacdd707c2add5a92f06ed2fe9bf5773e4a8390bd8d5b9d1dc2c5fe4d1c50d66.cjs",
+                "ts": "templates-zero/roam-scim/syncs/sync-users/bacdd707c2add5a92f06ed2fe9bf5773e4a8390bd8d5b9d1dc2c5fe4d1c50d66.ts"
+            }
         }
     ],
     "onEventScripts": {

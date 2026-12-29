@@ -1,175 +1,89 @@
-import { ChevronRight } from 'lucide-react';
-
-import { formatDateToLogFormat, getRunTime } from '../../utils/utils';
-import { OperationTag } from './components/OperationTag';
-import { ProviderTag } from './components/ProviderTag';
-import { StatusTag } from './components/StatusTag';
-
-import type { FilterOption } from '../../components/patterns/FilterMultiSelect';
-import type { SearchOperationsData, SearchOperationsState, SearchOperationsType } from '@nangohq/types';
-import type { ColumnDef } from '@tanstack/react-table';
-
-export const columns: ColumnDef<SearchOperationsData>[] = [
-    {
-        accessorKey: 'createdAt',
-        header: 'Timestamp',
-        size: 180,
-        cell: ({ row }) => {
-            return <div className="font-code text-s">{formatDateToLogFormat(row.original.createdAt)}</div>;
-        }
-    },
-    {
-        accessorKey: 'duration',
-        header: 'Duration',
-        size: 100,
-        cell: ({ row }) => {
-            if (!row.original.endedAt || !row.original.startedAt) {
-                return 'n/a';
-            }
-
-            const duration = getRunTime(new Date(row.original.startedAt).toISOString(), new Date(row.original.endedAt).toISOString());
-            const displayDuration = duration.split(' ')[0];
-            return <div className="font-code text-s">{displayDuration}</div>;
-        }
-    },
-    {
-        accessorKey: 'state',
-        header: 'Status',
-        size: 90,
-        cell: ({ row }) => {
-            return <StatusTag state={row.original.state} />;
-        }
-    },
-    {
-        accessorKey: 'operation',
-        header: 'Type',
-        size: 140,
-        cell: ({ row }) => {
-            return <OperationTag message={row.original.message} operation={row.original.operation} actor={row.original.actor} />;
-        }
-    },
-    {
-        accessorKey: 'integrationId',
-        header: 'Integration',
-        // Width is computed from the widest visible value (see computeLogsColumnSizing). It may shrink and
-        // truncate when the row runs out of room, before the Connection column does.
-        minSize: 120,
-        meta: {
-            canShrink: true
-        },
-        cell: ({ row }) => {
-            return <ProviderTag msg={row.original} />;
-        }
-    },
-    {
-        accessorKey: 'syncConfigId',
-        header: 'Script',
-        minSize: 80,
-        meta: {
-            canShrink: true
-        },
-        cell: ({ row }) => {
-            return <div className="truncate font-code text-s min-w-0">{row.original.syncConfigName || '-'}</div>;
-        }
-    },
-    {
-        accessorKey: 'connectionId',
-        header: 'Connection',
-        // Grows to absorb any leftover space (so short values leave no gap) and only gives up space once the
-        // shrinkable columns are exhausted, so the connection ID is the last thing to get truncated.
-        minSize: 120,
-        meta: {
-            canGrow: true
-        },
-        cell: ({ row }) => {
-            return <div className="truncate font-code text-s min-w-0">{row.original.connectionName || '-'}</div>;
-        }
-    },
-    {
-        accessorKey: 'id',
-        header: '',
-        size: 40,
-        cell: () => {
-            return (
-                <div className="-ml-2">
-                    <ChevronRight size={16} />
-                </div>
-            );
-        }
-    }
-];
+import type { SearchOperationsState, SearchOperationsType } from '@nangohq/types';
 
 export const defaultLimit = 25;
 export const refreshInterval = 2_500;
 
-export const statusOptions: FilterOption<SearchOperationsState>[] = [
-    { label: 'All', value: 'all' },
-    { label: 'Success', value: 'success' },
-    { label: 'Failed', value: 'failed' },
-    { label: 'Running', value: 'running' },
-    { label: 'Cancelled', value: 'cancelled' },
-    { label: 'Timeout', value: 'timeout' },
-    { label: 'Waiting', value: 'waiting' }
-];
+export const LOGS_DOCS_URL = 'https://nango.dev/docs/guides/platform/observability';
+export const LOG_RETENTION_DOCS_URL = 'https://nango.dev/docs/guides/platform/limits#log-retention';
+export const MANAGEMENT_MCP_SETUP_URL = 'https://nango.dev/docs/getting-started/coding-agent-setup#management-mcp-server';
+export const STATUS_PAGE_URL = 'https://status.nango.dev';
 
-export const typesOptions: FilterOption<SearchOperationsType>[] = [
-    { value: 'all', label: 'All' },
+export type LogsState = Exclude<SearchOperationsState, 'all'>;
+export type LogsType = Exclude<SearchOperationsType, 'all'>;
+
+export interface TypeOption {
+    value: LogsType;
+    label: string;
+    children?: { value: LogsType; label: string }[];
+}
+
+export const statusOptions: { value: LogsState; label: string }[] = [
+    { value: 'success', label: 'Success' },
+    { value: 'failed', label: 'Failed' },
+    { value: 'running', label: 'Running' },
+    { value: 'cancelled', label: 'Cancelled' },
+    { value: 'timeout', label: 'Timeout' },
+    { value: 'waiting', label: 'Waiting' }
+];
+export const statusValues = statusOptions.map((option) => option.value);
+
+export const typesOptions: TypeOption[] = [
     {
         value: 'auth',
         label: 'Auth',
         children: [
-            { label: 'Connection created', value: 'auth:create_connection' },
-            { label: 'Token refreshed', value: 'auth:refresh_token' }
+            { value: 'auth:create_connection', label: 'create connection' },
+            { value: 'auth:refresh_token', label: 'refresh token' }
         ]
     },
     {
         value: 'sync',
         label: 'Sync',
         children: [
-            { label: 'Sync initialized', value: 'sync:init' },
-            { label: 'Sync executed', value: 'sync:run' },
-            { label: 'Incremental execution triggered', value: 'sync:request_run' },
-            { label: 'Full execution triggered', value: 'sync:request_run_full' },
-            { label: 'Sync execution cancelled', value: 'sync:cancel' },
-            { label: 'Sync schedule paused', value: 'sync:pause' },
-            { label: 'Sync schedule resumed', value: 'sync:unpause' },
-            { label: 'Sync variant created', value: 'sync:create_variant' },
-            { label: 'Sync variant deleted', value: 'sync:delete_variant' }
+            { value: 'sync:run', label: 'run' },
+            { value: 'sync:init', label: 'init' },
+            { value: 'sync:pause', label: 'pause' },
+            { value: 'sync:unpause', label: 'unpause' },
+            { value: 'sync:request_run', label: 'request run' },
+            { value: 'sync:request_run_full', label: 'request run full' },
+            { value: 'sync:cancel', label: 'cancel' },
+            { value: 'sync:create_variant', label: 'create variant' },
+            { value: 'sync:delete_variant', label: 'delete variant' }
         ]
     },
+    { value: 'tool', label: 'Tool' },
     {
         value: 'webhook',
         label: 'Webhook',
         children: [
-            { label: 'External webhook executed', value: 'webhook:incoming' },
-            { label: 'External webhook forwarded', value: 'webhook:forward' },
-            { label: 'Connection creation webhook', value: 'webhook:connection_create' },
-            { label: 'Sync completion webhook', value: 'webhook:sync' },
-            { label: 'Token refresh webhook', value: 'webhook:connection_refresh' },
-            { label: 'Connection deletion webhook', value: 'webhook:connection_delete' }
+            { value: 'webhook:incoming', label: 'incoming' },
+            { value: 'webhook:forward', label: 'forward' },
+            { value: 'webhook:sync', label: 'sync' },
+            { value: 'webhook:connection_create', label: 'connection create' },
+            { value: 'webhook:connection_refresh', label: 'connection refresh' },
+            { value: 'webhook:connection_delete', label: 'connection delete' }
         ]
     },
-    { value: 'tool', label: 'Tool', children: [{ label: 'Tool called', value: 'tool:call' }] },
-    { value: 'events', label: 'Event-based execution' },
     { value: 'proxy', label: 'Proxy' },
-    { value: 'deploy', label: 'Deploy' },
-    {
-        value: 'function',
-        label: 'Function',
-        children: [{ label: 'Function invoked', value: 'function:invoke' }]
-    },
+    { value: 'events', label: 'Event-based execution' },
+    { value: 'function', label: 'Function' },
     {
         value: 'agent_session',
         label: 'Agent session',
         children: [
-            { label: 'Agent session created', value: 'agent_session:create' },
-            { label: 'Agent session terminated', value: 'agent_session:terminate' },
-            { label: 'Agent session tool search', value: 'agent_session:tool_search' }
+            { value: 'agent_session:create', label: 'create' },
+            { value: 'agent_session:terminate', label: 'terminate' },
+            { value: 'agent_session:tool_search', label: 'tool search' },
+            { value: 'agent_session:query_result', label: 'query result' }
         ]
-    }
+    },
+    { value: 'deploy', label: 'Deploy' }
 ];
-export const typesList: SearchOperationsType[] = [
+
+export const typesList: LogsType[] = [
     'action',
     'action:run',
+    'tool:call',
+    'function:invoke',
     ...typesOptions.flatMap((opt) => [opt.value, ...(opt.children?.map((child) => child.value) ?? [])])
 ];

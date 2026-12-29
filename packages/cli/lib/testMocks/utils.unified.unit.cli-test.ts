@@ -5,7 +5,8 @@ import path from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import * as z from 'zod';
 
-import { createFunction, FunctionError } from '@nangohq/runner-sdk';
+import { createFunction } from '@nangohq/runner-sdk';
+import { FunctionError } from '@nangohq/runner-sdk/errors';
 
 import { ResponseCollector } from '../services/response-collector.service.js';
 import { fixturesPath } from '../tests/helpers.js';

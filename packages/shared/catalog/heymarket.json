@@ -58,7 +58,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/heymarket/syncs/sync-contact-fields/c463d57cd118b8fafef6d45394fee0ac27319bcbe903b228e6d5664b76c6a04f.cjs",
+                "ts": "templates-zero/heymarket/syncs/sync-contact-fields/c463d57cd118b8fafef6d45394fee0ac27319bcbe903b228e6d5664b76c6a04f.ts"
+            }
         },
         {
             "type": "sync",
@@ -181,7 +185,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/heymarket/syncs/sync-contacts/404dd7b725f64e5319c3c547416e514f52e995864f0c0a30db43328927e91a4c.cjs",
+                "ts": "templates-zero/heymarket/syncs/sync-contacts/404dd7b725f64e5319c3c547416e514f52e995864f0c0a30db43328927e91a4c.ts"
+            }
         },
         {
             "type": "sync",
@@ -321,7 +329,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/heymarket/syncs/sync-conversations/92952e1709c225f0ab607e670cdec946fecc484fe908c84baf6873a50cd15f56.cjs",
+                "ts": "templates-zero/heymarket/syncs/sync-conversations/92952e1709c225f0ab607e670cdec946fecc484fe908c84baf6873a50cd15f56.ts"
+            }
         },
         {
             "type": "sync",
@@ -416,7 +428,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/heymarket/syncs/sync-inboxes/6bc0a1bc3fd51c6cbedfffa4fec8f98419d6247f7d12c883a648fdde38eb50c8.cjs",
+                "ts": "templates-zero/heymarket/syncs/sync-inboxes/6bc0a1bc3fd51c6cbedfffa4fec8f98419d6247f7d12c883a648fdde38eb50c8.ts"
+            }
         },
         {
             "type": "sync",
@@ -510,7 +526,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/heymarket/syncs/sync-links/88b00bde36c92acf2b2291a71de271c00599ea6af961f4cd41fb08261f5ee228.cjs",
+                "ts": "templates-zero/heymarket/syncs/sync-links/88b00bde36c92acf2b2291a71de271c00599ea6af961f4cd41fb08261f5ee228.ts"
+            }
         },
         {
             "type": "sync",
@@ -601,7 +621,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/heymarket/syncs/sync-lists/dfd84bd6889c43087de7450097938f82e69ff690961ebf845daf0ffef8af94b3.cjs",
+                "ts": "templates-zero/heymarket/syncs/sync-lists/dfd84bd6889c43087de7450097938f82e69ff690961ebf845daf0ffef8af94b3.ts"
+            }
         },
         {
             "type": "sync",
@@ -763,7 +787,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/heymarket/syncs/sync-messages/931072745abb613610ad1362be1cc8cfdc8d5d2eb397b125aa44d0bbec3f5ee1.cjs",
+                "ts": "templates-zero/heymarket/syncs/sync-messages/931072745abb613610ad1362be1cc8cfdc8d5d2eb397b125aa44d0bbec3f5ee1.ts"
+            }
         },
         {
             "type": "sync",
@@ -866,7 +894,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/heymarket/syncs/sync-opt-outs/d6a444cb3ff0894688d8010514ea1588685cd95b24434b4c37855d9c2545412d.cjs",
+                "ts": "templates-zero/heymarket/syncs/sync-opt-outs/d6a444cb3ff0894688d8010514ea1588685cd95b24434b4c37855d9c2545412d.ts"
+            }
         },
         {
             "type": "sync",
@@ -931,7 +963,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/heymarket/syncs/sync-surveys/23b6aa8fc12024024bea2ceffa0dad2b4e35e6fb0e75ea69029cb58ef170a2e0.cjs",
+                "ts": "templates-zero/heymarket/syncs/sync-surveys/23b6aa8fc12024024bea2ceffa0dad2b4e35e6fb0e75ea69029cb58ef170a2e0.ts"
+            }
         },
         {
             "type": "sync",
@@ -1002,7 +1038,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/heymarket/syncs/sync-tags/62752c02b0d97df96149195fe26290c1199f3011f23a4e568a3cfc6b4311b3c0.cjs",
+                "ts": "templates-zero/heymarket/syncs/sync-tags/62752c02b0d97df96149195fe26290c1199f3011f23a4e568a3cfc6b4311b3c0.ts"
+            }
         },
         {
             "type": "sync",
@@ -1081,7 +1121,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/heymarket/syncs/sync-teams/17532d63b5f0d1da042ef49011d1f54faef740f62e0ea3f3888e20c4c2e14f4a.cjs",
+                "ts": "templates-zero/heymarket/syncs/sync-teams/17532d63b5f0d1da042ef49011d1f54faef740f62e0ea3f3888e20c4c2e14f4a.ts"
+            }
         },
         {
             "type": "sync",
@@ -1221,7 +1265,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/heymarket/syncs/sync-templates/90deefbf5412ca153bdfc21d2bb306e4e32fd3493cbdb81781c206f8ad6b3231.cjs",
+                "ts": "templates-zero/heymarket/syncs/sync-templates/90deefbf5412ca153bdfc21d2bb306e4e32fd3493cbdb81781c206f8ad6b3231.ts"
+            }
         },
         {
             "type": "sync",
@@ -1340,7 +1388,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/heymarket/syncs/sync-user-groups/cec6843ceffb69e4e28bbcb1bf0fa18f9bceaf21c31adddce91a68abdfa9f3f0.cjs",
+                "ts": "templates-zero/heymarket/syncs/sync-user-groups/cec6843ceffb69e4e28bbcb1bf0fa18f9bceaf21c31adddce91a68abdfa9f3f0.ts"
+            }
         },
         {
             "type": "sync",
@@ -1391,7 +1443,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/heymarket/syncs/sync-users/354c434f74b928544415b1168ac41f2863146c46523aadcad21a7c512f9c8ad8.cjs",
+                "ts": "templates-zero/heymarket/syncs/sync-users/354c434f74b928544415b1168ac41f2863146c46523aadcad21a7c512f9c8ad8.ts"
+            }
         }
     ],
     "onEventScripts": {

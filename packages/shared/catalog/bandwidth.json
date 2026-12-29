@@ -123,7 +123,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/bandwidth/syncs/sync-call-recording-transcriptions/d4c07f60afb3009d9faed58bef9d6f2334706949db376d53487c7a5046eddee6.cjs",
+                "ts": "templates-zero/bandwidth/syncs/sync-call-recording-transcriptions/d4c07f60afb3009d9faed58bef9d6f2334706949db376d53487c7a5046eddee6.ts"
+            }
         },
         {
             "type": "sync",
@@ -280,7 +284,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/bandwidth/syncs/sync-call-recordings/bf5a65696c9480e3c1f112f661bbe87a4f4689177935e5d29b50011ca3804a22.cjs",
+                "ts": "templates-zero/bandwidth/syncs/sync-call-recordings/bf5a65696c9480e3c1f112f661bbe87a4f4689177935e5d29b50011ca3804a22.ts"
+            }
         },
         {
             "type": "sync",
@@ -456,7 +464,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/bandwidth/syncs/sync-calls/d908f0ccf1d9214e6af0f1c74d03b66533ac7c30c41776617bef4a8159bdb993.cjs",
+                "ts": "templates-zero/bandwidth/syncs/sync-calls/d908f0ccf1d9214e6af0f1c74d03b66533ac7c30c41776617bef4a8159bdb993.ts"
+            }
         },
         {
             "type": "sync",
@@ -555,7 +567,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/bandwidth/syncs/sync-conference-recordings/b8cb0757928ffdd3bdff3a256633813bd3dddb85e590af3470417f6bca8aa890.cjs",
+                "ts": "templates-zero/bandwidth/syncs/sync-conference-recordings/b8cb0757928ffdd3bdff3a256633813bd3dddb85e590af3470417f6bca8aa890.ts"
+            }
         },
         {
             "type": "sync",
@@ -645,7 +661,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/bandwidth/syncs/sync-conferences/d5043158abc1df6faf905c48204c6c5cb8d7b76dff710f3a472e3a7a3ca27347.cjs",
+                "ts": "templates-zero/bandwidth/syncs/sync-conferences/d5043158abc1df6faf905c48204c6c5cb8d7b76dff710f3a472e3a7a3ca27347.ts"
+            }
         },
         {
             "type": "sync",
@@ -733,7 +753,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/bandwidth/syncs/sync-disconnect-orders/36d11ba052478097bd5e783f28b0681584b4d05e216c11bf3cda8b8a34d276a5.cjs",
+                "ts": "templates-zero/bandwidth/syncs/sync-disconnect-orders/36d11ba052478097bd5e783f28b0681584b4d05e216c11bf3cda8b8a34d276a5.ts"
+            }
         },
         {
             "type": "sync",
@@ -789,7 +813,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/bandwidth/syncs/sync-media/22bfd1e177db14f0c2cc5b4e8c06b8281c94f829490d36b9e2173fe87e284df1.cjs",
+                "ts": "templates-zero/bandwidth/syncs/sync-media/22bfd1e177db14f0c2cc5b4e8c06b8281c94f829490d36b9e2173fe87e284df1.ts"
+            }
         },
         {
             "type": "sync",
@@ -997,7 +1025,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/bandwidth/syncs/sync-message-reports/b0a0c03d52d757fcf1fb76d09d78d6fc1ea080b80a23f9dc1126463a567186b2.cjs",
+                "ts": "templates-zero/bandwidth/syncs/sync-message-reports/b0a0c03d52d757fcf1fb76d09d78d6fc1ea080b80a23f9dc1126463a567186b2.ts"
+            }
         },
         {
             "type": "sync",
@@ -1080,7 +1112,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/bandwidth/syncs/sync-new-number-orders/0a9476bf2e9f2a784f5209cdf559897fe1a4613f84791f0ee98be468d09b254e.cjs",
+                "ts": "templates-zero/bandwidth/syncs/sync-new-number-orders/0a9476bf2e9f2a784f5209cdf559897fe1a4613f84791f0ee98be468d09b254e.ts"
+            }
         },
         {
             "type": "sync",
@@ -1179,7 +1215,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/bandwidth/syncs/sync-phone-numbers/8ebf7e35d0a0d555eb51da28f1745d5f026f45062a37120d30e01b0babb67540.cjs",
+                "ts": "templates-zero/bandwidth/syncs/sync-phone-numbers/8ebf7e35d0a0d555eb51da28f1745d5f026f45062a37120d30e01b0babb67540.ts"
+            }
         },
         {
             "type": "sync",
@@ -1282,7 +1322,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/bandwidth/syncs/sync-port-in-orders/2c13a34d248896589a440e4494b37addfbc1b5a946859182008a0642fc6f452e.cjs",
+                "ts": "templates-zero/bandwidth/syncs/sync-port-in-orders/2c13a34d248896589a440e4494b37addfbc1b5a946859182008a0642fc6f452e.ts"
+            }
         },
         {
             "type": "sync",
@@ -1396,7 +1440,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/bandwidth/syncs/sync-real-time-transcriptions/d720ef125842524761298f34c775e042f3b18cef41c3d3e38cf0abf3ddbd0ff3.cjs",
+                "ts": "templates-zero/bandwidth/syncs/sync-real-time-transcriptions/d720ef125842524761298f34c775e042f3b18cef41c3d3e38cf0abf3ddbd0ff3.ts"
+            }
         }
     ],
     "onEventScripts": {

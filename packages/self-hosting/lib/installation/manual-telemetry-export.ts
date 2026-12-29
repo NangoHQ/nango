@@ -6,7 +6,7 @@ import { hostedTelemetryDb, storedMetricNames } from '@nangohq/hosted-telemetry'
 import { Err, Ok } from '@nangohq/utils';
 
 import { envs } from '../env.js';
-import { installationLicense, installationPrivateKey } from './identity.js';
+import { installationLicense, installationPrivateKey, managedVersion } from './identity.js';
 import { signingKey } from './token.js';
 import { telemetryRowLine } from './uploader.js';
 
@@ -24,6 +24,8 @@ export interface ManualTelemetryExportHeader {
     to: string;
     /** The metrics this installation records. One that is here and has no row in the file had nothing to report. */
     metrics: string[];
+    /** Null on an image the managed release did not stamp. */
+    managed_version: string | null;
 }
 
 export interface ManualTelemetryExportTrailer {
@@ -104,7 +106,14 @@ export async function* writeManualTelemetryExport({
     to: Date;
 }): AsyncGenerator<string> {
     const hash = createHash('sha256');
-    const header: ManualTelemetryExportHeader = { kind: 'header', installation_id: installationId, from: from.toISOString(), to: to.toISOString(), metrics };
+    const header: ManualTelemetryExportHeader = {
+        kind: 'header',
+        installation_id: installationId,
+        from: from.toISOString(),
+        to: to.toISOString(),
+        metrics,
+        managed_version: managedVersion()
+    };
     let chunk = `${JSON.stringify(header)}\n`;
     for await (const page of pages) {
         for (const row of page) {

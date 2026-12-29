@@ -1,0 +1,42 @@
+---
+title: 'ServerAvatar - How do I link my account?'
+sidebarTitle: 'ServerAvatar'
+---
+
+## Overview
+
+To authenticate with ServerAvatar, you need:
+
+1. **API Access Key** - The API key ServerAvatar issues when you enable API access in your account.
+
+This guide will show you how to get it.
+
+### Prerequisites
+
+- A ServerAvatar account. You can [sign up](https://app.serveravatar.com/register) for a free 4-day trial without a credit card.
+
+### Step 1: Get your API access key
+
+API access is disabled by default, so turn it on first.
+
+1. Log in to [ServerAvatar](https://app.serveravatar.com/), open your account settings, and click **API Access** in the left sidebar.
+
+<img src="/api-integrations/serveravatar/account_api_access_menu.png" alt="API Access in the left sidebar of the ServerAvatar account settings"/>
+
+2. Turn on the switch on the **API Access** card. The status changes to **Currently Enabled** and an API key appears.
+
+<img src="/api-integrations/serveravatar/enable_api_access.png" alt="Switch on the API Access card that enables API access in ServerAvatar"/>
+
+3. Click the copy button next to the **API Key** field to copy the key. Only one key is active at a time: don't click the refresh button next to it, because it replaces the key and the old one stops working.
+
+<img src="/api-integrations/serveravatar/copy_api_key.png" alt="Copy button next to the API Key field on the ServerAvatar API Access page"/>
+
+### Step 2: Enter your API access key in the Connect UI
+
+1. Open the form where you need to authenticate with ServerAvatar.
+2. Enter your **API Access Key** in the designated field, without a `Bearer ` prefix.
+3. Submit the form, and you should be successfully authenticated.
+
+<img src="/api-integrations/serveravatar/form.png" alt="ServerAvatar connection form in Nango's Connect UI" style={{maxWidth: "450px" }}/>
+
+You are now connected to ServerAvatar.

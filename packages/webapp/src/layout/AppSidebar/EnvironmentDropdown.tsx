@@ -76,7 +76,7 @@ export const EnvironmentDropdown: React.FC = () => {
                     <ChevronsUpDown className="size-4 shrink-0 text-icon-secondary group-hover/env:text-icon-default group-data-[state=open]/env:text-icon-default" />
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="start" side="bottom" sideOffset={4} className={cn(navigationMenuContentClassName, 'max-h-96 w-61')}>
-                    <DropdownMenuPrimitive.Label className="type-label-xs px-2 pt-1.5 pb-1 uppercase text-text-muted">Environments</DropdownMenuPrimitive.Label>
+                    <DropdownMenuPrimitive.Label className="type-label-caps px-2 pt-1.5 pb-1 text-text-muted">Environments</DropdownMenuPrimitive.Label>
                     <DropdownMenuPrimitive.RadioGroup value={env} onValueChange={onSelect}>
                         {meta.environments.map((environment) => (
                             <PermissionGate

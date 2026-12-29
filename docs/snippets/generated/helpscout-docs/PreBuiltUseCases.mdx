@@ -1,3 +1,50 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-article-revisions` | Make historical revisions for a caller-selected set of articles available as records with text, parent article identity, and creation metadata. | [Sync](/guides/syncs/sync-functions) |
+| `sync-articles` | Make available article records across accessible collections, including current content, publication state, categories, related articles, keywords and usage metadata. Saved draft availability is represented by hasDraft; the dataset's text is the current non-draft article version. | [Sync](/guides/syncs/sync-functions) |
+| `sync-categories` | Make available category records across accessible collections, including their visibility, display order, default article sorting, public URLs and article counts. | [Sync](/guides/syncs/sync-functions) |
+| `sync-collections` | Make accessible collections available as records with site membership, visibility, article counts, URLs, and audit metadata. | [Sync](/guides/syncs/sync-functions) |
+| `sync-redirects` | Make accessible site redirect rules available as records, including source paths, configured destinations, resource references, and audit fields. | [Sync](/guides/syncs/sync-functions) |
+| `sync-sites` | Make accessible Docs sites available as records with appearance, public-interface, contact-routing, and audit settings. Authentication secrets and restrictions are not part of this dataset. | [Sync](/guides/syncs/sync-functions) |
+| `add-article-views` | Record one or more additional views for an article, affecting its view count and popularity calculation. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-category-orders` | Update display-order values for up to 100 specified categories in one collection using one native request. Unspecified categories are not updated. | [Tool](/guides/tools/customize-tools) |
+| `create-article` | Create a published or unpublished article with content, categories, related articles and keywords in a collection. | [Tool](/guides/tools/customize-tools) |
+| `create-category` | Create a category within a collection with visibility, display order and default article sorting choices. | [Tool](/guides/tools/customize-tools) |
+| `create-collection` | Create a collection in a site with its name, visibility, display order, and description. | [Tool](/guides/tools/customize-tools) |
+| `create-redirect` | Create a redirect from a path on a Docs site to a fully qualified destination URL. | [Tool](/guides/tools/customize-tools) |
+| `create-site` | Create a Docs site with its address, public-interface settings, appearance, custom code, and contact-form routing. | [Tool](/guides/tools/customize-tools) |
+| `delete-article` | Delete an article rather than merely unpublishing it. Recovery and effects on associated drafts, revisions and assets are not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-article-draft` | Discard saved draft changes for an article without requesting deletion of the article itself. Draft recovery is not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-category` | Delete a category. The documentation does not establish recoverability or what happens to its associated articles. | [Tool](/guides/tools/customize-tools) |
+| `delete-collection` | Delete a collection. Recovery and effects on contained articles and categories are not documented; treat this as destructive. | [Tool](/guides/tools/customize-tools) |
+| `delete-redirect` | Delete a redirect rule, removing its configured source-to-destination routing without deleting the destination resource. | [Tool](/guides/tools/customize-tools) |
+| `delete-site` | Delete a Docs site. Recovery and effects on associated collections, articles, and redirects are not documented; treat the action as destructive. | [Tool](/guides/tools/customize-tools) |
+| `get-article` | Get an article's content, organization, publication state and usage metadata by its id or number. Optionally prefer its saved draft, falling back to the current article when no draft exists. | [Tool](/guides/tools/customize-tools) |
+| `get-article-revision` | Retrieve one historical article revision, including its text and creation metadata. | [Tool](/guides/tools/customize-tools) |
+| `get-category` | Get category details, visibility, ordering and article counts by its opaque id or category number. | [Tool](/guides/tools/customize-tools) |
+| `get-collection` | Retrieve one collection by its ID or its URL-facing collection number. | [Tool](/guides/tools/customize-tools) |
+| `get-redirect` | Retrieve a redirect rule by ID, including its configured source path and immediate destination. | [Tool](/guides/tools/customize-tools) |
+| `get-redirect-destination` | Resolve a source path on a site to its final redirect destination, following chains within Docs' resolver. | [Tool](/guides/tools/customize-tools) |
+| `get-site` | Retrieve a Docs site's configuration, appearance, contact routing, and audit metadata. | [Tool](/guides/tools/customize-tools) |
+| `get-site-restrictions` | Retrieve a site's authentication restriction configuration, including its callback sign-in endpoint and shared secret when provided. Treat the result as sensitive. | [Tool](/guides/tools/customize-tools) |
+| `import-article` | Create an article from existing HTML, plain text or Markdown content, letting Help Scout perform supported Markdown conversion. | [Tool](/guides/tools/customize-tools) |
+| `list-article-revisions` | Browse one page of an article's revision references, including creation metadata but not revision text. | [Tool](/guides/tools/customize-tools) |
+| `list-articles` | List one page of article summaries in a collection or category with publication and sorting controls. | [Tool](/guides/tools/customize-tools) |
+| `list-categories` | List one page of a collection's categories, with visibility, ordering and article-count metadata. | [Tool](/guides/tools/customize-tools) |
+| `list-collections` | Browse one page of collections, optionally filtered by site and visibility, in a chosen order. | [Tool](/guides/tools/customize-tools) |
+| `list-redirects` | Browse one page of redirect rules belonging to a site. | [Tool](/guides/tools/customize-tools) |
+| `list-related-articles` | List one page of summaries for articles related to a specified article, optionally filtering publication state and selecting sort order. | [Tool](/guides/tools/customize-tools) |
+| `list-sites` | Browse one page of accessible Docs sites and their configuration. | [Tool](/guides/tools/customize-tools) |
+| `move-collection` | Move an existing collection to another Docs site while preserving its identity and editable properties. | [Tool](/guides/tools/customize-tools) |
+| `search-articles` | Find articles matching a query, optionally within a collection or site and filtered by publication state or collection visibility. Return one page of search matches with previews. | [Tool](/guides/tools/customize-tools) |
+| `update-article` | Partially modify an article's content, publication state, categories, related articles or keywords. Publishing or editing published text can delete an existing draft. | [Tool](/guides/tools/customize-tools) |
+| `update-category` | Modify selected category settings while preserving omitted values, including its name, visibility, display order and default article sorting. | [Tool](/guides/tools/customize-tools) |
+| `update-collection` | Partially modify a collection's name, visibility, display order, or description while preserving other editable properties. | [Tool](/guides/tools/customize-tools) |
+| `update-redirect` | Partially modify a redirect's source path, destination URL, or owning site, preserving unspecified values. | [Tool](/guides/tools/customize-tools) |
+| `update-site` | Partially modify a Docs site's address, lifecycle status, public interface, appearance, custom code, and contact settings while preserving omitted editable values. | [Tool](/guides/tools/customize-tools) |
+| `update-site-restrictions` | Replace a site's enabled restriction state and, when enabled, configure its callback authentication endpoint. Changes affect visitor access and may return a sensitive shared secret. | [Tool](/guides/tools/customize-tools) |
+| `upload-article-asset` | Upload an inline image or attachment associated with an existing article and return its usable URL and image dimensions when supplied. | [Tool](/guides/tools/customize-tools) |
+| `upload-settings-asset` | Upload a logo, favicon or touchicon image for use in global Docs settings and return its hosted link. | [Tool](/guides/tools/customize-tools) |
+| `upsert-article-draft` | Create a saved draft for an existing article, or replace that article's saved draft text, without modifying its published version. | [Tool](/guides/tools/customize-tools) |

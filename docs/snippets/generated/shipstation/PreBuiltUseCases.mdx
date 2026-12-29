@@ -1,3 +1,66 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-account-tags` | Make the account's tag definitions available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-carriers` | Make connected carrier account details and provider-reported balances available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-customers` | Make customer contact details and addresses available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-fulfillments` | Make fulfillment and tracking records available, including orders marked shipped without purchasing a label. | [Sync](/guides/syncs/sync-functions) |
+| `sync-orders` | Make order identity, lifecycle, customer, item, address, and shipping information available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-products` | A replicated collection of ShipStation product identities, names, prices, and activity flags. | [Sync](/guides/syncs/sync-functions) |
+| `sync-ship-from-locations` | A replicated collection of shipping origin locations, their return addresses, and default-location flags. | [Sync](/guides/syncs/sync-functions) |
+| `sync-shipments` | A replicated collection of ShipStation-labeled shipments with order references, tracking, charges, dates, and void state. Externally marked-shipped orders are excluded by the provider. | [Sync](/guides/syncs/sync-functions) |
+| `sync-stores` | A replicated collection of installed stores, marketplace references, activity, and automatic-refresh settings. | [Sync](/guides/syncs/sync-functions) |
+| `sync-users` | A replicated account-user directory for assignment and reporting joins. | [Sync](/guides/syncs/sync-functions) |
+| `add-funds-to-carrier` | Purchase additional carrier account funds using the payment information on file. ShipStation API support approval is required. | [Tool](/guides/tools/customize-tools) |
+| `add-tag-to-order` | Associate an existing account tag with an order. | [Tool](/guides/tools/customize-tools) |
+| `assign-user-to-order` | Assign a ShipStation user to one order, replacing any current assignment. | [Tool](/guides/tools/customize-tools) |
+| `batch-assign-user-to-orders` | Assign one ShipStation user to up to 100 orders in one native request. | [Tool](/guides/tools/customize-tools) |
+| `batch-unassign-users-from-orders` | Clear current user assignments from up to 100 orders in one native request. | [Tool](/guides/tools/customize-tools) |
+| `batch-upsert-orders` | Create or completely replace up to 100 orders using external order keys in one native request, with provider-reported per-order results. | [Tool](/guides/tools/customize-tools) |
+| `cancel-shipping-label` | Request voiding a shipment's label and return the provider's approval decision. | [Tool](/guides/tools/customize-tools) |
+| `create-order` | Create a new order without matching or overwriting an existing order. | [Tool](/guides/tools/customize-tools) |
+| `create-ship-from-location` | Create a shipping origin location with an optional separate return address and default-location choice. | [Tool](/guides/tools/customize-tools) |
+| `create-shipping-label` | Create a standalone shipping label from addresses and package details, returning printable PDF bytes and tracking information. Requires an active Manual Store. | [Tool](/guides/tools/customize-tools) |
+| `create-shipping-label-for-order` | Purchase a printable PDF shipping label for an existing order, or request a USPS test label. An active Manual Store is required. | [Tool](/guides/tools/customize-tools) |
+| `deactivate-store` | Deactivate an installed store without presenting it as a deletion. | [Tool](/guides/tools/customize-tools) |
+| `delete-order` | Soft-delete an order by making it inactive and removing it from the ShipStation UI; the database record remains. | [Tool](/guides/tools/customize-tools) |
+| `delete-ship-from-location` | Soft-delete a Ship From Location: remove it from the UI and set it inactive, without claiming permanent data erasure. | [Tool](/guides/tools/customize-tools) |
+| `delete-webhook` | Remove a registered webhook to stop future notification delivery through that registration. | [Tool](/guides/tools/customize-tools) |
+| `get-carrier` | Get the connected carrier account selected by a carrier code, including its balance. | [Tool](/guides/tools/customize-tools) |
+| `get-customer` | Get a customer's contact details and address by customer ID. | [Tool](/guides/tools/customize-tools) |
+| `get-fulfillment` | Get a fulfillment by its known fulfillment ID. | [Tool](/guides/tools/customize-tools) |
+| `get-order` | Get a known order's identity, lifecycle, customer, addresses, items, and shipping configuration. | [Tool](/guides/tools/customize-tools) |
+| `get-product` | Get a product by its ShipStation identifier. | [Tool](/guides/tools/customize-tools) |
+| `get-ship-from-location` | Get one Ship From Location's origin, return address, and default status. | [Tool](/guides/tools/customize-tools) |
+| `get-shipping-rates` | Get service rate quotes from one carrier for a destination and package, without purchasing a label. | [Tool](/guides/tools/customize-tools) |
+| `get-store` | Get one installed store and its marketplace, activity, and automatic-refresh settings. | [Tool](/guides/tools/customize-tools) |
+| `get-store-refresh-status` | Get the provider's refresh status and reported refresh time for one store. | [Tool](/guides/tools/customize-tools) |
+| `hold-order-until-date` | Place an order on hold until a calendar date, when ShipStation automatically changes it to Awaiting Shipment. | [Tool](/guides/tools/customize-tools) |
+| `list-account-tags` | List the account's available order and customer tags. | [Tool](/guides/tools/customize-tools) |
+| `list-carrier-packages` | List package types supported by a connected carrier. | [Tool](/guides/tools/customize-tools) |
+| `list-carrier-services` | List the shipping services available from a connected carrier. | [Tool](/guides/tools/customize-tools) |
+| `list-carriers` | List connected shipping carrier accounts and their available balances. | [Tool](/guides/tools/customize-tools) |
+| `list-customers` | List one page of customers, optionally filtered by location, marketplace, or tag. | [Tool](/guides/tools/customize-tools) |
+| `list-fulfillments` | List one page of fulfillment records, including orders marked shipped without a ShipStation label. | [Tool](/guides/tools/customize-tools) |
+| `list-marketplaces` | List marketplace types that can integrate with ShipStation and whether each supports refresh. | [Tool](/guides/tools/customize-tools) |
+| `list-orders` | List one page of orders matching optional customer, item, status, store, and date criteria. | [Tool](/guides/tools/customize-tools) |
+| `list-orders-by-tag` | List one page of orders having a specified tag and status. | [Tool](/guides/tools/customize-tools) |
+| `list-products` | List one page of products, optionally narrowed by SKU, name, classification, activity, and creation interval. | [Tool](/guides/tools/customize-tools) |
+| `list-ship-from-locations` | List the account's Ship From Locations, called warehouses in the API, with origin and return addresses. | [Tool](/guides/tools/customize-tools) |
+| `list-shipments` | List one page of shipments whose labels were generated in ShipStation. Externally marked-shipped orders are not included. | [Tool](/guides/tools/customize-tools) |
+| `list-stores` | List installed stores on the connected account, optionally including inactive stores or narrowing by marketplace. | [Tool](/guides/tools/customize-tools) |
+| `list-users` | List users on the connected ShipStation account, optionally including inactive users. | [Tool](/guides/tools/customize-tools) |
+| `list-webhooks` | Inspect registered account webhooks without creating or renewing notification delivery subscriptions. | [Tool](/guides/tools/customize-tools) |
+| `mark-order-as-shipped` | Record an order as shipped without creating a ShipStation label, optionally notifying the customer and sales channel. | [Tool](/guides/tools/customize-tools) |
+| `reactivate-store` | Reactivate an existing inactive store. | [Tool](/guides/tools/customize-tools) |
+| `refresh-store` | Initiate an order-import refresh for one installed store, optionally starting from a historical instant. | [Tool](/guides/tools/customize-tools) |
+| `refresh-stores` | Initiate a refresh for every refreshable store on the account in one provider request. | [Tool](/guides/tools/customize-tools) |
+| `remove-tag-from-order` | Remove one tag association from an order without deleting the tag definition or the order. | [Tool](/guides/tools/customize-tools) |
+| `restore-order-from-hold` | Release a date-held order early, changing it from On Hold to Awaiting Shipment. | [Tool](/guides/tools/customize-tools) |
+| `unassign-user-from-order` | Clear the user assignment from one order. | [Tool](/guides/tools/customize-tools) |
+| `update-order` | Replace the writable content of a known open order with a complete supplied order definition. | [Tool](/guides/tools/customize-tools) |
+| `update-product` | Replace a product's documented editable configuration. Supply the complete configuration, including nullable shipping defaults. | [Tool](/guides/tools/customize-tools) |
+| `update-ship-from-location` | Modify selected settings of a Ship From Location, preserving omitted top-level settings. Supplied addresses replace their complete address objects. | [Tool](/guides/tools/customize-tools) |
+| `update-store` | Replace an installed store's complete documented editable settings, including contact details, automatic refresh, and order-status mappings. | [Tool](/guides/tools/customize-tools) |
+| `upsert-order` | Create or completely replace an order using an external order key in the connected ShipStation account. | [Tool](/guides/tools/customize-tools) |

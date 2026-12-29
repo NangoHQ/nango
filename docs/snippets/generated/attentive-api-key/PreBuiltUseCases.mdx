@@ -1,3 +1,39 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-segments` | Make segment metadata available as records keyed by their external segment identifier. Records contain names, descriptions, and available creation and update instants, not segment membership. | [Sync](/guides/syncs/sync-functions) |
+| `sync-webhooks` | Make existing webhook registration records available for inventory and audit, including destinations, subscribed events, company IDs, and any reported deletion time. | [Sync](/guides/syncs/sync-functions) |
+| `add-discount-code` | Submit one discount code for asynchronous creation in an existing offer's coupon pool. | [Tool](/guides/tools/customize-tools) |
+| `add-segment-member` | Submit one user for asynchronous addition to a segment. | [Tool](/guides/tools/customize-tools) |
+| `add-user-identifiers` | Associate a client user identifier or custom identifiers with other known identifiers belonging to the same user. | [Tool](/guides/tools/customize-tools) |
+| `archive-segment` | Soft-delete a segment so it no longer appears in segment lists. The provider states that archived segments can be restored, but this tool does not restore them. | [Tool](/guides/tools/customize-tools) |
+| `batch-add-discount-codes` | Submit existing discount code values for asynchronous creation in an existing offer's coupon pool. Attentive must enable this feature for the account. | [Tool](/guides/tools/customize-tools) |
+| `batch-add-segment-members` | Submit 1–10,000 users for asynchronous addition to one segment. Returns a job receipt, not per-user success. | [Tool](/guides/tools/customize-tools) |
+| `batch-get-user-subscription-eligibilities` | Get subscription eligibility for up to 25 users in one GraphQL request using documented query aliases. | [Tool](/guides/tools/customize-tools) |
+| `batch-remove-segment-members` | Submit 1–10,000 users for asynchronous removal from one segment, without deleting those users. | [Tool](/guides/tools/customize-tools) |
+| `batch-upsert-users` | Submit up to 256 user records with profile attributes, identifiers, and optional subscription opt-ins for asynchronous ingestion. Subscription changes require prior lawful consent and can send messages. | [Tool](/guides/tools/customize-tools) |
+| `clear-segment-members` | Submit a request to remove every member from a Public API-created segment while retaining the segment itself. | [Tool](/guides/tools/customize-tools) |
+| `create-add-to-cart-event` | Record that a user added products to a shopping cart; this does not change the cart itself. | [Tool](/guides/tools/customize-tools) |
+| `create-custom-event` | Record a named user action with structured event properties for Attentive segments and journeys. | [Tool](/guides/tools/customize-tools) |
+| `create-privacy-deletion-request` | Create a privacy deletion request for a subscriber. A successful request schedules deletion within thirty days; it does not establish immediate deletion. | [Tool](/guides/tools/customize-tools) |
+| `create-product-view-event` | Record that a user viewed products for Attentive commerce journeys and segmentation. | [Tool](/guides/tools/customize-tools) |
+| `create-purchase-event` | Record a user's order or purchase for Attentive; does not create or charge an order in a commerce system. | [Tool](/guides/tools/customize-tools) |
+| `create-segment` | Create an empty segment with a name, optional description, and optional external identifier. | [Tool](/guides/tools/customize-tools) |
+| `delete-webhook` | Remove an existing webhook registration so it is no longer an active notification destination. Recovery or restoration is not documented. | [Tool](/guides/tools/customize-tools) |
+| `exchange-authorization-code` | Exchange a temporary application-install authorization code for company application tokens using securely configured application credentials. | [Tool](/guides/tools/customize-tools) |
+| `get-bulk-job` | Get a bulk ingestion job's status, submitted record count, and available results download URL. | [Tool](/guides/tools/customize-tools) |
+| `get-connected-account` | Identify the company and application associated with the current connection while verifying its API access. | [Tool](/guides/tools/customize-tools) |
+| `get-privacy-deletion-request` | Get a privacy deletion request and its current processing information by request identifier. | [Tool](/guides/tools/customize-tools) |
+| `get-segment` | Get a segment's details by its external identifier. | [Tool](/guides/tools/customize-tools) |
+| `get-segment-clear-status` | Get the current status of the most recent membership-clear operation for a Public API-created segment. | [Tool](/guides/tools/customize-tools) |
+| `get-user-custom-attributes` | Get all custom attribute name/value pairs for one user identified by either email or phone. | [Tool](/guides/tools/customize-tools) |
+| `get-user-subscription-eligibility` | Get the messaging subscription types, channels, and eligibility reported for a user identified by phone or email. | [Tool](/guides/tools/customize-tools) |
+| `list-segments` | List one page of segments, optionally filtered by name, external identifier, or update instant. | [Tool](/guides/tools/customize-tools) |
+| `list-webhooks` | List existing webhook registrations visible to the connection, including destination, event names, company, and any reported deletion time. | [Tool](/guides/tools/customize-tools) |
+| `remove-segment-member` | Submit one user for asynchronous removal from one segment without deleting the user. | [Tool](/guides/tools/customize-tools) |
+| `subscribe-user` | Opt a user into messaging through an API sign-up source or an unambiguous locale and subscription-type match. This can send opt-in, legal, or already-subscribed messages. | [Tool](/guides/tools/customize-tools) |
+| `unsubscribe-user` | Opt a user out of selected messaging subscriptions, or all subscriptions associated with the supplied contacts. Email only affects email subscriptions and phone only affects text subscriptions. | [Tool](/guides/tools/customize-tools) |
+| `update-segment` | Partially update a segment's name or description without changing its identifier or members. | [Tool](/guides/tools/customize-tools) |
+| `update-user-custom-attributes` | Set supplied custom attributes on one user, creating attribute definitions when supported. Does not replace the whole attribute set. | [Tool](/guides/tools/customize-tools) |
+| `upsert-user` | Create or update one user using external identifiers, setting supplied profile attributes and optionally adding messaging subscriptions. Duplicate identifiers may bridge users and subscription attempts may send texts. | [Tool](/guides/tools/customize-tools) |

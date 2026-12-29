@@ -9,6 +9,8 @@ export interface ApiKeyListItem {
     scopes: string[];
     secret: string;
     last_used_at: string | null;
+    expires_at: string | null;
+    allowed_ips: string[];
     created_at: string;
     updated_at: string;
 }
@@ -34,7 +36,7 @@ export function useApiKeys(env: string) {
 
 export function useCreateApiKey(env: string) {
     const queryClient = useQueryClient();
-    return useMutation<{ data: ApiKeyListItem }, APIError, { display_name: string; scopes?: string[] }>({
+    return useMutation<{ data: ApiKeyListItem }, APIError, { display_name: string; scopes?: string[]; allowed_ips?: string[] }>({
         mutationFn: async (body) => {
             const res = await apiFetch(`/api/v1/environment/api-keys?env=${env}`, {
                 method: 'POST',
@@ -56,7 +58,7 @@ export function useCreateApiKey(env: string) {
 
 export function useUpdateApiKey(env: string) {
     const queryClient = useQueryClient();
-    return useMutation<undefined, APIError, { keyId: number; scopes?: string[]; display_name?: string }>({
+    return useMutation<undefined, APIError, { keyId: number; scopes?: string[]; display_name?: string; allowed_ips?: string[] }>({
         mutationFn: async ({ keyId, ...body }) => {
             const res = await apiFetch(`/api/v1/environment/api-keys/${keyId}?env=${env}`, {
                 method: 'PATCH',

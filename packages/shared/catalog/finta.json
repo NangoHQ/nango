@@ -575,7 +575,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/finta/syncs/sync-accounts/9cc2077615ef6b0a019ad0fa16f2e12c2ffda0a79e3e82c5cb6c5250afe3630d.cjs",
+                "ts": "templates-zero/finta/syncs/sync-accounts/9cc2077615ef6b0a019ad0fa16f2e12c2ffda0a79e3e82c5cb6c5250afe3630d.ts"
+            }
         },
         {
             "type": "sync",
@@ -650,7 +654,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/finta/syncs/sync-balance-history/979fc5b788fc775e86c3eb1ce82c901fb5b069f0e7b3a8c5feae06d1cf080d54.cjs",
+                "ts": "templates-zero/finta/syncs/sync-balance-history/979fc5b788fc775e86c3eb1ce82c901fb5b069f0e7b3a8c5feae06d1cf080d54.ts"
+            }
         },
         {
             "type": "sync",
@@ -765,7 +773,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/finta/syncs/sync-bank-connections/e0e51b3a9b6212e592ee4082509b55244c561cfb4ad03d4801b746bb917ced5b.cjs",
+                "ts": "templates-zero/finta/syncs/sync-bank-connections/e0e51b3a9b6212e592ee4082509b55244c561cfb4ad03d4801b746bb917ced5b.ts"
+            }
         },
         {
             "type": "sync",
@@ -851,7 +863,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/finta/syncs/sync-categories/de7f7c0edef2678e231529e03ee59d2684e67c2361fbd64c6900505f1e9fa477.cjs",
+                "ts": "templates-zero/finta/syncs/sync-categories/de7f7c0edef2678e231529e03ee59d2684e67c2361fbd64c6900505f1e9fa477.ts"
+            }
         },
         {
             "type": "sync",
@@ -913,7 +929,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/finta/syncs/sync-category-groups/2e5466e670233d85807c7fddec66c196f063aa4916cad04be302cdba1a8dd6c6.cjs",
+                "ts": "templates-zero/finta/syncs/sync-category-groups/2e5466e670233d85807c7fddec66c196f063aa4916cad04be302cdba1a8dd6c6.ts"
+            }
         },
         {
             "type": "sync",
@@ -1019,7 +1039,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/finta/syncs/sync-holdings/28874dffb409bfdbe0aee79f708e13b5c6f01227fdcade52bb3e912b169d91e7.cjs",
+                "ts": "templates-zero/finta/syncs/sync-holdings/28874dffb409bfdbe0aee79f708e13b5c6f01227fdcade52bb3e912b169d91e7.ts"
+            }
         },
         {
             "type": "sync",
@@ -1159,7 +1183,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/finta/syncs/sync-investment-transactions/755171c87624e771ddf6ec2bea6fd5ec8382e7114a6a89727580ec7f376ecbe2.cjs",
+                "ts": "templates-zero/finta/syncs/sync-investment-transactions/755171c87624e771ddf6ec2bea6fd5ec8382e7114a6a89727580ec7f376ecbe2.ts"
+            }
         },
         {
             "type": "sync",
@@ -1353,7 +1381,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/finta/syncs/sync-securities/7f520fe8b8c58b8321ed839531a5f4e9e243431383178a233a48347bea68df2f.cjs",
+                "ts": "templates-zero/finta/syncs/sync-securities/7f520fe8b8c58b8321ed839531a5f4e9e243431383178a233a48347bea68df2f.ts"
+            }
         },
         {
             "type": "sync",
@@ -1471,7 +1503,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/finta/syncs/sync-transaction-rules/d953378b42318cff1885e3355520ac3844552e850de21fc6385ce01bb38361eb.cjs",
+                "ts": "templates-zero/finta/syncs/sync-transaction-rules/d953378b42318cff1885e3355520ac3844552e850de21fc6385ce01bb38361eb.ts"
+            }
         },
         {
             "type": "sync",
@@ -1680,7 +1716,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/finta/syncs/sync-transactions/52227eaf9a0df07870af98b468025a56d981e897cb30db2db8752e6c62d63a0f.cjs",
+                "ts": "templates-zero/finta/syncs/sync-transactions/52227eaf9a0df07870af98b468025a56d981e897cb30db2db8752e6c62d63a0f.ts"
+            }
         }
     ],
     "onEventScripts": {

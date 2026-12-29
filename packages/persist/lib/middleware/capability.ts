@@ -13,7 +13,6 @@ export type PersistCredential = { kind: 'secret' } | { kind: 'task'; auth: TaskC
 /** `credential` is absent until `authenticate` has accepted the caller. */
 export type PersistLocals = AuthLocals & { credential?: PersistCredential };
 
-// sessionId is not bound to a token claim yet. Bind it in authorizeTask once jobs mints persist tokens.
 const KNOWN_PARAMS = new Set(['environmentId', 'nangoConnectionId', 'syncId', 'syncJobId', 'taskId', 'sessionId']);
 
 /**
@@ -98,6 +97,11 @@ function authorizeTask(auth: TaskCapabilityAuth, req: Request, scope: TaskCapabi
         unauthorized(res);
         return;
     }
+    const sessionId = routeParam(req, 'sessionId');
+    if (sessionId !== undefined && !isSessionBound(auth, sessionId)) {
+        unauthorized(res);
+        return;
+    }
     const taskId = routeParam(req, 'taskId');
     if (taskId !== undefined && !isTaskBoundAuth(auth, taskId)) {
         unauthorized(res);
@@ -132,6 +136,14 @@ export const rejectTaskCredential: RequestHandler = (req, res, next) => {
     }
     next();
 };
+
+function isSessionBound(auth: TaskCapabilityAuth, sessionId: string): boolean {
+    // TODO(NAN-8559): remove this fallback at least 25h after jobs sets res.sessionId. Tokens minted before that carry no claim.
+    if (auth.res.sessionId === undefined) {
+        return true;
+    }
+    return isResourceBound(auth, 'sessionId', sessionId);
+}
 
 function unknownParam(req: Request): boolean {
     return Object.keys(req.params).some((key) => !KNOWN_PARAMS.has(key));

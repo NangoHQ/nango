@@ -13195,7 +13195,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/github-app-oauth/syncs/branches/af1c4b85dd5046fdc0a9274219c0797a62d80cf3ba137249122c2d5954590687.cjs",
+                "ts": "templates-zero/github-app-oauth/syncs/branches/af1c4b85dd5046fdc0a9274219c0797a62d80cf3ba137249122c2d5954590687.ts"
+            }
         },
         {
             "type": "sync",
@@ -13311,7 +13315,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/github-app-oauth/syncs/commits/92083f6c08978c95ba7a60f336f6f121dce851a6887e61f266e5fc1495f8d18a.cjs",
+                "ts": "templates-zero/github-app-oauth/syncs/commits/92083f6c08978c95ba7a60f336f6f121dce851a6887e61f266e5fc1495f8d18a.ts"
+            }
         },
         {
             "type": "sync",
@@ -13455,7 +13463,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/github-app-oauth/syncs/deployments/447dbe43ad19e6085aaa41060ff0452a97cdea4709829db8fef8ea71ec6c56c3.cjs",
+                "ts": "templates-zero/github-app-oauth/syncs/deployments/447dbe43ad19e6085aaa41060ff0452a97cdea4709829db8fef8ea71ec6c56c3.ts"
+            }
         },
         {
             "type": "sync",
@@ -13622,7 +13634,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/github-app-oauth/syncs/issues/be62c05177e0f71c8b3529b005865c7761564dfd6380c077007971cd47738bcd.cjs",
+                "ts": "templates-zero/github-app-oauth/syncs/issues/be62c05177e0f71c8b3529b005865c7761564dfd6380c077007971cd47738bcd.ts"
+            }
         },
         {
             "type": "sync",
@@ -13713,7 +13729,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/github-app-oauth/syncs/list-files/3cb7d18ff7c288761fdb28787a2b6d4470ee076b4670e4b653598196b5f1e193.cjs",
+                "ts": "templates-zero/github-app-oauth/syncs/list-files/3cb7d18ff7c288761fdb28787a2b6d4470ee076b4670e4b653598196b5f1e193.ts"
+            }
         },
         {
             "type": "sync",
@@ -13961,7 +13981,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/github-app-oauth/syncs/pull_requests/1ea3753c4f492e07919c0cda9dfb181107e365784e5a878696981083f53daabf.cjs",
+                "ts": "templates-zero/github-app-oauth/syncs/pull_requests/1ea3753c4f492e07919c0cda9dfb181107e365784e5a878696981083f53daabf.ts"
+            }
         },
         {
             "type": "sync",
@@ -14072,7 +14096,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/github-app-oauth/syncs/releases/12309a09a63dc5fb90a7fff1be833b039b258959953a471f2e40873ad75c33ec.cjs",
+                "ts": "templates-zero/github-app-oauth/syncs/releases/12309a09a63dc5fb90a7fff1be833b039b258959953a471f2e40873ad75c33ec.ts"
+            }
         },
         {
             "type": "sync",
@@ -14204,7 +14232,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/github-app-oauth/syncs/repositories/312b5d0303e193547c69e274dc8cded4e1d0beb4c56694e0bb294ead85629780.cjs",
+                "ts": "templates-zero/github-app-oauth/syncs/repositories/312b5d0303e193547c69e274dc8cded4e1d0beb4c56694e0bb294ead85629780.ts"
+            }
         },
         {
             "type": "sync",
@@ -14291,7 +14323,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/github-app-oauth/syncs/repository-files/eb89ce4985a3c06eb2bbe32e37979c5ac9b697721c25e49962e1ea07ab99d391.cjs",
+                "ts": "templates-zero/github-app-oauth/syncs/repository-files/eb89ce4985a3c06eb2bbe32e37979c5ac9b697721c25e49962e1ea07ab99d391.ts"
+            }
         },
         {
             "type": "sync",
@@ -14400,7 +14436,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/github-app-oauth/syncs/workflow_runs/804b83d9498ca3738b19ba9a28a19b8301b660cb176f3818b37b569a0062a843.cjs",
+                "ts": "templates-zero/github-app-oauth/syncs/workflow_runs/804b83d9498ca3738b19ba9a28a19b8301b660cb176f3818b37b569a0062a843.ts"
+            }
         }
     ],
     "onEventScripts": {

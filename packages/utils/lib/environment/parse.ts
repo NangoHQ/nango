@@ -3,7 +3,8 @@ import { createPrivateKey, createPublicKey } from 'node:crypto';
 import * as z from 'zod';
 
 import { DEFAULT_NANGO_PROXY_BASE_URL_OVERRIDE_DENYLIST, mergeProxyBaseUrlOverrideDenylist } from '../proxy/baseUrlOverrideDenylist.js';
-import { roles } from '../roles.js';
+import { globalRoles } from '../roles.js';
+import { highCardinalityDimensionsSchema } from '../telemetry/highCardinalityDimensions.js';
 
 import type { AuditTrailDataPlaneScope, InternalAuthPublicKey } from '@nangohq/types';
 
@@ -13,7 +14,7 @@ export const DEFAULT_RUNNER_EGRESS_NANGO_POD_SELECTOR = {
     matchExpressions: [{ key: 'app.kubernetes.io/component', operator: 'In' as const, values: ['persist', 'jobs', 'server'] }]
 };
 
-export const DEFAULT_RUNNER_EGRESS_NANGO_PORTS = [80];
+export const DEFAULT_RUNNER_EGRESS_NANGO_PORTS = [3005, 3007, 8080];
 
 /** Kubernetes qualified name: 1–63 chars, alphanumeric, with `-`, `_`, `.` in the middle. */
 const K8S_LABEL_NAME = /^[A-Za-z0-9]([-A-Za-z0-9_.]*[A-Za-z0-9])?$/;
@@ -87,6 +88,30 @@ const runnerEgressNangoPortsSchema = z
         return [...ports].sort((a, b) => a - b);
     });
 
+const cidrSchema = z.union([z.cidrv4(), z.cidrv6()]);
+
+const runnerEgressDnsCidrsSchema = z
+    .string()
+    .optional()
+    .transform((s, ctx) => {
+        if (s === undefined || s.trim() === '') {
+            return [];
+        }
+        try {
+            return JSON.parse(s) as unknown;
+        } catch {
+            ctx.addIssue('Invalid JSON in RUNNER_EGRESS_DNS_CIDRS');
+            return z.NEVER;
+        }
+    })
+    .pipe(
+        z.array(
+            z.string().refine((cidr) => cidrSchema.safeParse(cidr).success, { message: 'RUNNER_EGRESS_DNS_CIDRS contains an invalid CIDR' }),
+            { error: 'RUNNER_EGRESS_DNS_CIDRS must be a JSON array of CIDRs' }
+        )
+    )
+    .transform((cidrs) => [...new Set(cidrs)]);
+
 // A Record, so adding a scope to the type fails to compile until it is listed here.
 const AUDIT_TRAIL_DATA_PLANE_SCOPES: Record<AuditTrailDataPlaneScope, true> = { read_credentials: true };
 
@@ -116,6 +141,40 @@ const auditTrailDataPlaneScopesSchema = z
         }
         return [...scopes];
     });
+
+// The email check signup applies, so a listed domain is valid exactly when a signup email can use it.
+const signupEmailSchema = z.string().email();
+
+// A comma-separated list of email domains, lowercased, for the signup allow and block lists. Unset or blank gives an empty list.
+// Anything else must be valid domains: an allow list that parsed to nothing would let every domain in.
+function emailDomainListSchema(name: string) {
+    return z
+        .string()
+        .optional()
+        .transform((s, ctx): string[] => {
+            const value = s?.trim() ?? '';
+            if (value === '') {
+                return [];
+            }
+            const domains = new Set<string>();
+            for (const part of value.split(',')) {
+                const domain = part.trim().toLowerCase();
+                if (domain === '') {
+                    continue;
+                }
+                if (!signupEmailSchema.safeParse(`user@${domain}`).success) {
+                    ctx.addIssue(`Invalid domain in ${name}: ${part}`);
+                    return z.NEVER;
+                }
+                domains.add(domain);
+            }
+            if (domains.size === 0) {
+                ctx.addIssue(`${name} must include at least one domain, or be left unset`);
+                return z.NEVER;
+            }
+            return [...domains];
+        });
+}
 
 const runnerEgressNangoPodSelectorSchema = z
     .string()
@@ -255,6 +314,12 @@ function internalAuthPublicKeysSchema(varName: string) {
 // batch window and the delete.
 export const AUDIT_CONSUMER_WRITE_TIMEOUT_FRACTION_OF_VISIBILITY = 2 / 3;
 
+/** A blank value counts as unset. Otherwise the value is kept as is, since trimming it would invalidate existing signatures. */
+const signingTokenSchema = z
+    .string()
+    .transform((value) => (value.trim() ? value : undefined))
+    .optional();
+
 export const EMAIL_PROVIDERS = ['mailgun', 'smtp', 'ses', 'http', 'none'] as const;
 export type EmailProviderName = (typeof EMAIL_PROVIDERS)[number];
 
@@ -277,7 +342,15 @@ const ENVS_SHAPE = z.object({
     NANGO_DASHBOARD_PASSWORD: z.string().optional(),
     LOCAL_NANGO_USER_ID: z.coerce.number().int().nonnegative().optional(),
     AUTH_ALLOW_SIGNUP: z.stringbool().optional().default(true),
-    DEFAULT_USER_ROLE: z.enum(roles).optional().default('administrator'),
+    // Email domains that may create a team when AUTH_ALLOW_SIGNUP is on. Empty allows every domain. Invitations are not affected.
+    AUTH_SIGNUP_ALLOWED_EMAIL_DOMAINS: emailDomainListSchema('AUTH_SIGNUP_ALLOWED_EMAIL_DOMAINS'),
+    // Email domains, and their subdomains, that may not create a team, on top of the public disposable list. Invitations are not affected.
+    AUTH_SIGNUP_BLOCKED_EMAIL_DOMAINS: emailDomainListSchema('AUTH_SIGNUP_BLOCKED_EMAIL_DOMAINS'),
+    // Unlike the domain lists above, this also applies to invitations.
+    AUTH_SIGNUP_REQUIRE_USER_AGENT: z.stringbool().optional().default(false),
+    // Integration URL of the AWS WAF in front of the API. Password signup gets a WAF token from its script. Nango Cloud only.
+    PUBLIC_AWS_WAF_URL: z.url().optional(),
+    DEFAULT_USER_ROLE: z.enum(globalRoles).optional().default('administrator'),
     AUTH_SHADOW_CACHE_TTL_MS: z.coerce.number().int().positive().optional().default(60_000), // 1 minute
     // In-process cache of the persist auth context (persist internal-secret route).
     AUTH_PERSIST_CONTEXT_CACHE_ENABLED: z.stringbool().optional().default(false),
@@ -308,6 +381,8 @@ const ENVS_SHAPE = z.object({
     NANGO_SERVER_KEEP_ALIVE_TIMEOUT: z.coerce.number().optional().default(61_000),
     DEFAULT_RATE_LIMIT_PER_MIN: z.coerce.number().min(1).optional().default(200),
     NANGO_CATALOG_CODE_RATE_LIMIT_PER_DAY: z.coerce.number().int().min(0).optional().default(500),
+    AGENT_SIGNUP_ENABLED: z.stringbool().optional().default(false),
+    AGENT_SIGNUP_RATE_LIMIT_PER_DAY: z.coerce.number().int().min(1).optional().default(5),
     NANGO_CACHE_ENV_KEYS: z.stringbool().optional().default(false),
     NANGO_SERVER_WEBSOCKETS_PATH: z.string().optional(),
     NANGO_ADMIN_INVITE_TOKEN: z.string().optional(),
@@ -407,6 +482,9 @@ const ENVS_SHAPE = z.object({
     CRON_REFRESH_CONNECTIONS_LIMIT: z.coerce.number().optional().default(100),
     CRON_MANAGE_GROWTH_ADDONS_EVERY_MIN: z.coerce.number().optional().default(60),
     CRON_LAMBDA_KEEP_WARM_EVERY_MINUTES: z.coerce.number().optional().default(0),
+    // How long server shutdown waits for an in-flight keep-warm run before stopping it.
+    // Must fit in the pod's termination grace period, after the preStop hook and SERVER_SHUTDOWN_DELAY_MS.
+    CRON_LAMBDA_KEEP_WARM_SHUTDOWN_DRAIN_MS: z.coerce.number().int().nonnegative().optional().default(15_000),
     // Billing-events S3 export cron (hourly). Value is the minute-of-the-hour the
     // cron fires on (0–59). -1 (default) disables the cron entirely. 15 gives
     // ClickHouse a ~15min buffer to ingest the previous UTC day's tail before we
@@ -575,6 +653,7 @@ const ENVS_SHAPE = z.object({
     RUNNER_NAMESPACE: z.string().optional().default('nango'),
     RUNNER_EGRESS_NANGO_POD_SELECTOR: runnerEgressNangoPodSelectorSchema,
     RUNNER_EGRESS_NANGO_PORTS: runnerEgressNangoPortsSchema,
+    RUNNER_EGRESS_DNS_CIDRS: runnerEgressDnsCidrsSchema,
     RUNNER_HTTP_LOG_SAMPLE_PCT: z.coerce.number().optional(),
     NAMESPACE_PER_RUNNER: z.stringbool().optional().default(false),
     RUNNER_CLIENT_HEADERS_TIMEOUT_MS: z.coerce.number().optional().default(10_000),
@@ -651,7 +730,6 @@ const ENVS_SHAPE = z.object({
     ORB_WEBHOOKS_SECRET: z.string().optional(),
     ORB_MAX_RETRIES: z.coerce.number().optional().default(3),
     BILLING_EVENTS_S3_BUCKET: z.string().optional(),
-    BILLING_EVENTS_S3_WRITER_ROLE_ARN: z.string().optional(),
     BILLING_EVENTS_S3_REGION: z.string().optional().default('us-west-2'),
     // DLQ bucket Orb writes to when it can't ingest a billing event. Watched by the
     // metering DLQ monitor cron (CRON_BILLING_EVENTS_S3_DLQ_MONITOR_MINUTE).
@@ -659,6 +737,7 @@ const ENVS_SHAPE = z.object({
 
     // ClickHouse
     CLICKHOUSE_URL: z.string().optional(),
+    CLICKHOUSE_MIRROR_URL: z.string().optional(),
     CLICKHOUSE_USAGE_INGEST_BATCH_SIZE: z.coerce.number().optional().default(10_000),
     CLICKHOUSE_USAGE_INGEST_BATCH_INTERVAL_MS: z.coerce.number().optional().default(5_000),
     CLICKHOUSE_USAGE_INGEST_MAX_QUEUE_SIZE: z.coerce.number().optional().default(500_000),
@@ -714,6 +793,7 @@ const ENVS_SHAPE = z.object({
     FLAG_HOSTED_TELEMETRY_ENABLED: z.stringbool().optional().default(true),
     FLAG_HOSTED_TELEMETRY_UPLOAD_ENABLED: z.stringbool().optional().default(false),
     FLAG_HOSTED_TELEMETRY_CONNECTIONS_ENABLED: z.stringbool().optional().default(true),
+    FLAG_HOSTED_TELEMETRY_BILLABLE_CONNECTIONS_ENABLED: z.stringbool().optional().default(true),
     FLAG_BIG_QUERY_EXPORT_ENABLED: z.stringbool().optional().default(false),
 
     // Datadog
@@ -921,7 +1001,7 @@ const ENVS_SHAPE = z.object({
         .int()
         .positive()
         .optional()
-        .default(8 * 1024),
+        .default(16 * 1024),
     AGENT_SESSION_RESULT_STORED_MAX_BYTES: z.coerce
         .number()
         .int()
@@ -1144,6 +1224,11 @@ const ENVS_SHAPE = z.object({
     NANGO_WEBHOOK_CIRCUIT_BREAKER_COOLDOWN_DURATION_SECS: z.coerce.number().optional().default(60),
     NANGO_WEBHOOK_CIRCUIT_BREAKER_AUTO_RESET_SECS: z.coerce.number().optional().default(3600),
 
+    // WEBHOOK DELIVERY WORKER
+    WEBHOOK_DELIVERY_MAX_CONCURRENCY: z.coerce.number().int().positive().optional().default(100),
+    WEBHOOK_DELIVERY_ENV_MAX_CONCURRENCY: z.coerce.number().int().positive().optional().default(10),
+    WEBHOOK_DELIVERY_TICK_INTERVAL_MS: z.coerce.number().int().positive().optional().default(1000),
+
     // WEBHOOK INGRESS
     WEBHOOK_INGRESS_USE_DISPATCH_QUEUE: z.stringbool().optional().default(false),
     NANGO_WEBHOOK_INGRESS_RATE_LIMIT_PER_MIN: z.coerce.number().min(0).optional().default(4000),
@@ -1181,6 +1266,22 @@ const ENVS_SHAPE = z.object({
     NANGO_INTERNAL_TLS_CA_FILE: z.string().optional(),
     NANGO_INTERNAL_TLS_KEY_PASSPHRASE: z.string().optional(),
 
+    // Secret used to derive connect session browser-binding tokens (flag `connect-session-browser-binding`).
+    // Falls back to a key derived from the data encryption key when unset.
+    NANGO_CONNECT_SESSION_BINDING_SECRET: z.string().trim().min(32).optional(),
+    // Domain for the binding cookie the dashboard sets, when the dashboard and public API are on different hosts.
+    NANGO_CONNECT_SESSION_BINDING_COOKIE_DOMAIN: z
+        .string()
+        .trim()
+        .transform((value) => value || undefined)
+        .pipe(
+            z
+                .string()
+                .regex(/^\.?(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$/i, 'must be a bare domain, like example.com')
+                .optional()
+        )
+        .optional(),
+
     // Feature Flags
     NANGO_FLAG_PROVIDER: z.enum(['noop', 'unleash', 'env']).optional().default('noop'),
     NANGO_UNLEASH_URL: z.url().optional(),
@@ -1194,8 +1295,15 @@ const ENVS_SHAPE = z.object({
     NANGO_CLOUD: z.stringbool().optional().default(false),
     NANGO_ENTERPRISE: z.stringbool().optional().default(false),
     NANGO_TELEMETRY_SDK: z.stringbool().optional().default(false),
+    // Deprecated: use NANGO_METRICS_HIGH_CARDINALITY_DIMENSIONS={"providerConfigKey": true}
     NANGO_METRICS_INCLUDE_PROVIDER_CONFIG_KEY: z.stringbool().optional().default(false),
-    NANGO_ADMIN_KEY: z.string().optional(),
+    NANGO_METRICS_HIGH_CARDINALITY_DIMENSIONS: highCardinalityDimensionsSchema,
+    // Signs the dashboard session cookie. When unset, the server derives it from the encryption key, and refuses to start without either when auth or managed auth is enabled.
+    NANGO_SESSION_SIGNING_TOKEN: signingTokenSchema,
+    // Signs password reset links. Same fallback, only needed when auth is enabled.
+    NANGO_PASSWORD_RESET_SIGNING_TOKEN: signingTokenSchema,
+    // Deprecated: use NANGO_SESSION_SIGNING_TOKEN and NANGO_PASSWORD_RESET_SIGNING_TOKEN, which default to this value.
+    NANGO_ADMIN_KEY: signingTokenSchema,
     NANGO_INTEGRATIONS_FULL_PATH: z.string().optional(),
     LOG_LEVEL: z.enum(['info', 'debug', 'warn', 'error']).optional().default('info')
 });
@@ -1306,6 +1414,9 @@ export const EMAIL_PROVIDER_ENVS = {
 export type EmailProviderRequiredEnv = (typeof EMAIL_PROVIDER_ENVS)[EmailProviderName]['required'][number];
 
 export const ENVS = ENVS_SHAPE.check((ctx) => {
+    ctx.value.NANGO_SESSION_SIGNING_TOKEN ??= ctx.value.NANGO_ADMIN_KEY;
+    ctx.value.NANGO_PASSWORD_RESET_SIGNING_TOKEN ??= ctx.value.NANGO_ADMIN_KEY;
+
     if (ctx.value.SIGNUP_AD_CONTEXT_ENABLED && !ctx.value.SIGNUP_AD_CONTEXT_COOKIE_NAME) {
         ctx.issues.push({
             code: 'custom',

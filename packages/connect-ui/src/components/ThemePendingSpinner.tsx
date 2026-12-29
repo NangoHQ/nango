@@ -1,5 +1,6 @@
-import { LoaderCircle } from 'lucide-react';
 import { useEffect, useState } from 'react';
+
+import { Spinner } from '@nangohq/design-system';
 
 // Long enough that a fast connect session paints the dialog with no spinner in between.
 const SPINNER_DELAY_MS = 250;
@@ -18,8 +19,8 @@ export const ThemePendingSpinner: React.FC = () => {
 
     return (
         // The dialog's own loading view announces the load; a status role here would announce it twice.
-        <div aria-hidden="true" className="absolute inset-0 flex items-center justify-center pointer-events-none">
-            <LoaderCircle className="size-8 animate-spin text-gray-500" />
+        <div aria-hidden="true" className="absolute inset-0 flex items-center justify-center pointer-events-none text-icon-secondary">
+            <Spinner size="2xl" />
         </div>
     );
 };

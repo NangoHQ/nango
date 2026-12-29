@@ -1,0 +1,54 @@
+---
+title: 'Reloadly - How do I link my account?'
+sidebarTitle: 'Reloadly'
+---
+
+## Overview
+
+To authenticate with Reloadly, you need:
+
+1. **Client ID** and **Client Secret**: the API credentials of your Reloadly account.
+2. **Environment**: the Reloadly Airtime API host your credentials belong to, live or sandbox.
+
+This guide will show you how to get them.
+
+### Prerequisites
+
+- A Reloadly account. You can [sign up for free](https://www.reloadly.com/registration).
+
+### Step 1: Get your API credentials
+
+1. Log in to [Reloadly](https://www.reloadly.com/login).
+2. In the top navigation, turn the **Sandbox** toggle on to get test credentials, or leave it off to get live credentials.
+3. Click **Developers**. This opens the **API Keys** page.
+
+<img src="/api-integrations/reloadly/sandbox_toggle_developers.png" alt="Reloadly dashboard with the Sandbox toggle and the Developers tab in the top navigation"/>
+
+4. Copy the **API client ID**. This is your **Client ID**.
+5. Click the eye icon next to **API client secret**, choose email or SMS verification, and enter the code Reloadly sends you.
+6. Copy the **API client secret**. This is your **Client Secret**.
+
+<img src="/api-integrations/reloadly/api_keys_client_secret.png" alt="Reloadly API Keys page with the API client ID and API client secret fields"/>
+
+<Note>
+Reloadly gives you separate credentials for live and sandbox. Tokens generated from one set are not valid in the other.
+</Note>
+
+### Step 2: Select your environment
+
+Select the **Environment** that matches the credentials you copied in Step 1:
+
+| Credentials | Environment |
+| - | - |
+| Live (Sandbox toggle off) | `topups.reloadly.com` |
+| Sandbox (Sandbox toggle on) | `topups-sandbox.reloadly.com` |
+
+### Step 3: Enter your credentials in the Connect UI
+
+1. Open the form where you need to authenticate with Reloadly.
+2. Select your **Environment**, then enter your **Client ID** and **Client Secret**.
+3. Submit the form. Nango requests an access token from Reloadly, so wrong credentials are rejected.
+
+<img src="/api-integrations/reloadly/form.png" alt="Nango Connect UI form with Environment, Client ID, and Client Secret fields" style={{maxWidth: "450px" }}/>
+
+You are now connected to Reloadly.

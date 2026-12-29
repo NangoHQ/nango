@@ -346,7 +346,8 @@ async function compileDeployInfo({
             result: 'rejected',
             rule,
             syncName,
-            providerConfigKey
+            providerConfigKey: metrics.alwaysSend(providerConfigKey),
+            environmentId: environment_id
         });
         void logCtx.error('Deploy script rejected by security scan', {
             syncName,

@@ -1,7 +1,7 @@
 import type { PostImmediate } from '../routes/v1/postImmediate.js';
 import type { RecurringEntry } from '../routes/v1/postRecurring.js';
 import type { PostScheduleRun } from '../routes/v1/schedules/postRun.js';
-import type { ScheduleState, TaskState } from '@nangohq/scheduler';
+import type { ScheduleState, TaskDebounceOptions, TaskState } from '@nangohq/scheduler';
 import type { ConnectionJobs, DBConnection, FunctionTrigger } from '@nangohq/types';
 import type { Result } from '@nangohq/utils';
 import type { JsonValue, SetOptional } from 'type-fest';
@@ -61,17 +61,27 @@ interface FunctionArgs {
 }
 export type SchedulesReturn = Result<OrchestratorSchedule[]>;
 export type VoidReturn = Result<void, ClientError>;
-export type ExecuteProps = SetOptional<ImmediateProps, 'retry' | 'timeoutSettingsInSecs'>;
+export type ExecuteProps = SetOptional<Omit<ImmediateProps, 'debounce'>, 'retry' | 'timeoutSettingsInSecs'>;
 export type ExecuteReturn = Result<JsonValue, ClientError>;
 export type TaskOutput = { state: 'not_found' | 'in_progress' } | { state: 'done'; output: JsonValue };
 export type GetOutputReturn = Result<TaskOutput, ClientError>;
 export type ExecuteAsyncReturn = Result<{ taskId: string; retryKey: string }, ClientError>;
-export type ExecuteActionProps = Omit<ExecuteProps, 'args'> & { args: ActionArgs };
+// A debounced call returns the result of the task that holds the key, so it is synchronous and has no retries.
+type DebounceProps<TArgs extends { async: boolean }> =
+    | { debounce?: undefined; args: TArgs }
+    | { debounce: TaskDebounceOptions; retry?: undefined; args: TArgs & { async: false } };
+export type ExecuteActionProps = Omit<ExecuteProps, 'args'> & DebounceProps<ActionArgs>;
+export type ExecuteActionAsyncProps = Omit<ExecuteProps, 'args'> & { args: ActionArgs };
+export type ExecuteAndWaitReturn = Result<{ output: JsonValue; debounced: boolean; completedAt: string }, ClientError>;
+export type ExecuteActionReturn = ExecuteAndWaitReturn;
 export type ExecuteWebhookProps = Omit<ExecuteProps, 'args'> & { args: WebhookArgs };
 export type ExecuteOnEventProps = Omit<ExecuteProps, 'args'> & { args: OnEventArgs };
-export type ExecuteFunctionProps = Omit<ExecuteProps, 'args'> & { args: FunctionArgs };
-export type ExecuteFunctionBatchProps = Omit<ExecuteFunctionProps, 'args'> & { args: ExecuteFunctionProps['args'] & { async: true } }; // forcing async to true for batch execution
-export type ExecuteFunctionReturn = Result<{ kind: 'completed'; output: JsonValue } | { kind: 'scheduled'; taskId: string; retryKey: string }, ClientError>;
+export type ExecuteFunctionProps = Omit<ExecuteProps, 'args'> & DebounceProps<FunctionArgs>;
+export type ExecuteFunctionBatchProps = Omit<ExecuteProps, 'args'> & { args: FunctionArgs & { async: true } }; // forcing async to true for batch execution
+export type ExecuteFunctionReturn = Result<
+    { kind: 'completed'; output: JsonValue; debounced: boolean; completedAt: string } | { kind: 'scheduled'; taskId: string; retryKey: string },
+    ClientError
+>;
 export type ExecuteSyncProps = PostScheduleRun['Body'];
 
 export interface OrchestratorSchedule {
@@ -308,4 +318,8 @@ export interface ClientError extends Error {
     name: string;
     payload: JsonValue;
     additional_properties?: Record<string, JsonValue>;
+    // Set on the errors of a synchronous execution. True when the task was created by an earlier call with the same debounce key.
+    debounced?: boolean;
+    // When the task ended, for an error that is the outcome of a task.
+    completedAt?: string;
 }

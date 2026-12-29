@@ -41,6 +41,8 @@ export type AgentSessionMcpServerStatus = 'available' | 'unavailable';
  */
 export interface AgentSessionPendingMcpServer extends AgentSessionIntegrationPolicy {
     readonly status: 'pending';
+    /** A successful anonymous listing still needs to be refreshed after connection. */
+    readonly publicToolsListed?: true;
     readonly pinnedNames: readonly string[];
 }
 

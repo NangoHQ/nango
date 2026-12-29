@@ -189,6 +189,7 @@ export class Publisher {
         wsErr: WSErr
     ) {
         logger.debug(`OAuth flow error for provider config "${providerConfigKey}" and connectionId "${connectionId}": ${wsErr.type} - ${wsErr.message}`);
+        recordAuthOutcome(res as Response, { isSuccess: false, errorCode: wsErr.type });
         if (wsClientId) {
             const data = JSON.stringify({
                 message_type: 'error',
@@ -218,6 +219,7 @@ export class Publisher {
         connectionId: string;
         isPending?: boolean;
     }) {
+        recordAuthOutcome(res, { isSuccess: true });
         if (!wsClientId) {
             authHtml({ res });
             return;
@@ -248,3 +250,9 @@ const redis = await (async () => {
     return redis;
 })();
 export default new Publisher(redis);
+
+function recordAuthOutcome(res: Response | undefined, outcome: { isSuccess: boolean; errorCode?: string }) {
+    if (res?.locals) {
+        res.locals['authOutcome'] = outcome;
+    }
+}

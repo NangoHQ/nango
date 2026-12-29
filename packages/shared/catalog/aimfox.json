@@ -118,7 +118,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/aimfox/syncs/sync-accounts/9e471863bf204267db541f4945df7771c19ed83ea45bbad011977d53aec92fdc.cjs",
+                "ts": "templates-zero/aimfox/syncs/sync-accounts/9e471863bf204267db541f4945df7771c19ed83ea45bbad011977d53aec92fdc.ts"
+            }
         },
         {
             "type": "sync",
@@ -175,7 +179,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/aimfox/syncs/sync-blacklisted-companies/deece825db097bb26bf6f350ce8368f8af03643639a59b310e7fb4ad906203f1.cjs",
+                "ts": "templates-zero/aimfox/syncs/sync-blacklisted-companies/deece825db097bb26bf6f350ce8368f8af03643639a59b310e7fb4ad906203f1.ts"
+            }
         },
         {
             "type": "sync",
@@ -252,7 +260,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/aimfox/syncs/sync-blacklisted-profiles/d4302155cf135b0133f7dd32e43222b2d971e71faab3ea055d1a65ecf88f6082.cjs",
+                "ts": "templates-zero/aimfox/syncs/sync-blacklisted-profiles/d4302155cf135b0133f7dd32e43222b2d971e71faab3ea055d1a65ecf88f6082.ts"
+            }
         },
         {
             "type": "sync",
@@ -329,7 +341,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/aimfox/syncs/sync-campaign-custom-variables/c23fcfa44e98e64decb056efa2d2c0b6ba2a30bfecbb7315b61ac6532cc71e68.cjs",
+                "ts": "templates-zero/aimfox/syncs/sync-campaign-custom-variables/c23fcfa44e98e64decb056efa2d2c0b6ba2a30bfecbb7315b61ac6532cc71e68.ts"
+            }
         },
         {
             "type": "sync",
@@ -470,7 +486,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/aimfox/syncs/sync-campaign-targets/3cc6b3746539cd1569e7044a2b5e659a3e72a5e5a8e1f838e66d6de935ef058c.cjs",
+                "ts": "templates-zero/aimfox/syncs/sync-campaign-targets/3cc6b3746539cd1569e7044a2b5e659a3e72a5e5a8e1f838e66d6de935ef058c.ts"
+            }
         },
         {
             "type": "sync",
@@ -586,7 +606,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/aimfox/syncs/sync-campaigns/67f2c78582f0ea56c8119b38e5d3b4c2e33c2118d626ad9ca1380723a1587fdd.cjs",
+                "ts": "templates-zero/aimfox/syncs/sync-campaigns/67f2c78582f0ea56c8119b38e5d3b4c2e33c2118d626ad9ca1380723a1587fdd.ts"
+            }
         },
         {
             "type": "sync",
@@ -690,7 +714,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/aimfox/syncs/sync-cancelled-campaign-targets/3e69536aa38d2466c0c9bc01edcdaae1fdf88a7a3c89cf45d3eea7db738475ae.cjs",
+                "ts": "templates-zero/aimfox/syncs/sync-cancelled-campaign-targets/3e69536aa38d2466c0c9bc01edcdaae1fdf88a7a3c89cf45d3eea7db738475ae.ts"
+            }
         },
         {
             "type": "sync",
@@ -827,7 +855,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/aimfox/syncs/sync-conversations/b4c61c4866e89a7118ba06513e1336f1d6b36184ba1726bd544cd1c742087cb5.cjs",
+                "ts": "templates-zero/aimfox/syncs/sync-conversations/b4c61c4866e89a7118ba06513e1336f1d6b36184ba1726bd544cd1c742087cb5.ts"
+            }
         },
         {
             "type": "sync",
@@ -886,7 +918,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/aimfox/syncs/sync-labels/8af3cf734bc7e4c8860f9c46b0735f3e038d610a769ee1644eafb1fd8d7a7985.cjs",
+                "ts": "templates-zero/aimfox/syncs/sync-labels/8af3cf734bc7e4c8860f9c46b0735f3e038d610a769ee1644eafb1fd8d7a7985.ts"
+            }
         },
         {
             "type": "sync",
@@ -944,7 +980,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/aimfox/syncs/sync-lead-notes/b6ad3e529d9e4f0e8ac7370e5a918b43e75163f917118a6df8f72b44e222bd6a.cjs",
+                "ts": "templates-zero/aimfox/syncs/sync-lead-notes/b6ad3e529d9e4f0e8ac7370e5a918b43e75163f917118a6df8f72b44e222bd6a.ts"
+            }
         },
         {
             "type": "sync",
@@ -1094,7 +1134,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/aimfox/syncs/sync-leads/d55afdb1d15d2396dab1e715ad64de15ce17e3cbf93ceafe77a1b10483f775df.cjs",
+                "ts": "templates-zero/aimfox/syncs/sync-leads/d55afdb1d15d2396dab1e715ad64de15ce17e3cbf93ceafe77a1b10483f775df.ts"
+            }
         },
         {
             "type": "sync",
@@ -1184,7 +1228,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/aimfox/syncs/sync-list-custom-variables/5685f242255478df8f5084a9263d55d2d6eff2f488e03505e2287da20466a569.cjs",
+                "ts": "templates-zero/aimfox/syncs/sync-list-custom-variables/5685f242255478df8f5084a9263d55d2d6eff2f488e03505e2287da20466a569.ts"
+            }
         },
         {
             "type": "sync",
@@ -1309,7 +1357,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/aimfox/syncs/sync-list-leads/d0c7613cbbb59c80f3880ba59f500a901915ce88c9d199d6fc990319a0c2a93c.cjs",
+                "ts": "templates-zero/aimfox/syncs/sync-list-leads/d0c7613cbbb59c80f3880ba59f500a901915ce88c9d199d6fc990319a0c2a93c.ts"
+            }
         },
         {
             "type": "sync",
@@ -1402,7 +1454,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/aimfox/syncs/sync-list-sources/5d53aa78d3599b5fdcda2c8f7f1d7cde4b15457682466fa660ab310b82512a19.cjs",
+                "ts": "templates-zero/aimfox/syncs/sync-list-sources/5d53aa78d3599b5fdcda2c8f7f1d7cde4b15457682466fa660ab310b82512a19.ts"
+            }
         },
         {
             "type": "sync",
@@ -1493,7 +1549,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/aimfox/syncs/sync-lists/34d5f701fd3487a42a3f91f5c6579403c84ff759382b5bb70229536bc7960553.cjs",
+                "ts": "templates-zero/aimfox/syncs/sync-lists/34d5f701fd3487a42a3f91f5c6579403c84ff759382b5bb70229536bc7960553.ts"
+            }
         },
         {
             "type": "sync",
@@ -1583,7 +1643,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/aimfox/syncs/sync-templates/d305df4b38eaae5b363e249ebdb5a71eea24c1ab36928c2300e97f3b5a105eee.cjs",
+                "ts": "templates-zero/aimfox/syncs/sync-templates/d305df4b38eaae5b363e249ebdb5a71eea24c1ab36928c2300e97f3b5a105eee.ts"
+            }
         },
         {
             "type": "sync",
@@ -1669,7 +1733,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/aimfox/syncs/sync-webhooks/657a08ede6cda2ced487c88b111b002e591d4e04798ea8939d5257ae078fe044.cjs",
+                "ts": "templates-zero/aimfox/syncs/sync-webhooks/657a08ede6cda2ced487c88b111b002e591d4e04798ea8939d5257ae078fe044.ts"
+            }
         },
         {
             "type": "sync",
@@ -1751,7 +1819,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/aimfox/syncs/sync-workspace-tokens/b417a3d3c9afa16dff263ffa0ad5734292906ea773952896e16e09e9343d5756.cjs",
+                "ts": "templates-zero/aimfox/syncs/sync-workspace-tokens/b417a3d3c9afa16dff263ffa0ad5734292906ea773952896e16e09e9343d5756.ts"
+            }
         },
         {
             "type": "sync",
@@ -1875,7 +1947,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/aimfox/syncs/sync-workspaces/be6e89c984fabf1e9cc96f69f565ac2085e68e413dc4ce322e632f9c2e8456eb.cjs",
+                "ts": "templates-zero/aimfox/syncs/sync-workspaces/be6e89c984fabf1e9cc96f69f565ac2085e68e413dc4ce322e632f9c2e8456eb.ts"
+            }
         }
     ],
     "onEventScripts": {

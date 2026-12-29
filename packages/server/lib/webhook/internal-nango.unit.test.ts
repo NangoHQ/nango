@@ -4,6 +4,8 @@ import { metrics } from '@nangohq/utils';
 
 import { InternalNango } from './internal-nango.js';
 
+import type { JsonValue } from 'type-fest';
+
 const mocks = vi.hoisted(() => {
     return {
         envs: {
@@ -13,13 +15,15 @@ const mocks = vi.hoisted(() => {
         dispatchQueueClient: { dispatchQueuePublisher: null as any },
         triggerWebhook: vi.fn(),
         getConnection: vi.fn(),
-        functionConfigSearch: vi.fn()
+        functionConfigSearch: vi.fn(),
+        dispatchWebhookExecutions: vi.fn()
     };
 });
 
 vi.mock('../env.js', () => ({ envs: mocks.envs }));
 vi.mock('./dispatch-queue/client.js', () => mocks.dispatchQueueClient);
 vi.mock('../utils/utils.js', () => ({ getOrchestrator: () => ({ triggerWebhook: mocks.triggerWebhook }) }));
+vi.mock('./dispatch.js', () => ({ dispatchWebhookExecutions: mocks.dispatchWebhookExecutions }));
 vi.mock('@nangohq/database', () => ({ default: { knex: {} } }));
 vi.mock('@nangohq/shared', () => ({
     NangoError: class NangoError extends Error {},
@@ -27,13 +31,13 @@ vi.mock('@nangohq/shared', () => ({
     functionConfigService: { search: mocks.functionConfigSearch }
 }));
 
-function makeInternalNango({ allowUnverifiedWebhooks = false }: { allowUnverifiedWebhooks?: boolean } = {}) {
+function makeInternalNango({ allowUnverifiedWebhooks = false, body = null }: { allowUnverifiedWebhooks?: boolean; body?: JsonValue } = {}) {
     return new InternalNango({
         team: { id: 1, uuid: 'team-uuid' } as any,
         environment: { id: 2 } as any,
         plan: undefined,
         integration: { id: 3, unique_key: 'github-dev', provider: 'github', allow_unverified_webhooks: allowUnverifiedWebhooks } as any,
-        request: { method: 'POST', path: '/webhook/env/github-dev', headers: {}, query: {}, body: null },
+        request: { method: 'POST', path: '/webhook/env/github-dev', headers: {}, query: {}, body },
         logContextGetter: { create: vi.fn() } as any
     });
 }
@@ -105,6 +109,49 @@ describe('InternalNango', () => {
             const allowed = makeInternalNango();
             allowed.markUnverified({ reason: 'missing_secret' }, 'setting');
             expect(allowed.unverified).toEqual({ reason: 'missing_secret' });
+        });
+    });
+
+    describe('executeScriptForWebhooks request redaction', () => {
+        const body = { module: 'Leads', ids: ['1'], token: 'the-connection-webhook-secret' };
+
+        function dispatchedRequestBody() {
+            return mocks.dispatchWebhookExecutions.mock.calls[0]?.[0].context.request.body;
+        }
+
+        it('removes the listed fields from the request functions receive', async () => {
+            const nango = makeInternalNango({ body });
+
+            await nango.executeScriptForWebhooks({
+                payload: { module: 'Leads' },
+                connectionIdentifierValue: 'conn-1',
+                propName: 'connectionId',
+                redactRequestBodyFields: ['token']
+            });
+
+            expect(dispatchedRequestBody()).toEqual({ module: 'Leads', ids: ['1'] });
+            expect(nango.request.body).toEqual(body);
+        });
+
+        it('passes the request through unchanged when nothing is redacted', async () => {
+            const nango = makeInternalNango({ body });
+
+            await nango.executeScriptForWebhooks({ payload: { module: 'Leads' }, connectionIdentifierValue: 'conn-1', propName: 'connectionId' });
+
+            expect(dispatchedRequestBody()).toBe(body);
+        });
+
+        it('leaves non-object bodies unchanged', async () => {
+            const nango = makeInternalNango({ body: 'token=abc' });
+
+            await nango.executeScriptForWebhooks({
+                payload: {},
+                connectionIdentifierValue: 'conn-1',
+                propName: 'connectionId',
+                redactRequestBodyFields: ['token']
+            });
+
+            expect(dispatchedRequestBody()).toBe('token=abc');
         });
     });
 });

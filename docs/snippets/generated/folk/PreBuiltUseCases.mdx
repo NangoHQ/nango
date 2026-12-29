@@ -1,3 +1,93 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-companies` | Make workspace company records available with contact information, business attributes, group memberships and custom values. | [Sync](/guides/syncs/sync-functions) |
+| `sync-credit-balances` | Make current-period metered-feature credit balances available for the connected workspace and API-key user. Requires contributor role or above. | [Sync](/guides/syncs/sync-functions) |
+| `sync-custom-objects` | Make the custom objects of a selected group and object type available, including associations and custom values. | [Sync](/guides/syncs/sync-functions) |
+| `sync-group-custom-fields` | Make field definitions for a selected group and entity type available, including select options and numeric display settings. | [Sync](/guides/syncs/sync-functions) |
+| `sync-group-members` | Make group membership and role records available for explicitly selected workspace groups, including effective members of public groups. | [Sync](/guides/syncs/sync-functions) |
+| `sync-groups` | Make visible workspace groups and their visibility settings available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-interactions` | Make past and upcoming logged and imported interactions for selected entities available as replicated records, retaining privacy restrictions and permitted detailed content. | [Sync](/guides/syncs/sync-functions) |
+| `sync-notes` | Make accessible workspace notes available as replicated records, including linked entities, authors, visibility and parent-note context. | [Sync](/guides/syncs/sync-functions) |
+| `sync-people` | Make workspace people available as replicated records including contact details, group and company links, custom fields and interaction context. | [Sync](/guides/syncs/sync-functions) |
+| `sync-person-enrichments` | Make workspace enrichment requests available with their status, accessible-person summaries and outcomes. | [Sync](/guides/syncs/sync-functions) |
+| `sync-reminders` | Make legacy reminder records available with linked entities, notified users, local schedules and trigger instants. The source API is scheduled for removal on February 13, 2027. | [Sync](/guides/syncs/sync-functions) |
+| `sync-tasks` | Make accessible workspace tasks available with entity links, due dates and local times, assignments, recurrence, visibility and completion state. | [Sync](/guides/syncs/sync-functions) |
+| `sync-users` | Make workspace user records available as a replicated dataset containing each user's identifier, full name, and email. | [Sync](/guides/syncs/sync-functions) |
+| `sync-webhooks` | Make existing workspace webhook registration configurations available as a replicated audit dataset, including redacted secret display values but no usable signing secrets. | [Sync](/guides/syncs/sync-functions) |
+| `add-group-member` | Add an existing workspace user to a group with an explicit role. | [Tool](/guides/tools/customize-tools) |
+| `batch-create-custom-objects` | Create up to 100 new objects of one type in a group with ordered per-input outcomes. | [Tool](/guides/tools/customize-tools) |
+| `batch-create-people` | Create up to 100 people with independent, input-ordered outcomes. | [Tool](/guides/tools/customize-tools) |
+| `batch-create-person-enrichments` | Request asynchronous email or phone enrichment for up to 500 people, returning a request ID immediately. | [Tool](/guides/tools/customize-tools) |
+| `batch-delete-companies` | Delete up to 100 workspace companies with an ordered outcome for each ID. | [Tool](/guides/tools/customize-tools) |
+| `batch-delete-custom-objects` | Delete up to 100 objects in one group/type with ordered outcomes. Recovery is not documented. | [Tool](/guides/tools/customize-tools) |
+| `batch-delete-people` | Delete up to 100 people with independent, ordered outcomes. Recoverability is not documented. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-companies` | Partially update up to 100 companies by ID, with ordered outcomes and explicit removed-group reporting. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-custom-objects` | Partially modify up to 100 objects in one group/type with ordered per-input outcomes. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-people` | Partially modify up to 100 people with independent results. Supplied lists, including accessible group memberships, replace existing values. | [Tool](/guides/tools/customize-tools) |
+| `batch-upsert-companies` | Create or update up to 100 companies by workspace name, returning an ordered outcome for every input. | [Tool](/guides/tools/customize-tools) |
+| `create-custom-object` | Create an object such as a deal in a particular group and object type. | [Tool](/guides/tools/customize-tools) |
+| `create-group` | Create a workspace group with explicit visibility and its automatically created All people table view. | [Tool](/guides/tools/customize-tools) |
+| `create-group-custom-field` | Create a typed group custom field. Creating an object field on people or companies also creates its custom object type and default Status pipeline field. | [Tool](/guides/tools/customize-tools) |
+| `create-interaction` | Log an interaction with a person or company. This records activity; it does not send a message or place a call. | [Tool](/guides/tools/customize-tools) |
+| `create-note` | Create a plain-text or Markdown note linked to a person, company or object with explicit visibility. | [Tool](/guides/tools/customize-tools) |
+| `create-person` | Create a person with contact details, company links, group membership and custom field values. | [Tool](/guides/tools/customize-tools) |
+| `create-person-enrichment` | Request asynchronous email or phone enrichment for one person and return the request ID, without waiting for enrichment to finish. | [Tool](/guides/tools/customize-tools) |
+| `create-reminder` | Create a legacy reminder using a typed local schedule. Prefer Create task for new integrations; this API is scheduled for removal on February 13, 2027. | [Tool](/guides/tools/customize-tools) |
+| `create-task` | Create an entity-linked task with a calendar due date, optional local time, assignments, visibility and recurrence. | [Tool](/guides/tools/customize-tools) |
+| `delete-company` | Delete a workspace company, not merely its membership in a group. Recovery is not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-custom-object` | Delete an object in its group/type, not the associated people or companies. Recovery is not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-interaction` | Delete a logged interaction linked to a person or company. Imported interactions cannot be deleted. | [Tool](/guides/tools/customize-tools) |
+| `delete-note` | Delete an existing note without deleting its linked person, company or object. | [Tool](/guides/tools/customize-tools) |
+| `delete-person` | Delete one person from the workspace. Recovery is not established by the documentation. | [Tool](/guides/tools/customize-tools) |
+| `delete-reminder` | Delete a legacy reminder without deleting its linked entity. API removal is scheduled for February 13, 2027; recoverability is not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-task` | Delete one task without deleting its linked entity. Recoverability is not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-webhook` | Delete an existing webhook registration. This removes notification delivery configuration, not workspace business records; no restoration is promised. | [Tool](/guides/tools/customize-tools) |
+| `disable-webhook` | Set an existing webhook registration to inactive while retaining its identity and configuration. This does not create or renew notification delivery. | [Tool](/guides/tools/customize-tools) |
+| `get-company` | Retrieve a workspace company and its memberships and custom values by ID. | [Tool](/guides/tools/customize-tools) |
+| `get-credits` | Get current-period usage and credit limits for each metered feature. Requires contributor role or above. | [Tool](/guides/tools/customize-tools) |
+| `get-current-user` | Get the current workspace user associated with the connection. | [Tool](/guides/tools/customize-tools) |
+| `get-custom-object` | Retrieve one custom object in its group and object type. | [Tool](/guides/tools/customize-tools) |
+| `get-group-custom-field` | Retrieve a group field definition, including select options and numeric display configuration. | [Tool](/guides/tools/customize-tools) |
+| `get-interaction` | Get a logged or imported interaction, including full email/event content and call transcripts when permitted. | [Tool](/guides/tools/customize-tools) |
+| `get-note` | Get a note with its author, linked entity and parent-note context. | [Tool](/guides/tools/customize-tools) |
+| `get-person` | Get a person's contact details, memberships, custom fields and relationship context. | [Tool](/guides/tools/customize-tools) |
+| `get-person-enrichment` | Get the status, summary and accessible per-person outcomes of an asynchronous enrichment request. | [Tool](/guides/tools/customize-tools) |
+| `get-reminder` | Get a legacy reminder and its named-timezone schedule. API removal is scheduled for February 13, 2027. | [Tool](/guides/tools/customize-tools) |
+| `get-task` | Get an entity-linked task including assignments, due date and time, recurrence and completion state. | [Tool](/guides/tools/customize-tools) |
+| `get-user` | Get a workspace user's identifier, full name, and email by user ID. | [Tool](/guides/tools/customize-tools) |
+| `get-webhook` | Inspect an existing webhook's configuration and redacted signing-secret display value. | [Tool](/guides/tools/customize-tools) |
+| `list-companies` | Browse one page of workspace companies. | [Tool](/guides/tools/customize-tools) |
+| `list-custom-objects` | Browse one page of objects of one type in a group. | [Tool](/guides/tools/customize-tools) |
+| `list-group-custom-fields` | Browse one page of field definitions for people, companies or a custom object type in a group. | [Tool](/guides/tools/customize-tools) |
+| `list-group-members` | List one page of a group's members and roles. Public groups include all workspace members. | [Tool](/guides/tools/customize-tools) |
+| `list-groups` | List one page of workspace groups visible to the connection. | [Tool](/guides/tools/customize-tools) |
+| `list-interactions` | List one page of past or upcoming interactions linked to an entity, optionally filtering imported types and workspace members. | [Tool](/guides/tools/customize-tools) |
+| `list-notes` | List one page of workspace notes, optionally filtering by entity, full-text content query and creation-time bounds. | [Tool](/guides/tools/customize-tools) |
+| `list-people` | Browse one page of people in the workspace. | [Tool](/guides/tools/customize-tools) |
+| `list-person-enrichments` | Browse one page of workspace person enrichment requests and their current outcomes. | [Tool](/guides/tools/customize-tools) |
+| `list-reminders` | Browse one page of legacy reminders, optionally linked to an entity. Folk schedules removal of this API for February 13, 2027; prefer tasks for new work. | [Tool](/guides/tools/customize-tools) |
+| `list-tasks` | Browse one page of tasks, optionally restricted to the current user and structured criteria. | [Tool](/guides/tools/customize-tools) |
+| `list-users` | List one page of users in the connected workspace. | [Tool](/guides/tools/customize-tools) |
+| `list-webhooks` | Inspect one page of existing workspace webhook registrations without creating or renewing notification delivery. | [Tool](/guides/tools/customize-tools) |
+| `move-task` | Move a task's association to another person, company or object while preserving task identity and other fields. | [Tool](/guides/tools/customize-tools) |
+| `remove-group-member` | Remove a user's membership from a group without deleting the workspace user. | [Tool](/guides/tools/customize-tools) |
+| `reply-to-note` | Create a threaded note reply on the same entity as an existing note, with explicit reply visibility. | [Tool](/guides/tools/customize-tools) |
+| `search-companies` | Find one page of companies matching attribute or custom-field criteria. | [Tool](/guides/tools/customize-tools) |
+| `search-custom-objects` | Find one page of custom objects matching criteria within one group and object type. | [Tool](/guides/tools/customize-tools) |
+| `search-people` | Find people matching structured field criteria, one page at a time. | [Tool](/guides/tools/customize-tools) |
+| `update-company` | Partially modify a known company, including its contact information and group custom values. | [Tool](/guides/tools/customize-tools) |
+| `update-custom-object` | Partially modify a custom object's name, contact associations and field values. | [Tool](/guides/tools/customize-tools) |
+| `update-group` | Change a group's name, visibility, or both without replacing the group. | [Tool](/guides/tools/customize-tools) |
+| `update-group-custom-field` | Rename a field, change numeric display settings, or add, edit and remove select options. Removing options deletes their associated contact data. | [Tool](/guides/tools/customize-tools) |
+| `update-group-member` | Replace an existing group member's role with admin, contributor, or reader. | [Tool](/guides/tools/customize-tools) |
+| `update-interaction` | Partially change a logged interaction's title, content, time or activity type. Imported interactions cannot be changed. | [Tool](/guides/tools/customize-tools) |
+| `update-note` | Partially change a note's content, visibility or both without changing its linked entity or parent. | [Tool](/guides/tools/customize-tools) |
+| `update-person` | Partially modify one person's details and custom fields. Supplied contact lists replace their previous values. | [Tool](/guides/tools/customize-tools) |
+| `update-reminder` | Partially modify a legacy reminder's name, local schedule, visibility or notified users. API removal is scheduled for February 13, 2027. | [Tool](/guides/tools/customize-tools) |
+| `update-task` | Partially modify task content, due date/time, assignments, visibility, recurrence or linked entity while preserving omitted fields. | [Tool](/guides/tools/customize-tools) |
+| `update-task-to-do` | Return a task to the to-do lifecycle state. | [Tool](/guides/tools/customize-tools) |
+| `update-task-to-done` | Mark a task as done at a supplied completion instant. | [Tool](/guides/tools/customize-tools) |
+| `update-webhook-name` | Update only the friendly name of an existing webhook registration, leaving its destination, subscriptions, and status unchanged. | [Tool](/guides/tools/customize-tools) |
+| `upsert-company` | Create a company, or update the existing workspace company matched by its name. | [Tool](/guides/tools/customize-tools) |

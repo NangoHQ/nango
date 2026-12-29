@@ -27,16 +27,6 @@ export type GetStripePaymentMethods = ApiEndpoint<{
     };
 }>;
 
-export type DeleteStripePayment = ApiEndpoint<{
-    Audit: AuditPolicy<'billing', 'payment_method_removed', 'account'>;
-    Method: 'DELETE';
-    Path: '/api/v1/stripe/payment_methods';
-    Querystring: { payment_id: string };
-    Success: {
-        data: { deleted: boolean };
-    };
-}>;
-
 export type PostStripeWebhooks = ApiEndpoint<{
     Audit: { kind: 'no-audit'; reason: 'non-auditable' };
     Method: 'POST';

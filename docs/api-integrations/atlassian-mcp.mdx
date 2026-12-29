@@ -1,0 +1,102 @@
+---
+title: 'Atlassian (Jira) MCP'
+sidebarTitle: 'Atlassian (Jira) MCP'
+description: 'Connect AI tools to Jira and other Atlassian products via the Atlassian Rovo MCP server'
+---
+
+## 🚀 Quickstart
+
+Connect to the Atlassian Rovo MCP server with Nango and call MCP tools in minutes. Atlassian MCP uses OAuth 2.1 with PKCE and a **client ID metadata document**, so no app registration is required.
+
+<Steps>
+    <Step id="create-integration" title="Create the integration">
+        In Nango ([free signup](https://app.nango.dev)), go to **Integrations** → _Configure New Integration_ → _Atlassian (Jira) MCP_.
+    </Step>
+    <Step id="authorize-atlassian" title="Authorize Atlassian">
+        Go to **Connections** → _Add Test Connection_ → _Authorize_, then log in to your Atlassian account. Later, you'll let your users do the same directly from your app.
+    </Step>
+    <Step id="call-atlassian-mcp" title="Call the Atlassian MCP API">
+        Make your first MCP request (initialize handshake). Replace the placeholders below with your [Environment API key](/reference/backend/http-api/api-keys), integration ID, and connection ID:
+        <Tabs>
+            <Tab title="cURL">
+
+                ```bash
+                curl "https://api.nango.dev/proxy/v2/mcp" \
+                  -X POST \
+                  -H "Authorization: Bearer <NANGO-API-KEY>" \
+                  -H "Provider-Config-Key: <INTEGRATION-ID>" \
+                  -H "Connection-Id: <CONNECTION-ID>" \
+                  -H "Content-Type: application/json" \
+                  -d '{
+                    "jsonrpc": "2.0",
+                    "id": 1,
+                    "method": "initialize",
+                    "params": {
+                        "protocolVersion": "2024-11-05",
+                        "capabilities": {},
+                        "clientInfo": {
+                            "name": "nango-client",
+                            "version": "1.0.0"
+                        }
+                    }
+                }'
+                ```
+
+            </Tab>
+
+            <Tab title="Node">
+
+                Install Nango's backend SDK with `npm i @nangohq/node`. Then run:
+
+                ```typescript
+                import { Nango } from '@nangohq/node';
+
+                const nango = new Nango({ apiKey: '<NANGO-API-KEY>' });
+
+                const res = await nango.post({
+                    endpoint: '/v2/mcp',
+                    providerConfigKey: '<INTEGRATION-ID>',
+                    connectionId: '<CONNECTION-ID>',
+                    data: {
+                        jsonrpc: '2.0',
+                        id: 1,
+                        method: 'initialize',
+                        params: {
+                            protocolVersion: '2024-11-05',
+                            capabilities: {},
+                            clientInfo: {
+                                name: 'nango-client',
+                                version: '1.0.0'
+                            }
+                        }
+                    }
+                });
+
+                console.log(res.data);
+                ```
+            </Tab>
+
+        </Tabs>
+        ✅ You're connected! Check the **Logs** tab in Nango to inspect requests.
+    </Step>
+
+    <Step id="implement-nango" title="Implement Nango in your app">
+        Follow our [Auth implementation guide](/guides/auth/overview) to integrate Nango in your app.
+    </Step>
+</Steps>
+
+## 📚 Atlassian (Jira) MCP guides
+
+Nango registers its own client with Atlassian's OAuth server (`auth.atlassian.com`) through a **client ID metadata document**, so you do not need to register an OAuth app: create the integration in Nango and sign in with your Atlassian account. By default, Nango requests the `offline_access` scope. To use Jira, Confluence or other Atlassian tools, add their `agent-interface` scopes (for example `read:jira:agent-interface`) to the integration; the server's [protected resource metadata](https://mcp.atlassian.com/.well-known/oauth-protected-resource/v2/mcp) lists every supported scope.
+
+Users need an Atlassian Cloud account; Jira's Free plan is free for up to 10 users. Code search and Teams tools are only available through OAuth 2.1, which this integration uses.
+
+This integration connects to Atlassian's hosted MCP server at `https://mcp.atlassian.com/v2/mcp`.
+
+Official resources: [Atlassian Rovo MCP Server](https://developer.atlassian.com/cloud/rovo-mcp/), [Authentication and authorization](https://developer.atlassian.com/cloud/rovo-mcp/guides/authentication-and-authorization/)
+
+## API gotchas
+
+- This connection only reaches the Rovo MCP server. To call Atlassian's REST APIs, use the `atlassian` integration, which connects with Atlassian OAuth 2.0.
+
+---

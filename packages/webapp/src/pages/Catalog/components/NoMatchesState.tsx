@@ -2,6 +2,8 @@ import { ArrowUpRight, Search, X } from 'lucide-react';
 
 import { LinkButton } from '@nangohq/design-system';
 
+import { EmptyCard } from '@/components/ui/EmptyCard';
+
 const REQUEST_API_URL = 'https://nango.dev/docs/integrations/contribute-or-request-api';
 
 export interface ActiveFilter {
@@ -12,8 +14,8 @@ export interface ActiveFilter {
 }
 
 export const NoMatchesState: React.FC<{ filters: ActiveFilter[]; onClearAll: () => void }> = ({ filters, onClearAll }) => (
-    <div className="flex flex-col items-center gap-3 rounded-ds-md border-ds-hairline border-border-default bg-surface-panel px-6 py-14 text-center">
-        <span className="flex size-10 items-center justify-center rounded-ds-md border border-border-default bg-surface-canvas">
+    <EmptyCard className="gap-2 text-center">
+        <span className="mb-1.5 flex size-10 items-center justify-center rounded-ds-md border border-border-default bg-surface-canvas">
             <Search className="size-5 text-icon-muted" />
         </span>
         <span className="type-text-medium-md text-text-strong">No APIs match these filters</span>
@@ -37,7 +39,7 @@ export const NoMatchesState: React.FC<{ filters: ActiveFilter[]; onClearAll: () 
         <span className="max-w-md type-text-regular-sm text-text-secondary">
             Remove a filter, or check the spelling. Missing an API? Nango can add it, or you can build your own integration.
         </span>
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-4 pt-2.5">
             {filters.length > 0 && (
                 <LinkButton size="lg" onClick={onClearAll}>
                     Clear all filters
@@ -49,5 +51,5 @@ export const NoMatchesState: React.FC<{ filters: ActiveFilter[]; onClearAll: () 
                 </a>
             </LinkButton>
         </div>
-    </div>
+    </EmptyCard>
 );

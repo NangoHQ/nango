@@ -134,7 +134,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/modmed/syncs/sync-accounts/2de550d7d1ad95125e780e0470eb566d9728311a2e411890d6bd3c690192d043.cjs",
+                "ts": "templates-zero/modmed/syncs/sync-accounts/2de550d7d1ad95125e780e0470eb566d9728311a2e411890d6bd3c690192d043.ts"
+            }
         },
         {
             "type": "sync",
@@ -308,7 +312,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/modmed/syncs/sync-allergy-intolerances/9c744b2b6224809ac70a0c1f840fe3e4857a8ddf97805640fd466a5cc6b94e28.cjs",
+                "ts": "templates-zero/modmed/syncs/sync-allergy-intolerances/9c744b2b6224809ac70a0c1f840fe3e4857a8ddf97805640fd466a5cc6b94e28.ts"
+            }
         },
         {
             "type": "sync",
@@ -453,7 +461,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/modmed/syncs/sync-appointments/f61ad3799d9b035a1cd20bfc6dfe2a0a36ee69adf779f39880217a11d62fea5e.cjs",
+                "ts": "templates-zero/modmed/syncs/sync-appointments/f61ad3799d9b035a1cd20bfc6dfe2a0a36ee69adf779f39880217a11d62fea5e.ts"
+            }
         },
         {
             "type": "sync",
@@ -667,7 +679,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/modmed/syncs/sync-charges/1bf4acbaa2500916199580f23898b70543fe601eec80cf1c1ce0c933f70fb51c.cjs",
+                "ts": "templates-zero/modmed/syncs/sync-charges/1bf4acbaa2500916199580f23898b70543fe601eec80cf1c1ce0c933f70fb51c.ts"
+            }
         },
         {
             "type": "sync",
@@ -845,7 +861,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/modmed/syncs/sync-conditions/2f1bc3da946ab84677e30fe0701ff5779e082292f6818597bb4d33138901cf02.cjs",
+                "ts": "templates-zero/modmed/syncs/sync-conditions/2f1bc3da946ab84677e30fe0701ff5779e082292f6818597bb4d33138901cf02.ts"
+            }
         },
         {
             "type": "sync",
@@ -954,7 +974,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/modmed/syncs/sync-coverages/132484d9abf44f74cf98a00ce6b367f82b08eb4320258fe2cf3ff8d98c0c0028.cjs",
+                "ts": "templates-zero/modmed/syncs/sync-coverages/132484d9abf44f74cf98a00ce6b367f82b08eb4320258fe2cf3ff8d98c0c0028.ts"
+            }
         },
         {
             "type": "sync",
@@ -1118,7 +1142,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/modmed/syncs/sync-diagnostic-reports/1df5de975f58273455da5f6c97cc758ecb83d3006d067a5a2bef877c8cf02f97.cjs",
+                "ts": "templates-zero/modmed/syncs/sync-diagnostic-reports/1df5de975f58273455da5f6c97cc758ecb83d3006d067a5a2bef877c8cf02f97.ts"
+            }
         },
         {
             "type": "sync",
@@ -1287,7 +1315,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/modmed/syncs/sync-documents/ebc76134d7a1ddfc67abf618d46490b4beec2ab6bc6ddab50e7be1c420d17840.cjs",
+                "ts": "templates-zero/modmed/syncs/sync-documents/ebc76134d7a1ddfc67abf618d46490b4beec2ab6bc6ddab50e7be1c420d17840.ts"
+            }
         },
         {
             "type": "sync",
@@ -1390,7 +1422,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/modmed/syncs/sync-encounters/ff8184c7761d9cf1954f04fd91520860c5a9d8f4983900f9bc8f87421cd17381.cjs",
+                "ts": "templates-zero/modmed/syncs/sync-encounters/ff8184c7761d9cf1954f04fd91520860c5a9d8f4983900f9bc8f87421cd17381.ts"
+            }
         },
         {
             "type": "sync",
@@ -1525,7 +1561,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/modmed/syncs/sync-family-member-histories/ca2aa41d88c6d280d3162b53ac57639c9eaa8be627f50e7252b9c1ccb373ad53.cjs",
+                "ts": "templates-zero/modmed/syncs/sync-family-member-histories/ca2aa41d88c6d280d3162b53ac57639c9eaa8be627f50e7252b9c1ccb373ad53.ts"
+            }
         },
         {
             "type": "sync",
@@ -1725,7 +1765,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/modmed/syncs/sync-inbound-charges/ba95feba6ebaac1540eaacde4c733149271c0088c17b1c717eccb5fddc36e4de.cjs",
+                "ts": "templates-zero/modmed/syncs/sync-inbound-charges/ba95feba6ebaac1540eaacde4c733149271c0088c17b1c717eccb5fddc36e4de.ts"
+            }
         },
         {
             "type": "sync",
@@ -1792,7 +1836,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/modmed/syncs/sync-insurance-plans/1471e658269e82efd6ec5323739089b1449ab943d7d4cb823a278fc5c66d0c19.cjs",
+                "ts": "templates-zero/modmed/syncs/sync-insurance-plans/1471e658269e82efd6ec5323739089b1449ab943d7d4cb823a278fc5c66d0c19.ts"
+            }
         },
         {
             "type": "sync",
@@ -1897,7 +1945,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/modmed/syncs/sync-locations/6aeadfa15737d05cfb6c1bb5280a3bc197fa06ce6d821c88e4fb1a698fd3ebe1.cjs",
+                "ts": "templates-zero/modmed/syncs/sync-locations/6aeadfa15737d05cfb6c1bb5280a3bc197fa06ce6d821c88e4fb1a698fd3ebe1.ts"
+            }
         },
         {
             "type": "sync",
@@ -2114,7 +2166,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/modmed/syncs/sync-medication-statements/f53696292003793d4fde07163d8b8ca78543409f82bff90965b8e45ed9e5dd05.cjs",
+                "ts": "templates-zero/modmed/syncs/sync-medication-statements/f53696292003793d4fde07163d8b8ca78543409f82bff90965b8e45ed9e5dd05.ts"
+            }
         },
         {
             "type": "sync",
@@ -2196,7 +2252,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/modmed/syncs/sync-organizations/10404d34da638a25b953e0381b4da4e1b5beaa0fbf84c5509b739ae136f8f1c9.cjs",
+                "ts": "templates-zero/modmed/syncs/sync-organizations/10404d34da638a25b953e0381b4da4e1b5beaa0fbf84c5509b739ae136f8f1c9.ts"
+            }
         },
         {
             "type": "sync",
@@ -2387,7 +2447,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/modmed/syncs/sync-patients/eae280cc057a4a7bd33d5e352ddd1acd9314c8d5db84a73ecdc0a4cd6e588329.cjs",
+                "ts": "templates-zero/modmed/syncs/sync-patients/eae280cc057a4a7bd33d5e352ddd1acd9314c8d5db84a73ecdc0a4cd6e588329.ts"
+            }
         },
         {
             "type": "sync",
@@ -2511,7 +2575,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/modmed/syncs/sync-practitioners/a583f223b867a5b07e73df6de8fa9c325e46d0d09d626c8a09ed949871029618.cjs",
+                "ts": "templates-zero/modmed/syncs/sync-practitioners/a583f223b867a5b07e73df6de8fa9c325e46d0d09d626c8a09ed949871029618.ts"
+            }
         },
         {
             "type": "sync",
@@ -2624,7 +2692,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/modmed/syncs/sync-procedures/db599928877e84155ab243c06f9f7ac6ea7638d06eb1e7e749e363779b4d78b6.cjs",
+                "ts": "templates-zero/modmed/syncs/sync-procedures/db599928877e84155ab243c06f9f7ac6ea7638d06eb1e7e749e363779b4d78b6.ts"
+            }
         },
         {
             "type": "sync",
@@ -2925,7 +2997,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/modmed/syncs/sync-service-requests/ff67383e8c0563d86926ceecceb71a97f998bbf4242b0eab50756b709a3eb33b.cjs",
+                "ts": "templates-zero/modmed/syncs/sync-service-requests/ff67383e8c0563d86926ceecceb71a97f998bbf4242b0eab50756b709a3eb33b.ts"
+            }
         },
         {
             "type": "sync",
@@ -3027,7 +3103,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/modmed/syncs/sync-slots/4339db5dc7e7846bb1de3f419ba15982f38a87b55f052961df26a1af4be6aa1f.cjs",
+                "ts": "templates-zero/modmed/syncs/sync-slots/4339db5dc7e7846bb1de3f419ba15982f38a87b55f052961df26a1af4be6aa1f.ts"
+            }
         },
         {
             "type": "sync",
@@ -3253,7 +3333,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/modmed/syncs/sync-tasks/ba1e53ed3f74c53671ba6922ba926fb7a94d9b60390213d6468d64428ba97816.cjs",
+                "ts": "templates-zero/modmed/syncs/sync-tasks/ba1e53ed3f74c53671ba6922ba926fb7a94d9b60390213d6468d64428ba97816.ts"
+            }
         },
         {
             "type": "sync",
@@ -3417,7 +3501,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/modmed/syncs/sync-value-sets/8afaccc6b1af1a61aa5fa467a57692888653d37c8b2463f016a7b1d8f9b722cb.cjs",
+                "ts": "templates-zero/modmed/syncs/sync-value-sets/8afaccc6b1af1a61aa5fa467a57692888653d37c8b2463f016a7b1d8f9b722cb.ts"
+            }
         }
     ],
     "onEventScripts": {

@@ -68,7 +68,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/domo/syncs/sync-account-types/ff25e8bd3d91de7122923f67482a185d607f4ea15e58a4c4896554156874c276.cjs",
+                "ts": "templates-zero/domo/syncs/sync-account-types/ff25e8bd3d91de7122923f67482a185d607f4ea15e58a4c4896554156874c276.ts"
+            }
         },
         {
             "type": "sync",
@@ -121,7 +125,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/domo/syncs/sync-accounts/84a8361ebca3db9a5907d82cf46b9504e900cb24aa393e5c3b37a58171487a9b.cjs",
+                "ts": "templates-zero/domo/syncs/sync-accounts/84a8361ebca3db9a5907d82cf46b9504e900cb24aa393e5c3b37a58171487a9b.ts"
+            }
         },
         {
             "type": "sync",
@@ -218,7 +226,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/domo/syncs/sync-cards/9577b9b808c80370a2bdee1726412c0cbd8c33e02461f0d5433aeeb398cdc0db.cjs",
+                "ts": "templates-zero/domo/syncs/sync-cards/9577b9b808c80370a2bdee1726412c0cbd8c33e02461f0d5433aeeb398cdc0db.ts"
+            }
         },
         {
             "type": "sync",
@@ -324,7 +336,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/domo/syncs/sync-dataset-pdp-policies/38fde89b704a20028d0e4dcba271bcc4a8fa3e17ef520efd692b1bb35cadbf85.cjs",
+                "ts": "templates-zero/domo/syncs/sync-dataset-pdp-policies/38fde89b704a20028d0e4dcba271bcc4a8fa3e17ef520efd692b1bb35cadbf85.ts"
+            }
         },
         {
             "type": "sync",
@@ -424,7 +440,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/domo/syncs/sync-datasets/042c08afc4417f7df422a59ddc816c5cc2f5ab36c6885e30c66a639768045ab3.cjs",
+                "ts": "templates-zero/domo/syncs/sync-datasets/042c08afc4417f7df422a59ddc816c5cc2f5ab36c6885e30c66a639768045ab3.ts"
+            }
         },
         {
             "type": "sync",
@@ -475,7 +495,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/domo/syncs/sync-group-memberships/3efe620ab75b6e46e71de8147301e4921b7027898482eaaa4cc9e2db3bc7223c.cjs",
+                "ts": "templates-zero/domo/syncs/sync-group-memberships/3efe620ab75b6e46e71de8147301e4921b7027898482eaaa4cc9e2db3bc7223c.ts"
+            }
         },
         {
             "type": "sync",
@@ -534,7 +558,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/domo/syncs/sync-groups/4e5f8223bcf620b578ec9af7b3596ac5f30afc91af4fbbe7783102a9d115c106.cjs",
+                "ts": "templates-zero/domo/syncs/sync-groups/4e5f8223bcf620b578ec9af7b3596ac5f30afc91af4fbbe7783102a9d115c106.ts"
+            }
         },
         {
             "type": "sync",
@@ -596,7 +624,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/domo/syncs/sync-page-collections/83208ae243bfa3228cb83faf40f8a1cb555de83e1438bd783d04112248dafe3e.cjs",
+                "ts": "templates-zero/domo/syncs/sync-page-collections/83208ae243bfa3228cb83faf40f8a1cb555de83e1438bd783d04112248dafe3e.ts"
+            }
         },
         {
             "type": "sync",
@@ -714,7 +746,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/domo/syncs/sync-pages/6a74b16bcdbd7702810a9d663bb47c7cbc99b39bfbe4e0167b99a886e22366a5.cjs",
+                "ts": "templates-zero/domo/syncs/sync-pages/6a74b16bcdbd7702810a9d663bb47c7cbc99b39bfbe4e0167b99a886e22366a5.ts"
+            }
         },
         {
             "type": "sync",
@@ -774,7 +810,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/domo/syncs/sync-project-lists/ebc9344034e3c3451944b22122f86dabdb57b9bf262fe30d184c4bc9839fd437.cjs",
+                "ts": "templates-zero/domo/syncs/sync-project-lists/ebc9344034e3c3451944b22122f86dabdb57b9bf262fe30d184c4bc9839fd437.ts"
+            }
         },
         {
             "type": "sync",
@@ -825,7 +865,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/domo/syncs/sync-project-members/a54bf599c39cab5b9aed2825768c7b2b5181ef52a7386f5ed32e9179049acd54.cjs",
+                "ts": "templates-zero/domo/syncs/sync-project-members/a54bf599c39cab5b9aed2825768c7b2b5181ef52a7386f5ed32e9179049acd54.ts"
+            }
         },
         {
             "type": "sync",
@@ -890,7 +934,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/domo/syncs/sync-projects/42e53b2d131b1d361f2700c1c8e87af1f3654ba8c061d6c2403d6319420bd3fc.cjs",
+                "ts": "templates-zero/domo/syncs/sync-projects/42e53b2d131b1d361f2700c1c8e87af1f3654ba8c061d6c2403d6319420bd3fc.ts"
+            }
         },
         {
             "type": "sync",
@@ -982,7 +1030,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/domo/syncs/sync-stream-executions/e1ed8a10786e88fb5ceac0176466504f7c7d6ad1a900a6d6718506b98af72fe0.cjs",
+                "ts": "templates-zero/domo/syncs/sync-stream-executions/e1ed8a10786e88fb5ceac0176466504f7c7d6ad1a900a6d6718506b98af72fe0.ts"
+            }
         },
         {
             "type": "sync",
@@ -1070,7 +1122,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/domo/syncs/sync-streams/76a72c92a0412ff04b7c07355f9f761fcd6d647a2322bd1da651b58c1ff1997d.cjs",
+                "ts": "templates-zero/domo/syncs/sync-streams/76a72c92a0412ff04b7c07355f9f761fcd6d647a2322bd1da651b58c1ff1997d.ts"
+            }
         },
         {
             "type": "sync",
@@ -1144,7 +1200,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/domo/syncs/sync-task-attachments/64481e77a778b9bda859ff075385c504bf098134ec7f1d2e1cd9f4cc2ed805c8.cjs",
+                "ts": "templates-zero/domo/syncs/sync-task-attachments/64481e77a778b9bda859ff075385c504bf098134ec7f1d2e1cd9f4cc2ed805c8.ts"
+            }
         },
         {
             "type": "sync",
@@ -1257,7 +1317,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/domo/syncs/sync-tasks/59be691f79a317e041cd66b04d6bc1c25318bec4b0a0848dafc71f6f57160983.cjs",
+                "ts": "templates-zero/domo/syncs/sync-tasks/59be691f79a317e041cd66b04d6bc1c25318bec4b0a0848dafc71f6f57160983.ts"
+            }
         },
         {
             "type": "sync",
@@ -1433,7 +1497,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/domo/syncs/sync-users/db3e6e75041f22cbbdc8d77b644a3133d78acd8d86873d5f24a56079e9a9a7c2.cjs",
+                "ts": "templates-zero/domo/syncs/sync-users/db3e6e75041f22cbbdc8d77b644a3133d78acd8d86873d5f24a56079e9a9a7c2.ts"
+            }
         }
     ],
     "onEventScripts": {

@@ -59,7 +59,7 @@ for (const [date, added] of months) {
     for (const providerKey of added) {
         const provider = previousProviders[providerKey];
 
-        console.log(`- [${provider?.display_name || providerKey}](/integrations/all/${providerKey})`);
+        console.log(`- [${provider?.display_name || providerKey}](/api-integrations/${providerKey})`);
     }
     console.log();
 }

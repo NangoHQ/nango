@@ -1,3 +1,122 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-album-images` | A replicated dataset of curated media memberships in selected custom and product albums, preserving media identity, source-post grouping, URLs, product tags, and permission status. Requires Visual UGC access. | [Sync](/guides/syncs/sync-functions) |
+| `sync-collection-products` | Make collection-to-product membership pairs in the connected store available as replicated association records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-collections` | Make store collection identifiers, external identifiers, names, and lifecycle timestamps available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-custom-albums` | Make the connected store's custom album identifiers and names available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-customers` | Make customer identity, contact, demographic, and store-account timestamp records available for the connected store. | [Sync](/guides/syncs/sync-functions) |
+| `sync-media` | Make user-generated image and video metadata, URLs, post context, album membership, and tagged products available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-order-fulfillments` | Make full order fulfillment records, product quantities, tracking information, and Yotpo timestamps available linked to parent orders. | [Sync](/guides/syncs/sync-functions) |
+| `sync-orders` | Make order identity, commerce state, customer identity, purchased lines, review suppression, and lifecycle timestamps available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-product-questions` | Make a product's questions and published answers available as replicated question records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-product-ratings` | A replicated dataset of product-level rating summaries for the connected store, preserving all-source and domestic organic statistics separately. | [Sync](/guides/syncs/sync-functions) |
+| `sync-product-variants` | Make product variant identities, option values, prices, inventory, barcodes, and timestamps available as records linked to parent products. | [Sync](/guides/syncs/sync-functions) |
+| `sync-products` | Make product catalog records, commerce attributes, barcodes, review settings, and Yotpo timestamps available for the connected store. | [Sync](/guides/syncs/sync-functions) |
+| `sync-questions` | Make merchant questions and their answers, publication states, and associated product details available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-reviews` | Make merchant product and site reviews, reviewer information, lifecycle states, votes, sentiment, and incentives available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-storefront-reviews` | Make the connected store's storefront-visible review records available, including rating, content, product identity, public replies and structured review metadata. | [Sync](/guides/syncs/sync-functions) |
+| `sync-unsubscribers` | Make Yotpo email suppression records, affected email types, and suppression origins available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-webhook-filters` | Make existing event filter configuration available as records for auditing. | [Sync](/guides/syncs/sync-functions) |
+| `sync-webhook-subscriptions` | Make existing subscriptions, references and delivery state available as configuration-audit records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-webhook-targets` | Make existing callback target configuration available as records for auditing. | [Sync](/guides/syncs/sync-functions) |
+| `add-answer-vote` | Create an upvote or downvote on a question's answer. | [Tool](/guides/tools/customize-tools) |
+| `add-product-to-collection` | Add an existing product to a collection without removing its other collection memberships. | [Tool](/guides/tools/customize-tools) |
+| `add-review-vote` | Increment a review's helpful or unhelpful vote count by one. | [Tool](/guides/tools/customize-tools) |
+| `add-unsubscriber` | Suppress one address from Yotpo post-purchase automatic review requests and reminder emails. | [Tool](/guides/tools/customize-tools) |
+| `batch-add-unsubscribers` | Suppress up to 150 addresses from post-purchase review requests and reminders in one request. | [Tool](/guides/tools/customize-tools) |
+| `batch-delete-user-data` | Request deletion or anonymization for up to 100 user emails with shared store-scope and UGC-publication choices. | [Tool](/guides/tools/customize-tools) |
+| `batch-import-dynamic-coupon-codes` | Import existing coupon codes into a review-request email action's dynamic coupon pool. | [Tool](/guides/tools/customize-tools) |
+| `batch-import-images` | Import 1–8 user-provided images from URLs into Yotpo with captions and product tags. Requires Visual UGC access; more than three images requires prior Yotpo support enablement. | [Tool](/guides/tools/customize-tools) |
+| `batch-import-videos` | Submit up to 50 hosted videos for import into Visual Curation, optionally associating albums and products. Returns the submission log, not completed per-video imports. | [Tool](/guides/tools/customize-tools) |
+| `batch-remove-unsubscribers` | Remove store-created suppressions for up to 150 addresses while leaving recipient opt-outs protected. | [Tool](/guides/tools/customize-tools) |
+| `batch-update-review-incentives` | Update incentive disclosures for up to 100 reviews, preserving provider-reported invalid review IDs and partial processing. | [Tool](/guides/tools/customize-tools) |
+| `batch-upsert-order-fulfillments` | Create or update up to 100 fulfillments of one order, matching each by its merchant fulfillment ID. | [Tool](/guides/tools/customize-tools) |
+| `cancel-order` | Record an order's cancellation instant in Yotpo. This does not cancel or refund an order in the merchant's commerce platform. | [Tool](/guides/tools/customize-tools) |
+| `create-access-token` | Generate an API access token for the connected Yotpo store for use in an external integration. | [Tool](/guides/tools/customize-tools) |
+| `create-answer` | Create a public on-site answer or a private email answer to an existing question. | [Tool](/guides/tools/customize-tools) |
+| `create-collection` | Create a named collection using the merchant's collection ID. | [Tool](/guides/tools/customize-tools) |
+| `create-order` | Register a merchant order in Yotpo, including purchased products, customer information, optional tracking fulfillments, addresses, and review metadata. | [Tool](/guides/tools/customize-tools) |
+| `create-order-fulfillment` | Register one fulfillment on an existing Yotpo order, including fulfilled quantities and optional tracking details. | [Tool](/guides/tools/customize-tools) |
+| `create-product` | Create a catalog product with optional commerce, barcode, review-grouping, blocklist, and review-form settings. | [Tool](/guides/tools/customize-tools) |
+| `create-product-variant` | Create a variant under an existing product, including options, barcodes, prices, and inventory. | [Tool](/guides/tools/customize-tools) |
+| `create-question` | Create a product question, choosing whether the customer must confirm it by email. | [Tool](/guides/tools/customize-tools) |
+| `create-review-synchronously` | Create a review and return its created identity in the same request. Yotpo recommends this endpoint for development only; supports custom responses and eligible Trusted Vendor submissions. | [Tool](/guides/tools/customize-tools) |
+| `delete-dynamic-coupon-codes` | Request deletion of all uploaded dynamic coupon codes for one review-request action. | [Tool](/guides/tools/customize-tools) |
+| `delete-user-data` | Request deletion or anonymization of one user's personal data, optionally across all organization stores and with UGC unpublishing. | [Tool](/guides/tools/customize-tools) |
+| `delete-webhook-filter` | Delete an unused event filter; referenced filters cannot be removed. | [Tool](/guides/tools/customize-tools) |
+| `delete-webhook-subscription` | Remove one subscription's delivery configuration without deleting its target or filter. | [Tool](/guides/tools/customize-tools) |
+| `delete-webhook-target` | Delete an unused callback target without removing the external server or cascading through subscriptions. | [Tool](/guides/tools/customize-tools) |
+| `export-email-analytics` | Request that Yotpo email a CSV analytics export to a specified address. Returns request acceptance, not the export file or a delivery guarantee. | [Tool](/guides/tools/customize-tools) |
+| `export-user-data` | Request an asynchronous user-data export sent to the connected Yotpo account's email address. Returns request acceptance, not the export file. | [Tool](/guides/tools/customize-tools) |
+| `get-dynamic-coupon-code-statistics` | Get available uploaded coupon code counts for each review-request action. | [Tool](/guides/tools/customize-tools) |
+| `get-email-analytics-overview` | Get email metric counts, optionally segmented by email type, reminder, and grouping. | [Tool](/guides/tools/customize-tools) |
+| `get-email-analytics-series` | Get daily, monthly, or yearly counts for one email metric and optional segmentation. | [Tool](/guides/tools/customize-tools) |
+| `get-order` | Get a specific order and its customer, lines, recorded fulfillment summaries, and commerce details by Yotpo ID. | [Tool](/guides/tools/customize-tools) |
+| `get-order-fulfillment` | Get one full fulfillment record by its Yotpo fulfillment ID and parent order ID. | [Tool](/guides/tools/customize-tools) |
+| `get-product` | Get a catalog product by its Yotpo product ID. | [Tool](/guides/tools/customize-tools) |
+| `get-product-question-summary` | Get total questions and answers for one product. | [Tool](/guides/tools/customize-tools) |
+| `get-product-rating` | Get the published and organic review rating summary for one product. | [Tool](/guides/tools/customize-tools) |
+| `get-product-review-data` | Get the available review filters, custom questions, and AI-generated review summaries for a product. | [Tool](/guides/tools/customize-tools) |
+| `get-product-review-html` | Get Yotpo's review HTML snippet for server-side embedding on a product detail page so crawlers can index its content. | [Tool](/guides/tools/customize-tools) |
+| `get-product-variant` | Get a product variant using its Yotpo ID and parent product ID. | [Tool](/guides/tools/customize-tools) |
+| `get-review` | Get one merchant review by its Yotpo review identifier, including unpublished/deleted records when the provider makes them available. | [Tool](/guides/tools/customize-tools) |
+| `get-review-metadata` | Get the order, customer, and product metadata associated with a review. | [Tool](/guides/tools/customize-tools) |
+| `get-reviews-me-url` | Get the SEO-friendly reviews.me page URL for a product or the connected store's site reviews. | [Tool](/guides/tools/customize-tools) |
+| `get-store-review-summary` | Get published site-review count and average rating for the connected store; data may lag one hour. | [Tool](/guides/tools/customize-tools) |
+| `get-storefront-review` | Get one public review by its Yotpo review ID; results may lag one hour. | [Tool](/guides/tools/customize-tools) |
+| `get-subdomain-availability` | Check whether a proposed yotpo.me subdomain is available without reserving or changing it. | [Tool](/guides/tools/customize-tools) |
+| `get-user-data-existence` | Check whether Yotpo holds data for an email address in the connected account. | [Tool](/guides/tools/customize-tools) |
+| `get-webhook-filter` | Inspect one existing event filter by Yotpo ID. | [Tool](/guides/tools/customize-tools) |
+| `get-webhook-subscription` | Inspect one subscription's references, active state and provenance. | [Tool](/guides/tools/customize-tools) |
+| `get-webhook-target` | Inspect one existing callback target by ID. | [Tool](/guides/tools/customize-tools) |
+| `import-image` | Import one user-provided image from its URL, with an optional caption and up to three product tags. Requires Visual UGC access. | [Tool](/guides/tools/customize-tools) |
+| `import-review-images` | Import publicly hosted images into the review identified by its image upload token. | [Tool](/guides/tools/customize-tools) |
+| `import-video` | Submit one hosted video for import into Visual Curation and return its import log. | [Tool](/guides/tools/customize-tools) |
+| `list-album-images` | List one page of curated media in a named custom album, with source-post and tagged-product context. Requires Visual UGC access. | [Tool](/guides/tools/customize-tools) |
+| `list-collection-products` | List one page of product records belonging to a specified collection. | [Tool](/guides/tools/customize-tools) |
+| `list-collections` | List one page of store collections, optionally selecting names or up to 100 external collection IDs. | [Tool](/guides/tools/customize-tools) |
+| `list-custom-albums` | List the connected store's custom album names and identifiers. | [Tool](/guides/tools/customize-tools) |
+| `list-customers` | List one page of customer profiles with optional exact identity filters, account-update date filtering, and review and loyalty summaries. | [Tool](/guides/tools/customize-tools) |
+| `list-dynamic-coupon-codes` | List the dynamic coupon codes currently uploaded to the connected account. | [Tool](/guides/tools/customize-tools) |
+| `list-media` | List one page of user-generated images or videos by source, with download URLs, post context, album membership, and tagged products. | [Tool](/guides/tools/customize-tools) |
+| `list-order-fulfillments` | List one page of full fulfillment records for an order, optionally matching merchant fulfillment IDs. | [Tool](/guides/tools/customize-tools) |
+| `list-orders` | List one page of orders, optionally matching merchant order IDs or a placed-at time interval. | [Tool](/guides/tools/customize-tools) |
+| `list-product-collections` | List one page of collections containing a specific product. | [Tool](/guides/tools/customize-tools) |
+| `list-product-images` | List one page of curated product-album media, with source-post and product-tag context. Requires Visual UGC access. | [Tool](/guides/tools/customize-tools) |
+| `list-product-questions` | Return one provider page of a product's questions and their published answers. | [Tool](/guides/tools/customize-tools) |
+| `list-product-ratings` | List one page of product rating summaries across the connected store. | [Tool](/guides/tools/customize-tools) |
+| `list-product-review-media` | List one page of images and videos attached to a product's reviews, without retrieving pages of review bodies. | [Tool](/guides/tools/customize-tools) |
+| `list-product-reviews` | List one page of storefront reviews for a product, with reviewer, reply, incentive, media, and rating context. | [Tool](/guides/tools/customize-tools) |
+| `list-product-variants` | List a page of variants for a product, optionally restricted to merchant variant IDs. | [Tool](/guides/tools/customize-tools) |
+| `list-products` | List a page of catalog products or retrieve products matching merchant IDs or handles. | [Tool](/guides/tools/customize-tools) |
+| `list-questions` | List the store's questions, nested answers, moderation states, and associated product information. | [Tool](/guides/tools/customize-tools) |
+| `list-review-filters` | List available order-metadata review filters and their values for one product. Requires at least one published widget review; data can lag three hours. | [Tool](/guides/tools/customize-tools) |
+| `list-reviews` | List one page of merchant product and site reviews with reviewer details, moderation states, and incentive information. | [Tool](/guides/tools/customize-tools) |
+| `list-store-reviews` | List one page of site-level reviews about the connected store, with public reviewer and rating context. | [Tool](/guides/tools/customize-tools) |
+| `list-storefront-reviews` | Browse one page of storefront reviews, optionally for one product, without constructing search criteria. | [Tool](/guides/tools/customize-tools) |
+| `list-top-five-star-reviews` | Retrieve up to three five-star reviews chosen by Yotpo's smart algorithm, including unpublished reviews. | [Tool](/guides/tools/customize-tools) |
+| `list-top-product-review-topics` | List Yotpo's most-mentioned review topics for a product, suitable for smart review filters. | [Tool](/guides/tools/customize-tools) |
+| `list-top-product-reviews` | List Yotpo's featured reviews for a product context, optionally including site reviews. | [Tool](/guides/tools/customize-tools) |
+| `list-top-store-reviews` | List Yotpo's store-wide featured selection of product reviews, site reviews, or both. | [Tool](/guides/tools/customize-tools) |
+| `list-unsubscribers` | List one page of email addresses suppressed from Yotpo emails, including email type and who unsubscribed them. | [Tool](/guides/tools/customize-tools) |
+| `list-user-reviews` | Return one page of reviews associated with an external user reference. Requires a Yotpo premium plan; data may lag one hour. | [Tool](/guides/tools/customize-tools) |
+| `list-video-upload-errors` | Return one page of failed video uploads with uploader details and failure reasons. | [Tool](/guides/tools/customize-tools) |
+| `list-webhook-filters` | Inspect all existing event filters without registering notification delivery. | [Tool](/guides/tools/customize-tools) |
+| `list-webhook-subscriptions` | Inspect existing subscription references and active state without registering delivery. | [Tool](/guides/tools/customize-tools) |
+| `list-webhook-targets` | Inspect all existing callback targets without registering destinations. | [Tool](/guides/tools/customize-tools) |
+| `remove-product-from-collection` | Remove only the association between a product and a collection, leaving both resources intact. | [Tool](/guides/tools/customize-tools) |
+| `remove-unsubscriber` | Remove a store-created suppression for one address so post-purchase review requests and reminders may resume. Recipient-created opt-outs remain suppressed. | [Tool](/guides/tools/customize-tools) |
+| `search-product-reviews` | Find product reviews by text, rating, review IDs, topics, country, custom answers, metadata, and variant attributes. | [Tool](/guides/tools/customize-tools) |
+| `search-reviews` | Search one page of storefront reviews by text, ratings, topics, custom-question answers and order metadata, with explicit sorting. Data may lag three hours. | [Tool](/guides/tools/customize-tools) |
+| `search-store-reviews` | Find site-level reviews using text, ratings, IDs, topics, country, custom answers, order metadata, and variant criteria. | [Tool](/guides/tools/customize-tools) |
+| `update-collection` | Update a collection's name without changing its merchant ID or product membership. | [Tool](/guides/tools/customize-tools) |
+| `update-order` | Partially update recorded order commerce, customer, address, line-item, and review-suppression data in Yotpo. | [Tool](/guides/tools/customize-tools) |
+| `update-order-fulfillment` | Partially update a fulfillment's recorded state, fulfillment instant, product quantities, or shipment tracking without changing its identity. | [Tool](/guides/tools/customize-tools) |
+| `update-product` | Partially update a product, including lifecycle, pricing, inventory, grouping, blocklist, and review-form properties. | [Tool](/guides/tools/customize-tools) |
+| `update-product-by-replacement` | Replace the stored representation of an existing product rather than partially patching selected fields. | [Tool](/guides/tools/customize-tools) |
+| `update-product-variant` | Partially update a catalog variant's pricing, inventory, identity, options, or discontinuation state. | [Tool](/guides/tools/customize-tools) |
+| `update-review-incentive` | Update whether one review was incentivized and optionally record its incentive category. | [Tool](/guides/tools/customize-tools) |
+| `upsert-customer` | Create or partially update a customer identified by merchant customer ID, email, or both in the connected store. | [Tool](/guides/tools/customize-tools) |
+| `upsert-order` | Queue one order with customer, product, and fulfillment information. It can overwrite existing order information and trigger eligible automatic review requests. | [Tool](/guides/tools/customize-tools) |

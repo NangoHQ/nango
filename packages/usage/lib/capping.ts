@@ -100,6 +100,11 @@ export class Capping {
                 return plan.function_logs_max;
             case 'data_transfer':
                 return plan.data_transfer_max;
+            // TODO(NAN-9082): uncapped until these three get their own plan columns.
+            case 'sync_duration_seconds':
+            case 'sync_data_transfer':
+            case 'tool_calls':
+                return null;
         }
     }
 
@@ -123,6 +128,12 @@ export class Capping {
                 return 'You have reached the maximum number of function logs for your plan.';
             case 'data_transfer':
                 return 'You have reached the data transfer limits for your plan.';
+            case 'tool_calls':
+                return 'You have reached the maximum number of tool calls for your plan.';
+            case 'sync_duration_seconds':
+                return 'You have reached the maximum sync compute time for your plan.';
+            case 'sync_data_transfer':
+                return 'You have reached the sync data transfer limits for your plan.';
         }
     }
 }

@@ -90,7 +90,8 @@ export class InternalNango {
         connectionIdentifier,
         connectionIdentifierValue,
         propName,
-        delaySeconds
+        delaySeconds,
+        redactRequestBodyFields
     }: {
         payload: Record<string, any>;
         webhookType?: string;
@@ -100,6 +101,7 @@ export class InternalNango {
         connectionIdentifierValue?: string;
         propName?: string;
         delaySeconds?: number;
+        redactRequestBodyFields?: readonly string[];
     }): Promise<{ connectionIds: string[]; connectionMetadata: Record<string, Metadata | null> }> {
         let connections: DBConnectionDecrypted[] | null | ConnectionInternal[] = null;
 
@@ -144,7 +146,7 @@ export class InternalNango {
         // Use webhookTypeValue if provided (direct value from headers), otherwise extract from payload.
         const type = webhookTypeValue || (webhookType ? get(payload, webhookType) : undefined);
         await dispatchWebhookExecutions({
-            context: this.dispatchContext(),
+            context: this.dispatchContext(redactRequestBodyFields),
             connections,
             type,
             webhookHeaderValue,
@@ -155,16 +157,24 @@ export class InternalNango {
         return connectionResult(connections);
     }
 
-    private dispatchContext(): DispatchContext {
+    private dispatchContext(redactRequestBodyFields: readonly string[] = []): DispatchContext {
         return {
             team: this.team,
             environment: this.environment,
             integration: this.integration,
-            request: this.request,
+            request: withoutBodyFields(this.request, redactRequestBodyFields),
             logContextGetter: this.logContextGetter,
             ...(this.unverified ? { unverified: this.unverified } : {})
         };
     }
+}
+
+function withoutBodyFields(request: HttpRequest, fields: readonly string[]): HttpRequest {
+    const { body } = request;
+    if (fields.length === 0 || typeof body !== 'object' || body === null || Array.isArray(body)) {
+        return request;
+    }
+    return { ...request, body: Object.fromEntries(Object.entries(body).filter(([key]) => !fields.includes(key))) };
 }
 
 function connectionResult(connections: (DBConnectionDecrypted | ConnectionInternal)[]): {

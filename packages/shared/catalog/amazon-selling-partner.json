@@ -106,7 +106,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/amazon-selling-partner/syncs/sync-aplus-content-document-asins/54fe22376bedc51be5eb62f9262968297dfaffb3f8e3e706bdd90967f9a96b82.cjs",
+                "ts": "templates-zero/amazon-selling-partner/syncs/sync-aplus-content-document-asins/54fe22376bedc51be5eb62f9262968297dfaffb3f8e3e706bdd90967f9a96b82.ts"
+            }
         },
         {
             "type": "sync",
@@ -245,7 +249,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/amazon-selling-partner/syncs/sync-aplus-content-documents/6d3acd778203727f14a659cc183c19b3dceb429baa997ef87f43fd328c38a21d.cjs",
+                "ts": "templates-zero/amazon-selling-partner/syncs/sync-aplus-content-documents/6d3acd778203727f14a659cc183c19b3dceb429baa997ef87f43fd328c38a21d.ts"
+            }
         },
         {
             "type": "sync",
@@ -353,7 +361,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/amazon-selling-partner/syncs/sync-aplus-content-publish-records/d29fbe0bb5926afcb00b2a38e76d9b8c40aaf05707708f2c68b4e11f69eb17af.cjs",
+                "ts": "templates-zero/amazon-selling-partner/syncs/sync-aplus-content-publish-records/d29fbe0bb5926afcb00b2a38e76d9b8c40aaf05707708f2c68b4e11f69eb17af.ts"
+            }
         },
         {
             "type": "sync",
@@ -683,7 +695,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/amazon-selling-partner/syncs/sync-aplus-media/11a9b4a7a8c5acb58a334c1d90dc49a91d6cd0de1c31edfe2b1a2435de2014d1.cjs",
+                "ts": "templates-zero/amazon-selling-partner/syncs/sync-aplus-media/11a9b4a7a8c5acb58a334c1d90dc49a91d6cd0de1c31edfe2b1a2435de2014d1.ts"
+            }
         },
         {
             "type": "sync",
@@ -878,7 +894,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/amazon-selling-partner/syncs/sync-awd-inbound-shipments/b9a6653eb2548063ab6daf784ba0dc01f0219af7b99fae0803126d8ec6f2b856.cjs",
+                "ts": "templates-zero/amazon-selling-partner/syncs/sync-awd-inbound-shipments/b9a6653eb2548063ab6daf784ba0dc01f0219af7b99fae0803126d8ec6f2b856.ts"
+            }
         },
         {
             "type": "sync",
@@ -1273,7 +1293,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/amazon-selling-partner/syncs/sync-awd-outbound-orders/0f96ff6e7c0e4e5b40dc5e4ecd89ad6086d68491ca1bf9bf6c133ebe2648e5fa.cjs",
+                "ts": "templates-zero/amazon-selling-partner/syncs/sync-awd-outbound-orders/0f96ff6e7c0e4e5b40dc5e4ecd89ad6086d68491ca1bf9bf6c133ebe2648e5fa.ts"
+            }
         },
         {
             "type": "sync",
@@ -1541,7 +1565,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/amazon-selling-partner/syncs/sync-awd-replenishment-orders/92ffaf681793200275897de541a27cf97efe68a1b8eab4038f558e4bd794228f.cjs",
+                "ts": "templates-zero/amazon-selling-partner/syncs/sync-awd-replenishment-orders/92ffaf681793200275897de541a27cf97efe68a1b8eab4038f558e4bd794228f.ts"
+            }
         },
         {
             "type": "sync",
@@ -1817,7 +1845,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/amazon-selling-partner/syncs/sync-catalog-items/49654f66e79849c4e0c68d2bbd197b9232730d012841f7970886168417060968.cjs",
+                "ts": "templates-zero/amazon-selling-partner/syncs/sync-catalog-items/49654f66e79849c4e0c68d2bbd197b9232730d012841f7970886168417060968.ts"
+            }
         },
         {
             "type": "sync",
@@ -1906,7 +1938,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/amazon-selling-partner/syncs/sync-data-kiosk-queries/50f17505f61a2be56193143a21a9e5f5353d382b6490530c6e00f224bb6f359b.cjs",
+                "ts": "templates-zero/amazon-selling-partner/syncs/sync-data-kiosk-queries/50f17505f61a2be56193143a21a9e5f5353d382b6490530c6e00f224bb6f359b.ts"
+            }
         },
         {
             "type": "sync",
@@ -1964,7 +2000,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/amazon-selling-partner/syncs/sync-direct-fulfillment-packing-slips/f6a8101c0553b29c1d7539223332114e4960cb95770f9ff4e12cf49d8bd6e627.cjs",
+                "ts": "templates-zero/amazon-selling-partner/syncs/sync-direct-fulfillment-packing-slips/f6a8101c0553b29c1d7539223332114e4960cb95770f9ff4e12cf49d8bd6e627.ts"
+            }
         },
         {
             "type": "sync",
@@ -2077,7 +2117,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/amazon-selling-partner/syncs/sync-direct-fulfillment-purchase-orders/376328d43ebd2e2146390a2d7bea5d9c725666c28e3aaea8e9d00f823e5af0d8.cjs",
+                "ts": "templates-zero/amazon-selling-partner/syncs/sync-direct-fulfillment-purchase-orders/376328d43ebd2e2146390a2d7bea5d9c725666c28e3aaea8e9d00f823e5af0d8.ts"
+            }
         },
         {
             "type": "sync",
@@ -2178,7 +2222,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/amazon-selling-partner/syncs/sync-direct-fulfillment-shipping-labels/92ab419371644aaebdd52eaa1ccca063f6a1d5b813d6b00fd9023fa5cd462f4d.cjs",
+                "ts": "templates-zero/amazon-selling-partner/syncs/sync-direct-fulfillment-shipping-labels/92ab419371644aaebdd52eaa1ccca063f6a1d5b813d6b00fd9023fa5cd462f4d.ts"
+            }
         },
         {
             "type": "sync",
@@ -2282,7 +2330,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/amazon-selling-partner/syncs/sync-external-fulfillment-returns/9ac99c330aec96bc6ec4212cc41a77bb0699edd2af1d66c6a19b3567365cf072.cjs",
+                "ts": "templates-zero/amazon-selling-partner/syncs/sync-external-fulfillment-returns/9ac99c330aec96bc6ec4212cc41a77bb0699edd2af1d66c6a19b3567365cf072.ts"
+            }
         },
         {
             "type": "sync",
@@ -2446,7 +2498,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/amazon-selling-partner/syncs/sync-external-fulfillment-shipments/ba8e022155119beb43ed8ba0b26c6de431d61b075a74978f5af98a8c5f5985a5.cjs",
+                "ts": "templates-zero/amazon-selling-partner/syncs/sync-external-fulfillment-shipments/ba8e022155119beb43ed8ba0b26c6de431d61b075a74978f5af98a8c5f5985a5.ts"
+            }
         },
         {
             "type": "sync",
@@ -2557,7 +2613,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/amazon-selling-partner/syncs/sync-feeds/0adad454906480e1885d49d69e5d9f829f584294c9a0a8fa8cc8560852c441e4.cjs",
+                "ts": "templates-zero/amazon-selling-partner/syncs/sync-feeds/0adad454906480e1885d49d69e5d9f829f584294c9a0a8fa8cc8560852c441e4.ts"
+            }
         },
         {
             "type": "sync",
@@ -2667,7 +2727,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/amazon-selling-partner/syncs/sync-fulfillment-orders/b4edb6833fba0143aa2dfeab41ca62fcaff9f9c2b28a361b3b2f39d0a1bb4b03.cjs",
+                "ts": "templates-zero/amazon-selling-partner/syncs/sync-fulfillment-orders/b4edb6833fba0143aa2dfeab41ca62fcaff9f9c2b28a361b3b2f39d0a1bb4b03.ts"
+            }
         },
         {
             "type": "sync",
@@ -2869,7 +2933,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/amazon-selling-partner/syncs/sync-inbound-plans/aca4f47c66120790db907a36b2f177e445b2a839cdae2a58cf360fe9f50c4978.cjs",
+                "ts": "templates-zero/amazon-selling-partner/syncs/sync-inbound-plans/aca4f47c66120790db907a36b2f177e445b2a839cdae2a58cf360fe9f50c4978.ts"
+            }
         },
         {
             "type": "sync",
@@ -3008,7 +3076,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/amazon-selling-partner/syncs/sync-inbound-shipment-pallets/9a4b6f76935d17b75cb53d398acf2d18b2c3f78b58df53aeae12536726586738.cjs",
+                "ts": "templates-zero/amazon-selling-partner/syncs/sync-inbound-shipment-pallets/9a4b6f76935d17b75cb53d398acf2d18b2c3f78b58df53aeae12536726586738.ts"
+            }
         },
         {
             "type": "sync",
@@ -3297,7 +3369,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/amazon-selling-partner/syncs/sync-inbound-shipments/0fca1b4bedc592d0990d8d1e7a8fcea572da578dacb145546d8488c06ae2ab28.cjs",
+                "ts": "templates-zero/amazon-selling-partner/syncs/sync-inbound-shipments/0fca1b4bedc592d0990d8d1e7a8fcea572da578dacb145546d8488c06ae2ab28.ts"
+            }
         },
         {
             "type": "sync",
@@ -3612,7 +3688,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/amazon-selling-partner/syncs/sync-invoices/7d6796f0a78bb736f3cf927cfec1e0d1211cafa50050c7b5f795830487025878.cjs",
+                "ts": "templates-zero/amazon-selling-partner/syncs/sync-invoices/7d6796f0a78bb736f3cf927cfec1e0d1211cafa50050c7b5f795830487025878.ts"
+            }
         },
         {
             "type": "sync",
@@ -3960,7 +4040,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/amazon-selling-partner/syncs/sync-listings/4da1b7b7380b06465a380fdd854c20af3b839f8cdbd20f4bfa231a85a8ceba6f.cjs",
+                "ts": "templates-zero/amazon-selling-partner/syncs/sync-listings/4da1b7b7380b06465a380fdd854c20af3b839f8cdbd20f4bfa231a85a8ceba6f.ts"
+            }
         },
         {
             "type": "sync",
@@ -4039,7 +4123,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/amazon-selling-partner/syncs/sync-marketplace-participations/e5361c90ea2d0e11d51b906acfaaf183f5ff3817c593dd72215a1103313b7c98.cjs",
+                "ts": "templates-zero/amazon-selling-partner/syncs/sync-marketplace-participations/e5361c90ea2d0e11d51b906acfaaf183f5ff3817c593dd72215a1103313b7c98.ts"
+            }
         },
         {
             "type": "sync",
@@ -4177,7 +4265,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/amazon-selling-partner/syncs/sync-notification-subscriptions/f8c72e3ce0c38417e7cf972dbfbb911548524cd1e92bb92d146090d777ff4ab6.cjs",
+                "ts": "templates-zero/amazon-selling-partner/syncs/sync-notification-subscriptions/f8c72e3ce0c38417e7cf972dbfbb911548524cd1e92bb92d146090d777ff4ab6.ts"
+            }
         },
         {
             "type": "sync",
@@ -4332,7 +4424,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/amazon-selling-partner/syncs/sync-orders/688bba9206ef82e786824788ed9efc6d7cc27523cee9336a59684ca9e81b3064.cjs",
+                "ts": "templates-zero/amazon-selling-partner/syncs/sync-orders/688bba9206ef82e786824788ed9efc6d7cc27523cee9336a59684ca9e81b3064.ts"
+            }
         },
         {
             "type": "sync",
@@ -4449,7 +4545,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/amazon-selling-partner/syncs/sync-payouts/a1ca8f2646fa45258871f5264cdd036f4902a0082439e7eb82b60eb4ed0afe9e.cjs",
+                "ts": "templates-zero/amazon-selling-partner/syncs/sync-payouts/a1ca8f2646fa45258871f5264cdd036f4902a0082439e7eb82b60eb4ed0afe9e.ts"
+            }
         },
         {
             "type": "sync",
@@ -4541,7 +4641,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/amazon-selling-partner/syncs/sync-product-types/434d092791af2ac180507535fd9431a6385df9db380ce1fe7fc8f5701fdafefa.cjs",
+                "ts": "templates-zero/amazon-selling-partner/syncs/sync-product-types/434d092791af2ac180507535fd9431a6385df9db380ce1fe7fc8f5701fdafefa.ts"
+            }
         },
         {
             "type": "sync",
@@ -4675,7 +4779,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/amazon-selling-partner/syncs/sync-promotions/41c656c4504217c16abbda50ec03deeb27454e2e9c4336b08f0b097427e7a925.cjs",
+                "ts": "templates-zero/amazon-selling-partner/syncs/sync-promotions/41c656c4504217c16abbda50ec03deeb27454e2e9c4336b08f0b097427e7a925.ts"
+            }
         },
         {
             "type": "sync",
@@ -4848,7 +4956,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/amazon-selling-partner/syncs/sync-remittances/3978ffe9afaf6f73e3ef7c05214505567a323a9abd92bece0cc13a98d2d64e69.cjs",
+                "ts": "templates-zero/amazon-selling-partner/syncs/sync-remittances/3978ffe9afaf6f73e3ef7c05214505567a323a9abd92bece0cc13a98d2d64e69.ts"
+            }
         },
         {
             "type": "sync",
@@ -5015,7 +5127,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/amazon-selling-partner/syncs/sync-replenishment-offers/6759f4743a43feb7f1226c2a12a2c6f5556ded10e52a379ea440f7945829ed89.cjs",
+                "ts": "templates-zero/amazon-selling-partner/syncs/sync-replenishment-offers/6759f4743a43feb7f1226c2a12a2c6f5556ded10e52a379ea440f7945829ed89.ts"
+            }
         },
         {
             "type": "sync",
@@ -5113,7 +5229,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/amazon-selling-partner/syncs/sync-report-schedules/cf87c8091bc3b2aa8f1f0dc40c45004c027aadfeca434a3ef92a6885d06c9dcf.cjs",
+                "ts": "templates-zero/amazon-selling-partner/syncs/sync-report-schedules/cf87c8091bc3b2aa8f1f0dc40c45004c027aadfeca434a3ef92a6885d06c9dcf.ts"
+            }
         },
         {
             "type": "sync",
@@ -5245,7 +5365,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/amazon-selling-partner/syncs/sync-reports/6c20c44958c73baff6aaa24ca3eaa124040d533516a4f1d9edbc262b41e140ae.cjs",
+                "ts": "templates-zero/amazon-selling-partner/syncs/sync-reports/6c20c44958c73baff6aaa24ca3eaa124040d533516a4f1d9edbc262b41e140ae.ts"
+            }
         },
         {
             "type": "sync",
@@ -5403,7 +5527,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/amazon-selling-partner/syncs/sync-service-jobs/350a660a3bfafb5d2cc568179bea987c74f77504e9b8fdeea4ae067ddca42afc.cjs",
+                "ts": "templates-zero/amazon-selling-partner/syncs/sync-service-jobs/350a660a3bfafb5d2cc568179bea987c74f77504e9b8fdeea4ae067ddca42afc.ts"
+            }
         },
         {
             "type": "sync",
@@ -5477,7 +5605,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/amazon-selling-partner/syncs/sync-supply-sources/fab70bddc0d2acb635a2838c90af76789e96644cacb562ed5e678251b511f396.cjs",
+                "ts": "templates-zero/amazon-selling-partner/syncs/sync-supply-sources/fab70bddc0d2acb635a2838c90af76789e96644cacb562ed5e678251b511f396.ts"
+            }
         },
         {
             "type": "sync",
@@ -5562,7 +5694,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/amazon-selling-partner/syncs/sync-support-cases/36b34790e3802128d68ed1b4eef513a081c803c145bc33b3e5b48d3051563faa.cjs",
+                "ts": "templates-zero/amazon-selling-partner/syncs/sync-support-cases/36b34790e3802128d68ed1b4eef513a081c803c145bc33b3e5b48d3051563faa.ts"
+            }
         },
         {
             "type": "sync",
@@ -5667,7 +5803,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/amazon-selling-partner/syncs/sync-tax-invoice-exports/a5d826c593f172d6339e8f8803ed2254e5fb76356c3442b93c13f61f50ab6ca0.cjs",
+                "ts": "templates-zero/amazon-selling-partner/syncs/sync-tax-invoice-exports/a5d826c593f172d6339e8f8803ed2254e5fb76356c3442b93c13f61f50ab6ca0.ts"
+            }
         },
         {
             "type": "sync",
@@ -5791,7 +5931,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/amazon-selling-partner/syncs/sync-tax-invoices/f47f27ab60bc3c3c5686eef6e66c3b170ff774349d6b996c481fbe175f947a69.cjs",
+                "ts": "templates-zero/amazon-selling-partner/syncs/sync-tax-invoices/f47f27ab60bc3c3c5686eef6e66c3b170ff774349d6b996c481fbe175f947a69.ts"
+            }
         },
         {
             "type": "sync",
@@ -6010,7 +6154,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/amazon-selling-partner/syncs/sync-vendor-purchase-order-statuses/e36d01dc103bbedae25aaed0eafa4be6343e129736148f38097aeb7433dac9e8.cjs",
+                "ts": "templates-zero/amazon-selling-partner/syncs/sync-vendor-purchase-order-statuses/e36d01dc103bbedae25aaed0eafa4be6343e129736148f38097aeb7433dac9e8.ts"
+            }
         },
         {
             "type": "sync",
@@ -6192,7 +6340,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/amazon-selling-partner/syncs/sync-vendor-purchase-orders/9131ed80d57a2172d732f4255624585d6bbc593cd13ac1b5d117c0794fb57225.cjs",
+                "ts": "templates-zero/amazon-selling-partner/syncs/sync-vendor-purchase-orders/9131ed80d57a2172d732f4255624585d6bbc593cd13ac1b5d117c0794fb57225.ts"
+            }
         },
         {
             "type": "sync",
@@ -6335,7 +6487,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/amazon-selling-partner/syncs/sync-vendor-shipments/b249a0ec79e175777799ec3982d80420a9926c04ccfaf85dcd68a26ed90f1da6.cjs",
+                "ts": "templates-zero/amazon-selling-partner/syncs/sync-vendor-shipments/b249a0ec79e175777799ec3982d80420a9926c04ccfaf85dcd68a26ed90f1da6.ts"
+            }
         },
         {
             "type": "sync",
@@ -6424,7 +6580,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/amazon-selling-partner/syncs/sync-vendor-transport-labels/e92a85b589252cd83952190fca2cb8ad2b3fc32c099f6c8dd3e491fc4f539e75.cjs",
+                "ts": "templates-zero/amazon-selling-partner/syncs/sync-vendor-transport-labels/e92a85b589252cd83952190fca2cb8ad2b3fc32c099f6c8dd3e491fc4f539e75.ts"
+            }
         },
         {
             "type": "sync",
@@ -6559,7 +6719,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/amazon-selling-partner/syncs/sync-wallet-accounts/74c32b516a1173b2f5ca0563d36a3fa662d9c79572a8cf0f990c9e7886bbc7ba.cjs",
+                "ts": "templates-zero/amazon-selling-partner/syncs/sync-wallet-accounts/74c32b516a1173b2f5ca0563d36a3fa662d9c79572a8cf0f990c9e7886bbc7ba.ts"
+            }
         },
         {
             "type": "sync",
@@ -6898,7 +7062,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/amazon-selling-partner/syncs/sync-wallet-transactions/c710d15c51c1cc25dc291713aa98a61862e250de30e31790ba30d5a28d817d64.cjs",
+                "ts": "templates-zero/amazon-selling-partner/syncs/sync-wallet-transactions/c710d15c51c1cc25dc291713aa98a61862e250de30e31790ba30d5a28d817d64.ts"
+            }
         },
         {
             "type": "sync",
@@ -7127,7 +7295,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/amazon-selling-partner/syncs/sync-wallet-transfer-schedules/96252edbd666b7cad31fc68d1560f60cb6ce2d2c02180a0ece4460aae33b41df.cjs",
+                "ts": "templates-zero/amazon-selling-partner/syncs/sync-wallet-transfer-schedules/96252edbd666b7cad31fc68d1560f60cb6ce2d2c02180a0ece4460aae33b41df.ts"
+            }
         }
     ],
     "onEventScripts": {

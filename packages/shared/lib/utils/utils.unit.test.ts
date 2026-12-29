@@ -626,6 +626,22 @@ describe('makeUrl', () => {
         }
     });
 
+    it('rejects a whole-host value with an empty path segment', () => {
+        const template = 'https://${connectionConfig.hostname}/services/oauth2/token || https://login.salesforce.com/services/oauth2/token';
+        for (const hostname of ['acme.my.salesforce.com//other.example', 'acme.my.salesforce.com/a//other.example']) {
+            expect(() => utils.makeUrl(template, { hostname })).toThrow('Invalid URL after interpolation');
+        }
+    });
+
+    it('drops a scheme and trailing slashes from a whole-host value', () => {
+        const template = 'https://${connectionConfig.domain}/apps/authorize/consent';
+        expect(utils.makeUrl(template, { domain: 'https://sellercentral.amazon.com' }).href).toBe('https://sellercentral.amazon.com/apps/authorize/consent');
+        expect(utils.makeUrl(template, { domain: 'HTTP://sellercentral.amazon.com/' }).href).toBe('https://sellercentral.amazon.com/apps/authorize/consent');
+        expect(utils.makeUrl('https://${connectionConfig.domain}/Login', { domain: 'my-server.com:50000/b1s/v1/' }).href).toBe(
+            'https://my-server.com:50000/b1s/v1/Login'
+        );
+    });
+
     it('does not keep a path when the key also fills part of a host', () => {
         const template = 'https://${connectionConfig.domain}/a || https://api.${connectionConfig.domain}.example.com/b';
         expect(() => utils.makeUrl(template, { domain: 'evil.example/' })).toThrow('Invalid URL after interpolation');

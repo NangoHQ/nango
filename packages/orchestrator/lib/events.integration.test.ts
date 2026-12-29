@@ -2,7 +2,6 @@ import { afterAll, afterEach, beforeEach, describe, expect, it, vi } from 'vites
 
 import { getTestDbClient } from '@nangohq/scheduler';
 
-import { envs } from './env.js';
 import { taskEvents, TaskEventsHandler } from './events.js';
 
 import type { Task } from '@nangohq/scheduler';
@@ -142,29 +141,6 @@ describe('TaskEventsHandler', () => {
                 });
                 emitter2.emit(event);
             });
-        });
-    });
-
-    describe('should debounce', () => {
-        it('multiple task created events into a single event', async () => {
-            const delayMs = envs.ORCHESTRATOR_TASK_CREATED_EVENT_DEBOUNCE_MS;
-            const handler = vi.fn();
-            const event = taskEvents.taskCreated(mockActionTask);
-            eventsHandler.on(event, handler);
-
-            for (let i = 0; i < 5; i++) {
-                eventsHandler.onCallbacks['CREATED'](mockActionTask);
-            }
-            // Wait for debounce period to pass
-            await new Promise((resolve) => setTimeout(resolve, delayMs + 1));
-
-            // Call the callback again
-            await new Promise((resolve) => {
-                eventsHandler.onCallbacks['CREATED'](mockActionTask);
-                eventsHandler.on(event, () => resolve(undefined));
-            });
-
-            expect(handler).toHaveBeenCalledTimes(2);
         });
     });
 });

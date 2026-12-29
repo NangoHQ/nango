@@ -2207,7 +2207,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/microsoft-excel-oauth2-cc/syncs/workbooks/e1865d82eb7a15026478d4d3df720fe9a0ec5728963b016ef122e92a3224bab8.cjs",
+                "ts": "templates-zero/microsoft-excel-oauth2-cc/syncs/workbooks/e1865d82eb7a15026478d4d3df720fe9a0ec5728963b016ef122e92a3224bab8.ts"
+            }
         },
         {
             "type": "sync",
@@ -2274,7 +2278,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/microsoft-excel-oauth2-cc/syncs/worksheets/346f9c4000b3956fa5e6aa1d68c49db1137e9d8a9f8e5151e02d4be36b50dca0.cjs",
+                "ts": "templates-zero/microsoft-excel-oauth2-cc/syncs/worksheets/346f9c4000b3956fa5e6aa1d68c49db1137e9d8a9f8e5151e02d4be36b50dca0.ts"
+            }
         }
     ],
     "onEventScripts": {

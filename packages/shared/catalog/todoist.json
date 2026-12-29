@@ -4741,7 +4741,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/todoist/syncs/comments/03b7b93114a0d6d9d9df4a6e0826ed5033df6160e9d9a403b32057be73132701.cjs",
+                "ts": "templates-zero/todoist/syncs/comments/03b7b93114a0d6d9d9df4a6e0826ed5033df6160e9d9a403b32057be73132701.ts"
+            }
         },
         {
             "type": "sync",
@@ -4795,7 +4799,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/todoist/syncs/labels/ccf1412fd366b3d5a2a2c4b8c07df0891623ec519c8e45a1b7aa867103ea2cfc.cjs",
+                "ts": "templates-zero/todoist/syncs/labels/ccf1412fd366b3d5a2a2c4b8c07df0891623ec519c8e45a1b7aa867103ea2cfc.ts"
+            }
         },
         {
             "type": "sync",
@@ -4891,7 +4899,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/todoist/syncs/projects/b6d9b1da230cbf5c287d69fa5cf26bce55d085d9c749e5c56b7a89b6b4696527.cjs",
+                "ts": "templates-zero/todoist/syncs/projects/b6d9b1da230cbf5c287d69fa5cf26bce55d085d9c749e5c56b7a89b6b4696527.ts"
+            }
         },
         {
             "type": "sync",
@@ -4975,7 +4987,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/todoist/syncs/sections/c0100bd7e791b2cff35c441ea7a429c6fd39a8509a3cc347be9f630ca3e31506.cjs",
+                "ts": "templates-zero/todoist/syncs/sections/c0100bd7e791b2cff35c441ea7a429c6fd39a8509a3cc347be9f630ca3e31506.ts"
+            }
         },
         {
             "type": "sync",
@@ -5074,7 +5090,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/todoist/syncs/tasks/acd26caf079c0b93e28faaace4d2e5e9395be7184f3f5348a90621cbad4b5a44.cjs",
+                "ts": "templates-zero/todoist/syncs/tasks/acd26caf079c0b93e28faaace4d2e5e9395be7184f3f5348a90621cbad4b5a44.ts"
+            }
         }
     ],
     "onEventScripts": {

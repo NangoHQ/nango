@@ -225,7 +225,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/adyntel/syncs/sync-domain-keyword-analytics/c7c60f38991e7a152c97ec2dd1c851367db23f0589ed9f470b6d6cbd1b223d4f.cjs",
+                "ts": "templates-zero/adyntel/syncs/sync-domain-keyword-analytics/c7c60f38991e7a152c97ec2dd1c851367db23f0589ed9f470b6d6cbd1b223d4f.ts"
+            }
         },
         {
             "type": "sync",
@@ -352,7 +356,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/adyntel/syncs/sync-google-ads/120fcf24c1541be9d94d2d269375455955a77daf306cdafc290459a866994e94.cjs",
+                "ts": "templates-zero/adyntel/syncs/sync-google-ads/120fcf24c1541be9d94d2d269375455955a77daf306cdafc290459a866994e94.ts"
+            }
         },
         {
             "type": "sync",
@@ -473,7 +481,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/adyntel/syncs/sync-google-shopping-ads/ddb85547d4efb572bd75fc57799171469b41de8f862213ff46215d148b83abe0.cjs",
+                "ts": "templates-zero/adyntel/syncs/sync-google-shopping-ads/ddb85547d4efb572bd75fc57799171469b41de8f862213ff46215d148b83abe0.ts"
+            }
         },
         {
             "type": "sync",
@@ -768,7 +780,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/adyntel/syncs/sync-linkedin-ads/852a0a03ac7b68039e7bc4145df15f4671d3b0f76f90071a9c555e2bf0ecdc3d.cjs",
+                "ts": "templates-zero/adyntel/syncs/sync-linkedin-ads/852a0a03ac7b68039e7bc4145df15f4671d3b0f76f90071a9c555e2bf0ecdc3d.ts"
+            }
         },
         {
             "type": "sync",
@@ -963,7 +979,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/adyntel/syncs/sync-meta-ads/30e563c67f8f32835ba8c5a068c84272373eff002523089fe5318539a68c96ae.cjs",
+                "ts": "templates-zero/adyntel/syncs/sync-meta-ads/30e563c67f8f32835ba8c5a068c84272373eff002523089fe5318539a68c96ae.ts"
+            }
         },
         {
             "type": "sync",
@@ -1269,7 +1289,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/adyntel/syncs/sync-tiktok-ads/9ea2c5e3c66cab976d8cf4414bfaf2664645887ef2f506136ad3d689299bc01e.cjs",
+                "ts": "templates-zero/adyntel/syncs/sync-tiktok-ads/9ea2c5e3c66cab976d8cf4414bfaf2664645887ef2f506136ad3d689299bc01e.ts"
+            }
         }
     ],
     "onEventScripts": {

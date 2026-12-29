@@ -32,7 +32,7 @@ export class ElasticsearchLogsClient implements LogsStorageClient {
     }
 
     async search<TDocument, TAggregations>(params: LogsSearchParams): Promise<LogsSearchResponse<TDocument, TAggregations>> {
-        return (await this.client.search(params)) as LogsSearchResponse<TDocument, TAggregations>;
+        return (await this.client.search(this.serverless ? params : { ...params, ignore_unavailable: true })) as LogsSearchResponse<TDocument, TAggregations>;
     }
 
     async index<TDocument extends LogsDocumentBody>(params: LogsIndexParams<TDocument>): Promise<LogsIndexResult> {

@@ -2841,7 +2841,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/twitter-v2/syncs/liked-tweets/9c6dfcf50416308423b133dcb77688a4938e7e006bf0129861918cab9b66b609.cjs",
+                "ts": "templates-zero/twitter-v2/syncs/liked-tweets/9c6dfcf50416308423b133dcb77688a4938e7e006bf0129861918cab9b66b609.ts"
+            }
         },
         {
             "type": "sync",
@@ -2915,7 +2919,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/twitter-v2/syncs/lists/5f7f904d3f7983842c66f1035fce6c5d384935a1fb52ecef54fe6043e7bee4a5.cjs",
+                "ts": "templates-zero/twitter-v2/syncs/lists/5f7f904d3f7983842c66f1035fce6c5d384935a1fb52ecef54fe6043e7bee4a5.ts"
+            }
         },
         {
             "type": "sync",
@@ -3013,7 +3021,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/twitter-v2/syncs/mentions/2e4b05de2d62e8e56c88a3d9975cc7825ce1f3aca6524891f0e53ad37d2da31c.cjs",
+                "ts": "templates-zero/twitter-v2/syncs/mentions/2e4b05de2d62e8e56c88a3d9975cc7825ce1f3aca6524891f0e53ad37d2da31c.ts"
+            }
         },
         {
             "type": "sync",
@@ -3119,7 +3131,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/twitter-v2/syncs/spaces/0cd1861a769f96856fac612e7b34de3157e2cf1ba8a3891bd0fc764bd002ff45.cjs",
+                "ts": "templates-zero/twitter-v2/syncs/spaces/0cd1861a769f96856fac612e7b34de3157e2cf1ba8a3891bd0fc764bd002ff45.ts"
+            }
         },
         {
             "type": "sync",
@@ -3230,7 +3246,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/twitter-v2/syncs/tweets/47a5add364aab343838fec000d8e445e4ace3b565fd9232e1fe61b0db528b246.cjs",
+                "ts": "templates-zero/twitter-v2/syncs/tweets/47a5add364aab343838fec000d8e445e4ace3b565fd9232e1fe61b0db528b246.ts"
+            }
         },
         {
             "type": "sync",
@@ -3331,7 +3351,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/twitter-v2/syncs/users/4198f918db6f185a61fb123aed83a91bb8a840e02dab7613c70df925de21bf8c.cjs",
+                "ts": "templates-zero/twitter-v2/syncs/users/4198f918db6f185a61fb123aed83a91bb8a840e02dab7613c70df925de21bf8c.ts"
+            }
         }
     ],
     "onEventScripts": {

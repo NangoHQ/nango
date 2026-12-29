@@ -1,0 +1,47 @@
+---
+title: 'Hub Planner - How do I link my account?'
+sidebarTitle: 'Hub Planner'
+---
+
+## Overview
+
+To authenticate with Hub Planner, you need:
+
+1. **API Key** — a Hub Planner API key with the Read Only or Read and Write role.
+
+This guide will show you how to get it.
+
+### Prerequisites
+
+- A Hub Planner (Resource Flow) account where you have Administrator privileges or higher. Only administrators can enable the API and generate keys. You can start with a [14-day free trial](https://signup.hubplanner.com/auth#/signup).
+
+### Step 1: Enable the API
+
+1. Sign in to [Hub Planner](https://signup.hubplanner.com/auth) and click **Settings** in the top navigation.
+2. In the left menu, under **Integrations**, open **Resource Flow API**.
+3. Under **Activate API**, select **Enable API**. API access is off until you do.
+
+<img src="/api-integrations/hub-planner/enable_api.png" alt="Hub Planner Resource Flow API settings with the Enable API option under Activate API"/>
+
+### Step 2: Generate an API key
+
+1. In the **API Key Generator**, choose the role the key needs:
+    - **Read Only**: the integration can only read data.
+    - **Read and Write**: the integration can also create and change data.
+2. Click **Generate Key**.
+
+<img src="/api-integrations/hub-planner/generate_key.png" alt="Hub Planner API Key Generator with the role dropdown and the Generate Key button"/>
+
+3. The new key appears in the table below. Copy the value from its **API Key** column.
+
+<img src="/api-integrations/hub-planner/api_key_created.png" alt="Hub Planner API keys table with the new key in the API Key column"/>
+
+### Step 3: Enter your API key in the Connect UI
+
+1. Open the form where you need to authenticate with Hub Planner.
+2. Paste the key you copied in Step 2 into the **API Key** field.
+3. Submit the form. Nango checks the key with Hub Planner and rejects it if it is wrong.
+
+<img src="/api-integrations/hub-planner/form.png" alt="Hub Planner Connect UI form with the API Key field" style={{maxWidth: "450px" }}/>
+
+You are now connected to Hub Planner.

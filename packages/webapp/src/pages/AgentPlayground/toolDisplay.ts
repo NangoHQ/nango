@@ -64,6 +64,10 @@ export function qualifiedToolName(toolName: string, input: unknown): string {
     return toolName === 'nango_execute' && typeof tool === 'string' ? tool : toolName;
 }
 
+export function callsIntegration(toolName: string, input: unknown): boolean {
+    return toolName === 'nango_proxy' || integrationTool(qualifiedToolName(toolName, input)) !== null;
+}
+
 interface SearchGroup {
     matches?: unknown[];
     related?: unknown[];

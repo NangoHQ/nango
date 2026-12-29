@@ -188,7 +188,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/zuora/syncs/sync-account-subscriptions/2ba2d897a0b37d9bcc9d3314cc8d9011a7ab562cdaa5c76482efd6a41ffd68fb.cjs",
+                "ts": "templates-zero/zuora/syncs/sync-account-subscriptions/2ba2d897a0b37d9bcc9d3314cc8d9011a7ab562cdaa5c76482efd6a41ffd68fb.ts"
+            }
         },
         {
             "type": "sync",
@@ -325,7 +329,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/zuora/syncs/sync-accounts/88286fed988cfdb1c298dfab71e1e3d04736d0520fd4bf9b5889752fd913ca48.cjs",
+                "ts": "templates-zero/zuora/syncs/sync-accounts/88286fed988cfdb1c298dfab71e1e3d04736d0520fd4bf9b5889752fd913ca48.ts"
+            }
         },
         {
             "type": "sync",
@@ -426,7 +434,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/zuora/syncs/sync-billing-documents/9b9386dfcbf9e04b42eb3a3361e6af55e4fa40ea2c713f1e70e6af44f4898dc9.cjs",
+                "ts": "templates-zero/zuora/syncs/sync-billing-documents/9b9386dfcbf9e04b42eb3a3361e6af55e4fa40ea2c713f1e70e6af44f4898dc9.ts"
+            }
         },
         {
             "type": "sync",
@@ -605,7 +617,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/zuora/syncs/sync-contacts/4436e1160be6316c0f14c7eceed49276053724dd318ddad791c2ee1e662da403.cjs",
+                "ts": "templates-zero/zuora/syncs/sync-contacts/4436e1160be6316c0f14c7eceed49276053724dd318ddad791c2ee1e662da403.ts"
+            }
         },
         {
             "type": "sync",
@@ -725,7 +741,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/zuora/syncs/sync-credit-memos/ebb0df6c1b119c18021915da0e787f10ad9b294bd3591a3cb35a45ceb9772ea0.cjs",
+                "ts": "templates-zero/zuora/syncs/sync-credit-memos/ebb0df6c1b119c18021915da0e787f10ad9b294bd3591a3cb35a45ceb9772ea0.ts"
+            }
         },
         {
             "type": "sync",
@@ -843,7 +863,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/zuora/syncs/sync-debit-memos/032d620300c1615d1808abb4a784c3b2977fc8536aec646c25cbe8172d1a7ed7.cjs",
+                "ts": "templates-zero/zuora/syncs/sync-debit-memos/032d620300c1615d1808abb4a784c3b2977fc8536aec646c25cbe8172d1a7ed7.ts"
+            }
         },
         {
             "type": "sync",
@@ -1031,7 +1055,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/zuora/syncs/sync-invoice-items/43a01ea98b981a7a304fe1a220efaf2a9578d03899d106c91fa50947789952b3.cjs",
+                "ts": "templates-zero/zuora/syncs/sync-invoice-items/43a01ea98b981a7a304fe1a220efaf2a9578d03899d106c91fa50947789952b3.ts"
+            }
         },
         {
             "type": "sync",
@@ -1222,7 +1250,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/zuora/syncs/sync-invoices/34049edc8686cddf53456fd5d45ab6887f8dc440a13bc61a5a5336cdb0101054.cjs",
+                "ts": "templates-zero/zuora/syncs/sync-invoices/34049edc8686cddf53456fd5d45ab6887f8dc440a13bc61a5a5336cdb0101054.ts"
+            }
         },
         {
             "type": "sync",
@@ -1329,7 +1361,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/zuora/syncs/sync-orders/477d0e901099be4d35907091a7c231434be4e7b753f44f64d4838bf6fb0a8930.cjs",
+                "ts": "templates-zero/zuora/syncs/sync-orders/477d0e901099be4d35907091a7c231434be4e7b753f44f64d4838bf6fb0a8930.ts"
+            }
         },
         {
             "type": "sync",
@@ -1503,7 +1539,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/zuora/syncs/sync-payment-methods/718bea1d96b4b723d91e1711d44a85aa501cfff222137ccf0fc20f42e44f36d3.cjs",
+                "ts": "templates-zero/zuora/syncs/sync-payment-methods/718bea1d96b4b723d91e1711d44a85aa501cfff222137ccf0fc20f42e44f36d3.ts"
+            }
         },
         {
             "type": "sync",
@@ -1628,7 +1668,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/zuora/syncs/sync-payments/8ad62dc75041263959b0ed6cac3aba2e91f4eeea3fb88f471174b3db60c06280.cjs",
+                "ts": "templates-zero/zuora/syncs/sync-payments/8ad62dc75041263959b0ed6cac3aba2e91f4eeea3fb88f471174b3db60c06280.ts"
+            }
         },
         {
             "type": "sync",
@@ -1779,7 +1823,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/zuora/syncs/sync-product-rate-plan-charge-tiers/dc7654ef2c6645c6234520d643f1f0cd11ba2a96443dbb4155d3c59a7a265993.cjs",
+                "ts": "templates-zero/zuora/syncs/sync-product-rate-plan-charge-tiers/dc7654ef2c6645c6234520d643f1f0cd11ba2a96443dbb4155d3c59a7a265993.ts"
+            }
         },
         {
             "type": "sync",
@@ -1932,7 +1980,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/zuora/syncs/sync-product-rate-plan-charges/94df7f127026e8480201dc74ca16c228d15f0f2481e0cdb9ecf7f3427d9c1007.cjs",
+                "ts": "templates-zero/zuora/syncs/sync-product-rate-plan-charges/94df7f127026e8480201dc74ca16c228d15f0f2481e0cdb9ecf7f3427d9c1007.ts"
+            }
         },
         {
             "type": "sync",
@@ -2071,7 +2123,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/zuora/syncs/sync-product-rate-plans/fb559ef30e5b97b7668fbb47c2a2b1b9d3d8c4946058af536523d6b0fb8689c6.cjs",
+                "ts": "templates-zero/zuora/syncs/sync-product-rate-plans/fb559ef30e5b97b7668fbb47c2a2b1b9d3d8c4946058af536523d6b0fb8689c6.ts"
+            }
         },
         {
             "type": "sync",
@@ -2175,7 +2231,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/zuora/syncs/sync-products/302aab532f55b2978e1742048fab377fc182c3e930ed5f65829cfc9362b19cff.cjs",
+                "ts": "templates-zero/zuora/syncs/sync-products/302aab532f55b2978e1742048fab377fc182c3e930ed5f65829cfc9362b19cff.ts"
+            }
         },
         {
             "type": "sync",
@@ -2367,7 +2427,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/zuora/syncs/sync-rate-plan-charges/d43cdda40b6584bf38a5506cc0a8b41e788d0e9fa100d9217b1107b7a5deade9.cjs",
+                "ts": "templates-zero/zuora/syncs/sync-rate-plan-charges/d43cdda40b6584bf38a5506cc0a8b41e788d0e9fa100d9217b1107b7a5deade9.ts"
+            }
         },
         {
             "type": "sync",
@@ -2484,7 +2548,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/zuora/syncs/sync-rate-plans/700ee11782373914e54f9f43f0483475e7aa72907ad1b46914c9c7372dfce39a.cjs",
+                "ts": "templates-zero/zuora/syncs/sync-rate-plans/700ee11782373914e54f9f43f0483475e7aa72907ad1b46914c9c7372dfce39a.ts"
+            }
         },
         {
             "type": "sync",
@@ -2608,7 +2676,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/zuora/syncs/sync-refunds/5b565e092f2a0e32d741870b7097b2cd0338b9f2ace9042ffa326e1c58b59a88.cjs",
+                "ts": "templates-zero/zuora/syncs/sync-refunds/5b565e092f2a0e32d741870b7097b2cd0338b9f2ace9042ffa326e1c58b59a88.ts"
+            }
         },
         {
             "type": "sync",
@@ -2817,7 +2889,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/zuora/syncs/sync-subscriptions/ab0b6a7ed45a849e9c73c02ecaa835eb28687afddfe2294ffeaae5bdcce5e20a.cjs",
+                "ts": "templates-zero/zuora/syncs/sync-subscriptions/ab0b6a7ed45a849e9c73c02ecaa835eb28687afddfe2294ffeaae5bdcce5e20a.ts"
+            }
         },
         {
             "type": "sync",
@@ -3000,7 +3076,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/zuora/syncs/sync-usage-records/3fd17cd0f8b5d01ad367ca27a47540098d98ca8c2952748bcabc61f3f64ca848.cjs",
+                "ts": "templates-zero/zuora/syncs/sync-usage-records/3fd17cd0f8b5d01ad367ca27a47540098d98ca8c2952748bcabc61f3f64ca848.ts"
+            }
         }
     ],
     "onEventScripts": {

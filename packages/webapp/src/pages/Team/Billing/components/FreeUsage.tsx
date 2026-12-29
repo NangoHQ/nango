@@ -18,7 +18,7 @@ import type { UsageMetric } from '@nangohq/types';
  * month stepper in the table header drives the whole table (every row's used/% and the drill-in
  * charts): the live gauge for the current month, that month's usage for past months.
  */
-export const FreeUsage: React.FC<{ metrics: readonly UsageMetric[] }> = ({ metrics }) => {
+export const FreeUsage: React.FC<{ metrics: readonly UsageMetric[]; isNewMetric: (metric: UsageMetric) => boolean }> = ({ metrics, isNewMetric }) => {
     const env = useStore((state) => state.env);
     const { selectedMonth, isCurrentMonth } = useSelectedMonth();
 
@@ -53,6 +53,7 @@ export const FreeUsage: React.FC<{ metrics: readonly UsageMetric[] }> = ({ metri
         return {
             metric,
             label: USAGE_METRIC_LABELS[metric],
+            isNew: isNewMetric(metric),
             usage: used,
             limit: cap?.limit ?? null,
             capsLoading: isCurrentMonth ? capsLoading : isLoading,

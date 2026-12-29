@@ -9,6 +9,7 @@ import { Err, Ok, retry } from '@nangohq/utils';
 import { route } from '../cloud/routes/v1/telemetry/postUploads.js';
 import { TELEMETRY_UPLOAD_MAX_ROWS, TELEMETRY_UPLOAD_MAX_UNCOMPRESSED_BYTES } from '../cloud/uploads/constants.js';
 import { DAY_SETTLE_MINUTES } from './constants.js';
+import { managedVersion } from './identity.js';
 import { mintInstallationToken } from './token.js';
 
 import type { TelemetryUploadHeader, TelemetryUploadRow } from '../cloud/uploads/reader.js';
@@ -111,7 +112,8 @@ async function sendPage(
             installation_id: config.installationId,
             metric,
             from: from.toISOString(),
-            to: to.toISOString()
+            to: to.toISOString(),
+            managed_version: managedVersion()
         };
         const body = await deflate([JSON.stringify(header), ...lines].join('\n'));
 

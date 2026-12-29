@@ -1,0 +1,46 @@
+---
+title: 'Fly.io - How do I link my account?'
+sidebarTitle: 'Fly.io'
+---
+
+## Overview
+
+To authenticate with Fly.io, you need:
+
+1. **Access Token** - A Fly.io token that lets Nango call the Machines API on behalf of your organization or app.
+
+This guide will show you how to create one.
+
+### Prerequisites
+
+- A Fly.io account. Every new account starts on the Free plan; you can [sign up](https://fly.io/app/sign-up) with email or Google.
+
+### Step 1: Create an access token
+
+Use an organization token, or an app-scoped deploy token, which is limited to one app.
+
+1. Sign in to the [Fly.io dashboard](https://fly.io/dashboard), pick your organization from the **Organization** dropdown at the top of the sidebar, and click **Tokens** under **Organization**.
+
+<img src="/api-integrations/fly/org_tokens_nav.png" alt="Tokens page under Organization in the Fly.io dashboard sidebar"/>
+
+2. Enter a **Token name** (for example, `nango`). **Expires after** is optional (for example, `48h`); leave it empty for a token that does not expire. Click **Create Organization Token**.
+
+<img src="/api-integrations/fly/create_org_token.png" alt="Organization Tokens form with a token name and the Create Organization Token button"/>
+
+3. In the **Token Generated** dialog, click the copy button. Keep the whole token, including the `FlyV1 ` prefix. It is shown only once.
+
+<img src="/api-integrations/fly/org_token_created.png" alt="Token Generated dialog with the copy button for the new Fly.io token"/>
+
+<Tip>
+With flyctl, run `fly tokens create org --name "nango"` for an organization token, or `fly tokens create deploy --name "nango"` in an app's directory for a deploy token limited to that app. You can also create a deploy token from the app's **Tokens** page in the dashboard.
+</Tip>
+
+### Step 2: Enter your access token in the Connect UI
+
+1. Open the form where you need to authenticate with Fly.io.
+2. Paste the whole token, including `FlyV1 `, in the **Access Token** field.
+3. Submit the form, and you should be successfully authenticated.
+
+<img src="/api-integrations/fly/form.png" alt="Fly.io connection form in Nango's Connect UI" style={{maxWidth: "450px" }}/>
+
+You are now connected to Fly.io.

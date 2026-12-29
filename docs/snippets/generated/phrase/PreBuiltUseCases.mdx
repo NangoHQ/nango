@@ -1,3 +1,87 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-accounts` | A replicated collection of accessible accounts with requesting-user roles and subscription flags where available. | [Sync](/guides/syncs/sync-functions) |
+| `sync-comments` | Comment records for a configured translation key and optional branch, including author and locale previews. | [Sync](/guides/syncs/sync-functions) |
+| `sync-job-locales` | A project-scoped dataset of job target-locale associations, role assignments, annotations and completion status. | [Sync](/guides/syncs/sync-functions) |
+| `sync-jobs` | A project-scoped dataset of translation jobs with lifecycle, deadlines, workflow locks, owner and locale references, key membership and annotations. | [Sync](/guides/syncs/sync-functions) |
+| `sync-keys` | A project-scoped dataset of translation keys, translator context, tags, pluralization, custom metadata and export settings. | [Sync](/guides/syncs/sync-functions) |
+| `sync-locales` | Make locale configuration records available for a selected project and optional branch. | [Sync](/guides/syncs/sync-functions) |
+| `sync-members` | Make active account membership and explicit resource-access records available for one account. Empty access lists can defer to role defaults. | [Sync](/guides/syncs/sync-functions) |
+| `sync-projects` | Make accessible project identities, account and space references, formats, and modification instants available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-term-bases` | Term bases for a configured account, with project/space assignments and provider-reported term counts. | [Sync](/guides/syncs/sync-functions) |
+| `sync-terms` | Terms in a configured account term base, with usage descriptions, matching settings, and embedded translations. | [Sync](/guides/syncs/sync-functions) |
+| `sync-translations` | Make translation text, plural forms, key and locale context, links, and workflow state available for a selected project and optional branch. | [Sync](/guides/syncs/sync-functions) |
+| `sync-uploads` | Make a project's upload records available as a dataset, including processing states, display-only failure explanations, users, tags, and import summaries. Optionally scope the dataset to an explicitly selected branch. | [Sync](/guides/syncs/sync-functions) |
+| `add-key-to-job` | Associate one existing translation key with an existing job. | [Tool](/guides/tools/customize-tools) |
+| `add-locale-to-job` | Add an existing project locale as a job target and optionally assign translators, reviewers and teams. | [Tool](/guides/tools/customize-tools) |
+| `batch-add-keys-to-job` | Associate up to 100 existing translation keys with one job using its native multi-key action. | [Tool](/guides/tools/customize-tools) |
+| `complete-job` | Mark a translation job as completed through its workflow action. | [Tool](/guides/tools/customize-tools) |
+| `complete-job-locale` | Mark one job target-locale association as completed. | [Tool](/guides/tools/customize-tools) |
+| `copy-project` | Create a new project by cloning an existing project's locales, keys, translations, and settings. Copying content continues asynchronously after the project is created. | [Tool](/guides/tools/customize-tools) |
+| `create-branch` | Create a branch and return its initial record without waiting for asynchronous project provisioning. Requires Branching on the account. | [Tool](/guides/tools/customize-tools) |
+| `create-comment` | Create a comment on a translation key, optionally scoped to locales and a branch. | [Tool](/guides/tools/customize-tools) |
+| `create-job` | Create a translation job with selected keys, locales or a job template, deadlines, and optional machine translation. | [Tool](/guides/tools/customize-tools) |
+| `create-key` | Create a translation key with context, tags, pluralization and format settings, optionally creating default-locale translation content. | [Tool](/guides/tools/customize-tools) |
+| `create-locale` | Create a project locale with source, fallback, verification, and Language AI configuration. | [Tool](/guides/tools/customize-tools) |
+| `create-locale-download` | Create an asynchronous locale-file preparation request with caller-selected format, filtering and fallback options. Returns its status without waiting for the file to finish. | [Tool](/guides/tools/customize-tools) |
+| `create-project` | Create a project with optional workflow, machine-translation, Autopilot, branching, terminology, and image configuration. | [Tool](/guides/tools/customize-tools) |
+| `create-tag` | Create a standalone tag in a project and optional branch; this does not tag any keys. | [Tool](/guides/tools/customize-tools) |
+| `create-term` | Create a term in a term base with optional usage description, translatability and case sensitivity. | [Tool](/guides/tools/customize-tools) |
+| `create-term-base` | Create an account term base, optionally assigning it to projects and spaces. | [Tool](/guides/tools/customize-tools) |
+| `create-translation` | Create translation text for a key, locale, and optional plural form, with verification and automation controls. | [Tool](/guides/tools/customize-tools) |
+| `delete-branch` | Delete an existing project branch. Open jobs, open translation orders, or incompatible branch states can prevent deletion; restoration is not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-comment` | Delete an existing key comment. Restoration and the effect on replies are not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-job` | Delete an existing translation job. Recovery and effects on associated key tags or translations are not established. | [Tool](/guides/tools/customize-tools) |
+| `delete-key` | Delete an existing translation key. Associated translation, membership and recovery effects require provider validation. | [Tool](/guides/tools/customize-tools) |
+| `delete-locale` | Delete an existing locale in a project and optional branch context. | [Tool](/guides/tools/customize-tools) |
+| `delete-project` | Delete an existing project, also removing its associated repository syncs and OTA distributions. | [Tool](/guides/tools/customize-tools) |
+| `delete-tag` | Delete a tag resource from a project and optional branch. | [Tool](/guides/tools/customize-tools) |
+| `delete-term` | Delete one term from its term base. Restoration and translation-cascade details are not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-term-base` | Delete an account term base rather than just unassigning it from projects or spaces. Recovery and term-cascade details are not documented. | [Tool](/guides/tools/customize-tools) |
+| `download-locale` | Download a locale file in a chosen format and encoding, with key selection, workflow, and fallback options. | [Tool](/guides/tools/customize-tools) |
+| `get-account` | Get an account, including the connected user's roles and subscription flags when supplied. | [Tool](/guides/tools/customize-tools) |
+| `get-branch` | Get one project's branch and its current lifecycle state. Requires Branching on the account. | [Tool](/guides/tools/customize-tools) |
+| `get-comment` | Get one comment on a translation key, optionally in a selected branch. | [Tool](/guides/tools/customize-tools) |
+| `get-job` | Get a translation job's details, including its keys, owner, locales, workflow lock, and annotations. | [Tool](/guides/tools/customize-tools) |
+| `get-job-locale` | Get one job target-locale association and its assignments, annotations and completion status. | [Tool](/guides/tools/customize-tools) |
+| `get-key` | Get a translation key's metadata, pluralization and export settings. | [Tool](/guides/tools/customize-tools) |
+| `get-locale` | Get a locale's configuration, plural rules, and available progress statistics. | [Tool](/guides/tools/customize-tools) |
+| `get-locale-download` | Get current status and, when ready, the temporary file URL for an asynchronous locale download. | [Tool](/guides/tools/customize-tools) |
+| `get-member` | Get an account member's role, permissions, and explicit team, space, project, and locale access. Requires team-management authority. | [Tool](/guides/tools/customize-tools) |
+| `get-project` | Get a project's identity and configuration, including branching and translation workflow settings. | [Tool](/guides/tools/customize-tools) |
+| `get-tag` | Get one tag and its available per-locale translation progress counts. | [Tool](/guides/tools/customize-tools) |
+| `get-term` | Get one term in a term base, including its usage settings and stored translations. | [Tool](/guides/tools/customize-tools) |
+| `get-term-base` | Get a term base with its project and space assignments and provider-reported term count. | [Tool](/guides/tools/customize-tools) |
+| `get-translation` | Get one translation's text, key and locale context, workflow state, author preview, and word count. | [Tool](/guides/tools/customize-tools) |
+| `get-upload` | Get a language-file upload's current processing state, failure explanation, and import summary. | [Tool](/guides/tools/customize-tools) |
+| `import-language-file` | Submit a language file for asynchronous import into a project, with controls for translations, keys, metadata, tagging, review, and automation. Returns the accepted upload, not a guarantee that processing succeeded. | [Tool](/guides/tools/customize-tools) |
+| `list-accounts` | List one page of accounts accessible to the connected user. | [Tool](/guides/tools/customize-tools) |
+| `list-branches` | List one page of branches in a project. The account must have Branching enabled. | [Tool](/guides/tools/customize-tools) |
+| `list-comments` | List one page of comments on a key, optionally matching message text, locales, and read status. | [Tool](/guides/tools/customize-tools) |
+| `list-job-locales` | List one page of a job's target locales, assignments, annotations and completion status. | [Tool](/guides/tools/customize-tools) |
+| `list-jobs` | List one page of a project's translation jobs, optionally filtered by assignment, lifecycle state, key, or update time. | [Tool](/guides/tools/customize-tools) |
+| `list-keys` | List one page of a project's translation keys with optional ordering. | [Tool](/guides/tools/customize-tools) |
+| `list-locales` | List one page of locales in a project and branch, optionally filtering by a locale-name prefix. | [Tool](/guides/tools/customize-tools) |
+| `list-members` | List one page of active account members and their roles, permissions, and explicit resource access. Requires team-management authority. | [Tool](/guides/tools/customize-tools) |
+| `list-projects` | List one page of projects accessible to the current user, optionally restricted by account, name, or favorites. | [Tool](/guides/tools/customize-tools) |
+| `list-tags` | List one page of project tags, optionally selecting user or system tags and filtering by name. | [Tool](/guides/tools/customize-tools) |
+| `list-term-bases` | List one page of accessible term bases in an account, including assignments and term counts. | [Tool](/guides/tools/customize-tools) |
+| `list-terms` | List one page of terms in an account term base, including their stored translations. | [Tool](/guides/tools/customize-tools) |
+| `list-translations` | List one page of project translations, optionally scoped to a key or locale and filtered by a translation search query. | [Tool](/guides/tools/customize-tools) |
+| `list-uploads` | List one page of a project's language-file uploads, including processing states and import summaries. | [Tool](/guides/tools/customize-tools) |
+| `merge-branch` | Start an asynchronous merge of a branch into its base, with an explicit conflict-resolution choice. Returns submission acknowledgment, not merge completion. | [Tool](/guides/tools/customize-tools) |
+| `review-translation` | Mark an existing translation as reviewed without replacing its content. | [Tool](/guides/tools/customize-tools) |
+| `search-keys` | Find one page of translation keys by name pattern, exact names, IDs, tags, uploads, job membership, translation state or update range. | [Tool](/guides/tools/customize-tools) |
+| `start-job` | Start an existing draft translation job. | [Tool](/guides/tools/customize-tools) |
+| `update-comment` | Replace the message text of an existing key comment while preserving its identity and locale assignments. | [Tool](/guides/tools/customize-tools) |
+| `update-job` | Partially update a job's instructions, deadlines, target locales, name, ticket link, or machine-translation request. | [Tool](/guides/tools/customize-tools) |
+| `update-job-locale` | Partially update a job target locale's translator, reviewer and team assignments, or its target locale selection. | [Tool](/guides/tools/customize-tools) |
+| `update-key` | Partially update a translation key's name, translator context, tags, metadata, pluralization or format settings, including legacy screenshot replacement or removal. | [Tool](/guides/tools/customize-tools) |
+| `update-locale` | Partially update locale identity, default status, source and fallback settings, Language AI profile, and verification behavior. | [Tool](/guides/tools/customize-tools) |
+| `update-project` | Partially update a project's identity, image, workflow, terminology references, branching, and translation automation settings. | [Tool](/guides/tools/customize-tools) |
+| `update-term` | Partially update a term's text and usage settings. Omitted fields remain unchanged; null or empty description clears it. | [Tool](/guides/tools/customize-tools) |
+| `update-term-base` | Partially update a term base's name or replace its project and space assignment lists. Omitted fields remain unchanged. | [Tool](/guides/tools/customize-tools) |
+| `update-translation` | Partially update translation text, plural form, exclusion, verification, review, or automation controls. | [Tool](/guides/tools/customize-tools) |
+| `verify-translation` | Verify an existing translation through Phrase's explicit verification action without replacing its content. | [Tool](/guides/tools/customize-tools) |

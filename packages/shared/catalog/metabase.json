@@ -370,7 +370,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/metabase/syncs/users/15c9c842c5a6a95183ce8018f06291b6a3f14b633be668f91d4706c6d982592c.cjs",
+                "ts": "templates-zero/metabase/syncs/users/15c9c842c5a6a95183ce8018f06291b6a3f14b633be668f91d4706c6d982592c.ts"
+            }
         }
     ],
     "onEventScripts": {

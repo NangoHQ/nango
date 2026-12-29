@@ -76,7 +76,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/cleverreach/syncs/sync-attributes/671dc6e98f83e200eeb3411077183110b4587f0123d23f00710c724f36d811f8.cjs",
+                "ts": "templates-zero/cleverreach/syncs/sync-attributes/671dc6e98f83e200eeb3411077183110b4587f0123d23f00710c724f36d811f8.ts"
+            }
         },
         {
             "type": "sync",
@@ -152,7 +156,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/cleverreach/syncs/sync-client-users/5bc3f840e162ced07d1db12f76e20f5e89f94db8420afdc28f41acd69851adc4.cjs",
+                "ts": "templates-zero/cleverreach/syncs/sync-client-users/5bc3f840e162ced07d1db12f76e20f5e89f94db8420afdc28f41acd69851adc4.ts"
+            }
         },
         {
             "type": "sync",
@@ -205,7 +213,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/cleverreach/syncs/sync-clients/df946219f520a584d91f86ac81c642aa52c2d861c826fc33e3959f556aa0c6bc.cjs",
+                "ts": "templates-zero/cleverreach/syncs/sync-clients/df946219f520a584d91f86ac81c642aa52c2d861c826fc33e3959f556aa0c6bc.ts"
+            }
         },
         {
             "type": "sync",
@@ -258,7 +270,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/cleverreach/syncs/sync-forms/a96e9229658cce1584e749e2379a17bb82245098af4affae8ac74d61832e4701.cjs",
+                "ts": "templates-zero/cleverreach/syncs/sync-forms/a96e9229658cce1584e749e2379a17bb82245098af4affae8ac74d61832e4701.ts"
+            }
         },
         {
             "type": "sync",
@@ -332,7 +348,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/cleverreach/syncs/sync-group-attributes/6b5d2623a4d62fea71858224e6a49b95f7eb7d20aaadf41b77487fef37fa7bc9.cjs",
+                "ts": "templates-zero/cleverreach/syncs/sync-group-attributes/6b5d2623a4d62fea71858224e6a49b95f7eb7d20aaadf41b77487fef37fa7bc9.ts"
+            }
         },
         {
             "type": "sync",
@@ -433,7 +453,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/cleverreach/syncs/sync-group-filters/38b4d0c2e73a29a572c3d18eb6b295ef3af2851c50d84e9f111c5c1677c596a7.cjs",
+                "ts": "templates-zero/cleverreach/syncs/sync-group-filters/38b4d0c2e73a29a572c3d18eb6b295ef3af2851c50d84e9f111c5c1677c596a7.ts"
+            }
         },
         {
             "type": "sync",
@@ -591,7 +615,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/cleverreach/syncs/sync-group-receivers/0edba85f339c29ee9e7b5b3fe9d7012c55622d663189242a4cb07ccb551b1845.cjs",
+                "ts": "templates-zero/cleverreach/syncs/sync-group-receivers/0edba85f339c29ee9e7b5b3fe9d7012c55622d663189242a4cb07ccb551b1845.ts"
+            }
         },
         {
             "type": "sync",
@@ -648,7 +676,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/cleverreach/syncs/sync-groups/905a65fa84a11622f39d72b4048df653223e73951e8c0c7b3450af0951e27777.cjs",
+                "ts": "templates-zero/cleverreach/syncs/sync-groups/905a65fa84a11622f39d72b4048df653223e73951e8c0c7b3450af0951e27777.ts"
+            }
         },
         {
             "type": "sync",
@@ -691,7 +723,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/cleverreach/syncs/sync-mailing-categories/c4acb428bad70ac9ff81132314c84f4e96740b3785bd361d7287a8f657bc1fde.cjs",
+                "ts": "templates-zero/cleverreach/syncs/sync-mailing-categories/c4acb428bad70ac9ff81132314c84f4e96740b3785bd361d7287a8f657bc1fde.ts"
+            }
         },
         {
             "type": "sync",
@@ -762,7 +798,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/cleverreach/syncs/sync-mailing-templates/a0c109be5e16f1ac6b19fe53e07e4c3f702bde32d93f4a274d18c628150b7aa5.cjs",
+                "ts": "templates-zero/cleverreach/syncs/sync-mailing-templates/a0c109be5e16f1ac6b19fe53e07e4c3f702bde32d93f4a274d18c628150b7aa5.ts"
+            }
         },
         {
             "type": "sync",
@@ -843,7 +883,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/cleverreach/syncs/sync-mailings/1ebafb74316b55a2d3b21c8698e2a31b41c82f0380fe451ea02c5fca323795c5.cjs",
+                "ts": "templates-zero/cleverreach/syncs/sync-mailings/1ebafb74316b55a2d3b21c8698e2a31b41c82f0380fe451ea02c5fca323795c5.ts"
+            }
         },
         {
             "type": "sync",
@@ -904,7 +948,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/cleverreach/syncs/sync-my-content-items/f56733e6919d7beacd0f13437aeee3ea9d77c6c5b571f031d0fd3308461f5c48.cjs",
+                "ts": "templates-zero/cleverreach/syncs/sync-my-content-items/f56733e6919d7beacd0f13437aeee3ea9d77c6c5b571f031d0fd3308461f5c48.ts"
+            }
         },
         {
             "type": "sync",
@@ -995,7 +1043,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/cleverreach/syncs/sync-receiver-events/b20b77583b25cf1768bccad03f49e7858a1ca9d03a077c127ea5fed7d1adf4ab.cjs",
+                "ts": "templates-zero/cleverreach/syncs/sync-receiver-events/b20b77583b25cf1768bccad03f49e7858a1ca9d03a077c127ea5fed7d1adf4ab.ts"
+            }
         },
         {
             "type": "sync",
@@ -1115,7 +1167,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/cleverreach/syncs/sync-receiver-order-items/5e58fb05296528e638fb10b417a4485ce214a17b527557e1018217e52812284c.cjs",
+                "ts": "templates-zero/cleverreach/syncs/sync-receiver-order-items/5e58fb05296528e638fb10b417a4485ce214a17b527557e1018217e52812284c.ts"
+            }
         },
         {
             "type": "sync",
@@ -1212,7 +1268,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/cleverreach/syncs/sync-receivers/23ac8612c45393c6f03113ebf4c9b7cef5e41983b2f6826d70cca64393ab3d0b.cjs",
+                "ts": "templates-zero/cleverreach/syncs/sync-receivers/23ac8612c45393c6f03113ebf4c9b7cef5e41983b2f6826d70cca64393ab3d0b.ts"
+            }
         },
         {
             "type": "sync",
@@ -1269,7 +1329,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/cleverreach/syncs/sync-supertags/8b799d34ec79c3f44215b9879b57ce05e7418e5e8729ffb52074d95be1e42964.cjs",
+                "ts": "templates-zero/cleverreach/syncs/sync-supertags/8b799d34ec79c3f44215b9879b57ce05e7418e5e8729ffb52074d95be1e42964.ts"
+            }
         },
         {
             "type": "sync",
@@ -1328,7 +1392,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/cleverreach/syncs/sync-tags/6da2831cd46d40b23c48c5d9db34f2b62e2c0e7db1273fa164c6782a09e341df.cjs",
+                "ts": "templates-zero/cleverreach/syncs/sync-tags/6da2831cd46d40b23c48c5d9db34f2b62e2c0e7db1273fa164c6782a09e341df.ts"
+            }
         }
     ],
     "onEventScripts": {

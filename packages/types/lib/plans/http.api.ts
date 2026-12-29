@@ -5,7 +5,9 @@ import type { MetricUsageSummary, UsageMetric } from '../usage/index.js';
 import type { ReplaceInObject } from '../utils.js';
 import type { DBPlan } from './db.js';
 
-export type ApiPlan = ReplaceInObject<DBPlan, Date, string>;
+export type ApiPlan = ReplaceInObject<DBPlan, Date, string> & {
+    is_on_new_pricing: boolean;
+};
 
 export interface PlanDefinition {
     /**

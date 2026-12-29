@@ -52,48 +52,48 @@ const handler = (scheduler: Scheduler, eventEmitter: EventEmitter) => {
         const longPollingTimeoutMs = 10_000;
         const deadline = Date.now() + longPollingTimeoutMs;
         const taskCreatedEventId = taskEvents.taskCreated(groupKeyPattern);
-        const cleanupAndRespond = (respond: (res: EndpointResponse<PostDequeue>) => void) => {
-            if (timeout) {
-                clearTimeout(timeout);
-            }
-            if (onTaskCreated) {
-                eventEmitter.removeListener(taskCreatedEventId, onTaskCreated);
-            }
-            if (!res.writableEnded) {
-                respond(res);
-            }
-        };
+        const canRespond = () => !res.destroyed && !res.writableEnded;
+        let wakeup: PromiseWithResolvers<undefined> | undefined;
+        const onWakeup = () => wakeup?.resolve(undefined);
 
-        const armTimeout = () => setTimeout(() => cleanupAndRespond((res) => res.status(200).send([])), Math.max(0, deadline - Date.now()));
+        if (longPolling) {
+            eventEmitter.on(taskCreatedEventId, onWakeup);
+            res.once('close', onWakeup);
+        }
 
-        const onTaskCreated = (): void => {
-            clearTimeout(timeout); // stop the timeout from firing while dequeue is in flight
-            void (async () => {
+        try {
+            do {
+                wakeup = longPolling ? Promise.withResolvers<undefined>() : undefined;
                 const getTasks = await scheduler.dequeue({ groupKeyPattern, limit });
-                if (getTasks.isErr()) {
-                    cleanupAndRespond((res) => res.status(500).json({ error: { code: 'dequeue_failed', message: getTasks.error.message } }));
-                } else if (getTasks.value.length > 0) {
-                    cleanupAndRespond((res) => res.status(200).json(getTasks.value));
-                } else {
-                    // no tasks were dequeued, re-arm the timeout and wait for next event
-                    timeout = armTimeout();
-                    eventEmitter.once(taskCreatedEventId, onTaskCreated);
+                if (!canRespond()) {
+                    return;
                 }
-            })();
-        };
-        let timeout = armTimeout();
+                if (getTasks.isErr()) {
+                    res.status(500).json({ error: { code: 'dequeue_failed', message: getTasks.error.message } });
+                    return;
+                }
+                if (getTasks.value.length > 0 || !wakeup) {
+                    res.status(200).json(getTasks.value);
+                    return;
+                }
 
-        const getTasks = await scheduler.dequeue({ groupKeyPattern, limit });
-        if (getTasks.isErr()) {
-            cleanupAndRespond((res) => res.status(500).json({ error: { code: 'dequeue_failed', message: getTasks.error.message } }));
-            return;
+                const remaining = deadline - Date.now();
+                if (remaining <= 0) {
+                    break;
+                }
+                const timeout = setTimeout(onWakeup, remaining);
+                await wakeup.promise;
+                clearTimeout(timeout);
+            } while (canRespond() && Date.now() < deadline);
+
+            if (canRespond()) {
+                res.status(200).send([]);
+            }
+        } finally {
+            if (longPolling) {
+                eventEmitter.removeListener(taskCreatedEventId, onWakeup);
+                res.removeListener('close', onWakeup);
+            }
         }
-        if (longPolling && getTasks.value.length === 0) {
-            eventEmitter.once(taskCreatedEventId, onTaskCreated);
-            await new Promise((resolve) => resolve(timeout));
-        } else {
-            cleanupAndRespond((res) => res.status(200).json(getTasks.value));
-        }
-        return;
     };
 };

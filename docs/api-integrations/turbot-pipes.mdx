@@ -1,0 +1,77 @@
+---
+title: 'Turbot Pipes'
+sidebarTitle: 'Turbot Pipes'
+description: 'Integrate your application with the Turbot Pipes API'
+---
+
+## 🚀 Quickstart
+
+Connect to Turbot Pipes with Nango and see data flow in 2 minutes.
+
+<Steps>
+    <Step id="create-integration" title="Create the integration">
+    In Nango ([free signup](https://app.nango.dev)), go to **Integrations** -> _Configure New Integration_ -> _Turbot Pipes_.
+    </Step>
+    <Step id="authorize-turbot-pipes" title="Authorize Turbot Pipes">
+    Go to **Connections** -> _Add Test Connection_ -> _Authorize_, then enter your Turbot Pipes API token. Later, you'll let your users do the same directly from your app.
+    </Step>
+    <Step id="call-turbot-pipes-api" title="Call the Turbot Pipes API">
+    Let's make your first request to the Turbot Pipes API to get the user or service account that owns the token. Replace the placeholders below with your [Environment API key](/reference/backend/http-api/api-keys), integration ID, and connection ID:
+    <Tabs>
+        <Tab title="cURL">
+
+            ```bash
+            curl "https://api.nango.dev/proxy/v0/actor" \
+              -H "Authorization: Bearer <NANGO-API-KEY>" \
+              -H "Provider-Config-Key: <INTEGRATION-ID>" \
+              -H "Connection-Id: <CONNECTION-ID>"
+            ```
+
+        </Tab>
+
+        <Tab title="Node">
+
+        Install Nango's backend SDK with `npm i @nangohq/node`. Then run:
+
+        ```typescript
+        import { Nango } from '@nangohq/node';
+
+        const nango = new Nango({ apiKey: '<NANGO-API-KEY>' });
+
+        const res = await nango.get({
+            endpoint: '/v0/actor',
+            providerConfigKey: '<INTEGRATION-ID>',
+            connectionId: '<CONNECTION-ID>'
+        });
+
+        console.log(res.data);
+        ```
+        </Tab>
+    </Tabs>
+
+    Or fetch credentials with the [Node SDK](/reference/backend/backend-sdk/node#get-a-connection-with-credentials) or [API](/reference/backend/http-api/connections/get).
+
+    ✅ You're connected! Check the **Logs** tab in Nango to inspect requests.
+    </Step>
+
+    <Step id="implement-in-app" title="Implement Nango in your app">
+        Follow our [quickstart](/getting-started/quickstart) to integrate Nango in your app.
+    </Step>
+</Steps>
+
+## 📚 Turbot Pipes integration guides
+
+- [How do I link my account?](/api-integrations/turbot-pipes/connect)  
+Create an API token to connect your Turbot Pipes account.
+
+Official docs: [Turbot Pipes API reference](https://turbot.com/pipes/docs/reference/api)
+
+## 🧩 Pre-built syncs & tools for Turbot Pipes
+
+Explore Nango-provided tools in your dashboard. Extend and customize them to fit your needs.
+
+import PreBuiltUseCases from "/snippets/generated/turbot-pipes/PreBuiltUseCases.mdx"
+
+<PreBuiltUseCases />
+
+---

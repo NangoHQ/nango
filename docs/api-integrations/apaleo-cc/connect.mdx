@@ -1,0 +1,42 @@
+---
+title: 'Apaleo (Client Credentials) - How do I link my account?'
+sidebarTitle: 'Apaleo (Client Credentials)'
+---
+
+## Overview
+
+To authenticate with Apaleo using client credentials, you need:
+
+1. **Client ID** and **Client Secret** — the credentials of a custom app registered in your Apaleo account.
+
+This guide will show you how to get them.
+
+### Prerequisites
+
+- An Apaleo account and a user with administration privileges. Only administrators can register apps.
+
+### Step 1: Create a custom app
+
+1. Log in to the [Apaleo Dashboard](https://app.apaleo.com/dashboard).
+2. Go to **Apps** and click **Connected apps**.
+3. Click **Add a new app**, then select **Add custom app**.
+4. Fill in the **New custom app** page:
+    - **Client code**: 3 to 30 letters, numbers and underscores. It becomes part of your Client ID.
+    - **Client name**: a readable name shown to administrators in the connected apps list.
+    - **Personally identifiable information (PII)**: pick the most restrictive option your integration can work with.
+    - **Client access**: choose **Fine-grained client** (recommended) or **Scope client**, then select the permissions or scopes your integration needs. Fine-grained clients also choose which properties the app can access.
+5. Save the app, then copy the **Client ID** and **Client Secret**.
+
+<Note>
+The PII option and the client access type can't be changed after the app is created. To change them, create a new app.
+</Note>
+
+### Step 2: Enter your credentials in the Connect UI
+
+1. Open the form where you need to authenticate with Apaleo.
+2. Enter your **Client ID** and **Client Secret**.
+3. Submit the form. Nango requests an access token from Apaleo with these credentials, so wrong credentials are rejected.
+
+<img src="/api-integrations/apaleo-cc/form.png" alt="Nango Connect UI form with Client ID and Client Secret fields" style={{maxWidth: "450px" }}/>
+
+You are now connected to Apaleo.

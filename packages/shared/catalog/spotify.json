@@ -4860,7 +4860,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/spotify/syncs/albums/132fba24a7efbf666e4c2998b2a55258153dbc1f349c4b4d797fd19afff2bcfe.cjs",
+                "ts": "templates-zero/spotify/syncs/albums/132fba24a7efbf666e4c2998b2a55258153dbc1f349c4b4d797fd19afff2bcfe.ts"
+            }
         },
         {
             "type": "sync",
@@ -4955,7 +4959,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/spotify/syncs/artists/0c96d42542bf1ba3d3ee2cab4dd80aaac8b188fe632fbcb07f044ffbae3b5b01.cjs",
+                "ts": "templates-zero/spotify/syncs/artists/0c96d42542bf1ba3d3ee2cab4dd80aaac8b188fe632fbcb07f044ffbae3b5b01.ts"
+            }
         },
         {
             "type": "sync",
@@ -5085,7 +5093,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/spotify/syncs/playlist-tracks/12841bcaff9afdd5af28c9bd557370b0d4599d3ad46b9a97bf35dc552b21f467.cjs",
+                "ts": "templates-zero/spotify/syncs/playlist-tracks/12841bcaff9afdd5af28c9bd557370b0d4599d3ad46b9a97bf35dc552b21f467.ts"
+            }
         },
         {
             "type": "sync",
@@ -5205,7 +5217,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/spotify/syncs/playlists/e02668321869b5981c303088a079a3f6cdd2d7c498088561272d11b5e27b5017.cjs",
+                "ts": "templates-zero/spotify/syncs/playlists/e02668321869b5981c303088a079a3f6cdd2d7c498088561272d11b5e27b5017.ts"
+            }
         },
         {
             "type": "sync",
@@ -5306,7 +5322,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/spotify/syncs/recently-played/564811fd5e5b590d7ed783e6c794f3c7f7946563b064439bf759ff42794f8edd.cjs",
+                "ts": "templates-zero/spotify/syncs/recently-played/564811fd5e5b590d7ed783e6c794f3c7f7946563b064439bf759ff42794f8edd.ts"
+            }
         },
         {
             "type": "sync",
@@ -5420,7 +5440,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/spotify/syncs/saved-episodes/e2cf11ec9d089cd667e2239ce86061c2c5535a65a6bfd0c9d87272ccc6d5c2bd.cjs",
+                "ts": "templates-zero/spotify/syncs/saved-episodes/e2cf11ec9d089cd667e2239ce86061c2c5535a65a6bfd0c9d87272ccc6d5c2bd.ts"
+            }
         },
         {
             "type": "sync",
@@ -5527,7 +5551,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/spotify/syncs/saved-shows/5612fc929615fee65805e78aaa246cfcdb91fa1f481aa4c37f517f328b254941.cjs",
+                "ts": "templates-zero/spotify/syncs/saved-shows/5612fc929615fee65805e78aaa246cfcdb91fa1f481aa4c37f517f328b254941.ts"
+            }
         },
         {
             "type": "sync",
@@ -5609,7 +5637,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/spotify/syncs/saved-tracks/f783bdc090f5417ce8430bfc9ca79fced38bb6bb629b1d3d214b1c4ec2827eac.cjs",
+                "ts": "templates-zero/spotify/syncs/saved-tracks/f783bdc090f5417ce8430bfc9ca79fced38bb6bb629b1d3d214b1c4ec2827eac.ts"
+            }
         },
         {
             "type": "sync",
@@ -5759,7 +5791,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/spotify/syncs/top-items/ca123dcb6a361b715d2884b56429b77afbf4403b50caaa2938f9a9e2fa22690c.cjs",
+                "ts": "templates-zero/spotify/syncs/top-items/ca123dcb6a361b715d2884b56429b77afbf4403b50caaa2938f9a9e2fa22690c.ts"
+            }
         }
     ],
     "onEventScripts": {

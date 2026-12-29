@@ -1,0 +1,53 @@
+---
+title: 'Jinko - How do I link my account?'
+sidebarTitle: 'Jinko'
+---
+
+## Overview
+
+To authenticate with Jinko, you need:
+
+1. **Environment** — the Jinko API host to send requests to, production or sandbox.
+2. **API Key** — a Jinko tenant API key from that environment.
+
+This guide will show you how to get them.
+
+### Prerequisites
+
+- A Jinko account. You can [sign up in the Jinko dashboard](https://dashboard.gojinko.com) and create a key on the free plan, no card required.
+
+### Step 1: Choose your environment
+
+Jinko runs a production and a sandbox environment, and each key works only in the environment where it was created. Select the host that matches your key:
+
+| Value to select | Environment | Key prefix |
+|-----------------|-------------|------------|
+| `api.gojinko.com` | Production | `jnk_t_` |
+| `api.sandbox.gojinko.com` | Sandbox | `jnk_sandbox_t_` |
+
+A new organization starts in sandbox and can create sandbox keys right away. Production keys are available once Jinko approves your organization. See [Live access](https://docs.gojinko.com/authentication/api-keys#live-access).
+
+### Step 2: Create an API key
+
+1. Sign in to the [Jinko dashboard](https://dashboard.gojinko.com). For a sandbox key, keep the dashboard in **Sandbox** mode; for a production key, switch to **Live** mode.
+2. Open **Developers** -> **API Keys** and click **Create key**.
+
+<img src="/api-integrations/jinko/api_keys_page.png" alt="Jinko dashboard API Keys page with the Create key button"/>
+
+3. Select your tenant, enter a name for the key, then click **Create key**.
+
+<img src="/api-integrations/jinko/create_api_key_dialog.png" alt="Jinko Create API key dialog with the tenant and name fields"/>
+
+4. Click **Copy** in the **Key created** dialog. The key starts with `jnk_t_` (production) or `jnk_sandbox_t_` (sandbox) and is shown only once. Then click **Done**.
+
+<img src="/api-integrations/jinko/api_key_created.png" alt="Jinko Key created dialog with the Copy button"/>
+
+### Step 3: Enter your credentials in the Connect UI
+
+1. Open the form where you need to authenticate with Jinko.
+2. Select your **Environment** and enter your **API Key** in the designated fields.
+3. Submit the form, and you should be successfully authenticated.
+
+<img src="/api-integrations/jinko/form.png" alt="Jinko connection form in the Nango Connect UI" style={{maxWidth: "450px" }}/>
+
+You are now connected to Jinko.

@@ -1,3 +1,56 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-assets` | Metadata for file assets attached to one configured parent record, including category, file URL, name, and creation instant. Asset visibility follows the account's available categories. | [Sync](/guides/syncs/sync-functions) |
+| `sync-companies` | Company directory records with active state, primary communication details, and commercial/customer-access settings. | [Sync](/guides/syncs/sync-functions) |
+| `sync-contacts` | Contact directory records with company relationships, communication details, active state, and customer-portal access state. | [Sync](/guides/syncs/sync-functions) |
+| `sync-in-process-orders` | Make the legacy in-process order view available as records, with workflow flags and line summaries. Available on all plans. | [Sync](/guides/syncs/sync-functions) |
+| `sync-invoices` | Invoice records with transaction identity, customer references, financial totals, line items, and signature metadata. | [Sync](/guides/syncs/sync-functions) |
+| `sync-jobs` | Production job records with customer references, due dates, workflow context, instructions, and nested step summaries. Requires ShopVox job index enablement, index_api_enabled for unfiltered enumeration, and Paid API access for job details. | [Sync](/guides/syncs/sync-functions) |
+| `sync-notes` | Make account-level top-level, nondeleted notes available as records. Requires Pro and functional Index API access; excludes replies. | [Sync](/guides/syncs/sync-functions) |
+| `sync-payments` | Make payment summaries available as records with posted status, customer reference and exact US-dollar totals. Requires Paid API access. | [Sync](/guides/syncs/sync-functions) |
+| `sync-quotes` | Make quote records available with commercial totals, workflow, follow-up dates and line items. Requires Paid API access. | [Sync](/guides/syncs/sync-functions) |
+| `sync-sales-lead-pipelines` | Make available sales-lead pipelines and their stage definitions available as records. Requires Paid API access; does not claim to include unavailable or inactive pipelines. | [Sync](/guides/syncs/sync-functions) |
+| `sync-sales-leads` | Make sales-lead business records available with qualification, pipeline references, ownership, deal value and follow-up dates. Requires Paid API access. | [Sync](/guides/syncs/sync-functions) |
+| `sync-sales-orders` | Make sales-order records available with commercial totals, dates, workflow, line items and signatures. Requires Paid API access. | [Sync](/guides/syncs/sync-functions) |
+| `attach-invoice-signature` | Attach a signature image with a signer name and optional location to an invoice. | [Tool](/guides/tools/customize-tools) |
+| `attach-sales-order-signature` | Attach an existing signature image and signer metadata to one sales order. Requires Paid API access; does not independently verify the signer's identity. | [Tool](/guides/tools/customize-tools) |
+| `complete-job-step` | Mark a production step complete using ShopVox's native workflow transition. | [Tool](/guides/tools/customize-tools) |
+| `create-company` | Create a company with communication details, tax and credit settings, business classifications, and customer-facing access controls. Requires Pro. | [Tool](/guides/tools/customize-tools) |
+| `create-contact` | Create a contact in an existing company, or let ShopVox find or create the company by name. Includes optional profile and customer-portal settings. | [Tool](/guides/tools/customize-tools) |
+| `create-job` | Create a production job with customer references, dates, workflow, assignments, instructions, and billing/shipping/installation addresses. Requires Pro. | [Tool](/guides/tools/customize-tools) |
+| `create-note` | Create a note attached to one company, contact, sales lead, sales order, invoice, quote, or job. | [Tool](/guides/tools/customize-tools) |
+| `create-sales-lead` | Create a sales lead with qualification, pipeline, customer and follow-up information. Requires Pro. | [Tool](/guides/tools/customize-tools) |
+| `create-sales-order` | Create a sales order with header fields, addresses, charges and initial line items. Requires Pro. | [Tool](/guides/tools/customize-tools) |
+| `deactivate-company` | Soft-delete a company by deactivating it, retaining its identity rather than promising permanent erasure. | [Tool](/guides/tools/customize-tools) |
+| `deactivate-contact` | Deactivate a contact rather than promising permanent removal of its identity or history. | [Tool](/guides/tools/customize-tools) |
+| `deactivate-sales-lead` | Deactivate one sales lead rather than promising permanent deletion. Requires Paid API access. | [Tool](/guides/tools/customize-tools) |
+| `delete-note` | Delete one note from its parent record. No restoration operation is exposed. | [Tool](/guides/tools/customize-tools) |
+| `get-company` | Get a company's identity, communication details, commercial controls, and portal settings. | [Tool](/guides/tools/customize-tools) |
+| `get-contact` | Get a contact's identity, company, communication channels, profile, and portal-access state. | [Tool](/guides/tools/customize-tools) |
+| `get-invoice` | Get one invoice by its identifier or transaction number, including line items, totals, workflow state, and signatures. | [Tool](/guides/tools/customize-tools) |
+| `get-job` | Get a production job with its workflow context, production instructions, line items, and step summaries. | [Tool](/guides/tools/customize-tools) |
+| `get-quote` | Get a quote by ID, including line items, addresses, linked sales orders and totals. Requires Paid API access. | [Tool](/guides/tools/customize-tools) |
+| `get-sales-lead` | Get a sales lead and its customer, qualification, pipeline and follow-up information. Requires Paid API access. | [Tool](/guides/tools/customize-tools) |
+| `get-sales-lead-pipeline-board` | Get a selected pipeline's stages and lead cards together with available pipeline choices. Requires Paid API access. | [Tool](/guides/tools/customize-tools) |
+| `get-sales-order` | Get a sales order by its ID or transaction number, including lines, addresses, charges, payment references and signatures. Requires Paid API access. | [Tool](/guides/tools/customize-tools) |
+| `list-assets` | List one page of file assets attached to a known parent record, including file URLs and category metadata. | [Tool](/guides/tools/customize-tools) |
+| `list-companies` | Browse one page of companies by name or active state. Requires the Pro plan. | [Tool](/guides/tools/customize-tools) |
+| `list-contacts` | Browse one filtered page of contacts, optionally matching name or email. Requires Pro. | [Tool](/guides/tools/customize-tools) |
+| `list-in-process-orders` | List the legacy in-process order view, newest first, on any ShopVox plan. | [Tool](/guides/tools/customize-tools) |
+| `list-invoices` | Browse one page of invoices with transaction identity, dates, workflow state, and monetary totals. | [Tool](/guides/tools/customize-tools) |
+| `list-jobs` | Browse one page of production jobs, optionally restricted to a transaction. ShopVox support must enable this restricted index endpoint. | [Tool](/guides/tools/customize-tools) |
+| `list-notes` | List one page of top-level, nondeleted notes, optionally by parent and case-insensitive text pattern. Requires Pro; complete pagination additionally requires the Index API. | [Tool](/guides/tools/customize-tools) |
+| `list-payments` | List one page of payment summaries with exact US-dollar amounts. Requires Paid API access. | [Tool](/guides/tools/customize-tools) |
+| `list-quotes` | List one page of quote summaries, including customer, workflow and follow-up dates. Requires Paid API access. | [Tool](/guides/tools/customize-tools) |
+| `list-sales-leads` | List one page of sales leads, optionally filtered by active status. Requires Paid API access. | [Tool](/guides/tools/customize-tools) |
+| `list-sales-orders` | List one page of sales-order summaries, optionally within an inclusive transaction-date range. Requires Paid API access. | [Tool](/guides/tools/customize-tools) |
+| `log-in` | Exchange ShopVox user credentials for an account identifier and authentication token for connection provisioning. | [Tool](/guides/tools/customize-tools) |
+| `record-payment` | Record a payment, optionally allocate it to invoices or sales orders, and supply card or ACH processing details when needed. Requires Pro; processing details may initiate a financial transaction. | [Tool](/guides/tools/customize-tools) |
+| `start-job-step` | Start a production step within a job using ShopVox's workflow transition. | [Tool](/guides/tools/customize-tools) |
+| `stop-job-step` | Stop or pause a production step without marking it complete. | [Tool](/guides/tools/customize-tools) |
+| `update-contact` | Partially modify a contact's profile, company association, communication entries, unsubscribe preference, or customer-portal credentials. | [Tool](/guides/tools/customize-tools) |
+| `update-note` | Replace an existing note's text and optionally change its category or email-thread metadata. | [Tool](/guides/tools/customize-tools) |
+| `update-sales-order` | Partially modify sales-order header fields, addresses and charges. Line-item updates are not supported by this operation. Requires Paid API access. | [Tool](/guides/tools/customize-tools) |
+| `verify-connection` | Check that the connected ShopVox account responds and identify its user and business. | [Tool](/guides/tools/customize-tools) |

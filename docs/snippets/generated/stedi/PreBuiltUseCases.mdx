@@ -1,3 +1,66 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-claims` | Make claim lifecycle summaries available as records with stable identity, current processing status, latest submission details, and exact financial totals. | [Sync](/guides/syncs/sync-functions) |
+| `sync-eligibility-results` | Make completed asynchronous eligibility responses available as records, retaining batch correlation, payer benefit summaries, errors, and exact X12 responses. | [Sync](/guides/syncs/sync-functions) |
+| `sync-enrollments` | Make transaction enrollment lifecycle summaries available with provider/payer identifiers, enrolled transaction flags, and significant dates. | [Sync](/guides/syncs/sync-functions) |
+| `sync-event-destinations` | Make existing event destination configurations available as records, excluding signing secrets. | [Sync](/guides/syncs/sync-functions) |
+| `sync-events` | Make account event summaries available as records with aggregate delivery status and creation time. | [Sync](/guides/syncs/sync-functions) |
+| `sync-payers` | Replicated payer routing identities and transaction-support states. | [Sync](/guides/syncs/sync-functions) |
+| `sync-providers` | Replicated account provider identities and record instants. | [Sync](/guides/syncs/sync-functions) |
+| `sync-transactions` | Replicated processed-transaction identities, outcomes and routing/correlation references. | [Sync](/guides/syncs/sync-functions) |
+| `cancel-claim` | Submit a void/cancellation of an existing JSON-origin claim using the payer's claim control number. This requests cancellation at the payer rather than deleting the claim or its history. | [Tool](/guides/tools/customize-tools) |
+| `check-claim-status` | Request fresh claim status from a payer using provider, patient and encounter identifiers. | [Tool](/guides/tools/customize-tools) |
+| `check-claim-status-x12` | Submit an existing X12 276 and retrieve exact payer status-response EDI. | [Tool](/guides/tools/customize-tools) |
+| `check-coordination-of-benefits` | Request coverage-overlap and payer-primacy information for a patient covered by a participating health plan. | [Tool](/guides/tools/customize-tools) |
+| `check-eligibility` | Request real-time patient eligibility and benefits from a payer. | [Tool](/guides/tools/customize-tools) |
+| `check-eligibility-caqh-core` | Submit an existing X12 270 eligibility document through CAQH CORE-compliant connectivity and return the payer's X12 response with check identifiers, without caller-built SOAP. | [Tool](/guides/tools/customize-tools) |
+| `check-eligibility-x12` | Submit an existing X12 270 and return the exact payer protocol response. | [Tool](/guides/tools/customize-tools) |
+| `complete-enrollment-task` | Complete an enrollment task after following instructions and supplying all required values. | [Tool](/guides/tools/customize-tools) |
+| `create-enrollment` | Create a provider's transaction enrollment with a payer, either as a draft or ready for Stedi processing. | [Tool](/guides/tools/customize-tools) |
+| `create-insurance-discovery-check` | Start a medical or dental insurance discovery check from patient demographics and return its current status and potential coverage matches. Matches always require human or application review. | [Tool](/guides/tools/customize-tools) |
+| `create-provider` | Create an account provider identity with optional enrollment contact defaults. | [Tool](/guides/tools/customize-tools) |
+| `delete-enrollment` | Delete a draft enrollment request. Submitted enrollments cannot be deleted through this operation; no restoration is promised. | [Tool](/guides/tools/customize-tools) |
+| `delete-enrollment-document` | Delete a PDF document associated with an enrollment. No recovery or restoration is promised. | [Tool](/guides/tools/customize-tools) |
+| `delete-event-destination` | Irreversibly delete an existing event destination and remove that delivery configuration. | [Tool](/guides/tools/customize-tools) |
+| `delete-provider` | Delete an account provider record with no associated enrollments. | [Tool](/guides/tools/customize-tools) |
+| `download-claim-forms` | Download generated CMS-1500 PDFs for a professional claim by processed transaction ID or submission correlation ID, preserving multiple matches and individual PDF errors. | [Tool](/guides/tools/customize-tools) |
+| `download-remittance-pdf` | Download a generated ERA PDF with optional Stedi footer branding. | [Tool](/guides/tools/customize-tools) |
+| `export-enrollments` | Generate an enrollment CSV export and return its temporary download URL and exported record count, optionally filtered. | [Tool](/guides/tools/customize-tools) |
+| `export-payers-csv` | Export the native supported-payer CSV document for external use. | [Tool](/guides/tools/customize-tools) |
+| `get-claim` | Read one claim's current processing status and summary of its most recent submission. | [Tool](/guides/tools/customize-tools) |
+| `get-claim-acknowledgment` | Read a processed 277CA and return claim-correlated acknowledgment status details, including payer claim numbers needed for replacements or cancellation. | [Tool](/guides/tools/customize-tools) |
+| `get-eligibility-batch` | Retrieve status, processing counts, and metadata for one API- or CSV-created eligibility batch. | [Tool](/guides/tools/customize-tools) |
+| `get-enrollment` | Retrieve an enrollment's lifecycle, provider and payer details, contacts, required tasks, and document metadata. | [Tool](/guides/tools/customize-tools) |
+| `get-enrollment-document-download-url` | Get a temporary signed URL for downloading an enrollment's PDF document. | [Tool](/guides/tools/customize-tools) |
+| `get-event` | Retrieve an event's aggregate delivery state and the business-resource references in its payload. | [Tool](/guides/tools/customize-tools) |
+| `get-event-destination` | Inspect one existing event destination, including its configured event types and delivery state. | [Tool](/guides/tools/customize-tools) |
+| `get-event-destination-secret` | Retrieve the current signing secret for verifying an existing destination's event signatures. | [Tool](/guides/tools/customize-tools) |
+| `get-insurance-discovery-check` | Retrieve the current state and potential coverage matches of an existing insurance discovery check without starting another search. | [Tool](/guides/tools/customize-tools) |
+| `get-payer` | Get a payer's stable identity, routing aliases, classifications and transaction support. | [Tool](/guides/tools/customize-tools) |
+| `get-professional-claim-submission` | Get the billing and service summary for a specific CMS-1500 submission. | [Tool](/guides/tools/customize-tools) |
+| `get-provider` | Get a provider identity and complete enrollment contact defaults. | [Tool](/guides/tools/customize-tools) |
+| `get-remittance` | Get an ERA's payment and claim reconciliation summary from a processed 835. | [Tool](/guides/tools/customize-tools) |
+| `get-transaction` | Get transaction processing status, routing, artifacts and diagnostics. | [Tool](/guides/tools/customize-tools) |
+| `list-claim-timeline-entries` | Read one page of a claim's submissions, acknowledgments, and payment information, newest first. | [Tool](/guides/tools/customize-tools) |
+| `list-claims` | Read one page of claims, newest first by most-recent submission time, optionally filtered by statuses, patient control numbers, and submission times. | [Tool](/guides/tools/customize-tools) |
+| `list-eligibility-batch-items` | Read one page of eligibility checks in a batch, including pending checks and available result summaries. | [Tool](/guides/tools/customize-tools) |
+| `list-enrollments` | Browse or filter one page of transaction enrollment summaries with caller-selected ordering. | [Tool](/guides/tools/customize-tools) |
+| `list-event-destinations` | Inspect one page of existing event destinations and their delivery configuration without changing notification subscriptions. | [Tool](/guides/tools/customize-tools) |
+| `list-events` | Inspect one page of account events, optionally filtered by event type, delivery state, ID, and creation time. | [Tool](/guides/tools/customize-tools) |
+| `list-payers` | Browse supported payers in stable Stedi-ID order. | [Tool](/guides/tools/customize-tools) |
+| `list-providers` | Browse account providers with fuzzy/exact identity filters and ordered sorting. | [Tool](/guides/tools/customize-tools) |
+| `list-transactions` | Browse processed account transactions newest first with routing, business and time filters. | [Tool](/guides/tools/customize-tools) |
+| `resubmit-claim` | Resubmit a previously JSON-submitted claim, optionally correcting patient identification and diagnosis information, while applying documented payer-stage frequency and control-number rules. | [Tool](/guides/tools/customize-tools) |
+| `rotate-event-destination-secret` | Replace an existing event destination's signing secret, with a caller-selected grace period for the old credential. This changes credentials, not the delivery subscription. | [Tool](/guides/tools/customize-tools) |
+| `search-payers` | Find payers by name, ID, alias, support state, coverage, geography or insurance program. | [Tool](/guides/tools/customize-tools) |
+| `submit-claim` | Submit a professional, institutional, or dental claim using typed patient, provider, service, and billing information. Return Stedi's immediate submission assessment, not payer adjudication. | [Tool](/guides/tools/customize-tools) |
+| `submit-claim-attachment-x12` | Submit an existing 275 X12 claim attachment transaction and return its Stedi tracking references. | [Tool](/guides/tools/customize-tools) |
+| `submit-claim-x12` | Submit an existing professional, institutional, or dental 837 X12 document and return Stedi's immediate assessment. | [Tool](/guides/tools/customize-tools) |
+| `submit-enrollment` | Submit an existing draft enrollment to Stedi for processing without requiring the caller to resend its saved details. | [Tool](/guides/tools/customize-tools) |
+| `update-enrollment` | Partially edit a draft enrollment while retaining its other writable values. Submitted enrollments cannot be modified. | [Tool](/guides/tools/customize-tools) |
+| `update-enrollment-task` | Save selected text/document field values without completing an enrollment task. | [Tool](/guides/tools/customize-tools) |
+| `update-provider` | Partially update provider name or replace enrollment contact defaults; NPI and tax identity are immutable. | [Tool](/guides/tools/customize-tools) |
+| `upload-enrollment-document` | Upload PDF bytes required by a specific enrollment task and return the created document identifier and latest upload state. | [Tool](/guides/tools/customize-tools) |
+| `validate-professional-claim` | Validate a primary professional claim against Stedi edits without submitting it. | [Tool](/guides/tools/customize-tools) |

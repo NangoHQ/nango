@@ -39,6 +39,10 @@ export const postWebhook = asyncWrapper<PostPublicWebhook>(async (req, res) => {
             }
 
             const { environment, account } = resEnv;
+            if (account.suspended_at) {
+                res.status(403).send({ error: { code: 'account_suspended' } });
+                return;
+            }
             span.setTag('nango.accountUUID', account.uuid);
             span.setTag('nango.environmentUUID', environmentUuid);
             span.setTag('nango.providerConfigKey', providerConfigKey);
@@ -80,7 +84,8 @@ export const postWebhook = asyncWrapper<PostPublicWebhook>(async (req, res) => {
             metrics.increment(metrics.Types.WEBHOOK_INCOMING_RECEIVED, 1, {
                 accountId: account.id,
                 provider: integration.provider,
-                providerConfigKey: integration.unique_key
+                providerConfigKey: integration.unique_key,
+                environmentId: environment.id
             });
 
             // Query params are blocked by default — providers may include unverifiable params

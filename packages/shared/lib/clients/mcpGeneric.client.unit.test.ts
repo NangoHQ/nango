@@ -2,7 +2,17 @@ import dns from 'node:dns/promises';
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { chooseMcpClientIdMethod, discoverMcpMetadata, mcpOAuthFetch, refreshMcpGenericCredentials } from './mcpGeneric.client.js';
+import { EncryptionManager } from '../utils/encryption.manager.js';
+import {
+    chooseMcpClientIdMethod,
+    chooseMcpTokenEndpointAuthMethod,
+    decryptMcpClientSecret,
+    discoverMcpMetadata,
+    encryptMcpClientSecret,
+    mcpOAuthFetch,
+    parseMcpClientInformation,
+    refreshMcpGenericCredentials
+} from './mcpGeneric.client.js';
 
 import type { LogContextStateless } from '@nangohq/logs';
 import type { DBConnectionDecrypted, OAuth2Credentials } from '@nangohq/types';
@@ -22,6 +32,13 @@ const publicClientInfo = {
     token_endpoint_auth_method: 'none'
 };
 
+const confidentialClientInfo = {
+    client_id: 'confidential-client-id',
+    token_endpoint_auth_method: 'client_secret_basic'
+};
+
+const dcrSecretCredentials = { config_override: { client_secret: 'dcr-client-secret' } };
+
 function resolveTo(address: string) {
     vi.spyOn(dns, 'lookup').mockResolvedValue([{ address, family: 4 }] as never);
 }
@@ -31,6 +48,7 @@ function mockLogCtx(): LogContextStateless {
 }
 
 function mcpGenericConnection(overrides?: {
+    metadata?: Record<string, unknown>;
     clientInfo?: Record<string, unknown>;
     credentials?: Partial<OAuth2Credentials>;
     resourceUrl?: string;
@@ -58,7 +76,7 @@ function mcpGenericConnection(overrides?: {
         refresh_exhausted: false,
         tags: {},
         connection_config: {
-            oauth_metadata: JSON.stringify(oauthMetadata),
+            oauth_metadata: JSON.stringify(overrides?.metadata ?? oauthMetadata),
             oauth_client_info: JSON.stringify(overrides?.clientInfo ?? publicClientInfo),
             oauth_resource_url: overrides?.resourceUrl ?? 'https://mcp.example.com/',
             mcp_server_url: 'https://mcp.example.com/mcp'
@@ -107,6 +125,69 @@ describe('chooseMcpClientIdMethod', () => {
     });
 });
 
+describe('chooseMcpTokenEndpointAuthMethod', () => {
+    it('keeps a public client when the server does not advertise supported methods', () => {
+        expect(chooseMcpTokenEndpointAuthMethod({})).toBe('none');
+    });
+
+    it('keeps a public client when the supported methods list is empty', () => {
+        expect(chooseMcpTokenEndpointAuthMethod({ token_endpoint_auth_methods_supported: [] })).toBe('none');
+    });
+
+    it("keeps a public client when the server supports 'none'", () => {
+        expect(chooseMcpTokenEndpointAuthMethod({ token_endpoint_auth_methods_supported: ['client_secret_basic', 'none'] })).toBe('none');
+    });
+
+    it('prefers client_secret_basic when the server supports basic and post but not none', () => {
+        expect(chooseMcpTokenEndpointAuthMethod({ token_endpoint_auth_methods_supported: ['client_secret_post', 'client_secret_basic'] })).toBe(
+            'client_secret_basic'
+        );
+    });
+
+    it('uses client_secret_post when it is the only secret method supported', () => {
+        expect(chooseMcpTokenEndpointAuthMethod({ token_endpoint_auth_methods_supported: ['client_secret_post'] })).toBe('client_secret_post');
+    });
+
+    it("falls back to 'none' when no method we support is advertised", () => {
+        expect(chooseMcpTokenEndpointAuthMethod({ token_endpoint_auth_methods_supported: ['private_key_jwt'] })).toBe('none');
+    });
+});
+
+describe('parseMcpClientInformation', () => {
+    it('adds the client secret stored in the credentials', () => {
+        expect(parseMcpClientInformation(JSON.stringify(confidentialClientInfo), 'dcr-client-secret')).toStrictEqual({
+            client_id: 'confidential-client-id',
+            client_secret: 'dcr-client-secret'
+        });
+    });
+
+    it('keeps the stored client information when there is no client secret', () => {
+        expect(parseMcpClientInformation(JSON.stringify(publicClientInfo), undefined)).toStrictEqual({ client_id: 'public-client-id' });
+    });
+});
+
+describe('encryptMcpClientSecret / decryptMcpClientSecret', () => {
+    const encryptionManager = new EncryptionManager(Buffer.alloc(32, 7).toString('base64'));
+
+    it('encrypts the secret and decrypts it back', () => {
+        const encrypted = encryptMcpClientSecret('dcr-client-secret', encryptionManager);
+
+        expect(encrypted).not.toContain('dcr-client-secret');
+        expect(decryptMcpClientSecret(encrypted, encryptionManager)).toBe('dcr-client-secret');
+    });
+
+    it('rejects a value that is not an encrypted secret', () => {
+        expect(() => decryptMcpClientSecret('dcr-client-secret', encryptionManager)).toThrow();
+    });
+
+    it('leaves the secret as is when encryption is off', () => {
+        const noEncryption = new EncryptionManager('');
+
+        expect(encryptMcpClientSecret('dcr-client-secret', noEncryption)).toBe('dcr-client-secret');
+        expect(decryptMcpClientSecret('dcr-client-secret', noEncryption)).toBe('dcr-client-secret');
+    });
+});
+
 describe('refreshMcpGenericCredentials', () => {
     beforeEach(() => {
         resolveTo('93.184.216.34');
@@ -147,6 +228,59 @@ describe('refreshMcpGenericCredentials', () => {
         expect(body.get('client_id')).toBe('public-client-id');
         expect(body.get('resource')).toBe('https://mcp.example.com/');
         expect(body.has('client_secret')).toBe(false);
+    });
+
+    it('authenticates a confidential client with client_secret_basic', async () => {
+        const fetchMock = vi.fn().mockResolvedValue(
+            new Response(JSON.stringify({ access_token: 'new-access', token_type: 'Bearer' }), {
+                status: 200,
+                headers: { 'content-type': 'application/json' }
+            })
+        );
+        vi.stubGlobal('fetch', fetchMock);
+
+        const result = await refreshMcpGenericCredentials({
+            connection: mcpGenericConnection({
+                metadata: { ...oauthMetadata, token_endpoint_auth_methods_supported: ['client_secret_basic', 'client_secret_post'] },
+                clientInfo: confidentialClientInfo,
+                credentials: dcrSecretCredentials
+            }),
+            logCtx: mockLogCtx()
+        });
+
+        expect(result.success).toBe(true);
+        const [, init] = fetchMock.mock.calls[0]!;
+        const headers = new Headers(init?.headers);
+        expect(headers.get('authorization')).toBe(`Basic ${btoa('confidential-client-id:dcr-client-secret')}`);
+        expect(result.response?.config_override).toStrictEqual({ client_secret: 'dcr-client-secret' });
+        const body = new URLSearchParams(init?.body as string);
+        expect(body.has('client_secret')).toBe(false);
+    });
+
+    it('authenticates a confidential client with client_secret_post when basic is not supported', async () => {
+        const fetchMock = vi.fn().mockResolvedValue(
+            new Response(JSON.stringify({ access_token: 'new-access', token_type: 'Bearer' }), {
+                status: 200,
+                headers: { 'content-type': 'application/json' }
+            })
+        );
+        vi.stubGlobal('fetch', fetchMock);
+
+        const result = await refreshMcpGenericCredentials({
+            connection: mcpGenericConnection({
+                metadata: { ...oauthMetadata, token_endpoint_auth_methods_supported: ['client_secret_post'] },
+                clientInfo: { ...confidentialClientInfo, token_endpoint_auth_method: 'client_secret_post' },
+                credentials: dcrSecretCredentials
+            }),
+            logCtx: mockLogCtx()
+        });
+
+        expect(result.success).toBe(true);
+        const [, init] = fetchMock.mock.calls[0]!;
+        expect(new Headers(init?.headers).has('authorization')).toBe(false);
+        const body = new URLSearchParams(init?.body as string);
+        expect(body.get('client_id')).toBe('confidential-client-id');
+        expect(body.get('client_secret')).toBe('dcr-client-secret');
     });
 
     it('preserves the existing refresh token when the server does not return a new one', async () => {

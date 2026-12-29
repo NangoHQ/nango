@@ -1,0 +1,41 @@
+---
+title: 'Retently - How do I link my account?'
+sidebarTitle: 'Retently'
+---
+
+## Overview
+
+To authenticate with Retently, you need:
+
+1. **API Token** - A Retently API token that lets Nango call the Retently API on behalf of your account.
+
+This guide will show you how to generate one.
+
+### Prerequisites
+
+- A Retently account. You can [start a free trial](https://www.retently.com/pricing/) with no credit card.
+
+### Step 1: Generate an API token
+
+1. Sign in to [Retently](https://app.retently.com) and go to **Settings** -> **API keys**.
+2. Click **Generate New API Token**.
+
+<img src="/api-integrations/retently/api_keys_page.png" alt="Generate New API Token button on the Retently API keys page"/>
+
+3. Enter an **API Token Name**, choose **Read Only** or **Write (Full Access)** under **Permissions**, then click **Generate API Token**. A read-only token can only make `GET` requests.
+
+<img src="/api-integrations/retently/create_api_token_dialog.png" alt="Generate New API Token dialog with a token name and Read Only permissions"/>
+
+4. Click **Copy** to copy the new token. Retently shows it only once.
+
+<img src="/api-integrations/retently/api_token_created.png" alt="Your new API token dialog with the Copy button"/>
+
+### Step 2: Enter your API token in the Connect UI
+
+1. Open the form where you need to authenticate with Retently.
+2. Enter your **API Token** in the designated field.
+3. Submit the form, and you should be successfully authenticated.
+
+<img src="/api-integrations/retently/form.png" alt="Retently connection form in Nango's Connect UI" style={{maxWidth: "450px" }}/>
+
+You are now connected to Retently.

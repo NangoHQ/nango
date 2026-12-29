@@ -1,3 +1,43 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-absences` | Company absence records, including approved, pending, declined, cancelled, and pending-cancellation states and local day boundaries. | [Sync](/guides/syncs/sync-functions) |
+| `sync-auto-enrolment-documents` | Metadata for UK company auto enrolment documents, with contract references and authenticated PDF download locations. | [Sync](/guides/syncs/sync-functions) |
+| `sync-collaborators` | Collaborator profiles with identity, email, and any personal, legal, banking, management, and contract fields available to the connection. | [Sync](/guides/syncs/sync-functions) |
+| `sync-companies` | Basic information for the configured company, including country, legal identifier, address, and active employment-contract count. | [Sync](/guides/syncs/sync-functions) |
+| `sync-contract-worked-time` | Make a French company's contract-level worked-time and paid-time quantities for a configured monthly pay period available as a replicated dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-contracts` | Make a company's contract records available as a replicated dataset, optionally including the French-specific view. Records retain collaborator references, lifecycle state, employment dates, and any time or insurance information available to the connection. | [Sync](/guides/syncs/sync-functions) |
+| `sync-health-insurance-contracts` | French company health insurance contracts with insurer codes, employment-contract affiliations, calculation bases, and fractional contribution rates. | [Sync](/guides/syncs/sync-functions) |
+| `sync-income-tax-documents` | Metadata for UK P45, P60, and P11D documents, including legal period labels, employment contract references, and authenticated download locations. | [Sync](/guides/syncs/sync-functions) |
+| `sync-payslips` | Payslip metadata for company collaborators, retaining owner, employment contract, period labels, and authenticated download location. The dataset does not contain PDF bytes. | [Sync](/guides/syncs/sync-functions) |
+| `sync-provident-fund-contracts` | French company provident fund contracts with insurer codes, employment-contract affiliations, and contribution settings. | [Sync](/guides/syncs/sync-functions) |
+| `cancel-absence` | Cancel an existing company absence, optionally recording a cancellation comment. | [Tool](/guides/tools/customize-tools) |
+| `create-absence` | Create an already validated absence against a collaborator's employment contract. | [Tool](/guides/tools/customize-tools) |
+| `create-billing-declaration` | Declare monthly product quantities for billing on a French partner company. This capability is available only to PayFit partners. | [Tool](/guides/tools/customize-tools) |
+| `create-collaborator` | Create a collaborator's personal profile without creating an employment contract or sending an invitation. | [Tool](/guides/tools/customize-tools) |
+| `create-contract` | Create a basic, unfinished employment contract for a collaborator in France. A PayFit administrator must complete its information in the app before the employee becomes available for payroll. | [Tool](/guides/tools/customize-tools) |
+| `create-contract-health-insurance-regularization-request` | Request health-insurance regularization for a French employment contract when an affiliation was applied too late in PayFit. Available only to PayFit partners. | [Tool](/guides/tools/customize-tools) |
+| `download-accounting-file` | Download the original monthly accounting CSV file for a French company. | [Tool](/guides/tools/customize-tools) |
+| `download-company-document` | Download the original PDF for an API-listed company document, such as a UK auto enrolment letter or income tax document. | [Tool](/guides/tools/customize-tools) |
+| `download-payment-file` | Download the original company payment file for one payroll month. | [Tool](/guides/tools/customize-tools) |
+| `download-payslip` | Download the exact PDF bytes of a known collaborator payslip. | [Tool](/guides/tools/customize-tools) |
+| `get-collaborator` | Get a collaborator's identity and available personal, management, bank, and employment-contract information. | [Tool](/guides/tools/customize-tools) |
+| `get-company` | Get a company's name, country, legal identifier, address, and active employment-contract count. | [Tool](/guides/tools/customize-tools) |
+| `get-company-france` | Get a French company's basic information and available health-insurance proration method. | [Tool](/guides/tools/customize-tools) |
+| `get-contract` | Get a contract by its company and contract identifiers, optionally including French-specific employment and insurance details. | [Tool](/guides/tools/customize-tools) |
+| `get-payroll-status` | Get payroll completion status and the last execution end instant for a company and payroll month. | [Tool](/guides/tools/customize-tools) |
+| `import-health-insurance-setup-sheets` | Submit a PDF/XML setup-sheet pair to create or update a French company's health-insurance or provident-fund contracts. Available only to specifically authorized PayFit partners. | [Tool](/guides/tools/customize-tools) |
+| `list-absences` | List one page of company absences, optionally filtered by employment contract, status, and overlapping date interval. | [Tool](/guides/tools/customize-tools) |
+| `list-accounting-entries` | List French company accounting entries for a calendar month, including employee and analytical detail where configured. | [Tool](/guides/tools/customize-tools) |
+| `list-auto-enrolment-documents` | List metadata for a UK company's auto enrolment documents. | [Tool](/guides/tools/customize-tools) |
+| `list-collaborators` | List one page of collaborators, optionally filtering by an email associated with their contracts. | [Tool](/guides/tools/customize-tools) |
+| `list-contract-worked-time` | List one page of French contract worked-time and paid-time quantities for a selected monthly pay period. | [Tool](/guides/tools/customize-tools) |
+| `list-contracts` | List one page of a company's contracts, optionally including in-progress contracts and French-specific employment and insurance details. | [Tool](/guides/tools/customize-tools) |
+| `list-health-insurance-contracts` | List a French company's health insurance contracts, employee-contract affiliations, and contribution settings. | [Tool](/guides/tools/customize-tools) |
+| `list-income-tax-documents` | List metadata for a UK company's P45, P60, and P11D income tax documents. | [Tool](/guides/tools/customize-tools) |
+| `list-meal-vouchers` | List one page of French collaborators' meal-voucher entitlements for a month. | [Tool](/guides/tools/customize-tools) |
+| `list-payslips` | List the payslip index for one collaborator, including period, employment contract, and download identifiers. | [Tool](/guides/tools/customize-tools) |
+| `list-provident-fund-contracts` | List a French company's provident fund contracts, employment-contract affiliations, and contribution calculation settings. | [Tool](/guides/tools/customize-tools) |
+| `update-contract-health-insurance` | Update the health-insurance affiliations and exemption choice for an employee's French employment contract. | [Tool](/guides/tools/customize-tools) |
+| `update-contract-provident-fund` | Update the provident-fund affiliations of an employee's French employment contract. | [Tool](/guides/tools/customize-tools) |

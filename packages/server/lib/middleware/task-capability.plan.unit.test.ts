@@ -44,7 +44,7 @@ describe('task capability plan gate', () => {
         const res = await fetch(`${url}/scoped/check`, { headers: { Authorization: `Bearer ${token}` } });
 
         expect(res.status).toBe(500);
-        expect(await res.json()).toMatchObject({ error: { code: 'unhandled_plan_not_found' } });
+        expect(await res.json()).toMatchObject({ error: { code: 'plan_not_found' } });
     });
 });
 

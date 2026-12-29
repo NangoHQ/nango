@@ -1,6 +1,7 @@
 import type { ApiEndpoint } from '../api.js';
 import type { ConnectUISettings } from '../connectUISettings/dto.js';
 import type { ApiEndUser } from '../endUser/index.js';
+import type { ApiProvider } from '../providers/api.js';
 
 export interface ConnectSessionInput {
     allowed_integrations?: string[] | undefined;
@@ -70,6 +71,13 @@ export type PostConnectSessions = ApiEndpoint<{
             token: string;
             connect_link: string;
             expires_at: string;
+            /**
+             * Set it as an HttpOnly cookie named `nango_connect_session_binding` on the Nango host
+             * in the end user's browser. When the `connect-session-browser-binding` flag is on, Nango
+             * refuses to start an authorization flow for this session from any other browser.
+             * Absent when the instance has no signing key.
+             */
+            browser_binding_token?: string;
         };
     };
 }>;
@@ -93,6 +101,8 @@ export type PostPublicConnectSessionsReconnect = ApiEndpoint<{
             token: string;
             connect_link: string;
             expires_at: string;
+            /** See {@link PostConnectSessions}. */
+            browser_binding_token?: string;
         };
     };
 }>;
@@ -103,6 +113,17 @@ export type GetConnectSession = ApiEndpoint<{
     Path: '/connect/session';
     Success: {
         data: ConnectSessionOutput;
+    };
+}>;
+
+// Internal, used by Connect UI only.
+export type GetConnectProvider = ApiEndpoint<{
+    Audit: { kind: 'no-audit'; reason: 'non-auditable' };
+    Method: 'GET';
+    Path: '/connect/providers/:provider';
+    Params: { provider: string };
+    Success: {
+        data: ApiProvider;
     };
 }>;
 
@@ -148,9 +169,10 @@ export type PostPublicConnectTelemetry = ApiEndpoint<{
             | 'click:finish'
             | 'click:outside'
             | 'popup:blocked_by_browser'
-            | 'popup:closed_early';
+            | 'popup:closed_early'
+            | 'view:invalid_field';
         timestamp: Date;
-        dimensions?: { integration?: string | undefined } | undefined;
+        dimensions?: { integration?: string | undefined; field?: string | undefined } | undefined;
     };
     // We use sendBeacon, it expects no response
     Success: never;

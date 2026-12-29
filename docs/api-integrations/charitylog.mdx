@@ -1,0 +1,94 @@
+---
+title: 'Charitylog'
+sidebarTitle: 'Charitylog'
+description: 'Integrate your application with the Charitylog API'
+---
+
+## 🚀 Quickstart
+
+Connect to Charitylog with Nango and see data flow in 2 minutes.
+
+<Steps>
+    <Step title="Create the integration">
+    In Nango ([free signup](https://app.nango.dev)), go to [Integrations](https://app.nango.dev/dev/integrations) -> _Configure New Integration_ -> _Charitylog_.
+    </Step>
+    <Step title="Authorize Charitylog">
+    Go to [Connections](https://app.nango.dev/dev/connections) -> _Add Test Connection_ -> _Authorize_, then enter your Source Key, Org Key and User Key. Later, you'll let your users do the same directly from your app.
+    </Step>
+    <Step title="Call the Charitylog API">
+    Let's make your first request to the Charitylog API to fetch the configuration of the connected organisation. Replace the placeholders below with your [Environment API key](/reference/backend/http-api/api-keys), [integration ID](https://app.nango.dev/dev/integrations), and [connection ID](https://app.nango.dev/dev/connections):
+    <Tabs>
+        <Tab title="cURL">
+
+            ```bash
+            curl "https://api.nango.dev/proxy/v2/business/configuration" \
+              -H "Authorization: Bearer <NANGO-API-KEY>" \
+              -H "Provider-Config-Key: <INTEGRATION-ID>" \
+              -H "Connection-Id: <CONNECTION-ID>"
+            ```
+
+        </Tab>
+
+        <Tab title="Node">
+
+        Install Nango's backend SDK with `npm i @nangohq/node`. Then run:
+
+        ```typescript
+        import { Nango } from '@nangohq/node';
+
+        const nango = new Nango({ apiKey: '<NANGO-API-KEY>' });
+
+        const res = await nango.get({
+            endpoint: '/v2/business/configuration',
+            providerConfigKey: '<INTEGRATION-ID>',
+            connectionId: '<CONNECTION-ID>'
+        });
+
+        console.log(res.data);
+        ```
+        </Tab>
+
+    </Tabs>
+    Or fetch credentials with the [Node SDK](/reference/backend/backend-sdk/node#get-a-connection-with-credentials) or [API](/reference/backend/http-api/connections/get).
+
+    ✅ You're connected! Check the [Logs](https://app.nango.dev/dev/logs) tab in Nango to inspect requests.
+    </Step>
+
+    <Step title="Implement Nango in your app">
+        Follow our [Auth implementation guide](/guides/auth/overview) to integrate Nango in your app.
+
+        To obtain your own credentials, follow the setup guide linked below.
+    </Step>
+</Steps>
+
+## 📚 Charitylog Integration Guides
+
+Nango-maintained guides for common use cases.
+
+- [How do I link my Charitylog account?](/api-integrations/charitylog/connect)  
+  Learn how to get your Charitylog Source, Org and User keys and connect them to Nango
+
+Official docs: [Charitylog API documentation](https://support.charitylog.co.uk/portal/en/kb/dizions/general/api)
+
+## API gotchas
+
+- Charitylog authenticates every request with three headers: `Source`, `Org` and `User`. Nango sends all three for you. The Source key identifies the software provider and is shared across all of that provider's customers, while the Org and User keys are specific to each Charitylog system and user.
+- The API is a paid Charitylog module. An organisation needs to purchase it before it can generate keys. See [API: Purchasing](https://support.charitylog.co.uk/portal/en/kb/articles/api-purchasing).
+- Filters are path segments, not query parameters. Add up to 10 `/{field}/{value}` pairs after the entity, for example `/v2/clients/date_last_change/2026-01-01,2026-01-31`. Separate multiple values with a semicolon and the two ends of a date range with a comma. See [API Filters](https://support.charitylog.co.uk/portal/en/kb/articles/api-filters).
+- Select the fields to return with a `/field/` segment followed by a semicolon-separated list, for example `/v2/clients/field/id;first_name;surname`. Send the semicolons as-is. Charitylog rejects a percent-encoded `%3B` with a `400` error. Append `/selectable_fields` to an entity to list the fields you can select.
+- Creating and updating use the opposite verbs from most REST APIs: `PUT` creates a record and `POST` updates one.
+- Dropdown fields return numeric IDs. Add `?resolveIds[]=ALL` to a `GET` request to return their labels instead, or look them up with the [dictionary endpoints](https://support.charitylog.co.uk/portal/en/kb/articles/api-dictionaries). Records must always be created and updated using IDs.
+- List endpoints return every matching record in a single response, without pagination. Filter by `date_entered` or `date_last_change` to fetch only new or changed records. See [API: Keeping Two Systems In Sync](https://support.charitylog.co.uk/portal/en/kb/articles/api-keeping-two-systems-in-sync).
+- What a connection can read and write follows the permissions of the Charitylog user behind the User key, such as its user group, project and branch access.
+- Charitylog can restrict API access to a list of IP addresses. If requests fail with valid keys, check whether IP restrictions are enabled for the system.
+- Live and replica (test) systems have different Org keys. Create a separate connection for each.
+
+## 🧩 Pre-built syncs & tools for Charitylog
+
+Explore Nango-provided tools in your dashboard. Extend and customize them to fit your needs.
+
+import PreBuiltUseCases from "/snippets/generated/charitylog/PreBuiltUseCases.mdx"
+
+<PreBuiltUseCases />
+
+---

@@ -129,7 +129,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/greenhouse-onboarding/syncs/sync-bulk-requests/32c959d3a8d9ac5ad4c27486cea84520d903c31684abf26a42bfa64afd4d7399.cjs",
+                "ts": "templates-zero/greenhouse-onboarding/syncs/sync-bulk-requests/32c959d3a8d9ac5ad4c27486cea84520d903c31684abf26a42bfa64afd4d7399.ts"
+            }
         },
         {
             "type": "sync",
@@ -204,7 +208,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/greenhouse-onboarding/syncs/sync-countries/a7691c67d93090bf1a718db0e93d87db355df78218f376c5f7ab613a9c980127.cjs",
+                "ts": "templates-zero/greenhouse-onboarding/syncs/sync-countries/a7691c67d93090bf1a718db0e93d87db355df78218f376c5f7ab613a9c980127.ts"
+            }
         },
         {
             "type": "sync",
@@ -328,7 +336,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/greenhouse-onboarding/syncs/sync-custom-fields/af1ba8ea1df8e59bdd1d48b127a8b745946cdb899e2f0582844172c72a639962.cjs",
+                "ts": "templates-zero/greenhouse-onboarding/syncs/sync-custom-fields/af1ba8ea1df8e59bdd1d48b127a8b745946cdb899e2f0582844172c72a639962.ts"
+            }
         },
         {
             "type": "sync",
@@ -393,7 +405,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/greenhouse-onboarding/syncs/sync-departments/ac12392ba773cf5a05b83557a975a5aac2331cc9f07ec1440854a9cf3bfbfe0f.cjs",
+                "ts": "templates-zero/greenhouse-onboarding/syncs/sync-departments/ac12392ba773cf5a05b83557a975a5aac2331cc9f07ec1440854a9cf3bfbfe0f.ts"
+            }
         },
         {
             "type": "sync",
@@ -544,7 +560,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/greenhouse-onboarding/syncs/sync-documents/13ef89fc4404f9ea818c46f0e80978ed19f6f0ff8417da6c36074fca20986373.cjs",
+                "ts": "templates-zero/greenhouse-onboarding/syncs/sync-documents/13ef89fc4404f9ea818c46f0e80978ed19f6f0ff8417da6c36074fca20986373.ts"
+            }
         },
         {
             "type": "sync",
@@ -703,7 +723,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/greenhouse-onboarding/syncs/sync-employees/180d4dd4457b4de0b7a839d2ea78d70e735b953e21954a0bff6039828147d516.cjs",
+                "ts": "templates-zero/greenhouse-onboarding/syncs/sync-employees/180d4dd4457b4de0b7a839d2ea78d70e735b953e21954a0bff6039828147d516.ts"
+            }
         },
         {
             "type": "sync",
@@ -775,7 +799,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/greenhouse-onboarding/syncs/sync-locations/24b8a8cc302ccfd214221ed7558ba6b447b52952456f9f9f6489820d7e127e2f.cjs",
+                "ts": "templates-zero/greenhouse-onboarding/syncs/sync-locations/24b8a8cc302ccfd214221ed7558ba6b447b52952456f9f9f6489820d7e127e2f.ts"
+            }
         },
         {
             "type": "sync",
@@ -852,7 +880,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/greenhouse-onboarding/syncs/sync-other-criteria/867f378d9017127b832e91c4122f9371270e35e3ffd2888285d33458412a50b3.cjs",
+                "ts": "templates-zero/greenhouse-onboarding/syncs/sync-other-criteria/867f378d9017127b832e91c4122f9371270e35e3ffd2888285d33458412a50b3.ts"
+            }
         },
         {
             "type": "sync",
@@ -980,7 +1012,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/greenhouse-onboarding/syncs/sync-pending-hires/07f30a76bc88c9d126ee968090d3cb7d1cec785e8a2dd14d72f92d5c32c1c21f.cjs",
+                "ts": "templates-zero/greenhouse-onboarding/syncs/sync-pending-hires/07f30a76bc88c9d126ee968090d3cb7d1cec785e8a2dd14d72f92d5c32c1c21f.ts"
+            }
         },
         {
             "type": "sync",
@@ -1104,7 +1140,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/greenhouse-onboarding/syncs/sync-signature-request-templates/35efc2ec0e153896b2823291716202fc233d9b3b4f2c280d71d7f1f92a70ed2b.cjs",
+                "ts": "templates-zero/greenhouse-onboarding/syncs/sync-signature-request-templates/35efc2ec0e153896b2823291716202fc233d9b3b4f2c280d71d7f1f92a70ed2b.ts"
+            }
         },
         {
             "type": "sync",
@@ -1296,7 +1336,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/greenhouse-onboarding/syncs/sync-signature-requests/2559cb8c7a7fc0aeea5cd39ca4cb25119c4ce13bd5172b50baa17b0c0d5b3d4b.cjs",
+                "ts": "templates-zero/greenhouse-onboarding/syncs/sync-signature-requests/2559cb8c7a7fc0aeea5cd39ca4cb25119c4ce13bd5172b50baa17b0c0d5b3d4b.ts"
+            }
         },
         {
             "type": "sync",
@@ -1366,7 +1410,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/greenhouse-onboarding/syncs/sync-team-categories/811ad1dbe5eb29a012accbe5aab6d42d665474ed30eac362283b91c599734555.cjs",
+                "ts": "templates-zero/greenhouse-onboarding/syncs/sync-team-categories/811ad1dbe5eb29a012accbe5aab6d42d665474ed30eac362283b91c599734555.ts"
+            }
         },
         {
             "type": "sync",
@@ -1478,7 +1526,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/greenhouse-onboarding/syncs/sync-teams/c531e56fab704b38b81c1cfdaa177b09643dbb66ff7bc4c459d1bff47c7c982f.cjs",
+                "ts": "templates-zero/greenhouse-onboarding/syncs/sync-teams/c531e56fab704b38b81c1cfdaa177b09643dbb66ff7bc4c459d1bff47c7c982f.ts"
+            }
         }
     ],
     "onEventScripts": {

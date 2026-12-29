@@ -1,8 +1,10 @@
+import { toScopeRequirement } from '@/features/Functions/FunctionScopesItem';
 import { toFunctionSchemas } from '@/features/Functions/schemas';
 import { buildPullCommand, isRunnableFunction, isSyncOrAction } from '@/utils/scripts';
 
+import type { ScopeRequirement } from '@/features/Functions/FunctionScopesItem';
 import type { FunctionSchemas } from '@/features/Functions/schemas';
-import type { FunctionListSource, FunctionListType, FunctionType, ListedNangoFunction, NangoFunctionTemplate } from '@nangohq/types';
+import type { FunctionListSource, FunctionListType, FunctionType, ListedNangoFunction, ListedNangoToolFunction, NangoFunctionTemplate } from '@nangohq/types';
 
 export type DetailsFunction = ListedNangoFunction | NangoFunctionTemplate;
 
@@ -11,10 +13,12 @@ export interface FunctionDetails extends FunctionSchemas {
     description?: string;
     source: FunctionListSource | 'template';
     scopes: string[];
-    scopesMatch: 'all' | 'any';
+    scopesMatch: ScopeRequirement['match'];
     frequency: string | null;
     pullCommand: string;
     runType: 'sync' | 'action' | 'tool' | null;
+    implementation: 'tool' | 'action' | null;
+    toolMeta: ListedNangoToolFunction['meta'] | null;
     delete: { type: 'sync' | 'action'; description: string } | undefined;
     code: { kind: 'deployed'; type: FunctionListType } | { kind: 'template'; type: FunctionType };
 }
@@ -41,19 +45,23 @@ export function toFunctionDetails(
         ...toFunctionSchemas(fn)
     };
     if (fn.type === 'tool') {
-        const requiredScopes = fn.meta.required_scopes;
+        const { scopes, match } = toScopeRequirement({ requiredScopes: fn.meta.required_scopes });
         return {
             ...base,
-            scopes: requiredScopes?.all ?? requiredScopes?.any ?? [],
-            scopesMatch: requiredScopes?.any ? 'any' : 'all',
+            implementation: 'tool',
+            toolMeta: fn.meta,
+            scopes,
+            scopesMatch: match,
             pullCommand: buildPullCommand({ integration, name: fn.name, type: 'tool', source: { env } }),
             code: { kind: 'deployed', type: 'tool' }
         };
     }
     return {
         ...base,
+        implementation: fn.type === 'action' ? 'action' : null,
+        toolMeta: null,
         scopes: fn.scopes ?? [],
-        scopesMatch: 'all',
+        scopesMatch: null,
         pullCommand: buildPullCommand({ integration, name: fn.name, type: fn.type, source: listed ? { env } : { catalog: true, provider } }),
         code: listed ? { kind: 'deployed', type: fn.type } : { kind: 'template', type: fn.type }
     };

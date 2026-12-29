@@ -24,6 +24,7 @@ import {
     Input
 } from '@nangohq/design-system';
 
+import { AllowedIpsInput, allowedIpsLabel, useAllowedIps, useApiKeyIpAllowlistAvailability } from '@/components/patterns/AllowedIpsInput';
 import { DestructiveActionModal } from '@/components/patterns/DestructiveActionModal';
 import { AlertButtonLink } from '@/components/ui/AlertButtonLink';
 import { EmptyCard } from '@/components/ui/EmptyCard';
@@ -63,7 +64,10 @@ function formatDate(value: string | null): string {
 const CreateAccountApiKeyDialog: React.FC = () => {
     const [open, setOpen] = useState(false);
     const [displayName, setDisplayName] = useState('');
+    const [allowedIpRows, setAllowedIpRows] = useState<string[]>([]);
+    const allowedIps = useAllowedIps(allowedIpRows);
     const inputId = useId();
+    const allowedIpsId = useId();
     const formId = useId();
     const { mutateAsync: createAccountApiKey, isPending } = useCreateAccountApiKey();
     const { toast } = useToast();
@@ -72,6 +76,7 @@ const CreateAccountApiKeyDialog: React.FC = () => {
         setOpen(nextOpen);
         if (!nextOpen) {
             setDisplayName('');
+            setAllowedIpRows([]);
         }
     };
 
@@ -82,7 +87,7 @@ const CreateAccountApiKeyDialog: React.FC = () => {
         }
 
         try {
-            await createAccountApiKey({ display_name: name });
+            await createAccountApiKey({ display_name: name, ...(allowedIps.changed && { allowed_ips: allowedIps.entries }) });
             track('auth:api_key_create', {});
             handleOpenChange(false);
             toast({ title: 'Account API key created', variant: 'success' });
@@ -109,6 +114,7 @@ const CreateAccountApiKeyDialog: React.FC = () => {
                 <DialogBody>
                     <form
                         id={formId}
+                        className="flex flex-col gap-4"
                         onSubmit={(event) => {
                             event.preventDefault();
                             void handleCreate();
@@ -126,13 +132,20 @@ const CreateAccountApiKeyDialog: React.FC = () => {
                                 autoFocus
                             />
                         </Field>
+                        <Field>
+                            <FieldLabel htmlFor={allowedIpsId}>Allowed IP addresses</FieldLabel>
+                            <AllowedIpsInput id={allowedIpsId} rows={allowedIpRows} onChange={setAllowedIpRows} allowedIps={allowedIps} />
+                            <p className="text-text-secondary text-body-small-regular">
+                                With no addresses, the key can be used from anywhere. This can&apos;t be changed later.
+                            </p>
+                        </Field>
                     </form>
                 </DialogBody>
                 <DialogFooter>
                     <Button type="button" variant="outline" size="sm" onClick={() => handleOpenChange(false)}>
                         Cancel
                     </Button>
-                    <Button type="submit" form={formId} size="sm" loading={isPending} disabled={!displayName.trim()}>
+                    <Button type="submit" form={formId} size="sm" loading={isPending} disabled={!displayName.trim() || !!allowedIps.error}>
                         Create Account API key
                     </Button>
                 </DialogFooter>
@@ -150,14 +163,13 @@ const DeleteAccountApiKeyButton: React.FC<{
 
     return (
         <DestructiveActionModal
-            title="Delete Account API key"
+            title="Delete Account API key?"
             description={
                 <>
                     This action is irreversible. Any services using <strong className="text-text-strong">{apiKey.display_name}</strong> will lose account access
                     immediately.
                 </>
             }
-            inputLabel="To confirm, type the Account API key name below:"
             confirmationKeyword={apiKey.display_name}
             confirmButtonText="Delete Account API key"
             trigger={
@@ -178,6 +190,7 @@ export const AccountApiKeysShow: React.FC = () => {
     const canListAccountKeys = can('account:api_keys:list');
     const canDeleteAccountKeys = can('account:api_keys:delete');
     const { data, isLoading, isError, refetch } = useAccountApiKeys(Boolean(user) && canListAccountKeys);
+    const ipAllowlistAvailability = useApiKeyIpAllowlistAvailability();
     const { mutateAsync: deleteAccountApiKey, isPending: isDeleting } = useDeleteAccountApiKey();
     const { toast } = useToast();
 
@@ -273,6 +286,7 @@ export const AccountApiKeysShow: React.FC = () => {
                             <TableRow>
                                 <TableHead>Name</TableHead>
                                 <TableHead>Access</TableHead>
+                                <TableHead>Allowed from</TableHead>
                                 <TableHead>Created</TableHead>
                                 <TableHead>Last used</TableHead>
                                 <TableHead>Action</TableHead>
@@ -286,6 +300,14 @@ export const AccountApiKeysShow: React.FC = () => {
                                     </TableCell>
                                     <TableCell>
                                         <span className="text-body-small-regular text-text-secondary">Account-level APIs</span>
+                                    </TableCell>
+                                    <TableCell>
+                                        <span
+                                            className="text-body-small-regular text-text-secondary"
+                                            title={allowedIpsLabel(apiKey.allowed_ips, ipAllowlistAvailability).title}
+                                        >
+                                            {allowedIpsLabel(apiKey.allowed_ips, ipAllowlistAvailability).label}
+                                        </span>
                                     </TableCell>
                                     <TableCell>
                                         <span className="text-text-secondary">{formatDate(apiKey.created_at)}</span>

@@ -15,13 +15,14 @@
     },
     "keywords": [],
     "dependencies": {
+        "@nangohq/database": "file:../database",
         "@nangohq/egress": "file:../egress",
         "@nangohq/feature-flags": "file:../feature-flags",
         "@nangohq/logs": "file:../logs",
         "@nangohq/shared": "file:../shared",
         "@nangohq/utils": "file:../utils",
         "@nangohq/kvstore": "file:../kvstore",
-        "axios": "1.20.0",
+        "axios": "1.22.0",
         "dayjs": "1.11.7",
         "dayjs-plugin-utc": "0.1.2",
         "rate-limiter-flexible": "5.0.3"

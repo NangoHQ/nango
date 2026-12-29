@@ -1,3 +1,70 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-business-units` | Business units and business-unit groups, including lifecycle, memberships, external references, and available feature settings. | [Sync](/guides/syncs/sync-functions) |
+| `sync-channels` | Channels and their associated data-source references, branding, and connection indicators. | [Sync](/guides/syncs/sync-functions) |
+| `sync-client-groups` | Client groups, immutable group types, business-unit assignments, memberships, report locales, and available creation/update instants. | [Sync](/guides/syncs/sync-functions) |
+| `sync-clients` | Clients with contact and address details, reporting and module configuration, assignments, external identifiers, and available audit instants. | [Sync](/guides/syncs/sync-functions) |
+| `sync-data-profiles` | Data profiles, business-unit assignments, reporting feature settings, and available audit instants. | [Sync](/guides/syncs/sync-functions) |
+| `sync-executive-summaries` | Executive summary identities, dashboard section associations, enabled indicators, and references to associated items. | [Sync](/guides/syncs/sync-functions) |
+| `sync-executive-summary-items` | Executive summary items, including parent references, titles, content, assignments, applicable ranges, and available dashboard context. | [Sync](/guides/syncs/sync-functions) |
+| `sync-leads` | Make lead contact, attribution, lifecycle, and event data available as a replicated dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-orders` | Make orders and their line item and flight form data available as a replicated dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-roles` | Make assignable user roles and their permissions available as a replicated reference dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-services` | Make the available service catalog and instance connection states available as a replicated dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-users` | Make user identity, role associations, module access, and dashboard preferences available as a replicated dataset. | [Sync](/guides/syncs/sync-functions) |
+| `create-business-unit` | Create a single business unit or a group of business units. | [Tool](/guides/tools/customize-tools) |
+| `create-client` | Create a client with reporting configuration, optional contact information, assignments, and module settings. | [Tool](/guides/tools/customize-tools) |
+| `create-client-group` | Create a group containing clients or other client groups. | [Tool](/guides/tools/customize-tools) |
+| `create-executive-summary` | Create an executive summary associated with a dashboard section. | [Tool](/guides/tools/customize-tools) |
+| `create-executive-summary-item` | Create an executive summary content item with optional title, client/group assignment, and applicable range. | [Tool](/guides/tools/customize-tools) |
+| `create-user` | Create a user with explicit account type, access associations, and optional profile or module settings. Administrative user creation requires sufficient authority in the connected account. | [Tool](/guides/tools/customize-tools) |
+| `delete-business-unit` | Delete an existing business unit. Recoverability and effects on dependent resources are not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-client-group` | Delete a client group rather than merely removing one of its members. Recoverability is not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-executive-summary` | Delete an executive summary container. Recoverability and treatment of associated items are not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-executive-summary-item` | Delete one executive summary content item. Recoverability is not documented. | [Tool](/guides/tools/customize-tools) |
+| `disable-dashboard-executive-summaries` | Hide executive summaries across an entire dashboard without requesting their deletion. | [Tool](/guides/tools/customize-tools) |
+| `enable-dashboard-executive-summaries` | Enable executive-summary display across a dashboard. | [Tool](/guides/tools/customize-tools) |
+| `get-api-welcome-message` | Read the TapClicks API welcome message to verify that the configured API endpoint responds. | [Tool](/guides/tools/customize-tools) |
+| `get-business-unit` | Get a business unit and its configuration by ID. | [Tool](/guides/tools/customize-tools) |
+| `get-channel` | Get a channel and its associated data sources. | [Tool](/guides/tools/customize-tools) |
+| `get-client` | Get a client, contact details, reporting configuration, assignments, and available module settings. | [Tool](/guides/tools/customize-tools) |
+| `get-client-group` | Get a client group, including its type and memberships. | [Tool](/guides/tools/customize-tools) |
+| `get-current-date-range` | Get the currently selected reporting date range and comparison configuration. | [Tool](/guides/tools/customize-tools) |
+| `get-data-profile` | Get a data profile and its reporting feature settings. | [Tool](/guides/tools/customize-tools) |
+| `get-executive-summary` | Get an executive summary, its section association, enabled state, and associated items. | [Tool](/guides/tools/customize-tools) |
+| `get-executive-summary-item` | Get an executive summary item's content, assignment, range, and related dashboard information. | [Tool](/guides/tools/customize-tools) |
+| `get-lead` | Retrieve a lead's identity, contact details, attribution, status, and call information. | [Tool](/guides/tools/customize-tools) |
+| `get-order` | Get an order with its custom attributes, line items, flights, and workflow state. | [Tool](/guides/tools/customize-tools) |
+| `get-role` | Retrieve a user role and its business unit, reporting templates, and dashboard or alert permissions. | [Tool](/guides/tools/customize-tools) |
+| `get-service` | Retrieve a data-source service and inspect whether it is connected and active. | [Tool](/guides/tools/customize-tools) |
+| `get-user` | Retrieve a user's identity, access associations, module settings, and dashboard preferences. | [Tool](/guides/tools/customize-tools) |
+| `list-business-units` | Browse one page of business units, optionally restricting or excluding IDs. | [Tool](/guides/tools/customize-tools) |
+| `list-channels` | List the channels available in this instance and their data sources. | [Tool](/guides/tools/customize-tools) |
+| `list-client-categories` | List classification categories that can be assigned to clients. | [Tool](/guides/tools/customize-tools) |
+| `list-client-groups` | Browse one page of client groups, optionally including or excluding specific IDs. | [Tool](/guides/tools/customize-tools) |
+| `list-clients` | Browse one page of clients and their reporting assignments. | [Tool](/guides/tools/customize-tools) |
+| `list-data-profiles` | Browse one page of data profiles and their reporting settings. | [Tool](/guides/tools/customize-tools) |
+| `list-data-types` | List the available field data types with labels, selection indicators, and numeric metadata. | [Tool](/guides/tools/customize-tools) |
+| `list-executive-summaries` | Browse one page of executive summary identities, section associations, and enabled states. | [Tool](/guides/tools/customize-tools) |
+| `list-executive-summary-items` | Browse one page of executive summary items with their content and assignment details. | [Tool](/guides/tools/customize-tools) |
+| `list-languages` | List the languages supported by TapClicks. | [Tool](/guides/tools/customize-tools) |
+| `list-leads` | Browse one page of leads, optionally filtered by field values and an event date range. | [Tool](/guides/tools/customize-tools) |
+| `list-orders` | List one page of orders, optionally restricted to a modification window including line item changes. | [Tool](/guides/tools/customize-tools) |
+| `list-scheduled-report-usage` | Read one page of scheduled-report usage aggregated by client and report status. | [Tool](/guides/tools/customize-tools) |
+| `list-service-data-views` | List the data views available for a service, including the identifiers needed to query service data. | [Tool](/guides/tools/customize-tools) |
+| `list-user-timezones` | List supported named user timezones and their display labels. | [Tool](/guides/tools/customize-tools) |
+| `list-user-types` | List the user account types supported by TapClicks and their display names. | [Tool](/guides/tools/customize-tools) |
+| `list-users` | Browse one page of users, optionally matching exact email, type, or status. | [Tool](/guides/tools/customize-tools) |
+| `search-lead-analytics` | Retrieve a page of grouped or aggregated lead analytics using selected fields and date filters. | [Tool](/guides/tools/customize-tools) |
+| `search-service-data` | Read one page of service data with selected metrics, filters, date ranges, grouping, and native aggregation. | [Tool](/guides/tools/customize-tools) |
+| `update-business-unit` | Partially update a business unit while preserving unspecified settings and immutable type. | [Tool](/guides/tools/customize-tools) |
+| `update-client` | Partially update a client's contact, reporting, assignment, and module settings without clearing omitted public fields. | [Tool](/guides/tools/customize-tools) |
+| `update-client-group` | Partially update a client group, preserving unspecified settings and immutable group type. | [Tool](/guides/tools/customize-tools) |
+| `update-executive-summary` | Update the dashboard section associated with an existing executive summary. | [Tool](/guides/tools/customize-tools) |
+| `update-executive-summary-item` | Partially update an executive summary item's content, parent, title, assignment, or range. | [Tool](/guides/tools/customize-tools) |
+| `update-flight` | Modify selected custom fields on a flight and optionally append a comment. | [Tool](/guides/tools/customize-tools) |
+| `update-line-item` | Modify selected custom fields on an order line item and optionally append a comment. | [Tool](/guides/tools/customize-tools) |
+| `update-order` | Modify selected custom fields on an existing order and optionally append a comment describing the change. | [Tool](/guides/tools/customize-tools) |
+| `update-user` | Partially modify an existing user's profile, access assignments, password, modules, or dashboard preferences while preserving omitted readable settings. Requires user-management authority. | [Tool](/guides/tools/customize-tools) |

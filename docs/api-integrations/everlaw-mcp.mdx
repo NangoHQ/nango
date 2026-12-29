@@ -1,0 +1,115 @@
+---
+title: 'Everlaw (MCP)'
+sidebarTitle: 'Everlaw (MCP)'
+description: 'Connect AI tools to Everlaw via the Model Context Protocol (MCP)'
+---
+
+## 🚀 Quickstart
+
+Connect to the Everlaw MCP server with Nango and call MCP tools. Everlaw's MCP server does not support dynamic client registration, so you must first get an OAuth client from Everlaw.
+
+<Steps>
+    <Step id="register-oauth-app" title="Get an OAuth client from Everlaw">
+        Follow [How to register your own Everlaw MCP OAuth app](/api-integrations/everlaw-mcp/how-to-register-your-own-everlaw-mcp-oauth-app) to get a client ID and client secret.
+    </Step>
+    <Step id="create-integration" title="Create the integration">
+        In Nango ([free signup](https://app.nango.dev)), go to **Integrations** → _Configure New Integration_ → _Everlaw (MCP)_. Enter your client ID and client secret, and add the scopes your MCP tools need (see [Everlaw (MCP) guides](#everlaw-mcp-guides)).
+    </Step>
+    <Step id="authorize-everlaw" title="Authorize Everlaw">
+        Go to **Connections** → _Add Test Connection_ → _Authorize_, then log in to Everlaw. Later, you'll let your users do the same directly from your app.
+    </Step>
+    <Step id="call-everlaw-mcp" title="Call the Everlaw MCP API">
+        Make your first MCP request (initialize handshake). Replace the placeholders below with your [Environment API key](/reference/backend/http-api/api-keys), integration ID, and connection ID:
+        <Tabs>
+            <Tab title="cURL">
+
+                ```bash
+                curl "https://api.nango.dev/proxy/v1/mcp" \
+                  -X POST \
+                  -H "Authorization: Bearer <NANGO-API-KEY>" \
+                  -H "Provider-Config-Key: <INTEGRATION-ID>" \
+                  -H "Connection-Id: <CONNECTION-ID>" \
+                  -H "Content-Type: application/json" \
+                  -d '{
+                    "jsonrpc": "2.0",
+                    "id": 1,
+                    "method": "initialize",
+                    "params": {
+                        "protocolVersion": "2025-06-18",
+                        "capabilities": {},
+                        "clientInfo": {
+                            "name": "nango-client",
+                            "version": "1.0.0"
+                        }
+                    }
+                }'
+                ```
+
+            </Tab>
+
+            <Tab title="Node">
+
+                Install Nango's backend SDK with `npm i @nangohq/node`. Then run:
+
+                ```typescript
+                import { Nango } from '@nangohq/node';
+
+                const nango = new Nango({ apiKey: '<NANGO-API-KEY>' });
+
+                const res = await nango.post({
+                    endpoint: '/v1/mcp',
+                    providerConfigKey: '<INTEGRATION-ID>',
+                    connectionId: '<CONNECTION-ID>',
+                    data: {
+                        jsonrpc: '2.0',
+                        id: 1,
+                        method: 'initialize',
+                        params: {
+                            protocolVersion: '2025-06-18',
+                            capabilities: {},
+                            clientInfo: {
+                                name: 'nango-client',
+                                version: '1.0.0'
+                            }
+                        }
+                    }
+                });
+
+                console.log(res.data);
+                ```
+            </Tab>
+
+        </Tabs>
+        ✅ You're connected! Check the **Logs** tab in Nango to inspect requests.
+    </Step>
+
+    <Step id="implement-nango" title="Implement Nango in your app">
+        Follow our [Auth implementation guide](/guides/auth/overview) to integrate Nango in your app.
+    </Step>
+</Steps>
+
+## 📚 Everlaw (MCP) guides
+
+Everlaw's OAuth server does not let Nango register its own client. Everlaw issues the client for you, and you enter its client ID and client secret in the Nango integration.
+
+Nango requests no default scopes. Add the Everlaw scope groups that your MCP tools need. Everlaw lists the scope for each tool in its [MCP server article](https://support.everlaw.com/hc/en-us/articles/49986656959771-Everlaw-MCP-Server):
+
+- `PLATFORM_READ`, `REVIEW_READ`, `DATA_READ` and `DEEP_DIVE_READ` cover the read tools
+- `DATA_WRITE` covers the write tools, such as `CreateDatabase` and `UploadFileFromLink`
+- `USER_MANAGEMENT_READ` covers `GetProjectUsers`
+
+Each user signs in with their own Everlaw account, so the MCP server acts with that user's permissions. A connection reaches only the projects that the user can see in Everlaw.
+
+- [How to register your own Everlaw MCP OAuth app](/api-integrations/everlaw-mcp/how-to-register-your-own-everlaw-mcp-oauth-app)  
+Get an OAuth client from Everlaw and connect it to Nango.
+
+Official resources: [Everlaw MCP Server](https://support.everlaw.com/hc/en-us/articles/49986656959771-Everlaw-MCP-Server), [Everlaw API](https://api.everlaw.com/docs/)
+
+## API gotchas
+
+- An Everlaw Organization Admin must turn on OAuth for the organization before users can connect. It is off by default.
+- This integration uses Everlaw's US hosts (`app.everlaw.com` and `api.everlaw.com`).
+- The connection's token also works on Everlaw's REST API (`/v1/...`), so you can call both through the proxy on the same connection. You don't need a second integration for REST.
+- `tools/list` also returns tools that the connection's scopes don't cover. For example, a connection with only the `_READ` scopes still gets `CreateDatabase`, `UploadFileFromLink` and `GetProjectUsers`. Don't use `tools/list` to find out what a connection can do.
+
+---

@@ -70,7 +70,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/grain-api-key/syncs/sync-hooks/f06d4bb9d3483f2cbc8f03924998c334cc6cba298e4712470f921baefa1f4f14.cjs",
+                "ts": "templates-zero/grain-api-key/syncs/sync-hooks/f06d4bb9d3483f2cbc8f03924998c334cc6cba298e4712470f921baefa1f4f14.ts"
+            }
         },
         {
             "type": "sync",
@@ -126,7 +130,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/grain-api-key/syncs/sync-meeting-types/8cd3b20833f53b890bf7618abe4c0d0bbde838bf4972c5c144b0d40cc172ccd8.cjs",
+                "ts": "templates-zero/grain-api-key/syncs/sync-meeting-types/8cd3b20833f53b890bf7618abe4c0d0bbde838bf4972c5c144b0d40cc172ccd8.ts"
+            }
         },
         {
             "type": "sync",
@@ -307,7 +315,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/grain-api-key/syncs/sync-recordings/e46e0b3a495290b940bf6d8007f35a838c123dc17a1a3d7cf5bf7bb5bef26634.cjs",
+                "ts": "templates-zero/grain-api-key/syncs/sync-recordings/e46e0b3a495290b940bf6d8007f35a838c123dc17a1a3d7cf5bf7bb5bef26634.ts"
+            }
         },
         {
             "type": "sync",
@@ -354,7 +366,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/grain-api-key/syncs/sync-teams/99e8a1cb08c0127d7bcc140a3449c95a866ec1e66faf04f6b866e36b6b01af14.cjs",
+                "ts": "templates-zero/grain-api-key/syncs/sync-teams/99e8a1cb08c0127d7bcc140a3449c95a866ec1e66faf04f6b866e36b6b01af14.ts"
+            }
         },
         {
             "type": "sync",
@@ -580,7 +596,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/grain-api-key/syncs/sync-uploads/dc58b00dc39a3c2c40303df0350d689709e18de3a292aeee7b38de1805feb9bd.cjs",
+                "ts": "templates-zero/grain-api-key/syncs/sync-uploads/dc58b00dc39a3c2c40303df0350d689709e18de3a292aeee7b38de1805feb9bd.ts"
+            }
         }
     ],
     "onEventScripts": {

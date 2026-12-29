@@ -58,7 +58,8 @@ export function securityMiddlewares(): RequestHandler[] {
                     'https://*.stripe.com',
                     'https://*.plain.com',
                     'wss://*.plain.com',
-                    'https://raw.githubusercontent.com'
+                    'https://raw.githubusercontent.com',
+                    'https://*.awswaf.com'
                 ],
                 fontSrc: ["'self'", 'data:', 'https://*.googleapis.com', 'https://*.gstatic.com', 'https://*.cdn-plain.com'],
                 formAction: ["'self'", ...oauthCspSources],
@@ -99,7 +100,8 @@ export function securityMiddlewares(): RequestHandler[] {
                     'https://apis.google.com',
                     'https://*.posthog.com',
                     'https://www.youtube.com',
-                    'https://*.cdn-plain.com'
+                    'https://*.cdn-plain.com',
+                    'https://*.awswaf.com'
                 ],
                 styleSrc: ['blob:', "'self'", "'unsafe-inline'", 'https://*.googleapis.com', hostPublic, hostApi],
                 workerSrc: ['blob:', "'self'", hostPublic, hostApi, 'https://*.googleapis.com', 'https://*.posthog.com']

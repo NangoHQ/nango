@@ -74,6 +74,7 @@ describe(`POST ${endpoint}`, () => {
         expect(res.json).toStrictEqual<typeof res.json>({
             data: {
                 expires_at: expect.toBeIsoDate(),
+                browser_binding_token: expect.any(String),
                 connect_link: expect.any(String),
                 token: expect.any(String)
             }
@@ -194,6 +195,7 @@ describe(`POST ${endpoint}`, () => {
             expect(res.json).toStrictEqual<typeof res.json>({
                 data: {
                     expires_at: expect.toBeIsoDate(),
+                    browser_binding_token: expect.any(String),
                     connect_link: expect.any(String),
                     token: expect.any(String)
                 }
@@ -250,6 +252,7 @@ describe(`POST ${endpoint}`, () => {
             expect(res.json).toStrictEqual<typeof res.json>({
                 data: {
                     expires_at: expect.toBeIsoDate(),
+                    browser_binding_token: expect.any(String),
                     connect_link: expect.any(String),
                     token: expect.any(String)
                 }
@@ -278,6 +281,7 @@ describe(`POST ${endpoint}`, () => {
             expect(res.json).toStrictEqual<typeof res.json>({
                 data: {
                     expires_at: expect.toBeIsoDate(),
+                    browser_binding_token: expect.any(String),
                     connect_link: expect.any(String),
                     token: expect.any(String)
                 }

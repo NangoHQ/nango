@@ -2303,7 +2303,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/youtube/syncs/caption-tracks/a2c6976dee327698b5471cb4c4e50c27eb3eda8c6793c798973b4d80305e6734.cjs",
+                "ts": "templates-zero/youtube/syncs/caption-tracks/a2c6976dee327698b5471cb4c4e50c27eb3eda8c6793c798973b4d80305e6734.ts"
+            }
         },
         {
             "type": "sync",
@@ -2398,7 +2402,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/youtube/syncs/channel-playlists/93e1d8d7ce01af6b8780343af799ce3faee4029a554ed45cea9a71c073537160.cjs",
+                "ts": "templates-zero/youtube/syncs/channel-playlists/93e1d8d7ce01af6b8780343af799ce3faee4029a554ed45cea9a71c073537160.ts"
+            }
         },
         {
             "type": "sync",
@@ -2492,7 +2500,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/youtube/syncs/channels/4f47c56e7816a9a66a5946c7fdd9e6900bacfe62e4fd37d428d9906d1713950c.cjs",
+                "ts": "templates-zero/youtube/syncs/channels/4f47c56e7816a9a66a5946c7fdd9e6900bacfe62e4fd37d428d9906d1713950c.ts"
+            }
         },
         {
             "type": "sync",
@@ -2684,7 +2696,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/youtube/syncs/comment-threads/609da1676bd7cffea4fc59dee81b0f3f9fe7331d70b5e84de15dc68e439cca13.cjs",
+                "ts": "templates-zero/youtube/syncs/comment-threads/609da1676bd7cffea4fc59dee81b0f3f9fe7331d70b5e84de15dc68e439cca13.ts"
+            }
         },
         {
             "type": "sync",
@@ -2785,7 +2801,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/youtube/syncs/playlist-items/a2f92ddfec7b99eacd514c5783b60a6eb28d637160d0587b15c6ebbc6c64bf6f.cjs",
+                "ts": "templates-zero/youtube/syncs/playlist-items/a2f92ddfec7b99eacd514c5783b60a6eb28d637160d0587b15c6ebbc6c64bf6f.ts"
+            }
         },
         {
             "type": "sync",
@@ -2906,7 +2926,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/youtube/syncs/uploaded-videos/41ce9e380cbeb42176e9d960e901ce279e27daf7cf51b340a8ed027ef068b28f.cjs",
+                "ts": "templates-zero/youtube/syncs/uploaded-videos/41ce9e380cbeb42176e9d960e901ce279e27daf7cf51b340a8ed027ef068b28f.ts"
+            }
         }
     ],
     "onEventScripts": {

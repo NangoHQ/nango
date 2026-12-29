@@ -1,3 +1,54 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-categories` | Make Vimeo category taxonomy records available with hierarchy, links, and last featured-video times. | [Sync](/guides/syncs/sync-functions) |
+| `sync-channels` | Make Vimeo channel discovery records available with owner, privacy, category assignments, tags, and creation time. | [Sync](/guides/syncs/sync-functions) |
+| `sync-custom-logos` | Make connected-user custom-logo records available with active state and image renditions. | [Sync](/guides/syncs/sync-functions) |
+| `sync-embed-presets` | Make connected-user embed presets available with typed button, logo, and outro settings. | [Sync](/guides/syncs/sync-functions) |
+| `sync-groups` | Make Vimeo group discovery records available with description, owner, view privacy, and creation/modification times. | [Sync](/guides/syncs/sync-functions) |
+| `sync-on-demand-genres` | Make the global On Demand genre catalog available as canonical genre IDs, display names and browser links. | [Sync](/guides/syncs/sync-functions) |
+| `sync-on-demand-regions` | Make the global On Demand country-region catalog available as country codes and names. | [Sync](/guides/syncs/sync-functions) |
+| `sync-on-demand-seasons` | Make seasons belonging to a configured On Demand page available with descriptions, positions and video counts. | [Sync](/guides/syncs/sync-functions) |
+| `sync-on-demand-videos` | Make the videos associated with a configured On Demand page available with discovery metadata and season references. | [Sync](/guides/syncs/sync-functions) |
+| `sync-portfolios` | Make an account's portfolios available with names, descriptions, browser links, saved video order and video totals. | [Sync](/guides/syncs/sync-functions) |
+| `sync-projects` | Make an authorized account's private project dataset available with folder names, owner IDs, video counts and lifecycle timestamps. | [Sync](/guides/syncs/sync-functions) |
+| `sync-uploaded-videos` | Make the connected user's uploaded-video metadata available as records, including private uploads the connection is authorized to read. | [Sync](/guides/syncs/sync-functions) |
+| `sync-watch-later-videos` | Make the video metadata in one authorized user's Watch Later queue available as records. The queue owner is explicit configuration and can differ from each video's owner. | [Sync](/guides/syncs/sync-functions) |
+| `get-category` | Get a category's identity, hierarchy, browser link, and last featured-video time. | [Tool](/guides/tools/customize-tools) |
+| `get-channel` | Get a channel's description, owner, audience privacy, categories, tags, and creation time. | [Tool](/guides/tools/customize-tools) |
+| `get-group` | Get a group's description, owner, privacy rules, and creation and modification times. | [Tool](/guides/tools/customize-tools) |
+| `get-on-demand-genre` | Get the display name and browser link for an On Demand genre. | [Tool](/guides/tools/customize-tools) |
+| `get-on-demand-page` | Get an On Demand film or series page's identity, description, publication/preorder state, owner, and linked film/trailer. | [Tool](/guides/tools/customize-tools) |
+| `get-on-demand-region` | Look up an On Demand region by its country code. | [Tool](/guides/tools/customize-tools) |
+| `get-on-demand-season` | Get a season's title, description, position and video count within its On Demand page. | [Tool](/guides/tools/customize-tools) |
+| `get-tag` | Look up a Vimeo tag by its text and return its canonical name and associated video count. | [Tool](/guides/tools/customize-tools) |
+| `get-upload-quota` | Get the connected account's available upload quota in bytes, including lifetime and periodic usage when Vimeo supplies it. | [Tool](/guides/tools/customize-tools) |
+| `get-user` | Get the connected user's profile or look up a specified Vimeo user by ID. | [Tool](/guides/tools/customize-tools) |
+| `get-video` | Get a video's metadata, privacy permissions, thumbnail choices, and upload and transcoding state by its Vimeo ID. | [Tool](/guides/tools/customize-tools) |
+| `list-category-videos` | List one page of category videos with text, featured, or embeddability filtering. | [Tool](/guides/tools/customize-tools) |
+| `list-channel-moderators` | List one page of users moderating a channel, optionally filtering by text. | [Tool](/guides/tools/customize-tools) |
+| `list-channel-tags` | List tags assigned to a channel, including canonical names and related-video counts. | [Tool](/guides/tools/customize-tools) |
+| `list-channel-videos` | List one page of channel videos or locate the page containing a known video, with optional text and embeddability filtering. | [Tool](/guides/tools/customize-tools) |
+| `list-custom-logos` | List the connected user's custom logos with usable image URLs and dimensions. | [Tool](/guides/tools/customize-tools) |
+| `list-embed-presets` | List one page of a user's reusable embed presets with typed button, logo, and outro settings. | [Tool](/guides/tools/customize-tools) |
+| `list-group-members` | List one page of group members, optionally restricted to moderators or filtered by text. | [Tool](/guides/tools/customize-tools) |
+| `list-group-videos` | List one page of group videos with optional text and embeddability filtering. | [Tool](/guides/tools/customize-tools) |
+| `list-groups` | List one page of groups globally or in a category, optionally filtering by text. | [Tool](/guides/tools/customize-tools) |
+| `list-liked-videos` | List one page of videos a user liked, optionally filtering by text or embeddability. | [Tool](/guides/tools/customize-tools) |
+| `list-on-demand-genres` | List the available On Demand genres, or the genres assigned to one On Demand page. | [Tool](/guides/tools/customize-tools) |
+| `list-on-demand-pages-by-genre` | Browse one page of On Demand films and series in a genre, optionally narrowing by text or regional filter. | [Tool](/guides/tools/customize-tools) |
+| `list-on-demand-posters` | List one page of poster image sets and their directly usable image URLs for an On Demand page. | [Tool](/guides/tools/customize-tools) |
+| `list-on-demand-regions` | List the On Demand region catalog as country codes and names. | [Tool](/guides/tools/customize-tools) |
+| `list-on-demand-seasons` | List one page of seasons belonging to an On Demand page, optionally restricted to viewable seasons. | [Tool](/guides/tools/customize-tools) |
+| `list-on-demand-videos` | List one page of videos belonging to an On Demand page or one of its seasons. | [Tool](/guides/tools/customize-tools) |
+| `list-portfolios` | List one page of a user's portfolios, optionally filtered by text. | [Tool](/guides/tools/customize-tools) |
+| `list-projects` | List one page of a user's projects, including folder names and video counts. Requires private scope and account access. | [Tool](/guides/tools/customize-tools) |
+| `list-uploaded-videos` | Browse one page of videos uploaded by the connected Vimeo user, optionally filtering, searching, sorting, or locating the page containing a known video. | [Tool](/guides/tools/customize-tools) |
+| `list-user-feed-activities` | List one page of video-related activities in a user's feed. Requires private scope and access to that user's feed. | [Tool](/guides/tools/customize-tools) |
+| `list-user-followers` | List one page of users following a specified Vimeo user, optionally narrowed by text. | [Tool](/guides/tools/customize-tools) |
+| `list-user-following` | List one page of users followed by a specified Vimeo user, optionally limited to online users or text matches. | [Tool](/guides/tools/customize-tools) |
+| `list-user-pictures` | List one page of a user's portrait image sets and all available image variants. | [Tool](/guides/tools/customize-tools) |
+| `list-video-likers` | List one page of user profiles for people who liked a video. | [Tool](/guides/tools/customize-tools) |
+| `list-watch-later-videos` | Browse one page of videos in a specified user's Watch Later queue, optionally matching text, filtering embeddability, or sorting the results. The connection must be permitted to read that private queue. | [Tool](/guides/tools/customize-tools) |
+| `search-users` | Find Vimeo users with a text query and retrieve one page of matching profiles. | [Tool](/guides/tools/customize-tools) |

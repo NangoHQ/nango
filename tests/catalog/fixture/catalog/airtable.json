@@ -1,0 +1,133 @@
+{
+    "providerConfigKey": "airtable",
+    "sdkVersion": "0.72.6",
+    "onEventScripts": {
+        "post-connection-creation": [],
+        "pre-connection-deletion": [],
+        "validate-connection": []
+    },
+    "syncs": [
+        {
+            "type": "sync",
+            "sync_type": "full",
+            "track_deletes": false,
+            "auto_start": true,
+            "webhookSubscriptions": [],
+            "features": [],
+            "name": "tables",
+            "description": "The tables the connection can read.",
+            "endpoints": [
+                {
+                    "method": "GET",
+                    "path": "/syncs/tables"
+                }
+            ],
+            "runs": "every day",
+            "scopes": [
+                "schema.bases:read"
+            ],
+            "input": null,
+            "output": [
+                "Table"
+            ],
+            "usedModels": [
+                "Table"
+            ],
+            "version": "1.0.0",
+            "json_schema": {
+                "definitions": {
+                    "Table": {
+                        "type": "object"
+                    }
+                }
+            },
+            "location": {
+                "js": "templates-zero/airtable/syncs/tables/6666666666666666666666666666666666666666666666666666666666666666.cjs",
+                "ts": "templates-zero/airtable/syncs/tables/6666666666666666666666666666666666666666666666666666666666666666.ts"
+            }
+        },
+        {
+            "type": "sync",
+            "sync_type": "full",
+            "track_deletes": false,
+            "auto_start": true,
+            "webhookSubscriptions": [],
+            "features": [],
+            "name": "bases",
+            "description": "The bases the connection can read.",
+            "endpoints": [
+                {
+                    "method": "GET",
+                    "path": "/syncs/bases"
+                }
+            ],
+            "runs": "every day",
+            "scopes": [
+                "schema.bases:read"
+            ],
+            "input": null,
+            "output": [
+                "Base"
+            ],
+            "usedModels": [
+                "Base"
+            ],
+            "version": "1.0.0",
+            "json_schema": {
+                "definitions": {
+                    "Base": {
+                        "type": "object"
+                    }
+                }
+            },
+            "location": {
+                "js": "templates-zero/airtable/syncs/bases/7777777777777777777777777777777777777777777777777777777777777777.cjs",
+                "ts": "templates-zero/airtable/syncs/bases/7777777777777777777777777777777777777777777777777777777777777777.ts"
+            }
+        }
+    ],
+    "actions": [
+        {
+            "type": "action",
+            "endpoint": null,
+            "features": [],
+            "name": "batch-create-records",
+            "description": "Create records in a table.",
+            "input": "ActionInput_airtable_batchcreaterecords",
+            "output": [
+                "ActionOutput_airtable_batchcreaterecords"
+            ],
+            "scopes": [
+                "data.records:write"
+            ],
+            "usedModels": [
+                "ActionInput_airtable_batchcreaterecords",
+                "ActionOutput_airtable_batchcreaterecords"
+            ],
+            "version": "1.0.0",
+            "json_schema": {
+                "definitions": {
+                    "ActionInput_airtable_batchcreaterecords": {
+                        "type": "object",
+                        "properties": {
+                            "baseId": {
+                                "type": "string"
+                            },
+                            "tableId": {
+                                "type": "string"
+                            }
+                        },
+                        "required": [
+                            "baseId",
+                            "tableId"
+                        ],
+                        "additionalProperties": false
+                    },
+                    "ActionOutput_airtable_batchcreaterecords": {
+                        "type": "object"
+                    }
+                }
+            }
+        }
+    ]
+}

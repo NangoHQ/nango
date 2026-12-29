@@ -1,3 +1,66 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-archive-matches` | Make 1968–2022 archive result records available, retaining winner/loser identity, historical ranks, tournament-start dates and recorded serve statistics. Requires BASIC or a History plan. | [Sync](/guides/syncs/sync-functions) |
+| `sync-archive-players` | Make the archive's tour-scoped player biographies and corpus-derived career highs available. Requires BASIC or a History plan. | [Sync](/guides/syncs/sync-functions) |
+| `sync-completed-matches` | Make completed-match results from January 2023 onward available with participant identities, correction versions and tape-completeness measurements. Requires BASIC or a History plan. | [Sync](/guides/syncs/sync-functions) |
+| `sync-events` | Make slate-wide match event records available with event identity, side attribution and observed-versus-inferred stoppage provenance. Requires PRO. | [Sync](/guides/syncs/sync-functions) |
+| `sync-fixtures` | Make upcoming scheduled fixture records available with stable match IDs, participant names and date-only versus timed schedules. | [Sync](/guides/syncs/sync-functions) |
+| `sync-history-incidents` | Make published data-quality incident records available for auditing stored tennis data, including correction and exact affected-match availability. Requires BASIC. | [Sync](/guides/syncs/sync-functions) |
+| `sync-matches` | A replicated collection of match identities, lifecycle/results, participants, availability and correction metadata. | [Sync](/guides/syncs/sync-functions) |
+| `sync-players` | A replicated roster of human/team identities, core biography, held singles ranking and profile correction metadata. | [Sync](/guides/syncs/sync-functions) |
+| `sync-rally-matches` | A replicated catalogue of charted rally matches and parser coverage, independently keyed from live matches. | [Sync](/guides/syncs/sync-functions) |
+| `sync-rankings` | A replicated configured official ranking table or qualified Elo leaderboard, retaining effective dates and field qualifications. | [Sync](/guides/syncs/sync-functions) |
+| `sync-tournaments` | A replicated stable tournament-by-event-type catalogue with current-season tier and curated geography. | [Sync](/guides/syncs/sync-functions) |
+| `batch-get-player-rankings` | Read one page of as-of ranking records for up to 50 roster players or up to 50 archive people from one tour's Elo tape. | [Tool](/guides/tools/customize-tools) |
+| `create-push-token` | Mint a short-lived token for a caller-managed push connection, returning URL and available channel vocabulary without subscribing. | [Tool](/guides/tools/customize-tools) |
+| `delete-webhook` | Delete one existing outbound registration to stop future notification dispatch. | [Tool](/guides/tools/customize-tools) |
+| `get-archive-career` | Get one player's 1968–2022 archive win-loss record, titles, yearly splits and serve aggregates. Requires BASIC or a History plan. | [Tool](/guides/tools/customize-tools) |
+| `get-archive-match` | Get one 1968–2022 archive result with recorded participant details and serve statistics when available. Requires BASIC or a History plan. | [Tool](/guides/tools/customize-tools) |
+| `get-archive-match-tape` | Get a reconstructed 2013–2022 archive result's score sequence, preserving point-versus-game granularity and provenance. Requires ULTRA or any History plan. | [Tool](/guides/tools/customize-tools) |
+| `get-archive-player` | Get one archive biography by corpus person ID and tour. Requires BASIC or a History plan. | [Tool](/guides/tools/customize-tools) |
+| `get-head-to-head` | Get two players' combined historical and current head-to-head record, surface splits and up to 200 recent meetings. Requires BASIC or a History plan; ULTRA adds statistical aggregates. | [Tool](/guides/tools/customize-tools) |
+| `get-history-coverage` | Get the dated, measured completeness rollup by tour and draw before choosing a backtest dataset. Requires BASIC or a History plan; FREE history-taste calls may also apply. | [Tool](/guides/tools/customize-tools) |
+| `get-history-package` | Get one prebuilt history package's manifest, file set, checksums and schema version without downloading the bulk content. | [Tool](/guides/tools/customize-tools) |
+| `get-market-prices` | Get a match's mapped match-winner market and recent probability-like quote ticks per side. Requires PRO. | [Tool](/guides/tools/customize-tools) |
+| `get-match` | Get one match's participants, lifecycle, result and current score, plus entitled market and forecast summaries. | [Tool](/guides/tools/customize-tools) |
+| `get-match-analysis` | Get model thesis and forecast profile, including the input state actually seen by a live forecast. | [Tool](/guides/tools/customize-tools) |
+| `get-match-broadcast` | Get display-ready score and graphics bindings for one match. Requires ULTRA. | [Tool](/guides/tools/customize-tools) |
+| `get-match-charting` | Get all Match Charting Project statistic families for both players and each charted set of a match. Requires ULTRA. | [Tool](/guides/tools/customize-tools) |
+| `get-match-score` | Read current or archived final score, freshness and refusal verdict, optionally checking a held accepted-state sequence. | [Tool](/guides/tools/customize-tools) |
+| `get-match-statistics` | Read separate point-derived and upstream-measured statistics with per-family freshness and divergence. | [Tool](/guides/tools/customize-tools) |
+| `get-match-tape` | Get the recorded score sequence and model history for a live or completed match, with provenance and measured completeness. Requires BASIC or a History plan. | [Tool](/guides/tools/customize-tools) |
+| `get-player` | Get a roster player's biography, distinct ranking fields, profile corrections and cached statistics. | [Tool](/guides/tools/customize-tools) |
+| `get-player-charting` | Get a player's career shot-level charting aggregates and sample size. Requires ULTRA; coverage is curated, not all matches. | [Tool](/guides/tools/customize-tools) |
+| `get-player-rankings` | Get available as-of ranking/rating records for one roster player or one tour-scoped archive person on Elo. | [Tool](/guides/tools/customize-tools) |
+| `get-player-statistics` | Get a player's singles record over Live Tennis API's matches from 2023 onward, with time-window, surface, and tour filters. Includes result and set-based statistics and recent matches; ULTRA connections also receive measured serve/return aggregates. | [Tool](/guides/tools/customize-tools) |
+| `get-rally-match` | Get charted-match metadata and one playing-order page of points, parsed shots and original chart notation. | [Tool](/guides/tools/customize-tools) |
+| `get-service-health` | Check whether the public API responds to its unauthenticated liveness probe. | [Tool](/guides/tools/customize-tools) |
+| `get-tournament` | Get one stable tournament catalogue entry with curated geography and current-season tier. | [Tool](/guides/tools/customize-tools) |
+| `get-usage` | Get the connected key's tier, temporary grant, limits, today's usage and 30-day daily history. | [Tool](/guides/tools/customize-tools) |
+| `list-archive-matches` | List one page of 1968–2022 ATP/WTA archive results with optional name, tournament-date, round and tier filters. Requires BASIC or a History plan. | [Tool](/guides/tools/customize-tools) |
+| `list-archive-players` | List or filter archive player biographies in their tour-scoped corpus namespace. Requires BASIC or a History plan. | [Tool](/guides/tools/customize-tools) |
+| `list-completed-matches` | List one newest-first page of completed matches from January 2023 onward with result correction versions and measured tape coverage. Requires BASIC or a History plan. | [Tool](/guides/tools/customize-tools) |
+| `list-events` | Read one ascending page of match events across the slate, including scorer-stated and inferred stoppages. Requires PRO. | [Tool](/guides/tools/customize-tools) |
+| `list-fixtures` | List one page of upcoming fixtures, earliest first, including date-only schedules. | [Tool](/guides/tools/customize-tools) |
+| `list-history-incidents` | List published data-quality incidents, their affected windows, identification rules and correction availability. Requires BASIC. | [Tool](/guides/tools/customize-tools) |
+| `list-history-packages` | List available prebuilt history package manifests and their file checksums. Requires package entitlement; higher-tier families and year listings have additional plan restrictions. | [Tool](/guides/tools/customize-tools) |
+| `list-incident-matches` | Get the exactly derivable affected-match records for one data-quality incident as parsed structured data. Requires BASIC. | [Tool](/guides/tools/customize-tools) |
+| `list-live-broadcasts` | Get display-ready graphics states for the live slate in one request. Requires ULTRA. | [Tool](/guides/tools/customize-tools) |
+| `list-match-events` | List one newest-first page of tennis events and observed or inferred stoppages for a match. | [Tool](/guides/tools/customize-tools) |
+| `list-match-markets` | List the mapped match-winner market for a match, returning zero or one record. Requires PRO; derivatives are not offered. | [Tool](/guides/tools/customize-tools) |
+| `list-match-point-prices` | Read one ascending page of played points with aligned match-winner quotes and alignment quality. Works for live or completed matches; requires PRO. | [Tool](/guides/tools/customize-tools) |
+| `list-match-points` | Read one provider-sized page of match point frames, coverage and late serve/outcome tags. | [Tool](/guides/tools/customize-tools) |
+| `list-match-prices` | List one newest-first page of mapped winner-market price ticks with side and synthetic-book provenance. | [Tool](/guides/tools/customize-tools) |
+| `list-match-rally-points` | List one page of charted rally construction and shot details linked to a live/history match ID. Requires ULTRA. | [Tool](/guides/tools/customize-tools) |
+| `list-match-score-withdrawals` | Read the retained durable refused-score judgements for one match, oldest first. | [Tool](/guides/tools/customize-tools) |
+| `list-match-status-history` | List one oldest-first page of status transitions and published result restatements. | [Tool](/guides/tools/customize-tools) |
+| `list-matches` | List one page of matches by lifecycle, participants, tournament and availability, optionally using the match change listing. | [Tool](/guides/tools/customize-tools) |
+| `list-matches-with-score-withdrawals` | List one page of match summaries with refused score states since an instant, not player retirements. | [Tool](/guides/tools/customize-tools) |
+| `list-player-stoppages` | List one page of a player's in-match stoppages and non-finishing outcomes over a bounded window, not off-court injuries. | [Tool](/guides/tools/customize-tools) |
+| `list-players` | List one roster-player page, optionally matching a name or selecting corrected published profiles. | [Tool](/guides/tools/customize-tools) |
+| `list-rally-matches` | List one newest-first page of charted matches with shot-by-shot data in their own ID space. | [Tool](/guides/tools/customize-tools) |
+| `list-rankings` | List one page of one official ranking table or qualified Elo leaderboard at the newest effective date on/before an as-of date. | [Tool](/guides/tools/customize-tools) |
+| `list-tournaments` | List one page of stable tournament identities by optional name, tour, draw and current-season tier. | [Tool](/guides/tools/customize-tools) |
+| `list-webhooks` | Inspect existing outbound webhook destinations and delivery health without revealing signing secrets. | [Tool](/guides/tools/customize-tools) |

@@ -1,0 +1,41 @@
+---
+title: 'Runearc - How do I link my account?'
+sidebarTitle: 'Runearc'
+---
+
+## Overview
+
+To authenticate with Runearc, you need:
+
+1. **API Key** — an API key from your Runearc dashboard.
+
+This guide will show you how to create one.
+
+### Prerequisites
+
+- A Runearc account. If you don't have one, [sign up](https://app.runearc.com/login) with your email: there is no password, and the Free plan needs no card.
+
+### Step 1: Create an API key
+
+1. [Sign in to Runearc](https://app.runearc.com/login) with your email, using the emailed link or 6-digit code.
+2. In the sidebar, under **Developers**, click **API keys**.
+
+<img src="/api-integrations/runearc/open_api_keys.png" alt="Runearc dashboard sidebar with API keys under Developers"/>
+
+3. Click **Create key**, enter a name for the key (for example, `nango-integration`) and choose **Full access**. Then click **Create key**.
+
+<img src="/api-integrations/runearc/create_key_dialog.png" alt="Runearc Create key dialog with a key name and Full access selected"/>
+
+4. In the **Save your new key** dialog, copy the key and click **I saved my key**. The key starts with `mb_live_` and is shown only once.
+
+<img src="/api-integrations/runearc/copy_api_key.png" alt="Runearc Save your new key dialog showing the new key starting with mb_live_"/>
+
+### Step 2: Enter your API key in the Connect UI
+
+1. Open the form where you need to authenticate with Runearc.
+2. Enter your API key in the **API Key** field.
+3. Submit the form, and you should be successfully authenticated.
+
+<img src="/api-integrations/runearc/form.png" alt="Runearc Connect UI form with the API Key field" style={{maxWidth: "450px" }}/>
+
+You are now connected to Runearc.

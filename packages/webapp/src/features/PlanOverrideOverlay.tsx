@@ -269,7 +269,7 @@ const Section: React.FC<{ title: string; children: React.ReactNode }> = ({ title
     }
     return (
         <div className="flex flex-col gap-1">
-            <span className="type-label-xs uppercase text-text-muted px-1 pb-1">{title}</span>
+            <span className="type-label-caps text-text-muted px-1 pb-1">{title}</span>
             {children}
         </div>
     );

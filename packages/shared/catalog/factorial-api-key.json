@@ -274,7 +274,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/factorial-api-key/syncs/sync-allowances/912bdb3d41e0047f5e647b7e1bc4ff7107fa88ae455655b950dc1dabb291664c.cjs",
+                "ts": "templates-zero/factorial-api-key/syncs/sync-allowances/912bdb3d41e0047f5e647b7e1bc4ff7107fa88ae455655b950dc1dabb291664c.ts"
+            }
         },
         {
             "type": "sync",
@@ -466,7 +470,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/factorial-api-key/syncs/sync-applications/90eda0904982778ab0bc3eda539d094592adc1aca08cf77364eb25e9d5a11074.cjs",
+                "ts": "templates-zero/factorial-api-key/syncs/sync-applications/90eda0904982778ab0bc3eda539d094592adc1aca08cf77364eb25e9d5a11074.ts"
+            }
         },
         {
             "type": "sync",
@@ -669,7 +677,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/factorial-api-key/syncs/sync-candidates/98c27d035400a2c11b560fdd97bfdf61c79b061a1ec36ebd241cdca1b5006fbe.cjs",
+                "ts": "templates-zero/factorial-api-key/syncs/sync-candidates/98c27d035400a2c11b560fdd97bfdf61c79b061a1ec36ebd241cdca1b5006fbe.ts"
+            }
         },
         {
             "type": "sync",
@@ -753,7 +765,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/factorial-api-key/syncs/sync-company-holidays/3b3db34bdf2134a59bb6af5a9b2d4ffbb6e93fd96495949fc32014bd42516a25.cjs",
+                "ts": "templates-zero/factorial-api-key/syncs/sync-company-holidays/3b3db34bdf2134a59bb6af5a9b2d4ffbb6e93fd96495949fc32014bd42516a25.ts"
+            }
         },
         {
             "type": "sync",
@@ -879,7 +895,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/factorial-api-key/syncs/sync-compensations/8ae219dab0069a49bfdd32ae91a9060444a2c0a57c4a834e2ac64cb5643083d5.cjs",
+                "ts": "templates-zero/factorial-api-key/syncs/sync-compensations/8ae219dab0069a49bfdd32ae91a9060444a2c0a57c4a834e2ac64cb5643083d5.ts"
+            }
         },
         {
             "type": "sync",
@@ -1257,7 +1277,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/factorial-api-key/syncs/sync-contract-versions/77cb5e2645aefe7314398fb3c59294efbfe19f4f05a783c4784ddb108ec51b9d.cjs",
+                "ts": "templates-zero/factorial-api-key/syncs/sync-contract-versions/77cb5e2645aefe7314398fb3c59294efbfe19f4f05a783c4784ddb108ec51b9d.ts"
+            }
         },
         {
             "type": "sync",
@@ -1409,7 +1433,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/factorial-api-key/syncs/sync-documents/f890496e73de206d293760ee2bb18f120e6ca139722181b17d090fd75b0e7fd1.cjs",
+                "ts": "templates-zero/factorial-api-key/syncs/sync-documents/f890496e73de206d293760ee2bb18f120e6ca139722181b17d090fd75b0e7fd1.ts"
+            }
         },
         {
             "type": "sync",
@@ -1865,7 +1893,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/factorial-api-key/syncs/sync-employees/72aa40266585a01233b043a9c39d7c06ebebcf7ccb96af4930f369a53a5189ea.cjs",
+                "ts": "templates-zero/factorial-api-key/syncs/sync-employees/72aa40266585a01233b043a9c39d7c06ebebcf7ccb96af4930f369a53a5189ea.ts"
+            }
         },
         {
             "type": "sync",
@@ -2378,7 +2410,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/factorial-api-key/syncs/sync-expenses/fcea4aa9b0b5abe18b0389de3e0ffd333fe2ab76e2d27476ea4fea4c06937b43.cjs",
+                "ts": "templates-zero/factorial-api-key/syncs/sync-expenses/fcea4aa9b0b5abe18b0389de3e0ffd333fe2ab76e2d27476ea4fea4c06937b43.ts"
+            }
         },
         {
             "type": "sync",
@@ -2444,7 +2480,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/factorial-api-key/syncs/sync-folders/ebe2ecab10069955a99ca6a77d4bce98299e47b98e49611870dc8c6191be4551.cjs",
+                "ts": "templates-zero/factorial-api-key/syncs/sync-folders/ebe2ecab10069955a99ca6a77d4bce98299e47b98e49611870dc8c6191be4551.ts"
+            }
         },
         {
             "type": "sync",
@@ -2519,7 +2559,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/factorial-api-key/syncs/sync-job-catalog-levels/d25e0ebe264f0b8e511835c5c7dd3fb374069ffb6bf69f5cbd3560bab7190090.cjs",
+                "ts": "templates-zero/factorial-api-key/syncs/sync-job-catalog-levels/d25e0ebe264f0b8e511835c5c7dd3fb374069ffb6bf69f5cbd3560bab7190090.ts"
+            }
         },
         {
             "type": "sync",
@@ -2609,7 +2653,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/factorial-api-key/syncs/sync-job-catalog-roles/d238b8a732140a8a635db41aa07e2ae98e5c901a92e0e61676200b8e235f7f0e.cjs",
+                "ts": "templates-zero/factorial-api-key/syncs/sync-job-catalog-roles/d238b8a732140a8a635db41aa07e2ae98e5c901a92e0e61676200b8e235f7f0e.ts"
+            }
         },
         {
             "type": "sync",
@@ -2891,7 +2939,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/factorial-api-key/syncs/sync-job-postings/5a382c9b80ceaf5a5daea8ba109ce3f4952c6b67af9b5045eae377aa1a6f93a3.cjs",
+                "ts": "templates-zero/factorial-api-key/syncs/sync-job-postings/5a382c9b80ceaf5a5daea8ba109ce3f4952c6b67af9b5045eae377aa1a6f93a3.ts"
+            }
         },
         {
             "type": "sync",
@@ -3051,7 +3103,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/factorial-api-key/syncs/sync-leave-types/8400ebe711fd85cf474da56e3018343fcf4486834b4908c93bdebeebf419781f.cjs",
+                "ts": "templates-zero/factorial-api-key/syncs/sync-leave-types/8400ebe711fd85cf474da56e3018343fcf4486834b4908c93bdebeebf419781f.ts"
+            }
         },
         {
             "type": "sync",
@@ -3400,7 +3456,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/factorial-api-key/syncs/sync-leaves/285be4f36c625db4ee2e6408a90764dbc08d1e4250721f98a324150854f0cac2.cjs",
+                "ts": "templates-zero/factorial-api-key/syncs/sync-leaves/285be4f36c625db4ee2e6408a90764dbc08d1e4250721f98a324150854f0cac2.ts"
+            }
         },
         {
             "type": "sync",
@@ -3491,7 +3551,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/factorial-api-key/syncs/sync-legal-entities/3870ba65d2eb6d2166a231c588ee6db349bdd30518459dbecead46dcc7027773.cjs",
+                "ts": "templates-zero/factorial-api-key/syncs/sync-legal-entities/3870ba65d2eb6d2166a231c588ee6db349bdd30518459dbecead46dcc7027773.ts"
+            }
         },
         {
             "type": "sync",
@@ -3633,7 +3697,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/factorial-api-key/syncs/sync-locations/c37cba07e63fcb0865d2bd76d8997a9fad04cfa815b72b62b2d43ff9888a1f23.cjs",
+                "ts": "templates-zero/factorial-api-key/syncs/sync-locations/c37cba07e63fcb0865d2bd76d8997a9fad04cfa815b72b62b2d43ff9888a1f23.ts"
+            }
         },
         {
             "type": "sync",
@@ -3795,7 +3863,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/factorial-api-key/syncs/sync-projects/29e88f3a0bca80b4cb8e7786faca4254c7dcaff6d189eb6ebfb4540c83958ea9.cjs",
+                "ts": "templates-zero/factorial-api-key/syncs/sync-projects/29e88f3a0bca80b4cb8e7786faca4254c7dcaff6d189eb6ebfb4540c83958ea9.ts"
+            }
         },
         {
             "type": "sync",
@@ -4019,7 +4091,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/factorial-api-key/syncs/sync-shifts/f27cb9cb9222995a4dbced141f79f0b8744e845e0bdeef9c0a77cce42defb2c9.cjs",
+                "ts": "templates-zero/factorial-api-key/syncs/sync-shifts/f27cb9cb9222995a4dbced141f79f0b8744e845e0bdeef9c0a77cce42defb2c9.ts"
+            }
         },
         {
             "type": "sync",
@@ -4107,7 +4183,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/factorial-api-key/syncs/sync-team-memberships/ec5643a590f26414799a23aa6265493ae125a51dfbfbb2dc02a9fcb04b0ac5e0.cjs",
+                "ts": "templates-zero/factorial-api-key/syncs/sync-team-memberships/ec5643a590f26414799a23aa6265493ae125a51dfbfbb2dc02a9fcb04b0ac5e0.ts"
+            }
         },
         {
             "type": "sync",
@@ -4208,7 +4288,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/factorial-api-key/syncs/sync-teams/854b4590f9f5f22ca3e8da1ff77d4d0dde363cab5ad8e5af61d3940819850dad.cjs",
+                "ts": "templates-zero/factorial-api-key/syncs/sync-teams/854b4590f9f5f22ca3e8da1ff77d4d0dde363cab5ad8e5af61d3940819850dad.ts"
+            }
         },
         {
             "type": "sync",
@@ -4346,7 +4430,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/factorial-api-key/syncs/sync-time-records/3ee0f24cd7b21f5cab6dbd4d21aa8ec856faea01d85a8d173c5d51d4a2abc81e.cjs",
+                "ts": "templates-zero/factorial-api-key/syncs/sync-time-records/3ee0f24cd7b21f5cab6dbd4d21aa8ec856faea01d85a8d173c5d51d4a2abc81e.ts"
+            }
         },
         {
             "type": "sync",
@@ -4573,7 +4661,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/factorial-api-key/syncs/sync-worked-times/62691b227f9d015774037b462c8591f16cb5fcd3bc780756cf35156ba3c00c26.cjs",
+                "ts": "templates-zero/factorial-api-key/syncs/sync-worked-times/62691b227f9d015774037b462c8591f16cb5fcd3bc780756cf35156ba3c00c26.ts"
+            }
         }
     ],
     "onEventScripts": {

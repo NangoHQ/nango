@@ -8155,7 +8155,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/zoho-crm/syncs/accounts/76e7348fbb63fa49ec452a2e4827ef862a85df5ef1586843f5bd9f0f35ad7abb.cjs",
+                "ts": "templates-zero/zoho-crm/syncs/accounts/76e7348fbb63fa49ec452a2e4827ef862a85df5ef1586843f5bd9f0f35ad7abb.ts"
+            }
         },
         {
             "type": "sync",
@@ -8280,7 +8284,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/zoho-crm/syncs/calls/64e78f7b56488b0371bc4e4f0dc5d96b0614cc055aa333a74d9277884583c8b8.cjs",
+                "ts": "templates-zero/zoho-crm/syncs/calls/64e78f7b56488b0371bc4e4f0dc5d96b0614cc055aa333a74d9277884583c8b8.ts"
+            }
         },
         {
             "type": "sync",
@@ -8457,7 +8465,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/zoho-crm/syncs/contacts/c77f5a0927c41769be39d23a4a69af8fd3e0ece81e89852b44ee71ec11353fe9.cjs",
+                "ts": "templates-zero/zoho-crm/syncs/contacts/c77f5a0927c41769be39d23a4a69af8fd3e0ece81e89852b44ee71ec11353fe9.ts"
+            }
         },
         {
             "type": "sync",
@@ -8568,7 +8580,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/zoho-crm/syncs/deals/d67df148e7fcf820ce9e912853777dd1fdbbe908aeed844c6f63b369c7d7bdfa.cjs",
+                "ts": "templates-zero/zoho-crm/syncs/deals/d67df148e7fcf820ce9e912853777dd1fdbbe908aeed844c6f63b369c7d7bdfa.ts"
+            }
         },
         {
             "type": "sync",
@@ -8673,7 +8689,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/zoho-crm/syncs/events/93a319e97167e05a7920bd1d73e92cd63db595ef0b9b3d8439a31c9077432c9c.cjs",
+                "ts": "templates-zero/zoho-crm/syncs/events/93a319e97167e05a7920bd1d73e92cd63db595ef0b9b3d8439a31c9077432c9c.ts"
+            }
         },
         {
             "type": "sync",
@@ -8839,7 +8859,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/zoho-crm/syncs/leads/5ce7b9539cfe7702228c241b1ca0c2e3f5417946ad81210fb2dce87067db2e0e.cjs",
+                "ts": "templates-zero/zoho-crm/syncs/leads/5ce7b9539cfe7702228c241b1ca0c2e3f5417946ad81210fb2dce87067db2e0e.ts"
+            }
         },
         {
             "type": "sync",
@@ -8927,7 +8951,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/zoho-crm/syncs/notes/607da0ebe1531435ded8d7fa1218ff459f38841cad2db6e5fc5b65615e7a7416.cjs",
+                "ts": "templates-zero/zoho-crm/syncs/notes/607da0ebe1531435ded8d7fa1218ff459f38841cad2db6e5fc5b65615e7a7416.ts"
+            }
         },
         {
             "type": "sync",
@@ -9184,7 +9212,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/zoho-crm/syncs/products/cd3b81fcbf079274974db4a280aab540dc1ddb5e36146b3adfd65d8c85c4128a.cjs",
+                "ts": "templates-zero/zoho-crm/syncs/products/cd3b81fcbf079274974db4a280aab540dc1ddb5e36146b3adfd65d8c85c4128a.ts"
+            }
         },
         {
             "type": "sync",
@@ -9269,7 +9301,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/zoho-crm/syncs/tasks/5908bd4395e6348858fea62080c94001d6430b6b6da57548a83be94811769fce.cjs",
+                "ts": "templates-zero/zoho-crm/syncs/tasks/5908bd4395e6348858fea62080c94001d6430b6b6da57548a83be94811769fce.ts"
+            }
         },
         {
             "type": "sync",
@@ -9438,7 +9474,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/zoho-crm/syncs/users/713ec0c31ca6d84e4f018fd6d5e7b30d55783bfb8bd3f6c144ee5afaf2c67d48.cjs",
+                "ts": "templates-zero/zoho-crm/syncs/users/713ec0c31ca6d84e4f018fd6d5e7b30d55783bfb8bd3f6c144ee5afaf2c67d48.ts"
+            }
         }
     ],
     "onEventScripts": {

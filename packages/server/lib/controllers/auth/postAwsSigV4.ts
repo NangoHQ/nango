@@ -23,7 +23,11 @@ import { metrics, zodErrorToHTTP } from '@nangohq/utils';
 import { envs } from '../../env.js';
 import { connectionConfigParamsSchema, connectionCredential, connectionIdSchema, providerConfigKeySchema } from '../../helpers/validation.js';
 import { handleValidateConnectionFailure, validateConnection } from '../../hooks/connection/on/validate-connection.js';
-import { connectionCreated as connectionCreatedHook, connectionCreationFailed as connectionCreationFailedHook } from '../../hooks/hooks.js';
+import {
+    connectionCreated as connectionCreatedHook,
+    connectionCreationFailed as connectionCreationFailedHook,
+    prepareConnectionCreatedWebhook
+} from '../../hooks/hooks.js';
 import { asyncWrapperWithEnvironment } from '../../utils/asyncWrapper.js';
 import { errorRestrictConnectionId, isIntegrationAllowed, resolveConnectionConfig, resolveOutboundWebhookUrlOverride } from '../../utils/auth.js';
 import { hmacCheck } from '../../utils/hmac.js';
@@ -156,7 +160,7 @@ export const postPublicAwsSigV4Authorization = asyncWrapperWithEnvironment<PostP
         // to settings.defaultRegion and silently overwrite the customer's original region,
         // changing the SigV4 signing region and proxy endpoint.
         let existingConnectionConfig: Record<string, unknown> | null = null;
-        let metadata: Metadata = {};
+        let metadata: Metadata | undefined = {};
         if (isConnectSession && connectSession.connectionId) {
             const existing = await connectionService.getConnectionById(connectSession.connectionId);
             if (!existing) {
@@ -167,7 +171,7 @@ export const postPublicAwsSigV4Authorization = asyncWrapperWithEnvironment<PostP
             }
             connectionId = existing.connection_id;
             existingConnectionConfig = existing.connection_config ?? null;
-            metadata = existing.metadata ?? {};
+            metadata = undefined;
         } else {
             // Non-connect-session reconnect path: look up by connection_id + integration key.
             const existingResult = await connectionService.getConnection(connectionId, providerConfigKey, environment.id);
@@ -267,7 +271,14 @@ export const postPublicAwsSigV4Authorization = asyncWrapperWithEnvironment<PostP
             return;
         }
 
-        const [storedConnection] = await connectionService.upsertAuthConnection({
+        const queueCreatedWebhook = await prepareConnectionCreatedWebhook({
+            account,
+            environment,
+            providerConfig: config,
+            auth_mode: 'AWS_SIGV4',
+            endUser: res.locals.endUser
+        });
+        const upsertParams: Parameters<typeof connectionService.upsertAuthConnection>[1] = {
             connectionId,
             providerConfigKey,
             credentials,
@@ -277,6 +288,11 @@ export const postPublicAwsSigV4Authorization = asyncWrapperWithEnvironment<PostP
             config,
             environment,
             tags: connectSession?.tags
+        };
+        const [storedConnection] = await db.knex.transaction(async (trx) => {
+            const upserted = await connectionService.upsertAuthConnection(trx, upsertParams);
+            await queueCreatedWebhook?.(trx, upserted);
+            return upserted;
         });
 
         if (!storedConnection) {
@@ -345,10 +361,16 @@ export const postPublicAwsSigV4Authorization = asyncWrapperWithEnvironment<PostP
             },
             account,
             config,
-            logContextGetter
+            logContextGetter,
+            { webhookQueued: Boolean(queueCreatedWebhook) }
         );
 
-        metrics.increment(metrics.Types.AUTH_SUCCESS, 1, { auth_mode: 'AWS_SIGV4', provider: config.provider, providerConfigKey: config.unique_key });
+        metrics.increment(metrics.Types.AUTH_SUCCESS, 1, {
+            auth_mode: 'AWS_SIGV4',
+            provider: config.provider,
+            providerConfigKey: config.unique_key,
+            environmentId: environment.id
+        });
         res.status(200).send({ connectionId, providerConfigKey });
     } catch (err) {
         void connectionCreationFailedHook(
@@ -375,7 +397,8 @@ export const postPublicAwsSigV4Authorization = asyncWrapperWithEnvironment<PostP
         }
         metrics.increment(metrics.Types.AUTH_FAILURE, 1, {
             auth_mode: 'AWS_SIGV4',
-            ...(config ? { provider: config.provider, providerConfigKey: config.unique_key } : {})
+            ...(config ? { provider: config.provider, providerConfigKey: config.unique_key } : {}),
+            environmentId: environment.id
         });
         if (err instanceof ConnectionCreationCappedError) {
             res.status(err.status).send({ error: { code: 'resource_capped', message: err.message } });

@@ -2,6 +2,7 @@ import { signLicense } from '@nangohq/license';
 import { Err, Ok } from '@nangohq/utils';
 
 import { createInstallationLicense } from './installation-license.service.js';
+import { billableConnectionsOf } from './installation.service.js';
 
 import type { LicenseSigner } from '../licensing/signer.js';
 import type { RegistryDb } from './db.js';
@@ -16,6 +17,7 @@ export async function issueLicense(
         return Err(new Error('the grace period must end after the license expires'));
     }
     const issuedAt = new Date();
+    const billableConnections = billableConnectionsOf(installation);
     const payload: License = {
         version: 1,
         installation_id: installation.uuid,
@@ -23,7 +25,8 @@ export async function issueLicense(
         issued_at: issuedAt.toISOString(),
         expires_at: expiresAt.toISOString(),
         grace_until: graceUntil.toISOString(),
-        telemetry: installation.telemetry
+        telemetry: installation.telemetry,
+        ...(billableConnections && { billable_connections: billableConnections })
     };
 
     let signed: Awaited<ReturnType<typeof signLicense>>;

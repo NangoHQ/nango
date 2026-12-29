@@ -49,7 +49,9 @@ type AuthErrors =
     | ApiError<'integration_not_allowed'>
     | ApiError<'invalid_connection'>
     | ApiError<'connection_test_failed'>
-    | ApiError<'connection_validation_failed'>;
+    | ApiError<'connection_validation_failed'>
+    | ApiError<'missing_hmac'>
+    | ApiError<'invalid_hmac'>;
 
 export type PostPublicApiKeyAuthorization = ApiEndpoint<{
     Audit: AuditPolicy<'connection', 'created', 'environment'>;
@@ -110,7 +112,7 @@ export type PostPublicJwtAuthorization = ApiEndpoint<{
         providerConfigKey: string;
     };
     Path: '/auth/jwt/:providerConfigKey';
-    Error: AuthErrors;
+    Error: AuthErrors | ApiError<'missing_token_body' | 'missing_signature_type' | 'failed_to_generate' | 'failed_to_sign'>;
     Success: ConnectionResponseSuccess;
 }>;
 

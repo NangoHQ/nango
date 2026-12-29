@@ -79,7 +79,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/google-health/syncs/sync-paired-devices/340e427f79a70eaaf8d12eab490521a33af273f5913740ee7f0a93b1a05472ec.cjs",
+                "ts": "templates-zero/google-health/syncs/sync-paired-devices/340e427f79a70eaaf8d12eab490521a33af273f5913740ee7f0a93b1a05472ec.ts"
+            }
         },
         {
             "type": "sync",
@@ -195,7 +199,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/google-health/syncs/sync-subscribers/884134cf16b1a5f8af2531f286064a4eba575d7e43d8c9c096d2bd7fafb35f56.cjs",
+                "ts": "templates-zero/google-health/syncs/sync-subscribers/884134cf16b1a5f8af2531f286064a4eba575d7e43d8c9c096d2bd7fafb35f56.ts"
+            }
         },
         {
             "type": "sync",
@@ -271,7 +279,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/google-health/syncs/sync-subscriptions/cdaa432a1d3ea435684d791f32a785b168c68e1e48d4b215fa2298eb433e95a3.cjs",
+                "ts": "templates-zero/google-health/syncs/sync-subscriptions/cdaa432a1d3ea435684d791f32a785b168c68e1e48d4b215fa2298eb433e95a3.ts"
+            }
         }
     ],
     "onEventScripts": {

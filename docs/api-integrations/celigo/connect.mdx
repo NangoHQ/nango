@@ -1,0 +1,64 @@
+---
+title: 'Celigo - How do I link my account?'
+sidebarTitle: 'Celigo'
+---
+
+## Overview
+
+To authenticate with Celigo, you need:
+
+1. **Region** — the Celigo API host for the region your account lives in.
+2. **API Token** — a Celigo service token or personal access token.
+
+This guide will show you how to get them.
+
+### Prerequisites
+
+- A Celigo integrator.io account. You can start a 30-day free trial from [celigo.com](https://www.celigo.com/).
+
+### Step 1: Find your region
+
+Each Celigo region is a separate data center, and a token only works in the region where it was created. Sign in to integrator.io and look at the address in your browser, then select the matching value:
+
+| Region | App you sign in to | Value to select |
+|--------|--------------------|-----------------|
+| US | `integrator.io` | `api.integrator.io` |
+| EU | `eu.integrator.io` | `api.eu.integrator.io` |
+| AU | `au.integrator.io` | `api.au.integrator.io` |
+| CA | `ca.integrator.io` | `api.ca.integrator.io` |
+
+See [Environments and regions](https://developer.celigo.com/api/getting-started/environments) for details.
+
+### Step 2: Generate an API token
+
+Celigo accepts two kinds of token, sent the same way:
+
+- **Service token**: owned by the account. Only account owners and admins can create one.
+- **Personal access token**: owned by you. Any user can create one, and it has the same permissions as your user.
+
+1. Sign in to integrator.io for your region, open **Resources** → **API tokens**, then click **Generate token**.
+
+<img src="/api-integrations/celigo/api_tokens_page.png" alt="Celigo API tokens page with the Generate token button"/>
+
+2. If you are an owner or admin, choose **Service token** or **Personal access token**.
+3. Enter a **Name** and choose an **Auto purge token** period. **Never** keeps the token from expiring.
+4. For a service token, under **Token permissions**, choose the **Full access** or **Custom** scope. With **Custom**, select the resources your integration needs.
+5. Click **Generate token**.
+
+<img src="/api-integrations/celigo/create_service_token.png" alt="Create service token dialog in Celigo with the name, auto purge and scope fields"/>
+
+6. On the new token's row, click **Reveal token**, then copy the token.
+
+<img src="/api-integrations/celigo/token_created.png" alt="Celigo API tokens list with the copy token button on the new token row"/>
+
+See [Authentication](https://developer.celigo.com/api/getting-started/authentication) for details.
+
+### Step 3: Enter your credentials in the Connect UI
+
+1. Open the form where you need to authenticate with Celigo.
+2. Select your **Region** and enter your **API Token** in the designated fields.
+3. Submit the form, and you should be successfully authenticated.
+
+<img src="/api-integrations/celigo/form.png" alt="Celigo connection form in the Nango Connect UI" style={{maxWidth: "450px" }}/>
+
+You are now connected to Celigo.

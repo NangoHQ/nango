@@ -4157,7 +4157,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/jira/syncs/fields/b73c9b81025182b687c193f71958e3ea95abcf9f2fa19586a6cb73e7dfbeebf4.cjs",
+                "ts": "templates-zero/jira/syncs/fields/b73c9b81025182b687c193f71958e3ea95abcf9f2fa19586a6cb73e7dfbeebf4.ts"
+            }
         },
         {
             "type": "sync",
@@ -4264,7 +4268,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/jira/syncs/issue-types/d89b3322a9f3360167a797b0b6d909e6ba916ad13dedfd1366b26c426c386bc1.cjs",
+                "ts": "templates-zero/jira/syncs/issue-types/d89b3322a9f3360167a797b0b6d909e6ba916ad13dedfd1366b26c426c386bc1.ts"
+            }
         },
         {
             "type": "sync",
@@ -4377,7 +4385,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/jira/syncs/issues/4fe70c46ab9c94da13d8f37f87495b87cd45181e09c9034f11ec21358a6bd722.cjs",
+                "ts": "templates-zero/jira/syncs/issues/4fe70c46ab9c94da13d8f37f87495b87cd45181e09c9034f11ec21358a6bd722.ts"
+            }
         },
         {
             "type": "sync",
@@ -4453,7 +4465,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/jira/syncs/project-components/15085aa7178cfcf01fd4fa0d42b2d2d058c5a5c795f0d4f40422fa272f708a45.cjs",
+                "ts": "templates-zero/jira/syncs/project-components/15085aa7178cfcf01fd4fa0d42b2d2d058c5a5c795f0d4f40422fa272f708a45.ts"
+            }
         },
         {
             "type": "sync",
@@ -4550,7 +4566,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/jira/syncs/project-versions/377a44a08808990d0f993f5acfb5cf65560f6fd202abb4f45aff26c9a298e617.cjs",
+                "ts": "templates-zero/jira/syncs/project-versions/377a44a08808990d0f993f5acfb5cf65560f6fd202abb4f45aff26c9a298e617.ts"
+            }
         },
         {
             "type": "sync",
@@ -4665,7 +4685,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/jira/syncs/projects/835a41abded088a50a50ecdacb37f0b8bcad2df44e30d7c0931d6d9e5aea6fb0.cjs",
+                "ts": "templates-zero/jira/syncs/projects/835a41abded088a50a50ecdacb37f0b8bcad2df44e30d7c0931d6d9e5aea6fb0.ts"
+            }
         },
         {
             "type": "sync",
@@ -4736,7 +4760,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/jira/syncs/users/37a5de28e65fb9eb2d6ae31f9bf163307c5797fceb1f395f8f9cc39c8881eaf7.cjs",
+                "ts": "templates-zero/jira/syncs/users/37a5de28e65fb9eb2d6ae31f9bf163307c5797fceb1f395f8f9cc39c8881eaf7.ts"
+            }
         }
     ],
     "onEventScripts": {

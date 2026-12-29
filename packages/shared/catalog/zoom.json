@@ -3247,7 +3247,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/zoom/syncs/meetings/8dbaae5b692337c24c42d13ce546c39381fa779179c7c9bf1c890e67b56997be.cjs",
+                "ts": "templates-zero/zoom/syncs/meetings/8dbaae5b692337c24c42d13ce546c39381fa779179c7c9bf1c890e67b56997be.ts"
+            }
         },
         {
             "type": "sync",
@@ -3325,7 +3329,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/zoom/syncs/recordings/32cf0def23d72ccfcf27f508d545a7ef4296085ee4dcfb7c0b827890ee0f7feb.cjs",
+                "ts": "templates-zero/zoom/syncs/recordings/32cf0def23d72ccfcf27f508d545a7ef4296085ee4dcfb7c0b827890ee0f7feb.ts"
+            }
         },
         {
             "type": "sync",
@@ -3419,7 +3427,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/zoom/syncs/users/6e06f73707d2b33bed32e03799e33ade04e718503d4f01e58a5557aeca2a6dfc.cjs",
+                "ts": "templates-zero/zoom/syncs/users/6e06f73707d2b33bed32e03799e33ade04e718503d4f01e58a5557aeca2a6dfc.ts"
+            }
         },
         {
             "type": "sync",
@@ -3496,7 +3508,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/zoom/syncs/webinars/812b1c8f2bd8a8bba12e504bd3e4ee25cb2526b688d1e21f1798fadc0575a715.cjs",
+                "ts": "templates-zero/zoom/syncs/webinars/812b1c8f2bd8a8bba12e504bd3e4ee25cb2526b688d1e21f1798fadc0575a715.ts"
+            }
         }
     ],
     "onEventScripts": {

@@ -31,6 +31,7 @@ describe('listConnectionsTool', () => {
         );
 
         expect(listSpy).toHaveBeenCalledWith({
+            accountId: 7,
             environmentId: 42,
             connectionId: 'connection-id',
             search: 'acme',
@@ -108,7 +109,7 @@ describe('listConnectionsTool', () => {
 function context(grantedScopes: string[]): ManagementMcpContext {
     return {
         account: {},
-        environment: { id: 42 },
+        environment: { id: 42, account_id: 7 },
         grantedScopes
     } as ManagementMcpContext;
 }

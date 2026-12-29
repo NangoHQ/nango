@@ -1,0 +1,40 @@
+---
+title: 'Ceramic - How do I link my account?'
+sidebarTitle: 'Ceramic'
+---
+
+## Overview
+
+To authenticate with Ceramic, you need:
+
+1. **API Key** — an API key from the Ceramic platform.
+
+This guide will show you how to get it.
+
+### Prerequisites
+
+- A Ceramic account. [Sign up](https://platform.ceramic.ai/) if you don't have one: new accounts receive 1,000 free credits, and no credit card is required to start.
+
+### Step 1: Create an API key
+
+1. Sign in to the [Ceramic platform](https://platform.ceramic.ai/) and open the **API Keys** tab in the left sidebar. Click **Create API Key**.
+
+<img src="/api-integrations/ceramic/api_keys_page.png" alt="Ceramic API Keys tab with the Create API Key button"/>
+
+2. Enter a name for the key in **Key Name**, then click **Create Key**.
+
+<img src="/api-integrations/ceramic/create_api_key_dialog.png" alt="Ceramic Create API Key dialog with the Key Name field and the Create Key button"/>
+
+3. The new key appears in the list as active. Click the key to reveal and copy it. It starts with `cer_sk_`.
+
+<img src="/api-integrations/ceramic/api_key_created.png" alt="Ceramic API Keys list with the new active key"/>
+
+### Step 2: Enter your API key in the Connect UI
+
+1. Open the form where you need to authenticate with Ceramic.
+2. Paste the key you copied in Step 1 into the **API Key** field.
+3. Submit the form. Nango checks the key and rejects it if it is wrong or revoked. A valid key whose credits are exhausted still connects, but API calls return `402` until you add credits or upgrade your plan.
+
+<img src="/api-integrations/ceramic/form.png" alt="Ceramic Connect UI form with the API Key field" style={{maxWidth: "450px" }}/>
+
+You are now connected to Ceramic.

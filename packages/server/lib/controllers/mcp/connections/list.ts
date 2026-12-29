@@ -18,6 +18,7 @@ export const listConnectionsTool = defineManagementMcpTool<typeof listConnection
     audit: { kind: 'no-audit', reason: 'read-only' },
     async handler({ args, environment }) {
         const connections = await connectionService.listConnections({
+            accountId: environment.account_id,
             environmentId: environment.id,
             connectionId: args.connection_id,
             search: args.search,

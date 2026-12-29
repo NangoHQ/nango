@@ -1,3 +1,105 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-blacklisted-companies` | Make the workspace's company blacklist entries available as records, retaining company identity, enrichment data and resolution status. | [Sync](/guides/syncs/sync-functions) |
+| `sync-blacklisted-leads` | Make the connected workspace's lead blacklist entries available as records, including identifiers, enriched profile data and resolution diagnostics. | [Sync](/guides/syncs/sync-functions) |
+| `sync-campaign-leads` | Replicate campaign execution lead analytics, including profile identity, assigned sender, action times, statuses, and failure information. This dataset does not imply that all pending leads in each source list have entered campaign execution. | [Sync](/guides/syncs/sync-functions) |
+| `sync-conversations` | Make accessible LinkedIn conversations available as records with read/block state, correspondent tags, campaign association and returned message content. | [Sync](/guides/syncs/sync-functions) |
+| `sync-linkedin-accounts` | Make LinkedIn account profiles, authentication flags, cooldown flags, campaign counts and reported action limits available as replicated account records. Does not include passwords, session cookies or proxy credentials. | [Sync](/guides/syncs/sync-functions) |
+| `sync-lists` | Make lead and company list metadata available as records, including their campaign associations. | [Sync](/guides/syncs/sync-functions) |
+| `sync-organization-linkedin-accounts` | Make organization-wide LinkedIn accounts and their current workspace, activity and authentication attributes available as records. Requires a Master (Organization) API Key. | [Sync](/guides/syncs/sync-functions) |
+| `sync-users` | Organization users and invitees with identity, roles, invitation metadata, and organization and workspace access. Requires an organization-admin Organization API key; external workspace-only managers are not implied to be organization members. | [Sync](/guides/syncs/sync-functions) |
+| `sync-webhooks` | Make existing webhook registration metadata available as records, excluding custom header secrets. | [Sync](/guides/syncs/sync-functions) |
+| `sync-workspace-users` | Users and their access within one configured workspace, including workspace-only external managers, roles, permissions, and available invitation details. Requires an organization-admin Organization API key. | [Sync](/guides/syncs/sync-functions) |
+| `sync-workspaces` | Make organization workspace metadata and seat usage available as records. Requires an organization administrator's Organization API key. | [Sync](/guides/syncs/sync-functions) |
+| `add-company-to-blacklist` | Add a company URL or exact company-name exclusion to the workspace blacklist, excluding leads who work at the matching company. | [Tool](/guides/tools/customize-tools) |
+| `add-lead-to-blacklist` | Add a lead exclusion to the workspace blacklist using a known LinkedIn member ID, profile URL, email or exact-name rule. Email resolution can consume a reverse-lookup credit. | [Tool](/guides/tools/customize-tools) |
+| `add-lead-to-campaign` | Enroll one supplied lead in a campaign, optionally assigning a sender and allowing a paused or finished campaign to resume. | [Tool](/guides/tools/customize-tools) |
+| `add-lead-to-list` | Submit one lead profile to a lead list. Existing lead data may be updated; this does not guarantee campaign enrollment. | [Tool](/guides/tools/customize-tools) |
+| `add-linkedin-account-to-campaign` | Add one LinkedIn sender account to a campaign without replacing existing senders. | [Tool](/guides/tools/customize-tools) |
+| `add-tags-to-lead` | Add tag assignments to one lead without changing its existing tags, optionally creating missing workspace tags. | [Tool](/guides/tools/customize-tools) |
+| `add-workspace-manager` | Automatically add one external manager to selected workspaces without making them an organization member or requiring registration. Requires organization-admin authority and an Organization API key. | [Tool](/guides/tools/customize-tools) |
+| `batch-add-companies-to-blacklist` | Add up to 100 workspace company exclusions using LinkedIn company URLs or exact-name rules, returning stored references and partial-success diagnostics. | [Tool](/guides/tools/customize-tools) |
+| `batch-add-leads-to-blacklist` | Add up to 100 lead exclusions to the workspace blacklist, returning stored-entry references and partial-success diagnostics. Email resolution may consume credits. | [Tool](/guides/tools/customize-tools) |
+| `batch-add-leads-to-campaign` | Enroll up to 100 leads in one campaign and return the provider's aggregate added, updated, and failed counts. | [Tool](/guides/tools/customize-tools) |
+| `batch-add-leads-to-list` | Submit up to 100 lead profiles to a lead list and return aggregate added, updated and failed counts. | [Tool](/guides/tools/customize-tools) |
+| `batch-add-linkedin-accounts-to-campaign` | Add up to 100 sender accounts to one campaign, preserving existing senders and returning each account's outcome. | [Tool](/guides/tools/customize-tools) |
+| `batch-add-workspace-managers` | Automatically add up to 20 external managers to a common selection of up to 10 workspaces, without organization membership or registration. Requires organization-admin authority and an Organization API key. | [Tool](/guides/tools/customize-tools) |
+| `batch-create-tags` | Create up to 50 workspace tag definitions in one native request without assigning them to leads. | [Tool](/guides/tools/customize-tools) |
+| `batch-create-user-invitation-urls` | Generate organization invitation URLs for up to 20 administrators or members sharing one role and, for members, one workspace/permission configuration. No invitation emails are sent; requires organization-admin authority and an Organization API key. | [Tool](/guides/tools/customize-tools) |
+| `batch-remove-companies-from-blacklist` | Soft-delete up to 100 company exclusions from the workspace blacklist without deleting company or employee data. | [Tool](/guides/tools/customize-tools) |
+| `batch-remove-leads-from-blacklist` | Soft-delete up to 100 lead blacklist exclusions in the workspace without deleting lead profiles. | [Tool](/guides/tools/customize-tools) |
+| `batch-remove-leads-from-list` | Remove up to 100 lead memberships from one list by member IDs or profile URLs. | [Tool](/guides/tools/customize-tools) |
+| `batch-remove-linkedin-accounts-from-campaign` | Remove up to 100 sender memberships from one campaign and return each account's provider outcome. | [Tool](/guides/tools/customize-tools) |
+| `create-campaign` | Create a draft campaign with a lead list, sender accounts, and exclusion choices. Configure its workflow and schedule separately before starting it. | [Tool](/guides/tools/customize-tools) |
+| `create-campaign-from-template` | Create a new draft by copying an existing campaign's workflow and schedule, using a new name, lead list, sender accounts, and exclusion choices. | [Tool](/guides/tools/customize-tools) |
+| `create-email-enrichment-job` | Start asynchronous email enrichment for one LinkedIn lead and return a job identifier promptly. | [Tool](/guides/tools/customize-tools) |
+| `create-linkedin-account-connection` | Start connecting a LinkedIn account using either credentials or session cookies. Requires the Account Login API feature and returns the account ID without waiting for authentication to finish. | [Tool](/guides/tools/customize-tools) |
+| `create-list` | Create an empty lead or company list. | [Tool](/guides/tools/customize-tools) |
+| `create-tag` | Create a workspace tag definition with a chosen display name and color, without assigning it to a lead. | [Tool](/guides/tools/customize-tools) |
+| `create-user-invitation-url` | Generate an organization invitation URL for one administrator or member, without sending email. Members receive the selected workspace permissions; organization-admin authority and an Organization API key are required. | [Tool](/guides/tools/customize-tools) |
+| `create-workspace` | Create a workspace in the connected organization, optionally choosing its seat limit. Requires organization-admin authority and an Organization API key. | [Tool](/guides/tools/customize-tools) |
+| `create-workspace-api-key` | Generate an API or integration key for a workspace. Requires an organization administrator's Organization API key and may deactivate the previous key of that type. | [Tool](/guides/tools/customize-tools) |
+| `delete-linkedin-account` | Delete the LinkedIn account record from HeyReach, optionally removing it from all active campaigns first. This is not a request to delete the person's LinkedIn profile; provider-side recovery is not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-webhook` | Delete an existing webhook registration, stopping its future configured notification delivery. | [Tool](/guides/tools/customize-tools) |
+| `disable-campaign` | Pause progression of a campaign without deleting its configuration or lead records. | [Tool](/guides/tools/customize-tools) |
+| `disable-lead-in-campaign` | Stop one lead's progression in a campaign without deleting the lead or stopping the entire campaign. | [Tool](/guides/tools/customize-tools) |
+| `enable-campaign` | Activate a configured campaign so its automated outreach can run according to its schedule. | [Tool](/guides/tools/customize-tools) |
+| `enable-paused-campaign` | Resume progression of a paused campaign. | [Tool](/guides/tools/customize-tools) |
+| `get-api-key-status` | Check whether HeyReach accepts the API key on the current connection. | [Tool](/guides/tools/customize-tools) |
+| `get-campaign-stats` | Get outreach totals and daily statistics broken down by campaign, retaining campaign names and deletion status. | [Tool](/guides/tools/customize-tools) |
+| `get-conversation` | Get one LinkedIn conversation, including its messages, correspondent and sender account. | [Tool](/guides/tools/customize-tools) |
+| `get-email-enrichment-job` | Get an enrichment job's current lifecycle status and, when complete, its email lookup outcome. | [Tool](/guides/tools/customize-tools) |
+| `get-lead` | Get lead profile and enrichment details by LinkedIn profile URL. | [Tool](/guides/tools/customize-tools) |
+| `get-linkedin-account` | Get one LinkedIn account's profile, activity flags, cooldowns and reported action limits. | [Tool](/guides/tools/customize-tools) |
+| `get-linkedin-account-proxy` | Get the managed proxy country or custom proxy connection details assigned to a LinkedIn account. Custom proxy results include sensitive credentials. | [Tool](/guides/tools/customize-tools) |
+| `get-linkedin-account-status` | Get connection progress, failure details and Sales Navigator/Recruiter session authentication for one LinkedIn account. Provider responses are cached for 10 seconds. | [Tool](/guides/tools/customize-tools) |
+| `get-list` | Get metadata for a known lead or company list. | [Tool](/guides/tools/customize-tools) |
+| `get-network-connection-status` | Check whether a lead is a connection of a specified sender account. | [Tool](/guides/tools/customize-tools) |
+| `get-overall-stats` | Get aggregate outreach statistics and daily breakdowns for a time window, optionally restricted to senders and campaigns. | [Tool](/guides/tools/customize-tools) |
+| `get-user` | Get a known user's identity, roles, and organization and workspace permissions. Requires organization-admin access through an Organization API key. | [Tool](/guides/tools/customize-tools) |
+| `get-webhook` | Inspect one existing webhook configuration without creating or renewing a notification registration. | [Tool](/guides/tools/customize-tools) |
+| `get-workspace-api-keys` | Get current API and integration credentials for a workspace. Requires organization-admin authority and an Organization API key. | [Tool](/guides/tools/customize-tools) |
+| `list-blacklisted-companies` | List one newest-first page of the workspace's blacklisted companies, optionally filtered by substring or resolution status. | [Tool](/guides/tools/customize-tools) |
+| `list-blacklisted-leads` | List one newest-first page of the connected workspace's blacklisted leads, with optional substring and resolution-status filters. | [Tool](/guides/tools/customize-tools) |
+| `list-campaign-leads` | List one page of lead-level campaign analytics, with profile, sender, lifecycle, connection, and messaging status. | [Tool](/guides/tools/customize-tools) |
+| `list-campaigns` | List one page of campaigns, optionally filtered by keyword, status, and sender accounts. | [Tool](/guides/tools/customize-tools) |
+| `list-campaigns-for-lead` | List one page of campaigns containing a lead identified by email, LinkedIn member ID, or profile URL. | [Tool](/guides/tools/customize-tools) |
+| `list-companies-in-list` | Browse one page of companies in a company list, optionally filtered by keyword. | [Tool](/guides/tools/customize-tools) |
+| `list-conversations` | Browse one page of LinkedIn conversations, retaining correspondent custom fields. For date-bounded, auto-tag or deep-inbox searches use Search conversations. | [Tool](/guides/tools/customize-tools) |
+| `list-lead-tags` | List the tags assigned to one lead, alphabetically sorted. | [Tool](/guides/tools/customize-tools) |
+| `list-leads-in-list` | Get one page of leads belonging to a lead list, with optional identity, keyword and creation-time filters. | [Tool](/guides/tools/customize-tools) |
+| `list-linkedin-accounts` | List one page of LinkedIn accounts, optionally narrowed by HeyReach's keyword matching. | [Tool](/guides/tools/customize-tools) |
+| `list-lists` | Browse one page of lead and company lists, optionally filtered by keyword, kind, and campaigns. | [Tool](/guides/tools/customize-tools) |
+| `list-lists-for-lead` | Return one page of lists associated with a lead identified by email, LinkedIn member ID, or profile URL. | [Tool](/guides/tools/customize-tools) |
+| `list-network-connections` | Get one page of network connections for a specified sender account. | [Tool](/guides/tools/customize-tools) |
+| `list-organization-linkedin-accounts` | List one page of LinkedIn accounts across organization workspaces, optionally filtering by keyword or workspace. Requires a Master (Organization) API Key. | [Tool](/guides/tools/customize-tools) |
+| `list-proxy-countries` | List all supported country codes for HeyReach-managed account proxies. | [Tool](/guides/tools/customize-tools) |
+| `list-users` | List one page of existing and invited organization users, including roles, invitation details, and organization and workspace permissions. Requires an Organization API key available to organization admins. | [Tool](/guides/tools/customize-tools) |
+| `list-webhooks` | Inspect one page of existing webhook registrations. | [Tool](/guides/tools/customize-tools) |
+| `list-workspace-users` | List one page of users in a workspace with their roles, invitation details, and workspace and organization permissions. Requires organization-admin access through an Organization API key. | [Tool](/guides/tools/customize-tools) |
+| `list-workspaces` | Browse one page of workspaces in the connected organization with seat usage. Requires organization-admin authority and an Organization API key. | [Tool](/guides/tools/customize-tools) |
+| `move-linkedin-account` | Move a LinkedIn account from its current workspace to another workspace in the organization. Requires a Master (Organization) API Key. | [Tool](/guides/tools/customize-tools) |
+| `remove-company-from-blacklist` | Soft-delete one company exclusion from the workspace blacklist without deleting the company or its employees. | [Tool](/guides/tools/customize-tools) |
+| `remove-lead-from-blacklist` | Remove one workspace lead blacklist entry by soft-deleting the exclusion, without deleting the lead. | [Tool](/guides/tools/customize-tools) |
+| `remove-lead-from-list` | Remove one lead's membership from a lead list using its LinkedIn member ID or profile URL. | [Tool](/guides/tools/customize-tools) |
+| `remove-linkedin-account-from-campaign` | Remove one sender account's membership from a campaign without deleting the LinkedIn account. | [Tool](/guides/tools/customize-tools) |
+| `reply-to-conversation` | Send ordinary text into an existing LinkedIn conversation from its sender account. | [Tool](/guides/tools/customize-tools) |
+| `search-conversations` | Find one cursor-paginated page of LinkedIn conversations using message dates, text, lead, tag, campaign and sender criteria. | [Tool](/guides/tools/customize-tools) |
+| `send-linkedin-account-pin` | Submit a verification PIN for a LinkedIn account currently awaiting PIN verification. | [Tool](/guides/tools/customize-tools) |
+| `update-campaign-lead-custom-fields` | Partially modify a lead's custom fields in a campaign: create or overwrite named fields and delete fields with null or empty values. | [Tool](/guides/tools/customize-tools) |
+| `update-campaign-linkedin-accounts` | Replace the entire set of LinkedIn sender accounts assigned to a campaign. | [Tool](/guides/tools/customize-tools) |
+| `update-campaign-schedule` | Fully replace a campaign's local daily operating window, active weekdays, timezone, and optional calendar-date boundaries. | [Tool](/guides/tools/customize-tools) |
+| `update-campaign-sequence` | Create or fully replace a draft, scheduled, or paused campaign's workflow, preserving explicit branch, message, delay, and integration choices. | [Tool](/guides/tools/customize-tools) |
+| `update-campaign-settings` | Fully replace a campaign's name, lead list, and exclusion settings. | [Tool](/guides/tools/customize-tools) |
+| `update-conversation-read-status` | Mark an existing LinkedIn conversation read or unread without modifying its messages. | [Tool](/guides/tools/customize-tools) |
+| `update-lead-tags` | Replace all tag assignments on one lead with the supplied set, optionally creating missing workspace tags. An empty set clears assignments. | [Tool](/guides/tools/customize-tools) |
+| `update-linkedin-account-connection` | Start reconnecting an existing LinkedIn account with its stored credentials. Returns after the request is accepted, not after login completes. | [Tool](/guides/tools/customize-tools) |
+| `update-linkedin-account-inbox-configuration` | Replace the account's inbox scrape mode, controlling which historical inbox messages are synchronized when the account connects. | [Tool](/guides/tools/customize-tools) |
+| `update-linkedin-account-profile` | Request a provider-side refresh of a LinkedIn account's profile. Returns immediately after acceptance rather than waiting for refreshed data. | [Tool](/guides/tools/customize-tools) |
+| `update-linkedin-account-proxy` | Replace a LinkedIn account's assigned proxy with a managed country proxy or a fully specified custom proxy. | [Tool](/guides/tools/customize-tools) |
+| `update-linkedin-account-recruiter-session` | Request reauthentication of an account's LinkedIn Recruiter session. The account must be connected and have an active Recruiter subscription. | [Tool](/guides/tools/customize-tools) |
+| `update-linkedin-account-sales-navigator-session` | Request reauthentication of an account's Sales Navigator session. The LinkedIn account must be connected and have an active Sales Navigator subscription. | [Tool](/guides/tools/customize-tools) |
+| `update-list-lead-custom-fields` | Partially modify custom fields on a lead in a list, creating named fields or deleting them with null or empty values. | [Tool](/guides/tools/customize-tools) |
+| `update-workspace` | Update an organization's workspace name and seat limit. Requires organization-admin authority and an Organization API key. | [Tool](/guides/tools/customize-tools) |

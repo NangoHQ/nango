@@ -1,3 +1,89 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-audience-segments` | Make audience segment definitions available as records, including targeting predicates and creation and modification instants. | [Sync](/guides/syncs/sync-functions) |
+| `sync-campaign-groups` | Make campaign group metadata available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-campaigns` | Make campaign metadata, lifecycle status, audience selection, group membership, scheduling settings, and message references available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-components` | Make reusable email component names and authored LMX bodies available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-event-patterns` | Make workflow event-pattern identities, origin platforms and property definitions available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-mailing-lists` | Make the account's mailing-list identities, descriptions and public/private status available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-themes` | Make reusable email-theme records available with native style attributes, default status and timestamps. | [Sync](/guides/syncs/sync-functions) |
+| `sync-transactional-emails` | Make transactional email template metadata, group membership and draft and published message references available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-transactional-groups` | Make transactional group names, descriptions and timestamps available as replicated organizational records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-workflow-groups` | Make workflow group names, descriptions and timestamps available as replicated organizational records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-workflow-nodes` | Make workflow graph topology available as node records with types, outgoing connections, root identity, and the containing workflow revision. Detailed configuration remains available through Get workflow node. | [Sync](/guides/syncs/sync-functions) |
+| `sync-workflows` | Make workflow catalog records available with names, group membership, app links, and creation/update instants. Graph nodes are modeled separately by Sync workflow nodes. | [Sync](/guides/syncs/sync-functions) |
+| `create-audience-segment` | Create a named audience segment using contact properties, mailing-list opt-in status, or campaign and workflow activity. | [Tool](/guides/tools/customize-tools) |
+| `create-campaign` | Create a draft campaign with optional audience, group, and send-time configuration. An empty email message is created with it; this tool does not send the campaign. | [Tool](/guides/tools/customize-tools) |
+| `create-campaign-group` | Create a group for organizing campaigns. | [Tool](/guides/tools/customize-tools) |
+| `create-component` | Create a reusable email component from its name and LMX markup. | [Tool](/guides/tools/customize-tools) |
+| `create-contact` | Create a contact in the audience with profile properties and optional mailing-list subscriptions. | [Tool](/guides/tools/customize-tools) |
+| `create-contact-property` | Create a custom contact property definition with a key and value type. This does not set any contact's value. | [Tool](/guides/tools/customize-tools) |
+| `create-theme` | Create a reusable email theme with a name and optional LMX style attributes. | [Tool](/guides/tools/customize-tools) |
+| `create-transactional-email` | Create a transactional email template and its initial empty draft, optionally in a chosen transactional group. | [Tool](/guides/tools/customize-tools) |
+| `create-transactional-email-draft` | Obtain the existing draft unchanged, or create a draft seeded from the latest published version when available. | [Tool](/guides/tools/customize-tools) |
+| `create-transactional-group` | Create a group for organizing transactional email templates. | [Tool](/guides/tools/customize-tools) |
+| `create-upload` | Prepare an image asset upload and return its signed transfer URL and required upload metadata. This does not transfer the file. | [Tool](/guides/tools/customize-tools) |
+| `create-workflow` | Create a draft email workflow with a blank trigger and an exit node. | [Tool](/guides/tools/customize-tools) |
+| `create-workflow-branch` | Create one new child path under an existing branch or experiment node. | [Tool](/guides/tools/customize-tools) |
+| `create-workflow-group` | Create an organizational group for workflows. | [Tool](/guides/tools/customize-tools) |
+| `create-workflow-node` | Insert a default action, filter, branch, or variant into an existing workflow connection. | [Tool](/guides/tools/customize-tools) |
+| `delete-contact` | Delete one audience contact identified by email or external user ID. | [Tool](/guides/tools/customize-tools) |
+| `delete-workflow` | Delete a workflow, stopping sending and canceling queued contacts if present. No recovery of the deleted workflow is promised. | [Tool](/guides/tools/customize-tools) |
+| `delete-workflow-node` | Delete one workflow node or preview its deletion and queued-contact impact. Queued contacts are preserved unless discard is explicitly selected. | [Tool](/guides/tools/customize-tools) |
+| `delete-workflow-nodes-recursively` | Delete one node and its downstream subtree, or preview the affected nodes and queued contacts. | [Tool](/guides/tools/customize-tools) |
+| `get-audience-segment` | Get an audience segment and its targeting rules by ID. | [Tool](/guides/tools/customize-tools) |
+| `get-campaign` | Get a campaign's metadata, status, audience, group, scheduling, and email message reference by ID. | [Tool](/guides/tools/customize-tools) |
+| `get-campaign-group` | Get a campaign group's name, description, and timestamps by ID. | [Tool](/guides/tools/customize-tools) |
+| `get-campaign-metrics` | Get all-time engagement counters for a sent campaign. Opens and clicks count sends with at least one engagement, not events or unique people. | [Tool](/guides/tools/customize-tools) |
+| `get-component` | Get a reusable email component's name and LMX body by ID. | [Tool](/guides/tools/customize-tools) |
+| `get-contact` | Get one contact by its email address or external application user ID. | [Tool](/guides/tools/customize-tools) |
+| `get-contact-suppression` | Get a contact's suppression status and rolling 30-day suppression-removal quota. | [Tool](/guides/tools/customize-tools) |
+| `get-email-message` | Get an email message's content, sender settings, fallback values and current content revision. | [Tool](/guides/tools/customize-tools) |
+| `get-email-message-validation` | Run Guardian content checks and return publish-blocking errors separately from advisory warnings. | [Tool](/guides/tools/customize-tools) |
+| `get-event-pattern` | Get one workflow event pattern and its property definitions by ID or exact case-sensitive event name. | [Tool](/guides/tools/customize-tools) |
+| `get-team-context` | Get the name of the team associated with the connection. | [Tool](/guides/tools/customize-tools) |
+| `get-theme` | Get one theme's name, native LMX styles, default status and timestamps. | [Tool](/guides/tools/customize-tools) |
+| `get-transactional-email` | Get a transactional email template's metadata, group membership, and draft and published message references. | [Tool](/guides/tools/customize-tools) |
+| `get-transactional-email-metrics` | Get all-time delivery counters for a transactional email, totaled across every published version. | [Tool](/guides/tools/customize-tools) |
+| `get-transactional-group` | Get a transactional group's name, description and timestamps by ID. | [Tool](/guides/tools/customize-tools) |
+| `get-workflow` | Get a workflow's properties, current revision, and graph with selected node display fields. | [Tool](/guides/tools/customize-tools) |
+| `get-workflow-group` | Get a workflow group's name, description and timestamps by ID. | [Tool](/guides/tools/customize-tools) |
+| `get-workflow-node` | Get a workflow node's full type-specific configuration and the workflow's current revision. | [Tool](/guides/tools/customize-tools) |
+| `get-workflow-node-metrics` | Get all-time email engagement counters for one send-email workflow node. | [Tool](/guides/tools/customize-tools) |
+| `list-audience-segments` | List one page of audience segment definitions, most recently created first. | [Tool](/guides/tools/customize-tools) |
+| `list-campaign-groups` | List one page of campaign groups, most recently created first. | [Tool](/guides/tools/customize-tools) |
+| `list-campaigns` | List one page of campaigns with lifecycle status, audience selection, group, and scheduling settings. | [Tool](/guides/tools/customize-tools) |
+| `list-components` | List one page of reusable email components including their LMX bodies. | [Tool](/guides/tools/customize-tools) |
+| `list-contact-properties` | List all contact property definitions or only custom definitions, including their keys, labels, and value types. | [Tool](/guides/tools/customize-tools) |
+| `list-dedicated-sending-ips` | List Loops' dedicated sending IP addresses. This is not a list of shared sending IPs or a team-specific IP assignment. | [Tool](/guides/tools/customize-tools) |
+| `list-event-patterns` | List one page of event patterns available to workflow event triggers. | [Tool](/guides/tools/customize-tools) |
+| `list-mailing-lists` | List the account's mailing lists, including public/private status and descriptions. | [Tool](/guides/tools/customize-tools) |
+| `list-published-transactional-emails` | List one page of published transactional email templates available for sending. | [Tool](/guides/tools/customize-tools) |
+| `list-themes` | List one page of email themes, most recently created first, with their styles and default status. | [Tool](/guides/tools/customize-tools) |
+| `list-transactional-emails` | List one page of transactional email templates, including draft and published message references and group membership. | [Tool](/guides/tools/customize-tools) |
+| `list-transactional-groups` | List one page of groups used to organize transactional email templates. | [Tool](/guides/tools/customize-tools) |
+| `list-workflow-groups` | List one page of organizational workflow groups, newest created first. | [Tool](/guides/tools/customize-tools) |
+| `list-workflow-nodes` | List the nodes and connections in one workflow as a topology collection. | [Tool](/guides/tools/customize-tools) |
+| `list-workflows` | List one page of workflow summaries with names, groups, and creation and update times. | [Tool](/guides/tools/customize-tools) |
+| `move-campaign` | Move an existing campaign into another campaign group without changing its content or audience. Sent campaigns can also be moved. | [Tool](/guides/tools/customize-tools) |
+| `move-workflow-node-connection` | Move a source node's sole outgoing connection to another valid node in the same workflow. | [Tool](/guides/tools/customize-tools) |
+| `remove-contact-from-suppression-list` | Remove one suppressed contact from the suppression list, subject to its removal quota. | [Tool](/guides/tools/customize-tools) |
+| `send-email-message-preview` | Send a test preview of saved email content to specified addresses with parent-appropriate rendering values. | [Tool](/guides/tools/customize-tools) |
+| `send-event` | Send a contact event to trigger workflows, with optional event data, contact-property changes and mailing-list membership changes. | [Tool](/guides/tools/customize-tools) |
+| `send-transactional-email` | Send a published transactional email to one recipient with template variables and optional attachments. | [Tool](/guides/tools/customize-tools) |
+| `update-campaign` | Partially update campaign metadata, audience selection, group, or draft scheduling. Sent campaigns allow only name and group changes. | [Tool](/guides/tools/customize-tools) |
+| `update-campaign-group` | Partially update a campaign group's name or description. The reserved Unsorted group cannot be edited. | [Tool](/guides/tools/customize-tools) |
+| `update-component` | Partially update a reusable email component's name or LMX body. Body changes cascade to every email using it. | [Tool](/guides/tools/customize-tools) |
+| `update-email-message` | Partially update an editable email message with optimistic revision protection, including LMX, sender settings and per-variable fallbacks. | [Tool](/guides/tools/customize-tools) |
+| `update-theme` | Partially update a theme's name or styles. Style changes cascade to emails using the theme while preserving their distinct overrides. | [Tool](/guides/tools/customize-tools) |
+| `update-transactional-email` | Rename a transactional email template or move it to another transactional group without changing its message content. | [Tool](/guides/tools/customize-tools) |
+| `update-transactional-email-published-version` | Make a transactional email's current draft the published version and clear the draft. | [Tool](/guides/tools/customize-tools) |
+| `update-transactional-group` | Partially update a transactional group's name or description. The reserved Unsorted group cannot be edited. | [Tool](/guides/tools/customize-tools) |
+| `update-upload-status` | Finalize an image already transferred to its signed upload URL and return the public image asset URL. | [Tool](/guides/tools/customize-tools) |
+| `update-workflow` | Partially update a workflow's name, description, or containing group without replacing its graph. | [Tool](/guides/tools/customize-tools) |
+| `update-workflow-group` | Partially update a workflow group's name or description. The reserved Unsorted group cannot be edited. | [Tool](/guides/tools/customize-tools) |
+| `update-workflow-mailing-list` | Assign or clear a workflow's sending mailing list, optionally previewing affected queued contacts. | [Tool](/guides/tools/customize-tools) |
+| `update-workflow-node` | Partially configure one workflow node, including trigger conversion, audience rules, timer duration, experiment sampling, and control-variant designation. | [Tool](/guides/tools/customize-tools) |
+| `upsert-contact` | Create or partially update an audience contact matched by email or external user ID, including profile values and mailing-list subscriptions. | [Tool](/guides/tools/customize-tools) |

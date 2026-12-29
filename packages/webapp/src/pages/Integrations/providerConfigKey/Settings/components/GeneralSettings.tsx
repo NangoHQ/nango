@@ -2,8 +2,9 @@ import { AlertTriangle, Info } from 'lucide-react';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
-import { Alert, AlertDescription, CopyButton, InputGroup, InputGroupAddon, InputGroupInput } from '@nangohq/design-system';
+import { Alert, AlertDescription, SecretInput } from '@nangohq/design-system';
 
+import { CopyInput } from '@/components/patterns/CopyInput';
 import { EditableInput } from '@/components/patterns/EditableInput';
 import { PermissionGate } from '@/components/patterns/PermissionGate';
 import { InfoTooltip } from '@/components/ui/InfoTooltip';
@@ -189,12 +190,7 @@ export const GeneralSettings: React.FC<{ data: GetIntegration['Success']['data']
                             </InfoTooltip>
                         }
                     >
-                        <InputGroup>
-                            <InputGroupInput disabled value={webhookUrl} />
-                            <InputGroupAddon align="inline-end">
-                                <CopyButton value={webhookUrl} />
-                            </InputGroupAddon>
-                        </InputGroup>
+                        <CopyInput id="webhook_url" value={webhookUrl} copyLabel="Copy webhook URL" />
                     </SettingsField>
                     {meta.webhookSecret && (
                         <SettingsField
@@ -206,12 +202,7 @@ export const GeneralSettings: React.FC<{ data: GetIntegration['Success']['data']
                                 </InfoTooltip>
                             }
                         >
-                            <InputGroup>
-                                <InputGroupInput disabled value={meta.webhookSecret} />
-                                <InputGroupAddon align="inline-end">
-                                    <CopyButton value={meta.webhookSecret} />
-                                </InputGroupAddon>
-                            </InputGroup>
+                            <SecretInput id="webhook_secret" value={meta.webhookSecret} />
                         </SettingsField>
                     )}
                     {template.webhook_user_defined_secret && (

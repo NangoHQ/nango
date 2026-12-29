@@ -79,7 +79,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/lucid-scim/syncs/sync-groups/009d4ec9e8713dd3da738196e0a80fb81a27a8937e1ca174ac5c0c3c200c45d0.cjs",
+                "ts": "templates-zero/lucid-scim/syncs/sync-groups/009d4ec9e8713dd3da738196e0a80fb81a27a8937e1ca174ac5c0c3c200c45d0.ts"
+            }
         },
         {
             "type": "sync",
@@ -218,7 +222,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/lucid-scim/syncs/sync-schemas/4011ec9b2c40cb2212a00885479c0bad51b8c21296d778948308971bb644c4cb.cjs",
+                "ts": "templates-zero/lucid-scim/syncs/sync-schemas/4011ec9b2c40cb2212a00885479c0bad51b8c21296d778948308971bb644c4cb.ts"
+            }
         },
         {
             "type": "sync",
@@ -397,7 +405,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/lucid-scim/syncs/sync-users/020e432db5d49da9076a89c614aaadac0fd6f827801d03bb3481b2d81aff0d85.cjs",
+                "ts": "templates-zero/lucid-scim/syncs/sync-users/020e432db5d49da9076a89c614aaadac0fd6f827801d03bb3481b2d81aff0d85.ts"
+            }
         }
     ],
     "onEventScripts": {

@@ -1642,7 +1642,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/instagram/syncs/account-media/0bc15645f7a1efb0e1a5fc63da577b547d26c67e101c6c7fa50b08bc20da220d.cjs",
+                "ts": "templates-zero/instagram/syncs/account-media/0bc15645f7a1efb0e1a5fc63da577b547d26c67e101c6c7fa50b08bc20da220d.ts"
+            }
         },
         {
             "type": "sync",
@@ -1776,7 +1780,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/instagram/syncs/conversations/df22263bcf5e29a0f44657a47e9c35f3fa1270823c4b0257180f328e39e7555b.cjs",
+                "ts": "templates-zero/instagram/syncs/conversations/df22263bcf5e29a0f44657a47e9c35f3fa1270823c4b0257180f328e39e7555b.ts"
+            }
         },
         {
             "type": "sync",
@@ -1849,7 +1857,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/instagram/syncs/media-comments/b844907557ad2ca8c8d8639aa9ceb46b9795eacc384c35549c7f3dad07ea005f.cjs",
+                "ts": "templates-zero/instagram/syncs/media-comments/b844907557ad2ca8c8d8639aa9ceb46b9795eacc384c35549c7f3dad07ea005f.ts"
+            }
         },
         {
             "type": "sync",
@@ -1948,7 +1960,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/instagram/syncs/stories/f582f984779e1dcaa84a825aec8d3e27ef6e81a72f5da8c626be75774c30cdc2.cjs",
+                "ts": "templates-zero/instagram/syncs/stories/f582f984779e1dcaa84a825aec8d3e27ef6e81a72f5da8c626be75774c30cdc2.ts"
+            }
         }
     ],
     "onEventScripts": {

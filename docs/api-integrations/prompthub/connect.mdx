@@ -1,0 +1,43 @@
+---
+title: 'PromptHub - How do I link my account?'
+sidebarTitle: 'PromptHub'
+---
+
+## Overview
+
+To authenticate with PromptHub, you need:
+
+1. **API Token** — a PromptHub API token.
+
+This guide will show you how to create one.
+
+### Prerequisites
+
+- A PromptHub account. You can [sign up](https://app.prompthub.us/register) for free; the free plan includes limited API access.
+
+### Step 1: Create an API token
+
+1. Sign in to [PromptHub](https://app.prompthub.us/login).
+2. Click your name in the top-right corner, then click **API Tokens** under **Manage Account**.
+
+<img src="/api-integrations/prompthub/user_menu_api_tokens.png" alt="PromptHub user menu with API Tokens highlighted under Manage Account"/>
+
+3. Under **Create API Token**, enter a **Name** and tick the **Permissions** your integration needs: **project:read** to read projects, **project:run** to run prompts. Then click **Create**.
+
+<img src="/api-integrations/prompthub/create_api_token.png" alt="PromptHub Create API Token form with a name, the project:read permission ticked and the Create button highlighted"/>
+
+4. Copy the token from the **API Token** dialog, then click **Close**.
+
+<img src="/api-integrations/prompthub/api_token_created.png" alt="PromptHub API Token dialog with the new token field highlighted and the Close button"/>
+
+<Note>PromptHub shows the token only once. Copy it before you close the dialog.</Note>
+
+### Step 2: Enter your API token in the Connect UI
+
+1. Open the form where you need to authenticate with PromptHub.
+2. Paste your token in the **API Token** field.
+3. Submit the form. Nango checks the token with PromptHub and rejects it if it is wrong.
+
+<img src="/api-integrations/prompthub/form.png" alt="PromptHub Connect UI form with the API Token field" style={{maxWidth: "450px" }}/>
+
+You are now connected to PromptHub.

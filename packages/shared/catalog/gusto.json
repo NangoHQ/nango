@@ -410,7 +410,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/gusto/syncs/employees/6062ee73ad65e3989435b94a35a212ee83fb338496746c8f4502d180f7f54b02.cjs",
+                "ts": "templates-zero/gusto/syncs/employees/6062ee73ad65e3989435b94a35a212ee83fb338496746c8f4502d180f7f54b02.ts"
+            }
         },
         {
             "type": "sync",
@@ -762,7 +766,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/gusto/syncs/unified-employees/dc9441b5fb510c8d0cf229b7b8ee02e4a996d95af0662f79c4d2e945ba115930.cjs",
+                "ts": "templates-zero/gusto/syncs/unified-employees/dc9441b5fb510c8d0cf229b7b8ee02e4a996d95af0662f79c4d2e945ba115930.ts"
+            }
         }
     ],
     "onEventScripts": {

@@ -1,4 +1,4 @@
-import { Err, flagHasPlan, isEnterprise, isHosted, Ok } from '@nangohq/utils';
+import { Err, flagHasPlan, isEnterprise, Ok } from '@nangohq/utils';
 
 import type { ConnectUISettings, DBConnectUISettings, DBPlan, Result } from '@nangohq/types';
 import type { Knex } from 'knex';
@@ -7,12 +7,8 @@ const defaultConnectUISettings: ConnectUISettings = {
     showWatermark: true,
     defaultTheme: 'system',
     theme: {
-        light: {
-            primary: '#00B2E3'
-        },
-        dark: {
-            primary: '#00B2E3'
-        }
+        light: {},
+        dark: {}
     }
 };
 
@@ -93,7 +89,7 @@ export function canCustomizeConnectUITheme(plan?: DBPlan | null): boolean {
 
 export function canDisableConnectUIWatermark(plan?: DBPlan | null): boolean {
     if (!flagHasPlan || !plan) {
-        return isHosted || isEnterprise;
+        return isEnterprise;
     }
 
     return plan.can_disable_connect_ui_watermark;

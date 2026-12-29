@@ -1,0 +1,39 @@
+---
+title: 'Knack - How do I link my account?'
+sidebarTitle: 'Knack'
+---
+
+## Overview
+
+To authenticate with Knack, you need:
+
+1. **Application ID** — the ID of the Knack app you want to connect.
+2. **API Key** — the API key of that app.
+
+This guide will show you how to find them.
+
+### Prerequisites
+
+- A Knack account with an app. The [14-day free trial](https://docs.knack.com/docs/knack-trial-accounts) needs no credit card and includes API access.
+
+### Step 1: Find your Application ID and API key
+
+1. Sign in to [Knack](https://builder.knack.com/) and open your app in the Builder.
+2. In the left sidebar, click **Settings**, then click **API & Code**.
+
+<img src="/api-integrations/knack/app_settings_api_code.png" alt="Knack Builder Settings panel with API & Code selected"/>
+
+3. On the **API** tab, click **Copy ID** to copy your **Application ID**.
+4. Click **Copy** next to **API Key** to copy your API key.
+
+<img src="/api-integrations/knack/copy_api_key.png" alt="Knack API & Code page showing the Application ID and API Key with their copy buttons"/>
+
+### Step 2: Enter your credentials in the Connect UI
+
+1. Open the form where you need to authenticate with Knack.
+2. Enter your **Application ID** and **API Key** from Step 1.
+3. Submit the form.
+
+<img src="/api-integrations/knack/form.png" alt="Knack Connect UI form with the Application ID and API Key fields" style={{maxWidth: "450px" }}/>
+
+Nango checks your Application ID and API key when you submit the form. If either is wrong, the connection is not created.

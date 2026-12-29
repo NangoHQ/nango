@@ -1,3 +1,107 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-companies` | Make available enriched ZoomInfo company profiles accessible to the connected account. | [Sync](/guides/syncs/sync-functions) |
+| `sync-company-hierarchy-codes` | Make company hierarchy code reference values and available explanations available as records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-contacts` | Make available enriched ZoomInfo contact profiles accessible to the connected account, including available do-not-call indicators. | [Sync](/guides/syncs/sync-functions) |
+| `sync-employee-count-values` | Make accepted employee count filter values and available descriptive labels available as reference records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-hashtags` | Make accepted hashtag values and their available vendor/category classifications available as reference records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-industry-codes` | Make accepted ZoomInfo industry codes and available taxonomy metadata available as reference records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-input-fields` | Make the input-field definitions for one selected search or enrichment task available as reference records, including provider type labels, explanations and available access-status metadata. | [Sync](/guides/syncs/sync-functions) |
+| `sync-intent-signals` | Make company intent signals and recommended contacts available as records for selected intent topics. | [Sync](/guides/syncs/sync-functions) |
+| `sync-intent-topics` | Make intent topic definitions and their category, department and job-function metadata available as reference records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-job-functions` | Make accepted job-function filter values and available taxonomy labels available as reference records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-job-title-hierarchy-values` | Make accepted job title hierarchy values and any explicit taxonomy relationships available as reference records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-management-levels` | Make accepted management-level filter values and their available labels available as reference records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-metro-areas` | Make accepted metro-area filter values and available labels available as reference records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-naics-codes` | Make accepted NAICS codes and available display text available as a reference dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-news` | Make news articles matching selected categories, URL text or publishing dates available as replicated records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-news-categories` | Make accepted news category values available as a reference dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-output-fields` | Make task-scoped output-field definitions available as a reference dataset, including provider descriptions, type labels, and access indicators when supplied. | [Sync](/guides/syncs/sync-functions) |
+| `sync-revenue-category-bands` | Make revenue category band values and available display text available as a reference dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-revenue-ranges` | Make accepted revenue range values and available display text available as reference records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-scoop-departments` | Make accepted scoop department values and available display text available as reference records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-scoop-topics` | Make accepted scoop topic values and available display text available as a reference dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-scoop-types` | Make accepted scoop type values and available display text available as reference records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-scoops` | Make ZoomInfo Scoop discovery records available as a replicated dataset. Refresh the latest 30 calendar days daily and retain previously discovered records; historical backfill and deletion detection are not available from this scan. | [Sync](/guides/syncs/sync-functions) |
+| `sync-sic-codes` | Make accepted SIC codes and available display text available as a reference dataset. | [Sync](/guides/syncs/sync-functions) |
+| `sync-states` | Make accepted state values, available display text, and supplied country context available as reference records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-subunit-types` | Make accepted subunit type values and available display text available as reference records. | [Sync](/guides/syncs/sync-functions) |
+| `sync-tech-skills` | Make technology skill reference values and available display text available as a dataset. | [Sync](/guides/syncs/sync-functions) |
+| `batch-enrich-companies` | Match and enrich up to 25 companies in one immediate request. | [Tool](/guides/tools/customize-tools) |
+| `batch-enrich-companies-asynchronously` | Submit up to 10,000 company IDs for asynchronous enrichment and return the job ID without waiting for completion. | [Tool](/guides/tools/customize-tools) |
+| `batch-enrich-company-master-data` | Match up to 25 company websites against ZoomInfo company master data in one native request. | [Tool](/guides/tools/customize-tools) |
+| `batch-enrich-contacts` | Match and enrich up to 25 contacts in one immediate request. | [Tool](/guides/tools/customize-tools) |
+| `batch-enrich-contacts-asynchronously` | Submit up to 10,000 contact IDs for asynchronous enrichment and return a job ID. | [Tool](/guides/tools/customize-tools) |
+| `batch-get-corporate-hierarchies` | Retrieve corporate family trees for up to 25 companies in one multi-input request. | [Tool](/guides/tools/customize-tools) |
+| `batch-get-scoops` | Retrieve available scoops for up to 25 known scoop IDs within one company context. | [Tool](/guides/tools/customize-tools) |
+| `batch-search-compliance-records` | Look up compliance-related contact records for up to 10 sets of person-matching criteria in one native request. Preserve the provider's returned result groups and matches without claiming unique matches or legal clearance. | [Tool](/guides/tools/customize-tools) |
+| `create-company-search-job` | Create an asynchronous company search job in preview or redeem mode. | [Tool](/guides/tools/customize-tools) |
+| `create-contact-search-job` | Create an asynchronous contact search job in preview or redeem mode. | [Tool](/guides/tools/customize-tools) |
+| `delete-webhook` | Delete an existing webhook configuration. This removes the notification destination configuration; no restoration operation is documented. | [Tool](/guides/tools/customize-tools) |
+| `enrich-company` | Match a company using known business information and return available company profiles. | [Tool](/guides/tools/customize-tools) |
+| `enrich-company-master-data` | Match one company to ZoomInfo company master data and return normalized identity, location and match-reason fields. | [Tool](/guides/tools/customize-tools) |
+| `enrich-contact` | Match a contact using an email address, phone number, hashed email, or name and company, and return available profiles. | [Tool](/guides/tools/customize-tools) |
+| `enrich-ip-address` | Match an IPv4 or IPv6 address to company, ISP and geographic information available from WebSights. | [Tool](/guides/tools/customize-tools) |
+| `get-bulk-job` | Get the current status and available result-page information for a bulk search or enrichment job. | [Tool](/guides/tools/customize-tools) |
+| `get-company` | Get a company's profile using its ZoomInfo company ID. | [Tool](/guides/tools/customize-tools) |
+| `get-contact` | Get an available ZoomInfo contact profile using a known contact ID. | [Tool](/guides/tools/customize-tools) |
+| `get-corporate-hierarchy` | Get the corporate ancestors and family tree for one known company. | [Tool](/guides/tools/customize-tools) |
+| `get-scoop` | Get a known scoop within its company context. | [Tool](/guides/tools/customize-tools) |
+| `get-usage` | Get current ZoomInfo usage and remaining allowances by limit type. | [Tool](/guides/tools/customize-tools) |
+| `get-webhook` | Inspect one existing webhook and its subscriptions by its identifier. | [Tool](/guides/tools/customize-tools) |
+| `get-webhook-subscription-types` | Inspect supported webhook object and event types without registering notification delivery. | [Tool](/guides/tools/customize-tools) |
+| `list-board-member-values` | List accepted Board Member reference values for use in ZoomInfo filters; this is not a list of actual directors. | [Tool](/guides/tools/customize-tools) |
+| `list-bulk-job-results` | Return one ready page of records from a bulk job, preserving its requested data projection. | [Tool](/guides/tools/customize-tools) |
+| `list-buying-groups` | List buying-group reference information available from the lookup catalog. | [Tool](/guides/tools/customize-tools) |
+| `list-company-hashtags` | List one page of hashtags and classifications associated with a company. | [Tool](/guides/tools/customize-tools) |
+| `list-company-hierarchy-codes` | List accepted company hierarchy code values and available descriptions. | [Tool](/guides/tools/customize-tools) |
+| `list-company-intent-signals` | List one page of a company's intent signals with topic, date, score and audience filters. | [Tool](/guides/tools/customize-tools) |
+| `list-company-locations` | List one page of a company's physical locations, addresses and available location firmographics. | [Tool](/guides/tools/customize-tools) |
+| `list-company-news` | List one page of recent or filtered news articles associated with a company. | [Tool](/guides/tools/customize-tools) |
+| `list-company-rankings` | List accepted company-ranking reference values. | [Tool](/guides/tools/customize-tools) |
+| `list-company-scoops` | List one page of company scoops with publication, topic, type and department filters. | [Tool](/guides/tools/customize-tools) |
+| `list-company-technologies` | List one page of technology products and vendors associated with a company. | [Tool](/guides/tools/customize-tools) |
+| `list-company-types` | List accepted company-type reference values. | [Tool](/guides/tools/customize-tools) |
+| `list-compliance-input-fields` | List the provider's available Compliance API matching fields with their type labels and descriptions. | [Tool](/guides/tools/customize-tools) |
+| `list-compliance-output-fields` | List the provider's Compliance API response field identifiers and their descriptions. | [Tool](/guides/tools/customize-tools) |
+| `list-contact-departments` | List accepted contact-department reference values for filters and org-chart retrieval. | [Tool](/guides/tools/customize-tools) |
+| `list-continents` | List accepted continent values for ZoomInfo filters. | [Tool](/guides/tools/customize-tools) |
+| `list-countries` | List accepted country values for company and contact inputs. | [Tool](/guides/tools/customize-tools) |
+| `list-employee-category-bands` | List provider employee-category band reference values. | [Tool](/guides/tools/customize-tools) |
+| `list-employee-count-values` | List accepted employee count filter values and their available labels. | [Tool](/guides/tools/customize-tools) |
+| `list-hashtags` | List accepted hashtag values, optionally restricted by vendor, parent category or category. | [Tool](/guides/tools/customize-tools) |
+| `list-industry-codes` | List accepted ZoomInfo industry codes, including available labels and parent relationships. | [Tool](/guides/tools/customize-tools) |
+| `list-input-fields` | List provider input-field definitions for a selected search or enrichment task, including available access-status metadata. This discovers field metadata; it does not perform the selected business task. | [Tool](/guides/tools/customize-tools) |
+| `list-intent-topics` | List accepted intent topics with their categories, departments, job functions and explanations. | [Tool](/guides/tools/customize-tools) |
+| `list-ip-enrichment-input-fields` | List the provider's accepted input-field metadata for IP enrichment. | [Tool](/guides/tools/customize-tools) |
+| `list-ip-enrichment-output-fields` | List provider field names and descriptions available in IP enrichment results. | [Tool](/guides/tools/customize-tools) |
+| `list-job-functions` | List accepted job-function values and available reference labels. | [Tool](/guides/tools/customize-tools) |
+| `list-job-title-hierarchy-values` | List accepted job title hierarchy values and any explicitly supplied parent relationships. | [Tool](/guides/tools/customize-tools) |
+| `list-management-levels` | List accepted management-level values and their available descriptions. | [Tool](/guides/tools/customize-tools) |
+| `list-metro-areas` | List accepted metro-area values and their available display labels. | [Tool](/guides/tools/customize-tools) |
+| `list-naics-codes` | List accepted North American Industry Classification System codes for use in ZoomInfo criteria. | [Tool](/guides/tools/customize-tools) |
+| `list-news-categories` | List accepted news category values for news filtering. | [Tool](/guides/tools/customize-tools) |
+| `list-org-chart-contacts` | List one page of contacts and their hierarchy tiers for selected departments at a company. | [Tool](/guides/tools/customize-tools) |
+| `list-output-fields` | List the output fields for a selected search or enrichment task, including descriptions and access or type information when supplied. | [Tool](/guides/tools/customize-tools) |
+| `list-revenue-category-bands` | List revenue category band values and available display text. | [Tool](/guides/tools/customize-tools) |
+| `list-revenue-ranges` | List accepted revenue range values and their available display text. | [Tool](/guides/tools/customize-tools) |
+| `list-scoop-departments` | List accepted scoop department values for scoop filtering. | [Tool](/guides/tools/customize-tools) |
+| `list-scoop-topics` | List accepted scoop topic values for scoop filtering. | [Tool](/guides/tools/customize-tools) |
+| `list-scoop-types` | List accepted scoop type values for scoop filtering. | [Tool](/guides/tools/customize-tools) |
+| `list-sic-codes` | List accepted Standard Industrial Classification codes for use in ZoomInfo criteria. | [Tool](/guides/tools/customize-tools) |
+| `list-states` | List accepted state values for geographic filtering. | [Tool](/guides/tools/customize-tools) |
+| `list-subunit-types` | List accepted subunit type values and available display text. | [Tool](/guides/tools/customize-tools) |
+| `list-tech-skills` | List technology skill reference values and available display text. | [Tool](/guides/tools/customize-tools) |
+| `list-technology-categories` | List accepted technology category values for technology-based discovery. | [Tool](/guides/tools/customize-tools) |
+| `list-technology-products` | List accepted technology product values, optionally filtered by vendor or category. | [Tool](/guides/tools/customize-tools) |
+| `list-technology-vendors` | List accepted technology vendor values. | [Tool](/guides/tools/customize-tools) |
+| `list-webhooks` | Inspect configured webhooks and their subscriptions without creating or changing notification delivery. | [Tool](/guides/tools/customize-tools) |
+| `list-years-of-experience-ranges` | List accepted years-of-experience range values for contact discovery. | [Tool](/guides/tools/customize-tools) |
+| `search-companies` | Find companies matching company identity, business, location, industry, or technology criteria. | [Tool](/guides/tools/customize-tools) |
+| `search-compliance-records` | Find compliance-related contact records matching one person's identifying information. Returns ZoomInfo's geographic indicators, email addresses, employment history, and notice information, not a legal determination of compliance. | [Tool](/guides/tools/customize-tools) |
+| `search-contacts` | Find contacts by identity, role, company type, location, technology criteria, and available data. | [Tool](/guides/tools/customize-tools) |
+| `search-intent-signals` | Find company intent signals and recommended contacts for specified topics. Each returned intent signal is counted as a record for charging. | [Tool](/guides/tools/customize-tools) |
+| `search-news` | Find news articles by category, URL text and inclusive publishing-date criteria. | [Tool](/guides/tools/customize-tools) |
+| `search-scoops` | Find ZoomInfo Scoops by company, published date, type, description and update status. Without a publication range, results cover the last 30 days. | [Tool](/guides/tools/customize-tools) |

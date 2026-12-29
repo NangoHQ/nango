@@ -1,3 +1,30 @@
-_No pre-built syncs or tools available yet._
+### Others
 
-<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+| Function name | Description | Type |
+| - | - | - |
+| `sync-action-items` | Make visible action items available with their text, lifecycle state, assignments, due dates, related notes, and AI-origin metadata. Visibility depends on the API key owner's access and privileged access. | [Sync](/guides/syncs/sync-functions) |
+| `sync-notes` | Make accessible notes available with meeting metadata, linked recordings, calendar invitees, display Markdown and editable Fellow Markdown. | [Sync](/guides/syncs/sync-functions) |
+| `sync-recording-uploads` | Make API-imported recording identities, processing states and failure explanations available as records, separate from full recording content. | [Sync](/guides/syncs/sync-functions) |
+| `sync-recordings` | Make accessible recording metadata, diarized transcripts and AI recap content available as records. Media links are not stored because they are expiring access artifacts; use get-recording or list-recordings for current media URLs. | [Sync](/guides/syncs/sync-functions) |
+| `sync-webhooks` | Make existing webhook registration metadata available for inventory and audit, without registering, renewing or reconfiguring notification delivery. Signing secrets are not included. | [Sync](/guides/syncs/sync-functions) |
+| `append-note-agenda` | Add Fellow Markdown at the end of a note's agenda without replacing the existing content. | [Tool](/guides/tools/customize-tools) |
+| `archive-action-item` | Mark an action item as won't do, preserving it as an archived item rather than deleting it. | [Tool](/guides/tools/customize-tools) |
+| `delete-note` | Delete an existing note using a privileged super-admin API key. Recovery and linked-record cascade behavior are not documented. | [Tool](/guides/tools/customize-tools) |
+| `delete-recording` | Delete a recording using privileged super-admin access. Recoverability and effects on related notes are undocumented. | [Tool](/guides/tools/customize-tools) |
+| `delete-webhook` | Remove an existing webhook endpoint registration, stopping its future configured notification delivery without deleting meeting data. | [Tool](/guides/tools/customize-tools) |
+| `find-replace-note-agenda` | Replace exactly one matching passage in a note agenda with Fellow Markdown, or remove that passage using an empty replacement. | [Tool](/guides/tools/customize-tools) |
+| `get-action-item` | Retrieve an action item's text, status, assignment, due date, and related note. | [Tool](/guides/tools/customize-tools) |
+| `get-authenticated-user` | Get the connected Fellow user and their workspace identity. | [Tool](/guides/tools/customize-tools) |
+| `get-note` | Retrieve a note with meeting metadata, linked recordings, display Markdown, and editable Fellow Markdown. | [Tool](/guides/tools/customize-tools) |
+| `get-recording` | Retrieve recording metadata, transcript, AI recap sections, and a media URL when the key has privileged access. | [Tool](/guides/tools/customize-tools) |
+| `get-recording-upload` | Retrieve the current import status and failure reason of an API-uploaded recording. | [Tool](/guides/tools/customize-tools) |
+| `get-webhook` | Inspect an existing webhook's endpoint, scope, status and subscribed events without creating or changing notification delivery. | [Tool](/guides/tools/customize-tools) |
+| `import-recording` | Queue an existing meeting recording from a media URL for asynchronous import into Fellow and return its recording ID. | [Tool](/guides/tools/customize-tools) |
+| `list-action-items` | List one page of visible action items, optionally filtered by assignment, completion, archive state, AI origin, and creation or update window. | [Tool](/guides/tools/customize-tools) |
+| `list-notes` | List one page of accessible notes, optionally narrowed by title, calendar event, channel, attendee emails, or creation and update bounds. | [Tool](/guides/tools/customize-tools) |
+| `list-recording-uploads` | List one page of API recording imports and their current processing states, optionally filtered by title, status, channel, event or time bounds. | [Tool](/guides/tools/customize-tools) |
+| `list-recordings` | List one page of recording metadata with optional title, channel, calendar-event and time-window filters, and a chosen media-link lifetime. | [Tool](/guides/tools/customize-tools) |
+| `list-webhooks` | List one page of existing notification registrations for the authenticated user, or the account with privileged access. | [Tool](/guides/tools/customize-tools) |
+| `prepend-note-agenda` | Add Fellow Markdown at the start of a note's agenda without replacing existing content. | [Tool](/guides/tools/customize-tools) |
+| `update-action-item-completion` | Mark one action item complete or incomplete. | [Tool](/guides/tools/customize-tools) |
+| `update-note` | Rename an existing note, replace its complete agenda with Fellow Markdown, or do both. | [Tool](/guides/tools/customize-tools) |

@@ -14550,7 +14550,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/shopline-oauth/syncs/customers/5eae011212716b8109101eaaeb91f8fe6d7dc18e4df6b60335fe3adcbf3426ad.cjs",
+                "ts": "templates-zero/shopline-oauth/syncs/customers/5eae011212716b8109101eaaeb91f8fe6d7dc18e4df6b60335fe3adcbf3426ad.ts"
+            }
         },
         {
             "type": "sync",
@@ -14619,7 +14623,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/shopline-oauth/syncs/discount-codes/994db13c9048fce0b451cf47b9b06673294ff7cb9178ae8e5b36774af723d7ec.cjs",
+                "ts": "templates-zero/shopline-oauth/syncs/discount-codes/994db13c9048fce0b451cf47b9b06673294ff7cb9178ae8e5b36774af723d7ec.ts"
+            }
         },
         {
             "type": "sync",
@@ -14726,7 +14734,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/shopline-oauth/syncs/locations/2c56ca61c0e5e442904838b9e01fbf38a2b410070eca75d14fceb7cb76f81311.cjs",
+                "ts": "templates-zero/shopline-oauth/syncs/locations/2c56ca61c0e5e442904838b9e01fbf38a2b410070eca75d14fceb7cb76f81311.ts"
+            }
         },
         {
             "type": "sync",
@@ -14843,7 +14855,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/shopline-oauth/syncs/manual-collections/a922f687ba97b0c0eccacc11930a412d6a80f10093f06eb9d3a2ef8b9ad8f8c6.cjs",
+                "ts": "templates-zero/shopline-oauth/syncs/manual-collections/a922f687ba97b0c0eccacc11930a412d6a80f10093f06eb9d3a2ef8b9ad8f8c6.ts"
+            }
         },
         {
             "type": "sync",
@@ -15318,7 +15334,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/shopline-oauth/syncs/orders/f3f229a2402d8274a9e3c2ded2a858056806b2b675960d9b2ae931e5083f5bd5.cjs",
+                "ts": "templates-zero/shopline-oauth/syncs/orders/f3f229a2402d8274a9e3c2ded2a858056806b2b675960d9b2ae931e5083f5bd5.ts"
+            }
         },
         {
             "type": "sync",
@@ -15608,7 +15628,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/shopline-oauth/syncs/price-rules/bb092fe92f12ca0eba47832989bffdf15869bfeff56123ca44b4eee7189d3f2a.cjs",
+                "ts": "templates-zero/shopline-oauth/syncs/price-rules/bb092fe92f12ca0eba47832989bffdf15869bfeff56123ca44b4eee7189d3f2a.ts"
+            }
         },
         {
             "type": "sync",
@@ -16026,7 +16050,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/shopline-oauth/syncs/products/93d9d339ef0ee03ec84f74acfefb766b1ab8381e2727f738a57a5a85052c1b58.cjs",
+                "ts": "templates-zero/shopline-oauth/syncs/products/93d9d339ef0ee03ec84f74acfefb766b1ab8381e2727f738a57a5a85052c1b58.ts"
+            }
         },
         {
             "type": "sync",
@@ -16188,7 +16216,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/shopline-oauth/syncs/smart-collections/f7568c2d329d8af870d2d8502038d471ebfe47e2860271408aac67ab9e4c8178.cjs",
+                "ts": "templates-zero/shopline-oauth/syncs/smart-collections/f7568c2d329d8af870d2d8502038d471ebfe47e2860271408aac67ab9e4c8178.ts"
+            }
         }
     ],
     "onEventScripts": {

@@ -52,6 +52,15 @@ export interface BaseProvider {
     installation?: 'outbound';
     proxy?: {
         base_url: string;
+        /**
+         * Sign proxy requests with AWS Signature Version 4, using the connection's static
+         * BASIC credentials as the access key ID (username) and secret access key (password).
+         * For S3-compatible APIs that issue long-lived keys, such as Tigris.
+         */
+        aws_sigv4?: {
+            region: string;
+            service: string;
+        };
         headers?: Record<string, string>;
         connection_config?: Record<string, string>;
         query?: Record<string, string>;

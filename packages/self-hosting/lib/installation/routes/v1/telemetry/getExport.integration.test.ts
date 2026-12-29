@@ -8,6 +8,7 @@ import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } 
 import { HOSTED_TELEMETRY_TABLE, migrate as migrateTelemetry } from '@nangohq/hosted-telemetry';
 import { ensureDailyPartitions } from '@nangohq/migrations';
 
+import { envs } from '../../../../env.js';
 import { INSTALLATION_EXPORT_SIGNATURE_TYPE } from '../../../manual-telemetry-export.js';
 import { createInstallationServer } from '../../../server.js';
 import { route } from './getExport.js';
@@ -108,11 +109,13 @@ afterAll(async () => {
 
 beforeEach(async () => {
     vi.useFakeTimers({ toFake: ['Date'], now });
+    envs.NANGO_MANAGED_VERSION = '1.7.4';
     await knex.raw('TRUNCATE ??.??', [schema, HOSTED_TELEMETRY_TABLE]);
 });
 
 afterEach(() => {
     vi.useRealTimers();
+    delete envs.NANGO_MANAGED_VERSION;
 });
 
 describe('GET /v1/telemetry/export', () => {
@@ -137,7 +140,8 @@ describe('GET /v1/telemetry/export', () => {
                 installation_id: installationId,
                 from: '2026-11-08T00:00:00.000Z',
                 to: '2026-11-09T00:00:00.000Z',
-                metrics: [concurrency, connections]
+                metrics: [concurrency, connections],
+                managed_version: '1.7.4'
             },
             rows: [
                 { kind: 'row', ts: '2026-11-08T10:00:00.000Z', metric: concurrency, attributes: { producer_id: 'a' }, value: 2 },

@@ -4,15 +4,23 @@ import { Err, Ok, truncateJson } from '@nangohq/utils';
 
 import { envs } from '../env.js';
 import { getOrchestrator } from '../utils/utils.js';
+import { expectsStructuredInput, hasUndeclaredInputField } from './actionInputSchema.js';
 
 import type { LogContextOrigin } from '@nangohq/logs';
-import type { NangoError } from '@nangohq/shared';
+import type { CallerDebounce, DebouncedExecution, NangoError } from '@nangohq/shared';
 import type { AsyncActionResponse, DBTeam, EnvironmentWithoutSecrets, FunctionSource, OperationActor, Result } from '@nangohq/types';
 import type { Span } from 'dd-trace';
 
-export type ActionExecutionSuccess = AsyncActionResponse | { data: unknown };
+export type ActionExecutionSuccess = AsyncActionResponse | { data: unknown } | { debounced: DebouncedExecution };
 
-export type ActionExecutionErrorCode = 'unknown_connection' | 'unknown_provider' | 'unknown_action' | 'disabled_action' | 'action_failed' | 'internal_error';
+export type ActionExecutionErrorCode =
+    | 'unknown_connection'
+    | 'unknown_provider'
+    | 'unknown_action'
+    | 'disabled_action'
+    | 'invalid_input'
+    | 'action_failed'
+    | 'internal_error';
 
 export class ActionExecutionError extends Error {
     readonly code: ActionExecutionErrorCode;
@@ -31,6 +39,7 @@ export interface ActionExecution {
     /** Created once the action is known to exist, so callers can enrich the operation afterwards. */
     logCtx: LogContextOrigin | undefined;
     functionSource?: FunctionSource | undefined;
+    functionVersion?: string | undefined;
     result: Result<ActionExecutionSuccess, ActionExecutionError>;
 }
 
@@ -47,11 +56,13 @@ export async function executeAction({
     providerConfigKey,
     actionName,
     input,
+    mcpInput,
     isAsync,
     retryMax,
     span,
     actor,
-    logMeta
+    logMeta,
+    debounce
 }: {
     account: DBTeam;
     environment: EnvironmentWithoutSecrets;
@@ -59,15 +70,20 @@ export async function executeAction({
     providerConfigKey: string;
     actionName: string;
     input?: unknown;
+    /** MCP callers receive guidance on stringified inputs and warnings for extra fields. */
+    mcpInput?: boolean | undefined;
     isAsync: boolean;
     retryMax: number;
     span: Span;
     actor?: OperationActor | undefined;
     /** Added to the operation's meta, next to the input. */
     logMeta?: Record<string, unknown> | undefined;
+    /** Only for synchronous actions without retries. Within the TTL, a call with the same key does not run the action and gets the outcome of the first call. */
+    debounce?: CallerDebounce | undefined;
 }): Promise<ActionExecution> {
     let logCtx: LogContextOrigin | undefined;
     let functionSource: FunctionSource | undefined;
+    let functionVersion: string | undefined;
     try {
         const { success, response: connection } = await connectionService.getConnection(connectionId, providerConfigKey, environment.id);
         if (!success || !connection) {
@@ -85,11 +101,18 @@ export async function executeAction({
         }
 
         functionSource = resolved.kind === 'deployed' ? resolved.config.source : 'catalog';
+        functionVersion = resolved.kind === 'deployed' ? resolved.config.version : resolved.tool.version;
 
         if (resolved.kind === 'deployed' && !resolved.config.enabled) {
-            return { logCtx, functionSource, result: Err(new ActionExecutionError({ code: 'disabled_action', message: 'The action is disabled' })) };
+            return {
+                logCtx,
+                functionSource,
+                functionVersion,
+                result: Err(new ActionExecutionError({ code: 'disabled_action', message: 'The action is disabled' }))
+            };
         }
 
+        const rejected = mcpInput && typeof input === 'string' && expectsStructuredInput(resolved);
         const loggedSyncConfig = resolved.kind === 'deployed' ? { id: resolved.config.id, name: resolved.config.sync_name } : { name: resolved.tool.name };
 
         span.setTag('nango.actionName', actionName)
@@ -106,10 +129,28 @@ export async function executeAction({
                 integration: { id: provider.id!, name: connection.provider_config_key, provider: provider.provider },
                 connection: { id: connection.id, name: connection.connection_id },
                 syncConfig: loggedSyncConfig,
-                meta: { ...logMeta, ...truncateJson({ input: envs.NANGO_LOG_FUNCTION_INPUT ? input : 'REDACTED' }) }
+                meta: {
+                    ...logMeta,
+                    ...(debounce && { dedup_key: debounce.key }),
+                    ...truncateJson({ input: !rejected && envs.NANGO_LOG_FUNCTION_INPUT ? input : 'REDACTED' })
+                }
             }
         );
         logCtx.attachSpan(new OtlpSpan(logCtx.operation));
+
+        if (rejected) {
+            const error = new ActionExecutionError({
+                code: 'invalid_input',
+                message: 'The input was a string. Retry with the JSON object or array specified by the schema, without encoding it as a string.'
+            });
+            await logCtx.error(error.message);
+            await logCtx.failed();
+            return { logCtx, functionSource, functionVersion, result: Err(error) };
+        }
+
+        if (mcpInput && hasUndeclaredInputField(resolved, input)) {
+            void logCtx.warn('The input contains fields outside the action schema. Nango passed the input through unchanged.');
+        }
 
         const actionResponse = await getOrchestrator().triggerAction({
             accountId: account.id,
@@ -119,6 +160,7 @@ export async function executeAction({
             async: isAsync,
             retryMax,
             maxConcurrency: envs.ACTION_ENVIRONMENT_MAX_CONCURRENCY,
+            debounce,
             logCtx
         });
 
@@ -128,8 +170,15 @@ export async function executeAction({
             return {
                 logCtx,
                 functionSource,
+                functionVersion,
                 result: Err(new ActionExecutionError({ code: 'action_failed', message: actionResponse.error.message, nangoError: actionResponse.error }))
             };
+        }
+
+        if ('debounced' in actionResponse.value) {
+            void logCtx.warn('The action did not run because its dedup key was already used', { status: actionResponse.value.debounced.status });
+            await (actionResponse.value.debounced.status === 'succeeded' ? logCtx.success() : logCtx.failed());
+            return { logCtx, functionSource, functionVersion, result: Ok(actionResponse.value) };
         }
 
         void pubsub.publisher.publish({
@@ -149,13 +198,13 @@ export async function executeAction({
             }
         });
 
-        return { logCtx, functionSource, result: Ok(actionResponse.value) };
+        return { logCtx, functionSource, functionVersion, result: Ok(actionResponse.value) };
     } catch (err) {
         span.setTag('nango.error', err);
         if (logCtx) {
             void logCtx.error('Failed to run action', { error: err });
             await logCtx.failed();
         }
-        return { logCtx, functionSource, result: Err(new ActionExecutionError({ code: 'internal_error', message: 'Failed to run action' })) };
+        return { logCtx, functionSource, functionVersion, result: Err(new ActionExecutionError({ code: 'internal_error', message: 'Failed to run action' })) };
     }
 }

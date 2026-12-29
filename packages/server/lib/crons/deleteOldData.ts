@@ -18,7 +18,7 @@ import {
 } from '@nangohq/shared';
 import { getLogger, metrics, report } from '@nangohq/utils';
 
-import { batchDelete } from '../deletion/batchDelete.js';
+import { batchDelete, DeletionBudgetExceeded } from '../deletion/batchDelete.js';
 import { deleteConnectionData } from '../deletion/deleteConnectionData.js';
 import { deleteEnvironmentData } from '../deletion/deleteEnvironmentData.js';
 import { deleteFunctionConfigData } from '../deletion/deleteFunctionConfigData.js';
@@ -26,7 +26,7 @@ import { deleteProviderConfigData } from '../deletion/deleteProviderConfigData.j
 import { deleteSyncConfigData } from '../deletion/deleteSyncConfigData.js';
 import { deleteSyncs } from '../deletion/deleteSyncs.js';
 import { envs } from '../env.js';
-import { expireAgentSessions } from '../services/agentSession.service.js';
+import { deleteEndedSessionsData, expireAgentSessions } from '../services/agentSession.service.js';
 import { deleteExpiredConnectSession } from '../services/connectSession.service.js';
 import oauthSessionService from '../services/oauth-session.service.js';
 
@@ -119,6 +119,12 @@ export async function exec(): Promise<void> {
             ...opts,
             name: 'expired agent sessions',
             deleteFn: async () => await expireAgentSessions(db.knex, { limit })
+        });
+
+        await batchDelete({
+            ...opts,
+            name: 'ended agent session data',
+            deleteFn: async () => await deleteEndedSessionsData({ limit, deadline })
         });
 
         // Delete private keys
@@ -256,6 +262,12 @@ export async function exec(): Promise<void> {
                 return environments.length;
             }
         });
+    } catch (err) {
+        if (err instanceof DeletionBudgetExceeded) {
+            logger.info('Time budget reached, resuming on next run');
+            return;
+        }
+        throw err;
     } finally {
         if (lock) {
             try {

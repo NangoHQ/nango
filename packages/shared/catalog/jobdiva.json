@@ -115,7 +115,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/jobdiva/syncs/sync-activities/f523f7de8e126e6747e7b25ec780abff1cc10ccd081ae826c6f976c7feceac0d.cjs",
+                "ts": "templates-zero/jobdiva/syncs/sync-activities/f523f7de8e126e6747e7b25ec780abff1cc10ccd081ae826c6f976c7feceac0d.ts"
+            }
         },
         {
             "type": "sync",
@@ -208,7 +212,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/jobdiva/syncs/sync-billing-records/2c0a00dbd400107537220549b32c3ebf2613d1b8f42c1ac78507ef654df1568f.cjs",
+                "ts": "templates-zero/jobdiva/syncs/sync-billing-records/2c0a00dbd400107537220549b32c3ebf2613d1b8f42c1ac78507ef654df1568f.ts"
+            }
         },
         {
             "type": "sync",
@@ -279,7 +287,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/jobdiva/syncs/sync-candidate-attachments/1ae90dda2cdfeeb59e8aa2ea665deb0d07a48110d6c632f7b6c7f442cd28d9ca.cjs",
+                "ts": "templates-zero/jobdiva/syncs/sync-candidate-attachments/1ae90dda2cdfeeb59e8aa2ea665deb0d07a48110d6c632f7b6c7f442cd28d9ca.ts"
+            }
         },
         {
             "type": "sync",
@@ -355,7 +367,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/jobdiva/syncs/sync-candidate-notes/f0915e6df100ec021374aad33746aa2ca79969f39b0b9c2520537ac091ce0fcb.cjs",
+                "ts": "templates-zero/jobdiva/syncs/sync-candidate-notes/f0915e6df100ec021374aad33746aa2ca79969f39b0b9c2520537ac091ce0fcb.ts"
+            }
         },
         {
             "type": "sync",
@@ -419,7 +435,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/jobdiva/syncs/sync-candidate-resumes/af901aa17e14bce7cfd52bbf6debf55b01bffbfa7353f039651a034d5991e9ce.cjs",
+                "ts": "templates-zero/jobdiva/syncs/sync-candidate-resumes/af901aa17e14bce7cfd52bbf6debf55b01bffbfa7353f039651a034d5991e9ce.ts"
+            }
         },
         {
             "type": "sync",
@@ -489,7 +509,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/jobdiva/syncs/sync-candidate-submittals/43e2300b4e199aaff88c7979b48a17958f6e41693cb107332071a163d9dc2d5a.cjs",
+                "ts": "templates-zero/jobdiva/syncs/sync-candidate-submittals/43e2300b4e199aaff88c7979b48a17958f6e41693cb107332071a163d9dc2d5a.ts"
+            }
         },
         {
             "type": "sync",
@@ -634,7 +658,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/jobdiva/syncs/sync-candidates/8fbf83b8e9a32ff4a3dd3d5e9bd529a1b6972fe8979c2b80316859d3c4c62dc7.cjs",
+                "ts": "templates-zero/jobdiva/syncs/sync-candidates/8fbf83b8e9a32ff4a3dd3d5e9bd529a1b6972fe8979c2b80316859d3c4c62dc7.ts"
+            }
         },
         {
             "type": "sync",
@@ -830,7 +858,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/jobdiva/syncs/sync-companies/9dd9a584a3f9cfd8f8d840e57149dcb031ac98961359e19065091f4ded28db5c.cjs",
+                "ts": "templates-zero/jobdiva/syncs/sync-companies/9dd9a584a3f9cfd8f8d840e57149dcb031ac98961359e19065091f4ded28db5c.ts"
+            }
         },
         {
             "type": "sync",
@@ -962,7 +994,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/jobdiva/syncs/sync-contact-notes/faddff53ab1839806d2c1a675ef96a04214feeec69dffc72c0a23a248a4ce765.cjs",
+                "ts": "templates-zero/jobdiva/syncs/sync-contact-notes/faddff53ab1839806d2c1a675ef96a04214feeec69dffc72c0a23a248a4ce765.ts"
+            }
         },
         {
             "type": "sync",
@@ -1195,7 +1231,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/jobdiva/syncs/sync-contacts/04e47ae92ae1dd558d97abe1c6301b7d9f9d2a0bc742b4e122e5ffda9ed3a28b.cjs",
+                "ts": "templates-zero/jobdiva/syncs/sync-contacts/04e47ae92ae1dd558d97abe1c6301b7d9f9d2a0bc742b4e122e5ffda9ed3a28b.ts"
+            }
         },
         {
             "type": "sync",
@@ -1292,7 +1332,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/jobdiva/syncs/sync-employee-assignments/b446e43d7b97f5e3f5de101bf0e5036a53ec1652d18b279b0c520ee3da5aef31.cjs",
+                "ts": "templates-zero/jobdiva/syncs/sync-employee-assignments/b446e43d7b97f5e3f5de101bf0e5036a53ec1652d18b279b0c520ee3da5aef31.ts"
+            }
         },
         {
             "type": "sync",
@@ -1362,7 +1406,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/jobdiva/syncs/sync-hires/39ff98f5ef64309d3c419ef69533e3f5a67f1c0abb79adf8942b3d3a5b33c6e6.cjs",
+                "ts": "templates-zero/jobdiva/syncs/sync-hires/39ff98f5ef64309d3c419ef69533e3f5a67f1c0abb79adf8942b3d3a5b33c6e6.ts"
+            }
         },
         {
             "type": "sync",
@@ -1487,7 +1535,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/jobdiva/syncs/sync-hiring-activities/9ca801bedaea68842e4db7d56d92c88e95d225d7bb2110d0ae7dd3f208a02d44.cjs",
+                "ts": "templates-zero/jobdiva/syncs/sync-hiring-activities/9ca801bedaea68842e4db7d56d92c88e95d225d7bb2110d0ae7dd3f208a02d44.ts"
+            }
         },
         {
             "type": "sync",
@@ -1560,7 +1612,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/jobdiva/syncs/sync-invoices/cbd2b38e9479332dbf2df8400c61d3fd87d713496fe848ea1425bc99880b7ec1.cjs",
+                "ts": "templates-zero/jobdiva/syncs/sync-invoices/cbd2b38e9479332dbf2df8400c61d3fd87d713496fe848ea1425bc99880b7ec1.ts"
+            }
         },
         {
             "type": "sync",
@@ -1671,7 +1727,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/jobdiva/syncs/sync-job-applicants/773cecfb94c987f697ceec02539dc304e4eff9217ce9bf3ddc39b670d5eb4b96.cjs",
+                "ts": "templates-zero/jobdiva/syncs/sync-job-applicants/773cecfb94c987f697ceec02539dc304e4eff9217ce9bf3ddc39b670d5eb4b96.ts"
+            }
         },
         {
             "type": "sync",
@@ -1776,7 +1836,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/jobdiva/syncs/sync-job-notes/5b9061871907832caaabb3721ae9b3b475c2820c410ce34b7cc193bf6206a32f.cjs",
+                "ts": "templates-zero/jobdiva/syncs/sync-job-notes/5b9061871907832caaabb3721ae9b3b475c2820c410ce34b7cc193bf6206a32f.ts"
+            }
         },
         {
             "type": "sync",
@@ -1866,7 +1930,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/jobdiva/syncs/sync-job-submittals/a74b85d7b4754d7efae8adc4dbbe7520b74f0d22eee26c5c203a2ee20af3da49.cjs",
+                "ts": "templates-zero/jobdiva/syncs/sync-job-submittals/a74b85d7b4754d7efae8adc4dbbe7520b74f0d22eee26c5c203a2ee20af3da49.ts"
+            }
         },
         {
             "type": "sync",
@@ -1998,7 +2066,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/jobdiva/syncs/sync-jobs/fab26b840d4f2a166db7a5349fd9349ac5701c2891c225b928c37fbfca1aa0d5.cjs",
+                "ts": "templates-zero/jobdiva/syncs/sync-jobs/fab26b840d4f2a166db7a5349fd9349ac5701c2891c225b928c37fbfca1aa0d5.ts"
+            }
         },
         {
             "type": "sync",
@@ -2198,7 +2270,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/jobdiva/syncs/sync-leads/7d4af517111f1a5d67b411389cf45ac45c38ee2053d9a692ae29e7016ef3246d.cjs",
+                "ts": "templates-zero/jobdiva/syncs/sync-leads/7d4af517111f1a5d67b411389cf45ac45c38ee2053d9a692ae29e7016ef3246d.ts"
+            }
         },
         {
             "type": "sync",
@@ -2290,7 +2366,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/jobdiva/syncs/sync-salary-records/99a6561abb0c212c1ca9213667a46278fc63a8d3ef79968b1effc56b67a5f667.cjs",
+                "ts": "templates-zero/jobdiva/syncs/sync-salary-records/99a6561abb0c212c1ca9213667a46278fc63a8d3ef79968b1effc56b67a5f667.ts"
+            }
         },
         {
             "type": "sync",
@@ -2505,7 +2585,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/jobdiva/syncs/sync-starts/cea849a0f3a87335e899c2675155cc8119af2205cd6b174ad1b93e6a203e86d6.cjs",
+                "ts": "templates-zero/jobdiva/syncs/sync-starts/cea849a0f3a87335e899c2675155cc8119af2205cd6b174ad1b93e6a203e86d6.ts"
+            }
         },
         {
             "type": "sync",
@@ -2731,7 +2815,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/jobdiva/syncs/sync-submittals/861b89c8cead14d94cf577549bab27f9c66631d98f70a93b8aa832aeca13c1a9.cjs",
+                "ts": "templates-zero/jobdiva/syncs/sync-submittals/861b89c8cead14d94cf577549bab27f9c66631d98f70a93b8aa832aeca13c1a9.ts"
+            }
         },
         {
             "type": "sync",
@@ -2833,7 +2921,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/jobdiva/syncs/sync-timesheets/c85f38edb83be7784053c756b2f88074b491929e07e6749c1ef5fb45aeb901be.cjs",
+                "ts": "templates-zero/jobdiva/syncs/sync-timesheets/c85f38edb83be7784053c756b2f88074b491929e07e6749c1ef5fb45aeb901be.ts"
+            }
         }
     ],
     "onEventScripts": {

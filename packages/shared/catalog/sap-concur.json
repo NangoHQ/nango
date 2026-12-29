@@ -194,7 +194,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/sap-concur/syncs/sync-allocations/e7cf95b3c3f5f3dd952415b33f55392ebbaf406f594250c91bb2b93b39d50018.cjs",
+                "ts": "templates-zero/sap-concur/syncs/sync-allocations/e7cf95b3c3f5f3dd952415b33f55392ebbaf406f594250c91bb2b93b39d50018.ts"
+            }
         },
         {
             "type": "sync",
@@ -355,7 +359,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/sap-concur/syncs/sync-attendees/2586abe362796960b34dac30073c0c9d441387dd08af7433bae38925e203895a.cjs",
+                "ts": "templates-zero/sap-concur/syncs/sync-attendees/2586abe362796960b34dac30073c0c9d441387dd08af7433bae38925e203895a.ts"
+            }
         },
         {
             "type": "sync",
@@ -480,7 +488,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/sap-concur/syncs/sync-expected-expenses/e0545e48da0681dfddd3ec28975eb90e79231850ab8e3d9c8e1a07caddefbc8c.cjs",
+                "ts": "templates-zero/sap-concur/syncs/sync-expected-expenses/e0545e48da0681dfddd3ec28975eb90e79231850ab8e3d9c8e1a07caddefbc8c.ts"
+            }
         },
         {
             "type": "sync",
@@ -699,7 +711,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/sap-concur/syncs/sync-expense-itemizations/0f3dbdc84857f0982cf9b034d15e36cc4de80643e9dacd4700b6404af30ae7f4.cjs",
+                "ts": "templates-zero/sap-concur/syncs/sync-expense-itemizations/0f3dbdc84857f0982cf9b034d15e36cc4de80643e9dacd4700b6404af30ae7f4.ts"
+            }
         },
         {
             "type": "sync",
@@ -844,7 +860,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/sap-concur/syncs/sync-expense-report-comments/41e46951242b0f5ec3a2fa31739bd0d94915bcb035c94c6b2164058b6743975a.cjs",
+                "ts": "templates-zero/sap-concur/syncs/sync-expense-report-comments/41e46951242b0f5ec3a2fa31739bd0d94915bcb035c94c6b2164058b6743975a.ts"
+            }
         },
         {
             "type": "sync",
@@ -1091,7 +1111,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/sap-concur/syncs/sync-expenses/d5d65ea1ceff7f02f98030f7127634e46e78ccf0478f84169f0970e28cf4102a.cjs",
+                "ts": "templates-zero/sap-concur/syncs/sync-expenses/d5d65ea1ceff7f02f98030f7127634e46e78ccf0478f84169f0970e28cf4102a.ts"
+            }
         },
         {
             "type": "sync",
@@ -1214,7 +1238,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/sap-concur/syncs/sync-financial-transactions/8556895035682829b02862493994c7d5c27859682c1d4641864ded6505d95b94.cjs",
+                "ts": "templates-zero/sap-concur/syncs/sync-financial-transactions/8556895035682829b02862493994c7d5c27859682c1d4641864ded6505d95b94.ts"
+            }
         },
         {
             "type": "sync",
@@ -1327,7 +1355,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/sap-concur/syncs/sync-first-level-list-items/eca82c59ec988822dba7ce23eb121a35e013eb085cd00eef06cd9ddf6a8befc7.cjs",
+                "ts": "templates-zero/sap-concur/syncs/sync-first-level-list-items/eca82c59ec988822dba7ce23eb121a35e013eb085cd00eef06cd9ddf6a8befc7.ts"
+            }
         },
         {
             "type": "sync",
@@ -1401,7 +1433,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/sap-concur/syncs/sync-image-only-receipts/f53251ec6f1fe7d3106153829e05e02243b8e447b298ea51018ae92eb04265cd.cjs",
+                "ts": "templates-zero/sap-concur/syncs/sync-image-only-receipts/f53251ec6f1fe7d3106153829e05e02243b8e447b298ea51018ae92eb04265cd.ts"
+            }
         },
         {
             "type": "sync",
@@ -1506,7 +1542,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/sap-concur/syncs/sync-lists/91103218b45a0fc4761c422bb553be693a9e962f4561544b015ad4e5c60a82ad.cjs",
+                "ts": "templates-zero/sap-concur/syncs/sync-lists/91103218b45a0fc4761c422bb553be693a9e962f4561544b015ad4e5c60a82ad.ts"
+            }
         },
         {
             "type": "sync",
@@ -1628,7 +1668,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/sap-concur/syncs/sync-payment-requests/9dd6f40d60a5e3b1f264544d49f389442b7815bbefc081e531df258cd6bf6b73.cjs",
+                "ts": "templates-zero/sap-concur/syncs/sync-payment-requests/9dd6f40d60a5e3b1f264544d49f389442b7815bbefc081e531df258cd6bf6b73.ts"
+            }
         },
         {
             "type": "sync",
@@ -1784,7 +1828,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/sap-concur/syncs/sync-receipts/8f67ad6d025dbdb91cc09727e71cd4d42632b4a44ca3be6c99c7770aa302fcd2.cjs",
+                "ts": "templates-zero/sap-concur/syncs/sync-receipts/8f67ad6d025dbdb91cc09727e71cd4d42632b4a44ca3be6c99c7770aa302fcd2.ts"
+            }
         },
         {
             "type": "sync",
@@ -1909,7 +1957,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/sap-concur/syncs/sync-requests/d25228b3aff2c54b300f3a3532055d66d3407e3681da939dc51c33f5bd161d29.cjs",
+                "ts": "templates-zero/sap-concur/syncs/sync-requests/d25228b3aff2c54b300f3a3532055d66d3407e3681da939dc51c33f5bd161d29.ts"
+            }
         },
         {
             "type": "sync",
@@ -2059,7 +2111,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/sap-concur/syncs/sync-spend-users/23b3e947e8745d3765aec12f911ce83f5b7026274a29b06e8f2d9e6b8c5b7607.cjs",
+                "ts": "templates-zero/sap-concur/syncs/sync-spend-users/23b3e947e8745d3765aec12f911ce83f5b7026274a29b06e8f2d9e6b8c5b7607.ts"
+            }
         },
         {
             "type": "sync",
@@ -2247,7 +2303,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/sap-concur/syncs/sync-trips/48cd622c22f115cad5fd42ccaf97126406266caf7f1e64b5ab81d8aec665ff52.cjs",
+                "ts": "templates-zero/sap-concur/syncs/sync-trips/48cd622c22f115cad5fd42ccaf97126406266caf7f1e64b5ab81d8aec665ff52.ts"
+            }
         },
         {
             "type": "sync",
@@ -2382,7 +2442,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/sap-concur/syncs/sync-users/a572e49173003048a98c1cd8e4161ea6dc23aeafdd9ff8f5e384f9cc305969ba.cjs",
+                "ts": "templates-zero/sap-concur/syncs/sync-users/a572e49173003048a98c1cd8e4161ea6dc23aeafdd9ff8f5e384f9cc305969ba.ts"
+            }
         },
         {
             "type": "sync",
@@ -2515,7 +2579,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/sap-concur/syncs/sync-vendors/74d1fbca3d65c4a7e7ec730982b050e414b8e1cc196802ce208585b47dbc7296.cjs",
+                "ts": "templates-zero/sap-concur/syncs/sync-vendors/74d1fbca3d65c4a7e7ec730982b050e414b8e1cc196802ce208585b47dbc7296.ts"
+            }
         }
     ],
     "onEventScripts": {

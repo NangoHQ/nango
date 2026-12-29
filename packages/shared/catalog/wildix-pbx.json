@@ -72,7 +72,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/wildix-pbx/syncs/colleagues/e29fdfee1bcc501609347058763102696f1ee7045e2e270ab592600d91db3c46.cjs",
+                "ts": "templates-zero/wildix-pbx/syncs/colleagues/e29fdfee1bcc501609347058763102696f1ee7045e2e270ab592600d91db3c46.ts"
+            }
         }
     ],
     "onEventScripts": {

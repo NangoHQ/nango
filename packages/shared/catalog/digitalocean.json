@@ -90,7 +90,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/digitalocean/syncs/sync-apps/698b7721414a355ad19dfb91d51f5fb6b16ed07ce5bd301415d5ab1c87e5429f.cjs",
+                "ts": "templates-zero/digitalocean/syncs/sync-apps/698b7721414a355ad19dfb91d51f5fb6b16ed07ce5bd301415d5ab1c87e5429f.ts"
+            }
         },
         {
             "type": "sync",
@@ -249,7 +253,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/digitalocean/syncs/sync-database-clusters/2b0929ee3203b425289c77147a01b8843d3226ced35909fdfebcecea888f71ec.cjs",
+                "ts": "templates-zero/digitalocean/syncs/sync-database-clusters/2b0929ee3203b425289c77147a01b8843d3226ced35909fdfebcecea888f71ec.ts"
+            }
         },
         {
             "type": "sync",
@@ -375,7 +383,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/digitalocean/syncs/sync-domain-records/791a43b7e89c8e379c63966d60708c278dd1fb916d40776a3a706c4e779e3461.cjs",
+                "ts": "templates-zero/digitalocean/syncs/sync-domain-records/791a43b7e89c8e379c63966d60708c278dd1fb916d40776a3a706c4e779e3461.ts"
+            }
         },
         {
             "type": "sync",
@@ -540,7 +552,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/digitalocean/syncs/sync-droplet-sizes/6c1ddca1e4779337e5a822067fc1994146d651ec0be0a899305e5607fd6987c4.cjs",
+                "ts": "templates-zero/digitalocean/syncs/sync-droplet-sizes/6c1ddca1e4779337e5a822067fc1994146d651ec0be0a899305e5607fd6987c4.ts"
+            }
         },
         {
             "type": "sync",
@@ -676,7 +692,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/digitalocean/syncs/sync-droplets/fa027d1ff4e14ddff07452cdd179c79861e0891155b4c75599d05848699b55be.cjs",
+                "ts": "templates-zero/digitalocean/syncs/sync-droplets/fa027d1ff4e14ddff07452cdd179c79861e0891155b4c75599d05848699b55be.ts"
+            }
         },
         {
             "type": "sync",
@@ -944,7 +964,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/digitalocean/syncs/sync-firewalls/307b439409e80b1cf8f245d7c04d71c868eeb0e70194befb1b8dba8d2b059bcf.cjs",
+                "ts": "templates-zero/digitalocean/syncs/sync-firewalls/307b439409e80b1cf8f245d7c04d71c868eeb0e70194befb1b8dba8d2b059bcf.ts"
+            }
         },
         {
             "type": "sync",
@@ -1069,7 +1093,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/digitalocean/syncs/sync-images/8243b8c17048c681edb930a67daabadaacbd98078bfa5771bd1bfc1099021f24.cjs",
+                "ts": "templates-zero/digitalocean/syncs/sync-images/8243b8c17048c681edb930a67daabadaacbd98078bfa5771bd1bfc1099021f24.ts"
+            }
         },
         {
             "type": "sync",
@@ -1256,7 +1284,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/digitalocean/syncs/sync-kubernetes-clusters/98fe7f43c3e51e6f1e2af0070e66242e8ec1b0b3d29a2e3615039ab33568cb51.cjs",
+                "ts": "templates-zero/digitalocean/syncs/sync-kubernetes-clusters/98fe7f43c3e51e6f1e2af0070e66242e8ec1b0b3d29a2e3615039ab33568cb51.ts"
+            }
         },
         {
             "type": "sync",
@@ -1414,7 +1446,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/digitalocean/syncs/sync-load-balancers/defa9c5424d7d0819818994b51870de8ebc2364d83bde85bc900e5c19712c5d9.cjs",
+                "ts": "templates-zero/digitalocean/syncs/sync-load-balancers/defa9c5424d7d0819818994b51870de8ebc2364d83bde85bc900e5c19712c5d9.ts"
+            }
         },
         {
             "type": "sync",
@@ -1479,7 +1515,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/digitalocean/syncs/sync-reserved-ips/be23757ae6fcf234d4651224c51eed2cd5fc9ceacde91fec5501a39f67533d44.cjs",
+                "ts": "templates-zero/digitalocean/syncs/sync-reserved-ips/be23757ae6fcf234d4651224c51eed2cd5fc9ceacde91fec5501a39f67533d44.ts"
+            }
         },
         {
             "type": "sync",
@@ -1582,7 +1622,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/digitalocean/syncs/sync-snapshots/13ec1536df9d69e1ecd8e4e93ae6143e849467325130349216a467f62a394601.cjs",
+                "ts": "templates-zero/digitalocean/syncs/sync-snapshots/13ec1536df9d69e1ecd8e4e93ae6143e849467325130349216a467f62a394601.ts"
+            }
         },
         {
             "type": "sync",
@@ -1638,7 +1682,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/digitalocean/syncs/sync-ssh-keys/cdea259b0509f5ce03a9a09bf5b13aa2d8a9522bdc69c1a45eb7ac4ec0746bfd.cjs",
+                "ts": "templates-zero/digitalocean/syncs/sync-ssh-keys/cdea259b0509f5ce03a9a09bf5b13aa2d8a9522bdc69c1a45eb7ac4ec0746bfd.ts"
+            }
         },
         {
             "type": "sync",
@@ -1718,7 +1766,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/digitalocean/syncs/sync-tags/fca6db433f3ef74b3774375273a63155369f3d383567ed77a0028ac8edba9f1b.cjs",
+                "ts": "templates-zero/digitalocean/syncs/sync-tags/fca6db433f3ef74b3774375273a63155369f3d383567ed77a0028ac8edba9f1b.ts"
+            }
         },
         {
             "type": "sync",
@@ -1807,7 +1859,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/digitalocean/syncs/sync-volumes/19b54c5adcae8c50334790ee90766a69ca81d1c58615bbf654fd847e82f1f82b.cjs",
+                "ts": "templates-zero/digitalocean/syncs/sync-volumes/19b54c5adcae8c50334790ee90766a69ca81d1c58615bbf654fd847e82f1f82b.ts"
+            }
         },
         {
             "type": "sync",
@@ -1886,7 +1942,11 @@
             },
             "features": [
                 "checkpoints"
-            ]
+            ],
+            "location": {
+                "js": "templates-zero/digitalocean/syncs/sync-vpcs/d98dd3dda3d8121c1e1ba3544a08e3ba572aa859079df05c433de3e912cf36d2.cjs",
+                "ts": "templates-zero/digitalocean/syncs/sync-vpcs/d98dd3dda3d8121c1e1ba3544a08e3ba572aa859079df05c433de3e912cf36d2.ts"
+            }
         }
     ],
     "onEventScripts": {

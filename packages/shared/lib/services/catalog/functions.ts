@@ -1,7 +1,7 @@
 import { getCatalogEntry, TEMPLATES_ZERO_PREFIX } from './actions.js';
 import { catalogStore } from './store.js';
 
-import type { FunctionListType, ScriptTypeLiteral } from '@nangohq/types';
+import type { CatalogFileLocation, FunctionListType, ScriptTypeLiteral } from '@nangohq/types';
 
 export interface CatalogFunction {
     type: FunctionListType;
@@ -16,9 +16,15 @@ const scriptTypeToFolder: Record<ScriptTypeLiteral, 'syncs' | 'actions' | 'on-ev
     'on-event': 'on-events'
 };
 
+/** A catalog sync's versioned files (its `location`), or null when the sync isn't in the catalog. */
+export function getCatalogSyncLocation(provider: string, name: string): CatalogFileLocation | null {
+    return catalogStore.getEntry(provider)?.syncs.find((sync) => sync.name === name)?.location ?? null;
+}
+
 /**
  * Catalog functions of a provider matching a name, one per type.
- * Legacy entries use the canonical provider folder; Functions use their published locations.
+ * Syncs and Functions use their versioned files (`location`); other entries use the unversioned files in the
+ * canonical provider folder.
  */
 export function findCatalogFunctions({ provider, name, type }: { provider: string; name: string; type?: FunctionListType | undefined }): CatalogFunction[] {
     const integration = catalogStore.getEntry(provider);
@@ -30,12 +36,13 @@ export function findCatalogFunctions({ provider, name, type }: { provider: strin
     const onEventNames = Object.values(integration.onEventScripts).flat();
 
     const matches: CatalogFunction[] = [];
-    const addMatch = (matchType: ScriptTypeLiteral) => {
-        matches.push({ type: matchType, name, sourceLocation: `${TEMPLATES_ZERO_PREFIX}/${folder}/${scriptTypeToFolder[matchType]}/${name}.ts` });
+    const addMatch = (matchType: ScriptTypeLiteral, sourceLocation = `${TEMPLATES_ZERO_PREFIX}/${folder}/${scriptTypeToFolder[matchType]}/${name}.ts`) => {
+        matches.push({ type: matchType, name, sourceLocation });
     };
 
-    if (integration.syncs.some((sync) => sync.name === name)) {
-        addMatch('sync');
+    const sync = integration.syncs.find((sync) => sync.name === name);
+    if (sync) {
+        addMatch('sync', sync.location.ts);
     }
     if (integration.actions.some((action) => action.name === name)) {
         addMatch('action');

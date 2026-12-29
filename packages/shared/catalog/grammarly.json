@@ -109,7 +109,11 @@
                     }
                 }
             },
-            "features": []
+            "features": [],
+            "location": {
+                "js": "templates-zero/grammarly/syncs/users/c7fd2b28f28d90d9dd9e67a3105078bf20aee56ab48e497dbbcc52fe6a271878.cjs",
+                "ts": "templates-zero/grammarly/syncs/users/c7fd2b28f28d90d9dd9e67a3105078bf20aee56ab48e497dbbcc52fe6a271878.ts"
+            }
         }
     ],
     "onEventScripts": {

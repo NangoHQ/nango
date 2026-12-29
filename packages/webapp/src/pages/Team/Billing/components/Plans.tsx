@@ -26,7 +26,7 @@ import { useStripePaymentMethods } from '@/hooks/useStripe.js';
 import { useStore } from '@/store';
 import { track } from '@/utils/analytics';
 import { openSupportChat } from '@/utils/support';
-import { isOnS26Pricing } from '@/utils/usage';
+import { isOnNewPricing, isOnS26Pricing } from '@/utils/usage';
 import { cn } from '@/utils/utils';
 import { formatBillingDate, nextUsageResetDate } from '../billingPeriod.js';
 import { growthAddonState, isRetiredPlan } from '../planVisibility.js';
@@ -35,7 +35,14 @@ import { PlanChangeErrorAlert, usePlanChangeRequest } from '../usePlanChangeRequ
 import { usePlanTransition } from '../usePlanTransition.js';
 import { GrowthAddon } from './GrowthAddon.js';
 import { PaymentMethodDialog } from './PaymentMethodDialog.js';
-import { ENTERPRISE_PLAN_DESCRIPTION, GROWTH_ADDON_COPY, GROWTH_ADDON_PRICE, PLAN_CARD_LIMITS, S26_PLAN_CARDS } from './planCardCopy.js';
+import {
+    ENTERPRISE_PLAN_DESCRIPTION,
+    GROWTH_ADDON_COPY,
+    GROWTH_ADDON_PRICE,
+    NEW_PRICING_PLAN_CARDS,
+    PLAN_CARD_LIMITS,
+    S26_PLAN_CARDS
+} from './planCardCopy.js';
 
 import type { PlanTransition } from '../planTransition.js';
 import type { PlanDefinitionList } from '../types.js';
@@ -56,6 +63,7 @@ export const Plans: React.FC = () => {
 
     const transition = usePlanTransition();
     const showsNewPlans = isOnS26Pricing(currentPlan) || transition !== null;
+    const cards = isOnNewPricing(currentPlan) ? NEW_PRICING_PLAN_CARDS : S26_PLAN_CARDS;
 
     const plans = useMemo<null | { list: PlanDefinitionList[]; activePlan: PlanDefinition }>(() => {
         if (!currentPlan || !plansList) {
@@ -69,7 +77,7 @@ export const Plans: React.FC = () => {
         // Picked by code rather than by `hidden`: `pay-as-you-go` is hidden in `plansList`, yet is one
         // of the three cards.
         const offered = showsNewPlans
-            ? S26_PLAN_CARDS.map((card) => plansList.data.find((p) => p.code === card.code)).filter((p) => p !== undefined)
+            ? cards.map((card) => plansList.data.find((p) => p.code === card.code)).filter((p) => p !== undefined)
             : plansList.data.filter((p) => !p.hidden);
 
         const list: PlanDefinitionList[] = offered.map((plan) => ({
@@ -80,7 +88,7 @@ export const Plans: React.FC = () => {
             isUpgrade: curr.nextPlan?.includes(plan.code) || false
         }));
         return { list, activePlan: curr };
-    }, [currentPlan, plansList, showsNewPlans]);
+    }, [currentPlan, plansList, showsNewPlans, cards]);
 
     const activeIsOffered = plans?.list.some((p) => p.active) ?? false;
     const pendingChange = useMemo(
@@ -99,7 +107,7 @@ export const Plans: React.FC = () => {
                         planDefinition={plan}
                         activePlan={plans?.activePlan}
                         activeIsOffered={activeIsOffered}
-                        card={showsNewPlans ? S26_PLAN_CARDS.find((c) => c.code === plan.plan.code) : undefined}
+                        card={showsNewPlans ? cards.find((c) => c.code === plan.plan.code) : undefined}
                         addonState={addonState}
                         endsAt={currentPlan?.growth_features_ends_at ?? undefined}
                         pendingChangeAt={pendingChange?.at}
