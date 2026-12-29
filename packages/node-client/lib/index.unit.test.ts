@@ -406,3 +406,30 @@ describe('apiKey / secretKey', () => {
         expect(() => new Nango({} as unknown as NangoProps)).toThrow(/API key/);
     });
 });
+
+describe('proxy params serialization', () => {
+    it('repeats keys for array params and skips null/undefined values', async () => {
+        const nango = new Nango({ secretKey: 'test' });
+        const get = vi.fn().mockResolvedValue({ data: {} });
+        // @ts-expect-error - mock the private HTTP client
+        nango.http = { get };
+
+        await nango.get({
+            endpoint: '/calendars/qa-invoices/events',
+            connectionId: 'demo',
+            providerConfigKey: 'google-calendar',
+            params: {
+                eventTypes: ['default', 'focusTime'],
+                single: 'value',
+                empty: undefined as unknown as string,
+                nothing: null as unknown as string
+            }
+        });
+
+        const calledUrl = new URL(get.mock.calls[0]![0] as string);
+        expect(calledUrl.searchParams.getAll('eventTypes')).toStrictEqual(['default', 'focusTime']);
+        expect(calledUrl.searchParams.get('single')).toBe('value');
+        expect(calledUrl.searchParams.has('empty')).toBe(false);
+        expect(calledUrl.searchParams.has('nothing')).toBe(false);
+    });
+});
