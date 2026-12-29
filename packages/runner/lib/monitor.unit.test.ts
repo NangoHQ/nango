@@ -2,9 +2,9 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { Err, Ok } from '@nangohq/utils';
 
+import { PersistClient } from './clients/persist.js';
 import { RunnerMonitor } from './monitor.js';
 
-import type { PersistClient } from './clients/persist.js';
 import type { DBSyncConfig, NangoProps, ScriptType } from '@nangohq/types';
 
 vi.hoisted(() => {
@@ -49,7 +49,8 @@ function createPersistClientMock() {
     const putSyncConflict = vi.fn().mockResolvedValue(Ok(undefined));
     const deleteSyncConflict = vi.fn().mockResolvedValue(Ok(undefined));
     return {
-        client: { putSyncConflict, deleteSyncConflict } as unknown as PersistClient,
+        // The real refresh, on top of the mocked calls
+        client: { putSyncConflict, deleteSyncConflict, refreshSyncConflict: PersistClient.prototype.refreshSyncConflict } as unknown as PersistClient,
         putSyncConflict,
         deleteSyncConflict
     };
@@ -89,6 +90,7 @@ describe('RunnerMonitor conflict tracking', () => {
                     environmentId: 1,
                     scriptType: 'sync',
                     syncId: 'sync-123',
+                    taskId: 'task-1',
                     refresh: false,
                     ttlMs: expect.any(Number)
                 });
@@ -111,6 +113,13 @@ describe('RunnerMonitor conflict tracking', () => {
                 expect((monitor as unknown as { tracked: Map<string, unknown> }).tracked.size).toBe(1);
                 expect((monitor as unknown as { tracked: Map<string, unknown> }).tracked.has('task-2')).toBe(false);
             });
+
+            it('tells a lock already held by the same task apart from a conflict', async () => {
+                const nangoProps = createNangoProps({ scriptType: 'sync', syncId: 'sync-same-task', environmentId: 1 });
+                putSyncConflict.mockResolvedValueOnce(Err(new Error('Sync conflict lock held by the same task')));
+
+                await expect(monitor.track(nangoProps, 'task-1', { persistClient })).rejects.toThrow('Sync conflict lock held by the same task');
+            });
         });
 
         describe('untrack', () => {
@@ -122,8 +131,19 @@ describe('RunnerMonitor conflict tracking', () => {
                 expect(deleteSyncConflict).toHaveBeenCalledWith({
                     environmentId: 1,
                     scriptType: 'sync',
-                    syncId: 'sync-untrack'
+                    syncId: 'sync-untrack',
+                    taskId: 'task-untrack'
                 });
+            });
+
+            it('does not release the lock again after an early release', async () => {
+                const nangoProps = createNangoProps({ scriptType: 'sync', syncId: 'sync-early', environmentId: 1 });
+                await monitor.track(nangoProps, 'task-early', { persistClient });
+
+                await monitor.releaseConflict('task-early');
+                await monitor.untrack('task-early');
+
+                expect(deleteSyncConflict).toHaveBeenCalledTimes(1);
             });
         });
 
@@ -138,9 +158,56 @@ describe('RunnerMonitor conflict tracking', () => {
                     environmentId: 1,
                     scriptType: 'sync',
                     syncId: 'sync-refresh',
+                    taskId: 'task-refresh',
                     refresh: true,
                     ttlMs: expect.any(Number)
                 });
+            });
+
+            it('does not take the lock again once it was released', async () => {
+                const nangoProps = createNangoProps({ scriptType: 'sync', syncId: 'sync-released', environmentId: 1 });
+                await monitor.track(nangoProps, 'task-released', { persistClient });
+                await monitor.releaseConflict('task-released');
+                putSyncConflict.mockClear();
+
+                await monitor.trackForConflicts('task-released', { refresh: true });
+
+                expect(putSyncConflict).not.toHaveBeenCalled();
+            });
+
+            it('takes an expired lock again when it is free', async () => {
+                const nangoProps = createNangoProps({ scriptType: 'sync', syncId: 'sync-expired', environmentId: 1 });
+                await monitor.track(nangoProps, 'task-expired', { persistClient });
+                putSyncConflict.mockClear();
+                putSyncConflict.mockResolvedValueOnce(Err(new Error('Sync conflict lock lost')));
+
+                await monitor.trackForConflicts('task-expired', { refresh: true });
+
+                expect(putSyncConflict).toHaveBeenCalledTimes(2);
+                expect(putSyncConflict).toHaveBeenLastCalledWith(expect.objectContaining({ taskId: 'task-expired', refresh: false }));
+            });
+
+            it('reports a conflict when another run took the lost lock', async () => {
+                const nangoProps = createNangoProps({ scriptType: 'sync', syncId: 'sync-taken', environmentId: 1 });
+                await monitor.track(nangoProps, 'task-taken', { persistClient });
+                putSyncConflict.mockResolvedValueOnce(Err(new Error('Sync conflict lock lost')));
+                putSyncConflict.mockResolvedValueOnce(Err(new Error('Conflicting sync detected')));
+
+                await expect(monitor.trackForConflicts('task-taken', { refresh: true })).rejects.toThrow('Conflicting sync detected');
+            });
+
+            it('does not take the lock again when it was released during the refresh', async () => {
+                const nangoProps = createNangoProps({ scriptType: 'sync', syncId: 'sync-race', environmentId: 1 });
+                await monitor.track(nangoProps, 'task-race', { persistClient });
+                putSyncConflict.mockClear();
+                putSyncConflict.mockImplementationOnce(async () => {
+                    await monitor.releaseConflict('task-race');
+                    return Err(new Error('Sync conflict lock lost'));
+                });
+
+                await monitor.trackForConflicts('task-race', { refresh: true });
+
+                expect(putSyncConflict).toHaveBeenCalledTimes(1);
             });
         });
     });

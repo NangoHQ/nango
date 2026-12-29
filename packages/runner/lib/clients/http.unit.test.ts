@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
+import { logger } from '../logger.js';
 import { httpFetch } from './http.js';
 
 const url = 'http://example.com';
@@ -118,6 +119,29 @@ describe('httpFetch', () => {
 
             expect(fetchMock).toHaveBeenCalledTimes(1);
             expect(res.status).toBe(400);
+        });
+    });
+
+    describe('logging failed responses', () => {
+        it('logs an unexpected failed status as an error', async () => {
+            vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response('conflict', { status: 409 })));
+            const error = vi.spyOn(logger, 'error');
+
+            await httpFetch(url, undefined, { numOfAttempts: 1, startingDelay: 0 });
+
+            expect(error).toHaveBeenCalledWith(expect.stringContaining('409'));
+            error.mockRestore();
+        });
+
+        it('leaves a status the caller expects to the caller', async () => {
+            vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response('conflict', { status: 409 })));
+            const error = vi.spyOn(logger, 'error');
+
+            const res = await httpFetch(url, { expectedStatuses: [409] }, { numOfAttempts: 1, startingDelay: 0 });
+
+            expect(res.status).toBe(409);
+            expect(error).not.toHaveBeenCalled();
+            error.mockRestore();
         });
     });
 });

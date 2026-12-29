@@ -3,6 +3,7 @@ import tracer from 'dd-trace';
 import { connectionService, isTemplatesZeroPath, localFileService, remoteFileService } from '@nangohq/shared';
 import { Err, integrationFilesAreRemote, isCloud, Ok, stringifyError } from '@nangohq/utils';
 
+import { SyncConflictError } from '../../runtime/adapter.js';
 import { getRuntimeAdapter } from '../../runtime/runtimes.js';
 
 import type { LogContext } from '@nangohq/logs';
@@ -67,6 +68,10 @@ export async function startScript({
                 await connectionService.trackExecution(nangoProps.nangoConnectionId);
                 return Ok(undefined);
             } catch (err) {
+                if (err instanceof SyncConflictError) {
+                    span?.setTag('sync_conflict', true);
+                    return Err(err);
+                }
                 span?.setTag('error', err);
                 const errMessage = `Error starting function '${nangoProps.syncConfig.sync_name}': ${stringifyError(err, { pretty: true })}`;
                 void logCtx.error(errMessage, { error: err });

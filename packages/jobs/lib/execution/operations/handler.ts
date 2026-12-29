@@ -1,9 +1,11 @@
+import { SYNC_CONFLICT_ERROR_TYPE } from '@nangohq/nango-runner';
+
 import { logger } from '../../logger.js';
 import { handleActionError, handleActionSuccess } from '../action.js';
 import { handleFunctionError, handleFunctionSuccess } from '../function.js';
 import { recordFunctionExecution } from '../metrics.js';
 import { handleOnEventError, handleOnEventSuccess } from '../onEvent.js';
-import { handleSyncError, handleSyncSuccess } from '../sync.js';
+import { handleSyncConflict, handleSyncError, handleSyncSuccess } from '../sync.js';
 import { handleWebhookError, handleWebhookSuccess } from '../webhook.js';
 import { toNangoError } from './utils/errors.js';
 
@@ -75,6 +77,12 @@ async function handleError({ taskId, nangoProps, error, telemetryBag, functionRu
             providerConfigKey: nangoProps.providerConfigKey,
             connectionId: nangoProps.connectionId
         });
+        return;
+    }
+
+    // Lambda found the conflict lock held: skip, don't fail
+    if (nangoProps.scriptType === 'sync' && error.type === SYNC_CONFLICT_ERROR_TYPE) {
+        await handleSyncConflict({ taskId, nangoProps });
         return;
     }
 

@@ -41,6 +41,18 @@ const deleteHardAllRecordsTerminalLineSchema = z.discriminatedUnion('status', [
     z.object({ status: z.literal('error'), error: z.looseObject({ message: z.string() }) })
 ]);
 
+export const SYNC_CONFLICT_ERROR_MESSAGE = 'Conflicting sync detected';
+// TODO: remove with withTaskIdFallback. When an older persist last rejected `taskId`
+let persistRejectedTaskIdAt: number | null = null;
+// Retry with taskId after this long, so an upgraded persist gets it again
+const TASK_ID_FALLBACK_MS = 5 * 60 * 1000;
+// Reported to jobs when another run holds the sync's conflict lock
+export const SYNC_CONFLICT_ERROR_TYPE = 'sync_conflict';
+// The lock is already held by the same task, e.g. a repeated delivery of it
+export const SYNC_CONFLICT_SAME_TASK_ERROR_MESSAGE = 'Sync conflict lock held by the same task';
+// A refresh found the lock expired or held by another task
+export const SYNC_CONFLICT_LOCK_LOST_ERROR_MESSAGE = 'Sync conflict lock lost';
+
 export class PersistClient {
     private baseUrl: string;
     private bearer: string;
@@ -63,13 +75,16 @@ export class PersistClient {
         path,
         data,
         body: preSerializedBody,
-        params
+        params,
+        expectedStatuses
     }: {
         method: string;
         path: string;
         data?: unknown;
         body?: string;
         params?: Record<string, string | string[]>;
+        // Statuses the caller handles itself, logged as warnings
+        expectedStatuses?: number[];
     }): Promise<Result<R>> {
         if (path.length > 0 && !path.startsWith('/')) {
             return Err(new Error(`Path must start with a '/' character.`));
@@ -93,6 +108,7 @@ export class PersistClient {
         const body = preSerializedBody ?? (data ? JSON.stringify(data) : null);
         const response = await httpFetch(url, {
             method,
+            ...(expectedStatuses ? { expectedStatuses } : {}),
             headers: {
                 Authorization: `Bearer ${this.bearer}`,
                 'Content-Type': 'application/json'
@@ -103,7 +119,11 @@ export class PersistClient {
 
         if (!response.ok) {
             const responseData = await response.text();
-            logger.error(`${method} ${path} failed: status=${response.status} response='${responseData}'`);
+            if (expectedStatuses?.includes(response.status)) {
+                logger.warning(`${method} ${path} failed: status=${response.status} response='${responseData}'`);
+            } else {
+                logger.error(`${method} ${path} failed: status=${response.status} response='${responseData}'`);
+            }
             return Err(new Error(responseData || 'Request failed with status ' + response.status));
         }
 
@@ -552,27 +572,73 @@ export class PersistClient {
         return Ok(res.value.aborted);
     }
 
+    /**
+     * Heartbeat refresh of a sync's conflict lock. A lock that expired (e.g. refreshes failed for a while) is taken
+     * again if it's free. Errs with SYNC_CONFLICT_ERROR_MESSAGE when another run holds it now.
+     */
+    public async refreshSyncConflict({
+        isReleased,
+        ...lock
+    }: {
+        environmentId: number;
+        scriptType: 'sync';
+        syncId: string;
+        taskId: string;
+        ttlMs: number;
+        isReleased: () => boolean;
+    }): Promise<Result<void>> {
+        const res = await this.putSyncConflict({ ...lock, refresh: true });
+        if (res.isOk() || res.error.message !== SYNC_CONFLICT_LOCK_LOST_ERROR_MESSAGE) {
+            return res;
+        }
+        // Released while the refresh was in flight: the run is done, nothing to take back
+        if (isReleased()) {
+            return Ok(undefined);
+        }
+
+        logger.warning('Sync conflict lock lost, taking it again', { taskId: lock.taskId, syncId: lock.syncId });
+        const retake = await this.putSyncConflict({ ...lock, refresh: false });
+        // Released while taking it again: give it back, so it doesn't hold off the next run until it expires
+        if (retake.isOk() && isReleased()) {
+            const { ttlMs: _ttlMs, ...release } = lock;
+            return this.deleteSyncConflict(release);
+        }
+        return retake;
+    }
+
     public async putSyncConflict({
         environmentId,
         scriptType,
         syncId,
+        taskId,
         refresh = false,
         ttlMs
     }: {
         environmentId: number;
         scriptType: 'sync';
         syncId: string;
+        taskId: string;
         refresh?: boolean;
         ttlMs: number;
     }): Promise<Result<void>> {
-        const res = await this.fetch<void>({
-            method: 'PUT',
-            path: `/environment/${environmentId}/runner/sync-conflict`,
-            data: { scriptType, syncId, refresh, ttlMs }
-        });
+        const res = await this.withTaskIdFallback((withTaskId) =>
+            this.fetch<void>({
+                method: 'PUT',
+                path: `/environment/${environmentId}/runner/sync-conflict`,
+                data: { scriptType, syncId, ...(withTaskId ? { taskId } : {}), refresh, ttlMs },
+                // A conflict is an expected outcome
+                expectedStatuses: [409]
+            })
+        );
         if (res.isErr()) {
             if (isPersistErrorCode(res.error.message, 'sync_conflict')) {
-                return Err(new Error('Conflicting sync detected'));
+                return Err(new Error(SYNC_CONFLICT_ERROR_MESSAGE));
+            }
+            if (isPersistErrorCode(res.error.message, 'sync_conflict_same_task')) {
+                return Err(new Error(SYNC_CONFLICT_SAME_TASK_ERROR_MESSAGE));
+            }
+            if (isPersistErrorCode(res.error.message, 'sync_conflict_lock_lost')) {
+                return Err(new Error(SYNC_CONFLICT_LOCK_LOST_ERROR_MESSAGE));
             }
             return Err(new Error(`Failed to acquire sync conflict lock: ${res.error.message}`));
         }
@@ -582,20 +648,39 @@ export class PersistClient {
     public async deleteSyncConflict({
         environmentId,
         scriptType,
-        syncId
+        syncId,
+        taskId
     }: {
         environmentId: number;
         scriptType: 'sync';
         syncId: string;
+        taskId: string;
     }): Promise<Result<void>> {
-        const res = await this.fetch<void>({
-            method: 'DELETE',
-            path: `/environment/${environmentId}/runner/sync-conflict`,
-            data: { scriptType, syncId }
-        });
+        const res = await this.withTaskIdFallback((withTaskId) =>
+            this.fetch<void>({
+                method: 'DELETE',
+                path: `/environment/${environmentId}/runner/sync-conflict`,
+                data: { scriptType, syncId, ...(withTaskId ? { taskId } : {}) }
+            })
+        );
         if (res.isErr()) {
             return Err(new Error(`Failed to release sync conflict lock: ${res.error.message}`));
         }
+        return res;
+    }
+
+    // TODO: remove once every persist accepts `taskId` on the sync-conflict routes.
+    // An older persist rejects the unknown field with invalid_request: send it again without, and skip it for a while.
+    private async withTaskIdFallback(send: (withTaskId: boolean) => Promise<Result<void>>): Promise<Result<void>> {
+        if (persistRejectedTaskIdAt !== null && Date.now() - persistRejectedTaskIdAt < TASK_ID_FALLBACK_MS) {
+            return send(false);
+        }
+        const res = await send(true);
+        if (res.isErr() && isPersistErrorCode(res.error.message, 'invalid_request')) {
+            persistRejectedTaskIdAt = Date.now();
+            return send(false);
+        }
+        persistRejectedTaskIdAt = null;
         return res;
     }
 

@@ -16,7 +16,9 @@ export const taskAbortParamsSchema = z
 const syncConflictBodyBaseSchema = z
     .object({
         scriptType: z.literal('sync'),
-        syncId: z.string().min(1)
+        syncId: z.string().min(1),
+        // The task holding the lock. Optional while older runners don't send it
+        taskId: z.string().min(1).optional()
     })
     .strict();
 

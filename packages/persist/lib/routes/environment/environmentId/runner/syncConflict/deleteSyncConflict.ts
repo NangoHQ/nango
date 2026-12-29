@@ -19,10 +19,10 @@ const validate = validateRequest<DeleteSyncConflict>({
 const handler = async (_req: EndpointRequest, res: EndpointResponse<DeleteSyncConflict, AuthLocals>) => {
     const {
         parsedParams: { environmentId },
-        parsedBody: { scriptType, syncId }
+        parsedBody: { scriptType, syncId, taskId }
     } = res.locals;
 
-    const result = await coordination.releaseSyncConflict({ environmentId, scriptType, syncId });
+    const result = await coordination.releaseSyncConflict({ environmentId, scriptType, syncId, taskId });
     if (result.isErr()) {
         logger.error('Failed to release sync conflict', { environmentId, scriptType, syncId, error: result.error });
         res.status(500).json({ error: { code: 'delete_sync_conflict_failed', message: result.error.message } });
