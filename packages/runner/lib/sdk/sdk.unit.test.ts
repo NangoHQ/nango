@@ -605,7 +605,7 @@ describe('getRecordsById', () => {
         }
 
         const mockPersistClient = new PersistClient({ secretKey: '***' });
-        mockPersistClient.getRecords = vi.fn().mockResolvedValueOnce(Ok({ records: Array.from(records.values()), nextCursor: undefined }));
+        mockPersistClient.getRecords = vi.fn().mockResolvedValueOnce(Ok({ records: Array.from(records.values()), next_cursor: null }));
 
         const nango = new NangoSyncRunner({ ...nangoProps }, { persistClient: mockPersistClient, locks });
         const result = await nango.getRecordsByIds(Array.from(records.keys()), 'Whatever');
@@ -624,14 +624,46 @@ describe('getRecordsById', () => {
         const recordsArray = Array.from(records.values());
         mockPersistClient.getRecords = vi
             .fn()
-            .mockResolvedValueOnce(Ok({ records: recordsArray.slice(0, 100), nextCursor: 'next' }))
-            .mockResolvedValueOnce(Ok({ records: recordsArray.slice(100, 200), nextCursor: 'next' }));
+            .mockResolvedValueOnce(Ok({ records: recordsArray.slice(0, 100), next_cursor: null }))
+            .mockResolvedValueOnce(Ok({ records: recordsArray.slice(100, 200), next_cursor: null }));
 
         const nango = new NangoSyncRunner({ ...nangoProps }, { persistClient: mockPersistClient, locks });
         const result = await nango.getRecordsByIds(Array.from(records.keys()), 'Whatever');
 
         expect(result).toEqual(records);
         expect(mockPersistClient.getRecords).toHaveBeenCalledTimes(2);
+    });
+
+    it('should paginate within a batch and not leak cursor across batches', async () => {
+        const ids = Array.from({ length: 150 }, (_, i) => i);
+        const allRecords = ids.map((i) => ({ id: i.toString() }));
+
+        const mockPersistClient = new PersistClient({ secretKey: '***' });
+        mockPersistClient.getRecords = vi
+            .fn()
+            .mockResolvedValueOnce(Ok({ records: allRecords.slice(0, 60), next_cursor: 'batch1-c2' }))
+            .mockResolvedValueOnce(Ok({ records: allRecords.slice(60, 100), next_cursor: null }))
+            .mockResolvedValueOnce(Ok({ records: allRecords.slice(100, 150), next_cursor: null }));
+
+        const nango = new NangoSyncRunner({ ...nangoProps }, { persistClient: mockPersistClient, locks });
+        const result = await nango.getRecordsByIds(ids, 'Whatever');
+
+        expect(result.size).toBe(150);
+        expect(mockPersistClient.getRecords).toHaveBeenCalledTimes(3);
+        expect(mockPersistClient.getRecords).toHaveBeenNthCalledWith(
+            2,
+            expect.objectContaining({
+                cursor: 'batch1-c2',
+                externalIds: ids.slice(0, 100).map(String)
+            })
+        );
+        expect(mockPersistClient.getRecords).toHaveBeenNthCalledWith(
+            3,
+            expect.objectContaining({
+                cursor: undefined,
+                externalIds: ids.slice(100, 150).map(String)
+            })
+        );
     });
 });
 
@@ -655,7 +687,7 @@ describe('listRecords', () => {
             { id: '2', name: 'b' }
         ];
         const mockPersistClient = new PersistClient({ secretKey: '***' });
-        mockPersistClient.getRecords = vi.fn().mockResolvedValueOnce(Ok({ records, nextCursor: null }));
+        mockPersistClient.getRecords = vi.fn().mockResolvedValueOnce(Ok({ records, next_cursor: null }));
 
         const nango = new NangoSyncRunner({ ...nangoProps }, { persistClient: mockPersistClient, locks });
         const out: unknown[] = [];
@@ -677,7 +709,7 @@ describe('listRecords', () => {
 
     it('should pass cursor to getRecords when options.cursor is set', async () => {
         const mockPersistClient = new PersistClient({ secretKey: '***' });
-        mockPersistClient.getRecords = vi.fn().mockResolvedValueOnce(Ok({ records: [], nextCursor: null }));
+        mockPersistClient.getRecords = vi.fn().mockResolvedValueOnce(Ok({ records: [], next_cursor: null }));
 
         const nango = new NangoSyncRunner({ ...nangoProps }, { persistClient: mockPersistClient, locks });
         for await (const _ of nango.listRecords('SomeModel', { cursor: 'cursor123' })) {
@@ -700,8 +732,8 @@ describe('listRecords', () => {
         const mockPersistClient = new PersistClient({ secretKey: '***' });
         mockPersistClient.getRecords = vi
             .fn()
-            .mockResolvedValueOnce(Ok({ records: page1, nextCursor: 'c2' }))
-            .mockResolvedValueOnce(Ok({ records: page2, nextCursor: null }));
+            .mockResolvedValueOnce(Ok({ records: page1, next_cursor: 'c2' }))
+            .mockResolvedValueOnce(Ok({ records: page2, next_cursor: null }));
 
         const nango = new NangoSyncRunner({ ...nangoProps }, { persistClient: mockPersistClient, locks });
         const out: unknown[] = [];
