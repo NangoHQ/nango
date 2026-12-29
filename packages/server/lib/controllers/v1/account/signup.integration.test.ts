@@ -56,7 +56,7 @@ describe('POST /api/v1/account/signup', () => {
                 errors: [
                     {
                         code: 'custom',
-                        message: 'Password should be least 12 characters with uppercase, a number and a special character',
+                        message: 'Password should be at least 12 characters with uppercase, a number and a special character',
                         path: ['password']
                     }
                 ]
