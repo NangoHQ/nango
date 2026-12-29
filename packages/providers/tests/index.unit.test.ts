@@ -22,4 +22,15 @@ describe('loadProvidersYaml', () => {
         const withFlag = Object.keys(providers ?? {}).filter((key) => providers?.[key] && 'nango_managed_app' in providers[key]);
         expect(withFlag).toEqual([]);
     });
+
+    it('accepts both prefixed fellow_* keys and legacy 64-char hex keys', () => {
+        const raw = yaml.load(fs.readFileSync(providersYamlPath, 'utf8')) as Record<string, { credentials?: { apiKey?: { pattern?: string } } }>;
+        const pattern = raw['fellow']?.credentials?.apiKey?.pattern;
+        expect(pattern).toBeDefined();
+        const regex = new RegExp(pattern!);
+
+        expect(regex.test('fellow_ca_ab84bc2056614635866e4a98c153d7a1')).toBe(true);
+        expect(regex.test('a'.repeat(64))).toBe(true);
+        expect(regex.test('invalid_key')).toBe(false);
+    });
 });
