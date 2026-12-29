@@ -2059,6 +2059,7 @@
               "api-integrations/paycor",
               "api-integrations/paycor-sandbox",
               "api-integrations/payfit",
+              "api-integrations/payload-cms",
               "api-integrations/paylocity",
               "api-integrations/paylocity-nextgen",
               "api-integrations/pdf-api-io",
