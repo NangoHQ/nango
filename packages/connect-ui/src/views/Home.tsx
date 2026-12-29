@@ -11,6 +11,7 @@ import { useGlobal } from '@/lib/store';
 import { telemetry } from '@/lib/telemetry';
 import { isValidTheme } from '@/lib/theme';
 import { updateSettings } from '@/lib/updateSettings';
+import { hasMessageType } from '@/lib/utils';
 
 import type { ConnectUIEventSettingsChanged, ConnectUIEventToken } from '@nangohq/frontend';
 
@@ -38,7 +39,7 @@ export const Home: React.FC = () => {
         // Listen to parent
         // the parent will send the sessionToken through post message
         const listener: (this: Window, ev: MessageEvent) => void = (evt) => {
-            if (!evt.data || !('type' in evt.data)) {
+            if (!hasMessageType(evt.data)) {
                 return;
             }
             switch (evt.data.type) {

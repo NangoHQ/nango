@@ -44,6 +44,7 @@ const Integrations: React.FC = () => {
     const store = useGlobal();
     const { data } = useSuspenseQuery({ queryKey: ['integrations'], queryFn: getIntegrations });
     const [query, setQuery] = useState('');
+    const [providerError, setProviderError] = useState<Error | null>(null);
 
     const isSingleIntegration = data.data.length === 1 && store.session?.allowed_integrations?.length === 1;
     useEffect(() => {
@@ -55,9 +56,13 @@ const Integrations: React.FC = () => {
         }
         if (isSingleIntegration) {
             store.setIsSingleIntegration(true);
-            void call();
+            call().catch((err: unknown) => setProviderError(err instanceof Error ? err : new Error(String(err))));
         }
     }, [data, store.session]);
+
+    if (providerError) {
+        throw providerError;
+    }
 
     useEffectOnce(() => {
         if (isSingleIntegration) {
