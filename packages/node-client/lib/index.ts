@@ -1277,6 +1277,7 @@ export class Nango {
                 const tmp = new URL(url);
                 for (const [k, v] of Object.entries(config.params)) {
                     if (Array.isArray(v)) {
+                        tmp.searchParams.delete(k);
                         for (const el of v) {
                             if (el !== null && el !== undefined) {
                                 tmp.searchParams.append(k, String(el));

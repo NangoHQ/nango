@@ -415,11 +415,11 @@ describe('proxy params serialization', () => {
         nango.http = { get };
 
         await nango.get({
-            endpoint: '/calendars/qa-invoices/events',
+            endpoint: '/calendars/qa-invoices/events?eventTypes=stale',
             connectionId: 'demo',
             providerConfigKey: 'google-calendar',
             params: {
-                eventTypes: ['default', 'focusTime'],
+                eventTypes: ['default', undefined, 'focusTime', null] as unknown as string[],
                 single: 'value',
                 empty: undefined as unknown as string,
                 nothing: null as unknown as string
