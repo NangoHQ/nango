@@ -81,7 +81,8 @@ export {
     isTemplatesZeroPath
 } from './services/catalog/actions.js';
 export { generateCatalogFunctionUuid, isCatalogFunctionUuid } from './services/catalog/uuid.js';
-export { catalogStore, loadCatalog } from './services/catalog/store.js';
+export { CatalogStore, catalogStore, loadCatalog, PUBLISHED_CATALOG_DIR } from './services/catalog/store.js';
+export { CatalogReader } from './services/catalog/reader.js';
 export type { CatalogCounts } from './services/catalog/store.js';
 export type { CatalogEntry, CatalogFunctionDefinition, CatalogTool } from './services/catalog/actions.js';
 export { findCatalogFunctions } from './services/catalog/functions.js';

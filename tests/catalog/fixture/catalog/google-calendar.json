@@ -1,0 +1,236 @@
+{
+    "providerConfigKey": "google-calendar",
+    "sdkVersion": "0.72.6",
+    "onEventScripts": {
+        "post-connection-creation": [],
+        "pre-connection-deletion": [],
+        "validate-connection": []
+    },
+    "syncs": [
+        {
+            "type": "sync",
+            "sync_type": "full",
+            "track_deletes": false,
+            "auto_start": true,
+            "webhookSubscriptions": [],
+            "features": [],
+            "name": "calendar-events",
+            "description": "Events of the calendars the connection can read.",
+            "endpoints": [],
+            "runs": "every hour",
+            "scopes": [
+                "https://www.googleapis.com/auth/calendar.events.readonly"
+            ],
+            "input": "SyncMetadata_google_calendar_calendarevents",
+            "output": [
+                "CalendarEvent"
+            ],
+            "usedModels": [
+                "SyncMetadata_google_calendar_calendarevents",
+                "CalendarEvent"
+            ],
+            "version": "1.0.0",
+            "json_schema": {
+                "definitions": {
+                    "SyncMetadata_google_calendar_calendarevents": {
+                        "type": "object",
+                        "properties": {
+                            "calendarId": {
+                                "type": "string"
+                            }
+                        },
+                        "required": [],
+                        "additionalProperties": false
+                    },
+                    "CalendarEvent": {
+                        "type": "object"
+                    }
+                }
+            },
+            "location": {
+                "js": "templates-zero/google-calendar/syncs/calendar-events/9999999999999999999999999999999999999999999999999999999999999999.cjs",
+                "ts": "templates-zero/google-calendar/syncs/calendar-events/9999999999999999999999999999999999999999999999999999999999999999.ts"
+            }
+        },
+        {
+            "type": "sync",
+            "sync_type": "full",
+            "track_deletes": false,
+            "auto_start": true,
+            "webhookSubscriptions": [],
+            "features": [],
+            "name": "settings",
+            "description": "Calendar settings of the connected user.",
+            "endpoints": [
+                {
+                    "method": "GET",
+                    "path": "/syncs/settings",
+                    "group": "Settings"
+                }
+            ],
+            "runs": "every day",
+            "scopes": [
+                "https://www.googleapis.com/auth/calendar.settings.readonly"
+            ],
+            "input": null,
+            "output": [
+                "GoogleCalendarSettings"
+            ],
+            "usedModels": [
+                "GoogleCalendarSettings"
+            ],
+            "version": "1.0.0",
+            "json_schema": {
+                "definitions": {
+                    "GoogleCalendarSettings": {
+                        "type": "object",
+                        "properties": {
+                            "timezone": {
+                                "type": "string"
+                            }
+                        },
+                        "required": [
+                            "timezone"
+                        ],
+                        "additionalProperties": false
+                    }
+                }
+            },
+            "location": {
+                "js": "templates-zero/google-calendar/syncs/settings/4444444444444444444444444444444444444444444444444444444444444444.cjs",
+                "ts": "templates-zero/google-calendar/syncs/settings/4444444444444444444444444444444444444444444444444444444444444444.ts"
+            }
+        }
+    ],
+    "actions": [
+        {
+            "type": "action",
+            "endpoint": null,
+            "features": [],
+            "name": "add-attendee",
+            "description": "Add an attendee to an event.",
+            "input": "ActionInput_google_calendar_addattendee",
+            "output": [
+                "ActionOutput_google_calendar_addattendee"
+            ],
+            "scopes": [
+                "https://www.googleapis.com/auth/calendar.events"
+            ],
+            "usedModels": [
+                "ActionInput_google_calendar_addattendee",
+                "ActionOutput_google_calendar_addattendee"
+            ],
+            "version": "1.0.0",
+            "json_schema": {
+                "definitions": {
+                    "ActionInput_google_calendar_addattendee": {
+                        "type": "object",
+                        "properties": {
+                            "calendarId": {
+                                "type": "string"
+                            },
+                            "eventId": {
+                                "type": "string"
+                            },
+                            "email": {
+                                "type": "string"
+                            }
+                        },
+                        "required": [
+                            "calendarId",
+                            "eventId",
+                            "email"
+                        ],
+                        "additionalProperties": false
+                    },
+                    "ActionOutput_google_calendar_addattendee": {
+                        "type": "object"
+                    }
+                }
+            }
+        },
+        {
+            "type": "action",
+            "endpoint": null,
+            "features": [],
+            "name": "create-event",
+            "description": "Create an event.",
+            "input": "ActionInput_google_calendar_createevent",
+            "output": [
+                "ActionOutput_google_calendar_createevent"
+            ],
+            "scopes": [
+                "https://www.googleapis.com/auth/calendar.events"
+            ],
+            "usedModels": [
+                "ActionInput_google_calendar_createevent",
+                "ActionOutput_google_calendar_createevent"
+            ],
+            "version": "1.0.0",
+            "json_schema": {
+                "definitions": {
+                    "ActionInput_google_calendar_createevent": {
+                        "type": "object",
+                        "properties": {
+                            "calendarId": {
+                                "type": "string"
+                            },
+                            "summary": {
+                                "type": "string"
+                            },
+                            "start": {
+                                "type": "string"
+                            },
+                            "end": {
+                                "type": "string"
+                            }
+                        },
+                        "required": [
+                            "calendarId",
+                            "start",
+                            "end"
+                        ],
+                        "additionalProperties": false
+                    },
+                    "ActionOutput_google_calendar_createevent": {
+                        "type": "object"
+                    }
+                }
+            }
+        },
+        {
+            "type": "action",
+            "endpoint": null,
+            "features": [],
+            "name": "settings",
+            "description": "Get the calendar settings of the connected user.",
+            "input": null,
+            "output": [
+                "GoogleCalendarSettings"
+            ],
+            "scopes": [
+                "https://www.googleapis.com/auth/calendar.settings.readonly"
+            ],
+            "usedModels": [
+                "GoogleCalendarSettings"
+            ],
+            "version": "1.0.0",
+            "json_schema": {
+                "definitions": {
+                    "GoogleCalendarSettings": {
+                        "type": "object",
+                        "properties": {
+                            "timezone": {
+                                "type": "string"
+                            }
+                        },
+                        "required": [
+                            "timezone"
+                        ],
+                        "additionalProperties": false
+                    }
+                }
+            }
+        }
+    ]
+}
