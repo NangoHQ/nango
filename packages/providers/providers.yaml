@@ -2654,13 +2654,13 @@ automatio:
         - search
     auth_mode: API_KEY
     proxy:
-        base_url: https://automatio.ai/api/v1
+        base_url: https://automatio.ai
         headers:
             authorization: Bearer ${apiKey}
         verification:
             method: GET
             endpoints:
-                - /me
+                - /api/v1/me
     docs: https://nango.dev/docs/api-integrations/automatio
     docs_connect: https://nango.dev/docs/api-integrations/automatio/connect
     credentials:
