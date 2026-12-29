@@ -15,7 +15,7 @@ import type { DBEnvironment, DBPlan, DBTeam, PlanDefinition } from '@nangohq/typ
 import type { Result } from '@nangohq/utils';
 import type { Knex } from 'knex';
 
-const BIGINT_COLUMNS = ['connections_max', 'data_transfer_max'] as const;
+const BIGINT_COLUMNS = ['connections_max', 'data_transfer_max', 'sync_data_transfer_max'] as const;
 type BigintColumn = (typeof BIGINT_COLUMNS)[number];
 
 type PgPlan = Omit<DBPlan, BigintColumn> & Record<BigintColumn, string | number | null>;
@@ -395,7 +395,10 @@ function mergePlanFlags({ currentPlan, newPlanDefinition }: { currentPlan: DBPla
             case 'function_compute_gbms_max':
             case 'function_duration_seconds_max':
             case 'function_logs_max':
-            case 'data_transfer_max': {
+            case 'data_transfer_max':
+            case 'tool_calls_max':
+            case 'sync_duration_seconds_max':
+            case 'sync_data_transfer_max': {
                 const currentValue = currentPlan[key];
                 const newValue = newPlanDefinition.flags[key] || 0;
                 if (currentValue === null || currentValue > newValue) {

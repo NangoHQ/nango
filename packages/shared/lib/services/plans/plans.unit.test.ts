@@ -43,7 +43,10 @@ describe('mergeFlags', () => {
             function_compute_gbms_max: null,
             webhook_forwards_max: null,
             function_logs_max: null,
-            data_transfer_max: null
+            data_transfer_max: null,
+            tool_calls_max: null,
+            sync_duration_seconds_max: null,
+            sync_data_transfer_max: null
         });
     });
 
@@ -100,6 +103,15 @@ describe('mergeFlags', () => {
         const currentPlan = makePlan({ code: 'pay-as-you-go', flagOverrides: { can_use_custom_code: false } });
         const newFlags = mergeFlags({ currentPlan, newPlanDefinition: getPlanDefinition('free')! });
         expect(newFlags.can_use_custom_code).toBe(false);
+    });
+
+    it('should lift the tool call and sync caps when a free account starts paying', () => {
+        const currentPlan = makePlan({
+            code: 'free',
+            flagOverrides: { tool_calls_max: 10_000, sync_duration_seconds_max: 36_000, sync_data_transfer_max: 10_000_000_000 }
+        });
+        const newFlags = mergeFlags({ currentPlan, newPlanDefinition: getPlanDefinition('pay-as-you-go')! });
+        expect(newFlags).toMatchObject({ tool_calls_max: null, sync_duration_seconds_max: null, sync_data_transfer_max: null });
     });
 
     it('should show the overdue invoices banner on every plan but enterprise', () => {
@@ -433,6 +445,9 @@ function makePlan({
         webhook_forwards_max: null,
         function_logs_max: null,
         data_transfer_max: null,
+        tool_calls_max: null,
+        sync_duration_seconds_max: null,
+        sync_data_transfer_max: null,
         sync_function_runtime: 'runner',
         sync_lambda_checkpoint_required: true,
         action_function_runtime: 'runner',

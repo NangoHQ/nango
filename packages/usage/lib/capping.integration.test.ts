@@ -60,25 +60,27 @@ describe('Usage', () => {
             expect(status.metrics['connections']?.limit).toBe(5);
             expect(status.message).toContain('You have reached the maximum number of connections');
         });
-        it('caps function runtime when the started-seconds limit is reached', async () => {
-            const plan = { account_id: 1, function_duration_seconds_max: 5 } as any;
-            await usageTracker.incr({ accountId: 1, metric: 'function_duration_seconds', delta: 5 });
+        it.each([
+            {
+                metric: 'function_duration_seconds',
+                column: 'function_duration_seconds_max',
+                limit: 36_000,
+                message: 'You have reached the maximum function runtime'
+            },
+            { metric: 'data_transfer', column: 'data_transfer_max', limit: 10_000_000_000, message: 'You have reached the data transfer limits' },
+            { metric: 'tool_calls', column: 'tool_calls_max', limit: 10_000, message: 'You have reached the maximum number of tool calls' },
+            { metric: 'sync_duration_seconds', column: 'sync_duration_seconds_max', limit: 36_000, message: 'You have reached the maximum sync compute time' },
+            { metric: 'sync_data_transfer', column: 'sync_data_transfer_max', limit: 10_000_000_000, message: 'You have reached the sync data transfer limits' }
+        ] as const)('caps $metric only once its limit is reached', async ({ metric, column, limit, message }) => {
+            const plan = { account_id: 1, [column]: limit } as any;
 
-            const status = await capping.getStatus(plan, 'function_duration_seconds');
+            await usageTracker.incr({ accountId: 1, metric, delta: limit - 1 });
+            expect((await capping.getStatus(plan, metric)).isCapped).toBe(false);
 
-            expect(status.isCapped).toBe(true);
-            expect(status.metrics.function_duration_seconds).toEqual({ limit: 5, current: 5, isCapped: true });
-            expect(status.message).toContain('You have reached the maximum function runtime');
-        });
-        it('caps billable data transfer when the byte limit is reached', async () => {
-            const plan = { account_id: 1, data_transfer_max: 10_000_000_000 } as any;
-            await usageTracker.incr({ accountId: 1, metric: 'data_transfer', delta: 10_000_000_000 });
-
-            const status = await capping.getStatus(plan, 'data_transfer');
-
-            expect(status.isCapped).toBe(true);
-            expect(status.metrics.data_transfer).toEqual({ limit: 10_000_000_000, current: 10_000_000_000, isCapped: true });
-            expect(status.message).toBe('You have reached the data transfer limits for your plan. Please upgrade your plan to remove the limits.');
+            await usageTracker.incr({ accountId: 1, metric, delta: 1 });
+            const status = await capping.getStatus(plan, metric);
+            expect(status.metrics[metric]).toEqual({ limit, current: limit, isCapped: true });
+            expect(status.message).toContain(message);
         });
         it('should cap if one of the limits is exceeded', async () => {
             const plan = { account_id: 1, connections_max: 5, function_executions_max: 5 } as any;

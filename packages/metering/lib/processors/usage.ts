@@ -145,6 +145,14 @@ export class UsageProcessor {
                     });
                     this.logIncrError('function_logs', accountId, incrLogs);
 
+                    if (type === 'action' || type === 'function') {
+                        const incrToolCalls = await this.usageTracker.incr({ accountId, metric: 'tool_calls', delta: event.payload.value });
+                        this.logIncrError('tool_calls', accountId, incrToolCalls);
+                    } else if (type === 'sync' || type === 'webhook') {
+                        const incrSyncDuration = await this.usageTracker.incr({ accountId, metric: 'sync_duration_seconds', delta: durationSeconds });
+                        this.logIncrError('sync_duration_seconds', accountId, incrSyncDuration);
+                    }
+
                     // Clickhouse
                     const added = this.clickhouse.add([event]);
 
@@ -196,17 +204,24 @@ export class UsageProcessor {
                     return this.clickhouse.add([event]);
                 }
                 case 'usage.data_transfer': {
-                    const { accountId, package: pkg, callsite, ingressedBytes, egressedBytes } = event.payload.properties;
+                    const { accountId, package: pkg, callsite, ingressedBytes, egressedBytes, syncId } = event.payload.properties;
                     metrics.increment(metrics.Types.DATA_TRANSFER, ingressedBytes, { package: pkg, callsite, direction: 'ingress' });
                     metrics.increment(metrics.Types.DATA_TRANSFER, egressedBytes, { package: pkg, callsite, direction: 'egress' });
                     if (isBillableDataTransfer(pkg, callsite)) {
                         const incrDataTransfer = await this.usageTracker.incr({ accountId, metric: 'data_transfer', delta: egressedBytes });
                         this.logIncrError('data_transfer', accountId, incrDataTransfer);
-                        // TODO: track metric on DataDog.
+
+                        if (syncId || (pkg === 'server' && callsite === 'get_/records')) {
+                            const incrSyncDataTransfer = await this.usageTracker.incr({ accountId, metric: 'sync_data_transfer', delta: egressedBytes });
+                            this.logIncrError('sync_data_transfer', accountId, incrSyncDataTransfer);
+                        }
                     }
                     return this.clickhouse.add([event]);
                 }
                 case 'usage.tool_calls': {
+                    const { accountId } = event.payload.properties;
+                    const incrToolCalls = await this.usageTracker.incr({ accountId, metric: 'tool_calls', delta: event.payload.value });
+                    this.logIncrError('tool_calls', accountId, incrToolCalls);
                     return this.clickhouse.add([event]);
                 }
                 default:

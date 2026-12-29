@@ -10,6 +10,7 @@ import { publishToolCallUsage } from '../../../../services/toolCallUsage.service
 import { PublicMcpError } from '../../../mcp/utils.js';
 import { connectionDeletedError } from '../sessionConnectionErrors.js';
 import { invalidArgumentsOf, makeAgentSessionMcpTool } from '../sessionTool.js';
+import { isCapped, makeCappedError } from '../toolCallCap.js';
 
 import type { CreateConnectionOutput } from '../../../../services/agentSessionToolCatalog.service/index.js';
 import type { Result } from '@nangohq/utils';
@@ -47,6 +48,11 @@ export const createConnectionTool = makeAgentSessionMcpTool({
                     { code: 'already_connected', integrationId }
                 )
             );
+        }
+
+        if (await isCapped(plan)) {
+            track('plan_limit');
+            return Err(makeCappedError({ integrationId }));
         }
 
         return await tracer.trace<Promise<Result<CreateConnectionOutput>>>('server.mcp.agentSession.createConnection', async (span: Span) => {
