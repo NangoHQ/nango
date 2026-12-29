@@ -43,6 +43,54 @@ dayjs.extend(utc);
 
 const BATCH_SIZE = envs.RECORDS_BATCH_SIZE;
 
+/**
+ * Applies a comma-separated `ADDED` / `UPDATED` / `DELETED` filter to a records query,
+ * matching the `last_action` CASE expression (`deleted_at IS NOT NULL` => `DELETED`,
+ * `created_at = updated_at` => `ADDED`, else `UPDATED`).
+ */
+export function applyRecordFilter<TRecord extends Record<string, any> = FormattedRecord, TResult = any>(
+    query: Knex.QueryBuilder<TRecord, TResult>,
+    db: Knex,
+    filter: string
+): Knex.QueryBuilder<TRecord, TResult> {
+    const actions = new Set(
+        filter
+            .split(',')
+            .map((part) => part.trim().toUpperCase())
+            .filter(Boolean)
+    );
+
+    const hasAdded = actions.has('ADDED');
+    const hasUpdated = actions.has('UPDATED');
+    const hasDeleted = actions.has('DELETED');
+
+    if ((!hasAdded && !hasUpdated && !hasDeleted) || (hasAdded && hasUpdated && hasDeleted)) {
+        return query;
+    }
+
+    if (hasAdded && hasUpdated) {
+        return query.andWhere('deleted_at', null);
+    }
+
+    if (hasDeleted && !hasAdded && !hasUpdated) {
+        return query.andWhereNot({ deleted_at: null });
+    }
+
+    if (hasAdded && !hasUpdated && !hasDeleted) {
+        return query.andWhere('deleted_at', null).andWhere('created_at', '=', db.raw('updated_at'));
+    }
+
+    if (hasUpdated && !hasAdded && !hasDeleted) {
+        return query.andWhere('deleted_at', null).andWhere('created_at', '!=', db.raw('updated_at'));
+    }
+
+    return query.andWhere(function () {
+        this.where(function () {
+            void this.where('deleted_at', null).andWhere('created_at', hasAdded ? '=' : '!=', db.raw('updated_at'));
+        }).orWhereNotNull('deleted_at');
+    });
+}
+
 interface UpsertedMetadata {
     partition: string;
     external_id: string;
@@ -293,33 +341,7 @@ export class PostgresStore implements RecordsStore {
             }
 
             if (filter) {
-                const formattedFilter = filter.toUpperCase();
-                switch (true) {
-                    case formattedFilter.includes('ADDED') && formattedFilter.includes('UPDATED'):
-                        query = query.andWhere('deleted_at', null).andWhere(function () {
-                            void this.where('created_at', '=', dbRead.raw('updated_at')).orWhere('created_at', '!=', dbRead.raw('updated_at'));
-                        });
-                        break;
-                    case formattedFilter.includes('UPDATED') && formattedFilter.includes('DELETED'):
-                        query = query.andWhere(function () {
-                            void this.where('deleted_at', null).andWhere('created_at', '!=', dbRead.raw('updated_at'));
-                        });
-                        break;
-                    case formattedFilter.includes('ADDED') && formattedFilter.includes('DELETED'):
-                        query = query.andWhere(function () {
-                            void this.where('deleted_at', null).andWhere('created_at', '=', dbRead.raw('updated_at'));
-                        });
-                        break;
-                    case formattedFilter === 'ADDED':
-                        query = query.andWhere('deleted_at', null).andWhere('created_at', '=', dbRead.raw('updated_at'));
-                        break;
-                    case formattedFilter === 'UPDATED':
-                        query = query.andWhere('deleted_at', null).andWhere('created_at', '!=', dbRead.raw('updated_at'));
-                        break;
-                    case formattedFilter === 'DELETED':
-                        query = query.andWhereNot({ deleted_at: null });
-                        break;
-                }
+                query = applyRecordFilter(query, dbRead, filter);
             }
 
             const budgetBytes = envs.RECORDS_MAX_RESPONSE_SIZE_BYTES;
