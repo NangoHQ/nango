@@ -9174,8 +9174,10 @@ canva-connect-mcp:
         resource: https://api.canva.com/connect/v1/mcp
     token_params:
         grant_type: authorization_code
+        resource: https://api.canva.com/connect/v1/mcp
     refresh_params:
         grant_type: refresh_token
+        resource: https://api.canva.com/connect/v1/mcp
     mcp_endpoint: /connect/v1/mcp
     proxy:
         base_url: https://api.canva.com
