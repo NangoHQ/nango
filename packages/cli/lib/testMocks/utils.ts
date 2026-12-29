@@ -949,7 +949,7 @@ class NangoActionMock {
                     yield data;
                 }
                 if (paginate && paginate.response_path) {
-                    yield data[paginate.response_path];
+                    yield get(data, paginate.response_path);
                 } else {
                     const keys = Object.keys(data);
                     for (const key of keys) {
@@ -1003,7 +1003,7 @@ class NangoActionMock {
                     yield data;
                 }
                 if (paginate && paginate.response_path) {
-                    yield data[paginate.response_path];
+                    yield get(data, paginate.response_path);
                 } else {
                     const keys = Object.keys(data);
                     for (const key of keys) {
@@ -1077,7 +1077,7 @@ class NangoActionMock {
                     yield data;
                 }
                 if (paginate && paginate.response_path) {
-                    yield data[paginate.response_path];
+                    yield get(data, paginate.response_path);
                 } else {
                     const keys = Object.keys(data);
                     for (const key of keys) {
