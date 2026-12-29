@@ -1,0 +1,36 @@
+---
+title: 'Carbium - How do I link my account?'
+sidebarTitle: 'Carbium'
+---
+
+## Overview
+
+To authenticate with Carbium, you need:
+
+1. **Service Key** - A key from the Overview page of your Carbium dashboard. It starts with `c_serv_`.
+
+This guide will show you how to copy it.
+
+### Prerequisites
+
+- A Carbium account. If you don't have one, [sign in](https://carbium.sh/login) with an email address, Google, X or a Solana wallet to open a free account.
+
+### Step 1: Copy your service key
+
+1. Sign in to the [Carbium dashboard](https://carbium.sh/login). Your first sign-in creates a starter key.
+2. On **Overview**, click **ENDPOINTS** on the key's row, then **REVEAL**.
+3. Copy the whole key from the `x-api-key` header. The short prefix in the key list is only a label and doesn't work as a key.
+
+To use a separate key for this connection, click **Issue key** and keep the **RPC** permission ticked. Nango uses it to check the key. The free plan holds one key, so a second one needs a paid plan.
+
+For Carbium's `quote`, `swap`, `prices` and `health` methods, add the **Quote** module on the **MODULES** page. It has a free plan, and adding it turns on the **QUOTE** permission for every key you have. On a key you issue later, tick **QUOTE** as well.
+
+If the key has an **IP ALLOWLIST** under **POLICY**, calls from Nango are refused unless Nango's addresses are on it.
+
+### Step 2: Enter your service key in the Connect UI
+
+1. Open the form where you need to authenticate with Carbium.
+2. Enter your key in the **Service Key** field.
+3. Submit the form, and you should be successfully authenticated.
+
+You are now connected to Carbium.

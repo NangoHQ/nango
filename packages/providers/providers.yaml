@@ -9313,6 +9313,39 @@ cardly:
             example: test_k3x9********************************p7m2
             doc_section: '#step-1-create-an-api-key'
 
+carbium:
+    display_name: Carbium
+    categories:
+        - dev-tools
+    auth_mode: API_KEY
+    proxy:
+        base_url: https://services.carbium.sh
+        headers:
+            x-api-key: ${apiKey}
+        retry:
+            after:
+                - 'retry-after'
+        verification:
+            method: POST
+            endpoints:
+                - /
+            headers:
+                content-type: application/json
+            data:
+                jsonrpc: '2.0'
+                id: 1
+                method: getHealth
+    docs: https://nango.dev/docs/api-integrations/carbium
+    docs_connect: https://nango.dev/docs/api-integrations/carbium/connect
+    credentials:
+        apiKey:
+            type: string
+            title: Service Key
+            description: Your Carbium service key.
+            pattern: '^c_serv_[A-Za-z0-9]+$'
+            example: c_serv_k3x9**************h5vd
+            doc_section: '#step-1-copy-your-service-key'
+
 carbone:
     display_name: Carbone
     categories:
