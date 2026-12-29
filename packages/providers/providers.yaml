@@ -30961,8 +30961,8 @@ martllm:
             type: string
             title: API Key
             description: Your MartLLM API key.
-            pattern: '^ull_[A-Za-z0-9_-]{20,}$'
-            example: ull_Vq8m***********************************3kTz
+            pattern: '^(mart|ull)_[A-Za-z0-9_-]{20,}$'
+            example: mart_Vq8m***************************************3kTz
             doc_section: '#step-1-copy-your-api-key'
 
 mcp-generic:
