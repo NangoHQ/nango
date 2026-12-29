@@ -1,0 +1,93 @@
+---
+title: 'How to set up X Activity API webhooks with Nango'
+sidebarTitle: 'Webhooks'
+description: 'Receive signed X Activity API account events on your Twitter v2 connections'
+---
+
+## How it works
+
+Nango's `twitter-v2` integration receives **X Activity API** events whose subscription filter contains a `user_id`. It verifies the `X-Twitter-Webhooks-Signature-OAuth2` header using the integration's OAuth 2.0 client secret, then matches `data.filter.user_id` to `metadata.userId` on connections in that integration and environment. It uses `data.event_type` as the webhook type and passes the complete event to your app or webhook function.
+
+Nango also answers X's signed GET CRC challenges. Challenges are never forwarded. Invalid signatures and malformed events are rejected; events for users without a matching connection are acknowledged without being forwarded.
+
+<Note>
+This routing does not support filtered-stream deliveries, the legacy Account Activity API envelope (`for_user_id`), or Activity API subscriptions without `filter.user_id`, such as trends or news. It only accepts OAuth 2.0 signatures, not the legacy OAuth 1.0 signature header.
+</Note>
+
+## Setup
+
+### 1. Configure your X app
+
+Follow the [Twitter v2 OAuth app guide](/api-integrations/twitter-v2/how-to-register-your-own-twitter-v2-api-oauth-app) and enter that app's OAuth 2.0 client ID and client secret in your Nango integration. The webhook must belong to the same X app. Nango uses the OAuth client secret, not a user access token or the separate **Webhook secret** setting.
+
+Your app needs access to the [X Activity API](https://docs.x.com/x-api/activity/introduction). Public and private events have different authorization requirements. For private events, the user must authorize your app with the scopes required by the event type. Nango does not grant X API access or create subscriptions automatically.
+
+### 2. Associate the connection with its X user
+
+Call `GET /2/users/me` through the [Nango proxy](/guides/auth/proxy-requests) using the user's Twitter v2 connection. Store the response's `data.id` as a string in that connection's `userId` metadata:
+
+```bash
+curl -X PATCH "https://api.nango.dev/connections/metadata" \
+  -H "Authorization: Bearer <NANGO-API-KEY>" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "connection_id": "<CONNECTION-ID>",
+    "provider_config_key": "<INTEGRATION-ID>",
+    "metadata": { "userId": "<X-USER-ID>" }
+  }'
+```
+
+Use a Nango **Environment API key** from **Environment Settings > API Keys** with the `environment:connections:update` scope for this metadata request. See [Update connection metadata](/reference/backend/http-api/connections/update-metadata).
+
+Set metadata from your trusted backend, using the authenticated user's ID rather than a user-supplied ID. All connections with a matching `metadata.userId` in the same integration and environment receive the event. The router does not use an actor ID from the event payload or a connection ID in the webhook URL.
+
+### 3. Register the webhook with X
+
+Copy the **Webhook URL** from your Nango integration. Do not append a `nangoConnectionId` parameter.
+
+Register that URL using the X app's **app-only bearer token**, not a Nango API key or a user access token:
+
+```bash
+curl -X POST "https://api.x.com/2/webhooks" \
+  -H "Authorization: Bearer <X-APP-ONLY-BEARER-TOKEN>" \
+  -H "Content-Type: application/json" \
+  -d '{ "url": "<NANGO-WEBHOOK-URL>" }'
+```
+
+X validates the endpoint with a CRC challenge during registration and periodically afterward. Nango validates the challenge token and request signature before returning its response. Save the returned `data.id` as your webhook ID. See [X webhook setup](https://docs.x.com/x-api/webhooks/quickstart).
+
+### 4. Create an Activity API subscription
+
+Create a subscription using the same X user ID stored in Nango and the webhook ID from the previous step. For example, this subscribes to public profile bio changes:
+
+```bash
+curl -X POST "https://api.x.com/2/activity/subscriptions" \
+  -H "Authorization: Bearer <X-APP-ONLY-BEARER-TOKEN>" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "event_type": "profile.update.bio",
+    "filter": { "user_id": "<X-USER-ID>" },
+    "webhook_id": "<X-WEBHOOK-ID>"
+  }'
+```
+
+For private events, use the authorized user's OAuth 2.0 token instead of the app-only bearer token, with the scopes X requires. Keep `webhook_id` in the subscription: creating a stream subscription alone does not configure webhook delivery. See the [Activity API quickstart](https://docs.x.com/x-api/activity/quickstart) for subscription management.
+
+## Handle the event
+
+- **Forward to your app**: configure [external webhook forwarding](/guides/triggers/webhook-forwarding). Nango includes the matching `connectionId` and the original Activity API envelope.
+- **Process with a webhook function**: use `webhookSubscriptions` with X event types such as `profile.update.bio` and an `onWebhook` handler. See [real-time syncs](/guides/syncs/realtime-syncs).
+
+Deduplicate deliveries using `data.event_uuid` when present. Signature verification does not make delivery exactly once. Keep your app's OAuth credentials current and manage subscription expiration and renewal through X.
+
+## Troubleshooting
+
+- **CRC registration fails**: confirm the webhook belongs to the X app whose OAuth 2.0 client secret is configured in Nango. An unsigned manual GET request is rejected.
+- **Delivery returns 401**: check that X sends `X-Twitter-Webhooks-Signature-OAuth2` and that the OAuth client secret is correct.
+- **CRC or delivery returns 400 with `Invalid webhook secret configuration`**: set the X app's OAuth 2.0 client secret in your Nango integration. Both CRC challenges and event deliveries require it.
+- **Delivery returns 400 with `invalid_activity_event`**: check that this is an Activity API event containing a non-empty `data.event_type` and a numeric-string `data.filter.user_id`.
+- **Delivery returns 200 but nothing arrives**: check `metadata.userId`, the subscription's `filter.user_id`, and Nango's webhook forwarding or webhook function settings. Unknown users are deliberately not broadcast to other connections.
+
+## Rollback
+
+Delete the Activity API subscriptions and webhook in X, then remove `userId` from connection metadata if it is no longer needed.
