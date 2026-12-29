@@ -71,4 +71,25 @@ describe('securityMiddlewares', () => {
         expect(headers['content-security-policy']).toContain('upgrade-insecure-requests');
         expect(headers['strict-transport-security']).toBeDefined();
     });
+
+    it('omits upgrade-insecure-requests and HSTS when dashboard is HTTP even if API is HTTPS', async () => {
+        process.env['CSP_REPORT_ONLY'] = 'false';
+        vi.doMock('@nangohq/utils', async (importOriginal) => {
+            const actual = await importOriginal<typeof NangoUtils>();
+            return {
+                ...actual,
+                basePublicUrl: 'http://192.168.1.10:3003',
+                baseUrl: 'https://api.example.com',
+                connectUrl: 'http://192.168.1.10:3009',
+                connectUrlAsDocumentBase: () => new URL('http://192.168.1.10:3009/'),
+                dashboardApiUrl: '/'
+            };
+        });
+
+        const { securityMiddlewares } = await import('./security.js');
+        const headers = runMiddlewares(securityMiddlewares());
+
+        expect(headers['content-security-policy']).not.toContain('upgrade-insecure-requests');
+        expect(headers['strict-transport-security']).toBeUndefined();
+    });
 });

@@ -25,7 +25,8 @@ export function securityMiddlewares(): RequestHandler[] {
     const apiWsCspSources = dashboardApiUrl === '/' ? [hostWs] : [...new Set([hostWs, websocketOrigin(dashboardApiUrl)])];
     const oauthCspSources = envs.NANGO_OAUTH_SERVER_BASE_URL ? [new URL(envs.NANGO_OAUTH_SERVER_BASE_URL).origin] : [];
     const reportOnly = process.env['CSP_REPORT_ONLY'];
-    const isHttps = hostPublic.startsWith('https://') || hostApi.startsWith('https://');
+    const isHttps =
+        hostPublic.startsWith('https://') && hostApi.startsWith('https://') && (dashboardApiUrl === '/' || dashboardApiUrl.startsWith('https://'));
 
     return [
         helmet.xssFilter(),
