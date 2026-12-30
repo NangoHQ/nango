@@ -1,9 +1,11 @@
-import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 
 import { format, records } from '@nangohq/records';
 import { agentSessionResultModel, seeders } from '@nangohq/shared';
+import { Capping } from '@nangohq/usage';
 
 import { isError, isSuccess, runServer, shouldBeProtected } from '../../utils/tests.js';
+import { capping, usageTracker } from '../../utils/usage.js';
 import { getLookbackCutoff } from './getRecords.js';
 
 const route = '/records';
@@ -12,6 +14,9 @@ describe(`GET ${route}`, () => {
     beforeAll(async () => {
         api = await runServer();
         await records.migrate();
+    });
+    afterEach(() => {
+        vi.restoreAllMocks();
     });
     afterAll(() => {
         api.server.close();
@@ -108,6 +113,37 @@ describe(`GET ${route}`, () => {
             records: []
         });
         expect(res.res.status).toBe(200);
+    });
+
+    it('should refuse to return records once the sync data transfer cap is reached', async () => {
+        // Capping is off in tests, so route the server's instance to an enabled one on the same usage tracker
+        const enabledCapping = new Capping(usageTracker, { enabled: true });
+        vi.spyOn(capping, 'getStatus').mockImplementation((...args) => enabledCapping.getStatus(...args));
+
+        const { account, env, apiKey } = await seeders.seedAccountEnvAndUser({ plan: { sync_data_transfer_max: 100 } });
+        const conn = await seeders.createConnectionSeed({ env, provider: 'github' });
+        const getRecords = () =>
+            api.fetch(route, {
+                method: 'GET',
+                token: apiKey.secret,
+                query: { model: 'Ticket' },
+                headers: { 'connection-id': conn.connection_id, 'provider-config-key': 'github' }
+            });
+
+        await usageTracker.incr({ accountId: account.id, metric: 'sync_data_transfer', delta: 99 });
+        expect((await getRecords()).res.status).toBe(200);
+
+        await usageTracker.incr({ accountId: account.id, metric: 'sync_data_transfer', delta: 1 });
+        const res = await getRecords();
+
+        expect(res.res.status).toBe(402);
+        isError(res.json);
+        expect(res.json).toStrictEqual({
+            error: {
+                code: 'plan_limit',
+                message: 'You have reached the sync data transfer limits for your plan. Please upgrade your plan to remove the limits.'
+            }
+        });
     });
 
     it('should get multiple page of records', async () => {

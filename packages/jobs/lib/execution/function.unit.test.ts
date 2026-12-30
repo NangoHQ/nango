@@ -5,6 +5,7 @@ import * as shared from '@nangohq/shared';
 import { Err, Ok } from '@nangohq/utils';
 
 import { slackService } from '../clients.js';
+import { capping } from '../utils/capping.js';
 import { handleFunctionSuccess, startFunction } from './function.js';
 
 import type { startScript as startScriptFn } from './operations/start.js';
@@ -206,6 +207,17 @@ describe('startFunction', () => {
         vi.mocked(shared.functionLookupService.resolveFunctionByUuid).mockResolvedValue(Ok(fn));
 
         expect((await startFunction(task(fn.uuid))).isErr()).toBe(true);
+        expect(startScript).not.toHaveBeenCalled();
+    });
+
+    it('does not start when the account is at its tool call cap', async () => {
+        const getStatus = vi
+            .spyOn(capping, 'getStatus')
+            .mockImplementationOnce((_plan, ...metrics) => Promise.resolve({ isCapped: metrics.includes('tool_calls'), metrics: {}, message: 'capped' }));
+
+        expect((await startFunction(task())).isErr()).toBe(true);
+        expect(getStatus).toHaveBeenCalledTimes(1);
+        expect(logCtx.error).toHaveBeenCalledWith('capped', expect.anything());
         expect(startScript).not.toHaveBeenCalled();
     });
 

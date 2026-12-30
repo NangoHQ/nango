@@ -6,6 +6,7 @@ import { Err, Ok } from '@nangohq/utils';
 import * as agentSessionService from '../../../../services/agentSession.service.js';
 import { buildSessionTools } from '../../../../services/agentSessionToolCatalog.service/index.js';
 import * as connectSessionService from '../../../../services/connectSession.service.js';
+import { capping } from '../../../../utils/usage.js';
 import { PublicMcpError } from '../../../mcp/utils.js';
 import { createConnectionTool } from './createConnection.js';
 
@@ -254,6 +255,20 @@ describe('createConnectionTool', () => {
                     }
                 }
             });
+        });
+
+        it('creates no connect link and records nothing when the account is at its tool call cap', async () => {
+            const publish = vi.spyOn(pubsub.publisher, 'publish').mockResolvedValue(Ok(undefined));
+            const createConnectSession = vi.spyOn(connectSessionService, 'createConnectSession');
+            vi.spyOn(connectionService, 'groupConnectionMatchesByIntegration').mockResolvedValue([]);
+            const getStatus = vi.spyOn(capping, 'getStatus').mockResolvedValue({ isCapped: true, metrics: {} });
+
+            const result = await callCreateConnection({ integration: 'slack' });
+
+            expect(getStatus).toHaveBeenCalledWith(null, 'tool_calls');
+            expect(codeOf(result)).toBe('plan_limit');
+            expect(createConnectSession).not.toHaveBeenCalled();
+            expect(publish).not.toHaveBeenCalled();
         });
 
         it('records nothing when the call is refused', async () => {

@@ -4,6 +4,7 @@ import { productTracking, pubsub, withProductTrackingContext } from '@nangohq/sh
 import { Ok } from '@nangohq/utils';
 
 import * as toolSearchService from '../../../../services/agentSessionToolSearch.service.js';
+import { capping } from '../../../../utils/usage.js';
 import { toolSearchTool } from './search.js';
 
 import type { AgentSessionMcpContext } from '../sessionTool.js';
@@ -97,6 +98,19 @@ describe('toolSearchTool usage', () => {
                 }
             }
         });
+    });
+
+    it('refuses the search and records nothing when the account is at its tool call cap', async () => {
+        const publish = vi.spyOn(pubsub.publisher, 'publish').mockResolvedValue(Ok(undefined));
+        const search = vi.spyOn(toolSearchService, 'searchSessionTools');
+        const getStatus = vi.spyOn(capping, 'getStatus').mockResolvedValue({ isCapped: true, metrics: {} });
+
+        const result = await toolSearchTool.handler({ queries: ['list calendar events'], goal: 'find a free slot for the meeting' }, context());
+
+        expect(getStatus).toHaveBeenCalledWith(null, 'tool_calls');
+        expect(result.isErr() && result.error).toMatchObject({ code: 'plan_limit' });
+        expect(search).not.toHaveBeenCalled();
+        expect(publish).not.toHaveBeenCalled();
     });
 
     it('records nothing when the arguments are invalid', async () => {

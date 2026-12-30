@@ -69,7 +69,7 @@ export const getPublicRecords = asyncWrapperWithEnvironment<GetPublicRecords>(as
     const headers: GetPublicRecords['Headers'] = valHeaders.data;
     const query: GetPublicRecords['Querystring'] = valQuery.data;
 
-    const cappingStatus = await capping.getStatus(plan, 'data_transfer');
+    const cappingStatus = await capping.getStatus(plan, 'data_transfer', 'sync_data_transfer');
     if (cappingStatus.isCapped) {
         res.status(402).send({
             error: {

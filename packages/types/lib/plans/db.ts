@@ -93,6 +93,24 @@ export interface DBPlan extends Timestamps {
      */
     data_transfer_max: number | null;
 
+    /** Limit the number of tool calls that can be made in a month
+     * Set to null to remove limit
+     * @default null
+     */
+    tool_calls_max: number | null;
+
+    /** Limit the amount of sync runtime (in "started seconds") that can be used in a month
+     * Set to null to remove limit
+     * @default null
+     */
+    sync_duration_seconds_max: number | null;
+
+    /** Limit the amount of billable sync data transfer (in bytes) that can be used in a month
+     * Set to null to remove limit
+     * @default null
+     */
+    sync_data_transfer_max: number | null;
+
     /**
      * Limit the number of environments that can be created
      * @default 2

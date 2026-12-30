@@ -146,7 +146,9 @@ export async function startSync(task: TaskSync, startScriptFn = startScript): Pr
             'function_compute_gbms',
             'function_duration_seconds',
             'records',
-            'data_transfer'
+            'data_transfer',
+            'sync_duration_seconds',
+            'sync_data_transfer'
         );
         if (cappingStatus.isCapped) {
             const message = cappingStatus.message || 'Your plan limits have been reached. Please upgrade your plan.';
