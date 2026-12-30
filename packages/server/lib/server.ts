@@ -78,7 +78,7 @@ app.set('query parser', (str: string) => {
 });
 
 app.disable('x-powered-by');
-app.set('trust proxy', 1);
+app.set('trust proxy', envs.NANGO_SERVER_TRUSTED_PROXY_COUNT);
 
 // Load all routes
 app.use('/', router);
