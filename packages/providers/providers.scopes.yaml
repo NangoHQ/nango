@@ -11778,6 +11778,33 @@ sharepoint-online-oauth2-cc:
     - Sites.Read.All
     - Sites.ReadWrite.All
     - Sites.Selected
+sharepoint-online-oauth2-cc-gov:
+    - .default
+    - AuditLogsQuery-OneDrive.Read.All
+    - AuditLogsQuery-SharePoint.Read.All
+    - email
+    - Files.Read.All
+    - Files.ReadWrite.All
+    - Files.ReadWrite.AppFolder
+    - Files.SelectedOperations.Selected
+    - FileStorageContainer.Selected
+    - FileStorageContainerTypeReg.Selected
+    - ListItems.SelectedOperations.Selected
+    - Lists.SelectedOperations.Selected
+    - offline_access
+    - openid
+    - profile
+    - SharePointCrossTenantMigration.Manage.All
+    - SharePointCrossTenantMigration.Read.All
+    - SharePointTenantSettings.Read.All
+    - SharePointTenantSettings.ReadWrite.All
+    - Sites.Archive.All
+    - Sites.Create.All
+    - Sites.FullControl.All
+    - Sites.Manage.All
+    - Sites.Read.All
+    - Sites.ReadWrite.All
+    - Sites.Selected
 
 # source: https://shopify.dev/docs/api/usage/access-scopes
 shopify:

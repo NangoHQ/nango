@@ -1,0 +1,51 @@
+---
+title: SharePoint Online US Government (Client Credentials V2)
+sidebarTitle: SharePoint Online US Government (Client Credentials V2)
+---
+
+import Overview from "/snippets/overview.mdx"
+import PreBuiltTooling from "/snippets/generated/sharepoint-online/PreBuiltTooling.mdx"
+import PreBuiltUseCases from "/snippets/generated/sharepoint-online/PreBuiltUseCases.mdx"
+
+<Overview />
+<PreBuiltTooling />
+<PreBuiltUseCases />
+
+## Access requirements
+| Pre-Requisites | Status | Comment|
+| - | - | - |
+| Paid dev account | ❓ |  |
+| Paid test account | ❓ |  |
+| Partnership | ❓ | |
+| App review | ❓ |  |
+| Security audit | ❓ | |
+
+
+## Setup guide
+
+_No setup guide yet._
+
+<Tip>Need help getting started? Get help in the [community](https://nango.dev/slack).</Tip>
+
+<Note>Contribute improvements to the setup guide by [editing this page](https://github.com/nangohq/nango/tree/master/docs/api-integrations/sharepoint-online-oauth2-cc-gov.mdx)</Note>
+
+
+## Useful links
+
+-   [Microsoft Graph national cloud deployments](https://learn.microsoft.com/en-us/graph/deployments)
+-   [Microsoft 365 U.S. Government GCC High endpoints](https://learn.microsoft.com/en-us/microsoft-365/enterprise/microsoft-365-u-s-government-gcc-high-endpoints)
+-   [OAuth related docs](https://learn.microsoft.com/en-us/graph/auth-v2-service?tabs=curl#step-3-request-an-access-token)
+-   [REST API docs](https://learn.microsoft.com/en-us/graph/api/resources/sharepoint?view=graph-rest-1.0)
+
+<Note>Contribute useful links by [editing this page](https://github.com/nangohq/nango/tree/master/docs/api-integrations/sharepoint-online-oauth2-cc-gov.mdx)</Note>
+
+## API gotchas
+
+-   This integration is for Microsoft tenants in the US Government cloud, typically with `*.onmicrosoft.us` domains. Other tenants, including GCC, use [SharePoint Online (Client Credentials V2)](/api-integrations/sharepoint-online-oauth2-cc) instead. Using that integration with a US Government tenant fails with `AADSTS900382: Confidential Client is not supported in Cross Cloud request`.
+-   Tokens are requested from `https://login.microsoftonline.us` with the scope `https://graph.microsoft.us/.default`, and API requests go to `https://graph.microsoft.us`.
+
+<Note>Contribute API gotchas by [editing this page](https://github.com/nangohq/nango/tree/master/docs/api-integrations/sharepoint-online-oauth2-cc-gov.mdx)</Note>
+
+<Card title="Connect to SharePoint Online US Government (Client Credentials V2)" icon="link" href="/api-integrations/sharepoint-online-oauth2-cc-gov/connect" horizontal>
+  Guide to connect to SharePoint Online US Government (Client Credentials V2) using Connect UI
+</Card>
