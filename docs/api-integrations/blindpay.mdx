@@ -78,7 +78,7 @@ import PreBuiltUseCases from "/snippets/generated/blindpay/PreBuiltUseCases.mdx"
 ## API gotchas
 
 - An API key works for one instance only. Development and production instances use the same host, `api.blindpay.com`, and need separate keys.
-- Keys for production instances require an IP whitelist. Add the IP addresses your Nango requests come from, or BlindPay rejects them with a `401`. See [IP whitelisting](https://blindpay.com/docs/learn/api-keys#ip-whitelisting).
+- Keys for production instances require an IP whitelist. Add [Nango's public IP addresses](/guides/platform/security#ip-allowlist), or BlindPay rejects them with a `401`. See [IP whitelisting](https://blindpay.com/docs/learn/api-keys#ip-whitelisting).
 - Most list endpoints return every row as a plain array unless you pass a pagination parameter. Pass `limit` (`10`, `50`, `100`, `200`, `500` or `1000`) to get `data` and `pagination`. See [Pagination and filtering](https://blindpay.com/docs/learn/pagination).
 - Development instances allow 40 requests per minute. Above that, the API returns a `429` with a `Retry-After` header.
 
