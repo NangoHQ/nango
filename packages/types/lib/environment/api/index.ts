@@ -225,6 +225,7 @@ export type CreateApiKey = ApiEndpoint<{
         display_name: string;
         scopes?: ApiKeyScope[];
         allowed_ips?: string[];
+        expires_at?: string;
     };
     Success: {
         data: {
@@ -234,6 +235,7 @@ export type CreateApiKey = ApiEndpoint<{
             scopes: ApiKeyScope[];
             secret: string;
             allowed_ips: string[];
+            expires_at: string | null;
             created_at: string;
         };
     };
@@ -249,6 +251,7 @@ export type PostPublicApiKey = ApiEndpoint<{
         display_name: string;
         scopes?: ApiKeyScope[];
         allowed_ips?: string[];
+        expires_at?: string;
     };
     Success: {
         data: {
@@ -258,6 +261,7 @@ export type PostPublicApiKey = ApiEndpoint<{
             scopes: ApiKeyScope[];
             secret: string;
             allowed_ips: string[];
+            expires_at: string | null;
             created_at: string;
         };
     };

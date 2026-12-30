@@ -1,5 +1,6 @@
 import type {
     AgentSessionCreatedMetadata,
+    ApiKeyCreatedMetadata,
     ApiKeyUpdatedMetadata,
     AppAuthLoginMetadata,
     AuditTrailFiltersMetadata,
@@ -79,7 +80,7 @@ interface AuditEventTable {
         credentials_read: never;
     };
     api_key: {
-        created: ApiKeyUpdatedMetadata;
+        created: ApiKeyCreatedMetadata;
         updated: ApiKeyUpdatedMetadata;
         deleted: never;
         credentials_read: never;

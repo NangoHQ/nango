@@ -257,9 +257,51 @@ describe('Public environment API key management', () => {
                 scopes: ['environment:*'],
                 secret: expect.any(String),
                 allowed_ips: [],
+                expires_at: null,
                 created_at: expect.any(String)
             });
             expect(res.json.data.uuid).toBeUUID();
+        });
+
+        it('should create an environment API key that expires', async () => {
+            const { account, env } = await seedAccount();
+            const accountKey = await createAccountKey(account.id, ['account:environments:api_keys:create']);
+            const expiresAt = new Date(Date.now() + 60 * 60 * 1000).toISOString();
+
+            const res = await api.fetch('/environments/:environmentUuid/api-keys', {
+                method: 'POST',
+                token: accountKey.secret,
+                params: { environmentUuid: env.uuid },
+                body: { display_name: 'temporary', expires_at: expiresAt }
+            });
+
+            expect(res.res.status).toBe(200);
+            isSuccess(res.json);
+            expect(res.json.data.expires_at).toBe(expiresAt);
+            expect((await findEnvironmentKey(account.id, env.id, res.json.data.uuid))?.expires_at?.toISOString()).toBe(expiresAt);
+        });
+
+        it('should reject an expiry that is not a UTC timestamp in the future', async () => {
+            const { account, env } = await seedAccount();
+            const accountKey = await createAccountKey(account.id, ['account:environments:api_keys:create']);
+
+            for (const expiresAt of [new Date(Date.now() - 1000).toISOString(), '2099-02-30T00:00:00Z', '2099-01-01', 'tomorrow', '', null]) {
+                const res = await api.fetch('/environments/:environmentUuid/api-keys', {
+                    method: 'POST',
+                    token: accountKey.secret,
+                    params: { environmentUuid: env.uuid },
+                    body: { display_name: 'temporary', expires_at: expiresAt as string }
+                });
+
+                expect(res.res.status, String(expiresAt)).toBe(400);
+                isError(res.json);
+                expect(res.json.error.code).toBe('invalid_body');
+            }
+            expect(
+                (
+                    await customerKeyService.search(db.knex, { type: 'environment', environmentId: env.id, accountId: account.id, displayName: 'temporary' })
+                ).unwrap()
+            ).toEqual([]);
         });
 
         it('should create an environment API key with an IP allowlist when the plan has the feature', async () => {

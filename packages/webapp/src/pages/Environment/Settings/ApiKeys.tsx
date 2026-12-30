@@ -33,14 +33,14 @@ import { useApiKeys, useCreateApiKey, useDeleteApiKey, useUpdateApiKey } from '.
 import { useEnvironment } from '../../../hooks/useEnvironment';
 import { useToast } from '../../../hooks/useToast';
 import { useStore } from '../../../store';
-import { getApiKeyExpiry } from './api-key-expiry';
+import { EXPIRY_CHOICES, getApiKeyExpiry, getChosenExpiry } from './api-key-expiry';
 import { countSelectedScopes, ScopesPicker } from './components/ScopesPicker';
 import { SettingsCard, SettingsCardSkeleton, SettingsRow } from './components/SettingsCard';
 import { renameLegacyScopes } from './scope-logic';
 import { apiErrorMessage, secretKeyEnvVar, settingsPath } from './utils';
 
 import type { ApiKeyListItem } from '../../../hooks/useApiKeys';
-import type { ApiKeyExpiry } from './api-key-expiry';
+import type { ApiKeyExpiry, ExpiryChoice } from './api-key-expiry';
 
 const FULL_ACCESS = 'environment:*';
 
@@ -316,17 +316,26 @@ const CreateKeyPage: React.FC<{ env: string; onBack: () => void; onCreated: (key
     const [scopes, setScopes] = useState<string[]>([FULL_ACCESS]);
     const [allowedIpRows, setAllowedIpRows] = useState<string[]>([]);
     const allowedIps = useAllowedIps(allowedIpRows);
+    const [expiryChoice, setExpiryChoice] = useState<ExpiryChoice>('never');
+    const [expiryDate, setExpiryDate] = useState('');
     const [touched, setTouched] = useState(false);
     const { mutateAsync: createApiKey, isPending } = useCreateApiKey(env);
     const { toast } = useToast();
 
     const nameError = touched && !name.trim() ? 'Give the key a name.' : null;
+    const expiry = getChosenExpiry(expiryChoice, expiryDate);
+    const expiryError = touched ? expiry.error : null;
 
     const onCreate = async () => {
         setTouched(true);
-        if (!name.trim() || scopes.length === 0 || allowedIps.error) return;
+        if (!name.trim() || scopes.length === 0 || allowedIps.error || expiry.error) return;
         try {
-            const res = await createApiKey({ display_name: name.trim(), scopes, ...(allowedIps.changed && { allowed_ips: allowedIps.entries }) });
+            const res = await createApiKey({
+                display_name: name.trim(),
+                scopes,
+                ...(allowedIps.changed && { allowed_ips: allowedIps.entries }),
+                ...(expiry.expiresAt && { expires_at: expiry.expiresAt })
+            });
             onCreated(res.data);
         } catch (err) {
             toast({ title: apiErrorMessage(err, 'Failed to create API key'), variant: 'error' });
@@ -367,6 +376,34 @@ const CreateKeyPage: React.FC<{ env: string; onBack: () => void; onCreated: (key
                 <AccessFields scopes={scopes} onChange={setScopes} readOnly={false} showEmptyError={touched} />
                 <SettingsRow label="Allowed IP addresses" description="With no addresses, the key can be used from anywhere." htmlFor="key-allowed-ips">
                     <AllowedIpsInput id="key-allowed-ips" rows={allowedIpRows} onChange={setAllowedIpRows} allowedIps={allowedIps} />
+                </SettingsRow>
+                <SettingsRow label="Expiration" description="The key stops working after this date. This can't be changed later." htmlFor="key-expiry">
+                    <Field data-invalid={!!expiryError}>
+                        <div className="flex flex-col gap-2">
+                            <Select value={expiryChoice} onValueChange={(value) => setExpiryChoice(value as ExpiryChoice)}>
+                                <SelectTrigger id="key-expiry" aria-label="Expiration" className="h-8 w-full">
+                                    <SelectValue />
+                                </SelectTrigger>
+                                <SelectContent>
+                                    {EXPIRY_CHOICES.map(({ value, label }) => (
+                                        <SelectItem key={value} value={value}>
+                                            {label}
+                                        </SelectItem>
+                                    ))}
+                                </SelectContent>
+                            </Select>
+                            {expiryChoice === 'custom' && (
+                                <Input
+                                    type="date"
+                                    value={expiryDate}
+                                    onChange={(e) => setExpiryDate(e.target.value)}
+                                    aria-label="Expiration date"
+                                    aria-invalid={!!expiryError}
+                                />
+                            )}
+                        </div>
+                        {expiryError && <FieldError>{expiryError}</FieldError>}
+                    </Field>
                 </SettingsRow>
             </SettingsCard>
         </div>

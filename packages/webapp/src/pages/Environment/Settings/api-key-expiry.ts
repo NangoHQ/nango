@@ -20,3 +20,26 @@ export function getApiKeyExpiry(expiresAt: string | null, now: number = Date.now
     if (msLeft <= 0) return { status: 'expired' };
     return { status: msLeft < EXPIRING_SOON_MS ? 'expiring_soon' : 'active', timeLeft: formatTimeLeft(msLeft) };
 }
+
+export const EXPIRY_CHOICES = [
+    { value: 'never', label: 'Never' },
+    { value: '30', label: '30 days' },
+    { value: '90', label: '90 days' },
+    { value: '365', label: '1 year' },
+    { value: 'custom', label: 'Custom date' }
+] as const;
+
+export type ExpiryChoice = (typeof EXPIRY_CHOICES)[number]['value'];
+
+export type ChosenExpiry = { expiresAt: string | null; error: null } | { expiresAt: null; error: string };
+
+/** A custom date expires the key at the end of that day in the browser's timezone. */
+export function getChosenExpiry(choice: ExpiryChoice, customDate: string, now: number = Date.now()): ChosenExpiry {
+    if (choice === 'never') return { expiresAt: null, error: null };
+    if (choice !== 'custom') return { expiresAt: new Date(now + Number(choice) * DAY_MS).toISOString(), error: null };
+
+    const endOfDay = new Date(`${customDate}T23:59:59`).getTime();
+    if (Number.isNaN(endOfDay)) return { expiresAt: null, error: 'Pick a date.' };
+    if (endOfDay <= now) return { expiresAt: null, error: 'Pick a date in the future.' };
+    return { expiresAt: new Date(endOfDay).toISOString(), error: null };
+}

@@ -25,7 +25,8 @@ export async function handleCreateApiKey({
     environmentId,
     displayName,
     scopes,
-    allowedIps
+    allowedIps,
+    expiresAt
 }: {
     res: PostApiKeyResponse;
     accountId: number;
@@ -33,13 +34,15 @@ export async function handleCreateApiKey({
     displayName: string;
     scopes?: ApiKeyScope[] | undefined;
     allowedIps?: string[] | undefined;
+    expiresAt?: string | undefined;
 }): Promise<boolean> {
     const result = await customerKeyService.createApiKey(db.knex, {
         accountId,
         environmentId,
         displayName,
         scopes: scopes ?? ['environment:*'],
-        allowedIps
+        allowedIps,
+        ...(expiresAt && { expiresAt: new Date(expiresAt) })
     });
 
     if (result.isErr()) {
@@ -56,6 +59,7 @@ export async function handleCreateApiKey({
             scopes: (key.scopes ?? []) as ApiKeyScope[],
             secret: key.secret,
             allowed_ips: key.allowed_ips,
+            expires_at: key.expires_at ? key.expires_at.toISOString() : null,
             created_at: key.created_at.toISOString()
         }
     });
