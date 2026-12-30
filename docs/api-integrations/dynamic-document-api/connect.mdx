@@ -1,0 +1,32 @@
+---
+title: 'Dynamic Document API - How do I link my account?'
+sidebarTitle: 'Dynamic Document API'
+---
+
+## Overview
+
+To authenticate with Dynamic Document API, you need:
+
+1. **API Key** - a test or live API key of your Dynamic Document API workspace.
+
+This guide shows you how to create it.
+
+### Prerequisites
+
+- A Dynamic Document API account. The [free plan](https://dynamicdocumentapi.com/pricing/) needs no card.
+
+### Step 1: Create an API key
+
+1. Sign in to the [Dynamic Document API dashboard](https://app.dynamicdocumentapi.com).
+2. Open **API keys** and create a new key.
+3. Choose the mode. A **test** key renders for free with a watermark, a **live** key creates final documents.
+4. Choose the scopes. The **Render only** preset is enough to create documents and read renders and templates. The key needs at least the `templates:read` scope, because Nango checks it by listing templates.
+5. Copy the key. It is shown only once.
+
+### Step 2: Enter your API key in the Connect UI
+
+1. Open the form where you need to authenticate with Dynamic Document API.
+2. Enter your **API Key** in the designated field.
+3. Click **Connect**. Nango checks the key with Dynamic Document API and rejects it if it is wrong.
+
+You are now connected to Dynamic Document API.

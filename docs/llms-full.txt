@@ -16537,6 +16537,7 @@ Use these slugs to construct provider-specific docs URLs only when needed.
 | `dualentry-mcp` | Dualentry (MCP) | MCP_OAUTH2 | [docs](https://nango.dev/docs/api-integrations/dualentry-mcp.md) |  |  | mcp |
 | `dungeon-fighter-online` | Dungeon Fighter Online | API_KEY | [docs](https://nango.dev/docs/api-integrations/dungeon-fighter-online.md) | [connect](https://nango.dev/docs/api-integrations/dungeon-fighter-online/connect.md) |  | gaming |
 | `dutify` | Dutify | API_KEY | [docs](https://nango.dev/docs/api-integrations/dutify.md) | [connect](https://nango.dev/docs/api-integrations/dutify/connect.md) |  | productivity |
+| `dynamic-document-api` | Dynamic Document API | API_KEY | [docs](https://nango.dev/docs/api-integrations/dynamic-document-api.md) | [connect](https://nango.dev/docs/api-integrations/dynamic-document-api/connect.md) |  | productivity, dev-tools |
 | `dynamic-mockups` | Dynamic Mockups | API_KEY | [docs](https://nango.dev/docs/api-integrations/dynamic-mockups.md) | [connect](https://nango.dev/docs/api-integrations/dynamic-mockups/connect.md) |  | design |
 | `dynapictures` | DynaPictures | API_KEY | [docs](https://nango.dev/docs/api-integrations/dynapictures.md) | [connect](https://nango.dev/docs/api-integrations/dynapictures/connect.md) |  | design, marketing |
 | `dynatrace` | Dynatrace | API_KEY | [docs](https://nango.dev/docs/api-integrations/dynatrace.md) | [connect](https://nango.dev/docs/api-integrations/dynatrace/connect.md) |  | analytics, dev-tools |
