@@ -17547,6 +17547,7 @@ Use these slugs to construct provider-specific docs URLs only when needed.
 | `snipe-it` | Snipe-IT | API_KEY | [docs](https://nango.dev/docs/api-integrations/snipe-it.md) | [connect](https://nango.dev/docs/api-integrations/snipe-it/connect.md) |  | productivity, other |
 | `snowflake` | Snowflake | OAUTH2 | [docs](https://nango.dev/docs/api-integrations/snowflake.md) | [connect](https://nango.dev/docs/api-integrations/snowflake/connect.md) | [setup](https://nango.dev/docs/api-integrations/snowflake/how-to-register-your-own-snowflake-api-oauth-app.md) | dev-tools |
 | `snowflake-jwt` | Snowflake (JWT) | JWT | [docs](https://nango.dev/docs/api-integrations/snowflake-jwt.md) | [connect](https://nango.dev/docs/api-integrations/snowflake-jwt/connect.md) |  | dev-tools |
+| `social-scraper` | Social Scraper | API_KEY | [docs](https://nango.dev/docs/api-integrations/social-scraper.md) | [connect](https://nango.dev/docs/api-integrations/social-scraper/connect.md) |  | social, analytics |
 | `sociality-mcp` | Sociality (MCP) | MCP_OAUTH2 | [docs](https://nango.dev/docs/api-integrations/sociality-mcp.md) |  |  | marketing, mcp |
 | `socialtap` | SocialTap | API_KEY | [docs](https://nango.dev/docs/api-integrations/socialtap.md) | [connect](https://nango.dev/docs/api-integrations/socialtap/connect.md) |  | analytics, social |
 | `sophos-central` | Sophos Central | OAUTH2_CC | [docs](https://nango.dev/docs/api-integrations/sophos-central.md) | [connect](https://nango.dev/docs/api-integrations/sophos-central/connect.md) |  | dev-tools |

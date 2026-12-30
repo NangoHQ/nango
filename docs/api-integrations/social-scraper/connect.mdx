@@ -1,0 +1,41 @@
+---
+title: 'Social Scraper - How do I link my account?'
+sidebarTitle: 'Social Scraper'
+---
+
+## Overview
+
+To authenticate with Social Scraper, you need:
+
+1. **API Key** — a key from the API keys page of your Social Scraper dashboard.
+
+This guide will show you how to create one.
+
+### Prerequisites
+
+- A Social Scraper account. [Sign up](https://socialscraper.ai/signup). A new account gets 100 free credits, with no card needed.
+
+### Step 1: Create an API key
+
+1. Sign in to the [Social Scraper dashboard](https://socialscraper.ai/dashboard).
+2. In the sidebar, open **API keys** and click **New key**.
+
+<img src="/api-integrations/social-scraper/api_keys_page.png" alt="Social Scraper API keys page with the New key button"/>
+
+3. Enter a name (for example, `Nango`), keep **Read** checked (add **Alerts** only if your integration manages alerts), optionally set a credit limit, and click **Make the key**.
+
+<img src="/api-integrations/social-scraper/create_key_dialog.png" alt="Social Scraper New key dialog with the name, permissions and credit limit fields" style={{maxWidth: "450px" }}/>
+
+4. Copy the API key, which starts with `ssk_`. The whole key is shown only once.
+
+<img src="/api-integrations/social-scraper/key_created.png" alt="Social Scraper API keys page showing the new key to copy, shown only once"/>
+
+### Step 2: Enter your API key in the Connect UI
+
+1. Open the form where you need to authenticate with Social Scraper.
+2. Paste the key you copied in Step 1 into the **API Key** field.
+3. Submit the form. Nango checks the key with one free request to your account before saving the connection, and rejects an unknown or revoked key.
+
+<img src="/api-integrations/social-scraper/form.png" alt="Social Scraper Connect UI form with the API Key field" style={{maxWidth: "450px" }}/>
+
+You are now connected to Social Scraper.
