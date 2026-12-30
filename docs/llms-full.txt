@@ -17023,6 +17023,7 @@ Use these slugs to construct provider-specific docs URLs only when needed.
 | `looker-oauth` | Looker (OAuth) | OAUTH2 | [docs](https://nango.dev/docs/api-integrations/looker-oauth.md) | [connect](https://nango.dev/docs/api-integrations/looker-oauth/connect.md) | [setup](https://nango.dev/docs/api-integrations/looker-oauth/how-to-register-your-own-looker-oauth-app.md) | analytics |
 | `loom-scim` | Loom (SCIM) | API_KEY | [docs](https://nango.dev/docs/api-integrations/loom-scim.md) | [connect](https://nango.dev/docs/api-integrations/loom-scim/connect.md) |  | other |
 | `loop-returns` | Loop Returns | API_KEY | [docs](https://nango.dev/docs/api-integrations/loop-returns.md) | [connect](https://nango.dev/docs/api-integrations/loop-returns/connect.md) |  | e-commerce |
+| `loopling` | loopling | API_KEY | [docs](https://nango.dev/docs/api-integrations/loopling.md) | [connect](https://nango.dev/docs/api-integrations/loopling/connect.md) |  | video, dev-tools |
 | `loops-so` | Loops.so | API_KEY | [docs](https://nango.dev/docs/api-integrations/loops-so.md) |  |  | marketing, communication |
 | `lovable-mcp` | Lovable (MCP) | MCP_OAUTH2 | [docs](https://nango.dev/docs/api-integrations/lovable-mcp.md) |  |  | dev-tools, mcp |
 | `loyaltylion` | LoyaltyLion | OAUTH2 | [docs](https://nango.dev/docs/api-integrations/loyaltylion.md) |  | [setup](https://nango.dev/docs/api-integrations/loyaltylion/how-to-register-your-own-loyaltylion-oauth-app.md) | e-commerce, marketing |

@@ -29979,6 +29979,34 @@ loom-scim:
             secret: true
             doc_section: '#step-3-retrieve-your-loom-scim-api-key'
 
+loopling:
+    display_name: loopling
+    categories:
+        - video
+        - dev-tools
+    auth_mode: API_KEY
+    proxy:
+        base_url: https://loopling.ai
+        headers:
+            authorization: Bearer ${apiKey}
+        retry:
+            after:
+                - 'retry-after'
+        verification:
+            method: GET
+            endpoints:
+                - /v1/me
+    docs: https://nango.dev/docs/api-integrations/loopling
+    docs_connect: https://nango.dev/docs/api-integrations/loopling/connect
+    credentials:
+        apiKey:
+            type: string
+            title: API Key
+            description: Your loopling API key.
+            pattern: '^lpl_[A-Za-z0-9_-]{43}$'
+            example: lpl_h8Wc***********************************T5vN
+            doc_section: '#step-1-create-an-api-key'
+
 loops-so:
     display_name: Loops.so
     categories:
