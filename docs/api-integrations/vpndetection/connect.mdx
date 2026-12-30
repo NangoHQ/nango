@@ -1,0 +1,45 @@
+---
+title: 'VPNDetection - How do I link my account?'
+sidebarTitle: 'VPNDetection'
+---
+
+## Overview
+
+To authenticate with VPNDetection, you need:
+
+1. **API Key** — a key from **API** > **Keys** in the VPNDetection console.
+
+This guide will show you how to create one.
+
+### Prerequisites
+
+- A VPNDetection account. If you don't have one, you can [sign up for free](https://app.vpndetection.io/auth/signup?utm_source=github&utm_medium=referral&utm_campaign=integration-nango), without a card.
+
+### Step 1: Create an API key
+
+1. Log in to the [VPNDetection console](https://app.vpndetection.io?utm_source=github&utm_medium=referral&utm_campaign=integration-nango).
+2. In the sidebar, open **API**, stay on the **Keys** tab and click **New API key**.
+
+<img src="/api-integrations/vpndetection/api_keys_page.png" alt="API keys page of the VPNDetection console, with the New API key button"/>
+
+3. Give the key a name you'll recognize later, for example `nango`. Under **Permissions**, leave **IP lookup** ticked. Leave **Allowed source addresses** empty, then click **Create key**.
+
+<img src="/api-integrations/vpndetection/create_api_key_dialog.png" alt="New API key dialog with a name, the IP lookup permission ticked and the Create key button"/>
+
+4. Click the copy button next to your new key, then click **Done**. If you need the key again, open its menu on the same page and choose **Show key**.
+
+<img src="/api-integrations/vpndetection/api_key_created.png" alt="Dialog with the new VPNDetection API key and its copy button"/>
+
+<Tip>
+Your account already has a key named **Default**, made when you signed up. You can copy that one instead.
+</Tip>
+
+### Step 2: Enter your API key in the Connect UI
+
+1. Open the form where you need to authenticate with VPNDetection.
+2. Paste the key from Step 1 into the **API Key** field.
+3. Submit the form, and you should be successfully authenticated.
+
+<img src="/api-integrations/vpndetection/form.png" alt="VPNDetection form in the Connect UI, with the API Key field" style={{maxWidth: "450px" }}/>
+
+You are now connected to VPNDetection.
