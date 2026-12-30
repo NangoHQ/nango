@@ -13,7 +13,7 @@ Connect to the Canva MCP server with Nango and call MCP tools in minutes. Canva'
         Follow [How to register your own Canva Connect MCP OAuth app](/api-integrations/canva-connect-mcp/how-to-register-your-own-canva-connect-mcp-oauth-app) to get a client ID and client secret.
     </Step>
     <Step id="create-integration" title="Create the integration">
-        In Nango ([free signup](https://app.nango.dev)), go to the _Integrations_ tab -> _Configure New Integration_ -> _Canva Connect (MCP)_, then enter your client ID and client secret. Add the scopes your tools need to _Scopes_ before you authorize, at least one (for example `profile:read`): Canva refuses a sign-in with no scopes.
+        In Nango ([free signup](https://app.nango.dev)), go to the _Integrations_ tab -> _Configure New Integration_ -> _Canva Connect (MCP)_, then enter your client ID and client secret. Nango requests `profile:read` by default. If you enter your own _Scopes_, include `profile:read` along with the ones your tools need (for example `design:meta:read` to search designs).
     </Step>
     <Step id="authorize-canva" title="Authorize Canva">
         Go to the _Connections_ tab -> _Add Test Connection_ -> _Authorize_, then log in to Canva. Later, you'll let your users do the same directly from your app.
@@ -92,7 +92,7 @@ Connect to the Canva MCP server with Nango and call MCP tools in minutes. Canva'
 
 ## 📚 Canva Connect (MCP) guides
 
-Canva's MCP OAuth server does not let Nango register its own client, so you create an app in the Canva Developer Portal, turn on Canva MCP and enter its client ID and client secret in the Nango integration. Nango requests no scopes by default. Add the scopes your tools need in the integration settings, for example `design:meta:read` (search designs), `design:content:read`, `folder:read`, `asset:read` or `brandkit:read`, and the write scopes for tools that create or edit content: `design:content:write`, `folder:write`, `brandtemplate:content:write`, `comment:write`, `asset:write` and `help:answers:write`.
+Canva's MCP OAuth server does not let Nango register its own client, so you create an app in the Canva Developer Portal, turn on Canva MCP and enter its client ID and client secret in the Nango integration. Nango requests `profile:read` by default if you create the integration without scopes. If you set your own scopes, keep `profile:read` and add the ones your tools need in the integration settings, for example `design:meta:read` (search designs), `design:content:read`, `folder:read`, `asset:read` or `brandkit:read`, and the write scopes for tools that create or edit content: `design:content:write`, `folder:write`, `brandtemplate:content:write`, `comment:write`, `asset:write` and `help:answers:write`.
 
 Every user signs in with their own Canva account, and the operations available to them match their own access in Canva: there is no service account. Canva's AI Connector is available for all Canva accounts, including Canva Free and Canva Education. Design resizing, autofill, brand kits and brand templates need Canva Pro or above.
 
@@ -103,7 +103,8 @@ Official resources: [Canva MCP server](https://www.canva.dev/docs/apps/mcp/), [A
 
 ## API gotchas
 
-- Add at least one scope to the integration's scopes before users connect (for example `profile:read`). Canva refuses a sign-in that requests no scopes with `invalid_scope` ("Requested scopes are not allowed for this client").
+- `profile:read` is required. Nango requests it by default, but entering your own scopes replaces the default. Without it, sign-in succeeds but the MCP server returns `500` with `internal_error` ("Unknown error occurred"). After adding it, create a new connection: existing connections keep the scopes they were authorized with.
+- Canva refuses a sign-in that requests no scopes with `invalid_scope` ("Requested scopes are not allowed for this client").
 - This connection reaches only the Canva MCP server. To call Canva's Connect REST API, use the `canva` integration.
 
 ---
