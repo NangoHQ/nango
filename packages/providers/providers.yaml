@@ -45280,6 +45280,34 @@ smartsheet-resource-management:
             example: kR7d****************9fQx
             doc_section: '#step-2-copy-your-api-token'
 
+social-scraper:
+    display_name: Social Scraper
+    categories:
+        - social
+        - analytics
+    auth_mode: API_KEY
+    proxy:
+        base_url: https://api.socialscraper.ai
+        headers:
+            x-api-key: ${apiKey}
+        retry:
+            after:
+                - 'retry-after'
+        verification:
+            method: GET
+            endpoints:
+                - /v1/usage
+    docs: https://nango.dev/docs/api-integrations/social-scraper
+    docs_connect: https://nango.dev/docs/api-integrations/social-scraper/connect
+    credentials:
+        apiKey:
+            type: string
+            title: API Key
+            description: Your Social Scraper API key
+            pattern: '^ssk_[a-z2-7]{12}_[A-Za-z0-9]{43}$'
+            example: ssk_abcd2345efgh_Hq3v****************T8wn
+            doc_section: '#step-1-create-an-api-key'
+
 sociality-mcp:
     display_name: Sociality (MCP)
     categories:

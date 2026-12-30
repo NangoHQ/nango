@@ -2410,6 +2410,7 @@
               "api-integrations/snipe-it",
               "api-integrations/snowflake",
               "api-integrations/snowflake-jwt",
+              "api-integrations/social-scraper",
               "api-integrations/sociality-mcp",
               "api-integrations/socialtap",
               "api-integrations/sophos-central",
