@@ -1,0 +1,35 @@
+---
+title: 'How to register your own Crossly OAuth app'
+sidebarTitle: 'Crossly setup'
+description: 'Register an OAuth app in Crossly and configure its credentials in Nango'
+---
+
+This guide shows you how to register an OAuth app in Crossly to obtain your OAuth credentials (client ID & secret). These are required to let your users grant your app access to their Crossly store.
+
+<Steps>
+    <Step id="create-account" title="Create a Crossly account">
+        If you don't already have one, [sign up for Crossly](https://crossly.net/register). Every OAuth app belongs to one of your stores.
+    </Step>
+    <Step id="create-app" title="Register a new OAuth app">
+        In Crossly, go to **Settings** -> **API & developers** -> **Your OAuth apps** and select **New app**. Enter a name, and optionally a description, homepage URL and logo URL.
+    </Step>
+    <Step id="redirect-uri" title="Add the redirect URI">
+        Add `https://api.nango.dev/oauth/callback` as a redirect URI. Crossly matches redirect URIs exactly (no wildcards, no trailing-slash forgiveness).
+
+        For other Nango deployments, use the callback URL configured in your Nango environment.
+    </Step>
+    <Step id="scopes" title="Choose the scopes">
+        Select the scopes your app may request, for example `listings:read`, `listings:write`, `inventory:read`, `orders:read` or `analytics:read`. This list is the app's ceiling; Nango can request any subset of it. Include `openid` and `offline_access`, which Nango requests by default.
+    </Step>
+    <Step id="obtain-credentials" title="Copy the client ID and secret">
+        Keep the app confidential (the default) and create it. Copy the **Client ID** and the **Client secret**; the secret is shown only once (you can rotate it later on the app card).
+    </Step>
+    <Step id="configure-integration" title="Enter the credentials in Nango">
+        In your **Crossly** integration in Nango, enter the client ID, client secret and the scopes you want to request (space-separated scopes from the app's list).
+    </Step>
+    <Step id="start-building-integration" title="Start building your integration">
+        Follow the [_Quickstart_](/getting-started/quickstart) to build your integration.
+    </Step>
+</Steps>
+
+Apps can also be registered over the API with `POST /v1/developer/apps`. See the Crossly [developer apps API reference](https://crossly.net/docs/ref-developer-apps).

@@ -1,0 +1,31 @@
+---
+title: 'Crossly (Personal Access Token) - How do I link my account?'
+sidebarTitle: 'Crossly (Personal Access Token)'
+---
+
+## Overview
+
+To authenticate with Crossly, you need:
+
+1. **Personal Access Token** — a Crossly personal access token.
+
+This guide will show you how to get it.
+
+### Prerequisites
+
+- A Crossly account. [Sign up](https://crossly.net/register) if you don't have one.
+
+### Step 1: Create a personal access token
+
+1. Sign in to [Crossly](https://crossly.net/login).
+2. Go to **Settings** -> **API & developers** -> **Personal Access Tokens** and select **New token** (or open [crossly.net/settings/api/tokens/new](https://crossly.net/settings/api/tokens/new)).
+3. Enter a name, choose an expiry, and select only the scopes the app needs (for example `listings:read`, `inventory:read`, `orders:read`).
+4. Create the token and copy it. It is shown only once. Tokens for live stores start with `crossly_pat_live_`; sandbox tokens start with `crossly_pat_test_` and don't work against live stores (this integration calls `https://crossly.net`).
+
+### Step 2: Enter your token in the Connect UI
+
+1. Open the form where you need to authenticate with Crossly.
+2. Enter your token in the **Personal Access Token** field.
+3. Submit the form, and you should be successfully authenticated.
+
+You are now connected to Crossly. You can revoke the token at any time on the same settings page.
