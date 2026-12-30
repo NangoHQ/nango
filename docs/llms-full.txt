@@ -16199,6 +16199,7 @@ Use these slugs to construct provider-specific docs URLs only when needed.
 | `blackbaud-basic` | Blackbaud (Basic Auth) | BASIC | [docs](https://nango.dev/docs/api-integrations/blackbaud-basic.md) | [connect](https://nango.dev/docs/api-integrations/blackbaud-basic/connect.md) |  | crm |
 | `blandai` | BlandAI | API_KEY | [docs](https://nango.dev/docs/api-integrations/blandai.md) |  |  | support |
 | `blazemeter` | BlazeMeter | BASIC | [docs](https://nango.dev/docs/api-integrations/blazemeter.md) | [connect](https://nango.dev/docs/api-integrations/blazemeter/connect.md) |  | dev-tools |
+| `blindpay` | BlindPay | API_KEY | [docs](https://nango.dev/docs/api-integrations/blindpay.md) | [connect](https://nango.dev/docs/api-integrations/blindpay/connect.md) |  | payment |
 | `bling` | Bling | OAUTH2 | [docs](https://nango.dev/docs/api-integrations/bling.md) |  | [setup](https://nango.dev/docs/api-integrations/bling/how-to-register-your-own-bling-oauth-app.md) | erp |
 | `bliro` | Bliro | OAUTH2_CC | [docs](https://nango.dev/docs/api-integrations/bliro.md) | [connect](https://nango.dev/docs/api-integrations/bliro/connect.md) |  | communication |
 | `blooio` | Blooio | API_KEY | [docs](https://nango.dev/docs/api-integrations/blooio.md) | [connect](https://nango.dev/docs/api-integrations/blooio/connect.md) |  | communication |
