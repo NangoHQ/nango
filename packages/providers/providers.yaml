@@ -2827,6 +2827,30 @@ all-images-ai:
             pattern: '^[A-Za-z0-9-]+$'
             doc_section: '#step-1-generate-an-api-key'
 
+allratestoday:
+    display_name: AllRatesToday
+    categories:
+        - other
+    auth_mode: API_KEY
+    proxy:
+        base_url: https://allratestoday.com
+        headers:
+            authorization: Bearer ${apiKey}
+        verification:
+            method: GET
+            endpoints:
+                - /api/v1/usage
+    docs: https://nango.dev/docs/api-integrations/allratestoday
+    docs_connect: https://nango.dev/docs/api-integrations/allratestoday/connect
+    credentials:
+        apiKey:
+            type: string
+            title: API Key
+            description: The API key from your AllRatesToday dashboard.
+            pattern: '^art_[a-z]+_[A-Za-z0-9]+$'
+            example: art_live_k3f9****************v2n8
+            doc_section: '#step-1-copy-your-api-key'
+
 altium-365:
     display_name: Altium 365
     categories:

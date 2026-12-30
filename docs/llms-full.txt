@@ -16045,6 +16045,7 @@ Use these slugs to construct provider-specific docs URLs only when needed.
 | `algodocs` | Algodocs | API_KEY | [docs](https://nango.dev/docs/api-integrations/algodocs.md) | [connect](https://nango.dev/docs/api-integrations/algodocs/connect.md) |  | productivity |
 | `algolia` | Algolia | API_KEY | [docs](https://nango.dev/docs/api-integrations/algolia.md) | [connect](https://nango.dev/docs/api-integrations/algolia/connect.md) |  | search |
 | `all-images-ai` | All Images AI | API_KEY | [docs](https://nango.dev/docs/api-integrations/all-images-ai.md) | [connect](https://nango.dev/docs/api-integrations/all-images-ai/connect.md) |  | design |
+| `allratestoday` | AllRatesToday | API_KEY | [docs](https://nango.dev/docs/api-integrations/allratestoday.md) | [connect](https://nango.dev/docs/api-integrations/allratestoday/connect.md) |  | other |
 | `alpha-vantage` | Alpha Vantage | API_KEY | [docs](https://nango.dev/docs/api-integrations/alpha-vantage.md) | [connect](https://nango.dev/docs/api-integrations/alpha-vantage/connect.md) |  | other |
 | `altium-365` | Altium 365 | TWO_STEP | [docs](https://nango.dev/docs/api-integrations/altium-365.md) | [connect](https://nango.dev/docs/api-integrations/altium-365/connect.md) |  | dev-tools |
 | `altoviz` | Altoviz | API_KEY | [docs](https://nango.dev/docs/api-integrations/altoviz.md) | [connect](https://nango.dev/docs/api-integrations/altoviz/connect.md) |  | invoicing, accounting |

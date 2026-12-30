@@ -903,6 +903,7 @@
               "api-integrations/algodocs",
               "api-integrations/all-images-ai",
               "api-integrations/algolia",
+              "api-integrations/allratestoday",
               "api-integrations/alpha-vantage",
               "api-integrations/altium-365",
               "api-integrations/altoviz",
