@@ -17336,6 +17336,7 @@ Use these slugs to construct provider-specific docs URLs only when needed.
 | `promptlayer` | PromptLayer | API_KEY | [docs](https://nango.dev/docs/api-integrations/promptlayer.md) | [connect](https://nango.dev/docs/api-integrations/promptlayer/connect.md) |  | dev-tools |
 | `prospeo` | Prospeo | API_KEY | [docs](https://nango.dev/docs/api-integrations/prospeo.md) | [connect](https://nango.dev/docs/api-integrations/prospeo/connect.md) |  | crm, marketing |
 | `provenexpert` | ProvenExpert | BASIC | [docs](https://nango.dev/docs/api-integrations/provenexpert.md) | [connect](https://nango.dev/docs/api-integrations/provenexpert/connect.md) |  | marketing |
+| `proweblook` | ProWebLook | API_KEY | [docs](https://nango.dev/docs/api-integrations/proweblook.md) | [connect](https://nango.dev/docs/api-integrations/proweblook/connect.md) |  | marketing |
 | `proxiedmail` | ProxiedMail | API_KEY | [docs](https://nango.dev/docs/api-integrations/proxiedmail.md) | [connect](https://nango.dev/docs/api-integrations/proxiedmail/connect.md) |  | communication |
 | `prtg-classic` | PRTG Classic | API_KEY | [docs](https://nango.dev/docs/api-integrations/prtg-classic.md) | [connect](https://nango.dev/docs/api-integrations/prtg-classic/connect.md) |  | support |
 | `publora` | Publora | API_KEY | [docs](https://nango.dev/docs/api-integrations/publora.md) | [connect](https://nango.dev/docs/api-integrations/publora/connect.md) |  | marketing, social |
