@@ -1,7 +1,7 @@
 ARG BASE_IMAGE_HASH
 
 # key.js is plain JS, so compile it once on the build platform rather than per target
-FROM --platform=$BUILDPLATFORM node:22.24.0-bookworm-slim AS key
+FROM --platform=$BUILDPLATFORM node:22.24.0-bookworm-slim@sha256:c88745c2d38bc82ba20d2bdfdb18423b1d2b8968dbcfc6dbae140044ed14b31e AS key
 
 WORKDIR /key
 

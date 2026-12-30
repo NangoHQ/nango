@@ -1,7 +1,7 @@
 # ------------------
 # Tmp image to precompile
 # ------------------
-FROM badouralix/curl-jq AS precompile
+FROM badouralix/curl-jq:latest@sha256:7f3c18b2a7d72e8f6f89d5395f171d37a83d6015b6de718e5f4c5396305981b7 AS precompile
 
 COPY tsconfig.build.json /tsconfig.build.json
 RUN jq '. | del(.references[] | select(.path == "packages/cli"))' tsconfig.build.json > tsconfig.docker.json
@@ -9,7 +9,7 @@ RUN jq '. | del(.references[] | select(.path == "packages/cli"))' tsconfig.build
 # ------------------
 # New tmp image
 # ------------------
-FROM node:22.24.0-bookworm-slim AS build
+FROM node:22.24.0-bookworm-slim@sha256:c88745c2d38bc82ba20d2bdfdb18423b1d2b8968dbcfc6dbae140044ed14b31e AS build
 
 
 # Setup the app WORKDIR
@@ -89,7 +89,7 @@ RUN true \
 
 # ---- Web ----
 # Resulting new, minimal image
-FROM node:22.24.0-bookworm-slim AS web
+FROM node:22.24.0-bookworm-slim@sha256:c88745c2d38bc82ba20d2bdfdb18423b1d2b8968dbcfc6dbae140044ed14b31e AS web
 
 # - Bash is just to be able to log inside the image and have a decent shell
 # - apt upgrade pulls Debian security updates (libgnutls30 / DSA-6281)
