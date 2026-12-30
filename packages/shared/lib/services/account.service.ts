@@ -140,6 +140,7 @@ const ENVIRONMENT_COLUMNS = [
     'pending_public_key',
     'slack_notifications',
     'is_production',
+    'proxy_base_url_override_enabled',
     'created_at',
     'updated_at',
     'deleted',

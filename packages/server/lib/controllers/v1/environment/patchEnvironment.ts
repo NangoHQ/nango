@@ -27,7 +27,9 @@ const validationBody = z
         otlp_headers: z
             .array(z.object({ name: z.string().min(1).max(256), value: z.string().min(1).max(4000) }))
             .max(100)
-            .optional()
+            .optional(),
+        // Deliberately absent from the public API, so an API key cannot turn overrides back on.
+        proxy_base_url_override_enabled: z.boolean().optional()
     })
     .strict();
 
@@ -87,6 +89,7 @@ function makeUpdateEnvironmentSettings(accountId: number, environmentUuid: strin
         ...(body.hmac_key !== undefined && { hmacKey: body.hmac_key }),
         ...(body.hmac_enabled !== undefined && { hmacEnabled: body.hmac_enabled }),
         ...(body.slack_notifications !== undefined && { slackNotifications: body.slack_notifications }),
+        ...(body.proxy_base_url_override_enabled !== undefined && { proxyBaseUrlOverrideEnabled: body.proxy_base_url_override_enabled }),
         ...((body.otlp_endpoint !== undefined || body.otlp_headers !== undefined) && {
             otlpSettings: {
                 ...(body.otlp_endpoint !== undefined && { endpoint: body.otlp_endpoint }),

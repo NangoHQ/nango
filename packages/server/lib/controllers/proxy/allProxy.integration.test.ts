@@ -2,7 +2,8 @@ import { Readable } from 'node:stream';
 
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 
-import { ProxyRequest, seeders } from '@nangohq/shared';
+import db from '@nangohq/database';
+import { environmentService, ProxyRequest, seeders } from '@nangohq/shared';
 
 import { isError, isSuccess, runServer, shouldBeProtected } from '../../utils/tests.js';
 
@@ -157,6 +158,35 @@ describe(`GET ${route}`, () => {
                 message: 'This base URL override is not allowed by server configuration.'
             }
         });
+    });
+
+    it('should only allow base-url-override on the same origin when it is disabled for the environment', async () => {
+        mockGithubUserResponse();
+        const { account, env, apiKey } = await seeders.seedAccountEnvAndUser();
+        (
+            await environmentService.updateEnvironment(db.knex, { accountId: account.id, environmentUuid: env.uuid, proxyBaseUrlOverrideEnabled: false })
+        ).unwrap();
+        const integration = await seeders.createConfigSeed(env, 'github', 'github');
+        const connection = await seeders.createConnectionSeed({ env, config_id: integration.id!, provider: 'github' });
+        const call = (baseUrlOverride: string) =>
+            api.fetch(route, {
+                method: 'GET',
+                token: apiKey.secret,
+                params: { anyPath: 'users/octocat' },
+                headers: {
+                    'connection-id': connection.connection_id,
+                    'provider-config-key': integration.unique_key,
+                    'base-url-override': baseUrlOverride
+                }
+            });
+
+        const blocked = await call('https://api.example.com');
+        expect(blocked.res.status).toBe(400);
+        isError(blocked.json);
+        expect(blocked.json.error.code).toBe('base_url_override_disabled');
+        expect(ProxyRequest.prototype.httpCall).not.toHaveBeenCalled();
+
+        isSuccess((await call('https://api.github.com')).json);
     });
 
     it.each(['/proxy?Param=IHaveNoPath', '/proxy/?Param=IHaveNoPath'])('should match proxy route for query-only path %s', async (path) => {

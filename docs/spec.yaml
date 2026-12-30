@@ -4014,7 +4014,7 @@ paths:
                   name: Base-Url-Override
                   schema:
                       type: string
-                  description: Provide an API base URL when the base API is not listed in the providers.yaml or it needs to be overridden. Optional
+                  description: Provide an API base URL when the base API is not listed in the providers.yaml or it needs to be overridden. Optional. Rejected for other origins when base URL overrides are turned off for the environment.
                 - in: header
                   name: Decompress
                   schema:
@@ -4068,7 +4068,7 @@ paths:
                   name: Base-Url-Override
                   schema:
                       type: string
-                  description: Provide an API base URL when the base API is not listed in the providers.yaml or it needs to be overridden. Optional
+                  description: Provide an API base URL when the base API is not listed in the providers.yaml or it needs to be overridden. Optional. Rejected for other origins when base URL overrides are turned off for the environment.
                 - in: header
                   name: Decompress
                   schema:
@@ -4130,7 +4130,7 @@ paths:
                   name: Base-Url-Override
                   schema:
                       type: string
-                  description: Provide an API base URL when the base API is not listed in the providers.yaml or it needs to be overridden. Optional
+                  description: Provide an API base URL when the base API is not listed in the providers.yaml or it needs to be overridden. Optional. Rejected for other origins when base URL overrides are turned off for the environment.
                 - in: header
                   name: Decompress
                   schema:
@@ -4192,7 +4192,7 @@ paths:
                   name: Base-Url-Override
                   schema:
                       type: string
-                  description: Provide an API base URL when the base API is not listed in the providers.yaml or it needs to be overridden. Optional
+                  description: Provide an API base URL when the base API is not listed in the providers.yaml or it needs to be overridden. Optional. Rejected for other origins when base URL overrides are turned off for the environment.
                 - in: header
                   name: Decompress
                   schema:
@@ -4259,7 +4259,7 @@ paths:
                   name: Base-Url-Override
                   schema:
                       type: string
-                  description: Provide an API base URL when the base API is not listed in the providers.yaml or it needs to be overridden. Optional
+                  description: Provide an API base URL when the base API is not listed in the providers.yaml or it needs to be overridden. Optional. Rejected for other origins when base URL overrides are turned off for the environment.
                 - in: header
                   name: Decompress
                   schema:
@@ -4426,7 +4426,7 @@ components:
         ProxyError:
             description: |
                 An error from Nango or from the external API.
-                Nango's errors use the `{ error: { code } }` format, for example `unknown_provider_config` (404), `connection_refresh_backoff` (424), `invalid_proxy_url` (400) or `plan_limit` (402). A 500 from Nango can have an empty body.
+                Nango's errors use the `{ error: { code } }` format, for example `unknown_provider_config` (404), `connection_refresh_backoff` (424), `invalid_proxy_url` (400), `base_url_override_disabled` (400) or `plan_limit` (402). A 500 from Nango can have an empty body.
                 Errors from the external API keep the external API's status and body.
             content:
                 application/json:

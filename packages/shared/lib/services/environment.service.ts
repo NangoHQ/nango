@@ -65,6 +65,7 @@ export type UpdateEnvironmentSettings = {
     hmacEnabled?: boolean;
     slackNotifications?: boolean;
     otlpSettings?: Partial<NonNullable<DBEnvironment['otlp_settings']>> | null;
+    proxyBaseUrlOverrideEnabled?: boolean;
 };
 
 type EnvironmentWithSettings = {
@@ -313,7 +314,18 @@ class EnvironmentService {
 
     async updateEnvironment(
         trx = db.knex,
-        { accountId, environmentUuid, name, isProduction, callbackUrl, hmacKey, hmacEnabled, slackNotifications, otlpSettings }: UpdateEnvironmentSettings
+        {
+            accountId,
+            environmentUuid,
+            name,
+            isProduction,
+            callbackUrl,
+            hmacKey,
+            hmacEnabled,
+            slackNotifications,
+            otlpSettings,
+            proxyBaseUrlOverrideEnabled
+        }: UpdateEnvironmentSettings
     ): Promise<Result<DBEnvironment, UpdateEnvironmentError>> {
         try {
             const environment = await trx<DBEnvironment>(TABLE).where({ uuid: environmentUuid, account_id: accountId, deleted: false }).first();
@@ -343,6 +355,7 @@ class EnvironmentService {
                 ...(hmacKey !== undefined && { hmac_key: hmacKey }),
                 ...(hmacEnabled !== undefined && { hmac_enabled: hmacEnabled }),
                 ...(slackNotifications !== undefined && { slack_notifications: slackNotifications }),
+                ...(proxyBaseUrlOverrideEnabled !== undefined && { proxy_base_url_override_enabled: proxyBaseUrlOverrideEnabled }),
                 ...(otlpSettings !== undefined && {
                     // Merge existing and supplied otlp settings; supplied headers replace the whole set.
                     otlp_settings:

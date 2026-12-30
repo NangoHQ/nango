@@ -34,6 +34,23 @@ Only **Full Access** team members can toggle the production flag. Once an enviro
 
 By default, the `prod` environment created with your account is already marked as production.
 
+## Proxy base URL overrides
+
+[Proxy requests](/guides/auth/proxy-requests) can replace an integration's base URL with the `Base-Url-Override` header or the `baseUrlOverride` SDK option. If you don't need to reach other hosts, turn this off for an environment:
+
+1. Open **Environment Settings** > **General**
+2. Turn off **Proxy base URL override**
+
+Proxy requests that override the base URL with another host then fail with a `400` status and the `base_url_override_disabled` error code. This applies to the proxy API and the backend SDKs. The [`proxy_request`](/reference/backend/management-mcp) tool of the Nango MCP server returns a tool error with the same explanation, but no code.
+
+- Overrides with the same origin as the integration's own base URL keep working, so link pagination is not affected.
+- Base URLs configured on an integration, or on an AWS connection, keep working.
+- Deployed functions can still use `baseUrlOverride`. A function that overrides the base URL with another host fails in `nango dryrun`, because dry runs send requests through the proxy API.
+
+The setting is on by default, including for new environments. It can only be changed from the dashboard, not with an API key.
+
+On self-hosted instances, [`NANGO_PROXY_BASE_URL_OVERRIDE_ENABLED=false`](/guides/platform/self-hosting/self-managed) takes precedence. It rejects every override in all environments, including those on the same origin and in deployed functions.
+
 ## Engineering collaboration
 
 Use a **shared non-production environment** (usually `dev`) for day-to-day engineering work. The team shares integrations and the baseline function set. For local webhook testing, each engineer creates their own connections with a webhook URL override (see below).

@@ -54,6 +54,8 @@ export interface DBEnvironment extends TimestampsAndDeletedCorrect {
     webhook_receive_url: string | null;
     otlp_settings: { endpoint: string; headers: Record<string, string> } | null;
     is_production: boolean;
+    /** When false, proxy requests cannot use a base URL override to reach a host other than the integration's own. */
+    proxy_base_url_override_enabled: boolean;
 }
 
 /** A DBEnvironment with the secret columns omitted. Task-token requests never load them. */

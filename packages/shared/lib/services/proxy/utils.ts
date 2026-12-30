@@ -421,6 +421,40 @@ export function enforceProxyOutboundUrlPolicy({
     }
 }
 
+/**
+ * For environments that turned base URL overrides off. Only an override passed with the request is checked, so an
+ * integration's custom base URL and an AWS connection's `base_url` keep working. An override on the integration's own
+ * origin is allowed, because link pagination passes the origin of each next link.
+ */
+export function enforceSameOriginBaseUrlOverride({
+    absoluteUrl,
+    proxyConfig,
+    connection
+}: {
+    absoluteUrl: string;
+    proxyConfig: ApplicationConstructedProxyConfiguration;
+    connection: ConnectionForProxy;
+}): void {
+    if (!proxyConfig.baseUrlOverride) {
+        return;
+    }
+
+    const { params: _params, ...config } = proxyConfig;
+    let defaultOrigin: string | undefined;
+    try {
+        defaultOrigin = new URL(buildProxyURL({ config: { ...config, endpoint: '', baseUrlOverride: undefined }, connection })).origin;
+    } catch {
+        // The integration has no usable base URL of its own, so there is no origin the override could match.
+    }
+
+    if (!defaultOrigin || new URL(absoluteUrl).origin !== defaultOrigin) {
+        throw new ProxyError(
+            'base_url_override_disabled',
+            "Base URL override is disabled for this environment. Requests can only be sent to the integration's own base URL. You can change this in the environment settings."
+        );
+    }
+}
+
 // Zoho hosts follow <service>.zoho.<extension>, but Canada's are <service>.zohocloud.ca
 // (e.g. desk.zohocloud.ca), and <service>.zoho.ca doesn't serve the API.
 function applyProxyHostOverrides(base: string): string {

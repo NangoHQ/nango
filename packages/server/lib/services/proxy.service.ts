@@ -8,6 +8,7 @@ import {
     configService,
     connectionService,
     enforceProxyOutboundUrlPolicy,
+    enforceSameOriginBaseUrlOverride,
     errorManager,
     ErrorSourceEnum,
     findOutboundUrlError,
@@ -283,6 +284,9 @@ export class ProxyService {
                 providerName: integration.provider,
                 monitoringContext: { accountId: account.id, environmentId: environment.id, apiKey: params.apiKey, callsite: 'proxy' }
             };
+            // Undefined while a rolling deploy still serves rows without the column.
+            const crossOriginOverrideDisabled = environment.proxy_base_url_override_enabled === false;
+
             const proxyConfig = getProxyConfiguration({
                 externalConfig: {
                     endpoint: params.endpoint,
@@ -297,7 +301,7 @@ export class ProxyService {
                     retryOn: params.retryOn ?? null,
                     responseType: 'stream',
                     ...(params.forwardHeadersOnRedirect !== undefined ? { forwardHeadersOnRedirect: params.forwardHeadersOnRedirect } : {}),
-                    ...(!envs.NANGO_PROXY_BASE_URL_OVERRIDE_ENABLED || baseUrlOverrideDenylist.size > 0
+                    ...(!envs.NANGO_PROXY_BASE_URL_OVERRIDE_ENABLED || crossOriginOverrideDisabled || baseUrlOverrideDenylist.size > 0
                         ? {
                               validateProxyRequestUrl: ({ absoluteUrl, proxyConfig, connection, integrationConfig }) => {
                                   enforceProxyOutboundUrlPolicy({
@@ -308,6 +312,9 @@ export class ProxyService {
                                       overrideEnabled: envs.NANGO_PROXY_BASE_URL_OVERRIDE_ENABLED,
                                       denylist: baseUrlOverrideDenylist
                                   });
+                                  if (crossOriginOverrideDisabled) {
+                                      enforceSameOriginBaseUrlOverride({ absoluteUrl, proxyConfig, connection });
+                                  }
                               },
                               validateProxyRedirectUrl: (absoluteUrl: string) => {
                                   if (!isBaseUrlOverrideDenied(absoluteUrl, baseUrlOverrideDenylist)) {
@@ -392,7 +399,11 @@ export class ProxyService {
             });
 
             const proxyResult = await proxy.request();
-            this.publishUsage(params, connection.connection_id, logCtx.id, proxyResult.isOk());
+            // A blocked override never reaches the provider, so it doesn't count as usage.
+            const overrideBlocked = proxyResult.isErr() && proxyErrorFromErrorChain(proxyResult.error)?.code === 'base_url_override_disabled';
+            if (!overrideBlocked) {
+                this.publishUsage(params, connection.connection_id, logCtx.id, proxyResult.isOk());
+            }
 
             if (proxyResult.isOk()) {
                 const response = this.toServiceResponse({
@@ -631,6 +642,10 @@ function proxyErrorToServiceError(error: unknown): ProxyServiceError {
             status: 400,
             cause: error
         });
+    }
+
+    if (proxyError?.code === 'base_url_override_disabled') {
+        return new ProxyServiceError({ code: 'base_url_override_disabled', message: proxyError.message, status: 400, cause: error });
     }
 
     const outboundError = findOutboundUrlError(error);

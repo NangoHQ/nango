@@ -24,6 +24,7 @@ export function getTestEnvironment(data?: Partial<DBEnvironment>): DBEnvironment
         name: 'test',
         otlp_settings: null,
         is_production: false,
+        proxy_base_url_override_enabled: true,
         pending_public_key: null,
         pending_secret_key: null,
         public_key: '',

@@ -75,6 +75,20 @@ describe('PATCH /environments/:environmentUuid', () => {
             expect((await environmentService.getByIdWithoutSecrets(other.id))?.callback_url).toBe(other.callback_url);
         });
 
+        it('cannot change the proxy base URL override setting', async () => {
+            const { account, env, patch } = await seedEnvironmentKey(['environment:*']);
+            (
+                await environmentService.updateEnvironment(db.knex, {
+                    accountId: account.id,
+                    environmentUuid: env.uuid,
+                    proxyBaseUrlOverrideEnabled: false
+                })
+            ).unwrap();
+            // @ts-expect-error the field is only accepted by the dashboard endpoint
+            expect((await patch({ proxy_base_url_override_enabled: true })).res.status).toBe(400);
+            expect((await environmentService.getByIdWithoutSecrets(env.id))?.proxy_base_url_override_enabled).toBe(false);
+        });
+
         it('cannot change the production flag', async () => {
             const { env, patch } = await seedEnvironmentKey(['environment:*']);
             expect((await patch({ is_production: true })).res.status).toBe(403);

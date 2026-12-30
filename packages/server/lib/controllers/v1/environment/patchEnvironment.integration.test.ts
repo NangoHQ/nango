@@ -106,6 +106,22 @@ describe(`PATCH ${endpoint}`, () => {
         expect((await environmentService.getByIdWithoutSecrets(env.id))?.otlp_settings).toEqual(expected);
     });
 
+    it('turns proxy base URL overrides off', async () => {
+        const { env, user } = await seeders.seedAccountEnvAndUser();
+        const session = await authenticateUser(api, user);
+        const res = await api.fetch(endpoint, {
+            method: 'PATCH',
+            // @ts-expect-error query params are required
+            query: { env: env.name },
+            session,
+            body: { proxy_base_url_override_enabled: false }
+        });
+        expect(res.res.status).toBe(200);
+        isSuccess(res.json);
+        expect(res.json.data.proxy_base_url_override_enabled).toBe(false);
+        expect((await environmentService.getByIdWithoutSecrets(env.id))?.proxy_base_url_override_enabled).toBe(false);
+    });
+
     it('updates HMAC settings through the shared service and preserves the environment response', async () => {
         const { env, user } = await seeders.seedAccountEnvAndUser();
         const session = await authenticateUser(api, user);

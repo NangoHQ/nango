@@ -18,6 +18,8 @@ export type EnvironmentRolesAvailability = 'enabled' | 'not_available';
 
 export type ApiKeyIpAllowlistAvailability = 'enabled' | 'not_available';
 
+export type ProxyBaseUrlOverrideAvailability = 'enabled' | 'disabled_by_instance';
+
 export type CustomCodeAvailability = 'enabled' | 'not_available';
 
 export type GetMeta = ApiEndpoint<{
@@ -42,6 +44,8 @@ export type GetMeta = ApiEndpoint<{
             agentPlayground: AgentPlaygroundAvailability;
             environmentRoles: EnvironmentRolesAvailability;
             apiKeyIpAllowlist: ApiKeyIpAllowlistAvailability;
+            /** Instance-wide setting. An environment can still turn overrides off for itself. */
+            proxyBaseUrlOverride: ProxyBaseUrlOverrideAvailability;
             customCode: CustomCodeAvailability;
             hasBaa: boolean;
         };
