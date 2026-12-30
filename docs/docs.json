@@ -2464,6 +2464,7 @@
               "api-integrations/sympla",
               "api-integrations/symplr-ctm",
               "api-integrations/syncore",
+              "api-integrations/synter-mcp",
               "api-integrations/tableau",
               "api-integrations/taggun",
               "api-integrations/tailscale",

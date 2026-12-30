@@ -46917,6 +46917,41 @@ syncore:
             example: a1b2c3d4-****-****-****-************
             doc_section: '#step-1-generate-your-api-key'
 
+synter-mcp:
+    display_name: Synter (MCP)
+    categories:
+        - marketing
+        - analytics
+        - mcp
+    auth_mode: MCP_OAUTH2
+    client_registration: dynamic
+    authorization_url: https://mcp.synterai.com/oauth/authorize
+    token_url: https://mcp.synterai.com/oauth/token
+    registration_url: https://mcp.synterai.com/oauth/register
+    token_request_auth_method: none
+    default_scopes:
+        - tools:read
+        - tools:write
+    authorization_params:
+        response_type: code
+        resource: https://mcp.synterai.com/mcp
+    registration_params:
+        response_types:
+            - code
+        grant_types:
+            - authorization_code
+            - refresh_token
+    token_params:
+        grant_type: authorization_code
+    refresh_params:
+        grant_type: refresh_token
+    mcp_endpoint: /mcp
+    proxy:
+        base_url: https://mcp.synterai.com
+        headers:
+            accept: application/json,text/event-stream
+    docs: https://nango.dev/docs/api-integrations/synter-mcp
+
 taggun:
     display_name: Taggun
     categories:
