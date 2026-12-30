@@ -1,0 +1,100 @@
+---
+title: 'Replier (MCP)'
+sidebarTitle: 'Replier (MCP)'
+description: 'Connect AI tools to Replier via the Model Context Protocol (MCP)'
+---
+
+## 🚀 Quickstart
+
+Connect to the Replier MCP server with Nango and call MCP tools. Replier supports dynamic client registration, so you don't need to register an OAuth app.
+
+<Steps>
+    <Step id="create-integration" title="Create the integration">
+        In Nango ([free signup](https://app.nango.dev)), go to **Integrations** → _Configure New Integration_ → _Replier (MCP)_.
+    </Step>
+    <Step id="authorize-replier" title="Authorize Replier">
+        Go to **Connections** → _Add Test Connection_ → _Authorize_, then sign in to Replier and allow access. Later, you'll let your users do the same directly from your app.
+    </Step>
+    <Step id="call-replier-mcp" title="Call the Replier MCP API">
+        Make your first MCP request (initialize handshake). Replace the placeholders below with your [Environment API key](/reference/backend/http-api/api-keys), integration ID, and connection ID:
+        <Tabs>
+            <Tab title="cURL">
+
+                ```bash
+                curl "https://api.nango.dev/proxy/mcp" \
+                  -X POST \
+                  -H "Authorization: Bearer <NANGO-API-KEY>" \
+                  -H "Provider-Config-Key: <INTEGRATION-ID>" \
+                  -H "Connection-Id: <CONNECTION-ID>" \
+                  -H "Content-Type: application/json" \
+                  -d '{
+                    "jsonrpc": "2.0",
+                    "id": 1,
+                    "method": "initialize",
+                    "params": {
+                        "protocolVersion": "2025-06-18",
+                        "capabilities": {},
+                        "clientInfo": {
+                            "name": "nango-client",
+                            "version": "1.0.0"
+                        }
+                    }
+                }'
+                ```
+
+            </Tab>
+
+            <Tab title="Node">
+
+                Install Nango's backend SDK with `npm i @nangohq/node`. Then run:
+
+                ```typescript
+                import { Nango } from '@nangohq/node';
+
+                const nango = new Nango({ apiKey: '<NANGO-API-KEY>' });
+
+                const res = await nango.post({
+                    endpoint: '/mcp',
+                    providerConfigKey: '<INTEGRATION-ID>',
+                    connectionId: '<CONNECTION-ID>',
+                    data: {
+                        jsonrpc: '2.0',
+                        id: 1,
+                        method: 'initialize',
+                        params: {
+                            protocolVersion: '2025-06-18',
+                            capabilities: {},
+                            clientInfo: {
+                                name: 'nango-client',
+                                version: '1.0.0'
+                            }
+                        }
+                    }
+                });
+
+                console.log(res.data);
+                ```
+            </Tab>
+
+        </Tabs>
+        ✅ You're connected! Check the **Logs** tab in Nango to inspect requests.
+    </Step>
+
+    <Step id="implement-nango" title="Implement Nango in your app">
+        Follow our [Auth implementation guide](/guides/auth/overview) to integrate Nango in your app.
+    </Step>
+</Steps>
+
+## 📚 Replier (MCP) guides
+
+Nango registers its own OAuth client with Replier and asks for `offline_access`, `replier:read` and `replier:write` by default. `replier:read` covers the tools that read workspaces, channels, posts, automations, results and contacts. `replier:write` covers the tools that create, change and delete automations and scheduled posts, and send replies. Remove `replier:write` from the integration's scopes if your app only reads.
+
+Official resources: [Connect Replier to an AI app](https://docs.usereplier.com/guides/ai-connections), [Replier API guide](https://docs.usereplier.com/guides/api)
+
+## API gotchas
+
+- A connection acts as the Replier user who authorized it, in every workspace they belong to, with their role in each. Call `list_workspaces` first and pass a `workspace_id` from it to the other tools.
+- Write tools take an `idempotency_key`: retry a failed call with the same key and input. Tools that send replies or delete, such as `send_catch_up`, `run_backfill` and `delete_automation`, also take `confirmed: true`. Show your user what will happen before you set it.
+- The MCP token works only on `/mcp`. Replier's REST API (`/v1`) accepts API keys only, so use the [Replier](/api-integrations/replier) integration for REST.
+
+---

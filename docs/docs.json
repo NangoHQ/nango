@@ -2249,6 +2249,8 @@
               "api-integrations/render-mcp",
               "api-integrations/renderform",
               "api-integrations/replicate",
+              "api-integrations/replier",
+              "api-integrations/replier-mcp",
               "api-integrations/reply-io",
               "api-integrations/researchdesk",
               "api-integrations/resend",
