@@ -2647,6 +2647,31 @@ autom:
             example: 3b7e****************************a2c5
             doc_section: '#step-1-create-an-api-key'
 
+automatio:
+    display_name: Automatio
+    categories:
+        - dev-tools
+        - search
+    auth_mode: API_KEY
+    proxy:
+        base_url: https://automatio.ai
+        headers:
+            authorization: Bearer ${apiKey}
+        verification:
+            method: GET
+            endpoints:
+                - /api/v1/me
+    docs: https://nango.dev/docs/api-integrations/automatio
+    docs_connect: https://nango.dev/docs/api-integrations/automatio/connect
+    credentials:
+        apiKey:
+            type: string
+            title: API Key
+            description: Your Automatio API key.
+            pattern: '^aut_[0-9a-f]{32}$'
+            example: aut_1a2b************************3c4d
+            doc_section: '#step-1-generate-your-api-key'
+
 autosana:
     display_name: Autosana
     categories:

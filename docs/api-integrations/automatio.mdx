@@ -1,0 +1,96 @@
+---
+title: 'Automatio'
+sidebarTitle: 'Automatio'
+description: 'Integrate your application with the Automatio API'
+---
+
+## 🚀 Quickstart
+
+Connect to Automatio with Nango and see data flow in 2 minutes. [Automatio](https://automatio.ai) runs AI agents: your app sends a goal in plain words, and the agent searches the web, reads pages and returns a written answer. The API also has web search, page reading and screenshots as single calls.
+
+<Steps>
+    <Step id="create-integration" title="Create the integration">
+    In Nango ([free signup](https://app.nango.dev)), go to _Integrations_ -> _Configure New Integration_ -> _Automatio_.
+    </Step>
+    <Step id="authorize-automatio" title="Authorize Automatio">
+    Go to _Connections_ -> _Add Test Connection_ -> _Automatio_, enter your API key and submit the form. The [connect guide](/api-integrations/automatio/connect) shows where to get a key.
+    </Step>
+    <Step id="call-automatio-api" title="Call the Automatio API">
+    Let's make your first request to the Automatio API: read a web page as Markdown. Replace the placeholders below with your [Environment API key](/reference/backend/http-api/api-keys), integration ID (_Integrations_ tab), and connection ID (_Connections_ tab):
+    <Tabs>
+        <Tab title="cURL">
+
+            ```bash
+            curl -X POST "https://api.nango.dev/proxy/api/v1/query" \
+              -H "Authorization: Bearer <NANGO-API-KEY>" \
+              -H "Provider-Config-Key: <INTEGRATION-ID>" \
+              -H "Connection-Id: <CONNECTION-ID>" \
+              -H "Content-Type: application/json" \
+              -d '{"tool": "web_read_url", "params": {"url": "https://example.com"}}'
+            ```
+
+        </Tab>
+
+        <Tab title="Node">
+
+        Install Nango's backend SDK with `npm i @nangohq/node`. Then run:
+
+        ```typescript
+        import { Nango } from '@nangohq/node';
+
+        const nango = new Nango({ apiKey: '<NANGO-API-KEY>' });
+
+        const res = await nango.post({
+            endpoint: '/api/v1/query',
+            providerConfigKey: '<INTEGRATION-ID>',
+            connectionId: '<CONNECTION-ID>',
+            data: {
+                tool: 'web_read_url',
+                params: { url: 'https://example.com' }
+            }
+        });
+
+        console.log(res.data);
+        ```
+        </Tab>
+    </Tabs>
+    Or fetch credentials with the [Node SDK](/reference/backend/backend-sdk/node#get-a-connection-with-credentials) or [API](/reference/backend/http-api/connections/get).
+
+    ✅ You're connected! Check the _Logs_ tab in Nango to inspect requests.
+    </Step>
+
+    <Step id="implement-nango" title="Implement Nango in your app">
+        Follow our [Auth implementation guide](/guides/auth/overview) to integrate Nango in your app.
+
+        To get an API key, follow the guide linked below.
+    </Step>
+</Steps>
+
+## 📚 Automatio integration guides
+
+Nango maintained guides for common use cases.
+
+- [How do I link my Automatio account?](/api-integrations/automatio/connect)  
+Generate an Automatio API key and connect it to Nango
+
+Official docs: [Automatio API reference](https://automatio.ai/api-docs)
+
+## 🧩 Pre-built syncs & tools for Automatio
+
+Enable them in your dashboard. [Extend and customize](/guides/platform/functions/functions-guide#extend-a-template) to fit your needs.
+
+import PreBuiltUseCases from "/snippets/generated/automatio/PreBuiltUseCases.mdx"
+
+<PreBuiltUseCases />
+
+## Common scopes
+
+Automatio does not use OAuth scopes. The owner of a key chooses what it may do: a plain key calls the data tools, and agent runs are switched on for a key separately. `GET /api/v1/me` returns what a key may call and what it may still spend.
+
+## API gotchas
+
+- **Agent runs are asynchronous.** `POST /api/v1/agent` with a `goal` answers `202` with a `jobId`. Read `GET /api/v1/agent/{jobId}` until its status is `completed`, `failed`, `cancelled` or `awaiting_input`. A run can take several minutes.
+- **`POST /api/v1/agent` needs an `idempotencyKey`** in the body, your own unique value for each run. A repeated request with the same value returns the first run instead of starting a second one.
+- **A call can fail and still cost credits.** A tool that ran and then failed answers with an error status. When it charged something, the body says how much in `automatio.credits_charged`.
+- **Calls spend credits of the key's owner.** A key can carry a spend budget, and it answers `402` once that is used up. Prices are in the [API reference](https://automatio.ai/api-docs).
+- **Rate limit:** 60 requests a minute for each key by default. Above it the API answers `429`.
