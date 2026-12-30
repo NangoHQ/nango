@@ -820,6 +820,20 @@ describe('OrchestratorClient', async () => {
                 processor.stop();
             }
         });
+        it('should return error when a task with retries left is cancelled', async () => {
+            const groupKey = nanoid();
+            const ownerKey = nanoid();
+
+            const task = await immediateAction(client, { groupKey, ownerKey, retryMax: 1 });
+            const { taskId, retryKey } = task.unwrap();
+            (await scheduler.cancel({ taskId, reason: 'cancelled' })).unwrap();
+
+            const res = await client.getOutput({ retryKey, ownerKey });
+            expect(res.isErr()).toBe(true);
+            if (res.isErr()) {
+                expect(res.error.payload).toEqual({ reason: 'cancelled' });
+            }
+        });
     });
 });
 

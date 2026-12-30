@@ -45,7 +45,8 @@ const handler = (scheduler: Scheduler) => {
             if (!task.terminated) {
                 continue;
             }
-            if (task.retryCount === task.retryMax || task.state === 'SUCCEEDED') {
+            // only a FAILED attempt is followed by a retry, so any other terminated attempt is final
+            if (task.retryCount === task.retryMax || task.state !== 'FAILED') {
                 res.send({
                     state: task.state,
                     output: task.output
