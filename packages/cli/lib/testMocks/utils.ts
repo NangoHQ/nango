@@ -6,8 +6,8 @@ import parseLinksHeader from 'parse-link-header';
 import { vi } from 'vitest';
 
 import { getProvider } from '@nangohq/providers';
-import { cursor, link, offset, validateConfiguration } from '@nangohq/runner-sdk/coderunner';
 import { ActionError as RunnerActionError } from '@nangohq/runner-sdk/errors';
+import { cursor, link, offset, validateConfiguration } from '@nangohq/runner-sdk/pagination';
 
 import { FILTER_HEADERS as FILTER_HEADERS_UNIFIED, isAxiosDefaultContentTypeForMockIdentity } from '../services/response-collector.service.js';
 

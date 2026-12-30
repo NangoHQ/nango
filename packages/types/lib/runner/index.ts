@@ -1,3 +1,4 @@
+export type * from './api.js';
 export type * from './execution.js';
 export type * from './logging.js';
 export type * from './runtime.js';

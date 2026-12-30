@@ -2,7 +2,6 @@ import { isDeepStrictEqual } from 'node:util';
 
 import { getProvider } from '@nangohq/providers';
 
-import { cursor, link, offset, validateConfiguration } from '../coderunner/paginate.js';
 import {
     ExecutionAbortedSDKError,
     ExecutionInterruptedSDKError,
@@ -11,6 +10,7 @@ import {
     FunctionError as RunnerFunctionError,
     UnknownProviderSDKError
 } from '../errors.js';
+import { cursor, link, offset, validateConfiguration } from '../pagination/paginate.js';
 
 import type { ZodCheckpoint, ZodMetadata } from '../types.js';
 import type { Nango } from '@nangohq/node';

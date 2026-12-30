@@ -9,13 +9,25 @@
             "types": "./dist/index.d.ts",
             "default": "./dist/index.js"
         },
-        "./coderunner": {
-            "types": "./dist/coderunner/index.d.ts",
-            "default": "./dist/coderunner/index.js"
+        "./pagination": {
+            "types": "./dist/pagination/index.d.ts",
+            "default": "./dist/pagination/index.js"
         },
         "./host": {
             "types": "./dist/host/index.d.ts",
             "default": "./dist/host/index.js"
+        },
+        "./facade": {
+            "types": "./dist/facade/index.d.ts",
+            "default": "./dist/facade/index.js"
+        },
+        "./protocol": {
+            "types": "./dist/protocol/index.d.ts",
+            "default": "./dist/protocol/index.js"
+        },
+        "./transport/stdio": {
+            "types": "./dist/transport/stdio.d.ts",
+            "default": "./dist/transport/stdio.js"
         },
         "./errors": {
             "types": "./dist/errors.d.ts",

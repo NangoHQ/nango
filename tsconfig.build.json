@@ -59,6 +59,12 @@
             "path": "packages/runner-sdk"
         },
         {
+            "path": "packages/runner-next"
+        },
+        {
+            "path": "packages/runner-coderunner"
+        },
+        {
             "path": "packages/sandbox"
         },
         {

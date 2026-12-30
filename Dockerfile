@@ -4,7 +4,7 @@
 FROM badouralix/curl-jq AS precompile
 
 COPY tsconfig.build.json /tsconfig.build.json
-RUN jq '. | del(.references[] | select(.path == "packages/cli"))' tsconfig.build.json > tsconfig.docker.json
+RUN jq 'del(.references[] | select(.path == "packages/cli" or .path == "packages/runner-next" or .path == "packages/runner-coderunner"))' tsconfig.build.json > tsconfig.docker.json
 
 # ------------------
 # New tmp image

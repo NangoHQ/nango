@@ -6,6 +6,7 @@ import { logger } from '../logger.js';
 import { runnersFleet } from '../runner/fleet.js';
 import { lambdaNodeProvider } from '../runner/lambda.js';
 import { LambdaRuntimeAdapter } from './lambda.adapter.js';
+import { RunnerNextRuntimeAdapter } from './runner-next.adapter.js';
 import { RunnerRuntimeAdapter } from './runner.adapter.js';
 import { getFleetId } from './runtimes.rules.js';
 
@@ -30,7 +31,7 @@ if (useLambda) {
 }
 
 const defaultRuntime = {
-    adapter: new RunnerRuntimeAdapter(),
+    adapter: envs.RUNNER_NEXT_URL ? new RunnerNextRuntimeAdapter(envs.RUNNER_NEXT_URL) : new RunnerRuntimeAdapter(),
     fleet: runnersFleet
 };
 runtimes.set(runnersFleet.fleetId, defaultRuntime);
