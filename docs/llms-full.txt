@@ -17601,6 +17601,7 @@ Use these slugs to construct provider-specific docs URLs only when needed.
 | `sympla` | Sympla | API_KEY | [docs](https://nango.dev/docs/api-integrations/sympla.md) | [connect](https://nango.dev/docs/api-integrations/sympla/connect.md) |  | e-commerce |
 | `symplr-ctm` | symplr CTM (ClearConnect) | BASIC | [docs](https://nango.dev/docs/api-integrations/symplr-ctm.md) | [connect](https://nango.dev/docs/api-integrations/symplr-ctm/connect.md) |  | hr, ats |
 | `syncore` | Syncore | API_KEY | [docs](https://nango.dev/docs/api-integrations/syncore.md) | [connect](https://nango.dev/docs/api-integrations/syncore/connect.md) |  | crm |
+| `synter-mcp` | Synter (MCP) | MCP_OAUTH2 | [docs](https://nango.dev/docs/api-integrations/synter-mcp.md) |  |  | marketing, analytics, mcp |
 | `tableau` | Tableau (PAT) | TWO_STEP | [docs](https://nango.dev/docs/api-integrations/tableau.md) | [connect](https://nango.dev/docs/api-integrations/tableau/connect.md) |  | analytics |
 | `taggun` | Taggun | API_KEY | [docs](https://nango.dev/docs/api-integrations/taggun.md) | [connect](https://nango.dev/docs/api-integrations/taggun/connect.md) |  | other |
 | `tailscale` | Tailscale (OAuth) | TWO_STEP | [docs](https://nango.dev/docs/api-integrations/tailscale.md) | [connect](https://nango.dev/docs/api-integrations/tailscale/connect.md) |  | dev-tools, productivity |
