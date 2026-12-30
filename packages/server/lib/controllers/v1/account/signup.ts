@@ -30,7 +30,7 @@ export const passwordSchema = z
     .max(64)
     .refine((value) => {
         return value.match(/[A-Z]+/) && value.match(/[0-9]/) && value.match(/[^a-zA-Z0-9]/);
-    }, 'Password should be least 12 characters with uppercase, a number and a special character');
+    }, 'Password should be at least 12 characters with uppercase, a number and a special character');
 
 const validation = z
     .object({
