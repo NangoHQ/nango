@@ -1,0 +1,102 @@
+---
+title: 'PostAll (MCP)'
+sidebarTitle: 'PostAll (MCP)'
+description: 'Connect AI tools to PostAll via the Model Context Protocol (MCP)'
+---
+
+## 🚀 Quickstart
+
+Connect to the PostAll MCP server with Nango and call MCP tools. PostAll supports dynamic client registration, so you don't need to register an OAuth app.
+
+<Steps>
+    <Step id="create-integration" title="Create the integration">
+    In Nango ([free signup](https://app.nango.dev)), go to **Integrations** -> _Configure New Integration_ -> _PostAll (MCP)_.
+    </Step>
+    <Step id="authorize-postall" title="Authorize PostAll">
+    Go to **Connections** -> _Add Test Connection_ -> _Authorize_, then sign in to PostAll and allow access. Later, you'll let your users do the same directly from your app.
+    </Step>
+    <Step id="call-postall-mcp" title="Call the PostAll MCP server">
+    Make your first MCP request (initialize handshake). Replace the placeholders below with your [Environment API key](/reference/backend/http-api/api-keys), integration ID, and connection ID:
+    <Tabs>
+        <Tab title="cURL">
+
+            ```bash
+            curl "https://api.nango.dev/proxy/api/mcp" \
+              -X POST \
+              -H "Authorization: Bearer <NANGO-API-KEY>" \
+              -H "Provider-Config-Key: <INTEGRATION-ID>" \
+              -H "Connection-Id: <CONNECTION-ID>" \
+              -H "Content-Type: application/json" \
+              -d '{
+                "jsonrpc": "2.0",
+                "id": 1,
+                "method": "initialize",
+                "params": {
+                    "protocolVersion": "2025-06-18",
+                    "capabilities": {},
+                    "clientInfo": {
+                        "name": "nango-client",
+                        "version": "1.0.0"
+                    }
+                }
+            }'
+            ```
+
+        </Tab>
+
+        <Tab title="Node">
+
+        Install Nango's backend SDK with `npm i @nangohq/node`. Then run:
+
+        ```typescript
+        import { Nango } from '@nangohq/node';
+
+        const nango = new Nango({ apiKey: '<NANGO-API-KEY>' });
+
+        const res = await nango.post({
+            endpoint: '/api/mcp',
+            providerConfigKey: '<INTEGRATION-ID>',
+            connectionId: '<CONNECTION-ID>',
+            data: {
+                jsonrpc: '2.0',
+                id: 1,
+                method: 'initialize',
+                params: {
+                    protocolVersion: '2025-06-18',
+                    capabilities: {},
+                    clientInfo: {
+                        name: 'nango-client',
+                        version: '1.0.0'
+                    }
+                }
+            }
+        });
+
+        console.log(res.data);
+        ```
+        </Tab>
+    </Tabs>
+
+    ✅ You're connected! Check the **Logs** tab in Nango to inspect requests.
+    </Step>
+
+    <Step id="implement-nango" title="Implement Nango in your app">
+        Follow our [Auth implementation guide](/guides/auth/overview) to integrate Nango in your app.
+    </Step>
+</Steps>
+
+## 📚 PostAll (MCP) guides
+
+Nango registers its own OAuth client with PostAll and asks for the `posts` scope, the only one PostAll has.
+
+Official resources: [PostAll MCP docs](https://postall.my/docs/mcp)
+
+## API gotchas
+
+- The OAuth token works only on `/api/mcp`. PostAll's REST API (`/api/v1`) accepts API keys only, so use the [PostAll](/api-integrations/postall) integration for REST.
+- Call `list_accounts` first: other tools take the account and group IDs it returns.
+- `create_post` saves a draft unless you ask for it to be scheduled. `publish_post` and `retry_post` post publicly, and `delete_posts` can't be undone, so confirm with your user first.
+- Pass an `idempotency_key` to `create_post` and reuse it if you retry.
+- A failed tool call returns a normal result with `isError: true`, not an HTTP error.
+
+---

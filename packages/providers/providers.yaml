@@ -37747,6 +37747,64 @@ positionstack:
             example: q8n2************************w5ty
             doc_section: '#step-1-get-your-api-access-key'
 
+postall:
+    display_name: PostAll
+    categories:
+        - marketing
+        - social
+    auth_mode: API_KEY
+    proxy:
+        base_url: https://postall.my
+        headers:
+            authorization: Bearer ${apiKey}
+        verification:
+            method: GET
+            endpoints:
+                - /api/v1/me
+    docs: https://nango.dev/docs/api-integrations/postall
+    docs_connect: https://nango.dev/docs/api-integrations/postall/connect
+    credentials:
+        apiKey:
+            type: string
+            title: API Key
+            description: Your PostAll API key.
+            pattern: '^pa_[A-Za-z0-9_-]{43}$'
+            example: 'pa_Ab3*************************************Xy9'
+            doc_section: '#step-1-creating-an-api-key'
+
+postall-mcp:
+    display_name: PostAll (MCP)
+    categories:
+        - mcp
+        - marketing
+        - social
+    auth_mode: MCP_OAUTH2
+    client_registration: dynamic
+    authorization_url: https://postall.my/oauth/authorize
+    token_url: https://postall.my/oauth/token
+    registration_url: https://postall.my/oauth/register
+    default_scopes:
+        - posts
+    authorization_params:
+        response_type: code
+        resource: https://postall.my/api/mcp
+    registration_params:
+        response_types:
+            - code
+        grant_types:
+            - authorization_code
+            - refresh_token
+    token_params:
+        grant_type: authorization_code
+    refresh_params:
+        grant_type: refresh_token
+    mcp_endpoint: /api/mcp
+    proxy:
+        base_url: https://postall.my
+        headers:
+            accept: application/json,text/event-stream
+    docs: https://nango.dev/docs/api-integrations/postall-mcp
+
 postgrid-verify:
     display_name: PostGrid Verify
     categories:
