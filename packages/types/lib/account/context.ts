@@ -10,7 +10,7 @@ import type { DBTeam } from '../team/db.js';
  * extending the query in accountService.getPersistAuthContext.
  */
 export interface PersistAuthContext {
-    account: Pick<DBTeam, 'id'>;
+    account: Pick<DBTeam, 'id' | 'uuid'>;
     environment: Pick<DBEnvironment, 'id' | 'name'>;
     plan: Pick<DBPlan, 'id' | 'name' | 'records_store'> | null;
 }

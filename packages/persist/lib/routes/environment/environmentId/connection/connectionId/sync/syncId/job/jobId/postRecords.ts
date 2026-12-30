@@ -40,6 +40,7 @@ const handler = async (_req: EndpointRequest, res: EndpointResponse<PostRecords,
     const result = await persistRecords({
         persistType: 'save',
         accountId: account.id,
+        accountUuid: account.uuid,
         environment,
         connectionId: nangoConnectionId,
         providerConfigKey,
