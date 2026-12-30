@@ -1,0 +1,41 @@
+---
+title: 'How to register your own Nuvemshop / Tiendanube OAuth app'
+sidebarTitle: 'Nuvemshop setup'
+description: 'Register an OAuth app in the Nuvemshop / Tiendanube Partners Portal and connect it to Nango'
+---
+
+This guide shows you how to register your own OAuth app in the Nuvemshop / Tiendanube Partners Portal to obtain your App ID (Client ID) and Client Secret, and connect it to Nango.
+
+<Steps>
+  <Step id="create-partner-account" title="Create a Partners account">
+    Sign up or log in to the [Nuvemshop Partners Portal](https://partners.nuvemshop.com.br/) (Brazil) or the [Tiendanube Partners Portal](https://partners.tiendanube.com/) (Spanish-speaking Latin America). You can also create a free demo store there to test authorizations.
+  </Step>
+  <Step id="create-app" title="Create your OAuth app">
+    1. In the Partners Portal, open **Apps** and click **Create app**.
+    2. Enter your app name, description, and contact information.
+    3. Set the **Redirect URL** (callback URL) to `https://api.nango.dev/oauth/callback`.
+    4. Select the API scopes your application needs (for example `read_products` and `read_orders`).
+    5. Save the application.
+  </Step>
+  <Step id="copy-your-credentials" title="Copy your credentials">
+    Open your app's details page in the Partners Portal and copy:
+    - **App ID (Client ID)** — the numeric identifier of your app.
+    - **Client Secret** — your app's OAuth client secret.
+
+    Enter both in your Nuvemshop (Tiendanube) integration settings in Nango, along with the scopes selected on the app.
+  </Step>
+  <Step id="set-app-id" title="Add your App ID in Nango">
+    Nuvemshop / Tiendanube includes your numeric App ID directly in the OAuth authorization URL (`https://www.tiendanube.com/apps/{app_id}/authorize`). Because this value belongs to your app and not to the merchants who connect, you configure it once on the integration.
+
+    In your Nuvemshop (Tiendanube) integration settings in Nango, enter your numeric App ID in **App ID**. Nango copies it automatically to each new connection so merchants never see or enter it in the Connect UI.
+
+    <Accordion title="For agents">
+      Set the App ID with the [create integration](/reference/backend/http-api/integration/create) or [update integration](/reference/backend/http-api/integration/update) API by passing `"integration_config": { "app_id": "<YOUR-APP-ID>" }` in the request body.
+    </Accordion>
+  </Step>
+  <Step id="next" title="Next">
+    Follow the [_Quickstart_](/getting-started/quickstart) to connect your first store. When a merchant authorizes your app, Nuvemshop / Tiendanube returns their numeric store ID in `user_id`, which Nango stores in `connection_config.user_id`.
+  </Step>
+</Steps>
+
+For more details, see the official [Tiendanube / Nuvemshop Authentication guide](https://tiendanube.github.io/api-documentation/authentication).
