@@ -8,10 +8,10 @@ description: 'Integrate your application with the LaunchDarkly REST API'
 
 <Steps>
     <Step id="create-integration" title="Create the integration">
-    In Nango, go to **Integrations** -> _Configure New Integration_ -> _LaunchDarkly_.
+    In Nango, go to **Integrations** -> _Configure New Integration_ and choose **LaunchDarkly** for the standard instance or **LaunchDarkly (EU)** for the EU instance.
     </Step>
     <Step id="authorize-launchdarkly" title="Authorize LaunchDarkly">
-    Go to **Connections** -> _Add Test Connection_ -> _Authorize_. Enter your [LaunchDarkly API access token](/api-integrations/launchdarkly/connect) and choose your LaunchDarkly host.
+    Go to **Connections** -> _Add Test Connection_ -> _Authorize_ and enter your [LaunchDarkly API access token](/api-integrations/launchdarkly/connect).
     </Step>
     <Step id="call-launchdarkly-api" title="List LaunchDarkly projects">
     Replace the placeholders with your [Nango Environment API key](/reference/backend/http-api/api-keys), integration ID, and connection ID.
@@ -69,6 +69,6 @@ import PreBuiltUseCases from "/snippets/generated/launchdarkly/PreBuiltUseCases.
 ## API gotchas
 
 - [List projects](https://launchdarkly.com/docs/api/projects/list-projects) returns up to 20 projects by default. Set `limit` to change the page size, and use `offset` or follow `_links.next.href` until the next link is absent.
-- LaunchDarkly returns `429` when a rate limit is reached. Global and route limits use `X-Ratelimit-Reset`, token limits use `X-Ratelimit-Auth-Token-Reset`, and IP limits use `Retry-After`. See [rate limiting](https://launchdarkly.com/docs/api/overview#rate-limiting).
+- LaunchDarkly returns `429` when a rate limit is reached. Nango honors `Retry-After` for IP limits. To schedule retries for the other limits, use `X-Ratelimit-Reset` for global and route limits or `X-Ratelimit-Auth-Token-Reset` for token limits. Both reset headers contain Unix timestamps in milliseconds. See [rate limiting](https://launchdarkly.com/docs/api/overview#rate-limiting).
 
 ---
