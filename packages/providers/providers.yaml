@@ -36369,6 +36369,16 @@ paperform:
             example: eyJq4Tz****************8LwR
             doc_section: '#step-2-create-an-access-token'
 
+paperplane:
+    display_name: Paperplane
+    categories:
+        - communication
+        - productivity
+    auth_mode: NONE
+    proxy:
+        base_url: https://sendpaperplane.com
+    docs: https://nango.dev/docs/api-integrations/paperplane
+
 paradym:
     display_name: Paradym
     categories:

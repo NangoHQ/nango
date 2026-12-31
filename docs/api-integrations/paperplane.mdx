@@ -1,0 +1,88 @@
+---
+title: 'Paperplane'
+sidebarTitle: 'Paperplane'
+description: 'Integrate your application with the Paperplane API'
+---
+
+## 🚀 Quickstart
+
+Connect to Paperplane with Nango to print and mail real letters in the US. The Paperplane API is public, so no credentials are required.
+
+<Steps>
+    <Step title="Create the integration">
+    In Nango ([free signup](https://app.nango.dev)), go to [Integrations](https://app.nango.dev/dev/integrations) -> _Configure New Integration_ -> _Paperplane_.
+    </Step>
+    <Step title="Authorize Paperplane">
+    Go to [Connections](https://app.nango.dev/dev/connections) -> _Add Test Connection_ -> _Authorize_. There is nothing to enter.
+    </Step>
+    <Step title="Call the Paperplane API">
+    Let's make your first request to the Paperplane API (get a quote for a one-page First-Class letter). Quotes are free. Replace the placeholders below with your [Environment API key](/reference/backend/http-api/api-keys), [integration ID](https://app.nango.dev/dev/integrations), and [connection ID](https://app.nango.dev/dev/connections):
+    <Tabs>
+        <Tab title="cURL">
+
+            ```bash
+            curl "https://api.nango.dev/proxy/v1/quotes" \
+              -X POST \
+              -H "Authorization: Bearer <NANGO-API-KEY>" \
+              -H "Provider-Config-Key: <INTEGRATION-ID>" \
+              -H "Connection-Id: <CONNECTION-ID>" \
+              -H "Content-Type: application/json" \
+              -d '{
+                "mail_class": "first_class",
+                "page_count": 1
+              }'
+            ```
+
+        </Tab>
+
+        <Tab title="Node">
+
+        Install Nango's backend SDK with `npm i @nangohq/node`. Then run:
+
+        ```typescript
+        import { Nango } from '@nangohq/node';
+
+        const nango = new Nango({ apiKey: '<NANGO-API-KEY>' });
+
+        const res = await nango.post({
+            endpoint: '/v1/quotes',
+            providerConfigKey: '<INTEGRATION-ID>',
+            connectionId: '<CONNECTION-ID>',
+            data: {
+                mail_class: 'first_class',
+                page_count: 1
+            }
+        });
+
+        console.log(res.data);
+        ```
+        </Tab>
+
+    </Tabs>
+
+    ✅ You're connected! Check the [Logs](https://app.nango.dev/dev/logs) tab in Nango to inspect requests.
+    </Step>
+
+    <Step title="Implement Nango in your app">
+        Follow our [Auth implementation guide](/guides/auth/overview) to integrate Nango in your app.
+    </Step>
+</Steps>
+
+Official docs: [Paperplane API docs](https://sendpaperplane.com/docs) and [OpenAPI document](https://sendpaperplane.com/v1/openapi.json)
+
+## 🧩 Pre-built syncs & tools for Paperplane
+
+Explore Nango-provided tools in your dashboard. Extend and customize them to fit your needs.
+
+import PreBuiltUseCases from "/snippets/generated/paperplane/PreBuiltUseCases.mdx"
+
+<PreBuiltUseCases />
+
+## API gotchas
+
+- **Use `sandbox: true` while testing.** `POST /v1/orders` with `"sandbox": true` runs the full order flow. Nothing is printed, mailed or charged.
+- **Live orders are paid per order.** Without `sandbox`, `POST /v1/orders` returns a `payment_url` to show to the person sending the letter. Nothing prints until it is paid. A prepaid credit code pays instantly instead.
+- **Check addresses before sending.** Quotes and orders return `address_checks` for the recipient and the return address. Show any warning to the sender before they pay.
+- Paperplane also has a remote MCP server at `https://sendpaperplane.com/api/mcp`. It needs no authentication.
+
+---

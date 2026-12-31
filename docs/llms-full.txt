@@ -17239,6 +17239,7 @@ Use these slugs to construct provider-specific docs URLs only when needed.
 | `pandadoc-mcp` | Pandadoc (MCP) | MCP_OAUTH2 | [docs](https://nango.dev/docs/api-integrations/pandadoc-mcp.md) |  |  | legal, mcp |
 | `pandadoc-mcp-eu` | Pandadoc (MCP EU) | MCP_OAUTH2 | [docs](https://nango.dev/docs/api-integrations/pandadoc-mcp-eu.md) |  |  | legal, mcp |
 | `paperform` | Paperform | API_KEY | [docs](https://nango.dev/docs/api-integrations/paperform.md) | [connect](https://nango.dev/docs/api-integrations/paperform/connect.md) |  | productivity, surveys |
+| `paperplane` | Paperplane | NONE | [docs](https://nango.dev/docs/api-integrations/paperplane.md) |  |  | communication, productivity |
 | `paradym` | Paradym | API_KEY | [docs](https://nango.dev/docs/api-integrations/paradym.md) | [connect](https://nango.dev/docs/api-integrations/paradym/connect.md) |  | iam |
 | `parsehub` | ParseHub | API_KEY | [docs](https://nango.dev/docs/api-integrations/parsehub.md) | [connect](https://nango.dev/docs/api-integrations/parsehub/connect.md) |  | other |
 | `parsera` | Parsera | API_KEY | [docs](https://nango.dev/docs/api-integrations/parsera.md) | [connect](https://nango.dev/docs/api-integrations/parsera/connect.md) |  | dev-tools |
