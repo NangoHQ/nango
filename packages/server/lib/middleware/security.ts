@@ -25,6 +25,8 @@ export function securityMiddlewares(): RequestHandler[] {
     const apiWsCspSources = dashboardApiUrl === '/' ? [hostWs] : [...new Set([hostWs, websocketOrigin(dashboardApiUrl)])];
     const oauthCspSources = envs.NANGO_OAUTH_SERVER_BASE_URL ? [new URL(envs.NANGO_OAUTH_SERVER_BASE_URL).origin] : [];
     const reportOnly = process.env['CSP_REPORT_ONLY'];
+    const isHttps =
+        hostPublic.startsWith('https://') && hostApi.startsWith('https://') && (dashboardApiUrl === '/' || dashboardApiUrl.startsWith('https://'));
 
     return [
         helmet.xssFilter(),
@@ -36,9 +38,7 @@ export function securityMiddlewares(): RequestHandler[] {
         // same-origin, where it would land in our own access logs. Cross-origin behaviour is
         // unchanged from the browser default, keeping third-party referrer allowlists working.
         helmet.referrerPolicy({ policy: 'strict-origin' }),
-        helmet.hsts({
-            maxAge: 5184000
-        }),
+        ...(isHttps ? [helmet.hsts({ maxAge: 5184000 })] : []),
         // == "Content-Security-Policy"
         helmet.contentSecurityPolicy({
             reportOnly: reportOnly !== 'false',
@@ -104,7 +104,8 @@ export function securityMiddlewares(): RequestHandler[] {
                     'https://*.awswaf.com'
                 ],
                 styleSrc: ['blob:', "'self'", "'unsafe-inline'", 'https://*.googleapis.com', hostPublic, hostApi],
-                workerSrc: ['blob:', "'self'", hostPublic, hostApi, 'https://*.googleapis.com', 'https://*.posthog.com']
+                workerSrc: ['blob:', "'self'", hostPublic, hostApi, 'https://*.googleapis.com', 'https://*.posthog.com'],
+                upgradeInsecureRequests: isHttps ? [] : null
             }
         })
     ];
