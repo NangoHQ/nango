@@ -7,26 +7,26 @@ description: 'Create an app in Kit and connect it to Nango'
 This guide shows you how to create your own app in Kit to obtain your OAuth credentials (client ID & secret). These are required to let your users grant your app access to their Kit account.
 
 <Steps>
-  <Step title="Create a Kit account">
+  <Step id="create-kit-account" title="Create a Kit account">
     If you don't already have one, [sign up for Kit](https://app.kit.com/users/signup).
   </Step>
-  <Step title="Create an app">
+  <Step id="create-app" title="Create an app">
     Open the [Build tab](https://app.kit.com/apps?is=created) of the Kit App Store, create an app and give it a name.
   </Step>
-  <Step title="Turn on API access">
+  <Step id="enable-api-access" title="Turn on API access">
     1. In your app's settings, turn on API access.
     2. In **Authorization URL**, enter the page of your product where a user starts to connect Kit. Kit opens it when a user installs your app from the Kit App Store, with a `redirect` query parameter: send the user back to that address once the connection is made.
     3. In **Redirect URIs**, add `https://api.nango.dev/oauth/callback`.
     4. Keep **Secure application** on, because Nango sends the client secret.
     5. Save the app.
   </Step>
-  <Step title="Copy your credentials">
+  <Step id="copy-credentials" title="Copy your credentials">
     Copy the **Client ID** and the **Client Secret**. You'll need them when you configure your integration in Nango.
   </Step>
-  <Step title="Publish the app (optional)">
+  <Step id="publish-app" title="Publish the app (optional)">
     Users of other Kit accounts can connect before your app is published. Kit then tells them on the consent screen that it hasn't reviewed the app, and they have to confirm it. To remove that notice and to be listed in the Kit App Store, [submit your app for review](https://developers.kit.com/kit-app-store/going-live).
   </Step>
-  <Step title="Next">
+  <Step id="next-steps" title="Next">
     Follow the [_Quickstart_](/getting-started/quickstart).
   </Step>
 </Steps>
