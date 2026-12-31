@@ -44371,6 +44371,31 @@ sharepoint-online-oauth2-cc:
             doc_section: '#step-1-finding-your-tenant-id'
             order: 1
 
+sharepoint-online-oauth2-cc-gov:
+    display_name: SharePoint Online US Government (Client Credentials V2)
+    categories:
+        - storage
+        - communication
+    auth_mode: OAUTH2_CC
+    token_url: https://login.microsoftonline.us/${connectionConfig.tenantId}/oauth2/v2.0/token
+    token_params:
+        grant_type: client_credentials
+    default_scopes:
+        - https://graph.microsoft.us/.default
+    proxy:
+        base_url: https://graph.microsoft.us
+    docs: https://nango.dev/docs/api-integrations/sharepoint-online-oauth2-cc-gov
+    docs_connect: https://nango.dev/docs/api-integrations/sharepoint-online-oauth2-cc-gov/connect
+    connection_config:
+        tenantId:
+            type: string
+            title: Tenant ID
+            description: The unique identifier for your organization's Microsoft Entra ID tenant in the US Government cloud
+            format: uuid
+            example: a1b2c3d4-e5f6-47a8-9b0c-d1234567890f
+            doc_section: '#step-1-finding-your-tenant-id'
+            order: 1
+
 sharepoint-online-v1:
     display_name: SharePoint Online (v1)
     categories:
