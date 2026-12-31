@@ -10,7 +10,7 @@ import { FunctionError } from '@nangohq/runner-sdk/errors';
 
 import { ResponseCollector } from '../services/response-collector.service.js';
 import { fixturesPath } from '../tests/helpers.js';
-import { NangoActionMock, NangoSyncMock, replayFunction } from './utils.js';
+import { get, NangoActionMock, NangoSyncMock, replayFunction } from './utils.js';
 
 async function withMigrateMocksEnv<T>(value: string | undefined, fn: () => Promise<T>): Promise<T> {
     const previous = process.env['MIGRATE_MOCKS'];
@@ -470,5 +470,74 @@ describe('NangoSyncMock checkpoint behavior', () => {
 
         await nangoMock.clearCheckpoint();
         expect(await nangoMock.getCheckpoint()).toBeNull();
+    });
+});
+
+describe('get', () => {
+    it('resolves top-level and nested dot-delimited paths', () => {
+        const payload = { data: { items: [{ id: 1 }], meta: { nextCursor: 'c2' } } };
+        expect(get(payload, 'data.items')).toStrictEqual([{ id: 1 }]);
+        expect(get(payload, 'data.meta.nextCursor')).toBe('c2');
+        expect(get(payload, 'data.missing.path')).toBeUndefined();
+        expect(get(null, 'data.meta.nextCursor')).toBeUndefined();
+    });
+});
+
+describe('NangoActionMock.paginate nested cursor paths', () => {
+    it('yields all pages and forwards cursor from nested paths', async () => {
+        const testsDir = await createTestDir('nango-paginate-nested-');
+        const nangoMock = new NangoActionMock({
+            dirname: testsDir,
+            name: 'nested-cursor',
+            Model: 'Item'
+        });
+        nangoMock.providerConfigKey = 'github';
+
+        const getMock = vi
+            .fn()
+            .mockResolvedValueOnce({
+                headers: {},
+                data: {
+                    data: {
+                        items: [{ id: 1 }],
+                        meta: { nextCursor: 'cursor-page-2' }
+                    }
+                }
+            })
+            .mockResolvedValueOnce({
+                headers: {},
+                data: {
+                    data: {
+                        items: [{ id: 2 }],
+                        meta: { nextCursor: '' }
+                    }
+                }
+            });
+
+        // @ts-expect-error - stub internal proxyData for unit testing cursorPaginate()
+        nangoMock.proxyData = getMock;
+
+        const pages: unknown[] = [];
+        for await (const page of nangoMock.paginate({
+            endpoint: '/items',
+            paginate: {
+                type: 'cursor',
+                cursor_name_in_request: 'cursor',
+                cursor_path_in_response: 'data.meta.nextCursor',
+                response_path: 'data.items'
+            }
+        })) {
+            pages.push(page);
+        }
+
+        expect(pages).toStrictEqual([[{ id: 1 }], [{ id: 2 }]]);
+        expect(getMock).toHaveBeenCalledTimes(2);
+        expect(getMock).toHaveBeenNthCalledWith(
+            2,
+            expect.objectContaining({
+                endpoint: '/items',
+                params: expect.objectContaining({ cursor: 'cursor-page-2' })
+            })
+        );
     });
 });

@@ -949,7 +949,7 @@ class NangoActionMock {
                     yield data;
                 }
                 if (paginate && paginate.response_path) {
-                    yield data[paginate.response_path];
+                    yield get(data, paginate.response_path);
                 } else {
                     const keys = Object.keys(data);
                     for (const key of keys) {
@@ -961,7 +961,9 @@ class NangoActionMock {
                 return;
             }
 
-            const responseData = cursorPagination.response_path ? response.data[cursorPagination.response_path] : response.data;
+            const responseData = cursorPagination.response_path
+                ? (get(response.data, cursorPagination.response_path) as unknown[] | undefined)
+                : (response.data as unknown[] | undefined);
 
             if (!responseData || !responseData.length) {
                 return;
@@ -969,7 +971,7 @@ class NangoActionMock {
 
             yield responseData;
 
-            nextCursor = response.data[cursorPagination.cursor_path_in_response];
+            nextCursor = get(response.data, cursorPagination.cursor_path_in_response) as string | number | undefined;
             if (typeof nextCursor === 'string') {
                 nextCursor = nextCursor.trim();
                 if (!nextCursor) {
@@ -1001,7 +1003,7 @@ class NangoActionMock {
                     yield data;
                 }
                 if (paginate && paginate.response_path) {
-                    yield data[paginate.response_path];
+                    yield get(data, paginate.response_path);
                 } else {
                     const keys = Object.keys(data);
                     for (const key of keys) {
@@ -1075,7 +1077,7 @@ class NangoActionMock {
                     yield data;
                 }
                 if (paginate && paginate.response_path) {
-                    yield data[paginate.response_path];
+                    yield get(data, paginate.response_path);
                 } else {
                     const keys = Object.keys(data);
                     for (const key of keys) {
@@ -1381,9 +1383,9 @@ function isValidHttpUrl(str: string) {
     }
 }
 
-function get(obj: any, path: string, defaultValue?: any) {
+export function get(obj: any, path: string, defaultValue?: any) {
     const pathArray = path.split('.').filter(Boolean);
-    const result = pathArray.reduce((acc, part) => acc && acc[part], obj);
+    const result = pathArray.reduce((acc, part) => (acc != null ? acc[part] : undefined), obj);
     return result === undefined ? defaultValue : result;
 }
 
