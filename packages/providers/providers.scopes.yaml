@@ -11779,7 +11779,7 @@ sharepoint-online-oauth2-cc:
     - Sites.ReadWrite.All
     - Sites.Selected
 sharepoint-online-oauth2-cc-gov:
-    - .default
+    - https://graph.microsoft.us/.default
     - AuditLogsQuery-OneDrive.Read.All
     - AuditLogsQuery-SharePoint.Read.All
     - email
