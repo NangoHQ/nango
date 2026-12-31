@@ -16979,6 +16979,7 @@ Use these slugs to construct provider-specific docs URLs only when needed.
 | `laposta` | Laposta | BASIC | [docs](https://nango.dev/docs/api-integrations/laposta.md) | [connect](https://nango.dev/docs/api-integrations/laposta/connect.md) |  | marketing |
 | `lastpass` | LastPass | BASIC | [docs](https://nango.dev/docs/api-integrations/lastpass.md) | [connect](https://nango.dev/docs/api-integrations/lastpass/connect.md) |  | productivity |
 | `lattice` | Lattice | API_KEY | [docs](https://nango.dev/docs/api-integrations/lattice.md) | [connect](https://nango.dev/docs/api-integrations/lattice/connect.md) |  | hr |
+| `launchdarkly` | LaunchDarkly | API_KEY | [docs](https://nango.dev/docs/api-integrations/launchdarkly.md) | [connect](https://nango.dev/docs/api-integrations/launchdarkly/connect.md) |  | dev-tools |
 | `laylo` | Laylo | API_KEY | [docs](https://nango.dev/docs/api-integrations/laylo.md) | [connect](https://nango.dev/docs/api-integrations/laylo/connect.md) |  | marketing |
 | `lea-crm` | Lea CRM | API_KEY | [docs](https://nango.dev/docs/api-integrations/lea-crm.md) | [connect](https://nango.dev/docs/api-integrations/lea-crm/connect.md) |  | crm |
 | `leadboxer` | LeadBoxer | API_KEY | [docs](https://nango.dev/docs/api-integrations/leadboxer.md) | [connect](https://nango.dev/docs/api-integrations/leadboxer/connect.md) |  | marketing |

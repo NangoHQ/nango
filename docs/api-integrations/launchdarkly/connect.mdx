@@ -1,0 +1,30 @@
+---
+title: 'LaunchDarkly - How do I link my account?'
+sidebarTitle: 'LaunchDarkly'
+---
+
+## Overview
+
+To connect LaunchDarkly, you need an API access token and the host where you sign in to LaunchDarkly.
+
+### Step 1: Create an API access token
+
+1. In LaunchDarkly, open **Organization settings** -> **Authorization** -> **Tokens**.
+2. Click **Create token** and give it a name.
+3. Use **Reader** for the quickstart. For other workflows, choose a role that grants the operations your integration needs.
+4. Click **Save token** and copy the token before leaving the page. LaunchDarkly shows the full token once.
+
+See [Create API access tokens](https://launchdarkly.com/docs/home/account/api-create) for personal and service token options. Use an API access token for this connection. SDK keys, mobile keys, and client-side IDs are for LaunchDarkly SDKs.
+
+### Step 2: Choose your LaunchDarkly host
+
+In the Nango Connect UI, set **LaunchDarkly host** to the host you use to sign in:
+
+- `app.launchdarkly.com` for the standard instance
+- `app.eu.launchdarkly.com` for the [EU instance](https://launchdarkly.com/docs/home/infrastructure/eu#eu-instance-urls)
+
+### Step 3: Connect your account
+
+Paste the token into **API access token** and submit the form. Nango verifies the token by requesting one project from LaunchDarkly.
+
+<img src="/api-integrations/launchdarkly/connect-form.png" alt="LaunchDarkly Connect UI with an empty API access token field and the LaunchDarkly host selector" />
