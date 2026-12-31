@@ -16959,6 +16959,7 @@ Use these slugs to construct provider-specific docs URLs only when needed.
 | `kintone-api-key` | Kintone (API Token) | API_KEY | [docs](https://nango.dev/docs/api-integrations/kintone-api-key.md) | [connect](https://nango.dev/docs/api-integrations/kintone-api-key/connect.md) |  | productivity |
 | `kintone-user-api` | Kintone User API | API_KEY | [docs](https://nango.dev/docs/api-integrations/kintone-user-api.md) | [connect](https://nango.dev/docs/api-integrations/kintone-user-api/connect.md) |  | productivity |
 | `kit` | Kit | API_KEY | [docs](https://nango.dev/docs/api-integrations/kit.md) | [connect](https://nango.dev/docs/api-integrations/kit/connect.md) |  | marketing |
+| `kit-oauth` | Kit (OAuth) | OAUTH2 | [docs](https://nango.dev/docs/api-integrations/kit-oauth.md) |  | [setup](https://nango.dev/docs/api-integrations/kit-oauth/how-to-register-your-own-kit-oauth-api-oauth-app.md) | marketing |
 | `klaviyo` | Klaviyo (API Key) | API_KEY | [docs](https://nango.dev/docs/api-integrations/klaviyo.md) | [connect](https://nango.dev/docs/api-integrations/klaviyo/connect.md) |  | marketing |
 | `klaviyo-oauth` | Klaviyo (OAuth) | OAUTH2 | [docs](https://nango.dev/docs/api-integrations/klaviyo-oauth.md) |  |  | marketing |
 | `klazify` | Klazify | API_KEY | [docs](https://nango.dev/docs/api-integrations/klazify.md) | [connect](https://nango.dev/docs/api-integrations/klazify/connect.md) |  | analytics, marketing |

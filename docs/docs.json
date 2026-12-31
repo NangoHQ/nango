@@ -1825,6 +1825,7 @@
               "api-integrations/kintone-api-key",
               "api-integrations/kintone-user-api",
               "api-integrations/kit",
+              "api-integrations/kit-oauth",
               "api-integrations/klaviyo",
               "api-integrations/klaviyo-oauth",
               "api-integrations/klazify",

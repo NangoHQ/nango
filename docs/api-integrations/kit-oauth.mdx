@@ -1,0 +1,90 @@
+---
+title: 'Kit (OAuth)'
+sidebarTitle: 'Kit (OAuth)'
+description: 'Integrate your application with the Kit API using OAuth'
+---
+
+## 🚀 Quickstart
+
+Connect to Kit with Nango and see data flow in 2 minutes.
+
+<Steps>
+    <Step id="create-integration" title="Create the integration">
+    In Nango ([free signup](https://app.nango.dev)), go to **Integrations** -> _Configure New Integration_ -> _Kit (OAuth)_, then enter the client ID and client secret of your Kit app (see the setup guide below). Keep the default scope `public`.
+    </Step>
+    <Step id="authorize-kit" title="Authorize Kit">
+    Go to **Connections** -> _Add Test Connection_ -> _Authorize_, then log in to Kit and allow access. Later, you'll let your users do the same directly from your app.
+    </Step>
+    <Step id="call-kit-api" title="Call the Kit API">
+    Let's make your first request to the Kit API to get the current account. Replace the placeholders below with your [Environment API key](/reference/backend/http-api/api-keys), integration ID, and connection ID:
+    <Tabs>
+        <Tab title="cURL">
+
+            ```bash
+            curl "https://api.nango.dev/proxy/v4/account" \
+              -H "Authorization: Bearer <NANGO-API-KEY>" \
+              -H "Provider-Config-Key: <INTEGRATION-ID>" \
+              -H "Connection-Id: <CONNECTION-ID>"
+            ```
+
+        </Tab>
+
+        <Tab title="Node">
+
+        Install Nango's backend SDK with `npm i @nangohq/node`. Then run:
+
+        ```typescript
+        import { Nango } from '@nangohq/node';
+
+        const nango = new Nango({ apiKey: '<NANGO-API-KEY>' });
+
+        const res = await nango.get({
+            endpoint: '/v4/account',
+            providerConfigKey: '<INTEGRATION-ID>',
+            connectionId: '<CONNECTION-ID>'
+        });
+
+        console.log(res.data);
+        ```
+        </Tab>
+    </Tabs>
+
+    Or fetch credentials with the [Node SDK](/reference/backend/backend-sdk/node#get-a-connection-with-credentials) or [API](/reference/backend/http-api/connections/get).
+
+    ✅ You're connected! Check the **Logs** tab in Nango to inspect requests.
+    </Step>
+
+    <Step id="implement-in-app" title="Implement Nango in your app">
+        Follow our [quickstart](/getting-started/quickstart) to integrate Nango in your app.
+
+        To obtain your own credentials, follow the setup guide linked below.
+    </Step>
+</Steps>
+
+## 📚 Kit (OAuth) integration guides
+
+Nango-maintained guides for common use cases.
+
+- [How to register your own Kit OAuth app](/api-integrations/kit-oauth/how-to-register-your-own-kit-oauth-api-oauth-app)  
+Create an app in Kit and obtain credentials to connect it to Nango
+
+Official docs: [Kit API authentication](https://developers.kit.com/api-reference/authentication)
+
+To connect with a V4 API key instead, use the [Kit](/api-integrations/kit) integration.
+
+## 🧩 Pre-built syncs & tools for Kit (OAuth)
+
+Enable them in your dashboard. Extend and customize to fit your needs.
+
+import PreBuiltUseCases from "/snippets/generated/kit-oauth/PreBuiltUseCases.mdx"
+
+<PreBuiltUseCases />
+
+## API gotchas
+
+- `public` is the only OAuth scope Kit documents. It covers the whole V4 API: a connection can read subscribers and send broadcasts, so limit in your app what you call. The fine-grained scopes in Kit's docs, such as `emails:read`, apply to API keys only.
+- An access token lives for 48 hours. A refresh token works once: each refresh returns a new one, and Nango stores it for you. If you refresh a token outside Nango, the connection stops working.
+- An OAuth access token can send 600 requests in 60 seconds, an API key 120. A `429` answer has no `Retry-After` header.
+- Kit's bulk and purchase endpoints accept OAuth only.
+
+---

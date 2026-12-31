@@ -28522,6 +28522,26 @@ kit:
             example: kit_3a7f************************9c2e
             doc_section: '#step-1-create-a-v4-api-key'
 
+kit-oauth:
+    display_name: Kit (OAuth)
+    categories:
+        - marketing
+    auth_mode: OAUTH2
+    authorization_url: https://api.kit.com/v4/oauth/authorize
+    token_url: https://api.kit.com/v4/oauth/token
+    authorization_params:
+        response_type: code
+    token_params:
+        grant_type: authorization_code
+    refresh_params:
+        grant_type: refresh_token
+    default_scopes:
+        - public
+    proxy:
+        base_url: https://api.kit.com
+    docs: https://nango.dev/docs/api-integrations/kit-oauth
+    setup_guide_url: https://nango.dev/docs/api-integrations/kit-oauth/how-to-register-your-own-kit-oauth-api-oauth-app
+
 klazify:
     display_name: Klazify
     categories:
