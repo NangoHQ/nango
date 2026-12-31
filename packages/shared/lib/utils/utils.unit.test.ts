@@ -505,6 +505,10 @@ describe('parseTokenExpirationDate', () => {
         expect(utils.parseTokenExpirationDate(now)).toBe(now);
     });
 
+    it('should return undefined for an invalid Date', () => {
+        expect(utils.parseTokenExpirationDate(new Date(NaN))).toBeUndefined();
+    });
+
     it('should convert a UNIX timestamp (in seconds) to a Date', () => {
         const unixSeconds = 1719240000;
         const expected = new Date(unixSeconds * 1000);

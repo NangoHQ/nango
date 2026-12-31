@@ -80,35 +80,24 @@ export function dirname(thisFile?: string) {
 }
 
 export function parseTokenExpirationDate(expirationDate: any): Date | undefined {
+    let date: Date | undefined;
     if (expirationDate instanceof Date) {
-        return expirationDate;
-    }
-
-    if (typeof expirationDate === 'number') {
+        date = expirationDate;
+    } else if (typeof expirationDate === 'number') {
         const dateFromValue = new Date(expirationDate);
         // Check if expirationDate is a full timestamp in milliseconds
         const isMs = dateFromValue.getFullYear() > 1971;
-        if (isMs) {
-            return new Date(expirationDate);
-        }
-        // UNIX timestamp
-        return new Date(expirationDate * 1000);
-    }
-
-    if (typeof expirationDate === 'string') {
+        date = isMs ? dateFromValue : new Date(expirationDate * 1000);
+    } else if (typeof expirationDate === 'string') {
         // ISO 8601 string
-        const date = new Date(expirationDate);
-        if (!isNaN(date.getTime())) {
-            return date;
-        }
-
+        date = new Date(expirationDate);
         // Check for "D+:HH:MM" format (e.g., "177:05:38")(tableau expire in value)
-        if (/^\d+:\d{2}:\d{2}$/.test(expirationDate)) {
-            return parseDayHourMinuteDuration(expirationDate);
+        if (Number.isNaN(date.getTime()) && /^\d+:\d{2}:\d{2}$/.test(expirationDate)) {
+            date = parseDayHourMinuteDuration(expirationDate);
         }
     }
 
-    return undefined;
+    return date && !Number.isNaN(date.getTime()) ? date : undefined;
 }
 
 function parseDayHourMinuteDuration(timeStr: string): Date | undefined {
