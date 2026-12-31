@@ -393,7 +393,7 @@ Create a reconnect session for a given `connection_id`.
 You can pass `tags` to update connection attribution during reconnection.
 Use this method when a user needs to input new credentials or to manually refresh token.
 
-<Info>This method is only compatible with `connection_id` created with a session token.</Info>
+<Info>This method works with any existing connection, including ones imported through the API.</Info>
 
 ```js
 const { data } = await nango.createReconnectSession({

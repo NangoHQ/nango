@@ -1,0 +1,68 @@
+{
+    "formatVersion": 1,
+    "providers": {
+        "aircall": {
+            "file": "catalog/aircall.json",
+            "sha256": "cefaf07ce4952b51d6288915010e97620ed7a95c751e82a7f6807076d7fe1dab",
+            "counts": {
+                "actions": 1,
+                "syncs": 0,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "airtable": {
+            "file": "catalog/airtable.json",
+            "sha256": "7dccb2596a2e58bb6df6e15f38fb74f931fe46a7cd20f6507b3d6d162b338159",
+            "counts": {
+                "actions": 1,
+                "syncs": 2,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "airtable-pat": {
+            "aliasOf": "airtable"
+        },
+        "github": {
+            "file": "catalog/github.json",
+            "sha256": "9872dfbe0b44107496ee69a4b73f9868d87fbd5a0f9afbc75aaa05ad6359c0ba",
+            "counts": {
+                "actions": 4,
+                "syncs": 2,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "google-calendar": {
+            "file": "catalog/google-calendar.json",
+            "sha256": "7dc5e3f4c288544202b855853d2fe702f3f5fbc72b5de634dd83ad14cef39f83",
+            "counts": {
+                "actions": 3,
+                "syncs": 2,
+                "functions": 0,
+                "tools": 0
+            }
+        },
+        "replicate": {
+            "file": "catalog/replicate.json",
+            "sha256": "bff1bc91ff5492b9b0c67e7a8882cc44025afa17c3f5c3bef7e29ca25ef94caa",
+            "counts": {
+                "actions": 1,
+                "syncs": 0,
+                "functions": 2,
+                "tools": 1
+            }
+        },
+        "slack": {
+            "file": "catalog/slack.json",
+            "sha256": "396dd64803b652a42852c30048ebd7d41c429527180851992259e5d90089473e",
+            "counts": {
+                "actions": 1,
+                "syncs": 0,
+                "functions": 1,
+                "tools": 1
+            }
+        }
+    }
+}

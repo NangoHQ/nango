@@ -15,6 +15,8 @@ Create your environment file:
 
 ```sh
 cp .env.example .env
+echo "NANGO_SESSION_SIGNING_TOKEN=$(openssl rand -base64 32)" >> .env
+echo "NANGO_PASSWORD_RESET_SIGNING_TOKEN=$(openssl rand -base64 32)" >> .env
 ```
 
 Start the databases and queue:
@@ -37,7 +39,7 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ## Run integrations
 
-Create a directory for your integrations and install the CLI: 
+Create a directory for your integrations and install the CLI:
 
 ```sh
 mkdir nango-integrations

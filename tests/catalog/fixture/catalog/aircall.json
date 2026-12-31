@@ -1,0 +1,51 @@
+{
+    "providerConfigKey": "aircall",
+    "sdkVersion": "0.72.6",
+    "onEventScripts": {
+        "post-connection-creation": [],
+        "pre-connection-deletion": [],
+        "validate-connection": []
+    },
+    "syncs": [],
+    "actions": [
+        {
+            "type": "action",
+            "endpoint": null,
+            "features": [],
+            "name": "create-contact",
+            "description": "Create a contact.",
+            "input": "ActionInput_aircall_createcontact",
+            "output": [
+                "ActionOutput_aircall_createcontact"
+            ],
+            "scopes": [
+                "public_api"
+            ],
+            "usedModels": [
+                "ActionInput_aircall_createcontact",
+                "ActionOutput_aircall_createcontact"
+            ],
+            "version": "1.0.0",
+            "json_schema": {
+                "definitions": {
+                    "ActionInput_aircall_createcontact": {
+                        "type": "object",
+                        "properties": {
+                            "first_name": {
+                                "type": "string"
+                            },
+                            "last_name": {
+                                "type": "string"
+                            }
+                        },
+                        "required": [],
+                        "additionalProperties": false
+                    },
+                    "ActionOutput_aircall_createcontact": {
+                        "type": "object"
+                    }
+                }
+            }
+        }
+    ]
+}
