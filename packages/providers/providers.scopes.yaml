@@ -6419,6 +6419,10 @@ kintone:
     - k:file:read
     - k:file:write
 
+# source: https://developers.kit.com/api-reference/oauth-refresh-token-flow
+kit-oauth:
+    - public
+
 # source: https://developers.klaviyo.com/en/docs/authenticate_
 klaviyo-oauth:
     - accounts:read
