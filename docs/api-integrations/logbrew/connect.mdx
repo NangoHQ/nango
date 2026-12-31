@@ -1,0 +1,32 @@
+---
+title: LogBrew - How do I link my account?
+sidebarTitle: LogBrew
+---
+
+## Overview
+
+To authenticate with LogBrew, you need a **Read Key** for one LogBrew project.
+
+A read key reads the issues, logs, traces, product actions, metrics, releases, and product analytics of its project. It cannot send telemetry or change data.
+
+### Prerequisites
+
+- A LogBrew account. If you don't have one, [sign up](https://logbrew.co) for free.
+- A LogBrew project.
+
+### Instructions
+
+#### Step 1: Create a read key
+
+1. Sign in to the [LogBrew dashboard](https://logbrew.co/dashboard) and open **Projects**.
+2. On the project card, click the key icon to open **API keys** for that project.
+3. Enter a key name, set **Key type** to **Read key (reads this project)**, and click **Create Key**.
+4. Copy the key. It starts with `lbw_read_`. LogBrew shows it only once.
+
+#### Step 2: Enter your read key in the Connect UI
+
+1. Open the form where you need to authenticate with LogBrew.
+2. Enter your key in the **Read Key** field.
+3. Submit the form, and you should be successfully authenticated.
+
+You are now connected to LogBrew.
