@@ -1276,7 +1276,16 @@ export class Nango {
             } else {
                 const tmp = new URL(url);
                 for (const [k, v] of Object.entries(config.params)) {
-                    tmp.searchParams.set(k, v as string);
+                    if (Array.isArray(v)) {
+                        tmp.searchParams.delete(k);
+                        for (const el of v) {
+                            if (el !== null && el !== undefined) {
+                                tmp.searchParams.append(k, String(el));
+                            }
+                        }
+                    } else if (v !== null && v !== undefined) {
+                        tmp.searchParams.set(k, String(v));
+                    }
                 }
                 url = tmp.href;
             }
