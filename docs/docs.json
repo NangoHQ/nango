@@ -1845,6 +1845,8 @@
               "api-integrations/laposta",
               "api-integrations/lastpass",
               "api-integrations/lattice",
+              "api-integrations/launchdarkly",
+              "api-integrations/launchdarkly-eu",
               "api-integrations/laylo",
               "api-integrations/lea-crm",
               "api-integrations/leadboxer",
