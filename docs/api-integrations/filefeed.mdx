@@ -1,0 +1,82 @@
+---
+title: 'FileFeed'
+sidebarTitle: 'FileFeed'
+description: 'Integrate your application with the FileFeed API'
+---
+
+## 🚀 Quickstart
+
+Connect to FileFeed with Nango and see data flow in 2 minutes.
+
+<Steps>
+    <Step id="create-integration" title="Create the integration">
+    In Nango ([free signup](https://app.nango.dev)), go to **Integrations** -> _Configure New Integration_ -> _FileFeed_.
+    </Step>
+    <Step id="authorize-filefeed" title="Authorize FileFeed">
+    Go to **Connections** -> _Add Test Connection_ -> _Authorize_, then enter your API key. Later, you'll let your users do the same directly from your app.
+    </Step>
+    <Step id="call-filefeed-api" title="Call the FileFeed API">
+    Let's make your first request to the FileFeed API to list the connections of the workspace. In FileFeed, a connection is one SFTP or email endpoint that receives files. Replace the placeholders below with your [Environment API key](/reference/backend/http-api/api-keys), integration ID, and connection ID:
+    <Tabs>
+        <Tab title="cURL">
+
+            ```bash
+            curl "https://api.nango.dev/proxy/connections" \
+              -H "Authorization: Bearer <NANGO-API-KEY>" \
+              -H "Provider-Config-Key: <INTEGRATION-ID>" \
+              -H "Connection-Id: <CONNECTION-ID>"
+            ```
+
+        </Tab>
+
+        <Tab title="Node">
+
+        Install Nango's backend SDK with `npm i @nangohq/node`. Then run:
+
+        ```typescript
+        import { Nango } from '@nangohq/node';
+
+        const nango = new Nango({ apiKey: '<NANGO-API-KEY>' });
+
+        const res = await nango.get({
+            endpoint: '/connections',
+            providerConfigKey: '<INTEGRATION-ID>',
+            connectionId: '<CONNECTION-ID>'
+        });
+
+        console.log(res.data);
+        ```
+        </Tab>
+    </Tabs>
+
+    Or fetch credentials with the [Node SDK](/reference/backend/backend-sdk/node#get-a-connection-with-credentials) or [API](/reference/backend/http-api/connections/get).
+
+    ✅ You're connected! Check the **Logs** tab in Nango to inspect requests.
+    </Step>
+
+    <Step id="implement-in-app" title="Implement Nango in your app">
+        Follow our [quickstart](/getting-started/quickstart) to integrate Nango in your app.
+    </Step>
+</Steps>
+
+## 📚 FileFeed integration guides
+
+- [How do I link my account?](/api-integrations/filefeed/connect)  
+Get your FileFeed API key and connect it in the Connect UI.
+
+Official docs: [FileFeed API](https://docs.filefeed.io/api-reference/introduction)
+
+## 🧩 Pre-built syncs & tools for FileFeed
+
+Explore Nango-provided tools in your dashboard. Extend and customize them to fit your needs.
+
+import PreBuiltUseCases from "/snippets/generated/filefeed/PreBuiltUseCases.mdx"
+
+<PreBuiltUseCases />
+
+## API gotchas
+
+- Nango sends `FileFeed-Version: 2026-05-25` on every call, so the response shapes do not depend on the default version of the workspace. To use another version, send `Nango-Proxy-FileFeed-Version` on the proxy request. See [Versioning](https://docs.filefeed.io/api-reference/introduction#versioning).
+- The API key belongs to a user of a FileFeed workspace. Calls with the key act as that user.
+
+---

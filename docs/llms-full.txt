@@ -16646,6 +16646,7 @@ Use these slugs to construct provider-specific docs URLs only when needed.
 | `figma` | Figma | OAUTH2 | [docs](https://nango.dev/docs/api-integrations/figma.md) |  |  | design, productivity |
 | `figma-scim` | Figma (SCIM) | API_KEY | [docs](https://nango.dev/docs/api-integrations/figma-scim.md) | [connect](https://nango.dev/docs/api-integrations/figma-scim/connect.md) |  | design, productivity |
 | `fiix` | Fiix | BASIC | [docs](https://nango.dev/docs/api-integrations/fiix.md) | [connect](https://nango.dev/docs/api-integrations/fiix/connect.md) |  | erp |
+| `filefeed` | FileFeed | API_KEY | [docs](https://nango.dev/docs/api-integrations/filefeed.md) | [connect](https://nango.dev/docs/api-integrations/filefeed/connect.md) |  | storage |
 | `filepost` | FilePost | API_KEY | [docs](https://nango.dev/docs/api-integrations/filepost.md) | [connect](https://nango.dev/docs/api-integrations/filepost/connect.md) |  | storage |
 | `files-com` | Files.com | API_KEY | [docs](https://nango.dev/docs/api-integrations/files-com.md) | [connect](https://nango.dev/docs/api-integrations/files-com/connect.md) |  | storage |
 | `filescan` | Filescan | API_KEY | [docs](https://nango.dev/docs/api-integrations/filescan.md) | [connect](https://nango.dev/docs/api-integrations/filescan/connect.md) |  | dev-tools |
