@@ -21,7 +21,7 @@ import {
     SyncJobsType,
     SyncStatus
 } from '@nangohq/shared';
-import { Ok } from '@nangohq/utils';
+import { Err, Ok } from '@nangohq/utils';
 
 import { server } from './server.js';
 
@@ -623,6 +623,142 @@ describe('Persist API', () => {
             const response = await getResult({ sessionId, recordId }, 999999);
 
             expect(response.status).toEqual(404);
+        });
+    });
+
+    describe('postAgentSessionResult', () => {
+        const recordId = '7a1f7c0e-2f3a-4c59-8f0b-7a6f1d2e3b4c';
+        const query = new URLSearchParams({ recordId, toolName: 'list-emails' }).toString();
+        let sessionId: string;
+
+        const seedSession = async ({ ended }: { ended: boolean }) => {
+            const [session] = await db
+                .knex('agent_sessions')
+                .insert({
+                    account_id: seed.account.id,
+                    environment_id: seed.env.id,
+                    resolved_connections: {},
+                    compiled_toolset: {},
+                    meta_tools: {},
+                    expires_at: new Date(Date.now() + 60_000),
+                    ...(ended ? { ended_at: new Date(), ended_reason: 'terminated' } : {})
+                })
+                .returning<{ id: string }[]>('id');
+            if (!session) {
+                throw new Error('Failed to seed the agent session');
+            }
+            return session.id;
+        };
+
+        beforeAll(async () => {
+            sessionId = await seedSession({ ended: false });
+        });
+
+        const taskToken = async (res: Record<string, unknown>) =>
+            await mintTaskCapabilityToken({
+                privateKey: taskKeyMaterial.pem,
+                kid: taskKeyId,
+                taskId: 'task-1',
+                res: { environmentId: seed.env.id, connectionId: seed.connection.id, ...res },
+                scopes: ['persist:agent-session-result']
+            });
+
+        const postResult = async (body: string, bearer: string, session = sessionId) =>
+            fetch(`${serverUrl}/environment/${seed.env.id}/connection/${seed.connection.id}/agent-session-result/${session}?${query}`, {
+                method: 'POST',
+                headers: { Authorization: `Bearer ${bearer}`, 'Content-Type': 'application/json' },
+                body
+            });
+
+        const storedRecord = async (session = sessionId) => {
+            const res = await fetch(
+                `${serverUrl}/environment/${seed.env.id}/connection/${seed.connection.id}/agent-session-result/${session}?${new URLSearchParams({ recordId }).toString()}`,
+                { headers: { Authorization: `Bearer ${mockSecretKey}` } }
+            );
+            return ((await res.json()) as { record: Record<string, unknown> | null }).record;
+        };
+
+        it('should store the body as the result, readable back by its record id', async () => {
+            const response = await postResult(JSON.stringify({ emails: ['a', 'b'] }), await taskToken({ sessionId }));
+
+            expect(response.status).toEqual(204);
+            expect(await storedRecord()).toMatchObject({ id: recordId, tool: 'list-emails', data: { emails: ['a', 'b'] } });
+        });
+
+        it('should store a result that is not an object', async () => {
+            const response = await postResult(JSON.stringify('a plain string result'), await taskToken({ sessionId }));
+
+            expect(response.status).toEqual(204);
+            expect(await storedRecord()).toMatchObject({ id: recordId, data: 'a plain string result' });
+        });
+
+        it('should store a null result', async () => {
+            const nullSessionId = await seedSession({ ended: false });
+
+            const response = await postResult('null', await taskToken({ sessionId: nullSessionId }), nullSessionId);
+
+            expect(response.status).toEqual(204);
+            expect(await storedRecord(nullSessionId)).toMatchObject({ id: recordId, data: null });
+        });
+
+        it('should 400 a body sent without a JSON Content-Type, and store nothing', async () => {
+            const textSessionId = await seedSession({ ended: false });
+
+            const response = await fetch(
+                `${serverUrl}/environment/${seed.env.id}/connection/${seed.connection.id}/agent-session-result/${textSessionId}?${query}`,
+                {
+                    method: 'POST',
+                    headers: { Authorization: `Bearer ${await taskToken({ sessionId: textSessionId })}`, 'Content-Type': 'text/plain' },
+                    body: JSON.stringify({ emails: ['a'] })
+                }
+            );
+
+            expect(response.status).toEqual(400);
+            expect(await response.json()).toMatchObject({ error: { code: 'invalid_request' } });
+            expect(await storedRecord(textSessionId)).toBeNull();
+        });
+
+        it('should not keep a result written after its session ended', async () => {
+            const endedSessionId = await seedSession({ ended: true });
+
+            const response = await postResult(JSON.stringify({ emails: ['a'] }), await taskToken({ sessionId: endedSessionId }), endedSessionId);
+
+            expect(response.status).toEqual(410);
+            expect(await response.json()).toMatchObject({ error: { code: 'agent_session_ended' } });
+            expect(await storedRecord(endedSessionId)).toBeNull();
+        });
+
+        it('should not keep a result for a session that does not exist', async () => {
+            const unknownSessionId = '3c2b1a0e-8d3b-4e0a-9d4c-3f0d6c1b2a10';
+
+            const response = await postResult('{}', await taskToken({ sessionId: unknownSessionId }), unknownSessionId);
+
+            expect(response.status).toEqual(410);
+            expect(await storedRecord(unknownSessionId)).toBeNull();
+        });
+
+        it('should keep what a session stored when its status cannot be checked', async () => {
+            await postResult(JSON.stringify({ emails: ['a'] }), await taskToken({ sessionId }));
+            const shared = await import('@nangohq/shared');
+            const check = vi.spyOn(shared, 'isAgentSessionEnded').mockResolvedValueOnce(Err(new Error('database is down')));
+
+            const response = await postResult(JSON.stringify({ emails: ['b'] }), await taskToken({ sessionId }));
+
+            expect(response.status).toEqual(500);
+            expect(await storedRecord()).toMatchObject({ data: { emails: ['b'] } });
+            check.mockRestore();
+        });
+
+        it('should 401 a task token bound to another session', async () => {
+            const response = await postResult('{}', await taskToken({ sessionId: '11111111-2222-4333-8444-555555555555' }));
+
+            expect(response.status).toEqual(401);
+        });
+
+        it('should 401 a task token bound to no session', async () => {
+            const response = await postResult('{}', await taskToken({}));
+
+            expect(response.status).toEqual(401);
         });
     });
 
@@ -1234,7 +1370,7 @@ describe('Persist API', () => {
 
         it('rejects every connection route when the connection belongs to another environment', async () => {
             const routes = connectionRoutes();
-            expect(routes).toHaveLength(11);
+            expect(routes).toHaveLength(12);
             for (const route of routes) {
                 const path = route.path
                     .replace(':environmentId', String(seed.env.id))
