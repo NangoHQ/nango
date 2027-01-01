@@ -1,0 +1,38 @@
+---
+title: 'Atomic Mail (MCP)'
+sidebarTitle: 'Atomic Mail (MCP)'
+description: 'Connect an AI agent to Atomic Mail with OAuth and search an email inbox for signup confirmations, receipts, or build alerts through Nango.'
+---
+
+## Connect an agent inbox
+
+<Steps>
+    <Step title="Create the integration">
+        In [Integrations](https://app.nango.dev/dev/integrations), select **Add integration** and search for **Atomic Mail (MCP)**. Nango registers the OAuth client automatically.
+    </Step>
+    <Step title="Authorize access">
+        In [Connections](https://app.nango.dev/dev/connections), select **Add test connection** and choose your Atomic Mail integration. Sign in to Atomic Mail and choose a default inbox.
+
+        The default scope is `mail.read`. Sending requires `mail.send`. The grant can cover all agent inboxes owned by the account, so use a separate account to isolate test mail.
+    </Step>
+    <Step title="Find a signup confirmation">
+        After initializing your [Atomic Mail MCP](https://docs.atomicmail.ai/mcp-remote) session, send this JSON body to `POST https://api.nango.dev/proxy/mcp`. Set `Provider-Config-Key` to your integration ID and `Connection-Id` to your test connection ID. Use your Nango environment API key as the bearer token. Replace the query with a unique subject from your test run.
+
+        ```json
+        {
+          "jsonrpc": "2.0",
+          "id": 2,
+          "method": "tools/call",
+          "params": {
+            "name": "search_messages",
+            "arguments": { "query": "Welcome to staging" }
+          }
+        }
+        ```
+
+        Check the result for a matching message. To search another inbox, call `list_agents` and pass the returned `accountId` as `agent_id` to `search_messages`.
+    </Step>
+    <Step title="Connect users from your app">
+        Follow the [Nango authentication guide](/guides/auth/overview) to let users connect their own accounts. Check the [granted scopes](https://docs.atomicmail.ai/oauth) before offering to send a reply.
+    </Step>
+</Steps>

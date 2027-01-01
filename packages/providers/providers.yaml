@@ -4724,6 +4724,44 @@ atlassian-service-account-oauth2:
             secret: true
             doc_section: '#step-1-creating-oauth-client-credentials'
 
+atomic-mail-mcp:
+    display_name: Atomic Mail (MCP)
+    categories:
+        - communication
+        - productivity
+        - mcp
+    auth_mode: MCP_OAUTH2
+    client_registration: dynamic
+    authorization_url: https://auth.atomicmail.ai/oauth/authorize
+    token_url: https://auth.atomicmail.ai/oauth/token
+    registration_url: https://auth.atomicmail.ai/oauth/register
+    token_request_auth_method: none
+    # Access tokens last 15 minutes, the same as the default refresh window.
+    token_expiration_buffer: 60
+    default_scopes:
+        - mail.read
+    authorization_params:
+        response_type: code
+        resource: https://mcp.atomicmail.ai/mcp
+    registration_params:
+        response_types:
+            - code
+        grant_types:
+            - authorization_code
+            - refresh_token
+    token_params:
+        grant_type: authorization_code
+        resource: https://mcp.atomicmail.ai/mcp
+    refresh_params:
+        grant_type: refresh_token
+        resource: https://mcp.atomicmail.ai/mcp
+    mcp_endpoint: /mcp
+    proxy:
+        base_url: https://mcp.atomicmail.ai
+        headers:
+            accept: application/json,text/event-stream
+    docs: https://nango.dev/docs/api-integrations/atomic-mail-mcp
+
 attention:
     display_name: Attention
     categories:
