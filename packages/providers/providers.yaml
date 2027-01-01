@@ -19768,6 +19768,36 @@ fieldpulse:
             description: Your FieldPulse account API key.
             doc_section: '#step-2-generate-your-api-key'
 
+filefeed:
+    display_name: FileFeed
+    categories:
+        - storage
+    auth_mode: API_KEY
+    proxy:
+        base_url: https://api.sftpsync.io
+        headers:
+            x-api-key: ${apiKey}
+            filefeed-version: '2026-05-25'
+        retry:
+            after:
+                - 'retry-after-short'
+                - 'retry-after-medium'
+                - 'retry-after-long'
+        verification:
+            method: GET
+            endpoints:
+                - /connections
+    docs: https://nango.dev/docs/api-integrations/filefeed
+    docs_connect: https://nango.dev/docs/api-integrations/filefeed/connect
+    credentials:
+        apiKey:
+            type: string
+            title: API Key
+            description: Your FileFeed API key
+            pattern: '^[a-f0-9]{32,}$'
+            example: 4f9c****************a71e
+            doc_section: '#step-1-get-your-api-key'
+
 filepost:
     display_name: FilePost
     categories:
