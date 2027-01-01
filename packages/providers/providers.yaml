@@ -53474,7 +53474,7 @@ zoho-calendar:
         - productivity
     alias: zoho
     proxy:
-        base_url: https://calendar.zoho.com/api
+        base_url: https://calendar.zoho.${connectionConfig.extension}/api || https://calendar.zoho.com/api
     docs: https://nango.dev/docs/api-integrations/zoho-calendar
     docs_connect: https://nango.dev/docs/api-integrations/zoho-calendar/connect
     connection_config:
@@ -53636,7 +53636,7 @@ zoho-people:
         - hr
     alias: zoho
     proxy:
-        base_url: https://people.zoho.com
+        base_url: https://people.zoho.${connectionConfig.extension} || https://people.zoho.com
     docs: https://nango.dev/docs/api-integrations/zoho-people
     docs_connect: https://nango.dev/docs/api-integrations/zoho-people/connect
     connection_config:
