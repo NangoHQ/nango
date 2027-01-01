@@ -4736,6 +4736,8 @@ atomic-mail-mcp:
     token_url: https://auth.atomicmail.ai/oauth/token
     registration_url: https://auth.atomicmail.ai/oauth/register
     token_request_auth_method: none
+    # Access tokens last 15 minutes, the same as the default refresh window.
+    token_expiration_buffer: 60
     default_scopes:
         - mail.read
     authorization_params:
