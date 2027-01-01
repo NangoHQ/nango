@@ -16986,6 +16986,7 @@ Use these slugs to construct provider-specific docs URLs only when needed.
 | `leadmagic` | LeadMagic | API_KEY | [docs](https://nango.dev/docs/api-integrations/leadmagic.md) | [connect](https://nango.dev/docs/api-integrations/leadmagic/connect.md) |  | marketing, crm |
 | `leapsome` | Leapsome | TWO_STEP | [docs](https://nango.dev/docs/api-integrations/leapsome.md) | [connect](https://nango.dev/docs/api-integrations/leapsome/connect.md) |  | hr |
 | `lemlist` | lemlist | BASIC | [docs](https://nango.dev/docs/api-integrations/lemlist.md) | [connect](https://nango.dev/docs/api-integrations/lemlist/connect.md) |  | marketing, communication |
+| `lemongraph-mcp` | Lemongraph (MCP) | MCP_OAUTH2 | [docs](https://nango.dev/docs/api-integrations/lemongraph-mcp.md) |  |  | mcp, productivity |
 | `lessonly` | Lessonly | BASIC | [docs](https://nango.dev/docs/api-integrations/lessonly.md) |  |  | productivity |
 | `lettr` | Lettr | API_KEY | [docs](https://nango.dev/docs/api-integrations/lettr.md) | [connect](https://nango.dev/docs/api-integrations/lettr/connect.md) |  | communication |
 | `lever` | Lever (OAuth) | OAUTH2 | [docs](https://nango.dev/docs/api-integrations/lever.md) |  |  | ats |
