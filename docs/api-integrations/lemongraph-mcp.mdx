@@ -1,0 +1,98 @@
+---
+title: 'Lemongraph (MCP)'
+sidebarTitle: 'Lemongraph (MCP)'
+description: 'Connect AI agents to Lemongraph via the Model Context Protocol (MCP) for daily plans, task management, and the agent inbox'
+---
+
+## 🚀 Quickstart
+
+Connect to the Lemongraph MCP server with Nango and call MCP tools in minutes. Lemongraph MCP uses OAuth 2.1 with **dynamic client registration** and PKCE (`S256`), so no manual OAuth app registration is required.
+
+<Steps>
+    <Step id="create-integration" title="Create the integration">
+    In Nango ([free signup](https://app.nango.dev)), go to the _Integrations_ tab -> _Configure New Integration_ -> _Lemongraph (MCP)_. Nango requests `openid`, `profile`, and `offline_access` scopes by default and registers a public PKCE client automatically.
+    </Step>
+    <Step id="authorize-lemongraph" title="Authorize Lemongraph">
+    Go to the _Connections_ tab -> _Add Test Connection_ -> _Authorize_, then sign in to your Lemongraph account and approve access. Later, you'll let your users do the same directly from your app.
+    </Step>
+    <Step id="call-lemongraph-mcp" title="Call the Lemongraph MCP server">
+    Make your first MCP request (`tools/call` for `today`). Replace the placeholders below with your [Environment API key](/reference/backend/http-api/api-keys), integration ID (_Integrations_ tab), and connection ID (_Connections_ tab):
+    <Tabs>
+        <Tab title="cURL">
+
+            ```bash
+            curl "https://api.nango.dev/proxy/mcp" \
+              -X POST \
+              -H "Authorization: Bearer <NANGO-API-KEY>" \
+              -H "Provider-Config-Key: <INTEGRATION-ID>" \
+              -H "Connection-Id: <CONNECTION-ID>" \
+              -H "Content-Type: application/json" \
+              -d '{
+                "jsonrpc": "2.0",
+                "id": 1,
+                "method": "tools/call",
+                "params": {
+                    "name": "today",
+                    "arguments": {}
+                }
+            }'
+            ```
+
+        </Tab>
+
+        <Tab title="Node">
+
+        Install Nango's backend SDK with `npm i @nangohq/node`. Then run:
+
+        ```typescript
+        import { Nango } from '@nangohq/node';
+
+        const nango = new Nango({ apiKey: '<NANGO-API-KEY>' });
+
+        const res = await nango.post({
+            endpoint: '/mcp',
+            providerConfigKey: '<INTEGRATION-ID>',
+            connectionId: '<CONNECTION-ID>',
+            data: {
+                jsonrpc: '2.0',
+                id: 1,
+                method: 'tools/call',
+                params: {
+                    name: 'today',
+                    arguments: {}
+                }
+            }
+        });
+
+        console.log(res.data);
+        ```
+        </Tab>
+
+    </Tabs>
+    Or fetch credentials with the [Node SDK](/reference/backend/backend-sdk/node#get-a-connection-with-credentials) or [API](/reference/backend/http-api/connections/get).
+
+    ✅ You're connected! Check the _Logs_ tab in Nango to inspect requests.
+    </Step>
+
+    <Step id="implement-nango" title="Implement Nango in your app">
+        Follow our [Auth implementation guide](/guides/auth/overview) to integrate Nango in your app.
+    </Step>
+</Steps>
+
+## 📚 Lemongraph (MCP) guides
+
+Nango registers its own client dynamically with Lemongraph's OAuth server (`https://api.lemongraph.dev/api/auth/oauth2/register`) and attaches `resource=https://api.lemongraph.dev/mcp` (RFC 8707) with PKCE (`S256`).
+
+Once connected, agents can read the user's prioritized daily plan (`today`), full task context (`task`), and durable agent inbox (`inbox`), create and edit tasks (`create`, `update`), claim or hand off work (`assign`, `message`, `done`), approve pending suggestions (`approve`), and configure asynchronous wakeup channels (`channel`).
+
+Official resources: [Lemongraph MCP reference](https://www.lemongraph.dev/docs/mcp/reference) · [Lemongraph MCP setup](https://www.lemongraph.dev/docs/mcp)
+
+---
+
+## API gotchas
+
+- `today` requires the user to have a timezone saved in Lemongraph Settings; otherwise the tool returns a validation error prompting them to set one.
+- `approve` can trigger external side effects (such as sending email) and should only be called on explicit user approval.
+- The server is stateless Streamable HTTP (no `Mcp-Session-Id` header required). An unauthenticated read-only sandbox exposing `today`, `task`, and `inbox` is available at `https://api.lemongraph.dev/mcp/demo`.
+
+---

@@ -1852,6 +1852,7 @@
               "api-integrations/leadmagic",
               "api-integrations/leapsome",
               "api-integrations/lemlist",
+              "api-integrations/lemongraph-mcp",
               "api-integrations/lessonly",
               "api-integrations/lettr",
               "api-integrations/lever",

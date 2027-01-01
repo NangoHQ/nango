@@ -29317,6 +29317,43 @@ lemlist:
             pattern: '[a-f0-9]$'
             doc_section: '#step-1-generating-your-api-key'
 
+lemongraph-mcp:
+    display_name: Lemongraph (MCP)
+    categories:
+        - mcp
+        - productivity
+    auth_mode: MCP_OAUTH2
+    client_registration: dynamic
+    authorization_url: https://api.lemongraph.dev/api/auth/oauth2/authorize
+    token_url: https://api.lemongraph.dev/api/auth/oauth2/token
+    registration_url: https://api.lemongraph.dev/api/auth/oauth2/register
+    token_request_auth_method: none
+    default_scopes:
+        - openid
+        - profile
+        - offline_access
+    authorization_params:
+        response_type: code
+        resource: https://api.lemongraph.dev/mcp
+    registration_params:
+        response_types:
+            - code
+        grant_types:
+            - authorization_code
+            - refresh_token
+    token_params:
+        grant_type: authorization_code
+        resource: https://api.lemongraph.dev/mcp
+    refresh_params:
+        grant_type: refresh_token
+        resource: https://api.lemongraph.dev/mcp
+    mcp_endpoint: /mcp
+    proxy:
+        base_url: https://api.lemongraph.dev
+        headers:
+            accept: application/json,text/event-stream
+    docs: https://nango.dev/docs/api-integrations/lemongraph-mcp
+
 lettr:
     display_name: Lettr
     categories:
