@@ -1,0 +1,93 @@
+---
+title: 'PostFast'
+sidebarTitle: 'PostFast'
+description: 'Integrate your application with the PostFast API'
+---
+
+## Quickstart
+
+Connect to PostFast with Nango and see data flow in 2 minutes. PostFast schedules and publishes social media posts, including video, to Instagram, TikTok, Facebook, YouTube, LinkedIn, X, Threads, Pinterest, Bluesky, Telegram and Google Business Profile. The PostFast API uses API key authentication, so no user redirect is required.
+
+<Steps>
+    <Step title="Create the integration" id="create-integration">
+    In Nango ([free signup](https://app.nango.dev)), go to [Integrations](https://app.nango.dev/dev/integrations) -> _Configure New Integration_ -> _PostFast_.
+    </Step>
+    <Step title="Connect PostFast" id="connect-postfast">
+    Go to [Connections](https://app.nango.dev/dev/connections) -> _Add Test Connection_. Enter your PostFast API key, then save.
+    </Step>
+    <Step title="Call the PostFast API" id="call-postfast-api">
+    Let's make your first request to the PostFast API: list the social accounts connected to the key's workspace. Replace the placeholders below with your [Environment API key](/reference/backend/http-api/api-keys), [integration ID](https://app.nango.dev/dev/integrations), and [connection ID](https://app.nango.dev/dev/connections):
+    <Tabs>
+        <Tab title="cURL">
+
+            ```bash
+            curl "https://api.nango.dev/proxy/social-media/my-social-accounts" \
+              -H "Authorization: Bearer <NANGO-API-KEY>" \
+              -H "Provider-Config-Key: <INTEGRATION-ID>" \
+              -H "Connection-Id: <CONNECTION-ID>"
+            ```
+
+        </Tab>
+
+        <Tab title="Node">
+
+        Install Nango's backend SDK with `npm i @nangohq/node`. Then run:
+
+        ```typescript
+        import { Nango } from '@nangohq/node';
+
+        const nango = new Nango({ apiKey: '<NANGO-API-KEY>' });
+
+        const res = await nango.get({
+            endpoint: '/social-media/my-social-accounts',
+            providerConfigKey: '<INTEGRATION-ID>',
+            connectionId: '<CONNECTION-ID>'
+        });
+
+        console.log(res.data);
+        ```
+        </Tab>
+    </Tabs>
+    Or fetch credentials with the [Node SDK](/reference/backend/backend-sdk/node#get-a-connection-with-credentials) or [API](/reference/backend/http-api/connections/get).
+
+    You're connected! Check the [Logs](https://app.nango.dev/dev/logs) tab in Nango to inspect requests.
+    </Step>
+
+    <Step title="Implement Nango in your app" id="implement-nango">
+        Follow our [Auth implementation guide](/guides/auth/overview) to integrate Nango in your app.
+
+        To get an API key, follow the guide linked below.
+    </Step>
+</Steps>
+
+## PostFast integration guides
+
+Nango maintained guides for common use cases.
+
+- [How to get your PostFast API key](/api-integrations/postfast/connect)  
+Create the API key of your PostFast workspace and connect it to Nango
+
+Official docs: [PostFast API docs](https://postfa.st/docs), also as one Markdown file at [postfa.st/docs.md](https://postfa.st/docs.md)
+
+## Pre-built syncs & tools for PostFast
+
+Enable them in your dashboard. Extend and customize to fit your needs.
+
+import PreBuiltUseCases from "/snippets/generated/postfast/PreBuiltUseCases.mdx"
+
+<PreBuiltUseCases />
+
+## Common scopes
+
+PostFast does not use scopes. An API key acts on the one workspace it was created in and on every social account connected there.
+
+## API gotchas
+
+- The key goes in the `pf-api-key` header, not `Authorization: Bearer`. A missing or wrong key gets a 403.
+- The base URL is `https://api.postfa.st`, with no version prefix, so proxy calls look like `/social-posts`.
+- Each post goes to one connected account. Read the account ids from `GET /social-media/my-social-accounts` and pass one as the post's `socialMediaId`.
+- `POST /social-posts` takes 1 to 15 posts. `status` defaults to `SCHEDULED`, which needs a future `scheduledAt` on each post; `DRAFT` saves a post without publishing it, and `approvalStatus` `PENDING_APPROVAL` holds it until it is approved. There is no publish-now call.
+- Instagram, TikTok, YouTube and Pinterest posts need media, drafts included. Get upload URLs from `POST /file/get-signed-upload-urls`, upload the file to the returned `signedUrl`, then pass the returned `key` in the post's `mediaItems`.
+- Rate limits are per endpoint and per key. The Rate Limiting section of [postfa.st/docs.md](https://postfa.st/docs.md) lists them.
+
+<Note>Contribute API gotchas by [editing this page](https://github.com/nangohq/nango/tree/master/docs/api-integrations/postfast.mdx)</Note>
