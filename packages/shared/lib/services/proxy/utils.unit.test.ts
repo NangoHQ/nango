@@ -1629,6 +1629,65 @@ describe('buildProxyURL', () => {
         });
     });
 
+    describe.each([
+        ['zoho-calendar', 'calendar', '/api'],
+        ['zoho-people', 'people', '']
+    ])('%s regional base URL', (providerKey, service, path) => {
+        const zohoProxy = (endpoint = '/test') => {
+            const provider = getProvider(providerKey);
+            if (!provider) {
+                throw new Error(`unknown provider ${providerKey}`);
+            }
+            return getDefaultProxy({ endpoint, provider });
+        };
+        const zohoConnection = (connection_config: Record<string, string>) =>
+            getTestConnection({
+                credentials: { type: 'OAUTH2', access_token: 'token', raw: {} },
+                connection_config
+            });
+
+        it.each([
+            ['com', `https://${service}.zoho.com${path}/test`],
+            ['eu', `https://${service}.zoho.eu${path}/test`],
+            ['in', `https://${service}.zoho.in${path}/test`],
+            ['com.au', `https://${service}.zoho.com.au${path}/test`],
+            ['com.cn', `https://${service}.zoho.com.cn${path}/test`],
+            ['jp', `https://${service}.zoho.jp${path}/test`],
+            ['sa', `https://${service}.zoho.sa${path}/test`],
+            ['ae', `https://${service}.zoho.ae${path}/test`],
+            ['ca', `https://${service}.zohocloud.ca${path}/test`]
+        ])('uses the regional host for extension %s', (extension, expected) => {
+            const url = buildProxyURL({ config: zohoProxy(), connection: zohoConnection({ extension }) });
+
+            expect(url).toBe(expected);
+        });
+
+        it.each([
+            ['no extension', {}],
+            ['an empty extension', { extension: '' }]
+        ])('falls back to the US host when the connection has %s', (_, connectionConfig) => {
+            const url = buildProxyURL({ config: zohoProxy(), connection: zohoConnection(connectionConfig) });
+
+            expect(url).toBe(`https://${service}.zoho.com${path}/test`);
+        });
+
+        it.each([
+            ['com', `https://${service}.zoho.com${path}/test?limit=10`, `https://${service}.zoho.com${path}/test?limit=10`],
+            ['eu', `https://${service}.zoho.eu${path}/test`, `https://${service}.zoho.eu${path}/test`],
+            ['ca', `https://${service}.zohocloud.ca${path}/test`, `https://${service}.zohocloud.ca${path}/test`]
+        ])('does not duplicate the regional base when the endpoint is absolute (extension %s)', (extension, endpoint, expected) => {
+            const url = buildProxyURL({ config: zohoProxy(endpoint), connection: zohoConnection({ extension }) });
+
+            expect(url).toBe(expected);
+        });
+
+        it('does not duplicate the US base when the endpoint is absolute and the connection has no extension', () => {
+            const url = buildProxyURL({ config: zohoProxy(`https://${service}.zoho.com${path}/test`), connection: zohoConnection({}) });
+
+            expect(url).toBe(`https://${service}.zoho.com${path}/test`);
+        });
+    });
+
     it.each([
         ['send', 'https://send.api.mailtrap.io/api/test'],
         ['sandbox', 'https://sandbox.api.mailtrap.io/api/test']
