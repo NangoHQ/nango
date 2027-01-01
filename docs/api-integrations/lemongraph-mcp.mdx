@@ -16,7 +16,7 @@ Connect to the Lemongraph MCP server with Nango and call MCP tools in minutes. L
     Go to the _Connections_ tab -> _Add Test Connection_ -> _Authorize_, then sign in to your Lemongraph account and approve access. Later, you'll let your users do the same directly from your app.
     </Step>
     <Step id="call-lemongraph-mcp" title="Call the Lemongraph MCP server">
-    Make your first MCP request (`tools/call` for `today`). Replace the placeholders below with your [Environment API key](/reference/backend/http-api/api-keys), integration ID (_Integrations_ tab), and connection ID (_Connections_ tab):
+    Make your first MCP request (`tools/list`, which works before configuring a timezone). Replace the placeholders below with your [Environment API key](/reference/backend/http-api/api-keys), integration ID (_Integrations_ tab), and connection ID (_Connections_ tab):
     <Tabs>
         <Tab title="cURL">
 
@@ -30,11 +30,8 @@ Connect to the Lemongraph MCP server with Nango and call MCP tools in minutes. L
               -d '{
                 "jsonrpc": "2.0",
                 "id": 1,
-                "method": "tools/call",
-                "params": {
-                    "name": "today",
-                    "arguments": {}
-                }
+                "method": "tools/list",
+                "params": {}
             }'
             ```
 
@@ -56,11 +53,8 @@ Connect to the Lemongraph MCP server with Nango and call MCP tools in minutes. L
             data: {
                 jsonrpc: '2.0',
                 id: 1,
-                method: 'tools/call',
-                params: {
-                    name: 'today',
-                    arguments: {}
-                }
+                method: 'tools/list',
+                params: {}
             }
         });
 
@@ -69,7 +63,7 @@ Connect to the Lemongraph MCP server with Nango and call MCP tools in minutes. L
         </Tab>
 
     </Tabs>
-    Or fetch credentials with the [Node SDK](/reference/backend/backend-sdk/node#get-a-connection-with-credentials) or [API](/reference/backend/http-api/connections/get).
+    Once the user has saved a timezone in Lemongraph Settings, call `tools/call` with `name: "today"` for their prioritized daily plan, or fetch credentials with the [Node SDK](/reference/backend/backend-sdk/node#get-a-connection-with-credentials) or [API](/reference/backend/http-api/connections/get).
 
     ✅ You're connected! Check the _Logs_ tab in Nango to inspect requests.
     </Step>
