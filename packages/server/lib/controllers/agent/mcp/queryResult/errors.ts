@@ -7,6 +7,9 @@ const logger = getLogger('Server.MCP.AgentSession.QueryResult');
 
 const MAX_DETAIL_LENGTH = 500;
 
+const UNAVAILABLE_GLOBAL_HINT =
+    'Only the language built-ins are available, plus atob, btoa, TextEncoder and TextDecoder. To decode base64 to UTF-8 text, use new TextDecoder().decode(Uint8Array.from(atob(data), (c) => c.charCodeAt(0))).';
+
 // The runner names an inline run's file inline-<integration>.cjs, and its frames carry the line in the agent's code.
 const INLINE_FRAME = /\binline-\S*?\.cjs:(\d+):\d+/;
 const OUTPUT_TOO_LARGE = /^Output size is too large/;
@@ -64,9 +67,13 @@ export function queryRunErrorToMcp(error: unknown): Error {
             }
             const name = stringOf(payload['name']) ?? 'Error';
             const line = lineOf(payload['stacktrace']);
-            return new PublicMcpError(`The code threw ${name}${line ? ` at line ${line}` : ''}: ${clip(message)}. Fix it and call nango_query_result again.`, {
-                code: 'code_failed'
-            });
+            const hint = name === 'ReferenceError' ? ` ${UNAVAILABLE_GLOBAL_HINT}` : '';
+            return new PublicMcpError(
+                `The code threw ${name}${line ? ` at line ${line}` : ''}: ${clip(message)}.${hint} Fix it and call nango_query_result again.`,
+                {
+                    code: 'code_failed'
+                }
+            );
         }
         case 'function_failure':
             if (TASK_EXPIRED.test(stringOf(payload['error']) ?? '')) {

@@ -79,12 +79,12 @@ describe('exec in transform mode', () => {
         expect(res.unwrap().output).toBe(7);
     });
 
-    it('gives the code nothing but the language built-ins', async () => {
+    it('gives the code nothing but the language built-ins and the data helpers', async () => {
         const res = await run(
-            `return [typeof nango, typeof require, typeof module, typeof exports, typeof process, typeof fetch, typeof setTimeout, typeof Buffer];`
+            `return [typeof nango, typeof require, typeof module, typeof exports, typeof process, typeof fetch, typeof setTimeout, typeof Buffer, typeof URLSearchParams, typeof URL, typeof crypto, typeof structuredClone];`
         );
 
-        expect(res.unwrap().output).toEqual(Array(8).fill('undefined'));
+        expect(res.unwrap().output).toEqual(Array(12).fill('undefined'));
     });
 
     it.each([
@@ -96,6 +96,127 @@ describe('exec in transform mode', () => {
 
         expect(error.type).toBe('script_internal_error');
         expect(error.payload).toMatchObject({ name: 'EvalError' });
+    });
+
+    describe('data helpers', () => {
+        const text = 'Héllo wörld, 日本語 🎉';
+
+        it.each(['', 'f', 'fo', 'foo', 'foob', 'fooba', 'foobar', '\u0000ÿ\u0080 binary'])('matches the platform atob and btoa for %j', async (value) => {
+            const res = await run(`return { encoded: btoa(result.value), decoded: atob(btoa(result.value)) };`, { value });
+
+            expect(res.unwrap().output).toEqual({ encoded: btoa(value), decoded: value });
+        });
+
+        it('round trips non-ASCII text through atob, btoa, TextEncoder and TextDecoder', async () => {
+            const res = await run(
+                `
+                const bytes = new TextEncoder().encode(result.text);
+                const encoded = btoa(String.fromCharCode(...bytes));
+                const decoded = new TextDecoder().decode(Uint8Array.from(atob(encoded), (char) => char.charCodeAt(0)));
+                return { encoded, decoded, length: bytes.length };
+            `,
+                { text }
+            );
+
+            expect(res.unwrap().output).toEqual({
+                encoded: Buffer.from(text, 'utf8').toString('base64'),
+                decoded: text,
+                length: Buffer.byteLength(text)
+            });
+        });
+
+        it('decodes a base64url Gmail message body with the recipe from the tool description', async () => {
+            const body = 'Hi Ana,\r\n\r\nThe invoice for Q3 is attached. Total: 1 250,00 € 日本語 🎉 💩 ÿÿ?\r\n';
+            const data = Buffer.from(body).toString('base64url');
+            expect(data).toMatch(/-/);
+            expect(data).toMatch(/_/);
+            const res = await run(`return new TextDecoder().decode(Uint8Array.from(atob(result.payload.body.data), (c) => c.charCodeAt(0)));`, {
+                payload: { body: { data } }
+            });
+
+            expect(res.unwrap().output).toBe(body);
+        });
+
+        it('decodes base64 with whitespace and missing padding like the platform', async () => {
+            const res = await run(`return [atob('Zm9v\\nYmE='), atob('Zm9vYmE'), atob(' Zm8= ')];`);
+
+            expect(res.unwrap().output).toEqual([atob('Zm9v\nYmE='), atob('Zm9vYmE'), atob(' Zm8= ')]);
+        });
+
+        it('rejects invalid input to atob and btoa', async () => {
+            const res = await run(`
+                const errors = [];
+                for (const call of [() => atob('a'), () => atob('ab$c'), () => atob('a=bc'), () => btoa('日本'), () => atob(), () => btoa()]) {
+                    try { call(); errors.push(null); } catch (error) { errors.push(error.name); }
+                }
+                return errors;
+            `);
+
+            expect(res.unwrap().output).toEqual([...Array<string>(4).fill('InvalidCharacterError'), 'TypeError', 'TypeError']);
+        });
+
+        it('throws a TypeError on invalid UTF-8', async () => {
+            const res = await run(
+                `try { new TextDecoder().decode(new Uint8Array([0x61, 0xc3, 0x28])); } catch (error) { return [error.name, error.message]; }`
+            );
+
+            expect(res.unwrap().output).toEqual(['TypeError', 'The encoded data was not valid utf-8']);
+        });
+
+        it('strips a leading BOM so a decoded JSON file parses', async () => {
+            const res = await run(`return JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(result.content), (c) => c.charCodeAt(0))));`, {
+                content: Buffer.from('\uFEFF{"name":"café"}').toString('base64')
+            });
+
+            expect(res.unwrap().output).toEqual({ name: 'café' });
+        });
+
+        it('accepts every UTF-8 label and rejects other encodings', async () => {
+            const res = await run(`
+                const labels = ['unicode-1-1-utf-8', 'unicode11utf8', 'unicode20utf8', 'UTF-8', ' utf8 ', 'x-unicode20utf8'];
+                let latin1;
+                try { new TextDecoder('latin1'); } catch (error) { latin1 = error.name; }
+                return { encodings: labels.map((label) => new TextDecoder(label).encoding), latin1 };
+            `);
+
+            expect(res.unwrap().output).toEqual({ encodings: Array(6).fill('utf-8'), latin1: 'RangeError' });
+        });
+
+        it('decodes large input', async () => {
+            const res = await run(`const bytes = new TextEncoder().encode('é'.repeat(100000)); return new TextDecoder().decode(bytes).length;`);
+
+            expect(res.unwrap().output).toBe(100000);
+        });
+
+        it('reports an error thrown inside a helper at the line of the code that called it', async () => {
+            const error = await failure(`const value = 1;\nreturn atob(result.value);`, { value: 'a' });
+
+            expect(error.payload).toMatchObject({
+                name: 'InvalidCharacterError',
+                stacktrace: expect.arrayContaining([expect.stringContaining('inline-provider-config-key.cjs:2:')])
+            });
+        });
+
+        it.each([
+            ['atob', `return atob.constructor('return typeof process')();`],
+            ['btoa', `return btoa.constructor('return typeof process')();`],
+            ['a TextDecoder', `return new TextDecoder().constructor.constructor('return typeof process')();`],
+            ['a TextDecoder method', `return new TextDecoder().decode.constructor('return typeof process')();`],
+            ['a TextEncoder result', `return new TextEncoder().encode('a').constructor.constructor('return typeof process')();`],
+            [
+                'a RangeError thrown by TextDecoder',
+                `let caught; try { new TextDecoder('latin1'); } catch (error) { caught = error; } return caught.constructor.constructor('return typeof process')();`
+            ],
+            [
+                'an error thrown by a helper',
+                `let caught; try { atob('a'); } catch (error) { caught = error; } return caught.constructor.constructor('return typeof process')();`
+            ]
+        ])('does not let the code build new code through %s', async (_name, code) => {
+            const error = await failure(code);
+
+            expect(error.type).toBe('script_internal_error');
+            expect(error.payload).toMatchObject({ name: 'EvalError' });
+        });
     });
 
     it('reports an error thrown by the code with the line it was thrown from', async () => {
