@@ -35004,8 +35004,8 @@ odoo-api-key:
             title: API Key
             description: Your Odoo API key.
             secret: true
-            pattern: '^[a-f0-9]{40}$'
-            example: 20d6113f****************************2921
+            pattern: '^(ro_)?[a-f0-9]{40}(_oak)?$'
+            example: 20d6113f****************************2921_oak
             doc_section: '#step-3-generating-an-api-key'
 
 ohspotted:
