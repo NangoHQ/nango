@@ -17,6 +17,7 @@ import type { Ora } from 'ora';
  */
 export class Spinner {
     private readonly canUseSpinner: boolean;
+    private liveSpinner: Ora | undefined;
 
     constructor({ interactive = true }: { interactive?: boolean } = {}) {
         this.canUseSpinner = interactive && Boolean(process.stdout.isTTY) && Boolean(process.stdin?.isTTY);
@@ -25,14 +26,55 @@ export class Spinner {
     /**
      * Creates and starts a new spinner with the given text.
      * In non-interactive mode, nothing is printed until completion (succeed/fail/warn/info).
+     *
+     * Only one ora spinner is started at a time. ora hooks the output stream per spinner,
+     * and a second live spinner re-renders the first in a loop. A reported width of 0 is
+     * also refused: ora uses `columns ?? 80`, so 0 is kept, the line count becomes Infinity,
+     * and clear() never returns.
      */
     start(text: string): Ora {
-        if (this.canUseSpinner) {
-            return ora({ text }).start();
+        if (!this.canAnimate()) {
+            return this.createNoOpSpinner(text);
         }
 
-        // Non-interactive mode: don't print anything yet, wait for completion
-        return this.createNoOpSpinner(text);
+        const spinner = ora({ text }).start();
+        this.liveSpinner = spinner;
+        return this.track(spinner);
+    }
+
+    private canAnimate(): boolean {
+        if (!this.canUseSpinner || this.liveSpinner) {
+            return false;
+        }
+
+        return process.stdout.columns !== 0 && process.stderr.columns !== 0;
+    }
+
+    private track(spinner: Ora): Ora {
+        const release = () => {
+            if (this.liveSpinner === spinner) {
+                this.liveSpinner = undefined;
+            }
+        };
+
+        return new Proxy(spinner, {
+            get(target, prop, receiver): unknown {
+                const value: unknown = Reflect.get(target, prop, receiver);
+                if (typeof value !== 'function') {
+                    return value;
+                }
+
+                const call = (args: unknown[]) => Reflect.apply(value as (...inner: unknown[]) => unknown, target, args);
+                if (prop === 'succeed' || prop === 'fail' || prop === 'warn' || prop === 'info' || prop === 'stop' || prop === 'stopAndPersist') {
+                    return (...args: unknown[]) => {
+                        release();
+                        return call(args);
+                    };
+                }
+
+                return (...args: unknown[]) => call(args);
+            }
+        }) as Ora;
     }
 
     private createNoOpSpinner(initialText: string): Ora {
